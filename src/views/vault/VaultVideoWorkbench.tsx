@@ -3,12 +3,10 @@ import { Film, HardDrive } from "lucide-react";
 import { StudioTextBox } from "../../studio-ui/primitives/StudioControls";
 import { SubToolboxInnerActionButton } from "../../components/Toolbox";
 import { SubToolboxInput, SubToolboxSelect, SubToolboxStatePanel } from "../../components/subtoolbox/SubToolboxPrimitives";
-import { createImportedVaultAsset } from "../../services/vaultAdapter";
-import { extractVaultVideoThumbnail } from "../../services/vaultVideoThumbnail";
 import { processVaultVideo, type VaultVideoOperation, type VaultVideoQuality } from "../../services/vaultVideoWorkbench";
-import { getVaultMediaBinary, saveVaultMediaBinary } from "../../services/vaultMediaBinaryStore"
+import { loadVaultAssetSourceBlob } from "../../services/vaultMediaSource"
+import { saveVaultVideoDerivative, vaultDerivativeExtension } from "../../services/vaultVideoDerivative"
 import { resolveVaultMediaOperationPlan } from "../../services/vaultMediaOperations"
-import { createVaultOperation, transitionVaultOperation } from "../../services/vaultOperationLedger";
 import type { VaultAsset } from "../../types";
 
 export interface VaultVideoWorkbenchProps {
@@ -17,46 +15,10 @@ export interface VaultVideoWorkbenchProps {
   onOperationUpdated?: () => void;
 }
 
-const extensionFor = (mimeType: string) => mimeType === "image/jpeg" ? "jpg" : mimeType === "image/png" ? "png" : mimeType === "audio/mp4" ? "m4a" : mimeType === "video/webm" ? "webm" : "mp4";
+const extensionFor = vaultDerivativeExtension;
 
-const createCompactImagePreview = async (blob: Blob): Promise<string> => {
-  const bitmap = await createImageBitmap(blob);
-  try {
-    const scale = Math.min(1, 640 / bitmap.width);
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
-    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
-    const context = canvas.getContext("2d");
-    if (!context) throw new Error("Could not create a compact media preview.");
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-    return canvas.toDataURL("image/jpeg", 0.72);
-  } finally {
-    bitmap.close();
-  }
-};
 
-const loadVaultVideoSourceBlob = async (asset: VaultAsset): Promise<Blob> => {
-  const binaryStoreId = typeof asset.metadata?.binaryStoreId === "string" ? asset.metadata.binaryStoreId : "";
-  if (binaryStoreId) {
-    const record = await getVaultMediaBinary(binaryStoreId).catch(() => null);
-    if (record?.blob) return record.blob;
-  }
-  const serverBinaryId = typeof asset.metadata?.serverBinaryId === "string" ? asset.metadata.serverBinaryId : "";
-  if (serverBinaryId) {
-    const response = await fetch(`/api/vault/media-binaries/${encodeURIComponent(serverBinaryId)}`, { credentials: "include" });
-    if (response.ok) return response.blob();
-  }
-  if (binaryStoreId || serverBinaryId) {
-    throw new Error("The stored derivative binary is unavailable. Check this browser's local storage or the configured Vault media storage service.");
-  }
-  const sourceUrl = asset.url || asset.previewUrl;
-  if (!sourceUrl) throw new Error("This video has no readable source URL. Re-import the original video file.");
-  const response = await fetch(sourceUrl);
-  if (!response.ok) throw new Error(`Video source returned HTTP ${response.status}.`);
-  return response.blob();
-};
+const loadVaultVideoSourceBlob = (asset: VaultAsset): Promise<Blob> => loadVaultAssetSourceBlob(asset);
 
 export const VaultVideoWorkbench: React.FC<VaultVideoWorkbenchProps> = ({ asset, onDerivativeCreated, onOperationUpdated }) => {
   const [operation, setOperation] = React.useState<VaultVideoOperation>("trim");
@@ -153,87 +115,15 @@ export const VaultVideoWorkbench: React.FC<VaultVideoWorkbenchProps> = ({ asset,
 
   const saveDerivative = async () => {
     if (!result || !previewUrl || savedId) return;
-    const operationType = operation === "trim" ? "video-trim" : operation === "proxy" ? "video-proxy" : operation === "extract-frame" ? "frame-extract" : operation === "extract-audio" ? "audio-extract" : "video-transcode";
-    const operationRecord = createVaultOperation({
-      type: operationType,
-      label: "Video derivative · " + asset.name,
-      inputAssetIds: [asset.id],
-      parameters: { operation, quality, startSeconds, endSeconds, atSeconds, sourceDurationSeconds: durationSeconds },
-    });
-    transitionVaultOperation(operationRecord.id, "queued");
-    transitionVaultOperation(operationRecord.id, "processing");
+    const parameters = { operation, quality, startSeconds, endSeconds, atSeconds, sourceDurationSeconds: durationSeconds };
     try {
-      const outputName = `${asset.name.replace(/\.[^.]+$/, "")}-${operation}.${extensionFor(result.mimeType)}`;
-      const parameters = { operation, quality, startSeconds, endSeconds, atSeconds, sourceDurationSeconds: durationSeconds };
-      const binary = await saveVaultMediaBinary({
-        blob: result.blob,
-        name: outputName,
-        mimeType: result.mimeType,
-        sourceAssetId: asset.id,
-        operation,
-        parameters,
-      });
-      let serverBinaryId: string | null = null;
-      try {
-        const form = new FormData();
-        form.append("file", result.blob, outputName);
-        form.append("name", outputName);
-        form.append("sourceAssetId", asset.id);
-        form.append("operation", operation);
-        form.append("parameters", JSON.stringify(parameters));
-        const response = await fetch("/api/vault/media-binaries", { method: "POST", body: form, credentials: "include" });
-        if (response.ok) {
-          const payload = await response.json() as { asset?: { id?: string } };
-          serverBinaryId = payload.asset?.id || null;
-        }
-      } catch {
-        // Local IndexedDB storage remains a supported fallback when server storage is unavailable.
-      }
-      let durablePreviewUrl: string | null = null;
-      if (result.mimeType.startsWith("video/")) {
-        durablePreviewUrl = await extractVaultVideoThumbnail(new File([result.blob], outputName, { type: result.mimeType }));
-      } else if (result.mimeType.startsWith("image/")) {
-        durablePreviewUrl = await createCompactImagePreview(result.blob);
-      }
-      const created = createImportedVaultAsset({
-        name: outputName,
-        kind: result.mimeType.startsWith("image/") ? "image" : result.mimeType.startsWith("audio/") ? "audio" : "video",
-        projectId: asset.projectId,
-        projectName: asset.projectName,
-        toolId: "creator-vault-os",
-        url: null,
-        previewUrl: durablePreviewUrl,
-        mimeType: result.mimeType,
-        tags: [...new Set([...(asset.tags || []), "derivative", "processed"])],
-        metadata: {
-          binaryStoreId: binary.id,
-          serverBinaryId,
-          derivativeOfAssetId: asset.id,
-          sourceAssetId: asset.id,
-          derivativeOperation: operation,
-          operationId: operationRecord.id,
-          operationReceipt: "Media derivative created from the original asset; source preserved.",
-          operationParameters: { operation, quality, startSeconds, endSeconds, atSeconds },
-          byteSize: result.byteSize,
-          lifecycle: "CANDIDATE",
-          storage: serverBinaryId ? "server-persistent-disk+indexeddb-local" : "indexeddb-local",
-          durableAcrossReloads: true,
-        },
-      });
-      if (!created.id) throw new Error("Vault did not return an asset identity.");
-      transitionVaultOperation(operationRecord.id, "completed", {
-        outputAssetIds: [created.id],
-        receipt: "Derivative " + created.id + " registered; original " + asset.id + " preserved.",
-      });
-      setSavedId(created.id);
-      setMessage(serverBinaryId
+      const saved = await saveVaultVideoDerivative({ asset, result, operation, parameters });
+      setSavedId(saved.asset.id);
+      setMessage(saved.serverBinaryId
         ? "Derivative bytes are stored in browser IndexedDB and the authenticated server storage. Cross-device durability requires VAULT_MEDIA_STORAGE_DIR to point at a mounted persistent disk."
         : "Derivative bytes are stored in browser IndexedDB with source lineage. Server storage is unavailable or not configured, so this copy is local to this browser/device.");
       onDerivativeCreated?.();
     } catch (caught) {
-      transitionVaultOperation(operationRecord.id, "failed", {
-        error: caught instanceof Error ? caught.message : "Could not store the media derivative.",
-      });
       onOperationUpdated?.();
       setError(caught instanceof Error ? caught.message : "Could not store the media derivative.");
     }

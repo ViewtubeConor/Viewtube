@@ -7,13 +7,17 @@ const read = (file: string) => fs.readFileSync(path.resolve(process.cwd(), file)
 describe("Vault and Studio Hub shared Studio Controls migration", () => {
   it("uses the canonical split-left input for Vault asset search", () => {
     const vault = read("src/views/CreatorVaultOS.tsx");
-    expect(vault).toContain("<StudioSplitLeftInput");
+    /* StudioSplitLeftInput was removed in dfb7b4d96; Vault search uses canonical StudioTextInput. */
+    expect(vault).not.toContain("StudioSplitLeftInput");
+    expect(vault).toContain("<StudioTextInput");
     expect(vault).toContain('aria-label="Search Vault assets"');
-    expect(vault).toContain('placeholder="Search assets…"');
+    expect(vault).toContain('placeholder="Search…"');
+    expect(vault).toContain("data-vault-search-field");
     expect(vault).toContain("ref={searchInputRef}");
     expect(vault).not.toContain("SubToolboxSplitField");
     const styles = read("src/styles/subtoolbox-system.css");
-    expect(styles).toContain('[data-vault-search-row] [data-vt-studio-username-input="true"]');
+    expect(styles).toContain("[data-vault-search-row] [data-vault-search-field]");
+    expect(styles).not.toContain('[data-vault-search-row] [data-vt-studio-username-input="true"]');
     expect(styles).not.toContain(".vault-library-search-field");
   });
 
@@ -37,18 +41,21 @@ describe("Vault and Studio Hub shared Studio Controls migration", () => {
     const complete = read("src/components/studio-hub/StudioHubCompletePrimitiveCatalog.tsx");
     const migration = read("src/components/studio-hub/StudioHubPrimitiveMigrationCatalog.tsx");
     expect(complete).toContain('if (name === "Split Search")');
-    expect(complete).toContain("<StudioSplitLeftInput");
+    expect(complete).not.toContain("<StudioSplitLeftInput");
+    expect(complete.slice(complete.indexOf('if (name === "Split Search")'))).toMatch(/^[^\n]*<StudioTextInput/);
     expect(complete).toContain("<StudioUploadFrame");
     expect(complete).not.toContain("SubToolboxFileTarget");
     const splitSearch = migration.slice(migration.indexOf('if (name === "Split Search")'), migration.indexOf('if (name === "Input Action")'));
-    expect(splitSearch).toContain("<StudioSplitLeftInput");
+    expect(splitSearch).not.toContain("<StudioSplitLeftInput");
+    expect(splitSearch).toContain("<StudioTextInput");
     expect(migration).toContain('return <StudioUploadFrame');
     expect(migration).not.toContain("SubToolboxFileTarget");
   });
 
   it("uses the canonical split-left input for the Project Kanban search sibling", () => {
     const projects = read("src/components/projects/ProjectKanbanWorkspace.tsx");
-    expect(projects).toContain("<StudioSplitLeftInput");
+    expect(projects).not.toContain("<StudioSplitLeftInput");
+    expect(projects).toContain("<StudioTextInput");
     expect(projects).not.toContain("SubToolboxSplitField");
   });
 });

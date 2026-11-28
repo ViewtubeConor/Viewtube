@@ -4614,7 +4614,7 @@
 }
 [data-vault-search-row] [data-vault-library-trigger] { grid-area: library; }
 [data-vault-search-row] [data-vault-search-clear] { grid-area: clear; }
-[data-vault-search-row] [data-vt-studio-username-input="true"] {
+[data-vault-search-row] [data-vault-search-field] {
   grid-area: search;
   width: 100%;
   min-width: 0;
@@ -4815,7 +4815,7 @@
 /* Vault library controls: Sort / State / View stay stacked in the right half. */
 [data-vault-sort-state-view-stack] { width: 100%; min-width: 0; }
 [data-vault-sort-state-view-stack] .vault-sort-state-view-dropdown { width: 100%; min-width: 0; }
-@media (max-width: 639px) {
+@media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
   [data-vault-sort-state-view-stack] .vault-sort-state-view-dropdown {
     --vt-legend-height: 28px;
     --vt-legend-stroke: 2px;
@@ -4890,3 +4890,9 @@
     color: #fff;
   }
 }
+
+/* Vault Inspector rail (≈312px): stack the shared media inspector instead of clipping its metadata column. */
+[data-vault-workbench-module="inspector"] .vt-subtoolbox-media-inspector{width:100%;grid-template-columns:minmax(0,1fr)}
+[data-vault-workbench-module="inspector"] .vt-subtoolbox-media-inspector>.vt-subtoolbox-media-poster{border-right:0;border-bottom:var(--vt-component-stroke) solid #000}
+[data-vault-workbench-module="inspector"] .vt-subtoolbox-media-inspector dd{min-width:0;overflow-wrap:anywhere;text-align:right}
+[data-vault-workbench-module="inspector"] .vt-subtoolbox-media-player{width:100%;max-width:100%}

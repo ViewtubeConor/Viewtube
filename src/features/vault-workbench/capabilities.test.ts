@@ -39,4 +39,14 @@ describe("Vault media capability resolution", () => {
     expect(getVaultCapabilitiesForMode(capabilities, "edit").map((item) => item.id)).toEqual(["metadata-edit", "image-edit"])
     expect(getVaultCapabilitiesForMode(capabilities, "workflow").map((item) => item.id)).toEqual(["send-to"])
   })
+  it("requires exactly two assets for comparison", () => {
+    expect(resolveVaultMediaCapabilities({ kinds: ["image", "image"] }).find((item) => item.id === "compare")?.available).toBe(true)
+    expect(resolveVaultMediaCapabilities({ kinds: ["image", "image", "video"] }).find((item) => item.id === "compare"))
+      .toMatchObject({ available: false, reason: "Select exactly two assets to compare." })
+  })
+  it("surfaces the server-reported video processor reason and enables it when the server probe succeeds", () => {
+    expect(resolveVaultMediaCapabilities({ kinds: ["video"], videoProcessorReason: "FFmpeg is not installed" }).find((item) => item.id === "video-process"))
+      .toMatchObject({ available: false, reason: "FFmpeg is not installed" })
+    expect(resolveVaultMediaCapabilities({ kinds: ["video"], videoProcessorAvailable: true }).find((item) => item.id === "video-process")?.available).toBe(true)
+  })
 })

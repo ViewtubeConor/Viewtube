@@ -7,7 +7,9 @@ const controls = fs.readFileSync(path.resolve(process.cwd(), "src/studio-ui/prim
 
 describe("Creator Vault canonical Studio Controls migration", () => {
   it("uses canonical split-left search and upload primitives without legacy replacements", () => {
-    expect(source).toContain("StudioSplitLeftInput")
+    /* StudioSplitLeftInput was removed in dfb7b4d96; Vault search uses canonical StudioTextInput. */
+    expect(source).not.toContain("StudioSplitLeftInput")
+    expect(source).toContain("<StudioTextInput")
     expect(source).toContain("StudioUploadFrame")
     expect(source).toContain("onFilesChange")
     expect(source).not.toContain("SubToolboxSplitField")

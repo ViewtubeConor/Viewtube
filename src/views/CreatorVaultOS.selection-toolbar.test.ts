@@ -14,7 +14,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
 
  it("keeps the Inspector toolbox available when nothing is selected", () => {
   expect(source).toContain('title="Inspector"')
-  expect(source).toContain('message="Select an asset to inspect its metadata and provenance."')
+  expect(source).toContain('"Select an asset to inspect its metadata and provenance."')
   expect(source).toContain('data-vault-workbench-module="inspector"')
   expect(source).not.toContain('data-vault-mobile-sheet="inspector"')
   expect(source).not.toContain('label="Close Inspector"')
@@ -59,8 +59,10 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
  })
 
  it("keeps recent completed jobs visible in Task Center history", () => {
-  expect(source).toContain('const completedVaultTasks = tasks.filter((task) => task.status === "completed").slice(0, 5)')
-  expect(source).toContain('[...failedVaultTasks, ...activeVaultTasks, ...completedVaultTasks].slice(0, 12)')
+  expect(source).toContain('const completedVaultTasks = tasks.filter((task) => task.status === "completed")')
+  /* Completed history is collapsed behind an explicit toggle instead of a hard slice. */
+  expect(source).toContain('[...failedVaultTasks, ...activeVaultTasks, ...(showVaultTaskHistory ? completedVaultTasks : completedVa')
+  expect(source).toContain("showVaultTaskHistory")
   expect(source).toContain('data-vault-task-status={task.status}')
   expect(source).toContain('label="Clear Completed"')
  })

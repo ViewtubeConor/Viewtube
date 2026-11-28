@@ -73,6 +73,7 @@
     "test:brain-quality-loop": "vitest run src/services/brain/__tests__/brainQualityLoop.test.ts",
     "test:prompt-registry-governance": "node --test scripts/audit/prompt-registry-governance.test.mjs",
     "test:vault-operation-store": "node --test server/vault-operation-store.test.mjs",
+    "test:vault-intelligence": "node --test server/vault-intelligence.test.mjs",
     "test:studio-button-default-effects": "node --test scripts/audit/studio-button-default-effects.test.mjs",
     "test:studio-input-token-ownership": "node --test scripts/audit/studio-input-token-ownership.test.mjs",
     "test:studio-split-text-input-geometry": "node --test scripts/audit/studio-split-text-input-geometry.test.mjs",

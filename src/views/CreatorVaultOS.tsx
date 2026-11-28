@@ -79,7 +79,7 @@ import {
  updateVaultTask,
 } from "../services/vaultTaskCenter"
 import { resolveVaultSelection } from "../services/vaultSelection"
-import { canMutateVaultAsset } from "../services/vaultMutationPolicy"
+import { canMutateVaultAsset, isVaultAssetProtected } from "../services/vaultMutationPolicy"
 import { resolveVaultComparePair } from "../services/vaultCompare"
 import {
  createVaultSmartCollection,
@@ -153,6 +153,7 @@ import {
 import {
  resolveVaultTranscriptVideoId,
  runVaultTranscriptTask,
+ runVaultLocalTranscriptTask,
 } from "../services/vaultTranscriptTask"
 import {
  createVaultTextDocument,
@@ -163,7 +164,10 @@ import type { VaultAsset, VaultAssetKind } from "../types"
 import { resolveVaultMediaCapabilities, type VaultMediaKind } from "../features/vault-workbench/capabilities"
 import { VaultAdaptiveWorkbenchHost } from "../features/vault-workbench/VaultAdaptiveWorkbenchHost"
 import { inspectVaultAsset } from "../services/vaultInspection"
-import { evaluateVaultRights } from "../services/vaultReviewGovernance"
+import { acceptVaultMetadataSuggestions, evaluateVaultRights, proposeVaultMetadataSuggestions, type VaultMetadataSuggestion } from "../services/vaultReviewGovernance"
+import { fetchVaultServerCapabilities, UNCHECKED_VAULT_SERVER_CAPABILITIES, type VaultServerCapabilities } from "../services/vaultServerCapabilities"
+import { requestVaultTagSuggestions } from "../services/vaultIntelligenceClient"
+import { runVaultProxyDerivativeTask } from "../services/vaultVideoDerivative"
 import { compareVaultAssets } from "../services/vaultReviewGovernance"
 import { listVaultOperations } from "../services/vaultOperationLedger"
 import { VaultImageWorkbench } from "./vault/VaultImageWorkbench"
@@ -294,6 +298,13 @@ const CreatorVaultOS: React.FC = () => {
  const [importTags, setImportTags] = useState<string[]>(["imported"])
  const [quickLookCurrent, setQuickLookCurrent] = useState(0)
  const [quickLookPlaying, setQuickLookPlaying] = useState(false)
+ const [serverCapabilities, setServerCapabilities] = useState<VaultServerCapabilities>(UNCHECKED_VAULT_SERVER_CAPABILITIES)
+ const [tagSuggestion, setTagSuggestion] = useState<{ assetId: string; proposal: VaultMetadataSuggestion | null; description: string; status: "idle" | "loading" | "ready" | "error"; message: string } | null>(null)
+ useEffect(() => {
+  let cancelled = false
+  void fetchVaultServerCapabilities().then((capabilities) => { if (!cancelled) setServerCapabilities(capabilities) })
+  return () => { cancelled = true }
+ }, [])
  const [quickLookMuted, setQuickLookMuted] = useState(false)
  const [quickLookVolume, setQuickLookVolume] = useState(0.8)
  const [quickLookSpeed, setQuickLookSpeed] = useState(1)
@@ -327,9 +338,12 @@ const CreatorVaultOS: React.FC = () => {
  const [explorerProject, setExplorerProject] = useState<"all" | "unassigned" | string>("all")
  const searchInputRef = useRef<HTMLInputElement | null>(null)
  const selectionProjectInputRef = useRef<HTMLInputElement | null>(null)
+ const batchTagInputRef = useRef<HTMLInputElement | null>(null)
  const assetLibraryRef = useRef<HTMLDivElement | null>(null)
  const inspectorRef = useRef<HTMLDivElement | null>(null)
  const compareVersionsRef = useRef<HTMLDivElement | null>(null)
+ const imageWorkbenchRef = useRef<HTMLDivElement | null>(null)
+ const videoWorkbenchRef = useRef<HTMLDivElement | null>(null)
 
  const allAssets = useMemo(() => listVaultAssets(), [refreshTick])
   const assetDeepLink = useMemo(
@@ -610,7 +624,8 @@ const CreatorVaultOS: React.FC = () => {
    && getVaultAssetToolTargets(selectedRecords[0].kind).length > 0
   return resolveVaultMediaCapabilities({
    kinds,
-   videoProcessorAvailable: false,
+   videoProcessorAvailable: serverCapabilities.videoProcessor.available,
+   videoProcessorReason: serverCapabilities.videoProcessor.reason,
    audioProcessorAvailable: false,
    eligibility: {
     archive: canArchiveSelection,
@@ -619,7 +634,7 @@ const CreatorVaultOS: React.FC = () => {
     sendTo: canSendSelectedAsset,
    },
   })
- }, [allAssets, selectedAssetIds])
+ }, [allAssets, selectedAssetIds, serverCapabilities.videoProcessor.available, serverCapabilities.videoProcessor.reason])
  const editableTextAsset = useMemo(() => {
   if (!selectedAsset || selectedAsset.kind !== "document") return null
   const hasTextContent = typeof selectedAsset.metadata?.textContent === "string"
@@ -1017,7 +1032,9 @@ const CreatorVaultOS: React.FC = () => {
    }
    if (command === "project-selection" && selectedAssetIds.length) {
     event.preventDefault()
-    selectionProjectInputRef.current?.focus()
+    // The project input only renders inside Group Builder; open it first.
+    setAssetOperationsMode("groups")
+    window.requestAnimationFrame(() => selectionProjectInputRef.current?.focus())
     return
    }
    if (command === "toggle-quick-look" && selectedAsset) {
@@ -1037,12 +1054,16 @@ const CreatorVaultOS: React.FC = () => {
     return
    }
    if (command === "close-transient") {
+    // Close the top-most transient surface first: dialog, then sheets, then Quick Look.
+    if (workspaceSettingsOpen) { setWorkspaceSettingsOpen(false); return }
+    if (libraryFiltersOpen) { setLibraryFiltersOpen(false); return }
+    if (libraryNavigationOpen) { setLibraryNavigationOpen(false); return }
     setQuickLookOpen(false)
    }
   }
   window.addEventListener("keydown", handleKeyDown)
   return () => window.removeEventListener("keydown", handleKeyDown)
- }, [selectedAsset, selectedAssetIds, availableTags, allAssets])
+ }, [selectedAsset, selectedAssetIds, availableTags, allAssets, workspaceSettingsOpen, libraryFiltersOpen, libraryNavigationOpen])
 
  const createImportedRecord = (item: PendingVaultImport, mode: "direct" | "staged") => {
   return createImportedVaultAsset({
@@ -1227,8 +1248,9 @@ const CreatorVaultOS: React.FC = () => {
 
  const openSelectedQuickLook = () => {
   if (!selectedAsset) return
-  const index = visibleAssets.findIndex((asset) => asset.id === selectedAsset.id)
-  setQuickLookCurrent(index >= 0 ? index : 0)
+  // quickLookCurrent is the media playhead in seconds, not a list index.
+  setQuickLookCurrent(0)
+  setQuickLookPlaying(false)
   setQuickLookOpen(true)
   inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
  }
@@ -1266,7 +1288,12 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const moduleStyle = (id: VaultWorkspaceModuleId): React.CSSProperties => ({
-  order: moduleOrder.indexOf(id),
+  // Modules added after a workspace was saved are absent from moduleOrder.
+  // indexOf() would return -1 and float them above the Asset Library, so
+  // place them after the saved order in their default sequence instead.
+  order: moduleOrder.includes(id)
+   ? moduleOrder.indexOf(id)
+   : moduleOrder.length + DEFAULT_VAULT_MODULE_ORDER.indexOf(id),
   display: isModuleVisible(id) ? undefined : "none",
  })
 
@@ -1294,12 +1321,21 @@ const CreatorVaultOS: React.FC = () => {
 
  const acquireTranscriptForAsset = async (asset: VaultAsset, taskId?: string | null) => {
   const videoId = resolveAssetYouTubeVideoId(asset)
-  if (!videoId) return
-  const result = await runVaultTranscriptTask({
-   asset,
-   videoId,
-   taskId: taskId || null,
-  })
+  if (!videoId && !serverCapabilities.transcription.available) return
+  /* YouTube captions first when the asset has a video identity; otherwise RH-C050 local-file STT. */
+  const result = videoId
+   ? await runVaultTranscriptTask({ asset, videoId, taskId: taskId || null })
+   : await runVaultLocalTranscriptTask({ asset, taskId: taskId || null })
+  setTaskRefresh((value) => value + 1)
+  setRefreshTick((value) => value + 1)
+  if (result.asset) setSelectedAssetIds([result.asset.id])
+ }
+
+ const generateProxyForAsset = async (asset: VaultAsset, taskId?: string | null) => {
+  if (!serverCapabilities.videoProcessor.available) return
+  const pending = runVaultProxyDerivativeTask({ asset, taskId: taskId || null })
+  setTaskRefresh((value) => value + 1)
+  const result = await pending
   setTaskRefresh((value) => value + 1)
   setRefreshTick((value) => value + 1)
   if (result.asset) setSelectedAssetIds([result.asset.id])
@@ -1308,11 +1344,19 @@ const CreatorVaultOS: React.FC = () => {
  const retryTask = async (taskId: string) => {
   const existing = getVaultTask(taskId)
   if (!existing) return
+  if (existing.type === "proxy" && existing.targetAssetId) {
+   const asset = allAssets.find((candidate) => candidate.id === existing.targetAssetId)
+   if (!asset || !serverCapabilities.videoProcessor.available) return
+   if (!retryVaultTask(taskId)) return
+   setTaskRefresh((value) => value + 1)
+   await generateProxyForAsset(asset, taskId)
+   return
+  }
   if (existing.type === "transcript" && existing.targetAssetId) {
    const asset = allAssets.find((candidate) => candidate.id === existing.targetAssetId)
    if (!asset) return
    const videoId = resolveAssetYouTubeVideoId(asset)
-   if (!videoId) return
+   if (!videoId && !serverCapabilities.transcription.available) return
    const retried = retryVaultTask(taskId)
    if (!retried) return
    setTaskRefresh((value) => value + 1)
@@ -1487,6 +1531,41 @@ const CreatorVaultOS: React.FC = () => {
   setRefreshTick((value) => value + 1)
  }
 
+ const suggestTagsForAsset = async (asset: VaultAsset) => {
+  setTagSuggestion({ assetId: asset.id, proposal: null, description: "", status: "loading", message: "Requesting tag suggestions…" })
+  try {
+   const response = await requestVaultTagSuggestions(asset)
+   const proposal = proposeVaultMetadataSuggestions(asset, {
+    tags: response.tags.filter((tag) => !(asset.tags || []).includes(tag)),
+    metadata: response.description ? { aiDescription: response.description, aiDescriptionSource: response.source } : {},
+   })
+   setTagSuggestion({
+    assetId: asset.id,
+    proposal,
+    description: response.description,
+    status: "ready",
+    message: proposal.tags.length ? "Review the proposal. Nothing is applied until you accept it." : "No new tags were suggested for this asset.",
+   })
+  } catch (error) {
+   setTagSuggestion({ assetId: asset.id, proposal: null, description: "", status: "error", message: error instanceof Error ? error.message : "Tag suggestion failed." })
+  }
+ }
+
+ const acceptTagSuggestion = (asset: VaultAsset) => {
+  if (!tagSuggestion?.proposal || tagSuggestion.assetId !== asset.id) return
+  const result = acceptVaultMetadataSuggestions(asset, tagSuggestion.proposal)
+  if (!result.accepted) {
+   setTagSuggestion({ ...tagSuggestion, status: "error", message: result.reason || "The suggestion could not be applied." })
+   return
+  }
+  updateVaultAsset(asset.id, {
+   tags: result.asset.tags,
+   metadata: { ...(result.asset.metadata || {}), aiSuggestionAcceptedAt: Date.now() },
+  })
+  setTagSuggestion(null)
+  setRefreshTick((value) => value + 1)
+ }
+
  const toggleAssetFavorite = (asset: VaultAsset) => {
   setVaultAssetState(asset.id, { favorite: asset.metadata?.favorite !== true })
   setRefreshTick((value) => value + 1)
@@ -1638,6 +1717,21 @@ const CreatorVaultOS: React.FC = () => {
   selectedAssetIds.forEach((id) => setVaultAssetState(id, { archived: true, trashed: false }))
   setSelectedAssetIds([])
   setRefreshTick((value) => value + 1)
+ }
+
+ const permanentlyDeleteSelection = () => {
+  const deletable = allAssets.filter((asset) => selectedAssetIds.includes(asset.id) && canMutateVaultAsset(asset, "permanent-delete"))
+  if (!deletable.length || typeof window === "undefined") return
+  const accepted = window.confirm(`Permanently delete ${deletable.length} asset${deletable.length === 1 ? "" : "s"}? This cannot be undone.`)
+  if (!accepted) return
+  const deleted = new Set(deletable.filter((asset) => deleteVaultAsset(asset.id)).map((asset) => asset.id))
+  setSelectedAssetIds((current) => current.filter((id) => !deleted.has(id)))
+  setRefreshTick((value) => value + 1)
+ }
+
+ const scrollToVaultSurface = (node: HTMLElement | null) => {
+  node?.scrollIntoView({ behavior: "smooth", block: "start" })
+  node?.focus({ preventScroll: true })
  }
 
  const trashSelection = () => {
@@ -1812,6 +1906,17 @@ const CreatorVaultOS: React.FC = () => {
      </button>
     </div>
 
+    {deepLinkNotice ? (
+      <div
+       data-vt-vault-deep-link-status={deepLinkNotice.tone}
+       role={deepLinkNotice.tone === "alert" ? "alert" : "status"}
+       className={`mb-3 flex min-w-0 flex-wrap items-start gap-2 border-2 border-black p-3 text-xs font-bold leading-5 ${deepLinkNotice.tone === "alert" ? "bg-[#FF7AC8]" : "bg-[#C0F240]"}`}
+      >
+       <span className="min-w-0 flex-1 break-words">{deepLinkNotice.message}</span>
+       <button type="button" className="min-h-11 border-2 border-black bg-white px-3 text-[10px] font-[1000] uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" onClick={() => setDeepLinkNotice(null)}>Dismiss</button>
+      </div>
+     ) : null}
+
     {workspaceSettingsOpen ? (
      <div
       className="fixed inset-0 z-[120] flex items-end justify-center bg-black/25 p-2 sm:items-center sm:p-4"
@@ -1835,16 +1940,6 @@ const CreatorVaultOS: React.FC = () => {
         persistenceId="vault-workspace-layout"
        >
         <div className="flex flex-col gap-3">
-         {deepLinkNotice ? (
-      <div
-       data-vt-vault-deep-link-status={deepLinkNotice.tone}
-       role={deepLinkNotice.tone === "alert" ? "alert" : "status"}
-       className={`mb-3 flex min-w-0 flex-wrap items-start gap-2 border-2 border-black p-3 text-xs font-bold leading-5 ${deepLinkNotice.tone === "alert" ? "bg-[#FF7AC8]" : "bg-[#C0F240]"}`}
-      >
-       <span className="min-w-0 flex-1 break-words">{deepLinkNotice.message}</span>
-       <button type="button" className="min-h-11 border-2 border-black bg-white px-3 text-[10px] font-[1000] uppercase focus-visible:outline focus-visible:outline-2 focus-visible:outline-black" onClick={() => setDeepLinkNotice(null)}>Dismiss</button>
-      </div>
-     ) : null}
      <div className="flex justify-end">
           <button
            type="button"
@@ -1918,8 +2013,9 @@ const CreatorVaultOS: React.FC = () => {
          ref={searchInputRef}
          value={query}
          onChange={(event) => setQuery(event.target.value)}
-         placeholder="Search assets…"
+         placeholder="Search…"
          aria-label="Search Vault assets"
+         data-vault-search-field
         />
         <button
          type="button"
@@ -1932,7 +2028,7 @@ const CreatorVaultOS: React.FC = () => {
          ×
         </button>
        </div>
-       <div data-vault-toolbar-secondary className="grid grid-cols-2 items-start gap-2">
+       <div data-vault-toolbar-secondary className="grid grid-cols-2 items-start gap-2 xl:grid-cols-1">
         <div className="min-w-0">
         <button
          type="button"
@@ -1960,10 +2056,10 @@ const CreatorVaultOS: React.FC = () => {
           if (next) setSort(next as VaultWorkspaceSort)
          }}
          options={[
-          { value: "updated-desc", label: "UPDATED-DESC" },
-          { value: "updated-asc", label: "UPDATED-ASC" },
-          { value: "name-asc", label: "NAME-ASC" },
-          { value: "name-desc", label: "NAME-DESC" },
+          { value: "updated-desc", label: "NEWEST" },
+          { value: "updated-asc", label: "OLDEST" },
+          { value: "name-asc", label: "NAME A–Z" },
+          { value: "name-desc", label: "NAME Z–A" },
          ]}
         />
         <StudioLegendMultiDropdown
@@ -1983,6 +2079,7 @@ const CreatorVaultOS: React.FC = () => {
           { value: "list", label: "LIST" },
           { value: "filmstrip", label: "FILMSTRIP" },
           { value: "lineage", label: "LINEAGE" },
+          { value: "timeline", label: "TIMELINE" },
          ]}
         />
         <StudioLegendMultiDropdown
@@ -2083,7 +2180,10 @@ const CreatorVaultOS: React.FC = () => {
         data-vault-mobile-sheet="library-navigation"
         className="fixed inset-x-2 bottom-2 z-50 max-h-[70vh] overflow-y-auto rounded-lg border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor] xl:static xl:max-h-none xl:overflow-visible"
        >
-        <div className="mb-2 text-xs font-black uppercase">Projects & Collections</div>
+        <div className="mb-2 flex items-center justify-between gap-2">
+         <div className="text-xs font-black uppercase">Projects & Collections</div>
+         <button type="button" aria-label="Close library navigation" className="min-h-11 rounded-md border-2 border-current px-3 text-xs font-black uppercase xl:hidden" onClick={() => setLibraryNavigationOpen(false)}>Done</button>
+        </div>
         <div className="flex flex-wrap gap-2">
          <SubToolboxInnerActionButton
           label={`All Assets · ${allAssets.length}`}
@@ -2144,6 +2244,10 @@ const CreatorVaultOS: React.FC = () => {
         data-vault-mobile-sheet="filters"
         className="fixed inset-x-2 bottom-2 z-50 max-h-[70vh] overflow-y-auto rounded-lg border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor] xl:static xl:max-h-none xl:overflow-visible"
        >
+        <div className="mb-2 flex items-center justify-between gap-2">
+         <div className="text-xs font-black uppercase">Filters</div>
+         <button type="button" aria-label="Close Vault filters" className="min-h-11 rounded-md border-2 border-current px-3 text-xs font-black uppercase xl:hidden" onClick={() => setLibraryFiltersOpen(false)}>Done</button>
+        </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
          <SubToolboxDropdownControl
           label="Asset kind"
@@ -2190,17 +2294,47 @@ const CreatorVaultOS: React.FC = () => {
           ))}
          </div>
         </div>
-        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-         <StandardInput value={filterMimeType} onChange={(event) => setFilterMimeType(event.target.value)} placeholder="MIME type" aria-label="Vault MIME type filter" />
-         <StandardInput type="date" value={filterUpdatedFrom} onChange={(event) => setFilterUpdatedFrom(event.target.value)} aria-label="Vault updated from filter" />
-         <StandardInput type="date" value={filterUpdatedTo} onChange={(event) => setFilterUpdatedTo(event.target.value)} aria-label="Vault updated to filter" />
-         <StandardInput type="number" min="0" value={filterMinWidth} onChange={(event) => setFilterMinWidth(event.target.value)} placeholder="Min width" aria-label="Vault minimum width filter" />
-         <StandardInput type="number" min="0" value={filterMinHeight} onChange={(event) => setFilterMinHeight(event.target.value)} placeholder="Min height" aria-label="Vault minimum height filter" />
-         <StandardInput type="number" min="0" step="0.1" value={filterMinDuration} onChange={(event) => setFilterMinDuration(event.target.value)} placeholder="Min duration (s)" aria-label="Vault minimum duration filter" />
-         <StandardInput type="number" min="0" step="0.1" value={filterMaxDuration} onChange={(event) => setFilterMaxDuration(event.target.value)} placeholder="Max duration (s)" aria-label="Vault maximum duration filter" />
-         <StandardInput type="number" min="0" step="0.1" value={filterMinBytesMb} onChange={(event) => setFilterMinBytesMb(event.target.value)} placeholder="Min size (MB)" aria-label="Vault minimum size filter" />
-         <StandardInput type="number" min="0" step="0.1" value={filterMaxBytesMb} onChange={(event) => setFilterMaxBytesMb(event.target.value)} placeholder="Max size (MB)" aria-label="Vault maximum size filter" />
-        </div>
+        <section aria-label="Advanced Metadata Filters" className="mt-2">
+         <div className="mb-1 text-[10px] font-black uppercase opacity-60">Advanced Metadata Filters</div>
+         <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
+          <label className="flex min-w-0 flex-col gap-1 col-span-2 lg:col-span-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MIME TYPE</span>
+           <StandardInput value={filterMimeType} onChange={(event) => setFilterMimeType(event.target.value)} placeholder="MIME type" aria-label="Vault MIME type filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">UPDATED FROM</span>
+           <StandardInput type="date" value={filterUpdatedFrom} onChange={(event) => setFilterUpdatedFrom(event.target.value)} aria-label="Vault updated from filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">UPDATED TO</span>
+           <StandardInput type="date" value={filterUpdatedTo} onChange={(event) => setFilterUpdatedTo(event.target.value)} aria-label="Vault updated to filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MIN WIDTH</span>
+           <StandardInput type="number" min="0" value={filterMinWidth} onChange={(event) => setFilterMinWidth(event.target.value)} placeholder="px" aria-label="Vault minimum width filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MIN HEIGHT</span>
+           <StandardInput type="number" min="0" value={filterMinHeight} onChange={(event) => setFilterMinHeight(event.target.value)} placeholder="px" aria-label="Vault minimum height filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MIN DURATION S</span>
+           <StandardInput type="number" min="0" step="0.1" value={filterMinDuration} onChange={(event) => setFilterMinDuration(event.target.value)} placeholder="sec" aria-label="Vault minimum duration filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MAX DURATION S</span>
+           <StandardInput type="number" min="0" step="0.1" value={filterMaxDuration} onChange={(event) => setFilterMaxDuration(event.target.value)} placeholder="sec" aria-label="Vault maximum duration filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MIN SIZE MB</span>
+           <StandardInput type="number" min="0" step="0.1" value={filterMinBytesMb} onChange={(event) => setFilterMinBytesMb(event.target.value)} placeholder="MB" aria-label="Vault minimum size filter" />
+          </label>
+          <label className="flex min-w-0 flex-col gap-1">
+           <span className="text-[10px] font-black uppercase opacity-70">MAX SIZE MB</span>
+           <StandardInput type="number" min="0" step="0.1" value={filterMaxBytesMb} onChange={(event) => setFilterMaxBytesMb(event.target.value)} placeholder="MB" aria-label="Vault maximum size filter" />
+          </label>
+         </div>
+        </section>
         <div className="mt-2 flex flex-wrap gap-2">
          <SubToolboxInnerActionButton
           label={selectedTag ? `Clear Tag: ${selectedTag}` : "All Spectrum Tags"}
@@ -2246,7 +2380,7 @@ const CreatorVaultOS: React.FC = () => {
       {selectedAssetIds.length && assetOperationsMode === "batch" ? (
        <section aria-label="Vault batch actions" className="rounded-lg border-[3px] border-current p-3">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-         <StandardInput value={batchTag} onChange={(event) => setBatchTag(event.target.value)} placeholder="Add tag to selection" aria-label="Batch tag" />
+         <StandardInput ref={batchTagInputRef} value={batchTag} onChange={(event) => setBatchTag(event.target.value)} placeholder="Add tag to selection" aria-label="Batch tag" />
          <SubToolboxInnerActionButton label="Apply Tag" iconName="tag" tone="pink" onClick={applyBatchTag} disabled={!batchTag.trim()} />
          <StandardInput value={batchPrefix} onChange={(event) => setBatchPrefix(event.target.value)} placeholder="Rename prefix, e.g. EP01_" aria-label="Batch rename prefix" />
          <SubToolboxInnerActionButton label="Apply Prefix" iconName="edit" tone="orange" onClick={applyBatchPrefix} disabled={!batchPrefix.trim()} />
@@ -2276,6 +2410,7 @@ const CreatorVaultOS: React.FC = () => {
          <StandardInput value={manualCollectionName} onChange={(event) => setManualCollectionName(event.target.value)} placeholder="New collection name" aria-label="New Vault collection name" />
          <SubToolboxInnerActionButton label="Create Collection From Selection" iconName="collection" tone="green" onClick={createManualCollection} disabled={!manualCollectionName.trim()} />
          <SubToolboxInnerActionButton label="Create Brand Kit From Selection" iconName="sparkles" tone="yellow" onClick={createBrandKitFromSelection} />
+         <SubToolboxInnerActionButton label="Add Selection to Brand Kit" iconName="sparkles" tone="yellow" onClick={addSelectionToBrandKit} disabled={!brandKit || !selectedAssetIds.length} />
          <SubToolboxSelect value={targetCollectionId} onChange={(event) => setTargetCollectionId(event.target.value)} aria-label="Target Vault collection">
           <option value="">Target collection…</option>
           {manualCollections.map((collection) => <option key={collection.id} value={collection.id}>{collection.name}</option>)}
@@ -2316,9 +2451,8 @@ const CreatorVaultOS: React.FC = () => {
        </section>
       ) : null}
 
-      <div ref={assetLibraryRef} tabIndex={-1} data-vault-first-viewport="library">
+      <div ref={assetLibraryRef} tabIndex={-1} data-vault-first-viewport="library" style={moduleStyle("asset-library" as VaultWorkspaceModuleId)}>
       <SubToolbox
-       style={moduleStyle("asset-library" as VaultWorkspaceModuleId)}
        title="Asset Library"
        subtitle="Search, select, preview, and organize canonical Vault assets"
        icon={<Search />}
@@ -2331,13 +2465,13 @@ const CreatorVaultOS: React.FC = () => {
          <section
           aria-label="Vault selection actions"
           data-vault-selection-toolbar
-          className="flex flex-wrap items-center gap-2 rounded-md border-2 border-current bg-white p-2"
+          className="grid grid-cols-2 items-center gap-2 rounded-md border-2 border-current bg-white p-2 sm:grid-cols-4 xl:grid-cols-4"
          >
-          <div className="mr-auto min-w-[5.5rem] text-xs font-black uppercase">{selectedAssetIds.length} Selected</div>
-          <SubToolboxInnerActionButton label="Tag" iconName="tag" tone="pink" onClick={() => setAssetOperationsMode("batch")} />
+          <div className="col-span-full mr-auto min-w-[5.5rem] text-xs font-black uppercase">{selectedAssetIds.length} Selected</div>
+          <SubToolboxInnerActionButton label="Tag" iconName="tag" tone="pink" onClick={() => { setAssetOperationsMode("batch"); window.requestAnimationFrame(() => batchTagInputRef.current?.focus()) }} />
           <SubToolboxInnerActionButton label="Batch" iconName="edit" tone="orange" onClick={() => setAssetOperationsMode("batch")} />
           <SubToolboxInnerActionButton label="Group" iconName="collection" tone="green" onClick={() => setAssetOperationsMode("groups")} />
-          <div className="flex min-w-[220px] flex-1 items-center gap-1">
+          <div className="col-span-full grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-1">
            <SubToolboxSelect
             value={targetCollectionId}
             aria-label="Quick add selected assets to collection"
@@ -2480,8 +2614,17 @@ const CreatorVaultOS: React.FC = () => {
            : "flex flex-col gap-4 border-l-[4px] border-current pl-4"}
          >
           {visibleAssets.map((asset, assetIndex) => (
+           <React.Fragment key={asset.id}>
+           {viewMode === "timeline" ? (
+            <time
+             data-vault-timeline-entry
+             dateTime={new Date(asset.updatedAt || asset.createdAt).toISOString()}
+             className="-mb-2 text-[10px] font-black uppercase opacity-70"
+            >
+             {new Date(asset.updatedAt || asset.createdAt).toLocaleString()} · {asset.kind.toUpperCase()} · {asset.projectName || "UNASSIGNED"}
+            </time>
+           ) : null}
            <VaultAssetModule
-            key={asset.id}
             level="l1"
             className={viewMode === "masonry" ? "mb-3 break-inside-avoid" : undefined}
             kind={vaultModuleKind(asset)}
@@ -2523,10 +2666,12 @@ const CreatorVaultOS: React.FC = () => {
             onPreviewAction={() => {
              setSelectedAssetIds([asset.id])
              setSelectionAnchorId(asset.id)
-             setQuickLookCurrent(assetIndex)
+             setQuickLookCurrent(0)
+             setQuickLookPlaying(false)
              setQuickLookOpen(true)
             }}
            />
+           </React.Fragment>
           ))}
          </div>
          )
@@ -2539,8 +2684,8 @@ const CreatorVaultOS: React.FC = () => {
       </SubToolbox>
       </div>
 
+      <div ref={imageWorkbenchRef} tabIndex={-1} data-vault-image-workbench-module style={moduleStyle("image-workbench" as VaultWorkspaceModuleId)}>
       <SubToolbox
-       style={moduleStyle("image-workbench" as VaultWorkspaceModuleId)}
        title="Image Workbench"
        subtitle="Transform, crop, resize, optimize, extract palette, and save image derivatives"
        icon={<FileImage />}
@@ -2561,9 +2706,10 @@ const CreatorVaultOS: React.FC = () => {
         </StudioTextBox>
        )}
       </SubToolbox>
+      </div>
 
+      <div ref={videoWorkbenchRef} tabIndex={-1} data-vault-video-workbench-module style={moduleStyle("video-workbench" as VaultWorkspaceModuleId)}>
       <SubToolbox
-       style={moduleStyle("video-workbench" as VaultWorkspaceModuleId)}
        title="Video Workbench"
        subtitle="Trim, create proxies, transcode, extract frames or audio, and save video derivatives"
        icon={<Video />}
@@ -2584,6 +2730,7 @@ const CreatorVaultOS: React.FC = () => {
         </StudioTextBox>
        )}
       </SubToolbox>
+      </div>
 
       <SubToolbox
        style={moduleStyle("compare-versions" as VaultWorkspaceModuleId)}
@@ -3136,7 +3283,7 @@ const CreatorVaultOS: React.FC = () => {
             tone="cyan"
             onClick={() => setInspectedTaskId((current) => current === task.id ? null : task.id)}
            />
-           {task.status === "failed" && task.type === "transcript" ? (
+           {task.status === "failed" && (task.type === "transcript" || task.type === "proxy") ? (
             <SubToolboxInnerActionButton
              label="Retry Task"
              iconName="checklist"
@@ -3204,11 +3351,6 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </SubToolbox>
 
-
-
-     </div>
-
-     <div className="flex min-w-0 flex-col gap-4">
       <SubToolbox
        style={moduleStyle("health-center" as VaultWorkspaceModuleId)}
        title="Asset Health"
@@ -3360,9 +3502,9 @@ const CreatorVaultOS: React.FC = () => {
         tabIndex={-1}
         data-vault-workbench-module="inspector"
         className="min-w-0"
+        style={moduleStyle("inspector" as VaultWorkspaceModuleId)}
        >
        <SubToolbox
-       style={moduleStyle("inspector" as VaultWorkspaceModuleId)}
        title="Inspector"
        subtitle="Selected asset details and provenance"
        icon={<Database />}
@@ -3410,7 +3552,22 @@ const CreatorVaultOS: React.FC = () => {
           )}
          </div>
          {selectedMediaCapabilities.length ? (
-          <VaultAdaptiveWorkbenchHost capabilities={selectedMediaCapabilities} selectionCount={selectedAssetIds.length} />
+          <VaultAdaptiveWorkbenchHost
+           capabilities={selectedMediaCapabilities}
+           selectionCount={selectedAssetIds.length}
+           actions={{
+            inspect: openSelectedInspector,
+            "metadata-edit": openSelectedInspector,
+            organize: () => { setAssetOperationsMode("groups"); scrollToVaultSurface(assetLibraryRef.current) },
+            lineage: () => { setViewMode("lineage"); scrollToVaultSurface(assetLibraryRef.current) },
+            "send-to": () => { setAssetOperationsMode("tools"); scrollToVaultSurface(assetLibraryRef.current) },
+            archive: archiveSelection,
+            delete: permanentlyDeleteSelection,
+            compare: () => scrollToVaultSurface(compareVersionsRef.current),
+            "image-edit": () => scrollToVaultSurface(imageWorkbenchRef.current),
+            "video-process": () => scrollToVaultSurface(videoWorkbenchRef.current),
+           }}
+          />
          ) : null}
          <div>
           <div className="text-xs font-black uppercase opacity-60">Name</div>
@@ -3426,10 +3583,45 @@ const CreatorVaultOS: React.FC = () => {
            <div className="text-sm font-black uppercase">{selectedAsset.source}</div>
           </div>
          </div>
-         <div>
+         <section aria-label="Asset organization" data-vault-inspector-organization className="flex flex-col gap-2">
           <div className="text-xs font-black uppercase opacity-60">Project</div>
-          <div className="text-sm font-black uppercase">{selectedAsset.projectName || "Unassigned"}</div>
-         </div>
+          {brain.projects.length ? (
+           <SubToolboxSelect
+            value={selectedAsset.projectId || ""}
+            aria-label="Asset project assignment"
+            onChange={(event) => assignAssetToProject(selectedAsset, event.target.value)}
+           >
+            <option value="">Unassigned</option>
+            {brain.projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+           </SubToolboxSelect>
+          ) : (
+           <div className="text-sm font-black uppercase">{selectedAsset.projectName || "Unassigned"} <span className="text-[10px] font-bold normal-case opacity-60">· create a Project to assign assets</span></div>
+          )}
+          <div className="grid grid-cols-2 gap-2">
+           <button
+            type="button"
+            aria-label="Toggle asset favorite"
+            aria-pressed={selectedAsset.metadata?.favorite === true}
+            className="min-h-11 rounded-md border-2 border-current px-2 text-xs font-black uppercase focus-visible:outline focus-visible:outline-2 aria-pressed:bg-[#FFD84D]"
+            onClick={() => toggleAssetFavorite(selectedAsset)}
+           >
+            {selectedAsset.metadata?.favorite === true ? "★ Favorited" : "☆ Favorite"}
+           </button>
+           <label className="flex min-h-11 cursor-pointer items-center justify-center rounded-md border-2 border-current px-2 text-center text-xs font-black uppercase focus-within:outline focus-within:outline-2">
+            Replace Preview
+            <input
+             type="file"
+             accept="image/*"
+             className="sr-only"
+             aria-label="Replace asset preview image"
+             onChange={(event) => {
+              void replaceAssetPreview(selectedAsset, event.target.files?.[0] || null)
+              event.target.value = ""
+             }}
+            />
+           </label>
+          </div>
+         </section>
          {selectedAssetInspection ? (
           <section aria-label="Asset inspection summary" className="border-t-[3px] border-current pt-3">
            <div className="mb-2 text-xs font-black uppercase opacity-60">Inspection & Health</div>
@@ -3466,21 +3658,26 @@ const CreatorVaultOS: React.FC = () => {
          </div>
          <div>
           <div className="mb-2 text-xs font-black uppercase opacity-60">Recovery & Lifecycle</div>
+          {isVaultAssetProtected(selectedAsset) ? (
+           <div role="note" data-vault-protected-reason className="mb-2 text-[11px] font-bold opacity-75">
+            Protected asset: archive, trash and permanent delete are disabled until protection is removed in Lifecycle & Protection.
+           </div>
+          ) : null}
           <div className="flex flex-wrap gap-2">
            {selectedAsset.metadata?.trashedAt || String(selectedAsset.metadata?.lifecycle || "").toUpperCase() === "TRASHED" ? (
             <>
              <SubToolboxInnerActionButton label="Restore from Trash" iconName="checklist" tone="green" onClick={() => restoreAsset(selectedAsset)} />
-             <SubToolboxInnerActionButton label="Delete Permanently" iconName="x" tone="pink" onClick={() => permanentlyDeleteAsset(selectedAsset)} />
+             <SubToolboxInnerActionButton label="Delete Permanently" iconName="x" tone="pink" onClick={() => permanentlyDeleteAsset(selectedAsset)} disabled={!canMutateVaultAsset(selectedAsset, "permanent-delete")} />
             </>
            ) : selectedAsset.metadata?.archivedAt || String(selectedAsset.metadata?.lifecycle || "").toUpperCase() === "ARCHIVED" ? (
             <>
              <SubToolboxInnerActionButton label="Restore from Archive" iconName="checklist" tone="green" onClick={() => restoreAsset(selectedAsset)} />
-             <SubToolboxInnerActionButton label="Move to Trash" iconName="x" tone="pink" onClick={() => trashAsset(selectedAsset)} />
+             <SubToolboxInnerActionButton label="Move to Trash" iconName="x" tone="pink" onClick={() => trashAsset(selectedAsset)} disabled={!canMutateVaultAsset(selectedAsset, "trash")} />
             </>
            ) : (
             <>
-             <SubToolboxInnerActionButton label="Archive Asset" iconName="archive" tone="cyan" onClick={() => archiveAsset(selectedAsset)} />
-             <SubToolboxInnerActionButton label="Move to Trash" iconName="x" tone="pink" onClick={() => trashAsset(selectedAsset)} />
+             <SubToolboxInnerActionButton label="Archive Asset" iconName="archive" tone="cyan" onClick={() => archiveAsset(selectedAsset)} disabled={!canMutateVaultAsset(selectedAsset, "archive")} />
+             <SubToolboxInnerActionButton label="Move to Trash" iconName="x" tone="pink" onClick={() => trashAsset(selectedAsset)} disabled={!canMutateVaultAsset(selectedAsset, "trash")} />
             </>
            )}
           </div>
@@ -3575,6 +3772,49 @@ const CreatorVaultOS: React.FC = () => {
            ))}
           </div>
          </div>
+         {selectedAsset.kind === "image" || String(selectedAsset.mimeType || "").startsWith("image/") ? (
+          <section aria-label="Suggested tags" data-vault-suggested-tags className="flex flex-col gap-2">
+           <div className="text-xs font-black uppercase opacity-60">Suggested Tags</div>
+           {serverCapabilities.visionTags.available ? (
+            <SubToolboxInnerActionButton
+             label={tagSuggestion?.assetId === selectedAsset.id && tagSuggestion.status === "loading" ? "Suggesting…" : "Suggest Tags"}
+             iconName="sparkles"
+             tone="cyan"
+             disabled={tagSuggestion?.assetId === selectedAsset.id && tagSuggestion.status === "loading"}
+             onClick={() => void suggestTagsForAsset(selectedAsset)}
+            />
+           ) : (
+            <StudioTextBox size="standard" role="status">{`Tag suggestions are unavailable: ${serverCapabilities.visionTags.reason || "the Vault API server did not report them."}`}</StudioTextBox>
+           )}
+           {tagSuggestion?.assetId === selectedAsset.id ? (
+            <div role="status" aria-live="polite" className="flex flex-col gap-2">
+             <div className="text-[11px] font-bold opacity-75">{tagSuggestion.message}</div>
+             {tagSuggestion.description ? <div className="text-xs">{tagSuggestion.description}</div> : null}
+             {tagSuggestion.proposal?.tags.length ? (
+              <>
+               <div className="flex flex-wrap gap-1">
+                {tagSuggestion.proposal.tags.map((tag) => <StudioSpectrumTag key={tag} label={tag} spectrumKey={tag} />)}
+               </div>
+               <div className="grid grid-cols-2 gap-2">
+                <SubToolboxInnerActionButton label="Accept Suggestions" iconName="checklist" tone="green" onClick={() => acceptTagSuggestion(selectedAsset)} />
+                <SubToolboxInnerActionButton label="Dismiss" iconName="x" tone="pink" onClick={() => setTagSuggestion(null)} />
+               </div>
+              </>
+             ) : null}
+            </div>
+           ) : null}
+          </section>
+         ) : null}
+         {selectedAsset?.kind === "video" ? (
+          <section aria-label="Proxy derivative" data-vault-proxy-task className="flex flex-col gap-2">
+           <div className="text-xs font-black uppercase opacity-60">Proxy Derivative</div>
+           {serverCapabilities.videoProcessor.available ? (
+            <SubToolboxInnerActionButton label="Generate Proxy" iconName="layers" tone="blue" onClick={() => void generateProxyForAsset(selectedAsset)} />
+           ) : (
+            <StudioTextBox size="standard" role="status">{`Proxy generation is unavailable: ${serverCapabilities.videoProcessor.reason || "the Vault API server did not report a video processor."}`}</StudioTextBox>
+           )}
+          </section>
+         ) : null}
          {selectedAsset && (selectedAsset.kind === "video" || selectedAsset.kind === "audio") ? (
           <div>
            <div className="mb-2 text-xs font-black uppercase opacity-60">Transcript Acquisition</div>
@@ -3591,7 +3831,19 @@ const CreatorVaultOS: React.FC = () => {
              />
             </div>
            ) : (
-            <StudioTextBox size="standard" role="status" aria-live="polite">{"No YouTube video ID is available for this asset. Local-file speech transcription requires a real speech-to-text backend and is not simulated."}</StudioTextBox>
+            serverCapabilities.transcription.available ? (
+             <div className="flex flex-col gap-2">
+              <div className="text-xs font-bold opacity-60">LOCAL FILE · server speech-to-text{serverCapabilities.transcription.model ? ` · ${serverCapabilities.transcription.model}` : ""}</div>
+              <SubToolboxInnerActionButton
+               label="Transcribe Local File"
+               iconName="database"
+               tone="green"
+               onClick={() => void acquireTranscriptForAsset(selectedAsset)}
+              />
+             </div>
+            ) : (
+             <StudioTextBox size="standard" role="status" aria-live="polite">{`No YouTube video ID is available for this asset, and local-file transcription is unavailable: ${serverCapabilities.transcription.reason || "the Vault API server did not report it."}`}</StudioTextBox>
+            )
            )}
           </div>
          ) : null}

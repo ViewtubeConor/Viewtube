@@ -63,7 +63,7 @@ export const processVaultVideo = async (
   fetcher: typeof fetch = fetch,
 ): Promise<VaultVideoOperationResult> => {
   if (!(source instanceof Blob) || source.size <= 0) throw new Error("Select a non-empty video file.");
-  if (!source.type.startsWith("video/")) throw new Error("Select a video asset for this operation.");
+  if (!source.type.startsWith("video/")) throw new Error("Select a video file for this operation.");
   if (source.size > 64 * 1024 * 1024) throw new Error("Video uploads are limited to 64 MB per operation.");
   const config = normalizeVaultVideoOperation(requested);
   const form = new FormData();

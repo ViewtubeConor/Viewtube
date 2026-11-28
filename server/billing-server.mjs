@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { handleCompressAnalysisRoute } from "./media-compression.mjs";
 import { handleVaultMediaBinaryGetRoute, handleVaultMediaBinaryUploadRoute } from "./vault-media-storage.mjs";
 import { handleVaultOperationStore } from "./vault-operation-store.mjs";
+import { handleVaultCapabilitiesRoute, handleVaultSuggestTagsRoute, handleVaultTranscribeRoute } from "./vault-intelligence.mjs";
 import { handleYouTubeAcquireRoute } from "./youtube-acquisition.mjs";
 import { getReleaseMetadata } from "./release-metadata.mjs";
 import { getAuthenticatedViewtubeUserId, handleAccountRoute } from "./account-auth.mjs";
@@ -783,6 +784,15 @@ const server = http.createServer(async (req, res) => {
       if (!userId) return json(res, 401, { error: "Authentication required for Vault media storage." });
       const mediaId = decodeURIComponent(pathname.slice("/api/vault/media-binaries/".length));
       return await handleVaultMediaBinaryGetRoute(req, res, mediaId, userId);
+    }
+
+    if (pathname === "/api/vault/capabilities" || pathname === "/api/vault/transcribe" || pathname === "/api/vault/suggest-tags") {
+      const userId = await getAuthenticatedViewtubeUserId(req);
+      if (!userId) return json(res, 401, { error: "Authentication required for Vault intelligence." });
+      if (method === "GET" && pathname === "/api/vault/capabilities") return await handleVaultCapabilitiesRoute(req, res);
+      if (method === "POST" && pathname === "/api/vault/transcribe") return await handleVaultTranscribeRoute(req, res);
+      if (method === "POST" && pathname === "/api/vault/suggest-tags") return await handleVaultSuggestTagsRoute(req, res);
+      return json(res, 405, { error: "Method not allowed." });
     }
 
     if (method === "POST" && pathname === "/api/youtube/acquire") {

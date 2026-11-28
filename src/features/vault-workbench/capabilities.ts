@@ -24,6 +24,8 @@ export interface VaultWorkbenchEligibility {
 export interface VaultMediaCapabilityInput {
   kinds: VaultMediaKind[]
   videoProcessorAvailable?: boolean
+  /** Server-reported reason when the video processor is unavailable (RH-CAP204). */
+  videoProcessorReason?: string
   audioProcessorAvailable?: boolean
   eligibility?: VaultWorkbenchEligibility
 }
@@ -48,10 +50,15 @@ export const resolveVaultMediaCapabilities = (input: VaultMediaCapabilityInput):
     { id: "archive", label: "Archive", mode: "organize", available: eligible(input, "archive"), reason: eligible(input, "archive") ? undefined : "Archive is unavailable for this selection." },
     { id: "delete", label: "Delete", mode: "organize", available: eligible(input, "delete"), reason: eligible(input, "delete") ? undefined : "Deletion is unavailable for this selection." },
   ]
-  if (multipleSelection) capabilities.push({
-    id: "compare", label: "Compare selection", mode: "compare", available: eligible(input, "compare"),
-    reason: eligible(input, "compare") ? undefined : "Comparison is unavailable for this selection.",
-  })
+  /* The Compare Versions surface compares exactly one pair (RH-CAP202). */
+  if (multipleSelection) {
+    const exactlyTwo = kinds.length === 2
+    const canCompare = exactlyTwo && eligible(input, "compare")
+    capabilities.push({
+      id: "compare", label: "Compare selection", mode: "compare", available: canCompare,
+      reason: canCompare ? undefined : exactlyTwo ? "Comparison is unavailable for this selection." : "Select exactly two assets to compare.",
+    })
+  }
   if (singleSelection) capabilities.push({
     id: "metadata-edit", label: "Edit metadata", mode: "edit", available: eligible(input, "metadataEdit"),
     reason: eligible(input, "metadataEdit") ? undefined : "Metadata editing is unavailable for this selection.",
@@ -59,7 +66,7 @@ export const resolveVaultMediaCapabilities = (input: VaultMediaCapabilityInput):
   if (allImages && singleSelection) capabilities.push({ id: "image-edit", label: "Image Workbench", mode: "edit", available: true })
   if (allVideos && singleSelection) capabilities.push(input.videoProcessorAvailable === true
     ? { id: "video-process", label: "Video operations", mode: "process", available: true }
-    : { id: "video-process", label: "Video operations", mode: "process", available: false, reason: "A verified durable video processor is not connected to the Vault Workbench yet." })
+    : { id: "video-process", label: "Video operations", mode: "process", available: false, reason: input.videoProcessorReason || "A verified durable video processor is not connected to the Vault Workbench yet." })
   if (allAudio && singleSelection) capabilities.push(input.audioProcessorAvailable === true
     ? { id: "audio-process", label: "Audio operations", mode: "process", available: true }
     : { id: "audio-process", label: "Audio operations", mode: "process", available: false, reason: "A verified durable audio processor is not connected to the Vault Workbench yet." })

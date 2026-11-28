@@ -327,3 +327,6 @@
 .vt-vault-half-left .vt-vault-card-meta{
   border-top:var(--vt-vault-stroke) solid var(--vt-vault-ink);
 }
+/* Single-height titles stay on one line; wrapped second lines were vertically clipped. Full title stays available via title/aria. */
+.vt-vault-module-title:not(.is-double){white-space:nowrap;overflow-x:hidden;overflow-y:hidden}
+.vt-vault-module-title:not(.is-double):focus{overflow-x:auto}

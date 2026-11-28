@@ -21,19 +21,30 @@ export type VaultWorkspaceModuleId =
  | "relationship-review"
  | "inspector"
 
+// Library-first: CSS `order` follows this sequence inside each layout column,
+// so the Asset Library must lead and secondary tools (Import & Tags, Text
+// Editor, Workspace Notes) follow it (RH-UX126/127, checkpoint "Asset Library
+// is reachable without scrolling through configuration modules").
 export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
- "workspace-notes",
- "import-tags",
- "text-editor",
  "asset-library",
  "image-workbench",
  "video-workbench",
  "compare-versions",
+ "import-tags",
+ "text-editor",
+ "workspace-notes",
  "task-center",
  "health-center",
  "relationship-review",
  "inspector",
 ]
+
+// Pre-2026-11-24 default order. Saved workspaces that still carry it were never
+// rearranged by the creator, so they adopt the Library-first default.
+const PREVIOUS_DEFAULT_VAULT_MODULE_ORDER = [
+ "workspace-notes", "import-tags", "text-editor", "asset-library", "image-workbench", "video-workbench",
+ "compare-versions", "task-center", "health-center", "relationship-review", "inspector",
+].join("|")
 
 const LEGACY_FULL_PAGE_MODULES = new Set<VaultWorkspaceModuleId>([
  "navigator",
@@ -123,7 +134,14 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
 
   const rawVisible = Array.isArray(parsed.visibleModules) ? parsed.visibleModules : [...DEFAULT_VAULT_MODULE_ORDER]
   const rawOrder = Array.isArray(parsed.moduleOrder) ? parsed.moduleOrder : []
+  // A workspace is legacy when it predates the Import & Tags split OR still
+  // references a retired full-page module id. Saved states that already carry
+  // importTagsMode can still contain retired ids (navigator/explorer/
+  // asset-operations/spectrum-tags/import-station/batch-processor); without
+  // this check those users silently lost Import & Tags and Text Editor.
+  const RETIRED_MODULE_IDS = new Set(["navigator", "explorer", "asset-operations", "spectrum-tags", "import-station", "batch-processor"])
   const legacyWorkspace = parsed.importTagsMode == null
+   || [...rawVisible, ...rawOrder].some((id) => RETIRED_MODULE_IDS.has(String(id)))
   const visibleSeed = legacyWorkspace
    ? [...rawVisible, "import-tags", "text-editor", "health-center", "image-workbench", "video-workbench"]
    : rawVisible
@@ -132,7 +150,7 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
    : rawOrder
   const visibleModules = normalizeModules(visibleSeed)
   const storedOrder = normalizeModules(orderSeed)
-  const moduleOrder = storedOrder.length > 0
+  const moduleOrder = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
    ? storedOrder
    : [...DEFAULT_VAULT_MODULE_ORDER]
 

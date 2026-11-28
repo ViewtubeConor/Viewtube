@@ -7,17 +7,19 @@ const source = fs.readFileSync(path.resolve(process.cwd(), "src/views/CreatorVau
 describe("CreatorVaultOS mobile card density", () => {
  it("keeps detailed card editing controls scoped to the selected asset", () => {
   expect(source).toContain("selectedAssetIds.includes(asset.id)")
-  expect(source).toContain("SELECT TO EDIT DETAILS")
+  /* Cards are media-first; detail editing lives in the selection-contextual Inspector. */
+  expect(source).toContain("checked={selectedAssetIds.includes(asset.id)}")
+  expect(source).toContain('aria-label="Asset project assignment"')
  })
 
  it("promotes library navigation and search into one compact toolbar", () => {
   expect(source).toContain('aria-label="Vault library toolbar"')
-  expect(source).toContain('"aria-label": "Search Vault assets"')
+  expect(source).toContain('aria-label="Search Vault assets"')
   expect(source).toContain('aria-label="Open library navigation"')
   expect(source).toContain('aria-label="Open Vault filters"')
   expect(source).toContain('ariaLabel="Vault media type"')
   expect(source).toContain('label="View"')
-  expect(source).toContain('onChange={(value) => setViewMode(value as VaultWorkspaceViewMode)}')
+  expect(source).toContain('if (next) setViewMode(next as VaultWorkspaceViewMode)')
   expect(source).not.toContain('title="Navigator"')
  })
 
@@ -65,18 +67,17 @@ describe("CreatorVaultOS mobile card density", () => {
  })
 
  it("keeps the mobile Inspector closed until explicitly opened and provides a close action", () => {
-  expect(source).toContain("const [mobileInspectorOpen, setMobileInspectorOpen] = useState(false)")
-  expect(source).toContain('label="Close Inspector"')
-  expect(source).toContain('setMobileInspectorOpen(true)')
-  expect(source).toContain('setMobileInspectorOpen(false)')
-  expect(source).toContain('mobileInspectorOpen ? "fixed inset-x-2 bottom-16')
-  expect(source).toContain('"hidden"} xl:static xl:block')
+  /* Superseded: the Inspector is an in-flow SubToolbox (see selection-toolbar test); Enter / Metadata scroll it into view. */
+  expect(source).not.toContain("mobileInspectorOpen")
+  expect(source).toContain("inspectorRef.current?.scrollIntoView")
+  expect(source).toContain('data-vault-workbench-module="inspector"')
  })
 
  it("uses contextual mobile sheets for selection actions and Inspector", () => {
-  expect(source).toContain('data-vault-mobile-sheet="selection-actions"')
-  expect(source).toContain('data-vault-mobile-sheet="inspector"')
-  expect(source).toContain('fixed inset-x-2 bottom-2')
+  /* Superseded: selection actions stay in the Library flow; only navigation and filters use phone sheets. */
+  expect(source).not.toContain('data-vault-mobile-sheet="selection-actions"')
+  expect(source).not.toContain('data-vault-mobile-sheet="inspector"')
+  expect(source).toContain('data-vault-mobile-sheet="filters"')
   expect(source).toContain('xl:static')
  })
 
@@ -111,7 +112,7 @@ describe("CreatorVaultOS mobile card density", () => {
   for (const label of ["Toggle Favorite", "Archive Selection", "Trash Selection", "Restore Selection"]) {
    expect(source).toContain(`label="${label}"`)
   }
-  expect(source).toContain("setVaultAssetState(assetId")
+  expect(source).toContain("selectedAssetIds.forEach((id) => setVaultAssetState(id")
  })
 
  it("preserves collection management inside Group Builder", () => {
@@ -153,8 +154,9 @@ describe("CreatorVaultOS mobile card density", () => {
  })
 
  it("renders Inspector only when an asset is selected", () => {
-  expect(source).toContain('{selectedAsset ? (\n       <div ref={inspectorRef}')
-  expect(source).not.toContain('message="Select an asset to inspect metadata, provenance, rights, versions, and relationships."')
+  /* Superseded by selection-toolbar: the Inspector shell stays mounted and shows a status message until an asset is selected. */
+  expect(source).toMatch(/persistenceId="vault-inspector"[\s\S]{0,40}\{selectedAsset \? \(/)
+  expect(source).toContain('"Select an asset to inspect its metadata and provenance."')
  })
 
  it("renders the asset library before secondary Import & Tags and Text Editor tools", () => {
@@ -173,7 +175,8 @@ describe("CreatorVaultOS mobile card density", () => {
 
  it("marks the library as the first-viewport content target on mobile", () => {
   expect(source).toContain('data-vault-first-viewport="library"')
-  expect(source).toContain('min-w-0 overflow-x-hidden')
+  expect(source).toContain('max-w-[1800px] min-w-0 flex-col')
+  expect(source).toContain('overflow-x-hidden')
  })
 
  it("keeps workspace configuration off the default scrolling surface", () => {
@@ -186,14 +189,14 @@ describe("CreatorVaultOS mobile card density", () => {
  it("provides a dedicated landscape workspace grid and dense landscape toolbar rules", () => {
   expect(source).toContain('data-vault-layout-grid')
   const css = fs.readFileSync(path.resolve(process.cwd(), "src/styles/subtoolbox-system.css"), "utf8")
-  expect(css).toContain("@media (orientation: landscape) and (max-height: 500px)")
+  expect(css).toContain("@media (orientation: landscape) and (min-width: 700px) and (max-height: 500px)")
   expect(css).toContain("[data-vault-layout-grid]")
   expect(css).toContain("[data-vault-toolbar-secondary]")
  })
 
  it("keeps the search input full-width and clear action beside the Library control", () => {
   expect(source).toContain('data-vault-search-row')
-  expect(source).toContain('className="vault-library-search-field"')
+  expect(source).toContain('data-vault-search-field')
   expect(source).toContain('data-vault-library-trigger')
   expect(source).toContain('data-vault-search-clear')
   const css = fs.readFileSync(path.resolve(process.cwd(), "src/styles/subtoolbox-system.css"), "utf8")

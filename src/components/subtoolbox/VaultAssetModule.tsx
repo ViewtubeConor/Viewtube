@@ -96,6 +96,7 @@ const VaultEditableTitle: React.FC<{
     <textarea
       className={classes("vt-vault-module-title", doubleHeight && "is-double")}
       aria-label="Asset title"
+      title={draft}
       value={draft}
       onChange={(event) => setDraft(event.target.value)}
       onBlur={commit}

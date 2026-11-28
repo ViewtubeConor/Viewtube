@@ -26,12 +26,12 @@ const json = (res, status, payload) => {
   res.end(JSON.stringify(payload));
 };
 
-const parseBoundary = (contentType) => {
+export const parseBoundary = (contentType) => {
   const match = String(contentType || "").match(/boundary=(?:"([^"]+)"|([^;]+))/i);
   return match ? (match[1] || match[2]).trim() : "";
 };
 
-const parseMultipart = (buffer, boundary) => {
+export const parseMultipart = (buffer, boundary) => {
   const delimiter = Buffer.from(`--${boundary}`);
   const parts = [];
   let offset = 0;
@@ -59,7 +59,7 @@ const parseMultipart = (buffer, boundary) => {
   return { file, mode: modePart?.data.toString("utf8").trim() || "" };
 };
 
-const readBody = (req, maxBytes) => new Promise((resolve, reject) => {
+export const readBody = (req, maxBytes) => new Promise((resolve, reject) => {
   const chunks = [];
   let size = 0;
   let rejected = false;
