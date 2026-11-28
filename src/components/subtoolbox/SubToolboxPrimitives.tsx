@@ -1,4 +1,5 @@
 import React from "react"
+import { toolboxHeaderToggleWord } from "./toolboxHeaderToggleWord"
 import { StudioWordToggle, StudioTextBox } from "../../studio-ui/primitives/StudioControls"
 import { createPortal } from "react-dom"
 import { CircleQuestionMark, Upload } from "lucide-react"
@@ -248,8 +249,8 @@ export const ToolboxHeaderToggle: React.FC<ToolboxHeaderToggleProps> = ({
 
   const selectedIndex = Math.max(0, options.findIndex(option => option.value === value))
   const words = [
-    String(options[0]?.label ?? ""),
-    String(options[1]?.label ?? ""),
+    toolboxHeaderToggleWord(options[0]),
+    toolboxHeaderToggleWord(options[1]),
   ] as const
 
   return (

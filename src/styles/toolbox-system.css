@@ -716,6 +716,16 @@
   background: #ffffff !important;
 }
 
+/* The moving handle carries the Studio pair color in headers. Without this the
+   black-indicator skin paints a black handle under black header text, which made
+   the selected word (e.g. "Project", "Board") invisible. */
+html body [data-vt-toolbox] header .vt-toolbox-header-word-toggle.is-black-indicator .vt-studio-44-word-handle,
+html body [data-vt-toolbox] header .vt-toolbox-header-toggle-replacement.is-black-indicator .vt-studio-44-word-handle,
+html body [data-vt-header-toggle].is-black-indicator .vt-studio-44-word-handle,
+html body [data-vt-header-toggle] .vt-studio-44-word-handle {
+  background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) !important;
+}
+
 /* Short ease for header label/indicator colors. Handle geometry remains owned by
    Studiotoggle's existing animation, avoiding competing CSS and JS motion. */
 [data-vt-toolbox] header .vt-studio-44-word-toggle,

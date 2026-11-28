@@ -1,5 +1,4 @@
 import React from "react"
-import { CalendarDays, Columns3 } from "lucide-react"
 import EmbeddedProjectKanbanWorkspace from "./EmbeddedProjectKanbanWorkspace"
 import EmbeddedPublishingSchedule from "./EmbeddedPublishingSchedule"
 import { SubToolboxStack } from "../subtoolbox/SubToolboxLayouts"
@@ -14,8 +13,8 @@ export const ProjectBoardViewToggle: React.FC = () => {
    onValueChange={value => setBoardView(value as "board" | "calendar")}
    aria-label="Choose Project Board view"
    options={[
-    { value: "board", label: <span className="inline-flex items-center gap-2"><Columns3 size={14}/> Board</span> },
-    { value: "calendar", label: <span className="inline-flex items-center gap-2"><CalendarDays size={14}/> Calendar</span> },
+    { value: "board", label: "Board", ariaLabel: "Show Project Board" },
+    { value: "calendar", label: "Calendar", ariaLabel: "Show publishing calendar" },
    ]}
   />
  )

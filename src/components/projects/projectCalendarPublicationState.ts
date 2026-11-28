@@ -52,7 +52,7 @@ export const getProjectCalendarPublicationBadge = (input: {
     label: `YOUTUBE ${binding.status.toUpperCase()}`,
     kind,
     status: statusDate
-      ? `${binding.status} ${statusDate}`
+      ? binding.status === "scheduled" ? `scheduled for ${statusDate}` : `${binding.status} ${statusDate}`
       : binding.lastVerifiedAt
         ? `verified ${binding.lastVerifiedAt.slice(0, 10)}`
         : "saved state",

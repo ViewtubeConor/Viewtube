@@ -1,7 +1,5 @@
-import type {
-  CalendarDateKey,
-  CalendarEventProjection,
-} from "./calendarEventContract"
+import type { CalendarEventProjection } from "./calendarEventContract"
+import { toCalendarDateKey } from "./calendarDates"
 
 export interface ProjectCalendarTaskSource {
   id: string
@@ -18,47 +16,7 @@ export interface ProjectCalendarProjectSource {
   tasks?: ProjectCalendarTaskSource[] | null
 }
 
-const toCalendarDateKey = (value?: string | Date | number | null): CalendarDateKey | null => {
-  if (value == null || value === "") return null
-
-  let year: number
-  let month: number
-  let day: number
-
-  if (value instanceof Date) {
-    if (Number.isNaN(value.getTime())) return null
-    year = value.getFullYear()
-    month = value.getMonth() + 1
-    day = value.getDate()
-  } else if (typeof value === "number") {
-    const date = new Date(value)
-    if (Number.isNaN(date.getTime())) return null
-    year = date.getFullYear()
-    month = date.getMonth() + 1
-    day = date.getDate()
-  } else {
-    const match = /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(value.trim())
-    if (match) {
-      year = Number(match[1])
-      month = Number(match[2])
-      day = Number(match[3])
-      const validation = new Date(year, month - 1, day)
-      if (
-        validation.getFullYear() !== year ||
-        validation.getMonth() !== month - 1 ||
-        validation.getDate() !== day
-      ) return null
-    } else {
-      const date = new Date(value)
-      if (Number.isNaN(date.getTime())) return null
-      year = date.getFullYear()
-      month = date.getMonth() + 1
-      day = date.getDate()
-    }
-  }
-
-  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-}
+export { toCalendarDateKey }
 
 const projectTitle = (project: ProjectCalendarProjectSource) =>
   project.videoTitle?.trim() || project.name?.trim() || "Untitled project"
@@ -98,7 +56,8 @@ export const projectProjectsToCalendarEvents = (
       if (!dueDate) continue
 
       events.push({
-        id: `projects:${task.id}:task`,
+        // Task ids are only unique inside their project; scope the projection id.
+        id: `projects:${project.id}:task:${task.id}`,
         source: {
           owner: "projects",
           recordType: "project_task",

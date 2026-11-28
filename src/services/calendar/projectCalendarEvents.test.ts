@@ -35,7 +35,7 @@ describe("projectProjectsToCalendarEvents", () => {
 
     expect(events).toHaveLength(2)
     expect(events[0]).toMatchObject({
-      id: "projects:task-open:task",
+      id: "projects:project-2:task:task-open",
       source: { owner: "projects", recordType: "project_task", recordId: "task-open", projectId: "project-2" },
       kind: "task",
       title: "Edit video",
@@ -43,7 +43,7 @@ describe("projectProjectsToCalendarEvents", () => {
       startDate: "2026-11-19",
     })
     expect(events[1]).toMatchObject({
-      id: "projects:task-done:task",
+      id: "projects:project-2:task:task-done",
       status: "completed",
       startDate: "2026-11-20",
     })
