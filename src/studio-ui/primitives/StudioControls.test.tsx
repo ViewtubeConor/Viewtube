@@ -1273,11 +1273,11 @@ describe("StudioSquareIconButtonGroup joined rail", () => {
     expect(html).toContain('data-vt-studio-icon-button-group="true"');
     expect(html).toContain('data-size="compact"');
     expect(html).toContain('data-vt-studio-icon-button="true"');
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(css).toContain(".vt-studio-square-icon-button-group");
-    expect(css).toContain("border-right: var(--vt-icon-group-stroke) solid #000 !important;");
-    expect(css).toContain("border-radius: 0 !important;");
-    expect(css).toContain("overflow: visible;");
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
+    expect(css).toContain(".vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] > [data-vt-icon-section][data-vt-studio-icon-button] {");
+    expect(css).toContain("border-right: var(--vt-studio-control-stroke) solid #000;");
+    expect(css).toContain("border-radius: 0;");
+    expect(css).not.toContain("!important");
   });
 });
 
@@ -1369,9 +1369,10 @@ describe("Studio Controls regression recovery contracts", () => {
 
   it("pins split rails to square inner dimensions and restores full-width intermodules", () => {
     const split = readFileSync("src/styles/studio-control-split.css", "utf8");
+    const section = readFileSync("src/styles/studio-split-icon-section.css", "utf8");
     expect(split).toContain('grid-template-columns: auto minmax(0, 1fr);');
-    expect(split).toContain('width: var(--vt-studio-control-height, 44px);');
-    expect(split).toContain('height: 100%;');
+    expect(section).toContain('width: var(--vt-studio-control-height);');
+    expect(section).toContain('height: 100%;');
     expect(split).not.toContain('--vt-studio-split-rail-size');
     expect(split).toContain('width: var(--vt-top-split-size, 44px);');
     expect(split).toContain('.vt-studio-inter-module');
@@ -1659,10 +1660,11 @@ describe("StudioSquareIconButtonGroup horizontal layout contract", () => {
         <StudioSquareIconButton icon={<span>B</span>} label="B" />
       </StudioSquareIconButtonGroup>,
     );
-    expect(html).toContain('style="display:inline-flex;flex-direction:row;flex-wrap:nowrap;');
-    expect(html.match(/flex:0 0 var\(--vt-icon-group-size, 44px\)/g)).toHaveLength(2);
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(css).toContain('div.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group="true"]');
+    // Geometry comes only from the single-source stylesheet, never inline styles.
+    expect(html).not.toContain('style="');
+    expect(html.match(/data-vt-icon-section="true"/g)).toHaveLength(2);
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
+    expect(css).toMatch(/\.vt-studio-square-icon-button-group\[data-vt-studio-icon-button-group\] \{[^}]*display: inline-flex;[^}]*flex-direction: row;[^}]*flex-wrap: nowrap;/s);
   });
 });
 
@@ -1746,8 +1748,10 @@ describe("Studio module visual regression contracts", () => {
       </StudioSquareIconButtonGroup>
     );
     expect(html).toContain('data-vt-studio-icon-button-group="true"');
-    expect(html).toContain('display:inline-flex');
-    expect(html).toContain('flex-direction:row');
-    expect(html).toContain('flex-wrap:nowrap');
+    expect(html.match(/data-vt-icon-section="true"/g)).toHaveLength(3);
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
+    expect(css).toContain("width: max-content;");
+    expect(css).toContain("flex-direction: row;");
+    expect(css).toContain("flex-wrap: nowrap;");
   });
 });

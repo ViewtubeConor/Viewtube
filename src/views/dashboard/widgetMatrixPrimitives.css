@@ -216,7 +216,6 @@
   padding: 0 0.6em;
   background: transparent;
   color: var(--vt-tone-ink, var(--widget-ink, #243247));
-  caret-color: var(--widget-color, #34cdea);
   font: inherit;
   font-weight: 700;
   outline: none;
@@ -1109,7 +1108,6 @@
 .widget-search-input.is-tone-secondary > input {
   background: var(--widget-color, #34cdea);
   color: #fff;
-  caret-color: #fff;
 }
 .widget-search-input.is-tone-secondary > input::placeholder {
   color: #fff;

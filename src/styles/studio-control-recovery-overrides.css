@@ -115,21 +115,10 @@ button[data-vt-studio-control="true"].vt-studio-44-choice.is-color-swap[aria-che
 .vt-studio-split-shell:is(.vt-studio-split-left-badge, .vt-studio-double-split-badge) > [data-vt-studio-split-rail] {
   position: relative !important;
   z-index: 2 !important;
-  display: grid !important;
-  place-items: center;
   visibility: visible !important;
   opacity: 1 !important;
-  width: var(--vt-studio-control-height, 44px) !important;
-  min-width: var(--vt-studio-control-height, 44px) !important;
-  max-width: var(--vt-studio-control-height, 44px) !important;
-  height: 100%;
-  align-self: stretch;
-  overflow: hidden;
 }
 .vt-studio-split-shell:is(.vt-studio-split-left-badge, .vt-studio-double-split-badge) > [data-vt-studio-split-rail] > svg {
-  display: block !important;
-  width: min(var(--vt-studio-control-icon-size, 38px), 100%);
-  height: min(var(--vt-studio-control-icon-size, 38px), 100%);
   opacity: 1 !important;
   visibility: visible !important;
 }

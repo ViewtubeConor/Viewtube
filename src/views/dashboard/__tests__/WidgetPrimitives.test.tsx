@@ -661,7 +661,8 @@ describe("reference-library interaction recovery contracts", () => {
 
   it("matches the Community Post resting and focus states across editable widget primitives", () => {
     expect(variantsCss).toContain("--widget-field-rest-stroke")
-    expect(variantsCss).toContain("caret-color:var(--widget-color,#34cdea)!important")
+    // Caret comes from the single global source (widget primary via --widget-color).
+    expect(variantsCss).not.toMatch(/caret-(color|shape)\s*:/)
     expect(variantsCss).toContain("border:2px solid var(--widget-field-rest-stroke)!important")
     expect(variantsCss).toContain("background:var(--widget-field-focus-fill)!important")
     expect(variantsCss).toContain("0 0 16px 2px var(--widget-field-focus-glow)")
@@ -670,7 +671,7 @@ describe("reference-library interaction recovery contracts", () => {
     expect(matrixCss).toContain("border-color: var(--widget-field-focus-border)")
     expect(matrixCss).toContain("background: var(--widget-field-focus-fill)")
     expect(matrixCss).toContain("0 0 16px 2px var(--widget-field-focus-glow)")
-    expect(matrixCss).toContain("caret-color: var(--widget-color, #34cdea)")
+    expect(matrixCss).not.toMatch(/caret-(color|shape)\s*:/)
 
     expect(widgetSystemCss).toContain("border: 2px solid var(--widget-field-rest-stroke")
     expect(widgetSystemCss).toContain("background: var(--widget-field-focus-fill")

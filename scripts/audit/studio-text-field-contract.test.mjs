@@ -21,8 +21,11 @@ test("Studio size metadata defines standard, compact, and the multiline textarea
 });
 
 test("Text fields use one primary-colored block caret and consistent filler typography", () => {
-  assert.equal((css.match(/caret-shape:\s*block/g) || []).length, 1);
-  assert.match(fields, /caret-color:\s*var\(--vt-field-primary\)/);
+  // One caret source for every editable field: src/styles/studio-text-caret.css.
+  const caret = readFileSync(new URL("../../src/styles/studio-text-caret.css", import.meta.url), "utf8");
+  assert.equal((caret.match(/caret-shape:\s*block/g) || []).length, 1);
+  assert.match(caret, /--vt-text-caret-color:\s*var\(--vt-field-primary/);
+  assert.doesNotMatch(css + fields, /caret-(color|shape)\s*:/);
   assert.match(fields, /font-weight: 1000/);
   assert.match(fields, /data-size="standard"[^]*?font-size: 38px/);
   assert.match(fields, /data-size="compact"[^]*?font-size: 24px/);

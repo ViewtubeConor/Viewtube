@@ -1,7 +1,7 @@
 import React from "react"
 import type { StudioControlSize } from "../tokens"
 import "../../styles/studio-control-entry.css"
-import { StudioSpectrumTag } from "./StudioControls"
+import { StudioSpectrumTag, StudioSplitIconSection } from "./StudioControls"
 
 export interface StudioResourceSplitButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
@@ -44,9 +44,7 @@ export const StudioResourceSplitButton = React.forwardRef<HTMLButtonElement, Stu
       className={["vt-studio-resource-split-button", className].filter(Boolean).join(" ")}
     >
       <span data-vt-studio-button-face>
-        <span data-vt-studio-split-rail data-rail="start" aria-hidden="true">
-          {icon}
-        </span>
+        <StudioSplitIconSection side="start">{icon}</StudioSplitIconSection>
         <span data-vt-studio-split-label>
           <span className="vt-studio-resource-split-button__copy">
             <span className="vt-studio-resource-split-button__category">{category}</span>

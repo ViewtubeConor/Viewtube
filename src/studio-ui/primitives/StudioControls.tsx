@@ -1473,6 +1473,21 @@ export interface StudioSplitShellProps {
   rightRailContent?: React.ReactNode
   shellProps?: React.HTMLAttributes<HTMLSpanElement> & StudioDataAttributeProps
 }
+/**
+ * Single source for every split icon section (left, right and double rails of
+ * buttons, badges, play-pause, dropdown shells and text inputs). Geometry,
+ * icon size, stroke and centring come only from
+ * src/styles/studio-split-icon-section.css; never size rail icons elsewhere.
+ */
+export interface StudioSplitIconSectionProps extends React.HTMLAttributes<HTMLSpanElement> {
+  side: "start" | "end"
+  children?: React.ReactNode
+  [dataAttribute: `data-${string}`]: unknown
+}
+export const StudioSplitIconSection: React.FC<StudioSplitIconSectionProps> = ({ side, children, ...props }) => (
+  <span aria-hidden="true" {...props} data-vt-studio-split-rail data-vt-split-icon-section data-rail={side}>{children}</span>
+)
+
 export const StudioSplitShell: React.FC<StudioSplitShellProps> = ({
   layout, sizeVariant = "standard", iconLeft, iconRight, children,
   faceOnly = false, fieldSlot = false, className, labelClassName, railClassName, railProps,
@@ -1481,11 +1496,11 @@ export const StudioSplitShell: React.FC<StudioSplitShellProps> = ({
 }) => {
   const content = (
     <>
-      {layout !== "right" && <span {...railProps} {...leftRailProps} aria-hidden={leftRailContent !== undefined ? undefined : "true"} data-vt-studio-split-rail data-rail="start" className={[railClassName, leftRailClassName].filter(Boolean).join(" ")}>{leftRailContent ?? iconLeft}</span>}
+      {layout !== "right" && <StudioSplitIconSection side="start" {...railProps} {...leftRailProps} aria-hidden={leftRailContent !== undefined ? undefined : "true"} className={[railClassName, leftRailClassName].filter(Boolean).join(" ") || undefined}>{leftRailContent ?? iconLeft}</StudioSplitIconSection>}
       {fieldSlot
         ? <span data-vt-studio-split-field>{children}</span>
         : <span data-vt-studio-split-label className={labelClassName}>{children}</span>}
-      {layout !== "left" && <span {...railProps} {...rightRailProps} aria-hidden={rightRailContent !== undefined ? undefined : "true"} data-vt-studio-split-rail data-rail="end" className={[railClassName, rightRailClassName].filter(Boolean).join(" ")}>{rightRailContent ?? iconRight}</span>}
+      {layout !== "left" && <StudioSplitIconSection side="end" {...railProps} {...rightRailProps} aria-hidden={rightRailContent !== undefined ? undefined : "true"} className={[railClassName, rightRailClassName].filter(Boolean).join(" ") || undefined}>{rightRailContent ?? iconRight}</StudioSplitIconSection>}
     </>
   )
   if (faceOnly) return <span data-vt-studio-split-face="true" data-vt-studio-split={layout} data-size={sizeVariant} className="vt-studio-split-face">{content}</span>
@@ -1520,9 +1535,9 @@ export const StudioDoubleSplitButton = React.forwardRef<HTMLButtonElement, Studi
       data-vt-studio-split="double" data-icon-size-variant={iconSizeVariant}
       data-vt-library-component="StudioDoubleSplitButton" {...props}>
       <span data-vt-studio-split-face="true" data-vt-studio-split="double" data-size={sizeVariant} className="vt-studio-split-face">
-        <span data-vt-studio-split-rail data-rail="start" aria-hidden="true">{leftIcon}</span>
+        <StudioSplitIconSection side="start">{leftIcon}</StudioSplitIconSection>
         <span data-vt-studio-split-label>{children}</span>
-        <span data-vt-studio-split-rail data-rail="end" aria-hidden="true">{rightIcon}</span>
+        <StudioSplitIconSection side="end">{rightIcon}</StudioSplitIconSection>
       </span>
     </StudioButton>
   ),
@@ -1543,7 +1558,7 @@ export const StudioSplitRightButton = React.forwardRef<HTMLButtonElement, Studio
       data-vt-library-component="StudioSplitRightButton" {...props}>
       <span data-vt-studio-split-face="true" data-vt-studio-split="right" data-size={sizeVariant} className="vt-studio-split-face">
         <span data-vt-studio-split-label>{children}</span>
-        <span data-vt-studio-split-rail data-rail="end" aria-hidden="true">{icon}</span>
+        <StudioSplitIconSection side="end">{icon}</StudioSplitIconSection>
       </span>
     </StudioButton>
   ),
@@ -1587,16 +1602,8 @@ export const StudioSquareIconButtonGroup = React.forwardRef<HTMLDivElement, Stud
     )
     const items = suppliedItems.length ? suppliedItems.map((item, index) => {
       if (!React.isValidElement(item)) return item
-      return React.cloneElement(item as React.ReactElement<StudioSquareIconButtonProps>, {
-        style: {
-          ...(item.props as StudioSquareIconButtonProps).style,
-          flex: "0 0 var(--vt-icon-group-size, 44px)",
-          width: "var(--vt-icon-group-size, 44px)",
-          minWidth: "var(--vt-icon-group-size, 44px)",
-          maxWidth: "var(--vt-icon-group-size, 44px)",
-          height: "100%",
-          margin: 0,
-        },
+      return React.cloneElement(item as React.ReactElement<StudioSquareIconButtonProps & { "data-vt-icon-section"?: string }>, {
+        "data-vt-icon-section": "true",
         variant: "v3",
         selected: selectedDefaultIndex === index,
         onSelectedChange: selected => { if (selected) setSelectedDefaultIndex(index) },
@@ -1617,14 +1624,7 @@ export const StudioSquareIconButtonGroup = React.forwardRef<HTMLDivElement, Stud
         selected={selectedDefaultIndex === index}
         onSelectedChange={selected => { if (selected) setSelectedDefaultIndex(index) }}
         sizeVariant={sizeVariant}
-        style={{
-          flex: "0 0 var(--vt-icon-group-size, 44px)",
-          width: "var(--vt-icon-group-size, 44px)",
-          minWidth: "var(--vt-icon-group-size, 44px)",
-          maxWidth: "var(--vt-icon-group-size, 44px)",
-          height: "100%",
-          margin: 0,
-        }}
+        data-vt-icon-section="true"
       />
     ))
 
@@ -1638,14 +1638,6 @@ export const StudioSquareIconButtonGroup = React.forwardRef<HTMLDivElement, Stud
         data-vt-studio-icon-button-group="true"
         data-size={sizeVariant}
         className={studioClasses("vt-studio-square-icon-button-group", className)}
-        style={{
-          display: "inline-flex",
-          flexDirection: "row",
-          flexWrap: "nowrap",
-          alignItems: "stretch",
-          width: "max-content",
-          maxWidth: "100%",
-        }}
       >
         {items}
       </div>
@@ -2597,8 +2589,8 @@ export const StudioSideTextCounterIcon = React.forwardRef<HTMLInputElement, Stud
   const interactionFocus = useStudioInteractionFocus();
   const textValue = value == null ? "" : String(value);
   const iconContent = onIconClick
-    ? <button type="button" className="vt-studio-side-text-input__icon-button" data-vt-studio-side-text-counter-icon aria-label={iconLabel} disabled={disabled} onClick={() => { onIconClick(); interactionFocus.pulse(); }}>{icon}</button>
-    : <span className="vt-studio-side-text-input__icon" data-vt-studio-side-text-counter-icon aria-hidden="true">{icon}</span>;
+    ? <button type="button" className="vt-studio-side-text-input__icon-button" data-vt-studio-side-text-counter-icon data-vt-split-icon aria-label={iconLabel} disabled={disabled} onClick={() => { onIconClick(); interactionFocus.pulse(); }}>{icon}</button>
+    : <span className="vt-studio-side-text-input__icon" data-vt-studio-side-text-counter-icon data-vt-split-icon aria-hidden="true">{icon}</span>;
 
   return (
     <StudioSplitShell
@@ -2677,6 +2669,7 @@ const renderSplitTextRailIcon = (
         type="button"
         className="vt-studio-side-text-input__icon-button"
         data-vt-studio-split-text-rail-icon
+        data-vt-split-icon
         aria-label={label}
         disabled={disabled}
         onClick={() => { onClick(); pulse() }}
@@ -2686,7 +2679,7 @@ const renderSplitTextRailIcon = (
     )
   }
   return (
-    <span className="vt-studio-side-text-input__icon" data-vt-studio-split-text-rail-icon aria-hidden="true">
+    <span className="vt-studio-side-text-input__icon" data-vt-studio-split-text-rail-icon data-vt-split-icon aria-hidden="true">
       {icon}
     </span>
   )

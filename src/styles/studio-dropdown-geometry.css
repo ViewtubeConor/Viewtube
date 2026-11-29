@@ -13,7 +13,7 @@ html body .vt-studio-dropdown.is-split-left button[data-vt-studio-control="true"
   grid-template-columns: var(--vt-dropdown-segment-track) minmax(0, 1fr) var(--vt-dropdown-segment-track);
 }
 html body .vt-studio-dropdown button[data-dropdown-trigger="true"] [data-vt-studio-split-face] { display: contents; }
-html body .vt-studio-dropdown button[data-dropdown-trigger="true"] :is(.vt-studio-dropdown-split-rail, .vt-studio-dropdown-chevron) {
+html body .vt-studio-dropdown button[data-dropdown-trigger="true"] .vt-studio-dropdown-chevron {
   box-sizing: border-box; width: var(--vt-dropdown-segment-track);
   min-width: 0; max-width: var(--vt-dropdown-segment-track);
   height: var(--vt-dropdown-inner-height); min-height: 0;

@@ -16,7 +16,9 @@ test("counter shells use square size-tier rails and a 2:1 value face", () => {
   assert.match(styles, /\.vt-studio-counter__value,[\s\S]*?aspect-ratio:\s*2\s*\/\s*1/)
   assert.match(generated, /--vt-studio-counter-value-area-aspect-ratio:\s*2\s*\/\s*1/)
   assert.match(tokens, /valueAreaAspectRatio:\s*2/)
-  assert.match(split, /\[data-vt-studio-control="true"\] \[data-vt-studio-split-rail\][\s\S]*?width: var\(--vt-studio-control-height,\s*44px\)/)
+  // Rail section width comes from the single split icon section source.
+  const section = readFileSync("src/styles/studio-split-icon-section.css", "utf8")
+  assert.match(section, /\[data-vt-studio-split-rail\],\s*\.vt-studio-dropdown-split-rail\s*\{[^}]*width: var\(--vt-studio-control-height\)/s)
   assert.doesNotMatch(recovery, /vt-studio-counter.*width|vt-studio-side-counter.*width/)
 })
 

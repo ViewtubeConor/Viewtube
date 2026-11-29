@@ -34,7 +34,6 @@ html body .vt-studio-split-text-input input.vt-studio-text-input:is(:focus, :foc
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;
   -webkit-text-stroke-color: #000 !important;
-  caret-color: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) !important;
 }
 
 html body input.vt-studio-text-input:is(:focus, :focus-visible),
@@ -206,19 +205,7 @@ input[type="radio"][data-vt-studio-control="true"],
 }
 
 /* ── Split-left dropdown rail icons — match global icon size for the tier ─── */
-.vt-studio-split-left-dropdown [data-vt-studio-split-rail],
-.vt-studio-split-left-dropdown .vt-studio-split-rail,
-[data-vt-studio-control-kind="split-left-dropdown"] [data-vt-studio-split-rail],
-.vt-studio-split-left-dropdown__rail {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
 
-.vt-studio-split-left-dropdown [data-vt-studio-split-rail] svg,
-.vt-studio-split-left-dropdown .vt-studio-split-rail svg,
-[data-vt-studio-control-kind="split-left-dropdown"] [data-vt-studio-split-rail] svg,
-.vt-studio-split-left-dropdown__rail svg,
 .vt-studio-split-left-dropdown [data-vt-studio-split-rail] > *,
 .vt-studio-split-left-dropdown__rail > * {
   width: var(--vt-studio-control-icon-size, 22px) !important;
@@ -227,17 +214,7 @@ input[type="radio"][data-vt-studio-control="true"],
   min-height: var(--vt-studio-control-icon-size, 22px) !important;
 }
 
-[data-size="compact"].vt-studio-split-left-dropdown [data-vt-studio-split-rail] svg,
-[data-size="compact"] .vt-studio-split-left-dropdown__rail svg,
-.vt-studio-split-left-dropdown[data-size="compact"] [data-vt-studio-split-rail] svg {
-  width: 16px !important;
-  height: 16px !important;
-  min-width: 16px !important;
-  min-height: 16px !important;
-}
-
 /* Menu option rail icons also scale up */
-.vt-studio-split-left-dropdown [role="option"] [data-vt-studio-split-rail] svg,
 .vt-studio-split-left-dropdown [role="listbox"] svg {
   width: var(--vt-studio-control-icon-size, 22px) !important;
   height: var(--vt-studio-control-icon-size, 22px) !important;

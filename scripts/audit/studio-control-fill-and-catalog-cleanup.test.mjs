@@ -20,7 +20,9 @@ test("double split slider readout has reduced horizontal padding and supports co
 })
 
 test("dropdown split rail stays square and simple trailing chevrons have no divider", () => {
-  assert.match(styles, /\.vt-studio-dropdown\.is-split-left \.vt-studio-dropdown-split-rail\[data-rail="start"\]\s*\{[^}]*aspect-ratio:\s*1\s*\/\s*1/s)
+  // Dropdown split rails are split icon sections: one control-height wide, full inner height.
+  const section = readFileSync("src/styles/studio-split-icon-section.css", "utf8")
+  assert.match(section, /\.vt-studio-dropdown-split-rail\s*\{[^}]*width: var\(--vt-studio-control-height\);[^}]*height: 100%;/s)
   assert.match(styles, /\.vt-studio-dropdown:not\(\.is-split-left\) \.vt-studio-dropdown-chevron\.is-trailing\s*\{[^}]*border-left:\s*0/s)
   assert.match(styles, /\.vt-studio-dropdown-menu\s*\{[^}]*border-top-left-radius:/s)
 })

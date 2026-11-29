@@ -228,12 +228,12 @@
 .vt-subtoolbox-icon-button:hover:not(:disabled){filter:brightness(.97)}
 .vt-subtoolbox-icon-button:active:not(:disabled){box-shadow:none;transition-duration:var(--vt-subtoolbox-motion-press,80ms)}
 
-.vt-subtoolbox-input.has-component-level{
+.vt-subtoolbox-input.has-component-level {
   --field-accent:var(--pair-a,#36e0f6);--field-glow:var(--pair-b,#ff7f6b);
   box-sizing:border-box!important;width:100%!important;height:var(--vt-component-height)!important;
   min-height:var(--vt-component-height)!important;border:var(--vt-component-stroke) solid #000!important;
   border-radius:var(--vt-component-radius)!important;outline:0!important;padding:0 12px!important;
-  color:#000!important;caret-color:var(--field-accent)!important;
+  color:#000!important;
   background:color-mix(in srgb,var(--field-accent) 50%,white)!important;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--field-accent)!important;
   font:1000 var(--vt-component-font-size)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui))!important;
@@ -413,8 +413,8 @@
   background:var(--pair-a,#36e0f6);border-right:var(--vt-component-stroke) solid #000;
 }
 .vt-subtoolbox-split-field-rail svg{width:52%;height:52%;stroke-width:3.4}
-.vt-subtoolbox-split-field input{
-  min-width:0;border:0;outline:0;padding:0 10px;color:#000;caret-color:var(--pair-b,#ff7f6b);
+.vt-subtoolbox-split-field input {
+  min-width:0;border:0;outline:0;padding:0 10px;color:#000;
   background:color-mix(in srgb,var(--pair-b,#ff7f6b) 50%,white);
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-b,#ff7f6b);
   font:inherit;text-transform:uppercase;
@@ -537,12 +537,12 @@
   background:color-mix(in srgb,var(--pair-b,#ff7f6b) 20%,white)
 }
 .vt-subtoolbox-tag-editor-tags{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.vt-subtoolbox-tag-editor>input{
+.vt-subtoolbox-tag-editor>input {
   min-width:6ch;flex:1 1 90px;height:calc(var(--vt-component-height)*.68);
   border:var(--vt-component-stroke) solid #000;border-radius:calc(var(--vt-component-radius)*.65);
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 50%,white);
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-a,#36e0f6);
-  padding:0 8px;outline:0;caret-color:var(--pair-a,#36e0f6);
+  padding:0 8px;outline:0;
   font:1000 calc(var(--vt-component-font-size)*.78)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui));
   text-transform:uppercase
 }
@@ -1358,10 +1358,10 @@
   grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--vt-component-height)*.62);
   gap:6px;align-items:center;margin-top:calc(var(--vt-component-height)*.08)
 }
-.vt-subtoolbox-tag-editor-entry>input{
+.vt-subtoolbox-tag-editor-entry>input {
   min-width:0;height:calc(var(--vt-component-height)*.62);padding:0 9px;
   border:var(--vt-component-stroke) solid #000;border-radius:calc(var(--vt-component-radius)*.64);
-  outline:0;background:transparent;color:#000;caret-color:var(--pair-a,#36e0f6);
+  outline:0;background:transparent;color:#000;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-a,#36e0f6);
   font:1000 calc(var(--vt-component-font-size)*.68)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui));text-transform:uppercase
 }
@@ -1446,12 +1446,11 @@
 
 /* Split Search + Input Action editable areas inherit the exact same default
    and focus treatment as component-level Text Input / Textarea. */
-.vt-subtoolbox-split-field input{
+.vt-subtoolbox-split-field input {
   --field-accent:var(--pair-a,#36e0f6);
   --field-glow:var(--pair-b,#ff7f6b);
   background:color-mix(in srgb,var(--field-accent) 50%,white)!important;
   color:#000!important;
-  caret-color:var(--field-accent)!important;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--field-accent)!important;
   transition:background 180ms ease-out,box-shadow 180ms ease-out!important;
 }
@@ -1558,11 +1557,10 @@
 
 /* Split Search and Input Action use the same field treatment as the canonical
    component-level Text Input/Textarea. */
-.vt-subtoolbox-split-field input{
+.vt-subtoolbox-split-field input {
   box-sizing:border-box!important;
   background:transparent!important;
   color:#000!important;
-  caret-color:var(--pair-a,#36e0f6)!important;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-a,#36e0f6)!important;
   font:1000 var(--vt-component-font-size)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui))!important;
   letter-spacing:-.055em!important;
@@ -1721,7 +1719,7 @@
 .vt-subtoolbox-split-field .vt-subtoolbox-split-field-rail{
   background:var(--field-glow);
 }
-.vt-subtoolbox-split-field input{
+.vt-subtoolbox-split-field input {
   box-sizing:border-box!important;
   width:100%!important;
   height:100%!important;
@@ -1730,7 +1728,6 @@
   outline:0!important;
   background:color-mix(in srgb,var(--field-accent) 50%,white)!important;
   color:#000!important;
-  caret-color:var(--field-accent)!important;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--field-accent)!important;
   font:1000 var(--vt-component-font-size)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui))!important;
   letter-spacing:-.055em!important;
@@ -1887,7 +1884,7 @@
 }
 .vt-subtoolbox-tag-editor>.submit,
 .vt-subtoolbox-tag-editor .submit{background:var(--pair-b,#ff7f6b)!important}
-.vt-subtoolbox-tag-editor>input{
+.vt-subtoolbox-tag-editor>input {
   min-width:6ch!important;
   flex:1 1 90px!important;
   height:calc(var(--vt-component-height)*.68)!important;
@@ -1897,7 +1894,6 @@
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-a,#36e0f6)!important;
   padding:0 8px!important;
   outline:0!important;
-  caret-color:var(--pair-a,#36e0f6)!important;
   font:1000 calc(var(--vt-component-font-size)*.78)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui))!important;
   text-transform:uppercase!important;
 }
@@ -1919,9 +1915,8 @@
 .vt-subtoolbox-split-field .vt-subtoolbox-split-field-action{
   background:var(--field-rail)!important;
 }
-.vt-subtoolbox-split-field input{
+.vt-subtoolbox-split-field input {
   background:color-mix(in srgb,var(--field-body) 50%,white)!important;
-  caret-color:var(--field-body)!important;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--field-body)!important;
 }
 .vt-subtoolbox-split-field input:focus{
@@ -2325,10 +2320,10 @@
   grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--vt-component-height)*.62);
   gap:6px;align-items:center;margin-top:calc(var(--vt-component-height)*.08)
 }
-.vt-subtoolbox-tag-editor-entry>input{
+.vt-subtoolbox-tag-editor-entry>input {
   min-width:0;height:calc(var(--vt-component-height)*.62);padding:0 9px;
   border:var(--vt-component-stroke) solid #000;border-radius:calc(var(--vt-component-radius)*.64);
-  outline:0;background:transparent;color:#000;caret-color:var(--pair-a,#36e0f6);
+  outline:0;background:transparent;color:#000;
   box-shadow:inset 0 0 0 var(--vt-component-stroke) var(--pair-a,#36e0f6);
   font:1000 calc(var(--vt-component-font-size)*.68)/1 var(--vt-studio-toolbox-font,var(--font-sans,ui-sans-serif,system-ui));text-transform:uppercase
 }
@@ -2619,20 +2614,18 @@
    Focus = white body + retained pair-A inset + blurred pair-B outer glow.
    Geometry remains owned by the control level when one is supplied.
    ========================================================================== */
-.vt-subtoolbox-input{
+.vt-subtoolbox-input {
   --field-accent:var(--pair-a,var(--vt-subtoolbox-fill,#36e0f6));
   --field-glow:var(--pair-b,var(--vt-subtoolbox-pair-b,#ff7f6b));
   --field-stroke:var(--vt-component-stroke,var(--vt-subtoolbox-inner-stroke,3px));
   --field-height:var(--vt-component-height,var(--vt-subtoolbox-control-standard,48px));
   background:color-mix(in srgb,var(--field-accent) 50%,white)!important;
-  caret-color:var(--field-accent)!important;
   box-shadow:inset 0 0 0 var(--field-stroke) var(--field-accent)!important;
   outline:0!important;
 }
 .vt-subtoolbox-input:focus,
-.vt-subtoolbox-input:focus-visible{
+.vt-subtoolbox-input:focus-visible {
   background:#fff!important;
-  caret-color:var(--field-accent)!important;
   outline:0!important;
   box-shadow:
     inset 0 0 0 var(--field-stroke) var(--field-accent),
@@ -3776,20 +3769,19 @@
 
 /* Primitive 20 · Simple Text Input — canonical ViewTube pair-color state contract.
    Geometry follows shared L0/L1/L2 component-level DNA; this variant is opt-in. */
-.vt-subtoolbox-input.is-simple-text{
+.vt-subtoolbox-input.is-simple-text {
   box-sizing:border-box;width:100%;height:var(--vt-component-height,44px);min-height:var(--vt-component-height,44px);
   padding:0 12px;border:var(--vt-component-stroke,3px) solid var(--pair-a,#36e0f6);border-radius:var(--vt-component-radius,8px);
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 10%,transparent);color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);cursor:text;
   font-family:var(--vt-studio-toolbox-font,var(--font-sans,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif));
   font-size:var(--vt-component-font-size,32px);font-weight:1000;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;
-  outline:0;box-shadow:none;caret-color:var(--pair-a,#36e0f6);caret-shape:block;
+  outline:0;box-shadow:none;
   transition:background-color 180ms ease-out,outline-color 180ms ease-out,color 180ms ease-out;
 }
 .vt-subtoolbox-input.is-simple-text::placeholder{color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);opacity:.72}
-.vt-subtoolbox-input.is-simple-text:focus,.vt-subtoolbox-input.is-simple-text:focus-visible{
+.vt-subtoolbox-input.is-simple-text:focus, .vt-subtoolbox-input.is-simple-text:focus-visible {
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 20%,white);color:#000;-webkit-text-stroke:1px var(--pair-a,#36e0f6);
   outline:var(--vt-component-stroke,3px) solid var(--pair-b,#ff7f6b);outline-offset:0;box-shadow:none;
-  caret-color:var(--pair-b,#ff7f6b);caret-shape:block;
 }
 .vt-subtoolbox-input.is-simple-text:disabled,.vt-subtoolbox-input.is-simple-text[readonly]{cursor:not-allowed;opacity:.55}
 .vt-subtoolbox-input.is-simple-text:focus-visible{outline-offset:2px}
@@ -3797,7 +3789,7 @@
 
 /* Canonical plain-text primitives 20 / 21 — independent input and writing-area families.
    Color 1 is the border's inline stroke/fill; color 2 is the focus outline/glow. */
-.vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input{
+.vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input {
   --vt-input-height:44px;
   --vt-input-font-size:29.333px;
   box-sizing:border-box;width:100%;height:var(--vt-input-height);min-height:var(--vt-input-height);
@@ -3805,7 +3797,6 @@
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 15%,transparent);
   box-shadow:inset 0 0 0 3px var(--pair-a,#36e0f6);
   color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);
-  caret-color:var(--pair-a,#36e0f6);
   font-family:var(--vt-studio-toolbox-font,var(--font-sans,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif));
   font-size:var(--vt-input-font-size);font-weight:1000;line-height:1;letter-spacing:-.035em;text-transform:uppercase;
   outline:0;outline-offset:0;
@@ -3815,12 +3806,11 @@
   color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);opacity:.72;
 }
 .vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input:focus,
-.vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input:focus-visible{
+.vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input:focus-visible {
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 15%,transparent);
   color:#000;-webkit-text-stroke:1px var(--pair-a,#36e0f6);
   outline:1.5px solid var(--pair-b,#ff7f6b);outline-offset:2px;
   box-shadow:inset 0 0 0 3px var(--pair-a,#36e0f6),0 0 0 4px color-mix(in srgb,var(--pair-b,#ff7f6b) 24%,transparent),0 0 9px 3px color-mix(in srgb,var(--pair-b,#ff7f6b) 36%,transparent);
-  caret-color:var(--pair-b,#ff7f6b);
 }
 .vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input.is-input-28{
   --vt-input-height:28px;--vt-input-font-size:18.667px;
@@ -3832,7 +3822,7 @@
   outline-width:1px;outline-offset:1px;
   box-shadow:inset 0 0 0 2px var(--pair-a,#36e0f6),0 0 0 3px color-mix(in srgb,var(--pair-b,#ff7f6b) 24%,transparent),0 0 6px 2px color-mix(in srgb,var(--pair-b,#ff7f6b) 36%,transparent);
 }
-.vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea{
+.vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea {
   box-sizing:border-box;width:100%;height:92px!important;min-height:92px!important;max-height:92px;
   padding:9px 10px;resize:vertical;
   border:3px solid #000;border-radius:7px;
@@ -3841,17 +3831,16 @@
   color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);
   font-family:var(--vt-studio-toolbox-font,var(--font-sans,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif));
   font-size:18.667px!important;font-weight:1000!important;line-height:1.2;letter-spacing:-.025em;text-transform:none;
-  outline:0;outline-offset:0;caret-color:var(--pair-a,#36e0f6);
+  outline:0;outline-offset:0;
   transition:background-color 180ms ease-out,outline-color 180ms ease-out,box-shadow 180ms ease-out;
 }
 .vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea::placeholder{color:var(--pair-a,#36e0f6);-webkit-text-stroke:1px var(--pair-a,#36e0f6);opacity:.72}
 .vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea:focus,
-.vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea:focus-visible{
+.vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea:focus-visible {
   background:color-mix(in srgb,var(--pair-a,#36e0f6) 15%,transparent);
   color:#000;-webkit-text-stroke:1px var(--pair-a,#36e0f6);
   outline:1.5px solid var(--pair-b,#ff7f6b);outline-offset:2px;
   box-shadow:inset 0 0 0 3px var(--pair-a,#36e0f6),0 0 0 4px color-mix(in srgb,var(--pair-b,#ff7f6b) 24%,transparent),0 0 9px 3px color-mix(in srgb,var(--pair-b,#ff7f6b) 36%,transparent);
-  caret-color:var(--pair-b,#ff7f6b);
 }
 @media(prefers-reduced-motion:reduce){
   .vt-subtoolbox-input.is-simple-text.vt-confirmed-simple-input,.vt-subtoolbox-input.vt-subtoolbox-textarea.vt-confirmed-simple-textarea{transition:none}

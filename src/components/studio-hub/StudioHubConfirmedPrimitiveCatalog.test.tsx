@@ -1322,8 +1322,9 @@ describe("Studio field, module, and resource primitive defaults", () => {
 describe("Studio icon and expanded split-module geometry regressions", () => {
   it("keeps the square icon button group horizontal and circle icon faces visibly bordered", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(css).toContain('div.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group="true"]');
-    expect(css).toContain("flex-direction: row;");
+    const section = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
+    expect(section).toContain('.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] {');
+    expect(section).toContain("flex-direction: row;");
     expect(css).toContain("button.vt-studio-circle-icon-button > [data-vt-studio-button-face]");
     expect(css).toContain("border: var(--vt-studio-control-stroke, 3px) solid #000;");
     expect(css).toContain("border-radius: 50%;");

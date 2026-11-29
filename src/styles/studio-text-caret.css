@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Text caret — SINGLE SOURCE OF TRUTH
+   --------------------------------------------------------------------------
+   Every text input, textarea, text counter, search field, tag editor and
+   contenteditable surface in the app uses one caret: a wide block caret the
+   width of one character, drawn in the field's primary colour.
+
+   Primary colour resolution (first defined wins):
+     --vt-field-primary   Studio controls (pair A / control accent)
+     --widget-color       dashboard widgets
+     --pair-a             theme primary
+   Do not declare caret-color or caret-shape anywhere else; the guard test
+   scripts/audit/split-icon-single-source.test.mjs enforces this.
+   Browsers without caret-shape (Firefox) keep a primary-coloured bar caret.
+   ========================================================================== */
+:is(
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"], [type="image"], [type="hidden"]),
+  textarea,
+  [contenteditable]:not([contenteditable="false"])
+) {
+  --vt-text-caret-color: var(--vt-field-primary, var(--widget-color, var(--pair-a, #36e0f6)));
+  caret-color: var(--vt-text-caret-color);
+  caret-shape: block;
+}

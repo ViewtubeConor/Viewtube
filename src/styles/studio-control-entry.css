@@ -27,3 +27,8 @@
    circle buttons, bar-toggle track isolation, unified fixed-label, etc.).
    MUST remain last so it wins over recovery / distill sheets. */
 @import "./studio-control-corrections-10-31.css";
+
+/* Single sources for split icon sections and the text caret. Imported after
+   every other studio sheet; no other sheet sizes split icons or carets. */
+@import "./studio-split-icon-section.css";
+@import "./studio-text-caret.css";

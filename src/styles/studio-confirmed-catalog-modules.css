@@ -225,7 +225,7 @@
   width: 100%;
   min-width: 0;
 }
-.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :not(span) {
+.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :not(span):not(.vt-studio-square-icon-button-group) {
   width: 100%;
   min-width: 0;
   max-width: none;
@@ -494,25 +494,11 @@
   max-width: 100%;
 }
 
-.vt-confirmed-catalog .vt-studio-square-icon-button-group {
-  width: max-content !important;
-  display: inline-grid !important;
-}
-
 .vt-confirmed-catalog [data-vt-studio-circle-icon-button="true"] {
   width: var(--vt-studio-control-height) !important;
   height: var(--vt-studio-control-height) !important;
   border-radius: 999px !important;
   aspect-ratio: 1 / 1 !important;
-}
-
-.vt-confirmed-catalog [data-vt-studio-icon-button="true"],
-.vt-confirmed-catalog .vt-studio-square-icon-button {
-  width: var(--vt-studio-control-height) !important;
-  height: var(--vt-studio-control-height) !important;
-  max-width: var(--vt-studio-control-height) !important;
-  aspect-ratio: 1 / 1 !important;
-  border-radius: var(--vt-studio-control-radius) !important;
 }
 
 /* Nested specimen grids inside confirmed library must not multi-column compact */

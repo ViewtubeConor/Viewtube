@@ -15,6 +15,9 @@
    legacy performance overrides so this layer remains the visual authority. */
 @import "./styles/subtoolbox-system.css";
 
+/* Global text caret: one wide primary-colour block caret for every editable field. */
+@import "./styles/studio-text-caret.css";
+
 /* Canonical Data Visual canvas geometry. Loaded last of the visual layers so
    the viewport boundary is the final authority on canvas geometry for migrated
    Data Visual modules; unmigrated modules keep their legacy rules. */
@@ -238,7 +241,6 @@ select:not(.dashboard-barrier select):not([data-vt-studio-control="true"]) {
     border-color 0.15s ease,
     box-shadow 0.25s ease,
     background-color 0.25s ease;
-  caret-color: var(--widget-color, #000);
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.dashboard-barrier input):not([data-vt-studio-control="true"]):focus,

@@ -31,7 +31,6 @@ textarea[data-vt-studio-control="true"]:focus-visible,
   background: var(--vt-field-fill-rest, color-mix(in srgb, white 50%, var(--vt-field-primary) 50%));
   color: var(--vt-field-primary);
   -webkit-text-fill-color: var(--vt-field-primary);
-  caret-color: var(--vt-field-primary);
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: var(--vt-studio-control-font-weight, 1000);
   text-transform: var(--vt-studio-control-text-transform, uppercase);
@@ -189,7 +188,6 @@ html body [data-vt-studio-control="true"] textarea:is(:focus, :focus-visible) {
   -webkit-text-stroke-color: var(--vt-field-text-stroke-focus, #000);
   outline: var(--vt-field-focus-outline, calc(var(--vt-studio-control-stroke, 3px) * .65) solid var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)));
   outline-offset: 0;
-  caret-color: var(--vt-field-caret-focus, var(--vt-field-primary, var(--pair-a, #36e0f6)));
 }
 /* Text boxes keep a black outer perimeter plus a visible primary inset ring. */
 html body .vt-studio-text-box[data-vt-studio-control="true"],
@@ -337,21 +335,9 @@ html body .vt-studio-split-text-input .vt-studio-side-text-counter__input[data-v
 }
 html body .vt-studio-split-text-input .vt-studio-side-text-input__icon-button,
 html body .vt-studio-split-text-input .vt-studio-side-text-input__icon {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
   border: 0;
   background: transparent;
   color: #000;
-}
-html body .vt-studio-split-text-input .vt-studio-side-text-input__icon-button svg,
-html body .vt-studio-split-text-input .vt-studio-side-text-input__icon svg {
-  width: var(--vt-studio-control-icon-size);
-  height: var(--vt-studio-control-icon-size);
-  display: block;
 }
 
 html body .vt-studio-split-text-input input.vt-studio-side-text-counter__input:is(:focus, :focus-visible),

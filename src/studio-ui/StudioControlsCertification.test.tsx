@@ -71,7 +71,9 @@ describe("Studio Hub canonical controls", () => {
 
   it("defines one canonical field and split-left geometry contract", () => {
     const css = readStudioControlCss()
-    expect(css).toContain("caret-shape: block")
+    const caret = readFileSync(resolve(process.cwd(), "src/styles/studio-text-caret.css"), "utf8")
+    expect(caret).toContain("caret-shape: block")
+    expect(css).not.toMatch(/caret-(color|shape)\s*:/)
     expect(css).toContain("border-right:var(--vt-studio-control-stroke) solid #000")
     expect(css).not.toContain("--vt-studio-control-hover-offset:.75px")
     expect(css).toContain("--vt-studio-control-icon-size:24px")

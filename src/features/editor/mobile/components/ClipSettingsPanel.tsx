@@ -56,7 +56,7 @@ const sectionLabel:React.CSSProperties={
 const valueInput:React.CSSProperties={
   boxSizing:'border-box',border:`2px solid ${INK}`,margin:0,padding:'2px 6px',
   fontWeight:800,fontSize:9,color:'inherit',background:'#fff',borderRadius:6,textAlign:'center',
-  minWidth:36,width:'100%',height:24,caretColor:INK,outline:'none',
+  minWidth:36,width:'100%',height:24,outline:'none',
 };
 
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
