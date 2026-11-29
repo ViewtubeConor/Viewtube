@@ -177,7 +177,8 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
     const openRef = React.useRef(0);
     // Keep the last rendered frame so interrupted transitions continue from the visible geometry.
     const currentWidthsRef = React.useRef<number[]>([]);
-    // Only the selected/opening panel shows its label; all other expanded transit bands keep their panel fill.
+    // Labels shown at the end of the last frame. During a transition every band whose panel is open (including the
+    // transit bands of sections being passed) shows its own label, so the text scrolls by with its colour.
     const labelSetRef = React.useRef<Set<number>>(new Set());
     const [uncontrolledIndex, setUncontrolledIndex] = React.useState(() => initialIndex(items, defaultActiveIndex));
     const [reducedMotion, setReducedMotion] = React.useState(false);
@@ -282,7 +283,9 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
         const progress = easeTrain(Math.min(1, elapsed / plan.totalDuration));
         // Interpolate the viewport independently; switching the anchor at 50% caused a visible scroll snap.
         const scrollLeft = fromScrollLeft + (targetScrollLeft - fromScrollLeft) * progress;
-        applyFrame({ widths, scrollLeft, labelVisible: items.map((_, i) => shown.has(i)) });
+        // A band's panel is open once its width exceeds the icon face plus one divider stroke.
+        const labelVisible = widths.map((width, i) => shown.has(i) || width > face + stroke + 0.5);
+        applyFrame({ widths, scrollLeft, labelVisible });
         if (elapsed < plan.totalDuration) rafRef.current = requestAnimationFrame(tick);
         else {
           rafRef.current = null;
