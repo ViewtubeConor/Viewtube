@@ -21,7 +21,7 @@ describe("Studio controls regression recovery contract", () => {
   })
 
   it("gives standalone square and circle icon buttons an outer border", () => {
-    expect(recovery).toContain('button[data-vt-studio-icon-button="true"]')
+    expect(recovery).toContain('button[data-vt-studio-square-icon-button="true"]')
     expect(recovery).toContain('button[data-vt-studio-circle-icon-button="true"]')
     expect(recovery).toContain("border: var(--vt-studio-control-stroke, 3px) solid #000")
   })

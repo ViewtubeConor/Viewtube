@@ -473,3 +473,17 @@
 .vt-studio-value-toggle--bar > [data-vt-studio-split-rail][data-rail="end"] {
   border-radius: 0 var(--vt-studio-control-radius, 6px) var(--vt-studio-control-radius, 6px) 0;
 }
+
+
+/* Arrow, side, double-side, and bar toggles all import the same global Focus Mode defaults. */
+.vt-studio-split-shell.vt-studio-value-toggle:not(.vt-studio-value-toggle--nested):focus-within,
+.vt-studio-value-toggle--double:focus-within {
+  outline: var(--vt-toggle-focus-outline, calc(var(--vt-studio-control-stroke, 3px) * .65) solid var(--pair-b));
+  outline-offset: var(--vt-toggle-focus-outline-offset, 0px);
+}
+.vt-studio-split-shell.vt-studio-value-toggle:focus-within > [data-vt-studio-split-label],
+.vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face {
+  background: var(--vt-toggle-focus-fill, color-mix(in srgb, var(--pair-a) 15%, white));
+  color: var(--vt-toggle-focus-text, #000);
+  -webkit-text-stroke-color: var(--vt-toggle-focus-text, #000);
+}

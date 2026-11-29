@@ -148,7 +148,7 @@ test("counter and slider shell capture shares focus without replacing hold-repea
 
 
 test("square icon button badges, tooltips, and ripples escape the shared button shell", () => {
-  assert.match(css, /button\[data-vt-studio-icon-button="true"\]\.vt-studio-square-icon-button\s*\{[^}]*overflow:\s*visible/s);
+  assert.match(css, /button\[data-vt-studio-square-icon-button="true"\]\.vt-studio-square-icon-button\s*\{[^}]*overflow:\s*visible/s);
   assert.match(css, /button\[data-vt-studio-button="true"\]:not\(\.vt-studio-square-icon-button\),\s*button\[data-vt-studio-action-button="true"\]\s*\{[^}]*overflow:\s*hidden/s);
 });
 

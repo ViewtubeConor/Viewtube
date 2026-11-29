@@ -117,7 +117,7 @@ test("square icon button groups retain rounded end faces and allow animation ove
   assert.ok(controls.includes("border-top-left-radius: var(--vt-icon-group-radius, 6px) !important;"));
   assert.ok(controls.includes(".vt-studio-square-icon-button-group > :last-child > [data-vt-studio-button-face]"));
   assert.ok(controls.includes("border-top-right-radius: var(--vt-icon-group-radius, 6px) !important;"));
-  assert.ok(controls.includes(".vt-studio-square-icon-button-group > [data-vt-studio-icon-button=\\"true\\"]"));
+  assert.ok(controls.includes(".vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button=\"true\"]"));
   assert.ok(controls.includes("overflow: visible !important;"));
 });
 

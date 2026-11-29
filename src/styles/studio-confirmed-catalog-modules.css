@@ -465,7 +465,7 @@
 .vt-confirmed-variant > .vt-studio-two-line-module,
 .vt-confirmed-variant > .vt-studio-inter-module,
 .vt-confirmed-variant > .vt-studio-upload-frame,
-.vt-confirmed-variant > [data-vt-studio-button="true"]:not([data-vt-studio-icon-button]):not([data-vt-studio-circle-icon-button]),
+.vt-confirmed-variant > [data-vt-studio-button="true"]:not([data-vt-studio-square-icon-button]):not([data-vt-studio-circle-icon-button]),
 .vt-confirmed-variant.is-full-row > .vt-studio-dropdown,
 .vt-confirmed-variant.is-full-row > .vt-studio-legend-multi,
 .vt-confirmed-variant.is-full-row > .vt-studio-text-input,
@@ -481,7 +481,7 @@
 .vt-confirmed-variant.is-full-row > .vt-studio-two-line-module,
 .vt-confirmed-variant.is-full-row > .vt-studio-inter-module,
 .vt-confirmed-variant.is-full-row > .vt-studio-upload-frame,
-.vt-confirmed-variant.is-full-row > [data-vt-studio-button="true"]:not([data-vt-studio-icon-button]):not([data-vt-studio-circle-icon-button]) {
+.vt-confirmed-variant.is-full-row > [data-vt-studio-button="true"]:not([data-vt-studio-square-icon-button]):not([data-vt-studio-circle-icon-button]) {
   width: 100% !important;
   max-width: none !important;
   justify-self: stretch;
@@ -499,6 +499,15 @@
   height: var(--vt-studio-control-height) !important;
   border-radius: 999px !important;
   aspect-ratio: 1 / 1 !important;
+}
+
+.vt-confirmed-catalog [data-vt-studio-square-icon-button="true"],
+.vt-confirmed-catalog .vt-studio-square-icon-button {
+  width: var(--vt-studio-control-height) !important;
+  height: var(--vt-studio-control-height) !important;
+  max-width: var(--vt-studio-control-height) !important;
+  aspect-ratio: 1 / 1 !important;
+  border-radius: var(--vt-studio-control-radius) !important;
 }
 
 /* Nested specimen grids inside confirmed library must not multi-column compact */

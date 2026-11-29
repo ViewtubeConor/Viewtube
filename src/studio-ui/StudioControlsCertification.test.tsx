@@ -4,7 +4,7 @@ import { resolve } from "node:path"
 import { describe, expect, it } from "vitest"
 import { renderToStaticMarkup } from "react-dom/server"
 import { StudioDropdown } from "./primitives/StudioDropdown"
-import { StudioActionButton, StudioButton, StudioCloseableBadge, StudioIconButton, StudioSplitLeftButton, StudioTagEditor } from "./primitives/StudioControls"
+import { StudioActionButton, StudioButton, StudioCloseableBadge, StudioSplitLeftButton, StudioTagEditor } from "./primitives/StudioControls"
 
 const readStudioControlCss = () => [
   "studio-control-system.css",
@@ -19,7 +19,6 @@ describe("Studio Hub canonical controls", () => {
       <>
         <StudioButton sizeVariant="compact">Compact</StudioButton>
         <StudioActionButton>Action</StudioActionButton>
-        <StudioIconButton label="Icon" icon={<span>i</span>} />
         <StudioSplitLeftButton icon={<span>i</span>}>Split</StudioSplitLeftButton>
       </>,
     )
@@ -27,7 +26,6 @@ describe("Studio Hub canonical controls", () => {
     expect(html).toContain('data-vt-studio-control="true"')
     expect(html).toContain('data-size="compact"')
     expect(html).toContain('data-vt-studio-action-button="true"')
-    expect(html).toContain('data-icon-only="true"')
     expect(html).toContain('data-split-left="true"')
     expect(html).toContain("data-vt-studio-split-rail")
     expect(html).toContain("data-vt-studio-button-face")

@@ -1,0 +1,42 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = path => readFileSync(path, "utf8");
+const controls = read("src/studio-ui/primitives/StudioControls.tsx");
+const barrel = read("src/studio-ui/index.ts");
+const toggleSource = read("src/studio-ui/primitives/StudioValueToggles.tsx");
+const controlCss = read("src/styles/studio-control-system.css");
+const toggleCss = read("src/styles/studio-control-value-toggles.css");
+const builder = read("src/components/studio-hub/StudioConfirmedModuleLayoutBuilder.tsx");
+const catalog = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx");
+const taxonomy = read("src/components/studio-hub/confirmedCatalogTaxonomy.ts");
+test("standalone StudioIconButton API and generic icon-only hooks are removed", () => {
+  for (const source of [controls, barrel]) assert.doesNotMatch(source, /StudioIconButton/);
+  assert.doesNotMatch(controlCss, /data-vt-studio-icon-button|data-icon-only/);
+  assert.match(controlCss, /data-vt-studio-square-icon-button/);
+});
+test("square icon button has a fixed one-by-one size-tier footprint", () => {
+  const start = controlCss.indexOf('button[data-vt-studio-square-icon-button="true"].vt-studio-square-icon-button');
+  const rule = controlCss.slice(start, controlCss.indexOf("}", start));
+  assert.ok(start >= 0);
+  assert.match(rule, /width:\s*var\(--vt-studio-control-height\)/);
+  assert.match(rule, /height:\s*var\(--vt-studio-control-height\)/);
+  assert.match(rule, /aspect-ratio:\s*1\s*\/\s*1/);
+});
+test("Studio Check and Studio X boxes default to square faces", () => {
+  assert.match(controls, /shape = kind === "checkbox" \? "rect" : "round"/);
+  assert.match(controlCss, /button\.vt-studio-44-choice\.is-checkbox[\s\S]*?aspect-ratio:\s*1\s*\/\s*1/);
+});
+test("four value toggles consume shared global Focus Mode defaults", () => {
+  assert.match(toggleSource, /STUDIO_GLOBAL_DEFAULTS/);
+  assert.match(toggleSource, /STUDIO_FOCUS_INTERACTION_TOKENS/);
+  assert.equal((toggleSource.match(/focusModeStyle\(/g) ?? []).length, 4);
+  assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within/);
+  assert.match(toggleCss, /\.vt-studio-split-shell\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--nested\):focus-within/);
+});
+test("confirmed module builder composes registered primitives with size and fractional columns", () => {
+  for (const value of ["COMPONENT / PRIMITIVE", "SIZE", "COLUMN WIDTH", "Full width · 1/1", "Half width · 1/2", "One-third · 1/3", "One-fourth · 1/4", "addComponent", "addRow", "NEW ROW"]) assert.ok(builder.includes(value), `missing builder capability: ${value}`);
+  assert.ok(builder.includes("gridColumn: `span ${widthGridSpan[item.width]}`"));
+  assert.match(catalog, /<StudioConfirmedModuleLayoutBuilder\s*\/>/);
+  assert.match(taxonomy, /Module Layout Builder · Compose with Confirmed Components/);
+});

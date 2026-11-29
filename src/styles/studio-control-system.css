@@ -1326,8 +1326,8 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:disab
 }
 
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] { position:relative; z-index:1; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:var(--vt-studio-space-unit, 4px); width:100%; min-width:0; max-width:100%; height:100%; min-height:100%; flex:1 1 auto; padding:0 10px; border:var(--vt-studio-control-stroke) solid #000; border-radius:var(--vt-studio-control-radius); background:var(--vt-studio-control-accent,var(--pair-a));  color:#000; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:var(--vt-studio-control-font-size,38px); font-weight:var(--vt-studio-control-font-weight,1000); line-height:var(--vt-studio-control-line-height,1); letter-spacing:var(--vt-studio-control-letter-spacing,-.02em); text-transform:var(--vt-studio-control-text-transform,uppercase); -webkit-text-stroke:var(--vt-studio-control-text-stroke,1px) currentColor; transform:none;  }
-/* Compact text buttons follow the global row-fill default. Icon-only controls retain their fixed square geometry. */
-button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not([data-icon-only="true"]) {
+/* Compact text buttons follow the global row-fill default; square icon buttons retain their fixed geometry. */
+button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not(.vt-studio-square-icon-button) {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -1335,7 +1335,7 @@ button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="
   padding: 0; /* The shell owns geometry; the inner face owns the 8px text inset. */
   flex: 1 1 auto;
 }
-button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not([data-icon-only="true"]) > [data-vt-studio-button-face] {
+button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -1390,33 +1390,31 @@ button[data-vt-studio-button="true"]:disabled { cursor:not-allowed; opacity:.5; 
 /* Selected faces switch to the secondary pair without changing geometry. */
 
 button[data-vt-studio-button="true"][data-selected="true"] > [data-vt-studio-button-face], button[data-vt-studio-button="true"][aria-pressed="true"] > [data-vt-studio-button-face] { background:var(--vt-studio-control-secondary,var(--pair-b)); }
-button[data-vt-studio-button="true"][data-icon-only="true"] { box-sizing:border-box; width:var(--vt-studio-control-height); min-width:var(--vt-studio-control-height); max-width:var(--vt-studio-control-height); aspect-ratio:1 / 1; flex:0 0 var(--vt-studio-control-height); }
-button[data-vt-studio-button="true"][data-icon-only="true"] > [data-vt-studio-button-face] { box-sizing:border-box; width:100%; min-width:100%; max-width:100%; height:100%; padding:0; flex:0 0 100%; }
 [data-vt-studio-button-icon] { display:grid; flex:0 0 auto; place-items:center; }
 button[data-vt-studio-button="true"] [data-vt-studio-button-icon] svg { width:var(--vt-studio-control-icon-size,28px); height:var(--vt-studio-control-icon-size,28px); stroke-width:var(--vt-studio-control-icon-stroke,2.5); }
 
-/* Icon buttons default to the large production preset: 38px/1.9 standard and 24px/2 compact.
+/* Square icon buttons default to the large production preset: 38px/1.9 standard and 24px/2 compact.
    The current (28px/2.5, 18px/1.65) and moderate (34px/2.0588, 22px/1.35) values are opt-in presets. */
-button[data-vt-studio-icon-button="true"][data-icon-variant="v1"] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v1"] {
   
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v2"] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v2"] {
   
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v2"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v2"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary, var(--pair-b));
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"] {
   
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary, var(--pair-b));
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v4"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"] > [data-vt-studio-button-face] {
   background: #000;
   color: var(--vt-studio-control-accent, var(--pair-a));
 }
-button[data-vt-studio-icon-button="true"][data-icon-variant="v4"] [data-vt-studio-button-icon] svg {
+button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"] [data-vt-studio-button-icon] svg {
   stroke: currentColor;
 }
 
@@ -1614,26 +1612,29 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"] { 
 /* Square Icon Button interaction effects.
    Geometry, press movement, palette pairing and focus remain owned by the canonical Studio button.
    Effects are opt-in and decorate inner layers so transforms cannot overwrite the outer press transform. */
-button[data-vt-studio-icon-button="true"].vt-studio-square-icon-button {
+button[data-vt-studio-square-icon-button="true"].vt-studio-square-icon-button {
   box-sizing: border-box;
   width: var(--vt-studio-control-height);
   min-width: var(--vt-studio-control-height);
   max-width: var(--vt-studio-control-height);
+  height: var(--vt-studio-control-height);
+  min-height: var(--vt-studio-control-height);
+  max-height: var(--vt-studio-control-height);
   aspect-ratio: 1 / 1;
   flex: 0 0 var(--vt-studio-control-height);
   overflow: visible;
   isolation: isolate;
 }
-button[data-vt-studio-icon-button="true"]:focus-visible {
+button[data-vt-studio-square-icon-button="true"]:focus-visible {
   outline: var(--vt-studio-control-focus-outline-width) solid var(--vt-studio-control-secondary,var(--pair-b));
   outline-offset: var(--vt-studio-control-focus-outline-offset);
 }
-button[data-vt-studio-icon-button="true"].vt-studio-square-icon-button > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"].vt-studio-square-icon-button > [data-vt-studio-button-face] {
   position: relative;
   border-radius: var(--vt-studio-control-radius);
   overflow: hidden;
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-icon-stage] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-icon-stage] {
   position: relative;
   display: grid;
   place-items: center;
@@ -1642,18 +1643,18 @@ button[data-vt-studio-icon-button="true"] [data-vt-square-icon-stage] {
   min-width: 0;
   min-height: 0;
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-icon-current] {
   display: grid;
   place-items: center;
   width: 100%;
   height: 100%;
   transform-origin: center;
 }
-button[data-vt-studio-icon-button="true"].is-effect-pop[data-pop="true"] [data-vt-square-icon-current],
-button[data-vt-studio-icon-button="true"].is-effect-notification[data-notification-pulse="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-pop[data-pop="true"] [data-vt-square-icon-current],
+button[data-vt-studio-square-icon-button="true"].is-effect-notification[data-notification-pulse="true"] [data-vt-square-icon-current] {
   animation: vt-studio-square-pop 180ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-notification[data-has-badge="true"] [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-notification[data-has-badge="true"] [data-vt-square-badge] {
   position: absolute;
   z-index: 3;
   top: -5px;
@@ -1674,36 +1675,36 @@ button[data-vt-studio-icon-button="true"].is-effect-notification[data-has-badge=
   -webkit-text-stroke: 0;
   pointer-events: none;
 }
-button[data-vt-studio-icon-button="true"].is-effect-notification[data-notification-pulse="true"] [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-notification[data-notification-pulse="true"] [data-vt-square-badge] {
   animation: vt-studio-square-pop 220ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-notification[data-notification-pulse="true"]:not(:disabled) [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-notification[data-notification-pulse="true"]:not(:disabled) [data-vt-square-icon-current] {
   animation: vt-studio-square-shake 320ms ease-in-out;
 }
-button[data-vt-studio-icon-button="true"].is-effect-notification [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-notification [data-vt-square-badge] {
   max-width: min(44px, 70vw);
   overflow: hidden;
   text-overflow: clip;
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-stage] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-stage] {
   transform: rotate(-6deg);
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-stage] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-stage] {
   transform: rotate(84deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-current] {
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-current] {
   transform: rotate(-84deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-flip [data-vt-square-icon-stage],
-button[data-vt-studio-icon-button="true"].is-effect-morph [data-vt-square-icon-stage] {
+button[data-vt-studio-square-icon-button="true"].is-effect-flip [data-vt-square-icon-stage],
+button[data-vt-studio-square-icon-button="true"].is-effect-morph [data-vt-square-icon-stage] {
   perspective: 300px;
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-flip-inner],
-button[data-vt-studio-icon-button="true"] [data-vt-square-morph-inner] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-flip-inner],
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-morph-inner] {
   position: relative;
   display: grid;
   place-items: center;
@@ -1712,8 +1713,8 @@ button[data-vt-studio-icon-button="true"] [data-vt-square-morph-inner] {
   transform-style: preserve-3d;
   
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-flip-face],
-button[data-vt-studio-icon-button="true"] [data-vt-square-morph-face] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-flip-face],
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-morph-face] {
   grid-area: 1 / 1;
   display: grid;
   place-items: center;
@@ -1722,29 +1723,29 @@ button[data-vt-studio-icon-button="true"] [data-vt-square-morph-face] {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-flip-face="back"] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-flip-face="back"] {
   transform: rotateY(180deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-flip[data-icon-active="true"] [data-vt-square-flip-inner] {
+button[data-vt-studio-square-icon-button="true"].is-effect-flip[data-icon-active="true"] [data-vt-square-flip-inner] {
   transform: rotateY(180deg);
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-morph-face="back"] {
   opacity: 0;
   transform: scale(.5) rotate(-20deg);
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-morph[data-icon-active="true"] [data-vt-square-morph-face="front"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-morph[data-icon-active="true"] [data-vt-square-morph-face="front"] {
   opacity: 0;
   transform: scale(.5) rotate(20deg);
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-morph[data-icon-active="true"] [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-morph[data-icon-active="true"] [data-vt-square-morph-face="back"] {
   opacity: 1;
   transform: scale(1) rotate(0);
 }
 /* Tooltip and success labels use the same fixed-label tokens as input/textarea labels. */
-button[data-vt-studio-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip],
-button[data-vt-studio-icon-button="true"] [data-vt-square-success-label] {
+button[data-vt-studio-square-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip],
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-success-label] {
   --vt-studio-fixed-label-height: 20px;
   --vt-studio-fixed-label-font-size: 14px;
   --vt-studio-fixed-label-stroke: 3px;
@@ -1785,8 +1786,8 @@ button[data-vt-studio-icon-button="true"] [data-vt-square-success-label] {
   transform-origin: bottom center;
   
 }
-button[data-vt-studio-icon-button="true"][data-control-size="compact"].is-effect-tooltip [data-vt-square-tooltip],
-button[data-vt-studio-icon-button="true"][data-control-size="compact"] [data-vt-square-success-label] {
+button[data-vt-studio-square-icon-button="true"][data-control-size="compact"].is-effect-tooltip [data-vt-square-tooltip],
+button[data-vt-studio-square-icon-button="true"][data-control-size="compact"] [data-vt-square-success-label] {
   --vt-studio-fixed-label-height: 14px;
   --vt-studio-fixed-label-font-size: 9px;
   --vt-studio-fixed-label-stroke: 2px;
@@ -1794,18 +1795,18 @@ button[data-vt-studio-icon-button="true"][data-control-size="compact"] [data-vt-
   padding: 0 7px;
   letter-spacing: .04em;
 }
-button[data-vt-studio-icon-button="true"].is-effect-tooltip:hover:not(:disabled) [data-vt-square-tooltip],
-button[data-vt-studio-icon-button="true"].is-effect-tooltip:focus-visible [data-vt-square-tooltip] {
+button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:hover:not(:disabled) [data-vt-square-tooltip],
+button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:focus-visible [data-vt-square-tooltip] {
   opacity: 1;
   transform: translate(-50%,0) scale(1);
 }
-button[data-vt-studio-icon-button="true"][data-success="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"][data-success="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary,var(--pair-b));
 }
-button[data-vt-studio-icon-button="true"][data-success="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"][data-success="true"] [data-vt-square-icon-current] {
   animation: vt-studio-square-pop 220ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"][data-success="true"] [data-vt-square-success-label] {
+button[data-vt-studio-square-icon-button="true"][data-success="true"] [data-vt-square-success-label] {
   opacity: 1;
   transform: translate(-50%,0) scale(1);
 }
@@ -1820,18 +1821,18 @@ button[data-vt-studio-icon-button="true"][data-success="true"] [data-vt-square-s
   40%,80% { transform: translateX(1.5px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  button[data-vt-studio-icon-button="true"] *,
-  button[data-vt-studio-icon-button="true"]::before {
+  button[data-vt-studio-square-icon-button="true"] *,
+  button[data-vt-studio-square-icon-button="true"]::before {
     animation: none !important;
     
   }
-  button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-stage],
-  button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-stage],
-  button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-current] {
+  button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-icon-stage],
+  button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-stage],
+  button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-icon-current] {
     transform: none;
   }
-  button[data-vt-studio-icon-button="true"].is-effect-tooltip:hover [data-vt-square-tooltip],
-  button[data-vt-studio-icon-button="true"].is-effect-tooltip:focus-visible [data-vt-square-tooltip] {
+  button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:hover [data-vt-square-tooltip],
+  button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:focus-visible [data-vt-square-tooltip] {
     transform: translate(-50%,0);
   }
 }
@@ -2232,14 +2233,14 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
 
 
 /* Studio square-button motion family — scoped to the canonical Studio Controls primitive. */
-button[data-vt-studio-icon-button="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"] > [data-vt-studio-button-face] {
   position: relative;
   isolation: isolate;
 }
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face] {
   animation: vt-studio-heart-face 420ms ease-out both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face]::after {
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face]::after {
   content: "";
   position: absolute;
   z-index: 4;
@@ -2248,22 +2249,22 @@ button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="
   pointer-events: none;
   animation: vt-studio-square-ripple 460ms cubic-bezier(.16,1,.3,1) both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg path,
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg polygon {
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg path,
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg polygon {
   animation: vt-studio-heart-fill 420ms ease-out both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] {
   animation: vt-studio-square-pop 220ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-like [data-vt-square-icon-current],
-button[data-vt-studio-icon-button="true"].is-effect-like [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-like [data-vt-square-icon-current],
+button[data-vt-studio-square-icon-button="true"].is-effect-like [data-vt-square-badge] {
   transform-origin: center;
 }
-button[data-vt-studio-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-icon-current],
-button[data-vt-studio-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-icon-current],
+button[data-vt-studio-square-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-badge] {
   animation: vt-studio-square-pop 220ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-like[data-has-badge="true"] [data-vt-square-badge] {
+button[data-vt-studio-square-icon-button="true"].is-effect-like[data-has-badge="true"] [data-vt-square-badge] {
   position: absolute;
   z-index: 3;
   top: -5px;
@@ -2283,47 +2284,47 @@ button[data-vt-studio-icon-button="true"].is-effect-like[data-has-badge="true"] 
   text-transform: none;
   pointer-events: none;
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle > [data-vt-studio-button-face] {
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] > [data-vt-studio-button-face] {
   background: #000 !important;
   color: var(--pair-a);
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-inner] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-inner] {
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-inner] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-inner] {
   transform: rotate(180deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="front"],
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="front"],
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="back"] {
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-unlock [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-download [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-unlock [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download [data-vt-square-morph-face="back"] {
   opacity: 0;
   transform: scale(.72);
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-face="front"],
-button[data-vt-studio-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="front"],
-button[data-vt-studio-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="front"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-face="front"],
+button[data-vt-studio-square-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="front"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="front"] {
   opacity: 0;
   transform: scale(.72) rotate(-25deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-rotated-toggle[data-icon-active="true"] [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="back"] {
   opacity: 1;
   transform: scale(1) rotate(0);
 }
-button[data-vt-studio-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"] svg,
-button[data-vt-studio-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="back"] svg {
+button[data-vt-studio-square-icon-button="true"].is-effect-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"] svg,
+button[data-vt-studio-square-icon-button="true"].is-effect-download[data-icon-active="true"] [data-vt-square-morph-face="back"] svg {
   animation: vt-studio-square-pop 240ms cubic-bezier(.2,.8,.2,1);
 }
 /* Tooltip follows the compact fixed-label-box scale, not a generic oversized bubble. */
-button[data-vt-studio-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip] {
+button[data-vt-studio-square-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip] {
   box-sizing: border-box;
   min-height: 28px;
   padding: 6px 8px;
@@ -2339,7 +2340,7 @@ button[data-vt-studio-icon-button="true"].is-effect-tooltip [data-vt-square-tool
   text-transform: uppercase;
   white-space: nowrap;
 }
-button[data-vt-studio-icon-button="true"][data-size="compact"].is-effect-tooltip [data-vt-square-tooltip] {
+button[data-vt-studio-square-icon-button="true"][data-size="compact"].is-effect-tooltip [data-vt-square-tooltip] {
   min-height: 24px;
   padding: 4px 6px;
   font-size: 12px;
@@ -2358,17 +2359,17 @@ button[data-vt-studio-icon-button="true"][data-size="compact"].is-effect-tooltip
   18%, 62% { fill: var(--vt-studio-control-secondary, var(--pair-b)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face],
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face]::after,
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg,
-  button[data-vt-studio-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-icon-current],
-  button[data-vt-studio-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-badge] {
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face],
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] > [data-vt-studio-button-face]::after,
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] svg,
+  button[data-vt-studio-square-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-icon-current],
+  button[data-vt-studio-square-icon-button="true"].is-effect-like[data-notification-pulse="true"] [data-vt-square-badge] {
     animation: none !important;
   }
 }
 
-button[data-vt-studio-icon-button="true"].is-effect-unlock[data-icon-active="true"] > [data-vt-studio-button-face],
-button[data-vt-studio-icon-button="true"].is-effect-download[data-icon-active="true"] > [data-vt-studio-button-face] {
+button[data-vt-studio-square-icon-button="true"].is-effect-unlock[data-icon-active="true"] > [data-vt-studio-button-face],
+button[data-vt-studio-square-icon-button="true"].is-effect-download[data-icon-active="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary, var(--pair-b)) !important;
   color: var(--vt-studio-control-accent, var(--pair-a));
   
@@ -2382,18 +2383,18 @@ button[data-vt-studio-icon-button="true"].is-effect-download[data-icon-active="t
 
 
 /* Canonical feature icon motions; animation stays on inner icon layers. */
-button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"] [data-vt-square-icon-current],
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] {
+button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"] [data-vt-square-icon-current],
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] {
   animation: vt-studio-square-pop 240ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
-button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path {
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path {
   animation: vt-studio-heart-fill 3s linear both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::before,
-button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::before,
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
+button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::before,
+button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::before,
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
   content: "";
   position: absolute;
   z-index: 5;
@@ -2404,16 +2405,16 @@ button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-
   opacity: 1;
   animation: vt-studio-square-ripple-heavy 1.15s cubic-bezier(.16,1,.3,1) both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
+button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
   border-width: 3px;
   animation-delay: 140ms;
 }
-button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-icon-current] svg {
+button[data-vt-studio-square-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-icon-current] svg {
   transform-origin: 50% 12%;
   animation: vt-studio-bell-ring 620ms ease-in-out;
 }
-button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"]::after {
+button[data-vt-studio-square-icon-button="true"].is-effect-bell-ring[data-pop="true"]::after {
   content: "";
   position: absolute;
   inset: -2px;
@@ -2422,7 +2423,7 @@ button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"]::
   pointer-events: none;
   animation: vt-studio-square-ripple 520ms ease-out both;
 }
-button[data-vt-studio-icon-button="true"] [data-vt-square-alert-dot] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-alert-dot] {
   position: absolute;
   z-index: 4;
   top: 5px;
@@ -2434,35 +2435,35 @@ button[data-vt-studio-icon-button="true"] [data-vt-square-alert-dot] {
   background: var(--vt-studio-control-secondary,var(--pair-b));
   pointer-events: none;
 }
-button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-alert-dot] {
+button[data-vt-studio-square-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-alert-dot] {
   animation: vt-studio-square-pop 260ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-like[data-pop="true"] [data-vt-square-icon-current] svg {
+button[data-vt-studio-square-icon-button="true"].is-effect-like[data-pop="true"] [data-vt-square-icon-current] svg {
   animation: vt-studio-like-pop 280ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-refresh[data-pop="true"] [data-vt-square-icon-current] svg {
+button[data-vt-studio-square-icon-button="true"].is-effect-refresh[data-pop="true"] [data-vt-square-icon-current] svg {
   animation: vt-studio-refresh-spin 460ms cubic-bezier(.2,.8,.2,1);
 }
-button[data-vt-studio-icon-button="true"].is-effect-sun-moon [data-vt-square-morph-face],
-button[data-vt-studio-icon-button="true"].is-effect-lock-unlock [data-vt-square-morph-face],
-button[data-vt-studio-icon-button="true"].is-effect-download-success [data-vt-square-morph-face] {
+button[data-vt-studio-square-icon-button="true"].is-effect-sun-moon [data-vt-square-morph-face],
+button[data-vt-studio-square-icon-button="true"].is-effect-lock-unlock [data-vt-square-morph-face],
+button[data-vt-studio-square-icon-button="true"].is-effect-download-success [data-vt-square-morph-face] {
   
 }
-button[data-vt-studio-icon-button="true"].is-effect-sun-moon[data-icon-active="true"] [data-vt-square-morph-face="front"],
-button[data-vt-studio-icon-button="true"].is-effect-lock-unlock[data-icon-active="true"] [data-vt-square-morph-face="front"],
-button[data-vt-studio-icon-button="true"].is-effect-download-success[data-icon-active="true"] [data-vt-square-morph-face="front"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-sun-moon[data-icon-active="true"] [data-vt-square-morph-face="front"],
+button[data-vt-studio-square-icon-button="true"].is-effect-lock-unlock[data-icon-active="true"] [data-vt-square-morph-face="front"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download-success[data-icon-active="true"] [data-vt-square-morph-face="front"] {
   opacity: 0;
   transform: scale(.65) rotate(-18deg);
 }
-button[data-vt-studio-icon-button="true"].is-effect-sun-moon[data-icon-active="true"] [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-lock-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-download-success[data-icon-active="true"] [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-sun-moon[data-icon-active="true"] [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-lock-unlock[data-icon-active="true"] [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download-success[data-icon-active="true"] [data-vt-square-morph-face="back"] {
   opacity: 1;
   transform: scale(1) rotate(0);
 }
-button[data-vt-studio-icon-button="true"].is-effect-sun-moon [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-lock-unlock [data-vt-square-morph-face="back"],
-button[data-vt-studio-icon-button="true"].is-effect-download-success [data-vt-square-morph-face="back"] {
+button[data-vt-studio-square-icon-button="true"].is-effect-sun-moon [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-lock-unlock [data-vt-square-morph-face="back"],
+button[data-vt-studio-square-icon-button="true"].is-effect-download-success [data-vt-square-morph-face="back"] {
   opacity: 0;
   transform: scale(.65) rotate(18deg);
 }
@@ -2476,12 +2477,12 @@ button[data-vt-studio-icon-button="true"].is-effect-download-success [data-vt-sq
   100% { inset: -16px; opacity: 0; border-width: 3px; }
 }
 /* Unlock motion belongs exclusively to the shackle; the lock body remains fixed. */
-button[data-vt-studio-icon-button="true"] [data-vt-lock-shackle] {
+button[data-vt-studio-square-icon-button="true"] [data-vt-lock-shackle] {
   transform-box: view-box;
   transform-origin: 7px 10px;
   
 }
-button[data-vt-studio-icon-button="true"] [data-vt-lock-shackle].is-unlocked {
+button[data-vt-studio-square-icon-button="true"] [data-vt-lock-shackle].is-unlocked {
   transform: rotate(32deg) translate(1px,-1px);
 }
 @keyframes vt-studio-bell-ring {
@@ -2505,12 +2506,12 @@ button[data-vt-studio-icon-button="true"] [data-vt-lock-shackle].is-unlocked {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::before,
-  button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::before,
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after,
-  button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"]::after,
-  button[data-vt-studio-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-alert-dot] {
+  button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::before,
+  button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::before,
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after,
+  button[data-vt-studio-square-icon-button="true"].is-effect-bell-ring[data-pop="true"]::after,
+  button[data-vt-studio-square-icon-button="true"].is-effect-bell-ring[data-pop="true"] [data-vt-square-alert-dot] {
     animation: none !important;
   }
 }
@@ -2526,29 +2527,29 @@ button[data-vt-studio-icon-button="true"] [data-vt-lock-shackle].is-unlocked {
 
 
 /* Follow-up visual certification: icon geometry, fixed-label parity, and lingering heart feedback. */
-button[data-vt-studio-icon-button="true"][data-icon-preset="lock-unlock"] [data-vt-square-morph-face] svg { overflow: visible; }
-button[data-vt-studio-icon-button="true"][data-icon-preset="lock-unlock"] [data-vt-square-morph-face] [data-vt-lock-shackle] {
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="lock-unlock"] [data-vt-square-morph-face] svg { overflow: visible; }
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="lock-unlock"] [data-vt-square-morph-face] [data-vt-lock-shackle] {
   transform-box: view-box; transform-origin: 12px 10px; 
 }
-button[data-vt-studio-icon-button="true"][data-icon-preset="sun-moon"] [data-vt-square-morph-face] svg { width: 100%; height: 100%; overflow: visible; }
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="sun-moon"] [data-vt-square-morph-face] svg { width: 100%; height: 100%; overflow: visible; }
 /* Tooltips use the exact fixed-label token values, by size. */
-button[data-vt-studio-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip],
-button[data-vt-studio-icon-button="true"] [data-vt-square-success-label] {
+button[data-vt-studio-square-icon-button="true"].is-effect-tooltip [data-vt-square-tooltip],
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-success-label] {
   min-height: 20px; padding: 0 10px; border: 3px solid #000; border-radius: 6px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 14px; font-weight: 1000; line-height: 1; letter-spacing: .055em; text-transform: uppercase; -webkit-text-stroke: 0; white-space: nowrap; overflow: hidden; text-overflow: clip;
 }
-button[data-vt-studio-icon-button="true"][data-size="compact"].is-effect-tooltip [data-vt-square-tooltip],
-button[data-vt-studio-icon-button="true"][data-size="compact"] [data-vt-square-success-label] {
+button[data-vt-studio-square-icon-button="true"][data-size="compact"].is-effect-tooltip [data-vt-square-tooltip],
+button[data-vt-studio-square-icon-button="true"][data-size="compact"] [data-vt-square-success-label] {
   min-height: 14px; padding: 0 7px; border-width: 2px; border-radius: 4px; font-size: 9px;
 }
 /* Opaque black heart fill for 3s, then a slow 1.2s return to outline. */
-button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
-button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path {
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
+button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path {
   animation: vt-studio-heart-fill-linger 4.2s ease-out both;
 }
-button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
-button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
+button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
+button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after {
   inset: -2px; border-width: 4px; opacity: .92;
   
   animation: vt-studio-square-ripple-heavy 900ms cubic-bezier(.12,.7,.18,1) both;
@@ -2560,10 +2561,10 @@ button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-
   100% { opacity: 0; transform: scale(1.24); }
 }
 @media (prefers-reduced-motion: reduce) {
-  button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
-  button[data-vt-studio-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path,
-  button[data-vt-studio-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
-  button[data-vt-studio-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after { animation-duration: .01ms !important; }
+  button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-heart-pop[data-pop="true"] svg path,
+  button[data-vt-studio-square-icon-button="true"][data-icon-preset="heart"].is-effect-pop-on-activation[data-pop="true"] svg path,
+  button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"]::after,
+  button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after { animation-duration: .01ms !important; }
 }
 
 
@@ -2577,7 +2578,7 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] {
 }
 
 /* Remove legacy offset-face layers; approved square-icon effects remain opt-in and local. */
-button[data-vt-studio-button="true"]:not([data-vt-studio-icon-button="true"])::before {
+button[data-vt-studio-button="true"]:not([data-vt-studio-square-icon-button="true"])::before {
   content: none !important;
   display: none !important;
 }
@@ -2729,7 +2730,7 @@ button[data-vt-studio-button="true"] [data-vt-studio-split-label] > * {
    Keep approved square-icon after-layer animation hooks intact. */
 button[data-vt-studio-button="true"]::before,
 button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::before,
-[data-vt-studio-control]:not(button[data-vt-studio-icon-button="true"])::before,
+[data-vt-studio-control]:not(button[data-vt-studio-square-icon-button="true"])::before,
 .vt-studio-split-left-badge::before,
 .vt-studio-split-left-badge::after,
 .vt-studio-split-right-badge::before,
@@ -5128,7 +5129,7 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
   --vt-icon-group-radius: 2px;
 }
 
-.vt-studio-square-icon-button-group > [data-vt-studio-icon-button="true"],
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"],
 .vt-studio-square-icon-button-group > .vt-studio-square-icon-button,
 .vt-studio-square-icon-button-group > button {
   position: relative;
@@ -5137,8 +5138,46 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
 
 /* Outer corners of the joined group must match the shell radius so the fill
    does not produce sharp right-angle corners inside the rounded border. */
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"]:first-child,
+.vt-studio-square-icon-button-group > .vt-studio-square-icon-button:first-child,
+.vt-studio-square-icon-button-group > button:first-child {
+  border-top-left-radius: var(--vt-icon-group-radius);
+  border-bottom-left-radius: var(--vt-icon-group-radius);
+}
 
-.vt-studio-square-icon-button-group > [data-vt-studio-icon-button="true"]:focus-visible,
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"]:last-child,
+.vt-studio-square-icon-button-group > .vt-studio-square-icon-button:last-child,
+.vt-studio-square-icon-button-group > button:last-child {
+  border-right: 0 !important;
+  border-top-right-radius: var(--vt-icon-group-radius);
+  border-bottom-right-radius: var(--vt-icon-group-radius);
+}
+
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"] > [data-vt-studio-button-face],
+.vt-studio-square-icon-button-group > .vt-studio-square-icon-button > [data-vt-studio-button-face] {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0 !important;
+  border-radius: inherit !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.vt-studio-square-icon-button-group > :first-child > [data-vt-studio-button-face] {
+  border-top-left-radius: var(--vt-icon-group-radius, 6px) !important;
+  border-bottom-left-radius: var(--vt-icon-group-radius, 6px) !important;
+}
+.vt-studio-square-icon-button-group > :last-child > [data-vt-studio-button-face] {
+  border-top-right-radius: var(--vt-icon-group-radius, 6px) !important;
+  border-bottom-right-radius: var(--vt-icon-group-radius, 6px) !important;
+}
+.vt-studio-square-icon-button-group > button,
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"] {
+  overflow: visible !important;
+}
+
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"]:focus-visible,
 .vt-studio-square-icon-button-group > .vt-studio-square-icon-button:focus-visible,
 .vt-studio-square-icon-button-group > button:focus-visible {
   outline: calc(var(--vt-icon-group-stroke) * var(--vt-studio-focus-outline-width-ratio, 0.65))
@@ -5146,7 +5185,7 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
   z-index: 1;
 }
 
-.vt-studio-square-icon-button-group > [data-vt-studio-icon-button="true"]:disabled,
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"]:disabled,
 .vt-studio-square-icon-button-group > button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -6494,6 +6533,43 @@ button.vt-studio-circle-icon-button > [data-vt-studio-button-face] {
 }
 
 /* A joined icon toolbar is always a single horizontal row; each face remains square. */
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  width: max-content;
+  max-width: 100%;
+  height: var(--vt-icon-group-size, 44px);
+  min-height: var(--vt-icon-group-size, 44px);
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 var(--vt-icon-group-size, 44px);
+  width: var(--vt-icon-group-size, 44px);
+  min-width: var(--vt-icon-group-size, 44px);
+  max-width: var(--vt-icon-group-size, 44px);
+  height: var(--vt-icon-group-size, 44px);
+  min-height: var(--vt-icon-group-size, 44px);
+  margin: 0;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button > [data-vt-studio-button-face] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button:first-child > [data-vt-studio-button-face] {
+  border-radius: var(--vt-icon-group-radius, 6px) 0 0 var(--vt-icon-group-radius, 6px);
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button:last-child > [data-vt-studio-button-face] {
+  border-radius: 0 var(--vt-icon-group-radius, 6px) var(--vt-icon-group-radius, 6px) 0;
+}
 
 /* Expanded collapsing split modules continue the header's bottom rule across
    both icon rails and the disclosure rail; the closed state is unchanged. */
@@ -6647,4 +6723,17 @@ button.vt-studio-resource-split-button.is-active {
   bottom: calc(-1 * var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px)));
   height: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px));
   background: #000;
+}
+
+
+/* Check and X boxes are always square; circular geometry is reserved for radio controls. */
+button.vt-studio-44-choice.is-checkbox {
+  width: var(--vt-studio-control-height, 44px);
+  min-width: var(--vt-studio-control-height, 44px);
+  max-width: var(--vt-studio-control-height, 44px);
+  height: var(--vt-studio-control-height, 44px);
+  min-height: var(--vt-studio-control-height, 44px);
+  max-height: var(--vt-studio-control-height, 44px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--vt-studio-control-radius, 6px);
 }

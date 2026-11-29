@@ -716,12 +716,12 @@ describe("compact Studio button shell and face width regression", () => {
 
  it("keeps compact shell padding at zero and the face/shadow anchored to the same shell width", () => {
   const studioCss = studioControlStyles()
-  const compactShellRule = studioCss.match(/button\[data-vt-studio-button="true"\]\[data-size="compact"\]:not\(\[data-split-left="true"\]\):not\(\[data-icon-only="true"\]\) \{[^}]*\}/s)?.[0] ?? ""
+  const compactShellRule = studioCss.match(/button\[data-vt-studio-button="true"\]\[data-size="compact"\]:not\(\[data-split-left="true"\]\):not\(\.vt-studio-square-icon-button\) \{[^}]*\}/s)?.[0] ?? ""
 
   expect(compactShellRule).toMatch(/padding:\s*0(?:;| !important;)/)
   expect(compactShellRule).toContain("width: max-content;")
   expect(studioCss).toContain('button[data-vt-studio-button="true"]::before { content:""; position:absolute; z-index:0; inset:0;')
-  expect(studioCss).toContain('button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not([data-icon-only="true"]) > [data-vt-studio-button-face] {')
+  expect(studioCss).toContain('button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] {')
   expect(studioCss).toContain("width: auto;")
  })
 

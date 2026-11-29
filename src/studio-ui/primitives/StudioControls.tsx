@@ -420,7 +420,7 @@ const StudioRadioMotion: React.FC<{ motion: "build" | "orbit" | "spiral"; direct
 }
 
 export const StudioChoice: React.FC<StudioChoiceProps> = ({
-  kind, mark = "check", skin = "solid", checked, className, shape = "round", sizeVariant = "standard",
+  kind, mark = "check", skin = "solid", checked, className, shape = kind === "checkbox" ? "rect" : "round", sizeVariant = "standard",
   type = "button", onClick, disabled, ...props
 }) => {
   const [uncontrolledChecked, setUncontrolledChecked] = React.useState(false)
@@ -1230,20 +1230,6 @@ export const StudioActionButton = React.forwardRef<HTMLButtonElement, StudioActi
 )
 StudioActionButton.displayName = "StudioActionButton"
 
-export interface StudioIconButtonProps extends Omit<StudioButtonProps, "children"> {
-  icon: React.ReactNode
-  label: string
-}
-
-export const StudioIconButton = React.forwardRef<HTMLButtonElement, StudioIconButtonProps>(
-  ({ icon, label, ...props }, ref) => (
-    <StudioButton ref={ref} aria-label={label} data-icon-only="true" {...props}>
-      <span aria-hidden="true" data-vt-studio-button-icon>{icon}</span>
-    </StudioButton>
-  ),
-)
-StudioIconButton.displayName = "StudioIconButton"
-
 
 export type StudioSquareIconButtonVariant = "v1" | "v2" | "v3" | "v4"
 export type StudioSquareIconPreset = "heart" | "bell" | "sun-moon" | "lock-unlock" | "download-check" | "refresh" | "like"
@@ -1394,13 +1380,12 @@ export const StudioSquareIconButton = React.forwardRef<HTMLButtonElement, Studio
         aria-describedby={describedBy}
         aria-pressed={selectable ? isSelected : undefined}
         selected={selectable && isSelected}
-        data-vt-studio-icon-button="true"
+        data-vt-studio-square-icon-button="true"
         data-icon-size-variant={iconSizeVariant}
         data-control-size={sizeVariant}
         data-icon-variant={variant}
         data-icon-effect={effect}
         data-icon-preset={iconPreset}
-        data-icon-only="true"
         data-icon-active={isSelected || isSuccess || animate ? "true" : "false"}
         data-pop={replayOnActivation && animationKey > 0 ? "true" : undefined}
         data-success={isSuccess ? "true" : undefined}
@@ -1635,7 +1620,7 @@ export const StudioSquareIconButtonGroup = React.forwardRef<HTMLDivElement, Stud
         role="toolbar"
         aria-label={ariaLabel}
         data-vt-studio-control="true"
-        data-vt-studio-icon-button-group="true"
+        data-vt-studio-square-icon-button-group="true"
         data-size={sizeVariant}
         className={studioClasses("vt-studio-square-icon-button-group", className)}
       >

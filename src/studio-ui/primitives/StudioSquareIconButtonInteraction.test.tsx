@@ -267,7 +267,7 @@ describe("StudioSquareIconButtonGroup exclusive selection", () => {
         <StudioSquareIconButton label="Three" icon={<span>3</span>} variant="v3" />
       </StudioSquareIconButtonGroup>);
     });
-    const group = host.querySelector('[data-vt-studio-icon-button-group="true"]');
+    const group = host.querySelector('[data-vt-studio-square-icon-button-group="true"]');
     const buttons = [...(group?.querySelectorAll("button") ?? [])];
     expect(group?.classList.contains("vt-studio-square-icon-button-group")).toBe(true);
     expect(buttons.filter(button => button.getAttribute("aria-pressed") === "true")).toHaveLength(1);

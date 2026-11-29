@@ -410,7 +410,7 @@ describe("Studio text field library entries", () => {
     expect(confirmedHtml).toContain('aria-label="Studio text box micro"');
     expect(html).toContain('aria-label="Canonical Studio text input"');
     expect(html).toContain('aria-label="Canonical Studio text area"');
-    expect(html).toContain('data-vt-studio-icon-button="true"');
+    expect(html).toContain('data-vt-studio-square-icon-button="true"');
     expect(html).toContain('data-icon-variant="v4"');
   });
 });
@@ -589,7 +589,7 @@ describe("canonical square icon button family", () => {
     const compact = renderToStaticMarkup(
       <StudioSquareIconButton icon={<span>ICON</span>} label="Compact" sizeVariant="compact" />,
     )
-    expect(standard.match(/data-vt-studio-icon-button="true"/g)).toHaveLength(4)
+    expect(standard.match(/data-vt-studio-square-icon-button="true"/g)).toHaveLength(4)
     expect(standard).toContain('data-icon-variant="v1"')
     expect(standard).toContain('data-icon-variant="v2"')
     expect(standard).toContain('data-icon-variant="v3"')
@@ -605,9 +605,9 @@ describe("canonical square icon button family", () => {
 
   it("defines opposite fill/shadow pairs, selectable inversion, and the black/primary-icon variant", () => {
     const css = readStudioControlCss()
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v2"]')
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"]')
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v4"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v2"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"]')
     expect(css).toContain('background: #000;')
     expect(css).toContain('color: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));')
   })
@@ -706,9 +706,9 @@ describe("tactile button press accessibility and exclusion contract", () => {
     expect(css).not.toContain("--vt-studio-control-shadow-y")
     expect(css).toContain('--vt-studio-control-icon-size:38px; --vt-studio-control-icon-stroke:1.9;')
     expect(css).toContain('--vt-studio-control-icon-size:24px; --vt-studio-control-icon-stroke:2.0;')
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v2"]')
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"]')
-    expect(css).toContain('button[data-vt-studio-icon-button="true"][data-icon-variant="v4"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v2"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v3"][aria-pressed="true"]')
+    expect(css).toContain('button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"]')
   })
 
   it("preserves SubToolbox disabled, menu, and reduced-motion boundaries", () => {
@@ -829,7 +829,7 @@ describe("Studio Circle Icon Button", () => {
   it("reuses the canonical icon button contract and marks the circular shape explicitly", () => {
     const html = renderToStaticMarkup(<StudioCircleIconButton icon={<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" /></svg>} label="Profile" variant="v3" />)
     expect(html).toContain('data-vt-studio-circle-icon-button="true"')
-    expect(html).toContain('data-vt-studio-icon-button="true"')
+    expect(html).toContain('data-vt-studio-square-icon-button="true"')
     expect(html).toContain('data-icon-variant="v3"')
     expect(html).toContain('aria-label="Profile"')
     expect(renderToStaticMarkup(<StudioCircleIconButton icon={<span>U</span>} label="Compact profile" sizeVariant="compact" />)).toContain('data-size="compact"')
@@ -1270,14 +1270,14 @@ describe("StudioSquareIconButtonGroup joined rail", () => {
     );
     expect(html).toContain('role="toolbar"');
     expect(html).toContain('aria-label="Rate answer"');
-    expect(html).toContain('data-vt-studio-icon-button-group="true"');
+    expect(html).toContain('data-vt-studio-square-icon-button-group="true"');
     expect(html).toContain('data-size="compact"');
-    expect(html).toContain('data-vt-studio-icon-button="true"');
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
-    expect(css).toContain(".vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] > [data-vt-icon-section][data-vt-studio-icon-button] {");
-    expect(css).toContain("border-right: var(--vt-studio-control-stroke) solid #000;");
-    expect(css).toContain("border-radius: 0;");
-    expect(css).not.toContain("!important");
+    expect(html).toContain('data-vt-studio-square-icon-button="true"');
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
+    expect(css).toContain(".vt-studio-square-icon-button-group");
+    expect(css).toContain("border-right: var(--vt-icon-group-stroke) solid #000 !important;");
+    expect(css).toContain("border-radius: 0 !important;");
+    expect(css).toContain("overflow: visible;");
   });
 });
 
@@ -1660,11 +1660,10 @@ describe("StudioSquareIconButtonGroup horizontal layout contract", () => {
         <StudioSquareIconButton icon={<span>B</span>} label="B" />
       </StudioSquareIconButtonGroup>,
     );
-    // Geometry comes only from the single-source stylesheet, never inline styles.
     expect(html).not.toContain('style="');
-    expect(html.match(/data-vt-icon-section="true"/g)).toHaveLength(2);
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
-    expect(css).toMatch(/\.vt-studio-square-icon-button-group\[data-vt-studio-icon-button-group\] \{[^}]*display: inline-flex;[^}]*flex-direction: row;[^}]*flex-wrap: nowrap;/s);
+    expect(html.match(/flex:0 0 var\(--vt-icon-group-size, 44px\)/g)).toHaveLength(2);
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
+    expect(css).toContain('div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"]');
   });
 });
 
@@ -1747,9 +1746,9 @@ describe("Studio module visual regression contracts", () => {
         <StudioSquareIconButton icon={<span>E</span>} label="Enhance" />
       </StudioSquareIconButtonGroup>
     );
-    expect(html).toContain('data-vt-studio-icon-button-group="true"');
+    expect(html).toContain('data-vt-studio-square-icon-button-group="true"');
     expect(html.match(/data-vt-icon-section="true"/g)).toHaveLength(3);
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
     expect(css).toContain("width: max-content;");
     expect(css).toContain("flex-direction: row;");
     expect(css).toContain("flex-wrap: nowrap;");

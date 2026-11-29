@@ -62,7 +62,7 @@ describe("confirmed composite primitive catalog", () => {
     for (const primitive of [
       "StudioButton", "StudioActionButton", "StudioTwoLineButton", "StudioSplitTwoLineButton",
       "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
-      "StudioIconButton", "StudioSquareIconButton", "StudioCircleIconButton", "StudioSquareIconButtonGroup",
+      "StudioSquareIconButton", "StudioCircleIconButton", "StudioSquareIconButtonGroup",
       "StudioPlayPauseButton", "StudioSwitch", "StudioChoice", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
       "StudioTextInput",
       "StudioTextArea", "StudioTextBox",
@@ -284,7 +284,7 @@ describe("confirmed composite primitive catalog", () => {
     const html = renderToStaticMarkup(<StudioHubConfirmedPrimitiveCatalog />)
     expect(html).toContain('Circle Icon Button · 44px + 28px')
     expect(html).toContain('data-vt-studio-circle-icon-button="true"')
-    expect(html).toContain('data-vt-studio-icon-button="true"')
+    expect(html).toContain('data-vt-studio-square-icon-button="true"')
     expect(html).toContain('data-vt-library-component="StudioCircleIconButton"')
     expect(html).toContain('aria-label="Circle icon button V1"')
     expect(html).toContain('aria-label="Compact circle icon button V4"')
@@ -491,7 +491,7 @@ it("keeps one square-icon family and exposes all four canonical toggle/choice sk
   expect(html).toContain("COUNTER-CONTROLLED · UP / DOWN")
   const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
   const css = readStudioControlCss()
-  expect(source).toContain("StudioIconButton · All Five Sizes")
+  expect(source).not.toContain("StudioIconButton")
   expect(source).not.toContain('title="Icon Button · 44px + 28px"')
   expect(source).toContain("const CHOICE_SKINS = CANONICAL_SKINS")
   expect(source).toContain("const WORD_TOGGLE_SKINS = CANONICAL_SKINS")
@@ -962,7 +962,7 @@ describe("confirmed individual module variant completeness", () => {
     expect(wordFamily).toContain("WORD_TOGGLE_SKINS.map");
     expect(wordFamily).toContain('["60", "44", "28", "20", "12"]');
     expect(dropdownFamily).toContain("StudioLegendMultiDropdown");
-    expect(source).toContain("StudioIconButton · All Five Sizes");
+    expect(source).not.toContain("StudioIconButton");
     expect(source).toContain('data-vt-library-component=');
     expect(source).toContain('["supreme", "mini", "micro"] as const');
     expect(dropdownFamily).toContain("StudioSplitLeftDropdown");
@@ -1322,9 +1322,8 @@ describe("Studio field, module, and resource primitive defaults", () => {
 describe("Studio icon and expanded split-module geometry regressions", () => {
   it("keeps the square icon button group horizontal and circle icon faces visibly bordered", () => {
     const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    const section = readFileSync(resolve(process.cwd(), "src/styles/studio-split-icon-section.css"), "utf8");
-    expect(section).toContain('.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] {');
-    expect(section).toContain("flex-direction: row;");
+    expect(css).toContain('div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"]');
+    expect(css).toContain("flex-direction: row;");
     expect(css).toContain("button.vt-studio-circle-icon-button > [data-vt-studio-button-face]");
     expect(css).toContain("border: var(--vt-studio-control-stroke, 3px) solid #000;");
     expect(css).toContain("border-radius: 50%;");

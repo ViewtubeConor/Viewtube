@@ -21,8 +21,8 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"] [data-vt
 }
 button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-size="standard"] { font-size: 16px; }
 button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-size="compact"] { font-size: 11px; }
-[data-vt-studio-icon-button="true"], .vt-studio-square-icon-button { display: grid !important; place-items: center !important; width: var(--vt-studio-control-height); height: var(--vt-studio-control-height); padding: 0 !important; }
-[data-vt-studio-icon-button="true"] svg, .vt-studio-square-icon-button svg { display: block; width: var(--vt-studio-control-icon-size); height: var(--vt-studio-control-icon-size); margin: 0; }
+[data-vt-studio-square-icon-button="true"], .vt-studio-square-icon-button { display: grid !important; place-items: center !important; width: var(--vt-studio-control-height); height: var(--vt-studio-control-height); padding: 0 !important; }
+[data-vt-studio-square-icon-button="true"] svg, .vt-studio-square-icon-button svg { display: block; width: var(--vt-studio-control-icon-size); height: var(--vt-studio-control-icon-size); margin: 0; }
 
 /* Bar toggle's center track owns the flexible middle cell; overflow is visible only for its value tooltip. */
 .vt-studio-split-shell.vt-studio-value-toggle--bar {
@@ -185,7 +185,7 @@ button[data-vt-studio-control="true"].vt-studio-44-choice.is-color-swap:is(.is-o
 
 
 /* Regression recovery: icon-button perimeter and selected palette ownership. */
-button[data-vt-studio-icon-button="true"]:not(.vt-studio-square-icon-button-group > button),
+button[data-vt-studio-square-icon-button="true"]:not(.vt-studio-square-icon-button-group > button),
 button.vt-studio-square-icon-button:not(.vt-studio-square-icon-button-group > button) {
   border: var(--vt-studio-control-stroke, 3px) solid #000;
   border-radius: var(--vt-studio-control-radius, 6px);
@@ -193,11 +193,11 @@ button.vt-studio-square-icon-button:not(.vt-studio-square-icon-button-group > bu
 button[data-vt-studio-circle-icon-button="true"] {
   border-radius: 50%;
 }
-.vt-studio-square-icon-button-group > [data-vt-studio-icon-button="true"][aria-pressed="true"],
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"][aria-pressed="true"],
 .vt-studio-square-icon-button-group > button[aria-pressed="true"] {
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) !important;
 }
-.vt-studio-square-icon-button-group > [data-vt-studio-icon-button="true"][aria-pressed="true"] > [data-vt-studio-button-face],
+.vt-studio-square-icon-button-group > [data-vt-studio-square-icon-button="true"][aria-pressed="true"] > [data-vt-studio-button-face],
 .vt-studio-square-icon-button-group > button[aria-pressed="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) !important;
 }
