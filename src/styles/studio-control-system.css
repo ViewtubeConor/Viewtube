@@ -865,11 +865,6 @@ button[data-vt-studio-control="true"].vt-studio-44-choice {
   min-height: 0 !important;
   padding: 0 !important;
 }
-button[data-vt-studio-control="true"].vt-studio-44-switch:focus-visible,
-button[data-vt-studio-control="true"].vt-studio-44-choice:focus-visible {
-  outline: 3px solid var(--vt-studio-control-secondary, var(--pair-b)) !important;
-  outline-offset: 0.3cqw;
-}
 /* Word toggles keep their intentional 3px/2px frame, but size to their own
    labels and stay inside the module instead of inheriting action-button layout. */
 [data-vt-studio-control="true"].vt-studio-44-word-toggle {
@@ -1252,11 +1247,6 @@ button.vt-studio-44-choice.is-rect { border-radius: 7.333px; }
   background: var(--vt-studio-control-secondary, var(--pair-b));
 }
 .vt-studio-44-choice.is-checkbox.is-white-indicator svg { stroke: white !important; }
-.vt-studio-44-switch:focus-visible,
-.vt-studio-44-choice:focus-visible {
-  outline: 3px solid var(--vt-studio-control-secondary, var(--pair-b)) !important;
-  outline-offset: 3px;
-}
 @media (prefers-reduced-motion: reduce) {
   .vt-studio-44-switch,
   .vt-studio-44-handle,
@@ -6743,10 +6733,21 @@ button.vt-studio-44-choice.is-checkbox {
    the resting track, secondary outline at 65% of the border, zero offset.
    Covers switch, choice (radio/checkbox/X checkbox), word toggle and vertical
    word toggle. No layout shift: outline only. */
-.vt-studio-44-switch:focus-visible,
-.vt-studio-44-choice:focus-visible,
-button[data-vt-studio-control="true"].vt-studio-44-switch:focus-visible,
-button[data-vt-studio-control="true"].vt-studio-44-choice:focus-visible,
+
+/* Switch and choice engage on :focus (pointer and keyboard), like fields and the
+   value toggles; :focus-visible alone left pointer focus with no focus mode. */
+.vt-studio-44-switch:focus,
+.vt-studio-44-choice:focus {
+  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))) solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b))) !important;
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px) !important;
+  color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
+}
+.vt-studio-44-switch:not(.is-on):focus { background-color: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a, #20f13e)) 15%, white); }
+.vt-studio-44-choice:focus svg,
+.vt-studio-44-choice:focus svg * { stroke: var(--vt-studio-number-active-color, #000) !important; }
+
+/* Word toggle and vertical word toggle: unchanged (keyboard :focus-visible). */
 .vt-studio-44-word-toggle:has(> button:focus-visible),
 [data-vt-studio-control="true"].vt-studio-44-word-toggle:has(> button:focus-visible),
 .vt-studio-vertical-word-toggle:focus-visible,
@@ -6756,14 +6757,9 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"]:focus-visib
   color: var(--vt-studio-number-active-color, #000);
   -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
 }
-.vt-studio-44-switch:not(.is-on):focus-visible,
 .vt-studio-44-word-toggle:has(> button:focus-visible),
 .vt-studio-vertical-word-toggle:focus-visible {
   background-color: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a, #20f13e)) 15%, white);
-}
-.vt-studio-44-choice:focus-visible svg,
-.vt-studio-44-choice:focus-visible svg * {
-  stroke: var(--vt-studio-number-active-color, #000) !important;
 }
 .vt-studio-44-word-toggle:has(> button:focus-visible) > button,
 .vt-studio-vertical-word-toggle:focus-visible .vt-studio-vertical-word-toggle__word {

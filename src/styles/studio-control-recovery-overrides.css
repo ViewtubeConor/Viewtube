@@ -398,21 +398,6 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] [data-vt-studio-sp
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor !important;
 }
 
-/* Side / double-side toggles: default + focus text use global control text color */
-.vt-studio-side-toggle,
-.vt-studio-double-side-toggle,
-.vt-studio-value-toggle[data-kind="side"],
-.vt-studio-value-toggle[data-kind="double-side"] {
-  color: #000 !important;
-}
-.vt-studio-side-toggle:focus-visible,
-.vt-studio-double-side-toggle:focus-visible,
-.vt-studio-value-toggle[data-kind="side"]:focus-visible,
-.vt-studio-value-toggle[data-kind="double-side"]:focus-visible {
-  color: #000 !important;
-  outline-color: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
-}
-
 /* Collapsing module: one stroke only when open (no stacked head border + body top) */
 .vt-studio-collapsing-split-module[open] > .vt-studio-collapsing-split-module__head,
 .vt-studio-collapsing-split-module[open] > summary.vt-studio-collapsing-split-module__head {

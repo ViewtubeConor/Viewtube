@@ -31,6 +31,10 @@
 .vt-studio-value-toggle__arrow { --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .82); --vt-studio-stepper-icon-stroke: 3.75; }
 .vt-studio-value-toggle__arrow svg { display: block; width: var(--vt-studio-stepper-icon-size); height: var(--vt-studio-stepper-icon-size); max-width: 100%; max-height: 100%; }
 .vt-studio-value-toggle__arrow:disabled { opacity: .35; cursor: not-allowed; }
+/* The outer shell alone owns the secondary focus outline (:focus-within); a rail
+   button must not add the browser's default dark focus ring on top of it. */
+.vt-studio-value-toggle__arrow:focus,
+.vt-studio-value-toggle__arrow:focus-visible { outline: none; }
 .vt-studio-split-shell.vt-studio-value-toggle > [data-vt-studio-split-label] {
   min-width: 0; width: 100%; overflow: hidden; padding: 0 calc(var(--vt-studio-control-stroke, 3px) * 1.33);
   background: var(--vt-toggle-fill); color: var(--vt-toggle-text);
