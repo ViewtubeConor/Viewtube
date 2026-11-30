@@ -501,8 +501,8 @@
   aspect-ratio: 1 / 1 !important;
 }
 
-.vt-confirmed-catalog [data-vt-studio-square-icon-button="true"],
-.vt-confirmed-catalog .vt-studio-square-icon-button {
+.vt-confirmed-catalog [data-vt-studio-square-icon-button="true"]:not([data-vt-studio-circle-icon-button]),
+.vt-confirmed-catalog .vt-studio-square-icon-button:not(.vt-studio-circle-icon-button) {
   width: var(--vt-studio-control-height) !important;
   height: var(--vt-studio-control-height) !important;
   max-width: var(--vt-studio-control-height) !important;
