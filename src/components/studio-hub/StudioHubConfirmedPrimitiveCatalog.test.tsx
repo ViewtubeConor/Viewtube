@@ -491,6 +491,7 @@ it("keeps one square-icon family and exposes all four canonical toggle/choice sk
   expect(html).toContain("COUNTER-CONTROLLED · UP / DOWN")
   const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
   const css = readStudioControlCss()
+  expect(source).toContain("StudioRadio · All Five Sizes")
   expect(source).not.toContain("StudioIconButton")
   expect(source).not.toContain('title="Icon Button · 44px + 28px"')
   expect(source).toContain("const CHOICE_SKINS = CANONICAL_SKINS")
@@ -809,9 +810,9 @@ describe("public export representative runtime coverage", () => {
       "Studioarea",
       "Studiotoggle",
       "Studioswitch",
-      "Studioradio",
-      "Studiocheck",
-      "Studioxbox",
+      "StudioRadio",
+      "StudioCheckbox",
+      "StudioXCheckbox",
       "StudioComponentGrid",
       "StudioComponentGridCell",
       "StudioComponentGridRow",
@@ -963,6 +964,7 @@ describe("confirmed individual module variant completeness", () => {
     expect(wordFamily).toContain('["60", "44", "28", "20", "12"]');
     expect(dropdownFamily).toContain("StudioLegendMultiDropdown");
     expect(source).not.toContain("StudioIconButton");
+    expect(source).toContain("StudioRadio · All Five Sizes");
     expect(source).toContain('data-vt-library-component=');
     expect(source).toContain('["supreme", "mini", "micro"] as const');
     expect(dropdownFamily).toContain("StudioSplitLeftDropdown");

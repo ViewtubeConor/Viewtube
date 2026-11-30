@@ -148,7 +148,7 @@ test("top direct-representative module covers the full explicitly exported contr
     "StudioButton", "StudioTwoLineButton", "StudioSplitTwoLineButton", "StudioActionButton",
     "StudioSquareIconButton", "StudioSquareIconButtonGroup", "StudioCircleIconButton",
     "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
-    "StudioPlayPauseButton", "StudioSwitch", "StudioChoice", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
+    "StudioPlayPauseButton", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
     "StudioNumberInput", "StudioTextInput", "StudioTextArea", "StudioTextBox",
     "StudioDropdown", "StudioLegendMultiDropdown", "StudioSplitLeftDropdown",
     "StudioArrowToggle", "StudioBarToggle", "StudioWordToggle", "StudioVerticalWordToggle",

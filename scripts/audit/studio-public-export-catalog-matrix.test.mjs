@@ -54,7 +54,7 @@ test("critical public primitives have direct representatives in the confirmed ca
     "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelAccordion", "StudioInlineStepper", "StudioSplitStepper",
     "StudioDropdown", "StudioPublishingCard", "StudioLedBadgeTab",
     "StudioChatComposerDock", "StudioChatResponseShell",
-    "StudioInput", "Studioarea", "Studiotoggle", "Studioswitch", "Studioradio", "Studiocheck", "Studioxbox",
+    "StudioInput", "Studioarea", "Studiotoggle", "Studioswitch",
     "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow",
   ];
   const missingFromBarrel = critical.filter(name => !valueExports.some(item => item.name === name));

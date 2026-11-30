@@ -225,7 +225,7 @@
   width: 100%;
   min-width: 0;
 }
-.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :not(span):not(.vt-studio-square-icon-button-group) {
+.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :not(span):not(.vt-studio-square-icon-button-group):not(.vt-studio-square-icon-button):not([data-vt-studio-circle-icon-button]) {
   width: 100%;
   min-width: 0;
   max-width: none;

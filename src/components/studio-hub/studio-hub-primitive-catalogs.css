@@ -3310,7 +3310,7 @@
   width: 100%;
   min-width: 0;
 }
-.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :is(button, input, textarea, select, [data-vt-studio-control]):not(.vt-studio-counter):not(.vt-studio-side-counter):not(.vt-studio-left-counter):not(.vt-studio-square-icon-button-group) {
+.vt-confirmed-direct-primitive-rows > .vt-confirmed-variant > :is(button, input, textarea, select, [data-vt-studio-control]):not(.vt-studio-counter):not(.vt-studio-side-counter):not(.vt-studio-left-counter):not(.vt-studio-square-icon-button-group):not(.vt-studio-square-icon-button):not([data-vt-studio-circle-icon-button]) {
   width: 100%;
   min-width: 0;
 }

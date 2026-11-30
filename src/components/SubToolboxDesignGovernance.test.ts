@@ -624,7 +624,7 @@ describe("subtoolbox design governance", () => {
     const subtoolboxPrimitives = source("src/components/subtoolbox/SubToolboxPrimitives.tsx")
     const subtoolboxCss = source("src/styles/subtoolbox-system.css")
 
-    for (const primitive of ["Studioinput", "Studioarea", "Studiotoggle", "Studioswitch", "Studioradio", "Studiocheck", "Studioxbox"]) {
+    for (const primitive of ["Studioinput", "Studioarea", "Studiotoggle", "Studioswitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox"]) {
       expect(studioControls).toContain(primitive)
       expect(publicIndex).toContain(primitive)
     }

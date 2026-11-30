@@ -47,10 +47,11 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Split Button Family · All Sizes × Left / Right / Double / Two-Line", family: "buttons", combined: true },
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
   { title: "StudioChatComposerDock · Message Composer Layout", family: "chat-meta" },
-  { title: "StudioChoice · All Five Sizes", family: "choice-toggles", combined: true },
+  { title: "StudioRadio · All Five Sizes", family: "choice-toggles", combined: true },
   { title: "Compatibility Field Exports · Standard", family: "text-fields" },
   { title: "Compatibility Control Exports · Standard", family: "choice-toggles" },
   { title: "Component Grid · Grid / Cell / Row", family: "accordions-layout" },
+  { title: "Layout Builder · Module + Tool", family: "accordions-layout" },
   { title: "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro", family: "counters" },
   { title: "Studio Text Input · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
   { title: "Studio Text Area · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
@@ -101,8 +102,8 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
 
 export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioButton", "StudioNumberInput", "StudioInput", "StudioTextInput", "StudioTextArea", "StudioTextBox",
-  "Studioarea", "Studiotoggle", "Studioswitch", "Studioradio", "Studiocheck", "Studioxbox",
-  "StudioChoice", "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
+  "Studioarea", "Studiotoggle", "Studioswitch",
+  "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
   "StudioCounter", "StudioSideCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioLeftCounter",
   "StudioLeftWordCounter", "StudioLeftWordSlider", "StudioInlineStepper", "StudioSplitStepper", "StudioDoubleSplitSlider",
   "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter",
@@ -111,7 +112,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioDoubleSplitButton", "StudioSplitRightButton", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
   "StudioBrainStatusBadge", "StudioBrainStatusIndicator", "StudioSpectrumTag", "StudioCloseableBadge", "StudioTagEditor", "StudioUploadFrame",
   "StudioDropdown", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown",
-  "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow",
+  "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow", "StudioLayoutBuilder",
   "StudioInterModule", "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon", "StudioAccentRailModule", "StudioIconTitleModule",
   "StudioVideoModule", "StudioVideoSelector", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
@@ -119,7 +120,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
 ] as const
 
 export const isAllowedCombinedModuleTitle = (title: string): boolean =>
-  /^(?:Switches, Radios & Checkboxes|Word Toggles ·|Arrow \/ Side \/ Double Side \/ Bar Toggles|Arrow Toggle ·|Side Toggle ·|Double Side Toggle ·|Bar Toggle ·|StudioChoice ·|Split Button Family ·|Split-left Badge ·)/.test(title)
+  /^(?:Switches, Radios & Checkboxes|Word Toggles ·|Arrow \/ Side \/ Double Side \/ Bar Toggles|Arrow Toggle ·|Side Toggle ·|Double Side Toggle ·|Bar Toggle ·|StudioRadio ·|Split Button Family ·|Split-left Badge ·)/.test(title)
 
 type Matcher = { family: ConfirmedCatalogFamilyId; title?: RegExp; componentNames?: string[] }
 const CLASSIFIERS: Matcher[] = [
@@ -135,7 +136,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "dropdowns", title: /Dropdown|StudioVideoSelector/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
   { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Accent Rail|Icon Title|StudioAccentRailModule|StudioIconTitleModule|StudioVideoModule|Multi Section Module|StudioMultiSectionModule|Resource Button/ },
-  { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid/ },
+  { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid|Layout Builder/ },
   { family: "chat-meta", title: /StudioChatComposerDock|StudioChatResponseShell|Response Meta Row|StudioResponseMetaRow/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "compositions", title: /Publishing Card/ },

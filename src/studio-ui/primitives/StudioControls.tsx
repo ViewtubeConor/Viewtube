@@ -1017,20 +1017,20 @@ export const StudioVerticalWordToggle: React.FC<StudioVerticalWordToggleProps> =
 StudioVerticalWordToggle.displayName = "StudioVerticalWordToggle";
 
 
-export const Studioradio: React.FC<Omit<StudioChoiceProps, "kind" | "mark">> = props => <StudioChoice {...props} kind="radio" />
-Studioradio.displayName = "Studioradio"
-export const Studiocheck: React.FC<Omit<StudioChoiceProps, "kind" | "mark">> = props => <StudioChoice {...props} kind="checkbox" mark="check" />
-Studiocheck.displayName = "Studiocheck"
-export const Studioxbox: React.FC<Omit<StudioChoiceProps, "kind" | "mark">> = props => <StudioChoice {...props} kind="checkbox" mark="xwide" />
-Studioxbox.displayName = "Studioxbox"
+/** One canonical radio, one canonical checkmark checkbox and one canonical X checkbox. Checks are square by default; radios are round. */
+export type StudioRadioProps = Omit<StudioChoiceProps, "kind" | "mark">
+export type StudioCheckboxProps = Omit<StudioChoiceProps, "kind" | "mark">
+export const StudioRadio: React.FC<StudioRadioProps> = ({ shape = "round", ...props }) => <StudioChoice {...props} shape={shape} kind="radio" />
+StudioRadio.displayName = "StudioRadio"
+export const StudioCheckbox: React.FC<StudioCheckboxProps> = ({ shape = "rect", ...props }) => <StudioChoice {...props} shape={shape} kind="checkbox" mark="check" />
+StudioCheckbox.displayName = "StudioCheckbox"
+export const StudioXCheckbox: React.FC<StudioCheckboxProps> = ({ shape = "rect", ...props }) => <StudioChoice {...props} shape={shape} kind="checkbox" mark="xwide" />
+StudioXCheckbox.displayName = "StudioXCheckbox"
 export const Studioarea = StudioTextArea
 
 /** Canonical public names; lowercase legacy exports remain compatibility aliases. */
 export const StudioSwitch = Studioswitch
 export const StudioWordToggle = Studiotoggle
-export const StudioRadio = Studioradio
-export const StudioCheckbox = Studiocheck
-export const StudioXCheckbox = Studioxbox
 
 export type StudioButtonVariant = "v1" | "v2" | "v3" | "v4" | "v5" | "v6" | "v7"
 
@@ -1229,7 +1229,6 @@ export const StudioActionButton = React.forwardRef<HTMLButtonElement, StudioActi
   ),
 )
 StudioActionButton.displayName = "StudioActionButton"
-
 
 export type StudioSquareIconButtonVariant = "v1" | "v2" | "v3" | "v4"
 export type StudioSquareIconPreset = "heart" | "bell" | "sun-moon" | "lock-unlock" | "download-check" | "refresh" | "like"

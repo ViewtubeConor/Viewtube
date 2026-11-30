@@ -34,9 +34,6 @@ export {
   Studioarea,
   Studiotoggle,
   Studioswitch,
-  Studioradio,
-  Studiocheck,
-  Studioxbox,
   StudioChoice,
   StudioLegendMultiDropdown,
   StudioCounter,
@@ -137,6 +134,7 @@ export { StudioPanelAccordion } from "./primitives/StudioPanelAccordion";
 export type { StudioPanelAccordionProps, StudioPanelAccordionItem } from "./primitives/StudioPanelAccordion";
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
+export { StudioLayoutBuilder, STUDIO_LAYOUT_BUILDER_ENTRIES } from "./primitives/StudioLayoutBuilder"
 export {
   StudioSpectrumIcon,
   StudioIconBadge,
@@ -162,6 +160,7 @@ export type {
   StudioVideoOption,
   StudioVideoSelectorProps,
 } from "./primitives/StudioDashboardPrimitives";
+export type { StudioLayoutBuilderProps, StudioLayoutBuilderEntry, StudioLayoutBuilderWidth } from "./primitives/StudioLayoutBuilder";
 export type { StudioComponentGridProps, StudioComponentGridCellProps, StudioGridSize, StudioGridCorners } from "./primitives/StudioComponentGrid";
 
 export { StudioDropdown } from "./primitives/StudioDropdown"

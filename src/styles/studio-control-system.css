@@ -6737,3 +6737,41 @@ button.vt-studio-44-choice.is-checkbox {
   aspect-ratio: 1 / 1;
   border-radius: var(--vt-studio-control-radius, 6px);
 }
+
+/* ── Toggle primitives use the global default focus contract ─────────────────
+   Same contract as fields and counters: black text/glyph, 15% primary fill on
+   the resting track, secondary outline at 65% of the border, zero offset.
+   Covers switch, choice (radio/checkbox/X checkbox), word toggle and vertical
+   word toggle. No layout shift: outline only. */
+.vt-studio-44-switch:focus-visible,
+.vt-studio-44-choice:focus-visible,
+button[data-vt-studio-control="true"].vt-studio-44-switch:focus-visible,
+button[data-vt-studio-control="true"].vt-studio-44-choice:focus-visible,
+.vt-studio-44-word-toggle:has(> button:focus-visible),
+[data-vt-studio-control="true"].vt-studio-44-word-toggle:has(> button:focus-visible),
+.vt-studio-vertical-word-toggle:focus-visible,
+button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"]:focus-visible {
+  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))) solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b))) !important;
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px) !important;
+  color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
+}
+.vt-studio-44-switch:not(.is-on):focus-visible,
+.vt-studio-44-word-toggle:has(> button:focus-visible),
+.vt-studio-vertical-word-toggle:focus-visible {
+  background-color: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a, #20f13e)) 15%, white);
+}
+.vt-studio-44-choice:focus-visible svg,
+.vt-studio-44-choice:focus-visible svg * {
+  stroke: var(--vt-studio-number-active-color, #000) !important;
+}
+.vt-studio-44-word-toggle:has(> button:focus-visible) > button,
+.vt-studio-vertical-word-toggle:focus-visible .vt-studio-vertical-word-toggle__word {
+  color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
+}
+.vt-studio-44-word-toggle > button:focus-visible {
+  outline: none !important;
+  color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
+}
