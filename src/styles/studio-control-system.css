@@ -6807,3 +6807,89 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"]:focus-visib
 .vt-studio-collapsing-split-module__disclosure > svg {
   margin: 0;
 }
+
+
+/* =============================================================================
+   Overflow + layering contract (2026-11-30)
+   1. Open dropdown / legend menus render above everything and are never clipped
+      by the module, accordion or panel they live in.
+   2. Square icon buttons let their badges, tooltips, rings and effect layers
+      expand outside the 44/28px hit target.
+   Kept at the end of the file so it wins over the older face/stage clipping rules.
+   ============================================================================= */
+:root {
+  --vt-studio-menu-layer: 9000;
+}
+
+/* 1a. The open menu itself: top of the stack, scrolls internally if tall. */
+.vt-studio-dropdown-menu,
+.vt-studio-legend-menu {
+  z-index: var(--vt-studio-menu-layer) !important;
+}
+.vt-studio-dropdown[data-open="true"],
+.vt-studio-legend-multi[data-open="true"] {
+  position: relative;
+  z-index: var(--vt-studio-menu-layer);
+  isolation: isolate;
+}
+
+/* 1b. Any clipping ancestor that currently contains an open menu stops clipping
+   and lifts above its siblings, so the menu can run past the module's bottom edge. */
+:is(
+  .vt-studio-top-split-module,
+  .vt-studio-collapsing-split-module,
+  .vt-studio-two-line-module,
+  details.vt-studio-collapsing-split-module,
+  details.vt-studio-two-line-module,
+  .vt-studio-top-split-module__body,
+  .vt-studio-collapsing-split-module__body,
+  .vt-studio-multi-section-module,
+  .vt-studio-msm__section,
+  .vt-studio-msm__panel,
+  .vt-studio-msm__panel-inner,
+  .vt-studio-panel-accordion,
+  .vt-studio-panel-accordion__textbox,
+  [data-vt-studio-layout="scroll"]
+):has(.vt-studio-dropdown[data-open="true"], .vt-studio-legend-multi[data-open="true"]) {
+  overflow: visible !important;
+  position: relative;
+  z-index: var(--vt-studio-menu-layer);
+}
+/* Collapsed-body clipping must not win while a menu is open inside it. */
+.vt-studio-collapsing-split-module:has(.vt-studio-dropdown[data-open="true"], .vt-studio-legend-multi[data-open="true"]) > .vt-studio-top-split-module__body,
+.vt-studio-collapsing-split-module:has(.vt-studio-dropdown[data-open="true"], .vt-studio-legend-multi[data-open="true"]) > .vt-studio-collapsing-split-module__body {
+  overflow: visible !important;
+}
+
+/* 2. Square icon buttons: button, face and icon stage all allow overflow so
+   badges, tooltips, success labels, pop/ring/sparkle effects can leave the border. */
+button.vt-studio-square-icon-button,
+button[data-vt-studio-square-icon-button="true"],
+button.vt-studio-square-icon-button > [data-vt-studio-button-face],
+button[data-vt-studio-square-icon-button="true"] > [data-vt-studio-button-face],
+button.vt-studio-square-icon-button [data-vt-square-icon-stage],
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-icon-stage],
+button.vt-studio-square-icon-button [data-vt-square-icon-current],
+button.vt-studio-square-icon-button [data-vt-square-morph-inner],
+button.vt-studio-square-icon-button [data-vt-square-flip-inner],
+button.vt-studio-square-icon-button [data-vt-square-flip-face],
+button.vt-studio-square-icon-button [data-vt-square-morph-face] {
+  overflow: visible !important;
+}
+/* Fill layers keep the rounded silhouette now that the face no longer clips. */
+button.vt-studio-square-icon-button::before,
+button.vt-studio-square-icon-button::after,
+button.vt-studio-square-icon-button > [data-vt-studio-button-face]::before,
+button.vt-studio-square-icon-button > [data-vt-studio-button-face]::after {
+  border-radius: inherit;
+}
+/* Effects (badge, tooltip, alert dot, success label) draw above neighbours. */
+button.vt-studio-square-icon-button:is(:hover, :focus-visible, :active, [aria-pressed="true"]),
+button.vt-studio-square-icon-button:is([class*="is-effect-"]):is(.is-active, .is-animating, .is-success) {
+  z-index: 5;
+}
+/* Rows/groups holding square icon buttons must not re-clip them. */
+.vt-studio-square-icon-button-group,
+.vt-studio-square-icon-button-group > button {
+  overflow: visible !important;
+}
