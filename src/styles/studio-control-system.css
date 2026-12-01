@@ -442,7 +442,8 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
 
 /* Shared floating-label fields. Resting labels use each size tier’s global
    text-input font size (38px standard, 24px compact, 10px micro). Every
-   raised label is exactly 18px; field geometry and focus width remain tiered. */
+   raised label uses --vt-studio-floating-label-risen-font-size (12px); field
+   geometry and focus width remain tiered. */
 .vt-studio-floating-field {
   /* Standard resting label follows the global 38px text-input default. */
   --vt-studio-control-floating-label-height: var(--vt-studio-standard-font-size, 38px);
@@ -3175,7 +3176,7 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   line-height: var(--vt-studio-textarea-compact-line-height, 1.2);
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, .5px) var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a)));
 }
-/* Floating-label transitions are owned by studio-control-motion.css. */
+/* Floating-label rise/settle motion lives with the label contract (search "Floating-label motion"). */
 .vt-studio-floating-field > :is(input, textarea) {
   transition: background-color 160ms ease, color 160ms ease,
     border-color 160ms ease, box-shadow 160ms ease;
@@ -5086,6 +5087,25 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
   -webkit-text-stroke-color: #000 !important;
   color: #000 !important;
   line-height: 1 !important;
+}
+
+/* Floating-label motion. The label travels out of the field (top / transform),
+   shrinks to the risen size and picks up its label-box chrome (padding, radius,
+   fill) in one continuous move. Same easing family as the 44 switch/choice
+   controls. Reduced-motion is handled by the shared block below this section. */
+.vt-studio-floating-field > .vt-studio-floating-field-label {
+  transition:
+    top 220ms cubic-bezier(.2, .8, .2, 1),
+    left 220ms cubic-bezier(.2, .8, .2, 1),
+    transform 220ms cubic-bezier(.2, .8, .2, 1),
+    font-size 220ms cubic-bezier(.2, .8, .2, 1),
+    padding 220ms cubic-bezier(.2, .8, .2, 1),
+    border-radius 220ms cubic-bezier(.2, .8, .2, 1),
+    background-color 180ms ease,
+    color 180ms ease,
+    -webkit-text-stroke-width 220ms ease,
+    -webkit-text-stroke-color 180ms ease;
+  will-change: top, transform, font-size;
 }
 
 /* =============================================================================
