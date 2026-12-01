@@ -256,3 +256,15 @@
     transition: none;
   }
 }
+
+/* ── Regression fix (2026-12-01): inner section modules collapse FULLY — a closed
+   section shows no residual white/tinted body strip. grid-template-rows 0fr still
+   animates the collapse; visibility flips only after the 220ms transition so the
+   motion survives. */
+.vt-studio-msm__section:not([data-open="true"]) > .vt-studio-msm__panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  visibility: hidden;
+  transition: visibility 0s 220ms;
+}

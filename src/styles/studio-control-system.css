@@ -6771,3 +6771,19 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"]:focus-visib
   color: var(--vt-studio-number-active-color, #000);
   -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
 }
+
+/* ── Regression fix (2026-12-01): collapsing modules keep the icon alignment they
+   have when open — the start/end rails and the disclosure chevron stay centered in
+   a full-height rail cell instead of drifting downward when the module collapses. */
+.vt-studio-collapsing-split-module > .vt-studio-collapsing-split-module__head .vt-studio-top-split-module__rail,
+.vt-studio-collapsing-split-module > .vt-studio-collapsing-split-module__head [data-rail],
+.vt-studio-collapsing-split-module__disclosure {
+  align-self: stretch;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.vt-studio-collapsing-split-module > .vt-studio-collapsing-split-module__head [data-rail] > svg,
+.vt-studio-collapsing-split-module__disclosure > svg {
+  margin: 0;
+}

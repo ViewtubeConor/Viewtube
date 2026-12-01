@@ -149,3 +149,21 @@
   border-radius: 0 var(--vt-studio-panel-radius) var(--vt-studio-panel-radius) 0;
   overflow: hidden;
 }
+
+/* ── Regression fix (2026-12-01): the text-box section of the panel accordion
+   keeps RIGHT ANGLES on its top-left and bottom-left corners — no corner radius
+   on the rail side. The inner canonical text box re-rounds every corner via
+   .vt-studio-text-box[data-vt-studio-control="true"] (specificity 0,2,0), and its
+   ::after inset border repeats that radius, so both are squared here at 0,3,0. */
+.vt-studio-panel-accordion .vt-studio-panel-accordion__textbox[data-vt-studio-control="true"] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.vt-studio-panel-accordion .vt-studio-text-box[data-vt-studio-control="true"] {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.vt-studio-panel-accordion .vt-studio-text-box[data-vt-studio-control="true"]::after {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}

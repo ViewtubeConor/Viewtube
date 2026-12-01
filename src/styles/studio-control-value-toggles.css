@@ -491,3 +491,59 @@
   color: var(--vt-toggle-focus-text, #000);
   -webkit-text-stroke-color: var(--vt-toggle-focus-text, #000);
 }
+
+/* ═══ Focus mode imported from the global defaults (2026-12-01) ═══
+   Token chain: STUDIO_GLOBAL_DEFAULTS (src/studio-ui/tokens.ts) → focusOutlineColor
+   "secondary", focusOutlineWidthRatio 0.65, focusOutlineOffset 0, focusTransitionMs
+   500 → defined once as CSS custom properties in studio-control-system.css
+   (:root, [data-vt-studio-control]): --vt-studio-focus-outline-color / -width /
+   -offset / -fade-ms. These rules consume those tokens; no duplicate values. */
+
+/* Arrow toggle + side toggle: the outer shell owns the single secondary outline. */
+.vt-studio-value-toggle--arrow:focus-within,
+.vt-studio-value-toggle--side:focus-within {
+  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
+  transition:
+    outline-color var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out,
+    outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
+}
+
+/* Double side toggle: ONE shared outer outline (nested sides add none).
+   Focus text is black per the global focusTextColor default. */
+.vt-studio-value-toggle--double:focus-within {
+  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
+  transition:
+    outline-color var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out,
+    outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
+}
+.vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face,
+.vt-studio-value-toggle--double:focus-within .vt-studio-word-counter__value,
+.vt-studio-value-toggle--double:focus-within .vt-studio-side-counter__value {
+  color: #000;
+  -webkit-text-fill-color: #000;
+  -webkit-text-stroke-color: #000;
+}
+
+/* Bar toggle: secondary focus outline from the global tokens (same 65% ratio). */
+.vt-studio-value-toggle--bar:focus-within {
+  outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
+}
+
+/* Bar toggle value tooltip: the secondary-colored speech bubble from the previous
+   branch contract (46ddc82 / 0da3cbe), shown on hover AND on keyboard focus,
+   with black value text on the secondary fill. */
+.vt-studio-value-toggle__bars:hover .vt-studio-value-toggle__bar-tooltip,
+.vt-studio-value-toggle--bar:focus-within .vt-studio-value-toggle__bar-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+.vt-studio-value-toggle--bar:focus-within .vt-studio-value-toggle__bar-tooltip {
+  background: var(--vt-studio-control-secondary, var(--pair-b));
+  color: #000;
+}
