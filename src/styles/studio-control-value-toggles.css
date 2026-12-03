@@ -471,11 +471,14 @@
   overflow: hidden;
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
 }
+/* Rails sit INSIDE the shell's black border, so their outer corners use the INNER radius
+   (outer radius minus stroke). Using the full outer radius left a sliver of the shell's primary
+   fill showing behind the secondary rails at every corner. */
 .vt-studio-value-toggle--bar > [data-vt-studio-split-rail][data-rail="start"] {
-  border-radius: var(--vt-studio-control-radius, 6px) 0 0 var(--vt-studio-control-radius, 6px);
+  border-radius: var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)))) 0 0 var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px))));
 }
 .vt-studio-value-toggle--bar > [data-vt-studio-split-rail][data-rail="end"] {
-  border-radius: 0 var(--vt-studio-control-radius, 6px) var(--vt-studio-control-radius, 6px) 0;
+  border-radius: 0 var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)))) var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)))) 0;
 }
 
 
@@ -544,6 +547,36 @@
   opacity: 1;
 }
 .vt-studio-value-toggle--bar:focus-within .vt-studio-value-toggle__bar-tooltip {
+  background: var(--vt-studio-control-secondary, var(--pair-b));
+  color: #000;
+}
+
+/* ── Bar toggle final contract ─────────────────────────────────────────────────
+   1. The value boxes live only in the centre track: fixed-size bars, centred, never
+      shrunk or pushed under either rail (the JS bar count is measured from this
+      box's real inner width, so the row always fits).
+   2. The value tooltip also shows while the value is being adjusted (touch devices do
+      not focus buttons on tap, so :focus-within alone never fired on iPad/iPhone). */
+.vt-studio-split-shell.vt-studio-value-toggle--bar .vt-studio-value-toggle__bars {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: var(--vt-bar-padding-inline, calc(var(--vt-studio-control-stroke, 3px) * 2));
+  gap: var(--vt-bar-gap, 3px);
+}
+.vt-studio-split-shell.vt-studio-value-toggle--bar .vt-studio-value-toggle__bar {
+  flex: 0 0 var(--vt-bar-width);
+  width: var(--vt-bar-width);
+  min-width: var(--vt-bar-width);
+  max-width: var(--vt-bar-width);
+}
+.vt-studio-value-toggle__bars[data-adjusting="true"] .vt-studio-value-toggle__bar-tooltip {
+  visibility: visible;
+  opacity: 1;
   background: var(--vt-studio-control-secondary, var(--pair-b));
   color: #000;
 }

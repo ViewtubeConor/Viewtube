@@ -6,6 +6,10 @@
   --vt-studio-panel-stroke: var(--vt-studio-control-stroke, 3px);
   --vt-studio-panel-radius: var(--vt-studio-control-radius, 6px);
   --vt-studio-panel-rail: var(--vt-studio-panel-size);
+  /* Contents sit inside the black border, so their outer corners use the INNER radius. */
+  --vt-studio-panel-inner-radius: max(0px, calc(var(--vt-studio-panel-radius) - var(--vt-studio-panel-stroke)));
+  /* Width of the text box's secondary outline (global focus-ratio default). */
+  --vt-studio-panel-ring: calc(var(--vt-studio-panel-stroke) * var(--vt-studio-focus-outline-width-ratio, .65));
   --vt-tooltip-spout: 7px;
   --vt-tooltip-gap: 5px;
   display: grid;
@@ -34,8 +38,8 @@
   border-inline-end: var(--vt-studio-panel-stroke) solid #000;
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   overflow: visible;
-  border-top-left-radius: var(--vt-studio-panel-radius);
-  border-bottom-left-radius: var(--vt-studio-panel-radius);
+  border-top-left-radius: var(--vt-studio-panel-inner-radius);
+  border-bottom-left-radius: var(--vt-studio-panel-inner-radius);
 }
 /* Split-rail icon section: 1:1 from the global size defaults, exactly like the rail face. */
 .vt-studio-panel-accordion__rail {
@@ -58,11 +62,11 @@
   overflow: visible;
 }
 .vt-studio-panel-accordion__rail:first-child {
-  border-top-left-radius: var(--vt-studio-panel-radius);
+  border-top-left-radius: var(--vt-studio-panel-inner-radius);
 }
 .vt-studio-panel-accordion__rail:last-child {
   border-bottom: 0;
-  border-bottom-left-radius: var(--vt-studio-panel-radius);
+  border-bottom-left-radius: var(--vt-studio-panel-inner-radius);
 }
 .vt-studio-panel-accordion__rail[data-active="true"] {
   background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
@@ -131,11 +135,15 @@
   display: flex;
   min-width: 0;
   min-height: var(--vt-studio-panel-rail);
-  padding: 0;
+  /* The text box paints a secondary outline just outside its border. Inset the box by exactly that
+     width on the top, right and bottom so the outline's top edge lines up with the top of the
+     selected button (and the bottom/right with the shell's inner edge) instead of overlapping the
+     shell's black border. The left side stays flush with the rails. */
+  padding: var(--vt-studio-panel-ring) var(--vt-studio-panel-ring) var(--vt-studio-panel-ring) 0;
   overflow-wrap: anywhere;
   background: transparent;
-  border-top-right-radius: var(--vt-studio-panel-radius);
-  border-bottom-right-radius: var(--vt-studio-panel-radius);
+  border-top-right-radius: var(--vt-studio-panel-inner-radius);
+  border-bottom-right-radius: var(--vt-studio-panel-inner-radius);
 }
 /* The canonical text box owns the black perimeter and primary inset. Its left
    edge is the single vertical separator beside the icon-button rail. */
@@ -145,8 +153,8 @@
   align-self: stretch;
   width: 100%;
   min-width: 0;
-  min-height: var(--vt-studio-panel-rail);
-  border-radius: 0 var(--vt-studio-panel-radius) var(--vt-studio-panel-radius) 0;
+  min-height: calc(var(--vt-studio-panel-rail) - 2 * var(--vt-studio-panel-ring));
+  border-radius: 0 max(0px, calc(var(--vt-studio-panel-inner-radius) - var(--vt-studio-panel-ring))) max(0px, calc(var(--vt-studio-panel-inner-radius) - var(--vt-studio-panel-ring))) 0;
   overflow: hidden;
 }
 
@@ -166,4 +174,11 @@
 .vt-studio-panel-accordion .vt-studio-text-box[data-vt-studio-control="true"]::after {
   border-top-left-radius: 0;
   border-bottom-left-radius: 0;
+}
+
+/* Text-box right corners follow the shell's inner curve (specificity 0,3,0 beats the canonical
+   text-box radius), so the secondary outline never pokes past the rounded corner. */
+.vt-studio-panel-accordion .vt-studio-panel-accordion__textbox[data-vt-studio-control="true"] {
+  border-top-right-radius: max(0px, calc(var(--vt-studio-panel-inner-radius) - var(--vt-studio-panel-ring)));
+  border-bottom-right-radius: max(0px, calc(var(--vt-studio-panel-inner-radius) - var(--vt-studio-panel-ring)));
 }
