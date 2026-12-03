@@ -6893,3 +6893,127 @@ button.vt-studio-square-icon-button:is([class*="is-effect-"]):is(.is-active, .is
 .vt-studio-square-icon-button-group > button {
   overflow: visible !important;
 }
+
+/* =============================================================================
+ * 2026-12-01 — Module header + icon group geometry contract
+ *  - Header rows are exactly one control face tall (rails stay 1:1) in every
+ *    state; the divider under an expanded header is the body's top edge, never a
+ *    border on the header/rails, so icons cannot shift between collapsed/expanded
+ *    and no double rule can appear in the icon sections.
+ *  - Collapsed nested sections add no white body strip; the parent's bottom
+ *    border (or the next section) closes the stack.
+ *  - Joined icon group: one outer border; only the end buttons are rounded.
+ * ============================================================================= */
+details.vt-studio-collapsing-split-module > summary.vt-studio-collapsing-split-module__head,
+details.vt-studio-collapsing-split-module[open] > summary.vt-studio-collapsing-split-module__head {
+  box-sizing: border-box;
+  height: var(--vt-top-split-size, var(--vt-studio-control-height, 44px)) !important;
+  min-height: var(--vt-top-split-size, var(--vt-studio-control-height, 44px)) !important;
+  max-height: var(--vt-top-split-size, var(--vt-studio-control-height, 44px)) !important;
+  margin-bottom: 0 !important;
+  border-bottom: 0 !important;
+  overflow: hidden;
+}
+details.vt-studio-collapsing-split-module > summary.vt-studio-collapsing-split-module__head::after,
+details.vt-studio-collapsing-split-module[open] > summary.vt-studio-collapsing-split-module__head::after {
+  content: none !important;
+  display: none !important;
+}
+details.vt-studio-collapsing-split-module > summary.vt-studio-collapsing-split-module__head > [data-rail],
+details.vt-studio-collapsing-split-module > summary.vt-studio-collapsing-split-module__head > .vt-studio-collapsing-split-module__disclosure,
+details.vt-studio-collapsing-split-module[open] > summary.vt-studio-collapsing-split-module__head > .vt-studio-top-split-module__rail,
+details.vt-studio-collapsing-split-module[open] > summary.vt-studio-collapsing-split-module__head > .vt-studio-collapsing-split-module__disclosure {
+  height: 100% !important;
+  min-height: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  aspect-ratio: 1 / 1;
+}
+details.vt-studio-collapsing-split-module[open] > :not(summary) {
+  border-top: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px)) solid #000 !important;
+}
+/* Two-line header keeps the 1:1 rails: tighter padding and gap instead of a taller row. */
+details.vt-studio-two-line-module > summary.vt-studio-collapsing-split-module__head .vt-studio-top-split-module__title {
+  padding: 0 6px;
+  overflow: hidden;
+}
+.vt-studio-two-line-module__content { gap: 0; }
+.vt-studio-two-line-module__title,
+.vt-studio-two-line-module__description { line-height: 1.05; }
+
+.vt-studio-inter-module {
+  --vt-im-rail: calc(var(--vt-im-face, 44px) - 2 * var(--vt-im-stroke, 3px));
+}
+.vt-studio-inter-module > .vt-studio-inter-module__head {
+  grid-template-columns: var(--vt-im-rail) minmax(0, 1fr) var(--vt-im-rail);
+  height: var(--vt-im-face);
+  min-height: var(--vt-im-face);
+  max-height: var(--vt-im-face);
+}
+.vt-studio-inter-module > .vt-studio-inter-module__head > .vt-studio-inter-module__rail {
+  width: var(--vt-im-rail);
+  min-width: var(--vt-im-rail);
+  max-width: var(--vt-im-rail);
+  height: var(--vt-im-rail);
+  min-height: var(--vt-im-rail);
+  max-height: var(--vt-im-rail);
+  aspect-ratio: 1 / 1;
+}
+/* Two-line headers keep the same 1:1 rails and head height: tighter padding/gap, not a taller row. */
+.vt-studio-inter-module.vt-studio-inter-module--two-line > .vt-studio-inter-module__head,
+.vt-studio-inter-module[data-lines="two"] > .vt-studio-inter-module__head {
+  height: var(--vt-im-face) !important;
+  min-height: var(--vt-im-face) !important;
+  max-height: var(--vt-im-face) !important;
+}
+.vt-studio-inter-module--two-line .vt-studio-inter-module__title,
+.vt-studio-inter-module[data-lines="two"] .vt-studio-inter-module__title {
+  padding: 0 6px !important;
+  overflow: hidden;
+}
+.vt-studio-inter-module__two-line { gap: 0; }
+.vt-studio-inter-module__line-1,
+.vt-studio-inter-module__line-2 { line-height: 1.05; }
+
+/* Nested sections: no body strip above/below the stack, and no doubled rule. */
+.vt-studio-top-split-module__body:has(> .vt-studio-inter-module:first-child, > [data-vt-studio-inter-host="true"]:first-child) { padding-top: 0; }
+.vt-studio-top-split-module__body:has(> .vt-studio-inter-module:last-child, > [data-vt-studio-inter-host="true"]:last-child) { padding-bottom: 0; }
+.vt-studio-top-split-module__body > .vt-studio-inter-module:first-child > .vt-studio-inter-module__head,
+.vt-studio-top-split-module__body > [data-vt-studio-inter-host="true"]:first-child > .vt-studio-inter-module:first-child > .vt-studio-inter-module__head { border-top: 0; }
+.vt-studio-top-split-module__body > .vt-studio-inter-module:last-child[data-open="false"] > .vt-studio-inter-module__head,
+.vt-studio-top-split-module__body > [data-vt-studio-inter-host="true"]:last-child > .vt-studio-inter-module:last-child[data-open="false"] > .vt-studio-inter-module__head { border-bottom: 0; }
+
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] {
+  --vt-icon-group-inner: calc(var(--vt-icon-group-size, 44px) - 2 * var(--vt-icon-group-stroke, 3px));
+  border: var(--vt-icon-group-stroke, 3px) solid #000;
+  border-radius: var(--vt-icon-group-radius, 6px);
+  background: #000;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button {
+  flex: 0 0 var(--vt-icon-group-inner);
+  width: var(--vt-icon-group-inner);
+  min-width: var(--vt-icon-group-inner);
+  max-width: var(--vt-icon-group-inner);
+  height: var(--vt-icon-group-inner);
+  min-height: var(--vt-icon-group-inner);
+  max-height: var(--vt-icon-group-inner);
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline-offset: calc(-1 * var(--vt-icon-group-stroke, 3px));
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button + button {
+  flex-basis: calc(var(--vt-icon-group-inner) + var(--vt-icon-group-stroke, 3px));
+  width: calc(var(--vt-icon-group-inner) + var(--vt-icon-group-stroke, 3px));
+  min-width: calc(var(--vt-icon-group-inner) + var(--vt-icon-group-stroke, 3px));
+  max-width: calc(var(--vt-icon-group-inner) + var(--vt-icon-group-stroke, 3px));
+  border-left: var(--vt-icon-group-stroke, 3px) solid #000 !important;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button > [data-vt-studio-button-face] {
+  border-radius: 0 !important;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button:first-child > [data-vt-studio-button-face] {
+  border-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) 0 0 calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) !important;
+}
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button:last-child > [data-vt-studio-button-face] {
+  border-radius: 0 calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) 0 !important;
+}
