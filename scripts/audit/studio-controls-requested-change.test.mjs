@@ -57,3 +57,17 @@ test("layout builder dropdown lists every confirmed component family from one sh
   assert.match(builder, /STUDIO_LAYOUT_BUILDER_ENTRIES/);
   assert.doesNotMatch(builder, /case "button"|function Preview/);
 });
+
+test("video catalog dropdown is exported, in the library family and in the reps section with divider-only rows", () => {
+  const component = read("src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx");
+  const css = read("src/styles/studio-video-catalog-dropdown.css");
+  assert.match(barrel, /StudioVideoCatalogDropdown/);
+  assert.match(taxonomy, /"StudioVideoCatalogDropdown"/);
+  assert.match(component, /StudioSplitLeftTextInput/);
+  assert.match(component, /<Search /);
+  assert.match(css, /aspect-ratio:\s*16\s*\/\s*9/);
+  assert.match(css, /-webkit-line-clamp:\s*2/);
+  assert.match(css, /option \+ \.vt-studio-video-catalog-option\s*\{\s*border-top/);
+  assert.equal((catalog.match(/data-vt-library-component="StudioVideoCatalogDropdown"/g) ?? []).length, 2, "one reps row and one family specimen");
+  assert.match(catalog, /Studio Video Catalog Dropdown · Search \+ 16:9 Thumbnail Rows/);
+});

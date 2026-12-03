@@ -70,6 +70,7 @@ import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAcco
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
 import { StudioDropdown } from "../../studio-ui/primitives/StudioDropdown"
 import { StudioInterModule, StudioTwoLineInterModule } from "../../studio-ui/primitives/StudioInterModule"
+import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
@@ -116,6 +117,15 @@ export {
   type ConfirmedCatalogFamilyName,
   type StudioCatalogSize,
 } from "./confirmedCatalogTaxonomy"
+
+/** Representative catalog records for StudioVideoCatalogDropdown; thumbnails are inline 16:9 SVG swatches (no network). */
+const catalogThumb = (fill: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="${fill}"/></svg>`)}`
+const CATALOG_DROPDOWN_VIDEOS = [
+  { id: "catalog-1", title: "Building a Better Creator Workflow", thumbnailUrl: catalogThumb("#ff7f6b") },
+  { id: "catalog-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: catalogThumb("#36e0f6") },
+  { id: "catalog-3", title: "Studio Setup Tour", thumbnailUrl: null },
+  { id: "catalog-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: catalogThumb("#7bd88f") },
+] as const
 
 type Size = "44px" | "28px"
 
@@ -542,6 +552,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDropdown"><span>Studio Dropdown · STANDARD</span><StudioDropdown sizeVariant="standard" ariaLabel="Studio dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftDropdown"><span>Split Left Dropdown · STANDARD</span><StudioSplitLeftDropdown sizeVariant="standard" ariaLabel="Split left dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown"><span>Video Catalog Dropdown · STANDARD</span><StudioVideoCatalogDropdown label="Video catalog standard specimen" options={CATALOG_DROPDOWN_VIDEOS} defaultValue="catalog-2" sizeVariant="standard" /></div>
         <h4 className="vt-confirmed-representative-heading">SELECTION CONTROLS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSwitch"><span>Switch · STANDARD</span><StudioSwitch shape="round" skin="solid" checked={false} aria-label="Switch standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="Studioswitch"><span>Studioswitch · STANDARD ALIAS</span><Studioswitch shape="round" skin="solid" checked={compatSwitchValue} onClick={() => setCompatSwitchValue(value => !value)} aria-label="Studioswitch compatibility specimen" /></div>
@@ -1387,6 +1398,21 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
         <div className="vt-confirmed-variant is-full-row">
           <span>COMPACT · DISCONNECTED / EMPTY DATA</span>
           <StudioVideoSelector label="No videos available" options={[]} value="" onValueChange={() => undefined} size="compact" emptyMessage="Connect a channel to browse videos." />
+        </div>
+      </Family>
+      <Family title="Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows" nonDefaultSettings={[
+        "Trigger is the split-left dropdown face with a 16:9 thumbnail section on the left; it shows the selected video's thumbnail and title (one line, ellipsized).",
+        "Menu opens with a fixed top row: a split-left text input with a magnifier icon that filters the catalog by video title; only the list below it scrolls.",
+        "Option rows are full width with horizontal stroke dividers only (no boxes, radii or side strokes); each row is a 16:9 thumbnail with up to two lines of title to its right.",
+        "Controlled or uncontrolled via value / defaultValue + onValueChange; the consumer supplies the catalog records, loading flag and empty message. Arrow keys move through rows, Escape closes.",
+      ]} provenance={<Provenance primitive="StudioVideoCatalogDropdown" tsx="src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx" css="src/styles/studio-video-catalog-dropdown.css" tokens="Five-size Studio tiers · split-left dropdown trigger · StudioSplitLeftTextInput search · divider-only listbox rows" imports={["src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx"]} />}>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown">
+          <span>STANDARD · SEARCH BY TITLE, SELECT A VIDEO</span>
+          <StudioVideoCatalogDropdown label="Video catalog" options={CATALOG_DROPDOWN_VIDEOS} defaultValue="catalog-2" />
+        </div>
+        <div className="vt-confirmed-variant is-full-row">
+          <span>COMPACT · EMPTY CATALOG</span>
+          <StudioVideoCatalogDropdown label="Empty video catalog" options={[]} sizeVariant="compact" emptyMessage="CONNECT A CHANNEL TO BROWSE VIDEOS" />
         </div>
       </Family>
     </>

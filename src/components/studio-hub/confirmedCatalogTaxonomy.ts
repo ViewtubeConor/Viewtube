@@ -115,7 +115,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow", "StudioLayoutBuilder",
   "StudioInterModule", "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon", "StudioAccentRailModule", "StudioIconTitleModule",
-  "StudioVideoModule", "StudioVideoSelector", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
+  "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
 

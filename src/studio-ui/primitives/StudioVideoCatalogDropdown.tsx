@@ -1,0 +1,186 @@
+import React from "react"
+import { Check, ChevronDown, Search, Video } from "lucide-react"
+import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
+import { StudioSplitLeftTextInput, StudioSplitShell } from "./StudioControls"
+import type { StudioVideoOption } from "./StudioDashboardPrimitives"
+import "../../styles/studio-video-catalog-dropdown.css"
+
+export interface StudioVideoCatalogDropdownProps {
+  /** Accessible name for the control and its listbox. */
+  label: string
+  /** Caller-owned catalog records; the dropdown performs no data fetching. */
+  options: readonly StudioVideoOption[]
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  placeholder?: string
+  searchPlaceholder?: string
+  disabled?: boolean
+  loading?: boolean
+  emptyMessage?: string
+  sizeVariant?: StudioControlInteractiveSize
+  className?: string
+  id?: string
+}
+
+const Thumb: React.FC<{ video?: StudioVideoOption }> = ({ video }) =>
+  video?.thumbnailUrl
+    ? <img src={video.thumbnailUrl} alt="" draggable={false} />
+    : <Video aria-hidden="true" focusable="false" />
+
+/**
+ * Searchable dropdown for a creator's video catalog. Same trigger and menu chrome as the
+ * StudioDropdown split-left variant; the left split is a 16:9 thumbnail section, the menu
+ * opens with a fixed split-left search input, and options are full-width divider-only rows
+ * (thumbnail left, up to two lines of title right) instead of boxed buttons.
+ */
+export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProps> = ({
+  label,
+  options,
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder = "SELECT A VIDEO",
+  searchPlaceholder = "SEARCH BY TITLE",
+  disabled = false,
+  loading = false,
+  emptyMessage = "NO VIDEOS FOUND",
+  sizeVariant = "standard",
+  className = "",
+  id,
+}) => {
+  const [open, setOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const [internalValue, setInternalValue] = React.useState(defaultValue ?? "")
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
+  const searchRef = React.useRef<HTMLInputElement>(null)
+  const listId = React.useId()
+  const controlled = value !== undefined
+  const currentValue = controlled ? value : internalValue
+  const selected = options.find(option => option.id === currentValue)
+  const needle = query.trim().toLocaleLowerCase()
+  const visible = needle ? options.filter(option => option.title.toLocaleLowerCase().includes(needle)) : options
+
+  const close = (restoreFocus: boolean) => {
+    setOpen(false)
+    setQuery("")
+    if (restoreFocus) triggerRef.current?.focus()
+  }
+
+  React.useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) { setOpen(false); setQuery("") }
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => document.removeEventListener("pointerdown", onPointerDown)
+  }, [open])
+
+  React.useEffect(() => { if (open) searchRef.current?.focus() }, [open])
+
+  const choose = (next: string) => {
+    if (!controlled) setInternalValue(next)
+    onValueChange?.(next)
+    close(true)
+  }
+
+  const onMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") { event.preventDefault(); close(true); return }
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
+    const rows = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[role=option]"))
+    const index = rows.indexOf(document.activeElement as HTMLButtonElement)
+    event.preventDefault()
+    if (event.key === "ArrowDown") rows[Math.min(rows.length - 1, index + 1)]?.focus()
+    else if (index <= 0) searchRef.current?.focus()
+    else rows[index - 1]?.focus()
+  }
+
+  const chevron = (
+    <ChevronDown size={STUDIO_DROPDOWN_TOKENS.chevronSize[sizeVariant]} strokeWidth={STUDIO_DROPDOWN_TOKENS.chevronStroke[sizeVariant]} />
+  )
+
+  return (
+    <div
+      ref={rootRef}
+      className={`vt-studio-dropdown is-split-left vt-studio-video-catalog-dropdown ${className}`.trim()}
+      data-vt-studio-dropdown
+      data-vt-studio-control="true"
+      data-vt-studio-control-family="dropdown"
+      data-vt-studio-dropdown-variant="video-catalog"
+      data-size={sizeVariant}
+      data-open={open ? "true" : "false"}
+    >
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        data-vt-studio-control="true"
+        data-size={sizeVariant}
+        data-dropdown-trigger="true"
+        data-vt-studio-split="left"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        disabled={disabled}
+        onClick={() => (open ? close(false) : setOpen(true))}
+        onKeyDown={event => { if (event.key === "ArrowDown" && !disabled) { event.preventDefault(); setOpen(true) } }}
+      >
+        <StudioSplitShell
+          layout="double"
+          sizeVariant={sizeVariant}
+          iconLeft={<Thumb video={selected} />}
+          iconRight={chevron}
+          faceOnly
+          railClassName="vt-studio-dropdown-split-rail"
+          leftRailClassName="vt-studio-video-catalog-thumb"
+          leftRailProps={{ "aria-hidden": true }}
+          rightRailClassName="vt-studio-dropdown-chevron is-trailing"
+          rightRailProps={{ "data-vt-studio-dropdown-chevron": "true", "aria-hidden": true }}
+        >
+          <span className="vt-studio-video-catalog-trigger-title">{selected?.title ?? placeholder}</span>
+        </StudioSplitShell>
+      </button>
+      {open && !disabled ? (
+        <div className="vt-studio-video-catalog-menu" data-size={sizeVariant} onKeyDown={onMenuKeyDown}>
+          <div className="vt-studio-video-catalog-menu__search">
+            <StudioSplitLeftTextInput
+              ref={searchRef}
+              sizeVariant={sizeVariant}
+              ariaLabel={`Search ${label}`}
+              leftIcon={<Search aria-hidden="true" focusable="false" />}
+              value={query}
+              onValueChange={setQuery}
+              placeholder={searchPlaceholder}
+              type="search"
+              autoComplete="off"
+            />
+          </div>
+          <div id={listId} className="vt-studio-video-catalog-menu__list" role="listbox" aria-label={label} aria-busy={loading || undefined}>
+            {loading ? (
+              <div className="vt-studio-video-catalog-menu__status" role="status">LOADING VIDEOS…</div>
+            ) : visible.length ? visible.map(option => (
+              <button
+                key={option.id}
+                type="button"
+                role="option"
+                aria-selected={option.id === currentValue}
+                className="vt-studio-video-catalog-option"
+                data-selected={option.id === currentValue || undefined}
+                onClick={() => choose(option.id)}
+              >
+                <span className="vt-studio-video-catalog-option__thumb"><Thumb video={option} /></span>
+                <span className="vt-studio-video-catalog-option__title">{option.title}</span>
+                {option.id === currentValue ? <Check className="vt-studio-video-catalog-option__check" aria-label="Selected" /> : null}
+              </button>
+            )) : (
+              <div className="vt-studio-video-catalog-menu__status" role="status">{emptyMessage}</div>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+StudioVideoCatalogDropdown.displayName = "StudioVideoCatalogDropdown"

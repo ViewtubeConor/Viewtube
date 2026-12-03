@@ -1,0 +1,82 @@
+/* Studio Video Catalog Dropdown — layout-only additions to the StudioDropdown split-left family.
+   Trigger/menu chrome, stroke, radius, palette and size tiers come from studio-dropdown-geometry.css
+   and the global Studio tokens; this file only (1) widens the left split to a 16:9 thumbnail section
+   and (2) turns the menu into a fixed search row above full-width, divider-only video rows. */
+
+/* 16:9 left split: the thumbnail section is as wide as 16:9 of the trigger's inner height. */
+html body .vt-studio-video-catalog-dropdown {
+  --vt-video-thumb-track: calc((var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
+}
+html body .vt-studio-video-catalog-dropdown.is-split-left button[data-vt-studio-control="true"][data-dropdown-trigger="true"][data-size] {
+  /* !important: the shared trigger rule carries a long :not() chain that outranks any plain selector. */
+  grid-template-columns: var(--vt-video-thumb-track) minmax(0, 1fr) var(--vt-dropdown-segment-track) !important;
+}
+html body .vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-video-catalog-thumb {
+  width: var(--vt-video-thumb-track); max-width: none; padding: 0; overflow: hidden;
+}
+.vt-studio-video-catalog-thumb img,
+.vt-studio-video-catalog-option__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Trigger label: one left-aligned line that ellipsizes (the shared !important split-left label rule centres and clips). */
+html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] [data-vt-studio-split-label] {
+  display: flex !important; align-items: center; justify-content: flex-start !important; text-align: left !important; padding-inline: 8px !important; overflow: hidden; width: auto !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box;
+}
+.vt-studio-video-catalog-trigger-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Menu: own chrome (not .vt-studio-dropdown-menu, whose !important padding/fill and split-left
+   option rules would box the rows). Fixed search row above a scrolling list. */
+.vt-studio-video-catalog-menu {
+  box-sizing: border-box; position: absolute; z-index: 610; top: calc(100% + 4px); left: 0; width: 100%; margin: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  max-height: calc(var(--vt-studio-control-height) * 8);
+  border: var(--vt-studio-control-stroke, 3px) solid #000;
+  border-radius: var(--vt-studio-control-radius, 6px);
+  background: #fff;
+}
+.vt-studio-video-catalog-menu__search {
+  flex: 0 0 auto; padding: 4px;
+  background: var(--vt-studio-control-accent, var(--pair-a));
+  border-bottom: var(--vt-studio-control-stroke, 3px) solid #000;
+}
+.vt-studio-video-catalog-menu__list { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
+.vt-studio-video-catalog-menu__status {
+  padding: 12px 8px; text-align: center; font-weight: 1000; text-transform: uppercase; color: #000;
+}
+
+/* Rows: full width, horizontal dividers only (no box, no radius, no side strokes). */
+.vt-studio-video-catalog-option {
+  box-sizing: border-box; display: flex; align-items: center; gap: 8px;
+  width: 100%; margin: 0; padding: 6px 8px;
+  border: 0; border-radius: 0; background: #fff; color: #000;
+  font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: calc(var(--vt-studio-control-font-size, 38px) * .5); font-weight: 1000; white-space: normal; text-align: left; cursor: pointer;
+}
+.vt-studio-video-catalog-option + .vt-studio-video-catalog-option {
+  border-top: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)) solid #000;
+}
+.vt-studio-video-catalog-option__thumb {
+  flex: 0 0 auto; display: grid; place-items: center; overflow: hidden;
+  height: calc(var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke));
+  aspect-ratio: 16 / 9;
+  background: var(--vt-studio-control-secondary, var(--pair-b));
+  border: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)) solid #000;
+  border-radius: calc(var(--vt-studio-control-radius, 6px) * .5);
+}
+.vt-studio-video-catalog-option__thumb svg { width: 45%; height: 45%; }
+/* Long titles wrap to two lines beside the thumbnail, then truncate. */
+.vt-studio-video-catalog-option__title {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; line-height: 1.15; text-transform: uppercase;
+  display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
+  white-space: normal !important; overflow-wrap: anywhere;
+}
+.vt-studio-video-catalog-option__check { flex: 0 0 auto; width: 1.2em; height: 1.2em; }
+.vt-studio-video-catalog-option[data-selected="true"] { background: var(--vt-studio-control-secondary, var(--pair-b)); }
+/* Hover / keyboard focus follow the global focus contract: black text, secondary outline, 65% stroke, zero offset. */
+.vt-studio-video-catalog-option:hover { background: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a)) 15%, white); }
+.vt-studio-video-catalog-option[data-selected="true"]:hover { background: var(--vt-studio-control-secondary, var(--pair-b)); }
+.vt-studio-video-catalog-option:focus { outline: none; }
+.vt-studio-video-catalog-option:focus-visible {
+  outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)) solid var(--vt-studio-control-secondary, var(--pair-b));
+  outline-offset: calc(-1 * var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65));
+  background: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a)) 15%, white);
+}
+.vt-studio-video-catalog-option[data-selected="true"]:focus-visible { background: var(--vt-studio-control-secondary, var(--pair-b)); }
