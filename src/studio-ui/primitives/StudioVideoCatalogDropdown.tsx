@@ -1,5 +1,5 @@
 import React from "react"
-import { Check, ChevronDown, Search, Video } from "lucide-react"
+import { ChevronDown, Search, Video } from "lucide-react"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
 import { StudioSplitLeftTextInput, StudioSplitShell } from "./StudioControls"
 import type { StudioVideoOption } from "./StudioDashboardPrimitives"
@@ -31,8 +31,10 @@ const Thumb: React.FC<{ video?: StudioVideoOption }> = ({ video }) =>
 /**
  * Searchable dropdown for a creator's video catalog. Same trigger and menu chrome as the
  * StudioDropdown split-left variant; the left split is a 16:9 thumbnail section, the menu
- * opens with a fixed split-left search input, and options are full-width divider-only rows
- * (thumbnail left, up to two lines of title right) instead of boxed buttons.
+ * opens with a fixed split-left search input, and options are full-width split-left rows: a
+ * flush-left thumbnail section with a single vertical divider (no box, no left gap) and up to two
+ * lines of title. The selected row is shown by its colour fill alone (no check mark). The closed
+ * trigger switches to the same two-line row typography when its title is too long for one line.
  */
 export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProps> = ({
   label,
@@ -55,12 +57,31 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
   const rootRef = React.useRef<HTMLDivElement>(null)
   const triggerRef = React.useRef<HTMLButtonElement>(null)
   const searchRef = React.useRef<HTMLInputElement>(null)
+  const titleRef = React.useRef<HTMLSpanElement>(null)
   const listId = React.useId()
   const controlled = value !== undefined
   const currentValue = controlled ? value : internalValue
   const selected = options.find(option => option.id === currentValue)
   const needle = query.trim().toLocaleLowerCase()
   const visible = needle ? options.filter(option => option.title.toLocaleLowerCase().includes(needle)) : options
+
+  const triggerTitle = selected?.title ?? placeholder
+
+  // Closed trigger: one line at full size; when the title does not fit, switch to the open-row
+  // style (half size, up to two lines). Set directly on the node so measuring never re-renders.
+  React.useLayoutEffect(() => {
+    const el = titleRef.current
+    if (!el) return
+    const measure = () => {
+      el.removeAttribute("data-two-line")
+      if (el.scrollWidth > el.clientWidth + 1) el.setAttribute("data-two-line", "true")
+    }
+    measure()
+    if (typeof ResizeObserver === "undefined" || !el.parentElement) return
+    const observer = new ResizeObserver(measure)
+    observer.observe(el.parentElement)
+    return () => observer.disconnect()
+  }, [triggerTitle, sizeVariant])
 
   const close = (restoreFocus: boolean) => {
     setOpen(false)
@@ -139,7 +160,7 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
           rightRailClassName="vt-studio-dropdown-chevron is-trailing"
           rightRailProps={{ "data-vt-studio-dropdown-chevron": "true", "aria-hidden": true }}
         >
-          <span className="vt-studio-video-catalog-trigger-title">{selected?.title ?? placeholder}</span>
+          <span ref={titleRef} className="vt-studio-video-catalog-trigger-title">{triggerTitle}</span>
         </StudioSplitShell>
       </button>
       {open && !disabled ? (
@@ -172,7 +193,6 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
               >
                 <span className="vt-studio-video-catalog-option__thumb"><Thumb video={option} /></span>
                 <span className="vt-studio-video-catalog-option__title">{option.title}</span>
-                {option.id === currentValue ? <Check className="vt-studio-video-catalog-option__check" aria-label="Selected" /> : null}
               </button>
             )) : (
               <div className="vt-studio-video-catalog-menu__status" role="status">{emptyMessage}</div>

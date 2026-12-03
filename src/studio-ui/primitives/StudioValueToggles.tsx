@@ -162,13 +162,6 @@ const BAR_METRICS: Record<string, { bar: number; gap: number; pad: number }> = {
   micro: { bar: 4, gap: 1, pad: 4 },
 };
 
-function barCountFromWidth(widthPx: number, size: string): number {
-  const metrics = BAR_METRICS[size] ?? BAR_METRICS.standard;
-  const inner = Math.max(0, widthPx - metrics.pad);
-  const count = Math.floor((inner + metrics.gap) / (metrics.bar + metrics.gap));
-  return Math.max(4, Math.min(40, count || 4));
-}
-
 export function StudioBarToggle({
   value, onValueChange, disabled = false, size = "standard", appearance, ariaLabel = "Level",
   holdDelayMs = 350, repeatIntervalMs = 100, className, barCount: barCountProp,
@@ -179,13 +172,20 @@ export function StudioBarToggle({
     if (barCountProp != null) return;
     const element = barsRef.current;
     if (!element || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(entries => {
-      // Measure the border box so CSS padding is included exactly once.
-      const width = element.getBoundingClientRect().width || entries[0]?.contentRect.width || element.clientWidth;
-      setMeasuredCount(barCountFromWidth(width, size));
-    });
+    // Fit the count to the centre track's real inner width, using the rendered bar width and gap,
+    // so the value boxes can never run under (or be hidden behind) either side button.
+    const measure = () => {
+      const style = getComputedStyle(element);
+      const inner = element.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+      const gap = parseFloat(style.columnGap) || 0;
+      const fallback = BAR_METRICS[size] ?? BAR_METRICS.standard;
+      const bar = element.querySelector<HTMLElement>(".vt-studio-value-toggle__bar")?.getBoundingClientRect().width || fallback.bar;
+      const count = Math.floor((inner + gap) / (bar + gap));
+      setMeasuredCount(Math.max(4, Math.min(40, count || 4)));
+    };
+    const observer = new ResizeObserver(measure);
     observer.observe(element);
-    setMeasuredCount(barCountFromWidth(element.getBoundingClientRect().width || element.clientWidth, size));
+    measure();
     return () => observer.disconnect();
   }, [size, barCountProp]);
 
@@ -194,6 +194,15 @@ export function StudioBarToggle({
   const filled = Math.max(0, Math.min(barCount, Math.round((Math.max(0, Math.min(100, value)) / 100) * barCount)));
   const repeatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const repeatActive = useRef(false);
+  const [adjusting, setAdjusting] = React.useState(false);
+  const adjustTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Show the value tooltip while the level is being changed, then hide it shortly after. */
+  const flashTooltip = useCallback(() => {
+    setAdjusting(true);
+    if (adjustTimer.current !== null) clearTimeout(adjustTimer.current);
+    adjustTimer.current = setTimeout(() => setAdjusting(false), 1400);
+  }, []);
+  useEffect(() => () => { if (adjustTimer.current !== null) clearTimeout(adjustTimer.current); }, []);
   const valueRef = useRef(value);
   valueRef.current = value;
   const stopRepeat = useCallback(() => {
@@ -209,7 +218,8 @@ export function StudioBarToggle({
     const next = Math.max(0, Math.min(100, at + direction * stepSize));
     valueRef.current = next;
     onValueChange(next);
-  }, [disabled, onValueChange, stepSize]);
+    flashTooltip();
+  }, [disabled, onValueChange, stepSize, flashTooltip]);
   const startRepeat = (direction: -1 | 1) => {
     stopRepeat();
     step(direction);
@@ -239,7 +249,7 @@ export function StudioBarToggle({
     shellProps={{ "data-vt-studio-value-toggle": "bar", "data-size": size, style: focusModeStyle(size, appearance) }}
     leftRailContent={decrease} rightRailContent={increase}>
     <div ref={barsRef} className="vt-studio-value-toggle__bars" role="meter" aria-label={ariaLabel}
-      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(100, value)))} data-bar-count={barCount}>
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(100, value)))} data-bar-count={barCount} data-adjusting={adjusting ? "true" : undefined}>
       {Array.from({ length: barCount }, (_, index) => (
         <span key={index} className="vt-studio-value-toggle__bar" data-active={index < filled ? "true" : "false"}>
           {filled > 0 && index === filled - 1 && (
