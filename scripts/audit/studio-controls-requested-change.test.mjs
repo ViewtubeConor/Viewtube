@@ -40,3 +40,20 @@ test("confirmed module builder composes registered primitives with size and frac
   assert.match(catalog, /<StudioConfirmedModuleLayoutBuilder\s*\/>/);
   assert.match(taxonomy, /Module Layout Builder · Compose with Confirmed Components/);
 });
+test("layout builder dropdown lists every confirmed component family from one shared registry", () => {
+  const registry = read("src/studio-ui/primitives/StudioLayoutBuilder.tsx");
+  for (const name of [
+    "StudioButton", "StudioActionButton", "StudioSplitLeftButton", "StudioDoubleSplitButton", "StudioTwoLineButton", "StudioPlayPauseButton",
+    "StudioSquareIconButton", "StudioCircleIconButton", "StudioSquareIconButtonGroup",
+    "StudioTextInput", "StudioNumberInput", "StudioTextArea", "StudioTextBox", "StudioSideTextCounter", "StudioSideTextCounterIcon",
+    "StudioDropdown", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown",
+    "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioWordToggle", "StudioVerticalWordToggle",
+    "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle",
+    "StudioCounter", "StudioSideCounter", "StudioLeftCounter", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter", "StudioDoubleSplitSlider", "StudioLeftWordSlider",
+    "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioSpectrumTag", "StudioTagEditor",
+    "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule", "StudioInterModule", "StudioUploadFrame",
+    "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid",
+  ]) assert.match(registry, new RegExp(`<${name}[\\s>]`), `layout builder registry is missing ${name}`);
+  assert.match(builder, /STUDIO_LAYOUT_BUILDER_ENTRIES/);
+  assert.doesNotMatch(builder, /case "button"|function Preview/);
+});
