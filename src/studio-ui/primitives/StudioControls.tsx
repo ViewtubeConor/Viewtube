@@ -3,6 +3,7 @@ import "../../styles/studio-control-entry.css"
 import { getAlphabeticalSpectrumColor } from "../../styles/toolboxPalette"
 import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Heart as HeartIcon, Minus, Plus, RefreshCw, Settings2, ThumbsUp, Upload } from "lucide-react"
 import { STUDIO_CONTROL_SIZE_CONTRACT, STUDIO_DROPDOWN_TOKENS, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize, type StudioControlInteractiveSize, type StudioIconSizeVariant } from "../tokens"
+import { useStudioInteractionFocus } from "./useStudioInteractionFocus"
 import { StudioTextInput, StudioInput } from "./StudioTextInput"
 import { StudioTextArea } from "./StudioTextArea"
 
@@ -44,17 +45,17 @@ export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
   closeableBadge: {
     owner: "StudioCloseableBadge",
     globalRuleException: true,
-    height: "20px at every density",
+    height: "follows the five-tier size ladder (60 / 44 / 28 / 20 / 12px); default mini = 20px",
     borderWidth: "0px",
     radius: "999px full pill",
-    fontSize: "16px at every density",
+    fontSize: "90% of the tier height",
     fontWeight: 1000,
     textTransform: "uppercase",
     textColor: "primary pair mixed 50% with white",
     fill: "primary color pair",
-    closeControl: "16px circular secondary-pair control with a primary-pair glyph",
+    closeControl: "circular secondary-pair control at 80% of the tier height with a primary-pair glyph",
     motion: "Close glyph swaps colors, then the badge fades out over 1000ms; reduced-motion disables visual animation",
-    rationale: "Historical closeable-tag exception: fixed 20px pill height, no border, 16px heavy type, content width, and explicit close feedback; it does not inherit the five-tier control ladder.",
+    rationale: "Closeable pill: height follows the five-tier size ladder via sizeVariant (default mini, 20px), no border, heavy type scaled to the tier, content width, and explicit close feedback.",
   },
   tagEditorAction: {
     owner: "StudioTagEditor",
@@ -2271,28 +2272,6 @@ export const getStudioCounterRepeatDelay = (elapsedMs: number, remainingSteps: n
   return Math.round(Math.max(accelerationDelay, boundaryDelay));
 };
 
-/** Shared in-use dwell: active immediately, then remains active until the shared hold expires. */
-function useStudioInteractionFocus(holdMs = STUDIO_FOCUS_INTERACTION_TOKENS.holdMs) {
-  const [active, setActive] = React.useState(false);
-  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
-  const clear = React.useCallback(() => {
-    if (timer.current) clearTimeout(timer.current);
-    timer.current = null;
-  }, []);
-  const pulse = React.useCallback(() => {
-    setActive(true);
-    clear();
-    timer.current = setTimeout(() => { setActive(false); timer.current = null; }, holdMs);
-  }, [clear, holdMs]);
-  const start = React.useCallback(() => { setActive(true); clear(); }, [clear]);
-  const end = React.useCallback(() => {
-    clear();
-    timer.current = setTimeout(() => { setActive(false); timer.current = null; }, holdMs);
-  }, [clear, holdMs]);
-  React.useEffect(() => () => clear(), [clear]);
-  return { active, pulse, start, end };
-}
-
 /** Pointer hold-repeat shared by the canonical counter buttons. */
 const useStudioCounterHold = (
   direction: -1 | 1, current: number, min: number, max: number, step: number,
@@ -2850,6 +2829,7 @@ export const StudioCloseableBadge: React.FC<StudioCloseableBadgeProps> = ({
   onClose,
   className,
   entering = true,
+  sizeVariant = "mini",
 }) => {
   const [swapping, setSwapping] = React.useState(false);
   const [fading, setFading] = React.useState(false);
@@ -2879,7 +2859,7 @@ export const StudioCloseableBadge: React.FC<StudioCloseableBadgeProps> = ({
   return (
     <span
       className={["vt-studio-closeable-badge", className].filter(Boolean).join(" ")}
-      data-size="standard"
+      data-size={sizeVariant}
       data-vt-studio-badge="true"
       data-vt-studio-width="content"
       data-entering={isEntering ? "true" : undefined}

@@ -151,24 +151,28 @@
   z-index: 1;
 }
 
-/* Open: one uninterrupted black divider on the bottom edge of the header. It is drawn on the
-   rail AND the label because the rail's own fill would paint over a shadow on the header. */
-.vt-studio-msm__section[data-open="true"] > .vt-studio-msm__header > .vt-studio-msm__rail,
-.vt-studio-msm__section[data-open="true"] > .vt-studio-msm__header > .vt-studio-msm__label {
-  box-shadow: inset 0 calc(-1 * var(--vt-msm-stroke)) 0 0 #000;
+/* Open: the black divider under the header is drawn on the panel's top edge (below), never
+   inside the header, so the header and its icon cell keep the exact same box open or closed. */
+.vt-studio-msm__section[data-open="true"] > .vt-studio-msm__panel > .vt-studio-msm__panel-inner {
+  border-top: var(--vt-msm-stroke) solid #000;
 }
 
 /*
- * Split rail — 1:1 with control height (standard 44×44 square).
- * Secondary fill; same ratio as StudioSplitLeft* / value-toggle rails.
+ * Split rail — secondary fill is 1:1 with control height (standard 44×44 square).
+ * same ratio as StudioSplitLeft* / value-toggle rails.
  */
 .vt-studio-msm__rail {
   box-sizing: border-box;
-  flex: 0 0 var(--vt-msm-face);
-  width: var(--vt-msm-face);
-  min-width: var(--vt-msm-face);
-  max-width: var(--vt-msm-face);
-  height: 100%;
+  /* Square colored cell: the header has no top/bottom border, so the cell is `face` tall and
+     `face` wide plus the divider stroke on its right edge. Same box open or collapsed. */
+  --vt-msm-rail-w: calc(var(--vt-msm-face) + var(--vt-msm-stroke));
+  flex: 0 0 var(--vt-msm-rail-w);
+  width: var(--vt-msm-rail-w);
+  min-width: var(--vt-msm-rail-w);
+  max-width: var(--vt-msm-rail-w);
+  height: var(--vt-msm-face);
+  min-height: var(--vt-msm-face);
+  max-height: var(--vt-msm-face);
   display: grid;
   place-items: center;
   background: var(--vt-msm-pair-b);

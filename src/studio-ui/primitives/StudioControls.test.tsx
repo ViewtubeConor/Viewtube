@@ -46,15 +46,19 @@ describe("StudioTextBox size-aware primary inline stroke defaults", () => {
 });
 
 describe("Studio badge single-size contract", () => {
-  it("renders closeable and Brain status badges at the single standard size", () => {
+  it("renders the closeable badge at every size tier and Brain status badges at the single standard size", () => {
     const closeable = renderToStaticMarkup(<StudioCloseableBadge label="Featured" sizeVariant="micro" />);
     const brain = renderToStaticMarkup(<StudioBrainStatusBadge label="Learning" sizeVariant="micro" />);
     const indicator = renderToStaticMarkup(<StudioBrainStatusIndicator status="running" label="Ready" size="micro" />);
     const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(closeable).toContain('data-size="standard"');
+    expect(closeable).toContain('data-size="micro"');
+    expect(renderToStaticMarkup(<StudioCloseableBadge label="Featured" />)).toContain('data-size="mini"');
+    for (const tier of ["supreme", "standard", "compact", "mini", "micro"] as const) {
+      expect(renderToStaticMarkup(<StudioCloseableBadge label="Featured" sizeVariant={tier} />)).toContain(`data-size="${tier}"`);
+    }
     expect(brain).toContain('data-size="standard"');
     expect(indicator).toContain('data-size="standard"');
-    expect(css).toContain("font: 1000 18px/20px Inter");
+    expect(css).toContain("font: 1000 calc(var(--vt-badge-h) * .9)/var(--vt-badge-h) Inter");
     expect(css).toContain("border-radius: 4px;");
     expect(css).toContain("transform: translateY(.5px);");
     const brainLed = css.slice(css.indexOf(".vt-studio-brain-status-badge__core {"), css.indexOf("@keyframes vt-studio-brain-led-ripple"));

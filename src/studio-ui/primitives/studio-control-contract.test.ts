@@ -121,23 +121,27 @@ describe("Studio control global contract", () => {
   });
 
 
-  it("preserves the original 20px animated closeable pill tag design", () => {
+  it("drives the animated closeable pill from the five-tier size ladder (default mini = 20px)", () => {
     const css = read("src/styles/studio-control-system.css");
     const start = css.indexOf(".vt-studio-closeable-badge {");
     const end = css.indexOf(".vt-studio-tag-editor {", start);
     expect(start).toBeGreaterThanOrEqual(0);
     expect(end).toBeGreaterThan(start);
     const badge = css.slice(start, end);
-    expect(badge).toContain("height: 20px");
+    expect(badge).toContain("--vt-badge-h: var(--vt-studio-mini-height, 20px)");
+    expect(badge).toContain("height: var(--vt-badge-h)");
+    for (const tier of ["supreme", "standard", "compact", "mini", "micro"]) {
+      expect(badge).toContain(`.vt-studio-closeable-badge[data-size="${tier}"] { --vt-badge-h: var(--vt-studio-${tier}-height`);
+    }
     expect(badge).toContain("width: max-content");
     expect(badge).toContain("border-radius: 999px");
-    expect(badge).toContain("padding: 0 2px 0 8px");
-    expect(badge).toContain("font: 1000 16px/20px");
-    expect(badge).toContain("color-mix(in srgb, var(--vt-badge-primary) 50%, #fff)");
+    expect(badge).toContain("padding: 0 calc(var(--vt-badge-h) * .1) 0 calc(var(--vt-badge-h) * .4)");
+    expect(badge).toContain("font: 1000 calc(var(--vt-badge-h) * .9)/var(--vt-badge-h)");
+    expect(badge).toContain("color-mix(in srgb, var(--vt-badge-primary) 50%, white)");
     const badgeShell = badge.slice(0, badge.indexOf("\n}"))
     expect(badgeShell).not.toMatch(/\n\s*border:\s/);
     expect(badge).toContain("background: var(--vt-badge-primary)");
-    expect(badge).toContain("flex: 0 0 16px");
+    expect(badge).toContain("flex: 0 0 calc(var(--vt-badge-h) * .8)");
     expect(badge).toContain("border-radius: 50%");
     expect(badge).toContain("animation: vt-studio-badge-swap 180ms linear 3");
     expect(badge).toContain("@keyframes vt-studio-badge-enter");

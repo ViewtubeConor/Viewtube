@@ -3,6 +3,7 @@ import "../../styles/studio-control-entry.css";
 import "../../styles/studio-control-value-toggles.css";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { StudioSplitShell, STUDIO_LEFT_WORD_OPTIONS } from "./StudioControls";
+import { useStudioInteractionFocus, studioInteractionFocusShellProps } from "./useStudioInteractionFocus";
 import { STUDIO_GLOBAL_DEFAULTS, STUDIO_CONTROL_SIZE_BASE, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize } from "../tokens";
 
 export type StudioToggleAppearance = {
@@ -92,9 +93,10 @@ export function StudioArrowToggle(props: StudioArrowToggleProps) {
   const left = iconSide === "left" || iconSide === "double";
   const right = iconSide === "right" || iconSide === "double";
   const layout = iconSide === "double" ? "double" : iconSide;
+  const interactionFocus = useStudioInteractionFocus();
   return <StudioSplitShell layout={layout} sizeVariant={size}
     className={["vt-studio-value-toggle", "vt-studio-value-toggle--arrow", className].filter(Boolean).join(" ")}
-    shellProps={{ "data-vt-studio-value-toggle": "arrow", style: focusModeStyle(size, appearance) }}
+    shellProps={{ ...studioInteractionFocusShellProps(interactionFocus), "data-vt-studio-value-toggle": "arrow", style: focusModeStyle(size, appearance) }}
     leftRailContent={left ? arrowRail(props, -1, "left") : undefined}
     rightRailContent={right ? arrowRail(props, 1, "right") : undefined}>
     <span className="vt-studio-value-toggle__face" aria-live="polite" aria-label={ariaLabel} title={current}>{current}</span>
@@ -105,13 +107,14 @@ export function StudioSideToggle(props: StudioSideToggleProps) {
   const { options, value, arrowSide = "right", size = "standard", ariaLabel = "Choose value", className, reserveLabel } = props;
   const index = options.indexOf(value);
   const current = options[index < 0 ? 0 : index] ?? value;
+  const interactionFocus = useStudioInteractionFocus();
   const arrows = <div className="vt-studio-side-counter__actions">
     <ArrowButton className="vt-studio-side-counter__action-button" direction="up" label="Previous option" disabled={props.disabled || !options.length} onClick={() => changeOption(props, -1)} />
     <ArrowButton className="vt-studio-side-counter__action-button" direction="down" label="Next option" disabled={props.disabled || !options.length} onClick={() => changeOption(props, 1)} />
   </div>;
   return <StudioSplitShell layout={arrowSide} sizeVariant={size}
     className={["vt-studio-value-toggle", "vt-studio-value-toggle--side", "vt-studio-side-counter", className].filter(Boolean).join(" ")}
-    shellProps={{ "data-vt-studio-value-toggle": "side", "data-arrow-side": arrowSide, "data-size": size, style: focusModeStyle(size, props.appearance) }}
+    shellProps={{ ...studioInteractionFocusShellProps(interactionFocus), "data-vt-studio-value-toggle": "side", "data-arrow-side": arrowSide, "data-size": size, style: focusModeStyle(size, props.appearance) }}
     leftRailClassName={arrowSide === "left" ? "vt-studio-left-counter__rail" : undefined}
     rightRailClassName={arrowSide === "right" ? "vt-studio-side-counter__rail" : undefined}
     leftRailContent={arrowSide === "left" ? arrows : undefined}
@@ -122,13 +125,14 @@ export function StudioSideToggle(props: StudioSideToggleProps) {
 
 export function StudioDoubleSideToggle({ left, right, variant = "v1", rightAppearance = "primary", size = "standard", className }: StudioDoubleSideToggleProps) {
   const noDivider = variant === "v2";
+  const interactionFocus = useStudioInteractionFocus();
   const rightAppearanceStyle: StudioToggleAppearance = rightAppearance === "secondary"
     ? { fillColor: "var(--pair-b, #ff7f6b)", textColor: "#000" }
     : rightAppearance === "black-primary-text"
       ? { fillColor: "#000", textColor: "var(--pair-a, #36e0f6)" }
       : { fillColor: "var(--pair-a, #36e0f6)", textColor: "#000" };
   return <div className={["vt-studio-value-toggle", "vt-studio-value-toggle--double", className].filter(Boolean).join(" ")}
-    data-vt-studio-control="true" data-vt-studio-value-toggle="double" data-variant={variant} data-right-appearance={rightAppearance} data-size={size} style={focusModeStyle(size)}>
+    data-vt-studio-control="true" data-vt-studio-value-toggle="double" data-variant={variant} data-right-appearance={rightAppearance} data-size={size} style={focusModeStyle(size)} {...studioInteractionFocusShellProps(interactionFocus)}>
     <div className="vt-studio-value-toggle__double-side">
       <StudioSideToggle {...left} size={size} arrowSide="left" className="vt-studio-value-toggle--nested" />
     </div>
@@ -167,6 +171,7 @@ export function StudioBarToggle({
   holdDelayMs = 350, repeatIntervalMs = 100, className, barCount: barCountProp,
 }: StudioBarToggleProps) {
   const barsRef = useRef<HTMLDivElement | null>(null);
+  const interactionFocus = useStudioInteractionFocus();
   const [measuredCount, setMeasuredCount] = React.useState(10);
   useEffect(() => {
     if (barCountProp != null) return;
@@ -201,7 +206,8 @@ export function StudioBarToggle({
     setAdjusting(true);
     if (adjustTimer.current !== null) clearTimeout(adjustTimer.current);
     adjustTimer.current = setTimeout(() => setAdjusting(false), 1400);
-  }, []);
+    interactionFocus.pulse();
+  }, [interactionFocus.pulse]);
   useEffect(() => () => { if (adjustTimer.current !== null) clearTimeout(adjustTimer.current); }, []);
   const valueRef = useRef(value);
   valueRef.current = value;
@@ -246,7 +252,7 @@ export function StudioBarToggle({
   </button>;
   return <StudioSplitShell layout="double" sizeVariant={size}
     className={["vt-studio-value-toggle", "vt-studio-value-toggle--bar", className].filter(Boolean).join(" ")}
-    shellProps={{ "data-vt-studio-value-toggle": "bar", "data-size": size, style: focusModeStyle(size, appearance) }}
+    shellProps={{ ...studioInteractionFocusShellProps(interactionFocus), "data-vt-studio-value-toggle": "bar", "data-size": size, style: focusModeStyle(size, appearance) }}
     leftRailContent={decrease} rightRailContent={increase}>
     <div ref={barsRef} className="vt-studio-value-toggle__bars" role="meter" aria-label={ariaLabel}
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(100, value)))} data-bar-count={barCount} data-adjusting={adjusting ? "true" : undefined}>

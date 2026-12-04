@@ -235,7 +235,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
 textarea:not(.dashboard-barrier textarea):not([data-vt-studio-control="true"]),
 select:not(.dashboard-barrier select):not([data-vt-studio-control="true"]) {
   outline: none;
-  border: 2px solid var(--widget-color, #000);
+  border: 2px solid #000;
   background-color: #fff;
   transition:
     border-color 0.15s ease,
@@ -246,7 +246,7 @@ select:not(.dashboard-barrier select):not([data-vt-studio-control="true"]) {
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not(.dashboard-barrier input):not([data-vt-studio-control="true"]):focus,
 textarea:not(.dashboard-barrier textarea):not([data-vt-studio-control="true"]):focus,
 select:not(.dashboard-barrier select):not([data-vt-studio-control="true"]):focus {
-  border-color: var(--widget-color, #000);
+  border-color: #000;
   background-color: color-mix(in srgb, var(--widget-color, #fff) 6%, white);
   box-shadow:
     0 0 0 3px color-mix(in srgb, var(--widget-color, #000) 35%, transparent),

@@ -4,7 +4,7 @@ textarea[data-vt-studio-control="true"],
 [data-vt-studio-control="true"] input,
 [data-vt-studio-control="true"] textarea {
   box-sizing: border-box;
-  border: var(--vt-studio-control-stroke, 3px) solid var(--vt-studio-control-accent, var(--pair-a));
+  border: var(--vt-studio-control-stroke, 3px) solid #000;
   outline: none;
 
 }

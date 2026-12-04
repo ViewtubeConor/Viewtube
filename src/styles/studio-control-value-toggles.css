@@ -543,3 +543,31 @@
   background: var(--vt-studio-control-secondary, var(--pair-b));
   color: #000;
 }
+
+
+/* ═══ Shared Focus Mode on the four value toggles (state-driven) ═══
+   The toggles join the same in-use dwell as counters and sliders (useStudioInteractionFocus →
+   data-vt-interaction-focus): active on press/step, held for STUDIO_FOCUS_INTERACTION_TOKENS.holdMs,
+   then faded over --vt-studio-focus-outline-fade-ms. :focus-within alone never fires for pointer
+   taps in Safari / iOS, which do not focus buttons on tap, so the tokens below are applied from the
+   state attribute as well. Outline = secondary colour at 65% of the border, zero offset; text black;
+   face fill 15% primary. The bar toggle takes the same secondary outline. Nested halves of the
+   double side toggle never draw their own perimeter; the parent owns the single outline. */
+.vt-studio-value-toggle:not(.vt-studio-value-toggle--nested)[data-vt-interaction-focus="true"] {
+  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)));
+  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
+}
+.vt-studio-value-toggle[data-vt-interaction-focus="true"] .vt-studio-value-toggle__face,
+.vt-studio-value-toggle[data-vt-interaction-focus="true"] .vt-studio-word-counter__value {
+  color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
+  -webkit-text-stroke-color: var(--vt-studio-number-active-stroke, #000);
+}
+.vt-studio-split-shell.vt-studio-value-toggle[data-vt-interaction-focus="true"] > [data-vt-studio-split-label],
+.vt-studio-value-toggle--double[data-vt-interaction-focus="true"] .vt-studio-value-toggle__face {
+  background: color-mix(in srgb, white 85%, var(--vt-studio-control-accent, var(--pair-a)) 15%);
+}
+.vt-studio-value-toggle--double > .vt-studio-value-toggle__double-side .vt-studio-value-toggle--nested[data-vt-interaction-focus="true"] {
+  outline: none;
+}
