@@ -51,7 +51,29 @@ describe("Confirmed Primitive Library recovery", () => {
     expect(lucideImport?.[1].split(",").map((name) => name.trim())).toContain("Search")
   })
 
-  it("does not re-register the intentionally retired split-text-input family", () => {
-    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some(item => /StudioSplit(?:Left|Right)?TextInput/.test(item.title))).toBe(false)
+  it("registers the split text input families under split-text-fields", () => {
+    const splitInputs = CONFIRMED_CATALOG_MODULE_INVENTORY.filter(item => /Studio(?:Double)?Split(?:Left|Right)?TextInput/.test(item.title))
+    expect(splitInputs.length).toBeGreaterThanOrEqual(4)
+    for (const item of splitInputs) expect(item.family).toBe("split-text-fields")
+  })
+
+  it("classifies wrapper-component families that carry no title prop", () => {
+    for (const name of [
+      "ConfirmedStudioSideTextCounterFamily", "ConfirmedStudioSideTextCounterIconFamily", "ConfirmedStudioSplitTextInputFamily",
+      "ConfirmedStudioSplitLeftTextInputFamily", "ConfirmedStudioSplitRightTextInputFamily", "ConfirmedStudioDoubleSplitTextInputFamily",
+    ]) expect(classifyConfirmedCatalogTitle("", name), name).toBe("split-text-fields")
+  })
+
+  it("sorts every catalog family title and keeps the inventory one-to-one with the catalog", () => {
+    const titles = [...catalogSource.matchAll(/<Family\s+(?:[^>]*?\s)?title="([^"]+)"/g)].map(match => match[1])
+    for (const title of titles) expect(classifyConfirmedCatalogTitle(title), title).not.toBe("unsorted")
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.map(item => item.title).sort()).toEqual([...new Set(titles)].sort())
+  })
+
+  it("keeps the inventory aligned with the classifier and the representatives complete", () => {
+    for (const item of CONFIRMED_CATALOG_MODULE_INVENTORY) expect(classifyConfirmedCatalogTitle(item.title), item.title).toBe(item.family)
+    const start = catalogSource.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalogSource.slice(start, catalogSource.indexOf("</Family>", start))
+    for (const name of CONFIRMED_CATALOG_REQUIRED_EXPORTS) expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
   })
 })

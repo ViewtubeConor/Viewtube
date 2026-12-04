@@ -71,15 +71,21 @@ test("direct primitive representatives are grouped by related component family",
   const section = catalog.slice(sectionStart, sectionEnd);
   const headings = [...section.matchAll(/<h4[^>]*>(.*?)<\/h4>/g)].map(match => match[1]);
   assert.deepEqual(headings, [
-    "BUTTONS & ICON BUTTONS",
-    "TEXT ENTRY & INPUTS",
+    "TEXT FIELDS",
+    "SPLIT & ICON-RAIL TEXT FIELDS",
+    "BUTTONS",
+    "ICON BUTTONS",
+    "BADGES",
+    "TAGS & STATUS",
+    "SWITCHES / TOGGLES / RADIO / CHECKBOX",
+    "COUNTERS",
+    "STEPPERS & SLIDERS",
     "DROPDOWNS",
-    "SELECTION CONTROLS",
-    "TOGGLES",
-    "COUNTERS, STEPPERS & SLIDERS",
-    "BADGES & STATUS INDICATORS",
-    "LAYOUT PRIMITIVES",
-    "MODULES & COMPOSITIONS",
+    "MODULES & FRAMES",
+    "ACCORDIONS & LAYOUT",
+    "CHAT & META",
+    "CALENDAR",
+    "COMPOSITIONS",
   ]);
   const groupBounds = headings.map((heading, index) => ({
     heading,
@@ -92,14 +98,15 @@ test("direct primitive representatives are grouped by related component family",
     const bounds = groupBounds.find(item => item.heading === group);
     return new RegExp('data-vt-library-component="' + component + '"').test(section.slice(bounds.start, bounds.end));
   };
-  assert.equal(has("TEXT ENTRY & INPUTS", "StudioSplitLeftIconRailTextInput"), true);
-  assert.equal(has("TEXT ENTRY & INPUTS", "StudioSplitLeftIconButtonTextInput"), true);
-  assert.equal(has("SELECTION CONTROLS", "StudioCheckbox"), true);
-  assert.equal(has("TOGGLES", "StudioDoubleSideToggle"), true);
-  assert.equal(has("COUNTERS, STEPPERS & SLIDERS", "StudioSplitStepper"), true);
-  assert.equal(has("COUNTERS, STEPPERS & SLIDERS", "StudioSideTextCounter"), true);
-  assert.equal(has("BADGES & STATUS INDICATORS", "StudioBrainStatusBadge"), true);
-  assert.equal(has("MODULES & COMPOSITIONS", "StudioPanelAccordion"), true);
+  assert.equal(has("SPLIT & ICON-RAIL TEXT FIELDS", "StudioSplitLeftTextInput"), true);
+  assert.equal(has("SPLIT & ICON-RAIL TEXT FIELDS", "StudioSideTextCounterIcon"), true);
+  assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioCheckbox"), true);
+  assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioDoubleSideToggle"), true);
+  assert.equal(has("STEPPERS & SLIDERS", "StudioSplitStepper"), true);
+  assert.equal(has("COUNTERS", "StudioSideCounter"), true);
+  assert.equal(has("TAGS & STATUS", "StudioBrainStatusBadge"), true);
+  assert.equal(has("ACCORDIONS & LAYOUT", "StudioPanelAccordion"), true);
+  assert.equal(has("COMPOSITIONS", "StudioLayoutBuilder"), true);
 });
 
 test("value-toggle gallery covers all five sizes and every supported rail variant", () => {
