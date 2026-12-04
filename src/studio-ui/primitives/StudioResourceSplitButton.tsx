@@ -8,7 +8,10 @@ export interface StudioResourceSplitButtonProps
   icon: React.ReactNode
   category: string
   title: string
-  meta?: string
+  /** Read time, rendered as a spectrum badge on the right edge (e.g. "8–10 MIN"). */
+  time?: string
+  /** Difficulty level, rendered as a spectrum badge under the time badge. */
+  level?: string
   completed?: boolean
   sizeVariant?: StudioControlSize
 }
@@ -16,6 +19,9 @@ export interface StudioResourceSplitButtonProps
 /**
  * Resource Library row primitive. The page supplies resource data and palette
  * pairs only; split geometry, typography, and all five size tiers are owned here.
+ * The centre carries exactly two lines (category over title); time and level are
+ * spectrum badges stacked on the right edge. Selection is the `is-active` class
+ * plus aria-pressed.
  */
 export const StudioResourceSplitButton = React.forwardRef<HTMLButtonElement, StudioResourceSplitButtonProps>(
   (
@@ -23,7 +29,8 @@ export const StudioResourceSplitButton = React.forwardRef<HTMLButtonElement, Stu
       icon,
       category,
       title,
-      meta,
+      time,
+      level,
       completed = false,
       sizeVariant = "standard",
       className,
@@ -47,11 +54,18 @@ export const StudioResourceSplitButton = React.forwardRef<HTMLButtonElement, Stu
         <StudioSplitIconSection side="start">{icon}</StudioSplitIconSection>
         <span data-vt-studio-split-label>
           <span className="vt-studio-resource-split-button__copy">
-            <span className="vt-studio-resource-split-button__category">{category}</span>
+            <span className="vt-studio-resource-split-button__category">
+              {category}
+              {completed ? <StudioSpectrumTag label="COMPLETED" spectrumKey="completed" className="vt-resource-complete-tag" /> : null}
+            </span>
             <span className="vt-studio-resource-split-button__title">{title}</span>
-            {meta ? <span className="vt-studio-resource-split-button__meta">{meta}</span> : null}
-            {completed ? <StudioSpectrumTag label="COMPLETED" spectrumKey="completed" className="vt-studio-resource-complete-tag" /> : null}
           </span>
+          {time || level ? (
+            <span className="vt-studio-resource-split-button__badges">
+              {time ? <StudioSpectrumTag label={time} /> : null}
+              {level ? <StudioSpectrumTag label={level} /> : null}
+            </span>
+          ) : null}
         </span>
       </span>
     </button>

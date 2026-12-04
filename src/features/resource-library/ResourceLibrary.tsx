@@ -24,6 +24,15 @@ const getResourcePaletteStyle = (index: number): React.CSSProperties => {
   } as React.CSSProperties
 }
 
+/** "Beginner–Intermediate" -> "BEG–INT" so the level badge stays compact beside the two-line copy. */
+const shortLevel = (level: string) =>
+  level
+    .replace(/beginner/gi, (word) => (/[–-]|\sto\s/i.test(level) ? "Beg" : word))
+    .replace(/intermediate/gi, (word) => (/[–-]|\sto\s/i.test(level) ? "Int" : word))
+    .replace(/advanced/gi, (word) => (/[–-]|\sto\s/i.test(level) ? "Adv" : word))
+    .replace(/\s+to\s+/i, "–")
+    .toUpperCase()
+
 const canonicalSpectrumStyle = Object.fromEntries(
   VT_SPECTRUM_PALETTE_06.map((color, index) => [`--vt-spectrum-${index}`, color]),
 ) as React.CSSProperties
@@ -203,7 +212,7 @@ const ResourceLibrary: React.FC = () => {
                     <button type="button" onClick={() => setSelectedPathId("")}>Clear path</button>
                   </div>
                 ) : null}
-                {filteredResources.map((resource) => {
+                {filteredResources.map((resource, position) => {
                   const active = selectedResource?.id === resource.id
                   return (
                     <StudioResourceSplitButton
@@ -213,10 +222,11 @@ const ResourceLibrary: React.FC = () => {
                       icon={<FileText aria-hidden="true" />}
                       category={resource.category}
                       title={resource.shortTitle}
-                      meta={resource.readTime + " · " + resource.difficulty}
+                      time={resource.readTime.toUpperCase()}
+                      level={shortLevel(resource.difficulty)}
                       completed={completedResources.includes(resource.id)}
                       className={active ? "is-active" : undefined}
-                      style={getResourcePaletteStyle(resource.accentPaletteIndex)}
+                      style={getResourcePaletteStyle(position)}
                       onClick={() => selectResource(resource.id)}
                       aria-pressed={active}
                     />

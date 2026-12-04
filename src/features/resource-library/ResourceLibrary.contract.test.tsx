@@ -108,7 +108,8 @@ describe("StudioResourceSplitButton primitive", () => {
         icon={<span aria-hidden="true">ICON</span>}
         category="GUIDE"
         title="CREATOR STRATEGY"
-        meta="8 MIN · BEGINNER"
+        time="8 MIN"
+        level="BEGINNER"
         completed
         sizeVariant="compact"
       />,

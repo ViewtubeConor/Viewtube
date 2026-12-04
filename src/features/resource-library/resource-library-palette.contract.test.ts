@@ -32,7 +32,7 @@ describe("Resource Library canonical palette contract", () => {
   it("injects the canonical spectrum and uses shared pair resolution in the UI", () => {
     expect(component).toContain('import { VT_SPECTRUM_PALETTE_06, getToolboxPaletteColors } from "../../styles/toolboxPalette"')
     expect(component).toContain("VT_SPECTRUM_PALETTE_06.map")
-    expect(component).toContain("getResourcePaletteStyle(resource.accentPaletteIndex)")
+    expect(component).toContain("getResourcePaletteStyle(position)")
     expect(component).toContain('paletteIndex={8}')
     expect(component).toContain("`--vt-spectrum-${index}`")
   })
