@@ -19,7 +19,7 @@ textarea[data-vt-studio-control="true"]:focus-visible,
 
 
 /* Canonical field corrections — text stroke is independent of border stroke. */
-[data-vt-studio-control="true"]:is(
+[data-vt-studio-control="true"]:where(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   textarea
 ) {

@@ -33,8 +33,8 @@
 .vt-studio-value-toggle__arrow:disabled { opacity: .35; cursor: not-allowed; }
 /* The outer shell alone owns the secondary focus outline (:focus-within); a rail
    button must not add the browser's default dark focus ring on top of it. */
-.vt-studio-value-toggle__arrow:focus,
-.vt-studio-value-toggle__arrow:focus-visible { outline: none; }
+.vt-studio-value-toggle button:focus,
+.vt-studio-value-toggle button:focus-visible { outline: none; }
 .vt-studio-split-shell.vt-studio-value-toggle > [data-vt-studio-split-label] {
   min-width: 0; width: 100%; overflow: hidden; padding: 0 calc(var(--vt-studio-control-stroke, 3px) * 1.33);
   background: var(--vt-toggle-fill); color: var(--vt-toggle-text);
@@ -146,11 +146,6 @@
   clip-path: none !important;
   contain: none;
   outline: none;
-}
-.vt-studio-value-toggle--bar:focus-within {
-  outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))
-    solid var(--vt-studio-control-secondary, var(--pair-b));
-  outline-offset: 0;
 }
 .vt-studio-value-toggle--bar > [data-vt-studio-split-label] {
   position: relative;
@@ -482,17 +477,12 @@
 }
 
 
-/* Arrow, side, double-side, and bar toggles all import the same global Focus Mode defaults. */
-.vt-studio-split-shell.vt-studio-value-toggle:not(.vt-studio-value-toggle--nested):focus-within,
-.vt-studio-value-toggle--double:focus-within {
-  outline: var(--vt-toggle-focus-outline, calc(var(--vt-studio-control-stroke, 3px) * .65) solid var(--pair-b));
-  outline-offset: var(--vt-toggle-focus-outline-offset, 0px);
-}
+/* Focus fill: every value toggle lightens its face to the 15% primary tint (outline is owned by the focus-within block above). */
 .vt-studio-split-shell.vt-studio-value-toggle:focus-within > [data-vt-studio-split-label],
 .vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face {
-  background: var(--vt-toggle-focus-fill, color-mix(in srgb, var(--pair-a) 15%, white));
-  color: var(--vt-toggle-focus-text, #000);
-  -webkit-text-stroke-color: var(--vt-toggle-focus-text, #000);
+  background: color-mix(in srgb, white 85%, var(--vt-studio-control-accent, var(--pair-a)) 15%);
+  color: #000;
+  -webkit-text-stroke-color: #000;
 }
 
 /* ═══ Focus mode imported from the global defaults (2026-12-01) ═══
@@ -502,40 +492,13 @@
    (:root, [data-vt-studio-control]): --vt-studio-focus-outline-color / -width /
    -offset / -fade-ms. These rules consume those tokens; no duplicate values. */
 
-/* Arrow toggle + side toggle: the outer shell owns the single secondary outline. */
-.vt-studio-value-toggle--arrow:focus-within,
-.vt-studio-value-toggle--side:focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
-  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
-  transition:
-    outline-color var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out,
-    outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
-}
-
-/* Double side toggle: ONE shared outer outline (nested sides add none).
-   Focus text is black per the global focusTextColor default. */
-.vt-studio-value-toggle--double:focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
-  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
-  transition:
-    outline-color var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out,
-    outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
-}
+/* Double side toggle: text is black in focus (the shared outline above is the only perimeter). */
 .vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face,
 .vt-studio-value-toggle--double:focus-within .vt-studio-word-counter__value,
 .vt-studio-value-toggle--double:focus-within .vt-studio-side-counter__value {
   color: #000;
   -webkit-text-fill-color: #000;
   -webkit-text-stroke-color: #000;
-}
-
-/* Bar toggle: secondary focus outline from the global tokens (same 65% ratio). */
-.vt-studio-value-toggle--bar:focus-within {
-  outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))
-    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
-  outline-offset: var(--vt-studio-focus-outline-offset, 0px);
 }
 
 /* Bar toggle value tooltip: the secondary-colored speech bubble from the previous

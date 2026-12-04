@@ -32,7 +32,7 @@ test("four value toggles consume shared global Focus Mode defaults", () => {
   assert.match(toggleSource, /STUDIO_FOCUS_INTERACTION_TOKENS/);
   assert.equal((toggleSource.match(/focusModeStyle\(/g) ?? []).length, 4);
   assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within/);
-  assert.match(toggleCss, /\.vt-studio-split-shell\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--nested\):focus-within/);
+  assert.match(toggleCss, /\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--double\):not\(\.vt-studio-value-toggle--nested\):focus-within \{/);
 });
 test("confirmed module builder composes registered primitives with size and fractional columns", () => {
   for (const value of ["COMPONENT / PRIMITIVE", "SIZE", "COLUMN WIDTH", "Full width · 1/1", "Half width · 1/2", "One-third · 1/3", "One-fourth · 1/4", "addComponent", "addRow", "NEW ROW"]) assert.ok(builder.includes(value), `missing builder capability: ${value}`);
@@ -70,4 +70,15 @@ test("video catalog dropdown is exported, in the library family and in the reps 
   assert.match(css, /option \+ \.vt-studio-video-catalog-option\s*\{\s*border-top/);
   assert.equal((catalog.match(/data-vt-library-component="StudioVideoCatalogDropdown"/g) ?? []).length, 2, "one reps row and one family specimen");
   assert.match(catalog, /Studio Video Catalog Dropdown · Search \+ 16:9 Thumbnail Rows/);
+});
+
+test("value toggles have one focus-outline owner and textarea focus fill is not outranked by the rest fill", () => {
+  const toggles = read("src/styles/studio-control-value-toggles.css");
+  assert.doesNotMatch(toggles, /--vt-toggle-focus-outline\b/, "removed broken var(--pair-b)-only outline block");
+  assert.equal((toggles.match(/^\.vt-studio-value-toggle--bar:focus-within \{/gm) ?? []).length, 0, "bar outline comes from the shared focus-within rule");
+  assert.match(toggles, /\.vt-studio-value-toggle button:focus-visible \{ outline: none; \}/);
+  for (const file of ["studio-control-system.css", "studio-control-fields.css"]) {
+    assert.doesNotMatch(read(`src/styles/${file}`), /\[data-vt-studio-control="true"\]:is\(\s*input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\):not\(\[type="range"\]\),\s*textarea\s*\) \{/,
+      `${file}: :is() carries input:not()x3 specificity and outranks textarea focus rules; use :where()`);
+  }
 });

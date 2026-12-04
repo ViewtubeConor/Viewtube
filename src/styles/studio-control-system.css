@@ -1025,7 +1025,7 @@ button[data-vt-studio-control="true"].vt-studio-44-choice {
 /* Canonical Studio Controls field contract.
    Border stroke and typography stroke are separate tokens. Textareas own their
    multiline typography; single-line input rules never override textarea type. */
-[data-vt-studio-control="true"]:is(
+[data-vt-studio-control="true"]:where(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   textarea
 ) {
