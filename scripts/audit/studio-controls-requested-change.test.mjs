@@ -65,7 +65,7 @@ test("video catalog dropdown is exported, in the library family and in the reps 
   assert.match(taxonomy, /"StudioVideoCatalogDropdown"/);
   assert.match(component, /StudioSplitLeftTextInput/);
   assert.match(component, /<Search /);
-  assert.match(css, /aspect-ratio:\s*16\s*\/\s*9/);
+  assert.match(css, /--vt-video-thumb-track:[^;]*16\s*\/\s*9/);
   assert.match(css, /-webkit-line-clamp:\s*2/);
   assert.match(css, /option \+ \.vt-studio-video-catalog-option\s*\{\s*border-top/);
   assert.equal((catalog.match(/data-vt-library-component="StudioVideoCatalogDropdown"/g) ?? []).length, 2, "one reps row and one family specimen");
