@@ -6,6 +6,10 @@
 /* 16:9 left split: the thumbnail section is as wide as 16:9 of the trigger's inner height. */
 html body .vt-studio-video-catalog-dropdown {
   --vt-video-thumb-track: calc((var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
+  /* Menu rows: ONE fixed height for every row (fits two title lines); the thumbnail column is
+     derived from it so the image section is always exactly 16:9 (plus the one divider stroke). */
+  --vt-video-row-h: calc(var(--vt-studio-control-height) * 1.4);
+  --vt-video-row-thumb: calc(var(--vt-video-row-h) * 16 / 9 + var(--vt-studio-control-stroke, 3px));
 }
 html body .vt-studio-video-catalog-dropdown.is-split-left button[data-vt-studio-control="true"][data-dropdown-trigger="true"][data-size] {
   /* !important: the shared trigger rule carries a long :not() chain that outranks any plain selector. */
@@ -53,9 +57,9 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
    ONE vertical divider only. */
 .vt-studio-video-catalog-option {
   box-sizing: border-box; display: grid; align-items: stretch;
-  grid-template-columns: var(--vt-video-thumb-track) minmax(0, 1fr);
+  grid-template-columns: var(--vt-video-row-thumb) minmax(0, 1fr);
   width: 100%; margin: 0; padding: 0;
-  min-height: calc(var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke, 3px));
+  height: var(--vt-video-row-h); min-height: var(--vt-video-row-h); max-height: var(--vt-video-row-h);
   border: 0; border-radius: 0; background: #fff; color: #000;
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-size: calc(var(--vt-studio-control-font-size, 38px) * .5); font-weight: 1000; white-space: normal; text-align: left; cursor: pointer;
@@ -69,10 +73,13 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   background: var(--vt-studio-control-secondary, var(--pair-b));
   border: 0; border-right: var(--vt-studio-control-stroke, 3px) solid #000; border-radius: 0;
 }
-.vt-studio-video-catalog-option__thumb svg { width: 45%; height: 45%; }
+/* Image + stand-in always fill the section edge to edge (no letterboxing, no inner icon sizing). */
+.vt-studio-video-catalog-option__thumb svg,
+.vt-studio-video-catalog-thumb svg { width: 100%; height: 100%; }
+.vt-studio-video-catalog-standin { display: block; }
 /* Long titles wrap to two lines beside the thumbnail, then truncate. */
 .vt-studio-video-catalog-option__title {
-  align-self: center; min-width: 0; padding: 6px 8px; overflow: hidden; line-height: 1.15; text-transform: uppercase;
+  align-self: center; min-width: 0; padding: 0 8px; overflow: hidden; line-height: 1.15; text-transform: uppercase;
   display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
   white-space: normal !important; overflow-wrap: anywhere;
 }

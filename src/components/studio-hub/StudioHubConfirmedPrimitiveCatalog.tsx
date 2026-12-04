@@ -119,13 +119,12 @@ export {
   type StudioCatalogSize,
 } from "./confirmedCatalogTaxonomy"
 
-/** Representative catalog records for StudioVideoCatalogDropdown; thumbnails are inline 16:9 SVG swatches (no network). */
-const catalogThumb = (fill: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><rect width="320" height="180" fill="${fill}"/></svg>`)}`
+/** Representative catalog records for StudioVideoCatalogDropdown; null thumbnails render the built-in 16:9 stand-in graphic. */
 const CATALOG_DROPDOWN_VIDEOS = [
-  { id: "catalog-1", title: "Building a Better Creator Workflow", thumbnailUrl: catalogThumb("#ff7f6b") },
-  { id: "catalog-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: catalogThumb("#36e0f6") },
+  { id: "catalog-1", title: "Building a Better Creator Workflow", thumbnailUrl: null },
+  { id: "catalog-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: null },
   { id: "catalog-3", title: "Studio Setup Tour", thumbnailUrl: null },
-  { id: "catalog-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: catalogThumb("#7bd88f") },
+  { id: "catalog-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: null },
 ] as const
 
 type Size = "44px" | "28px"

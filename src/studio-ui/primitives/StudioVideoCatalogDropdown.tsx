@@ -1,5 +1,6 @@
 import React from "react"
-import { ChevronDown, Search, Video } from "lucide-react"
+import { ChevronDown, Search } from "lucide-react"
+import { VT_SPECTRUM_PALETTE_06 } from "../../styles/toolboxPalette"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
 import { StudioSplitLeftTextInput, StudioSplitShell } from "./StudioControls"
 import type { StudioVideoOption } from "./StudioDashboardPrimitives"
@@ -23,10 +24,28 @@ export interface StudioVideoCatalogDropdownProps {
   id?: string
 }
 
-const Thumb: React.FC<{ video?: StudioVideoOption }> = ({ video }) =>
+/**
+ * Stand-in for a missing thumbnail: a 16:9 spectrum-tinted frame with a play mark and a simple
+ * landscape. `tone` indexes the 12-colour spectrum so rows stay distinguishable.
+ */
+export const StudioVideoStandIn: React.FC<{ tone?: number }> = ({ tone = 0 }) => {
+  const base = VT_SPECTRUM_PALETTE_06[((tone % 12) + 12) % 12]
+  const accent = VT_SPECTRUM_PALETTE_06[(((tone + 4) % 12) + 12) % 12]
+  return (
+    <svg className="vt-studio-video-catalog-standin" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="160" height="90" fill={base} />
+      <circle cx="124" cy="24" r="10" fill={accent} stroke="#000" strokeWidth="3" />
+      <path d="M0 90 L0 66 L34 38 L62 62 L92 34 L160 80 L160 90 Z" fill={accent} stroke="#000" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="80" cy="45" r="17" fill="#fff" stroke="#000" strokeWidth="3" />
+      <path d="M75 37 L90 45 L75 53 Z" fill="#000" />
+    </svg>
+  )
+}
+
+const Thumb: React.FC<{ video?: StudioVideoOption; tone?: number }> = ({ video, tone = 0 }) =>
   video?.thumbnailUrl
     ? <img src={video.thumbnailUrl} alt="" draggable={false} />
-    : <Video aria-hidden="true" focusable="false" />
+    : <StudioVideoStandIn tone={tone} />
 
 /**
  * Searchable dropdown for a creator's video catalog. Same trigger and menu chrome as the
@@ -151,7 +170,7 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
         <StudioSplitShell
           layout="double"
           sizeVariant={sizeVariant}
-          iconLeft={<Thumb video={selected} />}
+          iconLeft={<Thumb video={selected} tone={Math.max(0, options.indexOf(selected as StudioVideoOption))} />}
           iconRight={chevron}
           faceOnly
           railClassName="vt-studio-dropdown-split-rail"
@@ -191,7 +210,7 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
                 data-selected={option.id === currentValue || undefined}
                 onClick={() => choose(option.id)}
               >
-                <span className="vt-studio-video-catalog-option__thumb"><Thumb video={option} /></span>
+                <span className="vt-studio-video-catalog-option__thumb"><Thumb video={option} tone={options.indexOf(option)} /></span>
                 <span className="vt-studio-video-catalog-option__title">{option.title}</span>
               </button>
             )) : (

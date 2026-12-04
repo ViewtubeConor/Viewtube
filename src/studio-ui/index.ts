@@ -134,7 +134,7 @@ export { StudioPanelAccordion } from "./primitives/StudioPanelAccordion";
 export type { StudioPanelAccordionProps, StudioPanelAccordionItem } from "./primitives/StudioPanelAccordion";
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
-export { StudioVideoCatalogDropdown } from "./primitives/StudioVideoCatalogDropdown"
+export { StudioVideoCatalogDropdown, StudioVideoStandIn } from "./primitives/StudioVideoCatalogDropdown"
 export type { StudioVideoCatalogDropdownProps } from "./primitives/StudioVideoCatalogDropdown"
 export { StudioLayoutBuilder, STUDIO_LAYOUT_BUILDER_ENTRIES } from "./primitives/StudioLayoutBuilder"
 export {
