@@ -75,6 +75,8 @@ docs/*
 !docs/migration/
 !docs/migration/**
 # Repo-authored Studio library evidence and standalone exports.
+!docs/ui/
+!docs/ui/**
 !docs/studio/
 !docs/studio/**
 # Herald conversation artifacts — screenshots, documents and versioned families

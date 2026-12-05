@@ -82,7 +82,7 @@ Add one row only after the work described in the row is evidenced.
 | Date | Workbook task | Prompt/request | Pre-work log | Commit / branch | Files | Verification | Post-work log / remaining |
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | STUDIO-01…STUDIO-20 | Consolidate Studio Controls instructions and latest standalone library evidence | No implementation pass yet | Local uncommitted | Existing masters, standalone library survivor and workbook | Source/JSON receipt pending | Reconcile live docs and preserve donors before code work |
-| 2026-12-05 | STUDIO-13 / STUDIO-16 candidate focus lanes | Apply the shared token-backed focus contract for value toggles, counters, bar toggles and sliders | Pre/post: source audit identified divergent counter and value-toggle rings | Local uncommitted | `src/styles/studio-control-shared-focus-contract.css`, `studio-control-entry.css`, `studio-control-system.css`, `studio-control-word-counter.css`, `studio-control-value-toggles.css`, focus audit | Focus test rerun pending | Verify exact CSS and rerun focused audits |
+| 2026-12-05 | STUDIO-13 / STUDIO-16 focus-contract lane | Apply the shared token-backed focus contract for value toggles, counters, bar toggles and sliders | Pre/post: source audit identified divergent counter and value-toggle rings | `bb8462b7d` on `fix/studio-controls-regression-recovery-2026-10-31` | `src/styles/studio-control-shared-focus-contract.css`, `studio-control-entry.css`, `studio-control-system.css`, `studio-control-word-counter.css`, `studio-control-value-toggles.css`, focus audit | Applied and committed; focused rerun remains partially failing on separate stale split-input/bar audits | Verify exact CSS and rerun the affected focused audits |
 
 ## Pre-work receipt template
 
