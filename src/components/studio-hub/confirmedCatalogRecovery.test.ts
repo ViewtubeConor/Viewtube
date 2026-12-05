@@ -14,7 +14,7 @@ describe("Confirmed Primitive Library recovery", () => {
     const expected = [
       "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioInlineStepper", "StudioSplitStepper",
       "StudioPanelAccordion", "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
-      "StudioAccentRailModule", "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown",
+      "StudioAccentRailModule", "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
       "StudioResponseMetaRow", "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",
     ]
     for (const name of expected) expect(CONFIRMED_CATALOG_REQUIRED_EXPORTS).toContain(name)
@@ -37,7 +37,7 @@ describe("Confirmed Primitive Library recovery", () => {
     for (const name of [
       "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioInlineStepper", "StudioSplitStepper",
       "StudioPanelAccordion", "StudioSpectrumIcon", "StudioMetricIcon", "StudioAccentRailModule",
-      "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioResponseMetaRow",
+      "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor", "StudioResponseMetaRow",
       "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",
     ]) {
       expect(catalogSource).toContain(name)

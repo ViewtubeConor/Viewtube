@@ -252,3 +252,7 @@ export type {
   StudioMultiSectionModuleItem,
   StudioMultiSectionModuleSize,
 } from "./primitives/StudioMultiSectionModule"
+export { StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, StudioToastStack, useStudioToasts } from "./primitives/StudioOverlays"
+export type { StudioTone, StudioTooltipProps, StudioPopoverProps, StudioAlertProps, StudioToastItem, StudioToastStackProps } from "./primitives/StudioOverlays"
+export { StudioTagInputEditor } from "./primitives/StudioTagInputEditor"
+export type { StudioTagInputEditorProps, StudioTagInputEditorVariant } from "./primitives/StudioTagInputEditor"

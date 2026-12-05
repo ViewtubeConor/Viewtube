@@ -82,3 +82,15 @@ test("value toggles have one focus-outline owner and textarea focus fill is not 
       `${file}: :is() carries input:not()x3 specificity and outranks textarea focus rules; use :where()`);
   }
 });
+
+test("tag input editor composes text input + square icon button and sizes tags to the bracket", () => {
+  const src = read("src/studio-ui/primitives/StudioTagInputEditor.tsx");
+  assert.match(src, /StudioTextInput/);
+  assert.match(src, /StudioSquareIconButton/);
+  assert.match(src, /<StudioCloseableBadge label=\{tag\} sizeVariant=\{controlSize\}/, "closeable tags take the selected tier");
+  assert.match(src, /<StudioSpectrumTag label=\{`\$\{tag\} ×`\} spectrumKey=\{tag\} size=\{tagSize\}/, "spectrum tags keep their own height");
+  assert.match(src, /tagSize === "20px" \? "mini" : "micro"/, "controls follow the spectrum tag height");
+  assert.match(barrel, /StudioTagInputEditor/);
+  assert.match(taxonomy, /"StudioTagInputEditor"/);
+  assert.equal((catalog.match(/<StudioTagInputEditor /g) ?? []).length >= 4, true, "reps row + tier map + two spectrum specimens");
+});
