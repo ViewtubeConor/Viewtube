@@ -504,7 +504,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   border-radius: 3px;
   background: var(--vt-studio-control-accent, var(--pair-a));
   color: #000;
-  font-size: var(--vt-studio-floating-label-risen-font-size, 12px) !important;
+  font-size: var(--vt-studio-floating-label-risen-font-size, 18px) !important;
   -webkit-text-stroke: .5px currentColor;
   transform: translateY(calc(-40% * var(--vt-studio-control-floating-label-offset-ratio, 1.2)));
   transform-origin: left center;
@@ -5050,8 +5050,8 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
 /* Unified floating-label typography contract. Resting labels follow their field primitive + size;
    every risen label uses the same two shared tokens, independent of size or variant. */
 :root {
-  --vt-studio-floating-label-risen-font-size: 12px;
-  --vt-studio-floating-label-risen-text-stroke: 0.5px;
+  --vt-studio-floating-label-risen-font-size: 18px;
+  --vt-studio-floating-label-risen-text-stroke: 0.75px;
 }
 .vt-studio-floating-field > input[data-size="supreme"] + .vt-studio-floating-field-label {
   font-size: var(--vt-studio-supreme-font-size, 52px);
@@ -5089,8 +5089,8 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
 }
 .vt-studio-floating-field > :is(input, textarea):is(:focus, :focus-visible) + .vt-studio-floating-field-label,
 .vt-studio-floating-field > :is(input, textarea):not(:placeholder-shown) + .vt-studio-floating-field-label {
-  font-size: var(--vt-studio-floating-label-risen-font-size, 12px) !important;
-  -webkit-text-stroke-width: var(--vt-studio-floating-label-risen-text-stroke, 0.5px) !important;
+  font-size: var(--vt-studio-floating-label-risen-font-size, 18px) !important;
+  -webkit-text-stroke-width: var(--vt-studio-floating-label-risen-text-stroke, 0.75px) !important;
   -webkit-text-stroke-color: #000 !important;
   color: #000 !important;
   line-height: 1 !important;
@@ -7035,4 +7035,41 @@ div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="
 }
 div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > button:last-child > [data-vt-studio-button-face] {
   border-radius: 0 calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) calc(var(--vt-icon-group-radius, 6px) - var(--vt-icon-group-stroke, 3px)) 0 !important;
+}
+
+/* =============================================================================
+   Floating-label box — 2026-12-05
+   - Risen label is 150% of the previous size (18px type, 0.75px stroke, 1.5x padding).
+   - The box sits flush on the field: its bottom edge is the bottom of the black
+     outline stroke / top of the primary inline stroke, so the box and the inline
+     stroke connect. Stroke width follows the field tier (3 / 2 / 1px).
+   - Bottom corners are square; only the top corners are rounded.
+   - Letter-spacing is 0 for resting and risen labels.
+   - Rise motion: one longer, softer easing; transform carries the travel.
+   ============================================================================= */
+.vt-studio-floating-field { --vt-floating-label-stroke: 3px; }
+.vt-studio-floating-field[data-size="compact"] { --vt-floating-label-stroke: 2px; }
+.vt-studio-floating-field[data-size="micro"] { --vt-floating-label-stroke: 1px; }
+
+html body .vt-studio-floating-field > .vt-studio-floating-field-label {
+  letter-spacing: 0 !important;
+  transition:
+    top 380ms cubic-bezier(.33, 1, .68, 1),
+    left 380ms cubic-bezier(.33, 1, .68, 1),
+    transform 380ms cubic-bezier(.33, 1, .68, 1),
+    font-size 380ms cubic-bezier(.33, 1, .68, 1),
+    padding 380ms cubic-bezier(.33, 1, .68, 1),
+    border-radius 380ms cubic-bezier(.33, 1, .68, 1),
+    background-color 240ms ease,
+    color 240ms ease,
+    -webkit-text-stroke-width 380ms cubic-bezier(.33, 1, .68, 1),
+    outline-color 240ms ease;
+  will-change: top, transform, font-size;
+}
+html body .vt-studio-floating-field > :is(input, textarea):is(:focus, :focus-visible, :not(:placeholder-shown)) + .vt-studio-floating-field-label {
+  top: var(--vt-floating-label-stroke) !important;
+  left: 10px;
+  padding: 3.375px 6.75px;
+  border-radius: 4.5px 4.5px 0 0 !important;
+  transform: translateY(-100%) !important;
 }

@@ -5,13 +5,13 @@
 
 /* Floating labels use the same raised size across editable field kinds. */
 .vt-studio-floating-field {
-  --vt-studio-floating-label-risen-font-size: 12px;
-  --vt-studio-floating-label-risen-text-stroke: .5px;
+  --vt-studio-floating-label-risen-font-size: 18px;
+  --vt-studio-floating-label-risen-text-stroke: 0.75px;
 }
 .vt-studio-floating-field > :is(input, textarea):is(:focus, :focus-visible) + .vt-studio-floating-field-label,
 .vt-studio-floating-field > :is(input, textarea):not(:placeholder-shown) + .vt-studio-floating-field-label {
-  font-size: var(--vt-studio-floating-label-risen-font-size, 12px) !important;
-  -webkit-text-stroke: var(--vt-studio-floating-label-risen-text-stroke, .5px) #000 !important;
+  font-size: var(--vt-studio-floating-label-risen-font-size, 18px) !important;
+  -webkit-text-stroke: var(--vt-studio-floating-label-risen-text-stroke, 0.75px) #000 !important;
   color: #000 !important;
   line-height: 1;
 }

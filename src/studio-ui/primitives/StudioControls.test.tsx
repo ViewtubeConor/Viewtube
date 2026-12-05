@@ -1220,10 +1220,10 @@ describe("Studio field focus, floating labels, and toggle regressions", () => {
     const finalFieldContract = fields.slice(fields.lastIndexOf("/* Final regression-recovery contract"));
     expect(finalFieldContract).toContain("-webkit-text-stroke-color: var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) !important;");
     expect(finalFieldContract).toContain("text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) !important;");
-    expect(css).toContain("--vt-studio-floating-label-risen-font-size: 12px;");
-    expect(css).toContain("--vt-studio-floating-label-risen-text-stroke: 0.5px;");
-    expect(css).toContain("font-size: var(--vt-studio-floating-label-risen-font-size, 12px) !important;");
-    expect(css).toContain("-webkit-text-stroke-width: var(--vt-studio-floating-label-risen-text-stroke, 0.5px) !important;");
+    expect(css).toContain("--vt-studio-floating-label-risen-font-size: 18px;");
+    expect(css).toContain("--vt-studio-floating-label-risen-text-stroke: 0.75px;");
+    expect(css).toContain("font-size: var(--vt-studio-floating-label-risen-font-size, 18px) !important;");
+    expect(css).toContain("-webkit-text-stroke-width: var(--vt-studio-floating-label-risen-text-stroke, 0.75px) !important;");
     expect(css).toContain("vt-studio-textarea-compact-font-size, 14px");
     expect(css).toContain("vt-studio-28-font-size, 24px");
   });

@@ -80,10 +80,10 @@ test("input and textarea focus use black text/glyph stroke and retain the primar
 });
 
 test("floating-label risen typography uses one shared token pair while rest labels retain field-size tokens", () => {
-  assert.match(css, /--vt-studio-floating-label-risen-font-size:\s*12px/);
-  assert.match(css, /--vt-studio-floating-label-risen-text-stroke:\s*0\.5px/);
-  assert.match(css, /font-size:\s*var\(--vt-studio-floating-label-risen-font-size, 12px\) !important/);
-  assert.match(css, /-webkit-text-stroke-width:\s*var\(--vt-studio-floating-label-risen-text-stroke, 0\.5px\) !important/);
+  assert.match(css, /--vt-studio-floating-label-risen-font-size:\s*18px/);
+  assert.match(css, /--vt-studio-floating-label-risen-text-stroke:\s*0\.75px/);
+  assert.match(css, /font-size:\s*var\(--vt-studio-floating-label-risen-font-size, 18px\) !important/);
+  assert.match(css, /-webkit-text-stroke-width:\s*var\(--vt-studio-floating-label-risen-text-stroke, 0\.75px\) !important/);
   assert.match(fields, /textarea\[data-size="compact"\] \+ \.vt-studio-floating-field-label[\s\S]*?vt-studio-textarea-compact-font-size/);
   assert.match(fields, /input\[data-size="compact"\] \+ \.vt-studio-floating-field-label[\s\S]*?vt-studio-28-font-size/);
   assert.doesNotMatch(css, /\.vt-studio-floating-field[^{}]*:focus[^{}]*\{[^}]*font-size:\s*18px/);
