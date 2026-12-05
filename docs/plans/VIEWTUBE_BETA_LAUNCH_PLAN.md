@@ -1,0 +1,223 @@
+**Production Date:** 2026-12-04
+**Last Edited:** 2026-12-04
+**Class:** PLAN
+**Status:** NEEDS_REVIEW
+**Concern:** invite-beta launch, security, release gates and creator first-run
+**Owner:** Integrated Application Program + Release
+**Registry ID:** DOC-PLAN-BETA-LAUNCH
+**Last Audited Main SHA:** c7d0d44c5ac71653f27d1e827acad3ef5843ce89
+**Supersedes:** no dated beta plan currently in the active repository
+**Related Authorities:** docs/governance/VERIFICATION.md; docs/governance/TASK_AUTHORITY.md; governance/release-2026-08-22/RELEASE_RUNBOOK.md; docs/Account.md
+
+# ViewTube Beta Launch Plan
+
+## Executive decision
+
+ViewTube should launch an **invite-only operational beta**, not a public feature-complete release. The beta is a bounded creator workflow: sign in, connect or intentionally sample a channel, synchronize or import evidence, receive a grounded Brain answer, create a Project, and save/use one approved Studio Hub tool.
+
+The beta must remain a thin allowlisted mode over current code. It must not delete full-app surfaces or require a merge into production main. The beta branch and any staging environment must have separate environment values and a fixed Postgres/Neon target.
+
+## Current evidence and limits
+
+The surviving launch evidence is mixed by time and evidence type:
+
+| Evidence | Assessment | Use |
+|---|---|---|
+| [Top 25 priorities](/workspaces/Viewtube/tasks/VIEWTUBEX_Top_25_Priorities.md) | Historical measured audit, 2026-11-24 | Security, branch, CI and persistence priorities |
+| [Controlled release runbook](/workspaces/Viewtube/governance/release-2026-08-22/RELEASE_RUNBOOK.md) | Active repository workflow | Branch, preview, merge, deployment and rollback rules |
+| [Account target](/workspaces/Viewtube/docs/Account.md) | Canonical target; implementation not certified | Identity, OAuth, scopes and creator/channel boundaries |
+| [Beta readiness donor](/workspaces/Viewtube/archive/removed/plans/VIEWTUBE_BETA_LAUNCH_DONOR_2026-12-03.md) | Preserved donor | Historical package, scope and idea inventory |
+| Current branch `fix/studio-controls-regression-recovery-2026-10-31` at `c7d0d44c5ac71653f27d1e827acad3ef5843ce89` | Current source baseline | Repository truth is not a substitute for build/runtime verification |
+
+No readiness percentage is accepted until a baseline is reproduced on the exact candidate SHA. Static code review and historical test counts do not prove a beta workflow.
+
+## Existing Work Checked
+
+This plan is an existing-work reconciliation, not a new launch authority:
+
+- Cross-system release mechanics: `governance/release-2026-08-22/RELEASE_RUNBOOK.md`
+- Cross-system sequencing: `docs/programs/INTEGRATED_APPLICATION.md`
+- Account and YouTube boundaries: `docs/Account.md`
+- Critical blocker ranking: `tasks/VIEWTUBEX_Top_25_Priorities.md`
+- Analytics: `docs/analytics/VIEWTUBE_ANALYTICS_VT_SYNC_MASTER_RESOURCE.md`
+- Projects: `docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md`
+- Brain: `docs/domains/BRAIN.md`
+- Verification: `docs/governance/VERIFICATION.md`
+- Missing referenced beta-master/backlog names are recorded as historical references, not active authorities; no matching files exist at current main.
+
+Convergence decision: **MERGE** the donor material into this active plan and **EXTEND** the existing release runbook, account target and Top 25 blocker list. Do not create a second beta status ledger or private task register.
+
+## Beta contract
+
+### Included for wave 1
+
+1. Google sign-in and the smallest useful YouTube authorization scope set.
+2. A sample-channel or public-handle fallback until live OAuth approval is complete.
+3. The Dashboard, Analytics, AI Brain, Projects, and a deliberately trimmed Studio Hub.
+4. Bring-your-own Gemini key for launch wave 1. Hosted platform keys remain disabled.
+5. CSV/manual analytics import while live YouTube synchronization is not ready.
+6. Explicit beta banner, build identity, feedback channel, persistence notice and known issues.
+7. Desktop and phone smoke verification for the one accepted demo journey.
+
+### Hidden, not deleted
+
+Hide or redirect all internal, diagnostic, legacy and unapproved routes. Keep full implementation code in place behind an environment feature allowlist.
+
+Recommended beta surfaces:
+
+| Surface | Wave-1 action |
+|---|---|
+| Dashboard | Real or demo data; bounded empty/loading/error states |
+| Analytics | One canonical analytics surface; CSV fallback; quota and freshness truth |
+| AI Brain | BYO-key chat, bad-key, missing-key and rate-limit handling |
+| Projects | Builder and Board; confirm server vs browser persistence |
+| Studio Hub | Metadata Master, Script Architect and Video Publisher first; expose more only after runtime certification |
+
+Recommended hidden until separately accepted: editor hardening, Vault expansion, Video Director, Community Posts, Concept Scenes, Media Analyzer, design/internal reference surfaces, unapproved capability stubs and legacy analytics routes.
+
+## Critical launch gates
+
+No beta invite goes out until all P0 gates have verifiable evidence:
+
+1. **Candidate baseline:** `npm ci`, `vite build`, `tsc -b`, focused tests, `lint:runtime` and `release:preflight` are run on the exact candidate SHA.
+2. **Security:** unauthenticated acquisition/upload routes are closed or disabled; no public API key or browser authority bypasses server policy.
+3. **Auth:** one server-account/session path owns OAuth and YouTube linkage; implicit browser-token authorization is not part of the beta path.
+4. **Data:** production and staging do not silently fall back to browser or JSON-file state for account, entitlement, project or publish data.
+5. **AI:** platform Gemini keys are server-held and never exposed in Vite bundles; the BYO-key path has no hosted cost exposure.
+6. **Billing:** disabled if Stripe is not test/live certifiable. Do not expose fragile entitlements or top-up grants in wave 1.
+7. **Deployment:** canonical hosting, callback URLs, database, API and environment requirements are documented and verified.
+8. **User journey:** the demo flow passes on desktop and phone without hidden-route workarounds.
+9. **Support:** feedback capture, build stamping, known-issues disclosure and rollback ownership are present.
+
+## Wave plan
+
+### Wave 0: stabilize and isolate
+
+- Reconcile the divergent branches and establish one integration candidate.
+- Run the baseline and publish a failure ledger against the exact SHA.
+- Fix build blockers and environment-only failures first.
+- Remove or disable RCE/SSRF and unauthenticated acquisition paths.
+- Create the beta allowlist/feature mode and separate staging env.
+- Submit the OAuth verification package or establish a test-user allowlist.
+
+### Wave 1: free invite beta
+
+- BYO Gemini key.
+- Free beta accounts with no live Stripe checkout.
+- Sample/public-channel fallback if live sync is not yet certified.
+- CSV fallback for analytics.
+- Dashboard, Analytics, Brain, Projects, and trimmed Studio Hub only.
+- Use a fixed database/Neon branch and capped invite cohort.
+
+### Wave 2: hosted AI and test-mode billing
+
+Only after wave 1 runtime is stable:
+
+- Server-side Gemini gateway and reserve/settle credits.
+- Server-authoritative entitlements and ledger.
+- Explicit model allowlist and verified rates effective dated.
+- Stripe test mode and lifecycle/webhook fixtures.
+- Hosted AI and Stripe are allowlisted by account, not exposed to every beta user.
+
+### Wave 3: paid invite expansion
+
+- Live Stripe after account activation, tax, terms, webhook and reconciliation tests pass.
+- Monthly and purchased credits remain separately represented.
+- Add reconciliation for Stripe purchases, provider spend and the AI ledger.
+- Expand invite and model quotas using observed cost, error and support signals.
+
+## Minimum demo journey
+
+1. Open the beta URL.
+2. Sign in.
+3. Connect YouTube or choose sample/public channel mode.
+4. Complete first sync/import.
+5. View populated Dashboard or an honest empty state.
+6. Open Analytics and inspect one supported video.
+7. Ask the Brain a grounded starter question.
+8. Create or update a Project from the answer.
+9. Open one approved Studio Hub tool and save a result.
+10. Sign out and reload, confirming persistence/recovery expectations.
+
+This journey replaces the old "eight clicks" list as a verified acceptance contract. It may contain fewer or more UI actions, but all state transitions are mandatory.
+
+## Billing and AI policy
+
+Wave 1:
+
+- Bring-your-own Gemini key.
+- Hosted key variables are absent from client builds.
+- No live Stripe requirement.
+
+Wave 2+:
+
+- Use a server gateway for every hosted call.
+- Pre-quote, reserve, call, settle and reconcile actual usage.
+- Count thinking/reasoning tokens where the provider charges them.
+- Refuse unknown models and unsupported metered media.
+- Apply hard per-user, per-IP and global spend limits.
+- Keep 1 credit/value policy in a server catalog until an accepted pricing decision replaces it.
+- Do not use browser-stored entitlements as authoritative state.
+
+## Release deployment
+
+The beta deployment must not silently redefine production topology. The canonical production path remains feature branch → PR preview → explicit merge approval → `main` → `viewtube.live`.
+
+For a beta staging release:
+
+- use a separate environment/project or custom preview environment;
+- pin environment variables and database branch;
+- prohibit preview deployments from silently sharing production secrets or databases;
+- tag the candidate `beta-0+...`;
+- record preview commit SHA, deployment URL, database identity and release manifest;
+- verify `/api/release`, auth callback, account state and SPA routes;
+- preserve rollback by deployment restore and a hotfix PR, not a force-push to main.
+
+## Verification receipt requirements
+
+The beta cannot be called READY until the candidate branch has evidence for:
+
+- build and focused test gates;
+- route allowlist/redirect behavior;
+- desktop and phone screenshots of every state in the demo journey;
+- loading, empty, error, disconnected, quota and invalid-key states;
+- OAuth callback and YouTube scope behavior in the actual environment;
+- persistence across reload and account/device boundaries;
+- key bundle scan with no Gemini/Google platform key pattern;
+- Stripe test lifecycle if billing is enabled;
+- deployment, rollback and support-runbook exercise.
+
+Evidence must distinguish `CLAIMED`, `SUPPORTED` and `PROVEN`. A passing build proves buildability only.
+
+## Candidate task routing
+
+Exact work identities remain governed by Task Authority. Candidate work is grouped here for continuity only:
+
+| Lane | Candidate work |
+|---|---|
+| Release/security | baseline, RCE/SSRF, auth consolidation, deployment and environment |
+| Data/account | Postgres durability, OAuth, channel boundary, entitlement truth |
+| AI | BYO-key onboarding, hosted gateway, metering, model/rate configuration |
+| Core beta UX | allowlist, Dashboard, Analytics, Brain, Projects, Studio trim |
+| Verification | smoke tests, mobile/desktop screenshots, feedback and rollback |
+| Billing | disabled by default; Stripe tests and reconciliation only in wave 2+ |
+
+## External references
+
+- Google OAuth consent: https://developers.google.com/workspace/guides/configure-oauth-consent
+- YouTube Data API overview and quota: https://developers.google.com/youtube/data/getting-started
+- Gemini API pricing and model terms: https://ai.google.dev/gemini-api/docs/pricing
+- Stripe webhook endpoints: https://docs.stripe.com/webhooks
+- Vercel preview/custom staging environments: https://vercel.com/docs/deployments/environments
+
+Official provider pages are authoritative for their terms and pricing at the time of verification. Copy model names, quotas and prices into server configuration only after the exact account/project environment is checked.
+
+## Source lineage
+
+Primary donor: the 495-line "ViewTube Beta Plan" pasted 2026-12-04 and dated 2026-12-03 in the original text.
+
+Preserved source: `archive/removed/plans/VIEWTUBE_BETA_LAUNCH_DONOR_2026-12-03.md`
+
+Consolidation manifest: `docs/plans/CONSOL-BETA-LAUNCH.json`
+
+Merge record: the donor's static estimates, 20 ideas, 8-click journey and billing work plan are retained as candidate/decision material. Their readiness and provider-price claims are downgraded to `NEEDS_REVIEW` until the exact candidate SHA and live account evidence replace them.

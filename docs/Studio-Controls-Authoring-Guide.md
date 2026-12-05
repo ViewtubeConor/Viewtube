@@ -155,3 +155,4 @@ Reject a change if it adds new canonical controls to the SubToolbox files; dupli
 | Update ID | Action | Date | Summary | Verification | Commit |
 |---|---|---|---|---|---|
 | DOC-20261013-001 | CREATE / CORRECT | 2026-10-13 EDT | Established the canonical authoring rules and explicitly designated StudioControls.tsx + studio-control-system.css as the source of truth. | Documentation only; runtime/build/browser checks not run. | Pending |
+| DOC-20261205-001 | EXTEND | 2026-12-05 | Linked the authoring guide to the Studio Controls master workbook, two-lane code/system idea system, commit-code task log and pre/post verification receipts. | Source/workbook documentation reconciled; runtime changes remain pending. | Pending |

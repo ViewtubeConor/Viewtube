@@ -6,6 +6,115 @@
 **Studio Controls authoring guide:** [`STUDIO_CONTROLS_AUTHORING_GUIDE.md`](./STUDIO_CONTROLS_AUTHORING_GUIDE.md).  
 **Related authority:** `../architecture/VIEWTUBE_TOOLBOX_UI_MASTER_RESOURCE.md` owns the production Toolbox/Subtoolbox system globally. Production tokens/code/tests win over catalog-only CSS.
 
+## Master workbook override
+
+This document is the master implementation/workflow workbook for Studio Controls. It does not replace or compete with the authorities below; it integrates them into one governed work system:
+
+- Source hierarchy: `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
+- Global defaults and exceptions: `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
+- Authoring workflow: `docs/Studio-Controls-Authoring-Guide.md`
+- Production catalog: `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
+- Production primitives: `src/studio-ui/primitives/`
+- Production styles: `src/styles/studio-control-*.css`
+- Standalone library survivor: `docs/studio/component-library/library.html`
+- Unified Toolbox/SubToolbox authority: `docs/architecture/VIEWTUBE_TOOLBOX_UI_MASTER_RESOURCE.md`
+- Studio/Toolbox skill: `.claude/skills/viewtube-studio-design/SKILL.md`
+- Task Authority: `docs/governance/TASK_AUTHORITY.md`
+- Verification: `docs/governance/VERIFICATION.md`
+
+For every Studio Controls change, resolve the concern through this workbook, the source hierarchy, the canonical defaults/exception index, and current production code in that order. A historical plan, standalone HTML, branch, screenshot or transcript is evidence, never a replacement authority.
+
+## Master task list
+
+Task IDs in this section are workbook IDs, not canonical Task Index lifecycle. Exact implementation work must be allocated or reconciled through Task Authority.
+
+- [ ] **STUDIO-01** — Re-audit all Studio Controls TSX/CSS/primitive/component/frontend code and record current source/API behavior.
+- [ ] **STUDIO-02** — Consolidate duplicate, contradictory, outdated and low-value Studio Controls docs, skills, plans, reports and handoffs. Preserve unique donors and write a no-loss receipt.
+- [ ] **STUDIO-03** — Establish an agent-safe checklist + commit-code log. Each task entry carries branch/commit, files, tests, evidence and next action.
+- [ ] **STUDIO-04** — Establish one workflow/handoff/report/bug-analysis/task-planning spine. Domain logs remain projections; use the global conversation handoff when applicable.
+- [ ] **STUDIO-05** — Keep `docs/studio/component-library/` as the standalone HTML evidence area. Add only specimens/donors that are clearly labeled and linked to production exports.
+- [ ] **STUDIO-06** — Define code-change ideas and system/workflow-change ideas separately, each with macro and micro organization.
+- [ ] **STUDIO-07** — Determine why Confirmed Primitive Library representatives differ from individual production modules and correct the narrowest owner.
+- [ ] **STUDIO-08** — Organize unclassified/unsorted module specimens by family, type, variant and support tier.
+- [ ] **STUDIO-09** — Add every confirmed and supported design to the Studio Confirmed Module Layout Builder options.
+- [ ] **STUDIO-10** — Stop icon shift while collapsing modules.
+- [ ] **STUDIO-11** — Fix missing border under multi-collapsing module icons.
+- [ ] **STUDIO-12** — Fix the “Rvs-” inner-section text/label leak in collapsed body states.
+- [ ] **STUDIO-13** — Verify and correct TextArea/TextBox focus background and color behavior.
+- [ ] **STUDIO-14** — Add a controlled beta button/hover/pressed treatment test for drop shadows and transitions without changing canonical defaults.
+- [ ] **STUDIO-15** — Fix floating-label animation stutter.
+- [ ] **STUDIO-16** — Render dropdown menus above all shell and page stacking contexts.
+- [ ] **STUDIO-17** — Build and certify a 16:9 video dropdown primitive or document it as a missing capability.
+- [ ] **STUDIO-18** — Audit size brackets and migrate all applicable Mini text/icon/floating-label values to 17.5px; preserve registered family exceptions only.
+- [ ] **STUDIO-19** — Add pre-work and post-work receipt sections to this workbook for every implementation pass.
+- [ ] **STUDIO-20** — Run source, focused test, build, desktop/mobile, interaction/state and screenshot verification; never infer success from source alone.
+
+## Code idea / feature lane
+
+Use this lane for changes to primitives, CSS, tokens, components, specimens or runtime behavior.
+
+| Macro category | Micro examples | Owner |
+|---|---|---|
+| Field focus | 65%/100% secondary outline, 15% focus fill, primary caret, no layout shift | Production primitive + shared field CSS |
+| Collapsing modules | Icon rails, collapsed labels, border continuity, no icon shift | Split/module primitive family |
+| Layout Builder | Supported families, size tiers, variants, compositions | Confirmed Module Layout Builder |
+| Dropdowns | Portal z-index, 16:9 video specimen, chevron rails, menu stacking | Dropdown primitive family |
+| Floating labels | Shared 18px raised label, stutter-free animation, resting size parity | Field primitive family |
+| Motion beta | Shadow/lift/hover/pressed exception trials | Explicit override + exception index |
+
+## System/workflow idea lane
+
+Use this lane for skills, documentation, governance, agents, tooling, standalones or processes.
+
+| Macro category | Micro examples | Owner |
+|---|---|---|
+| Master workflow | Source reconciliation, task selection, pre-log, implementation, tests, screenshots, post-log | Studio workbook + verification |
+| Agent handoff | Prompt, branch, files, task, evidence, blockers, exact next action | Conversation Handoff + this workbook |
+| Standalone HTML | Component library, design ideas, compositional builds, visual tests | `docs/studio/component-library/` |
+| Skill/plugin consolidation | One living skill with source hierarchy, workflows and curated references | ViewTube Studio Design skill |
+| Task intake | Add conversation-requested tasks to STUDIO-* without creating a private ledger | Task Authority candidate + workbook |
+| Prior-art archive | Preserve superseded docs/skills/HTML and map them to surviving sources | Document Consolidation + Removed Archive |
+
+## Commit / work receipt log
+
+Add one row only after the work described in the row is evidenced.
+
+| Date | Workbook task | Prompt/request | Pre-work log | Commit / branch | Files | Verification | Post-work log / remaining |
+|---|---|---|---|---|---|---|---|
+| 2026-12-05 | STUDIO-01…STUDIO-20 | Consolidate Studio Controls instructions and latest standalone library evidence | No implementation pass yet | Local uncommitted | Existing masters, standalone library survivor and workbook | Source/JSON receipt pending | Reconcile live docs and preserve donors before code work |
+
+## Pre-work receipt template
+
+```text
+Prompt:
+Target:
+Current branch/HEAD:
+Task(s):
+Existing authorities:
+Existing work checked:
+Convergence decision:
+Files likely affected:
+Acceptance criteria:
+Verification to run:
+Known blockers:
+```
+
+## Post-work receipt template
+
+```text
+Prompt:
+Task(s):
+Branch/HEAD/commit:
+Canonical owner:
+Files changed:
+Pre/post screenshots:
+Tests/build/runtime evidence:
+Fixed:
+Remaining:
+Blocked/at-risk:
+Exact next action:
+```
+
 ## Catalog ownership and track lifecycle — 2026-10-29
 
 The **Confirmed Primitive Library** in `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` is the active audited catalog for production-imported primitive representatives, provenance, family settings, and supported variants. `src/components/ToolboxUIReferenceLibrary.tsx` remains the shell and route/track selector; it must not become a second registry of primitive definitions.

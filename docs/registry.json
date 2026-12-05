@@ -1,10 +1,29 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-10-30",
+  "lastEdited": "2026-12-04",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
+    {
+      "id": "DOC-PLAN-BETA-LAUNCH",
+      "path": "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+      "class": "PLAN",
+      "status": "NEEDS_REVIEW",
+      "concern": "invite-beta-launch-security-release-and-first-run",
+      "owner": "Integrated Application Program + Release",
+      "productionDate": "2026-12-04",
+      "lastEdited": "2026-12-04",
+      "lastAuditedMainSha": "c7d0d44c5ac71653f27d1e827acad3ef5843ce89",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/VERIFICATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "governance/release-2026-08-22/RELEASE_RUNBOOK.md",
+        "docs/Account.md",
+        "docs/programs/INTEGRATED_APPLICATION.md"
+      ]
+    },
     {
       "id": "DOC-GOV-DOCUMENTATION",
       "path": "docs/governance/DOCUMENTATION.md",
