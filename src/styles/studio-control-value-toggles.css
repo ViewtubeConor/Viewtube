@@ -285,19 +285,19 @@
     outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
 }
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within {
-  outline: var(--vt-studio-focus-outline-stroke, var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65)))
-    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline: var(--vt-studio-focus-outline-stroke)
+    solid var(--vt-studio-focus-outline-color);
   outline-offset: var(--vt-studio-focus-outline-offset-resolved, 0);
 }
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-value-toggle__face,
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-word-counter__value {
-  color: var(--vt-studio-number-active-color, #000);
-  -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
-  -webkit-text-stroke-color: var(--vt-studio-number-active-stroke, #000);
+  color: var(--vt-studio-focus-text-color);
+  -webkit-text-fill-color: var(--vt-studio-focus-text-color);
+  -webkit-text-stroke-color: var(--vt-studio-focus-text-stroke-color);
 }
 .vt-studio-value-toggle--double:focus-within {
-  outline: var(--vt-studio-focus-outline-stroke, var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65)))
-    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline: var(--vt-studio-focus-outline-stroke)
+    solid var(--vt-studio-focus-outline-color);
   outline-offset: var(--vt-studio-focus-outline-offset-resolved, 0);
 }
 .vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__divider { outline: none; }
@@ -477,29 +477,12 @@
 }
 
 
-/* Focus fill: every value toggle lightens its face to the 15% primary tint (outline is owned by the focus-within block above). */
-.vt-studio-split-shell.vt-studio-value-toggle:focus-within > [data-vt-studio-split-label],
-.vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face {
-  background: color-mix(in srgb, white 85%, var(--vt-studio-control-accent, var(--pair-a)) 15%);
-  color: #000;
-  -webkit-text-stroke-color: #000;
-}
-
 /* ═══ Focus mode imported from the global defaults (2026-12-01) ═══
    Token chain: STUDIO_GLOBAL_DEFAULTS (src/studio-ui/tokens.ts) → focusOutlineColor
    "secondary", focusOutlineWidthRatio 0.65, focusOutlineOffset 0, focusTransitionMs
    500 → defined once as CSS custom properties in studio-control-system.css
    (:root, [data-vt-studio-control]): --vt-studio-focus-outline-color / -width /
    -offset / -fade-ms. These rules consume those tokens; no duplicate values. */
-
-/* Double side toggle: text is black in focus (the shared outline above is the only perimeter). */
-.vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face,
-.vt-studio-value-toggle--double:focus-within .vt-studio-word-counter__value,
-.vt-studio-value-toggle--double:focus-within .vt-studio-side-counter__value {
-  color: #000;
-  -webkit-text-fill-color: #000;
-  -webkit-text-stroke-color: #000;
-}
 
 /* Bar toggle value tooltip: the secondary-colored speech bubble from the previous
    branch contract (46ddc82 / 0da3cbe), shown on hover AND on keyboard focus,

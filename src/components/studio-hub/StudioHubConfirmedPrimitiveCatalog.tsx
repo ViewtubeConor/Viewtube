@@ -72,6 +72,7 @@ import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumb
 import { StudioDropdown } from "../../studio-ui/primitives/StudioDropdown"
 import { StudioInterModule, StudioTwoLineInterModule } from "../../studio-ui/primitives/StudioInterModule"
 import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
+import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
@@ -620,6 +621,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoSelector"><span>Video Selector · STANDARD</span><StudioVideoSelector label="Select a video" options={[{ id: "video-1", title: "Building a Better Creator Workflow", duration: "12:42", metadata: "8.4K views", status: "Published" }, { id: "video-2", title: "The Studio Setup Tour", duration: "08:18", metadata: "3.1K views", status: "Published" }]} value={repVideoId} onValueChange={setRepVideoId} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown"><span>Video Catalog Dropdown · STANDARD</span><StudioVideoCatalogDropdown label="Video catalog standard specimen" options={CATALOG_DROPDOWN_VIDEOS} defaultValue="catalog-2" sizeVariant="standard" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor"><span>Tag Input Editor · STANDARD</span><StudioTagInputEditor variant="closeable" sizeVariant="standard" defaultValue={["EDITING", "SHORTS"]} /></div>
         <h4 className="vt-confirmed-representative-heading">MODULES & FRAMES</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTopSplitModule"><span>Top Split Module · STANDARD</span><StudioTopSplitModule title="MODULE HEADER" split="double" startIcon={<Home aria-hidden="true" />} endIcon={<Settings2 aria-hidden="true" />} sizeVariant="standard"><p>Production top-split module body.</p></StudioTopSplitModule></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCollapsingSplitModule"><span>Collapsing Split Module · STANDARD · OPEN</span><StudioCollapsingSplitModule title="COLLAPSING MODULE" split="double" startIcon={<Info aria-hidden="true" />} sizeVariant="standard" defaultOpen><p>Expanded body separated from its header by the required horizontal divider.</p><StudioInterModule title="INNER SECTION" sizeVariant="standard" defaultOpen><p>Inner section content.</p></StudioInterModule></StudioCollapsingSplitModule></div>
@@ -1459,6 +1461,27 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
         <div className="vt-confirmed-variant is-full-row">
           <span>COMPACT · EMPTY CATALOG</span>
           <StudioVideoCatalogDropdown label="Empty video catalog" options={[]} sizeVariant="compact" emptyMessage="CONNECT A CHANNEL TO BROWSE VIDEOS" />
+        </div>
+      </Family>
+      <Family title="Studio Tag Input Editor · Closeable + Spectrum" nonDefaultSettings={[
+        "Composition of StudioTextInput + StudioSquareIconButton over a wrapping tag list; Enter, comma or the add button commits, Backspace on an empty input removes the last tag, duplicates are ignored.",
+        "Closeable variant: StudioCloseableBadge is sized to the selected size bracket, so input, add button and tags all share the tier height (60 / 44 / 28 / 20 / 12).",
+        "Spectrum variant: StudioSpectrumTag keeps its registered 20px or 15px height and the input + add button are sized to match it (20px = Mini tier; 15px drives the row to 15px). Clicking a tag removes it.",
+        "Controlled or uncontrolled via value / defaultValue + onChange; maxTags and maxTagLength cap input.",
+      ]} provenance={<Provenance primitive="StudioTagInputEditor" tsx="src/studio-ui/primitives/StudioTagInputEditor.tsx" css="src/styles/studio-extended-primitives.css" tokens="Five-size Studio tiers · StudioTextInput · StudioSquareIconButton · StudioCloseableBadge · StudioSpectrumTag" imports={["src/studio-ui/primitives/StudioTagInputEditor.tsx"]} />}>
+        {(["supreme", "standard", "compact", "mini", "micro"] as const).map((tier) => (
+          <div key={tier} className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+            <span>CLOSEABLE · {tier.toUpperCase()}</span>
+            <StudioTagInputEditor variant="closeable" sizeVariant={tier} defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS"]} />
+          </div>
+        ))}
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+          <span>SPECTRUM · 20PX TAGS · MINI INPUT + BUTTON</span>
+          <StudioTagInputEditor variant="spectrum" tagSize="20px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+          <span>SPECTRUM · 15PX TAGS · 15PX INPUT + BUTTON</span>
+          <StudioTagInputEditor variant="spectrum" tagSize="15px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
         </div>
       </Family>
     </>

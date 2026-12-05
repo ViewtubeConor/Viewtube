@@ -32,7 +32,13 @@ test("four value toggles consume shared global Focus Mode defaults", () => {
   assert.match(toggleSource, /STUDIO_FOCUS_INTERACTION_TOKENS/);
   assert.equal((toggleSource.match(/focusModeStyle\(/g) ?? []).length, 4);
   assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within/);
-  assert.match(toggleCss, /\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--double\):not\(\.vt-studio-value-toggle--nested\):focus-within \{/);
+  assert.match(toggleCss, /\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--double\):not\(\.vt-studio-value-toggle--nested\):focus-within/);
+});
+test("arrow, bar, side and double-side toggles use counter-style focus: black glyph, no outline, no fill", () => {
+  assert.match(toggleCss, /\.vt-studio-value-toggle:focus-within,\s*\.vt-studio-value-toggle--double:focus-within \{ outline: none; \}/);
+  assert.doesNotMatch(toggleCss, /Focus fill: every value toggle/);
+  assert.doesNotMatch(toggleCss, /:focus-within > \[data-vt-studio-split-label\]\s*,?[^{]*\{[^}]*background/);
+  assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within \.vt-studio-value-toggle__face/);
 });
 test("confirmed module builder composes registered primitives with size and fractional columns", () => {
   for (const value of ["COMPONENT / PRIMITIVE", "SIZE", "COLUMN WIDTH", "Full width · 1/1", "Half width · 1/2", "One-third · 1/3", "One-fourth · 1/4", "addComponent", "addRow", "NEW ROW"]) assert.ok(builder.includes(value), `missing builder capability: ${value}`);
@@ -81,4 +87,16 @@ test("value toggles have one focus-outline owner and textarea focus fill is not 
     assert.doesNotMatch(read(`src/styles/${file}`), /\[data-vt-studio-control="true"\]:is\(\s*input:not\(\[type="checkbox"\]\):not\(\[type="radio"\]\):not\(\[type="range"\]\),\s*textarea\s*\) \{/,
       `${file}: :is() carries input:not()x3 specificity and outranks textarea focus rules; use :where()`);
   }
+});
+
+test("tag input editor composes text input + square icon button and sizes tags to the bracket", () => {
+  const src = read("src/studio-ui/primitives/StudioTagInputEditor.tsx");
+  assert.match(src, /StudioTextInput/);
+  assert.match(src, /StudioSquareIconButton/);
+  assert.match(src, /<StudioCloseableBadge label=\{tag\} sizeVariant=\{controlSize\}/, "closeable tags take the selected tier");
+  assert.match(src, /<StudioSpectrumTag label=\{`\$\{tag\} ×`\} spectrumKey=\{tag\} size=\{tagSize\}/, "spectrum tags keep their own height");
+  assert.match(src, /tagSize === "20px" \? "mini" : "micro"/, "controls follow the spectrum tag height");
+  assert.match(barrel, /StudioTagInputEditor/);
+  assert.match(taxonomy, /"StudioTagInputEditor"/);
+  assert.equal((catalog.match(/<StudioTagInputEditor /g) ?? []).length >= 4, true, "reps row + tier map + two spectrum specimens");
 });
