@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const toggles = readFileSync("src/styles/studio-control-value-toggles.css", "utf8");
-const splitInput = readFileSync("src/studio-ui/primitives/studio-split-text-input.css", "utf8");
+const splitInput = readFileSync("src/styles/studio-control-split.css", "utf8");
 const splitComponent = readFileSync("src/studio-ui/primitives/StudioSplitTextInput.tsx", "utf8");
 const controls = readFileSync("src/styles/studio-control-system.css", "utf8");
 const fields = readFileSync("src/styles/studio-control-fields.css", "utf8");

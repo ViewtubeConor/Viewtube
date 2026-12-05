@@ -285,9 +285,9 @@
     outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
 }
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--pair-b));
-  outline-offset: 0;
+  outline: var(--vt-studio-focus-outline-stroke, var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65)))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline-offset: var(--vt-studio-focus-outline-offset-resolved, 0);
 }
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-value-toggle__face,
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-word-counter__value {
@@ -296,9 +296,9 @@
   -webkit-text-stroke-color: var(--vt-studio-number-active-stroke, #000);
 }
 .vt-studio-value-toggle--double:focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--pair-b));
-  outline-offset: 0;
+  outline: var(--vt-studio-focus-outline-stroke, var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65)))
+    solid var(--vt-studio-focus-outline-color, var(--vt-studio-control-secondary, var(--pair-b)));
+  outline-offset: var(--vt-studio-focus-outline-offset-resolved, 0);
 }
 .vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__divider { outline: none; }
 .vt-studio-value-toggle--double .vt-studio-split-shell:focus-within {

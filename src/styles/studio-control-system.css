@@ -3420,7 +3420,10 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
 .vt-studio-counter[data-size="micro"] .vt-studio-counter__button svg { width: 8px; height: 8px; stroke-width: 1.5; }
 .vt-studio-side-counter__actions[data-size="micro"] button svg { width: 15px; height: 15px; stroke-width: 1.5; }
 .vt-studio-counter button:focus-visible,
-.vt-studio-side-counter__actions button:focus-visible { outline: 2px solid var(--pair-a); outline-offset: -4px; }
+.vt-studio-side-counter__actions button:focus-visible,
+.vt-studio-left-counter button:focus-visible {
+  outline: none;
+}
 /* Counter affordance polish: +/− and chevrons are 150% larger with heavier strokes. */
 .vt-studio-counter__button svg {
   width: 36px;

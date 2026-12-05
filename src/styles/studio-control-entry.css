@@ -1,5 +1,6 @@
 /* Load generated size-tier variables before global control defaults and family styles. */
 @import "./studio-control-vars.generated.css";
+@import "./studio-control-shared-focus-contract.css";
 
 /* Shared contract and legacy family rules; scoped family sheets below refine final anatomy. */
 @import "./studio-control-system.css";

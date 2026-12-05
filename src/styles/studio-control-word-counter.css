@@ -11,9 +11,9 @@
 .vt-studio-left-word-counter[data-vt-interaction-focus="true"] .vt-studio-side-counter__value,
 .vt-studio-left-word-counter:focus-within .vt-studio-side-counter__value {
   background: var(--pair-a);
-  color: #000;
-  -webkit-text-fill-color: #000;
-  -webkit-text-stroke-color: #000;
+  color: var(--vt-studio-focus-text-color, var(--vt-studio-number-active-color, #000));
+  -webkit-text-fill-color: var(--vt-studio-focus-text-color, var(--vt-studio-number-active-color, #000));
+  -webkit-text-stroke-color: var(--vt-studio-focus-text-stroke-color, var(--vt-studio-number-active-stroke, #000));
 }
 
 /* Explicit color-cycle variant. Color changes are opt-in and never alter the default primitive. */
@@ -54,7 +54,7 @@
   touch-action: pan-y;
 }
 .vt-studio-left-word-slider input[type="range"]:focus-visible {
-  outline-offset: 0;
+  outline: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
