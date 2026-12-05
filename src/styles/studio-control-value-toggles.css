@@ -284,21 +284,14 @@
     outline-color var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out,
     outline-width var(--vt-studio-focus-outline-fade-ms, 500ms) ease-out;
 }
-.vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--pair-b));
-  outline-offset: 0;
-}
+/* Counter-style focus: no outline, no fill change; only the glyph/text turns black. */
+.vt-studio-value-toggle:focus-within,
+.vt-studio-value-toggle--double:focus-within { outline: none; }
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-value-toggle__face,
 .vt-studio-value-toggle:not(.vt-studio-value-toggle--double):not(.vt-studio-value-toggle--nested):focus-within .vt-studio-word-counter__value {
   color: var(--vt-studio-number-active-color, #000);
   -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
   -webkit-text-stroke-color: var(--vt-studio-number-active-stroke, #000);
-}
-.vt-studio-value-toggle--double:focus-within {
-  outline: var(--vt-studio-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65))
-    solid var(--vt-studio-focus-outline-color, var(--pair-b));
-  outline-offset: 0;
 }
 .vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__divider { outline: none; }
 .vt-studio-value-toggle--double .vt-studio-split-shell:focus-within {
@@ -476,14 +469,6 @@
   border-radius: 0 var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)))) var(--vt-studio-inner-radius, max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)))) 0;
 }
 
-
-/* Focus fill: every value toggle lightens its face to the 15% primary tint (outline is owned by the focus-within block above). */
-.vt-studio-split-shell.vt-studio-value-toggle:focus-within > [data-vt-studio-split-label],
-.vt-studio-value-toggle--double:focus-within .vt-studio-value-toggle__face {
-  background: color-mix(in srgb, white 85%, var(--vt-studio-control-accent, var(--pair-a)) 15%);
-  color: #000;
-  -webkit-text-stroke-color: #000;
-}
 
 /* ═══ Focus mode imported from the global defaults (2026-12-01) ═══
    Token chain: STUDIO_GLOBAL_DEFAULTS (src/studio-ui/tokens.ts) → focusOutlineColor
