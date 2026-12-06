@@ -73,6 +73,7 @@ import { StudioDropdown } from "../../studio-ui/primitives/StudioDropdown"
 import { StudioInterModule, StudioTwoLineInterModule } from "../../studio-ui/primitives/StudioInterModule"
 import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
+import { StudioDataVisualModule } from "../../studio-ui/primitives/StudioDataVisualModule"
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
@@ -1461,6 +1462,45 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
         <div className="vt-confirmed-variant is-full-row">
           <span>COMPACT · EMPTY CATALOG</span>
           <StudioVideoCatalogDropdown label="Empty video catalog" options={[]} sizeVariant="compact" emptyMessage="CONNECT A CHANNEL TO BROWSE VIDEOS" />
+        </div>
+      </Family>
+      <Family title="Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar" nonDefaultSettings={[
+        "Design A (default): left icon rail, title block, and a top-right controller grid of up to 4 rows with 1–3 Studio Controls per row; a stats bar sits directly under the header.",
+        "The body is a slot that holds the current data visual; the module never sets chart height (data-visual-canvas.css owns canvas geometry).",
+        "Optional insight strip closes the module. Design B (variant=\"controller-first\") drops the rail; Design C is documented in the STUDIO-30 receipt.",
+        "Chrome uses fixed five-tier stroke and radius tokens; controller cells host real production controls and the module does not restyle them.",
+      ]} provenance={<Provenance primitive="StudioDataVisualModule" tsx="src/studio-ui/primitives/StudioDataVisualModule.tsx" css="src/styles/studio-data-visual-module.css" tokens="Studio stroke/radius tokens · controller cells host StudioArrowToggle, StudioSideToggle, StudioCounter · body slot owned by data-visual-canvas.css" imports={["src/studio-ui/primitives/StudioDataVisualModule.tsx"]} />}>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDataVisualModule">
+          <span>DESIGN A · SPLIT-LEFT · 3 CONTROLLER ROWS (1 / 2 / 3 COLS)</span>
+          <StudioDataVisualModule
+            railIcon="R"
+            title="Shorts Retention"
+            subtitle="Average view duration by second"
+            controllerRows={[
+              [<StudioArrowToggle key="a" size="compact" value={arrowValue} options={options} onValueChange={setArrowValue} ariaLabel="Data visual range" />],
+              [<StudioSideToggle key="b" size="compact" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Data visual metric" />, <StudioCounter key="c" size="compact" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Data visual samples" />],
+              [<StudioSpectrumTag key="d" label="SHORTS" spectrumKey="shorts" />, <StudioSpectrumTag key="e" label="LAST 28D" spectrumKey="completed" />, <StudioSpectrumTag key="f" label="LIVE" spectrumKey="live" />],
+            ]}
+            stats={[{ label: "AVG VIEWED", value: "72%", tone: "accent" }, { label: "STAYED", value: "58%" }, { label: "SWIPED AWAY", value: "42%", tone: "warn" }, { label: "VIEWS", value: "1.2M" }]}
+            insight={{ tag: "INSIGHT", text: "Retention drops sharply after second 3." }}
+          >
+            <svg viewBox="0 0 400 120" width="100%" height="120" role="img" aria-label="Retention curve stand-in">
+              <polyline points="0,20 40,28 80,44 120,60 160,64 200,72 240,80 280,84 320,92 360,96 400,100" fill="none" stroke="#000" strokeWidth="3" />
+              <polyline points="0,20 40,28 80,44 120,60 160,64 200,72 240,80 280,84 320,92 360,96 400,100 400,120 0,120" fill="rgba(54,224,246,.35)" stroke="none" />
+            </svg>
+          </StudioDataVisualModule>
+        </div>
+        <div className="vt-confirmed-variant is-full-row">
+          <span>DESIGN B · CONTROLLER-FIRST · SINGLE ROW, NO INSIGHT</span>
+          <StudioDataVisualModule
+            variant="controller-first"
+            title="Engagement Pulse"
+            subtitle="Likes, comments and shares"
+            controllerRows={[[<StudioArrowToggle key="a" size="compact" value={arrowValue} options={options} onValueChange={setArrowValue} ariaLabel="Data visual range B" />]]}
+            stats={[{ label: "LIKES", value: "8.4K" }, { label: "COMMENTS", value: "612" }, { label: "SHARES", value: "1.1K", tone: "accent" }]}
+          >
+            <div style={{ height: 80 }} />
+          </StudioDataVisualModule>
         </div>
       </Family>
       <Family title="Studio Tag Input Editor · Closeable + Spectrum" nonDefaultSettings={[

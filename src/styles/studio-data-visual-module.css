@@ -139,12 +139,15 @@
 }
 
 .vt-studio-data-visual-module__ctrl-cell {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
+  justify-items: stretch;
   min-width: 0;
 }
+/* Production controls fill their cell; tags and badges keep natural width. */
+.vt-studio-data-visual-module__ctrl-cell > .vt-studio-spectrum-tag,
+.vt-studio-data-visual-module__ctrl-cell > .vt-studio-closeable-badge { justify-self: start; }
 
 /* Stats bar under header */
 .vt-studio-data-visual-module__stats {

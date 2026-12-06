@@ -88,6 +88,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
   { title: "Studio Video Selector · Searchable Split-left Menu", family: "dropdowns" },
   { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
+  { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
   { title: "Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows", family: "dropdowns" },
   // Modules & Frames
   { title: "Accent Rail + Icon Title Information Modules", family: "modules-frames" },
@@ -132,7 +133,8 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput",
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon", "StudioAccentRailModule", "StudioIconTitleModule",
-  "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
+  "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
+  "StudioDataVisualModule", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
 
@@ -156,7 +158,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid/ },
   { family: "chat-meta", title: /StudioChatComposerDock|StudioChatResponseShell|Chat Response Shell|Response Meta Row|Response Metadata Row|StudioResponseMetaRow/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
-  { family: "compositions", title: /Publishing Card|Layout Builder/ },
+  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module/ },
 ]
 
 export const classifyConfirmedCatalogTitle = (title: string, componentName = ""): ConfirmedCatalogFamilyId => {

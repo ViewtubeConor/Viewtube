@@ -256,3 +256,6 @@ export { StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, S
 export type { StudioTone, StudioTooltipProps, StudioPopoverProps, StudioAlertProps, StudioToastItem, StudioToastStackProps } from "./primitives/StudioOverlays"
 export { StudioTagInputEditor } from "./primitives/StudioTagInputEditor"
 export type { StudioTagInputEditorProps, StudioTagInputEditorVariant } from "./primitives/StudioTagInputEditor"
+
+export { StudioDataVisualModule } from "./primitives/StudioDataVisualModule";
+export type { StudioDataVisualModuleProps, StudioDataVisualStat, StudioDataVisualControllerRow } from "./primitives/StudioDataVisualModule";
