@@ -413,6 +413,16 @@
       "commits": [],
       "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
       "notes": "Blocked on STUDIO-33/34/35 and the user's go-ahead."
+    },
+    {
+      "id": "STUDIO-37",
+      "title": "Add production primitives missing from the CPL (overlays, VideoStandIn) and fix open-menu row geometry per size tier",
+      "status": "needs-verification",
+      "lane": "code",
+      "source": "user 2026-12-06/08 'Are there other designs not in the cpl? Go' + 'make dropdown open menus render properly'",
+      "commits": [],
+      "receipt": "receipts/2026-12-08-STUDIO-37-cpl-missing-primitives.md",
+      "notes": "Catalog rows + dropdown row geometry verified in Chrome desktop; Publishing Card clipping open."
     }
   ]
 }
