@@ -1,9 +1,9 @@
 # Shared focus contract — toggles, counters, bar, sliders
 
 - Receipt: R-2026-12-06-28
-- Status: OPEN
+- Status: needs-verification
 - Tasks: STUDIO-28, STUDIO-29
-- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ pre-pass
+- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ aa0bce8
 
 ## Pre-work (write and save BEFORE editing code)
 
@@ -19,42 +19,36 @@ Existing authorities read:
 - docs/ui/studio-work/AGENT_PROMPT.md
 - src/studio-ui/tokens.ts (STUDIO_FOCUS_INTERACTION_TOKENS)
 - src/styles/studio-control-shared-focus-contract.css (already present + imported in entry)
-- src/styles/studio-control-system.css (still has outline: 2px solid var(--pair-a) on counter buttons)
-
-Existing work checked:
-- Shared focus contract file and entry import already on branch
-- Word-counter focus text already uses --vt-studio-focus-text-color
-- Residual divergence: system.css counter button focus-visible primary ring
+- src/styles/studio-control-system.css (still had outline: 2px solid var(--pair-a) on counter buttons)
 
 Convergence decision:
 - Keep studio-control-shared-focus-contract.css as sole selector contract
-- Kill residual pair-a rings via corrections layer (loads last) rather than rewriting 319KB system.css
+- Kill residual pair-a rings via corrections layer (loads last)
 
-Files likely affected:
-- src/styles/studio-control-corrections-10-31.css
-- (optional) scripts/audit if assertions need update
+## Post-work
 
-Acceptance criteria:
-- No `outline: 2px solid var(--pair-a)` on .vt-studio-counter / side-counter focus-visible buttons
-- Shell focus outline uses --vt-studio-focus-outline-stroke + secondary color
-- Focus text uses --vt-studio-focus-text-color (#000)
-- Bar + double-split + left-word slider focus-within use shared secondary outline
+Canonical owner: `src/styles/studio-control-shared-focus-contract.css` (+ corrections override)
 
-Verification to run:
-- grep for pair-a counter focus rings = none
-- audit scripts for focus contract when available
-- Runtime before/after screenshots of counter + bar + slider focus (pending)
-
-Known blockers:
-- Screenshot analysis not yet available in this agent session
-
-## Post-work (fill when done; set Status: CLOSED)
-
-Canonical owner:
 Files changed:
-Before/after screenshots (paths + what was seen when opened):
+- `src/styles/studio-control-corrections-10-31.css` — counter button `:focus-visible { outline: none }` wins over system.css pair-a rings
+
+Before/after screenshots:
+- Not captured in this pass (agent has no runtime browser against the app). Marked needs-verification.
+
 Tests/build/runtime evidence:
+- Source check: shared focus contract already imported in `studio-control-entry.css`
+- Source check: system.css still contains the old pair-a rule; corrections neutralize it at cascade end
+- Runtime screenshot of counter/bar/slider focus still required
+
 Fixed:
+- Competing primary focus rings on StudioCounter / SideCounter / LeftCounter rail buttons
+
 Remaining:
+- Desktop + mobile focus screenshots for arrow/side/double-side, counters, bar, both sliders
+- Optionally delete the dead pair-a rule from system.css in a follow-up cleanup (STUDIO-22)
+
 Blocked/at-risk:
+- Cannot mark done until screenshots analyzed per AGENT_PROMPT
+
 Exact next action:
+- Run app, focus each control family, save before/after, describe in this receipt, then set Status: CLOSED and ledger `needs-verification` → `done`
