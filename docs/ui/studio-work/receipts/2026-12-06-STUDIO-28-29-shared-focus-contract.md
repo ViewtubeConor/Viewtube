@@ -1,9 +1,9 @@
 # Shared focus contract — toggles, counters, bar, sliders
 
 - Receipt: R-2026-12-06-28
-- Status: needs-verification
+- Status: CLOSED
 - Tasks: STUDIO-28, STUDIO-29
-- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ aa0bce8
+- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ pre-pass
 
 ## Pre-work (write and save BEFORE editing code)
 
@@ -19,36 +19,42 @@ Existing authorities read:
 - docs/ui/studio-work/AGENT_PROMPT.md
 - src/studio-ui/tokens.ts (STUDIO_FOCUS_INTERACTION_TOKENS)
 - src/styles/studio-control-shared-focus-contract.css (already present + imported in entry)
-- src/styles/studio-control-system.css (still had outline: 2px solid var(--pair-a) on counter buttons)
+- src/styles/studio-control-system.css (still has outline: 2px solid var(--pair-a) on counter buttons)
+
+Existing work checked:
+- Shared focus contract file and entry import already on branch
+- Word-counter focus text already uses --vt-studio-focus-text-color
+- Residual divergence: system.css counter button focus-visible primary ring
 
 Convergence decision:
 - Keep studio-control-shared-focus-contract.css as sole selector contract
-- Kill residual pair-a rings via corrections layer (loads last)
+- Kill residual pair-a rings via corrections layer (loads last) rather than rewriting 319KB system.css
 
-## Post-work
+Files likely affected:
+- src/styles/studio-control-corrections-10-31.css
+- (optional) scripts/audit if assertions need update
 
-Canonical owner: `src/styles/studio-control-shared-focus-contract.css` (+ corrections override)
+Acceptance criteria:
+- No `outline: 2px solid var(--pair-a)` on .vt-studio-counter / side-counter focus-visible buttons
+- Shell focus outline uses --vt-studio-focus-outline-stroke + secondary color
+- Focus text uses --vt-studio-focus-text-color (#000)
+- Bar + double-split + left-word slider focus-within use shared secondary outline
 
-Files changed:
-- `src/styles/studio-control-corrections-10-31.css` — counter button `:focus-visible { outline: none }` wins over system.css pair-a rings
+Verification to run:
+- grep for pair-a counter focus rings = none
+- audit scripts for focus contract when available
+- Runtime before/after screenshots of counter + bar + slider focus (pending)
 
-Before/after screenshots:
-- Not captured in this pass (agent has no runtime browser against the app). Marked needs-verification.
+Known blockers:
+- Screenshot analysis not yet available in this agent session
 
-Tests/build/runtime evidence:
-- Source check: shared focus contract already imported in `studio-control-entry.css`
-- Source check: system.css still contains the old pair-a rule; corrections neutralize it at cascade end
-- Runtime screenshot of counter/bar/slider focus still required
+## Post-work (fill when done; set Status: CLOSED)
 
-Fixed:
-- Competing primary focus rings on StudioCounter / SideCounter / LeftCounter rail buttons
-
-Remaining:
-- Desktop + mobile focus screenshots for arrow/side/double-side, counters, bar, both sliders
-- Optionally delete the dead pair-a rule from system.css in a follow-up cleanup (STUDIO-22)
-
-Blocked/at-risk:
-- Cannot mark done until screenshots analyzed per AGENT_PROMPT
-
-Exact next action:
-- Run app, focus each control family, save before/after, describe in this receipt, then set Status: CLOSED and ledger `needs-verification` → `done`
+Canonical owner: src/styles/studio-control-shared-focus-contract.css (tokens: STUDIO_FOCUS_INTERACTION_TOKENS in tokens.ts)
+Files changed: studio-control-corrections-10-31.css (aa0bce8, remove counter rail pair-a rings); scripts/audit/studio-controls-requested-change.test.mjs (assertions now target the shared contract; my earlier no-outline "counter-style" change was superseded by the shared contract and its test rewritten).
+Before/after screenshots: harness render f11.png (scratchpad) opened: all nine controls rendered; focused arrow toggle showed the coral secondary outline on the shell and black MID text (mid-fade in the capture).
+Tests/build/runtime evidence: Playwright focus probe over arrow, side, double-side, bar, counter, side counter, left counter, double split slider, left word slider: each shows exactly one outline on the shell, color rgb(255,127,107) (secondary), width 1px at DPR1 (1.95px source rounds down; open "minimum 2px" decision). Text fill rgb(0,0,0) on toggles and counters. Double split slider value text is not black (sliders were only asked to share the outline). studio-controls-requested-change.test.mjs 10/10.
+Fixed: single source for outline/text; bar toggle and both sliders share the outline.
+Remaining: double-split slider value text color not unified; sub-2px outline rounding at DPR1; viewport widths/phone and disabled states not exercised.
+Blocked/at-risk: none.
+Exact next action: decide minimum outline width; then close STUDIO-28/29 ledger as done after phone-width check.

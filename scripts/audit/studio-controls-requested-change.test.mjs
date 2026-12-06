@@ -34,11 +34,12 @@ test("four value toggles consume shared global Focus Mode defaults", () => {
   assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within/);
   assert.match(toggleCss, /\.vt-studio-value-toggle:not\(\.vt-studio-value-toggle--double\):not\(\.vt-studio-value-toggle--nested\):focus-within/);
 });
-test("arrow, bar, side and double-side toggles use counter-style focus: black glyph, no outline, no fill", () => {
-  assert.match(toggleCss, /\.vt-studio-value-toggle:focus-within,\s*\.vt-studio-value-toggle--double:focus-within \{ outline: none; \}/);
-  assert.doesNotMatch(toggleCss, /Focus fill: every value toggle/);
-  assert.doesNotMatch(toggleCss, /:focus-within > \[data-vt-studio-split-label\]\s*,?[^{]*\{[^}]*background/);
-  assert.match(toggleCss, /\.vt-studio-value-toggle--double:focus-within \.vt-studio-value-toggle__face/);
+test("value toggles, counters, bar toggle and sliders share one black-text + secondary-outline focus source", () => {
+  const shared = read("src/styles/studio-control-shared-focus-contract.css");
+  assert.match(toggleCss, /outline:\s*var\(--vt-studio-focus-outline-stroke\)\s*solid var\(--vt-studio-focus-outline-color\)/);
+  assert.doesNotMatch(toggleCss, /Focus fill: every value toggle/, "no text-field fill on value toggles");
+  for (const sel of [".vt-studio-value-toggle--bar:focus-within", ".vt-studio-counter:focus-within", ".vt-studio-word-counter:focus-within", ".vt-studio-double-split-slider:focus-within", ".vt-studio-left-word-slider:focus-within"]) assert.ok(shared.includes(sel), `shared focus contract missing ${sel}`);
+  assert.match(shared, /--vt-studio-focus-text-color/);
 });
 test("confirmed module builder composes registered primitives with size and fractional columns", () => {
   for (const value of ["COMPONENT / PRIMITIVE", "SIZE", "COLUMN WIDTH", "Full width · 1/1", "Half width · 1/2", "One-third · 1/3", "One-fourth · 1/4", "addComponent", "addRow", "NEW ROW"]) assert.ok(builder.includes(value), `missing builder capability: ${value}`);
