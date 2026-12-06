@@ -308,6 +308,46 @@
       "commits": [],
       "receipt": "receipts/2026-12-06-docs-system-setup.md",
       "notes": "Receipt Status: OPEN before code edits."
+    },
+    {
+      "id": "STUDIO-28",
+      "title": "Shared focus contract: black text + secondary outline from one CSS import for arrow/side/double-side toggles, StudioCounter, side/left/word counters",
+      "status": "in-progress",
+      "lane": "code",
+      "source": "user 2026-12-05 focus unify",
+      "commits": [],
+      "receipt": "receipts/2026-12-06-STUDIO-28-29-shared-focus-contract.md",
+      "notes": "studio-control-shared-focus-contract.css already imported; residual pair-a counter button rings to kill."
+    },
+    {
+      "id": "STUDIO-29",
+      "title": "Bar toggle + double-split slider + left-word slider import secondary outline stroke from the same shared focus source",
+      "status": "in-progress",
+      "lane": "code",
+      "source": "user 2026-12-05 focus unify",
+      "commits": [],
+      "receipt": "receipts/2026-12-06-STUDIO-28-29-shared-focus-contract.md",
+      "notes": "Covered by shared focus contract selectors; needs runtime screenshot verification."
+    },
+    {
+      "id": "STUDIO-30",
+      "title": "Unified Data Visual module composition (Design A default; B/C documented alternates) for analytics charts",
+      "status": "in-progress",
+      "lane": "code",
+      "source": "user 2026-12-03 data visual module",
+      "commits": [],
+      "receipt": "receipts/2026-12-06-STUDIO-30-31-data-visual-module.md",
+      "notes": "Canvas geometry exists in data-visual-canvas.css; module chrome composition still to standardize."
+    },
+    {
+      "id": "STUDIO-31",
+      "title": "Add Data Visual module representatives to Confirmed Primitive Library (production imports, not impost-only HTML)",
+      "status": "in-progress",
+      "lane": "code",
+      "source": "user 2026-12-05 CPL question",
+      "commits": [],
+      "receipt": "receipts/2026-12-06-STUDIO-30-31-data-visual-module.md",
+      "notes": "Specimen HTML + catalog family entry required."
     }
   ]
 }
