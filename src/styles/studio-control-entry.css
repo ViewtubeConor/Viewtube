@@ -33,3 +33,8 @@
    every other studio sheet; no other sheet sizes split icons or carets. */
 @import "./studio-split-icon-section.css";
 @import "./studio-text-caret.css";
+
+/* STUDIO-30: Data Visual module chrome composition (canvas geometry stays in
+   data-visual-canvas.css). Loaded after controls so controller cells inherit
+   production primitives without this sheet restyling them. */
+@import "./studio-data-visual-module.css";
