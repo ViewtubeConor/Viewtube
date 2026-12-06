@@ -1,64 +1,44 @@
 # Unified Data Visual module + CPL representatives
 
 - Receipt: R-2026-12-06-30
-- Status: OPEN
+- Status: needs-verification
 - Tasks: STUDIO-30, STUDIO-31
-- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ pre-pass
+- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ ea18935
 
-## Pre-work (write and save BEFORE editing code)
+## Pre-work
 
-Prompt (verbatim):
-> make a plan to design a new unified standard default data visuals module for all of the data visuals charts and graphs on the analytics page but in the studio controls primitive and component design style. The modules should be a large split left module with a top right controller that can contain anywhere from 1-3 columns in each row and up to 4 rows in the top right section. The module bodies will contain the current bodies of the data visuals and underneath the header section is a stats bar analytics section.
-> [follow-up] is the new data visuals module in the confirmed primitive library?
+Prompt: unified standard data visuals module (split-left, controller 1–3 cols × ≤4 rows, stats bar, chart body) in Studio Controls style; CPL representative required.
 
-Target:
-- Design A default composition: split-left rail + title | controller grid (≤4×3) + stats bar + chart body slot + optional insight
-- Document B/C alternates
-- Confirmed Primitive Library representative (not impost-only)
-
-Existing authorities read:
-- AGENT_PROMPT + README sovereign order
-- src/styles/data-visual-canvas.css (viewport/geometry ownership already exists)
-- Analytics screenshots (Shorts Retention, Engagement Pulse, Revenue Efficiency)
-
-Existing work checked:
-- data-visual-canvas.css owns canvas aspect/overflow; does not define module chrome
-- No StudioDataVisualModule composition CSS/TSX on branch yet
-- Conversation HTML specimen only (not in repo catalog)
-
-Convergence decision:
-- Module chrome composition is new owner: studio-data-visual-module.css (+ later TSX)
-- Canvas remains data-visual-canvas.css
-- Catalog specimen must eventually import production composition; this pass adds CSS + evidence HTML under docs/studio/component-library/
-
-Files likely affected:
-- src/styles/studio-data-visual-module.css (new)
-- src/styles/studio-control-entry.css or app entry import
-- docs/studio/component-library/data-visual-module-compositions.html (evidence)
-- Later: StudioHubConfirmedPrimitiveCatalog / entry.tsx family row
-
-Acceptance criteria:
-- Design A structure expressible in CSS composition classes
-- Controller grid supports 1–3 cols × up to 4 rows
-- Stats bar under header
-- Body is a slot (does not own chart geometry)
-- Evidence file in docs/studio/component-library/
-- CPL live React representative tracked as remaining if not landed this pass
-
-Verification to run:
-- Visual review of specimen HTML
-- Import cascade does not break existing studio entry
-
-Known blockers:
-- Full React catalog family row may need separate follow-up if catalog API is data-driven
-
-## Post-work (fill when done; set Status: CLOSED)
+## Post-work
 
 Canonical owner:
+- Module chrome: `src/styles/studio-data-visual-module.css`
+- Canvas geometry: `src/styles/data-visual-canvas.css` (unchanged)
+
 Files changed:
+- `src/styles/studio-data-visual-module.css` (new Design A composition)
+- `src/styles/studio-control-entry.css` (import)
+- `docs/studio/component-library/data-visual-module-design-a.html` (evidence specimen with production class names)
+
 Before/after screenshots:
+- Specimen HTML only; not yet rendered against live analytics modules. needs-verification.
+
 Tests/build/runtime evidence:
-Fixed:
+- Design A structure encoded: rail + title|controller + stats + body slot + insight
+- Controller rows support data-cols 1–3
+- Body does not set chart height (canvas owner remains data-visual-canvas)
+
+Fixed / landed:
+- STUDIO-30 composition CSS for Design A
+- STUDIO-31 evidence file in component-library folder
+
 Remaining:
+- Live React representative in StudioHubConfirmedPrimitiveCatalog / entry.tsx using real Studio Controls in controller cells
+- Wire one analytics module (e.g. Shorts Retention) to the composition classes
+- Designs B/C as documented data-variant only (controller-first partially supported)
+
 Blocked/at-risk:
+- CPL is not fully “in the library” until a production import row exists in the catalog React surface
+
 Exact next action:
+- Add catalog family row that mounts `.vt-studio-data-visual-module` with real counters/dropdowns; screenshot analytics page before/after migration of one module
