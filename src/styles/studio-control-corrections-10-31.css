@@ -10,6 +10,7 @@
  * + Circle icon buttons, square icon button group horizontal layout,
  *   split-dropdown rail icons size, collapsing-split open dividers,
  *   switches/radios/checkboxes radius, bar-toggle track isolation
+ * 6. STUDIO-28: counter rail buttons do not draw competing primary focus rings
  * ────────────────────────────────────────────────────────────────────────── */
 
 /* ── 1. Split text inputs: enforce left alignment + compact horizontal padding ─ */
@@ -276,4 +277,14 @@ input[type="radio"][data-vt-studio-control="true"],
 
 .vt-studio-value-toggle--bar .vt-studio-value-toggle__bar {
   max-width: 100%;
+}
+
+/* ── 6. STUDIO-28: counter shells own secondary focus outline ───────────────
+ * system.css still declares pair-a rings on rail buttons. Shared focus contract
+ * owns the shell perimeter; buttons must not compete.
+ */
+.vt-studio-counter button:focus-visible,
+.vt-studio-side-counter__actions button:focus-visible,
+.vt-studio-left-counter button:focus-visible {
+  outline: none !important;
 }
