@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-04",
+  "lastEdited": "2026-12-06",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -1211,6 +1211,40 @@
         "docs/governance/TASK_AUTHORITY.md",
         "docs/governance/VERIFICATION.md",
         "docs/architecture/PRODUCT_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "DOC-STUDIO-WORK-README",
+      "path": "docs/ui/studio-work/README.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "studio-controls-work-system-operating-guide",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-06",
+      "lastEdited": "2026-12-06",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
+        "docs/governance/TASK_AUTHORITY.md"
+      ]
+    },
+    {
+      "id": "DOC-STUDIO-WORK-AGENT-PROMPT",
+      "path": "docs/ui/studio-work/AGENT_PROMPT.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "studio-controls-agent-work-protocol",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-06",
+      "lastEdited": "2026-12-06",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
+        "docs/governance/TASK_AUTHORITY.md"
       ]
     }
   ],

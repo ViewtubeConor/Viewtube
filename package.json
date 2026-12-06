@@ -55,6 +55,7 @@
     "smoke:local": "node scripts/release-smoke.mjs",
     "vt-e1-render:dev": "node src/server/vt-e1-render-server.mjs",
     "audit:documents": "node scripts/audit/document-system.mjs",
+    "audit:studio-work": "node scripts/audit/studio-work-system.mjs",
     "test:document-system": "node --test scripts/audit/document-system.test.mjs",
     "test:convergence-governance": "node --test scripts/governance/convergence.test.mjs scripts/governance/ideas-consolidation.test.mjs scripts/governance/build-capability-coverage.test.mjs",
     "audit:convergence": "node scripts/governance/audit-convergence.mjs",

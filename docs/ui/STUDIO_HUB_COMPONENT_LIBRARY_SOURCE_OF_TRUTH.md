@@ -8,6 +8,8 @@
 
 ## Master workbook override
 
+**Operating system for work in this area:** `docs/ui/studio-work/README.md` (sovereign order, lifecycle), `AGENT_PROMPT.md` (the prompt agents follow), `tasks.json`, `ideas.json`, `receipts/`. Validate with `npm run audit:studio-work`.
+
 This document is the master implementation/workflow workbook for Studio Controls. It does not replace or compete with the authorities below; it integrates them into one governed work system:
 
 - Source hierarchy: `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
@@ -26,30 +28,39 @@ For every Studio Controls change, resolve the concern through this workbook, the
 
 ## Master task list
 
-Task IDs in this section are workbook IDs, not canonical Task Index lifecycle. Exact implementation work must be allocated or reconciled through Task Authority.
+**Source of state: `docs/ui/studio-work/tasks.json`** (machine-readable ledger). This list is a mirror; update the ledger first. Task IDs are workbook IDs, not canonical Task Index lifecycle; exact implementation work is allocated or reconciled through Task Authority. Agents follow `docs/ui/studio-work/AGENT_PROMPT.md`; every pass has a receipt in `docs/ui/studio-work/receipts/`.
 
-- [ ] **STUDIO-01** — Re-audit all Studio Controls TSX/CSS/primitive/component/frontend code and record current source/API behavior.
-- [ ] **STUDIO-02** — Consolidate duplicate, contradictory, outdated and low-value Studio Controls docs, skills, plans, reports and handoffs. Preserve unique donors and write a no-loss receipt.
-- [ ] **STUDIO-03** — Establish an agent-safe checklist + commit-code log. Each task entry carries branch/commit, files, tests, evidence and next action.
-- [ ] **STUDIO-04** — Establish one workflow/handoff/report/bug-analysis/task-planning spine. Domain logs remain projections; use the global conversation handoff when applicable.
-- [ ] **STUDIO-05** — Keep `docs/studio/component-library/` as the standalone HTML evidence area. Add only specimens/donors that are clearly labeled and linked to production exports.
-- [ ] **STUDIO-06** — Define code-change ideas and system/workflow-change ideas separately, each with macro and micro organization.
-- [ ] **STUDIO-07** — Determine why Confirmed Primitive Library representatives differ from individual production modules and correct the narrowest owner.
-- [ ] **STUDIO-08** — Organize unclassified/unsorted module specimens by family, type, variant and support tier.
-- [ ] **STUDIO-09** — Add every confirmed and supported design to the Studio Confirmed Module Layout Builder options.
-- [ ] **STUDIO-10** — Stop icon shift while collapsing modules.
-- [ ] **STUDIO-11** — Fix missing border under multi-collapsing module icons.
-- [ ] **STUDIO-12** — Fix the “Rvs-” inner-section text/label leak in collapsed body states.
-- [ ] **STUDIO-13** — Verify and correct TextArea/TextBox focus background and color behavior.
-- [ ] **STUDIO-14** — Add a controlled beta button/hover/pressed treatment test for drop shadows and transitions without changing canonical defaults.
-- [ ] **STUDIO-15** — Fix floating-label animation stutter.
-- [ ] **STUDIO-16** — Render dropdown menus above all shell and page stacking contexts.
-- [ ] **STUDIO-17** — Build and certify a 16:9 video dropdown primitive or document it as a missing capability.
-- [ ] **STUDIO-18** — Audit size brackets and migrate all applicable Mini text/icon/floating-label values to 17.5px; preserve registered family exceptions only.
-- [ ] **STUDIO-19** — Add pre-work and post-work receipt sections to this workbook for every implementation pass.
-- [ ] **STUDIO-20** — Run source, focused test, build, desktop/mobile, interaction/state and screenshot verification; never infer success from source alone.
+- [ ] **STUDIO-01** — Re-audit all Studio Controls TSX/CSS/primitive/component/frontend code and record current source/API behavior
+- [ ] **STUDIO-02** — Consolidate duplicate, contradictory, outdated and low-value Studio Controls docs, skills, plans, reports and handoffs with a no-loss receipt _(in-progress)_
+- [x] **STUDIO-03** — Agent-safe checklist + commit-code log: each entry carries branch/commit, files, tests, evidence, next action
+- [x] **STUDIO-04** — One workflow/handoff/report/bug-analysis/task-planning spine; domain logs stay projections
+- [x] **STUDIO-05** — Keep docs/studio/component-library/ as standalone HTML evidence area · `9adbf14`
+- [x] **STUDIO-06** — Define code-change ideas and system/workflow ideas separately, macro and micro
+- [x] **STUDIO-07** — Why Confirmed Primitive Library representatives differ from individual modules; correct the narrowest owner · `db81e1d`
+- [x] **STUDIO-08** — Organize unclassified/unsorted module specimens by family, type, variant, support tier · `db81e1d`
+- [ ] **STUDIO-09** — Add every confirmed design (incl. side/arrow toggle buttons) to Layout Builder options _(needs-verification)_ · `d2fc10b` `6132c37`
+- [x] **STUDIO-10** — Stop icon shift while collapsing modules · `8928adc`
+- [x] **STUDIO-11** — Missing border under multi-collapsing module icons / double border / group border · `8928adc` `cad73da`
+- [ ] **STUDIO-12** — Fix the 'Rvs-' inner-section text/label leak in collapsed body states _(needs-verification)_
+- [x] **STUDIO-13** — TextArea/TextBox focus background and color behavior · `bdb1b4d`
+- [ ] **STUDIO-14** — Controlled beta button hover/pressed drop-shadow and transition test without changing canonical defaults
+- [x] **STUDIO-15** — Fix floating-label animation stutter · `145beaa`
+- [ ] **STUDIO-16** — Render dropdown menus above all shell and page stacking contexts _(needs-verification)_
+- [x] **STUDIO-17** — 16:9 video dropdown primitive · `0f57698` `0c449e0` `46dd01f`
+- [ ] **STUDIO-18** — Audit size brackets; migrate Mini text/icon/floating-label values to 17.5px
+- [x] **STUDIO-19** — Pre-work and post-work receipts for every implementation pass
+- [ ] **STUDIO-20** — Standing gate: source, focused test, build, desktop/mobile, state and screenshot verification _(in-progress)_
+- [ ] **STUDIO-21** — Build new designs from building blocks (closeable tag editor, text inputs, square icon button) _(needs-verification)_ · `3aeb928`
+- [ ] **STUDIO-22** — Remove redundant, contradicting, duplicate, flimsy or unnecessary override code; prefer removing over adding
+- [x] **STUDIO-23** — Resource Library rows: unstroked colored category, two spectrum badges, selected state, spectrum-ordered pairs · `b3695d9`
+- [x] **STUDIO-24** — Floating label box: 150% size, flush bottom, square bottom corners, 0 letter-spacing, slower rise · `145beaa`
+- [ ] **STUDIO-25** — Selected-row styling without a double outline (lift + black rail)
+- [x] **STUDIO-26** — Screenshot confirmation: before/after screenshots analyzed and recorded for every user-visible change
+- [x] **STUDIO-27** — Pre-work log saved before work so usage-limit cutoffs are recoverable
 
 ## Code idea / feature lane
+
+Source of state: `docs/ui/studio-work/ideas.json` (lane `code`).
 
 Use this lane for changes to primitives, CSS, tokens, components, specimens or runtime behavior.
 
@@ -64,6 +75,8 @@ Use this lane for changes to primitives, CSS, tokens, components, specimens or r
 
 ## System/workflow idea lane
 
+Source of state: `docs/ui/studio-work/ideas.json` (lane `workflow`).
+
 Use this lane for skills, documentation, governance, agents, tooling, standalones or processes.
 
 | Macro category | Micro examples | Owner |
@@ -77,12 +90,14 @@ Use this lane for skills, documentation, governance, agents, tooling, standalone
 
 ## Commit / work receipt log
 
-Add one row only after the work described in the row is evidenced.
+Add one row only after the work described in the row is evidenced. Detailed evidence lives in per-pass receipts under `docs/ui/studio-work/receipts/`; this table is the index. Pre-work receipts (Status: OPEN) are written before code edits.
 
 | Date | Workbook task | Prompt/request | Pre-work log | Commit / branch | Files | Verification | Post-work log / remaining |
 |---|---|---|---|---|---|---|---|
 | 2026-12-05 | STUDIO-01…STUDIO-20 | Consolidate Studio Controls instructions and latest standalone library evidence | No implementation pass yet | Local uncommitted | Existing masters, standalone library survivor and workbook | Source/JSON receipt pending | Reconcile live docs and preserve donors before code work |
 | 2026-12-05 | STUDIO-13 / STUDIO-16 focus-contract lane | Apply the shared token-backed focus contract for value toggles, counters, bar toggles and sliders | Pre/post: source audit identified divergent counter and value-toggle rings | `bb8462b7d` on `fix/studio-controls-regression-recovery-2026-10-31` | `src/styles/studio-control-shared-focus-contract.css`, `studio-control-entry.css`, `studio-control-system.css`, `studio-control-word-counter.css`, `studio-control-value-toggles.css`, focus audit | Applied and committed; focused rerun remains partially failing on separate stale split-input/bar audits | Verify exact CSS and rerun the affected focused audits |
+| 2026-12-06 | STUDIO-07…STUDIO-24 (backfill) | Backfill of passes d2fc10b…145beaa | Backfilled | `d2fc10b`…`145beaa` on `fix/studio-controls-regression-recovery-2026-10-31` | See receipt | Recorded harness verification; vitest/tsc unavailable | `receipts/2026-12-06-backfill-studio-controls-2026-11-30-to-12-05.md` |
+| 2026-12-06 | STUDIO-02/03/04/06/19/20/26/27 | Make the docs/log system operational with agent prompt | Receipt OPEN->CLOSED | this pass | `docs/ui/studio-work/**`, skill, CLAUDE.md, registry, validator | `audit:studio-work` + document-system tests | `receipts/2026-12-06-docs-system-setup.md` |
 
 ## Pre-work receipt template
 

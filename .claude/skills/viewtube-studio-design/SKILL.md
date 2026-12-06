@@ -16,6 +16,10 @@ This skill has two intentionally separate modes:
 
 The repository is the source of truth. This skill is a steward of the repository's current contracts, not a replacement design system.
 
+## Studio Controls work protocol (mandatory)
+
+For any Studio Controls work follow `docs/ui/studio-work/AGENT_PROMPT.md` and `docs/ui/studio-work/README.md`: map the request to `tasks.json`, write an OPEN receipt in `docs/ui/studio-work/receipts/` before editing, verify with analyzed before/after screenshots, close the receipt, update the ledger, and run `npm run audit:studio-work -- check`. This skill is the single canonical Studio skill; `.codex/skills/viewtube-studio-design/SKILL.md` is a pointer only.
+
 ## Mandatory rules
 
 - Read the current target branch's source and relevant design documents before making implementation claims or edits. Links in this skill are starting points, not proof that their referenced revision is current.

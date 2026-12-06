@@ -33,6 +33,10 @@ For code changes, completion requires task-appropriate verification. User-visibl
 
 ---
 
+## Studio Controls work system
+
+Any Studio Controls work (primitives, `studio-control-*.css`, tokens, confirmed catalog, Layout Builder, Resource Library rows, standalone library): follow `docs/ui/studio-work/AGENT_PROMPT.md`. Ledger `docs/ui/studio-work/tasks.json`, ideas `ideas.json`, a receipt per pass in `docs/ui/studio-work/receipts/` (OPEN before edits, CLOSED with analyzed screenshots). Run `npm run audit:studio-work -- check` before pushing.
+
 ## Deployment topology
 
 ```
