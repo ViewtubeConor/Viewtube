@@ -59,7 +59,8 @@ test("single-line panels clip overflow without ellipses and exclude textareas", 
 });
 
 test("value-toggle family keeps focus transitions without adding click-growth motion", () => {
-  assert.match(toggleCss, /\.vt-studio-value-toggle:focus-within/);
+  const sharedFocus = readFileSync(new URL("../../src/styles/studio-control-shared-focus-contract.css", import.meta.url), "utf8");
+  assert.match(sharedFocus, /\.vt-studio-value-toggle[^{]*:focus-within/);
   assert.doesNotMatch(toggleCss, /\.vt-studio-value-toggle__arrow:active svg/);
 });
 

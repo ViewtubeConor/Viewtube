@@ -82,3 +82,31 @@ html body .vt-studio-dropdown-option-rail svg {
   max-width: none;
   max-height: none;
 }
+
+/* Open-menu rows follow their size tier exactly: tier height, stroke, radius and font, no extra row margin.
+   Scoped !important: option buttons carry data-vt-studio-control, whose generic button rules otherwise keep a 3px stroke and margin on every tier (superseded legacy rows in studio-control-system.css). */
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size] :is(.vt-studio-dropdown-option, .vt-studio-legend-option, .vt-studio-legend-clear) {
+  height: var(--vt-menu-row-h); min-height: var(--vt-menu-row-h); margin-bottom: 0 !important;
+  border-width: var(--vt-menu-row-stroke) !important; border-radius: var(--vt-menu-row-radius);
+  font-size: var(--vt-menu-row-font); line-height: 1; padding-block: 0;
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="supreme"] {
+  --vt-menu-row-h: var(--vt-studio-supreme-height); --vt-menu-row-stroke: var(--vt-studio-supreme-stroke);
+  --vt-menu-row-radius: var(--vt-studio-supreme-radius); --vt-menu-row-font: var(--vt-studio-supreme-font-size);
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="standard"] {
+  --vt-menu-row-h: var(--vt-studio-standard-height); --vt-menu-row-stroke: var(--vt-studio-standard-stroke);
+  --vt-menu-row-radius: var(--vt-studio-standard-radius); --vt-menu-row-font: var(--vt-studio-standard-font-size);
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="compact"] {
+  --vt-menu-row-h: var(--vt-studio-compact-height); --vt-menu-row-stroke: var(--vt-studio-compact-stroke);
+  --vt-menu-row-radius: var(--vt-studio-compact-radius); --vt-menu-row-font: var(--vt-studio-compact-font-size);
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="mini"] {
+  --vt-menu-row-h: var(--vt-studio-mini-height); --vt-menu-row-stroke: var(--vt-studio-mini-stroke);
+  --vt-menu-row-radius: var(--vt-studio-mini-radius); --vt-menu-row-font: var(--vt-studio-mini-font-size);
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="micro"] {
+  --vt-menu-row-h: var(--vt-studio-micro-height); --vt-menu-row-stroke: var(--vt-studio-micro-stroke);
+  --vt-menu-row-radius: var(--vt-studio-micro-radius); --vt-menu-row-font: var(--vt-studio-micro-font-size);
+}

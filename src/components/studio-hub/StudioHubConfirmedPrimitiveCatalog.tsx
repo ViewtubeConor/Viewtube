@@ -74,6 +74,8 @@ import { StudioInterModule, StudioTwoLineInterModule } from "../../studio-ui/pri
 import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { StudioDataVisualModule } from "../../studio-ui/primitives/StudioDataVisualModule"
+import { StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, StudioToastStack, useStudioToasts } from "../../studio-ui/primitives/StudioOverlays"
+import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
@@ -1165,7 +1167,8 @@ const ConfirmedCatalogFamilyGroups: React.FC<{ children: React.ReactNode }> = ({
       React.isValidElement(node) &&
       ((node.props as { "data-vt-confirmed-family"?: string })["data-vt-confirmed-family"] === "defaults" ||
         (typeof (node.props as { className?: string }).className === "string" &&
-          (node.props as { className: string }).className.includes("vt-confirmed-defaults")))
+          ((node.props as { className: string }).className.includes("vt-confirmed-defaults") ||
+            (node.props as { className: string }).className.includes("vt-confirmed-intro"))))
     ) {
       defaults.push(node)
       continue
@@ -1468,12 +1471,63 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
           <StudioVideoCatalogDropdown label="Empty video catalog" options={[]} sizeVariant="compact" emptyMessage="CONNECT A CHANNEL TO BROWSE VIDEOS" />
         </div>
       </Family>
+      <Family title="Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast" nonDefaultSettings={[
+        "Tooltip shows on hover and keyboard focus; popover opens on click and closes on outside click or Escape.",
+        "Modal and drawer are focus-trapped, close on Escape, scrim click or the close rail; tone=danger makes the modal an alertdialog.",
+        "Alert is an inline tone-rail banner (info, success, warning, danger) with optional action and dismiss; toasts stack through useStudioToasts.",
+        "Every overlay takes the five-tier sizeVariant and shares the .vt-x token set in studio-extended-primitives.css.",
+      ]} provenance={<Provenance primitive="StudioOverlays" tsx="src/studio-ui/primitives/StudioOverlays.tsx" css="src/styles/studio-extended-primitives.css" tokens="Five-size Studio tiers · tone rails · .vt-x shared tokens" imports={["src/studio-ui/primitives/StudioOverlays.tsx"]} />}>
+        <OverlaySpecimens />
+      </Family>
+      <Family title="Studio Video Stand-In · 16:9 Placeholder Graphic" nonDefaultSettings={[
+        "Replaces single-color rectangles wherever a video thumbnail is missing; fills any 16:9 track and cycles its palette with the tone prop.",
+      ]} provenance={<Provenance primitive="StudioVideoStandIn" tsx="src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx" css="src/styles/studio-video-catalog-dropdown.css" tokens="16:9 thumbnail track · spectrum palette tones" imports={["src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx"]} />}>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoStandIn">
+          <span>TONES 0 – 3 · 16:9</span>
+          <div style={{ display: "flex", gap: 8 }}>{[0, 1, 2, 3].map(tone => <div key={tone} style={{ width: 160, aspectRatio: "16 / 9", position: "relative", border: "3px solid #000", overflow: "hidden" }}><StudioVideoStandIn tone={tone} /></div>)}</div>
+        </div>
+      </Family>
       <Family title="Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar" nonDefaultSettings={[
         "Design A (default): left icon rail, title block, and a top-right controller grid of up to 4 rows with 1–3 Studio Controls per row; a stats bar sits directly under the header.",
         "The body is a slot that holds the current data visual; the module never sets chart height (data-visual-canvas.css owns canvas geometry).",
         "Optional insight strip closes the module. Design B (variant=\"controller-first\") drops the rail; Design C is documented in the STUDIO-30 receipt.",
         "Chrome uses fixed five-tier stroke and radius tokens; controller cells host real production controls and the module does not restyle them.",
       ]} provenance={<Provenance primitive="StudioDataVisualModule" tsx="src/studio-ui/primitives/StudioDataVisualModule.tsx" css="src/styles/studio-data-visual-module.css" tokens="Studio stroke/radius tokens · controller cells host StudioArrowToggle, StudioSideToggle, StudioCounter · body slot owned by data-visual-canvas.css" imports={["src/studio-ui/primitives/StudioDataVisualModule.tsx"]} />}>
+        <DataVisualSpecimens />
+      </Family>
+      <Family title="Studio Tag Input Editor · Closeable + Spectrum" nonDefaultSettings={[
+        "Composition of StudioTextInput + StudioSquareIconButton over a wrapping tag list; Enter, comma or the add button commits, Backspace on an empty input removes the last tag, duplicates are ignored.",
+        "Closeable variant: StudioCloseableBadge is sized to the selected size bracket, so input, add button and tags all share the tier height (60 / 44 / 28 / 20 / 12).",
+        "Spectrum variant: StudioSpectrumTag keeps its registered 20px or 15px height and the input + add button are sized to match it (20px = Mini tier; 15px drives the row to 15px). Clicking a tag removes it.",
+        "Controlled or uncontrolled via value / defaultValue + onChange; maxTags and maxTagLength cap input.",
+      ]} provenance={<Provenance primitive="StudioTagInputEditor" tsx="src/studio-ui/primitives/StudioTagInputEditor.tsx" css="src/styles/studio-extended-primitives.css" tokens="Five-size Studio tiers · StudioTextInput · StudioSquareIconButton · StudioCloseableBadge · StudioSpectrumTag" imports={["src/studio-ui/primitives/StudioTagInputEditor.tsx"]} />}>
+        {(["supreme", "standard", "compact", "mini", "micro"] as const).map((tier) => (
+          <div key={tier} className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+            <span>CLOSEABLE · {tier.toUpperCase()}</span>
+            <StudioTagInputEditor variant="closeable" sizeVariant={tier} defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS"]} />
+          </div>
+        ))}
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+          <span>SPECTRUM · 20PX TAGS · MINI INPUT + BUTTON</span>
+          <StudioTagInputEditor variant="spectrum" tagSize="20px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
+          <span>SPECTRUM · 15PX TAGS · 15PX INPUT + BUTTON</span>
+          <StudioTagInputEditor variant="spectrum" tagSize="15px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
+        </div>
+      </Family>
+    </>
+  )
+  return React.Children.toArray((content as React.ReactElement<{ children?: React.ReactNode }>).props.children)
+}
+
+const DataVisualSpecimens: React.FC = () => {
+  const [arrowValue, setArrowValue] = React.useState("28D")
+  const [sideValue, setSideValue] = React.useState("MID")
+  const [counterValue, setCounterValue] = React.useState(5)
+  const options = ["7D", "28D", "90D"] as const
+  return (
+    <>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDataVisualModule">
           <span>DESIGN A · SPLIT-LEFT · 3 CONTROLLER ROWS (1 / 2 / 3 COLS)</span>
           <StudioDataVisualModule
@@ -1506,31 +1560,47 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
             <div style={{ height: 80 }} />
           </StudioDataVisualModule>
         </div>
-      </Family>
-      <Family title="Studio Tag Input Editor · Closeable + Spectrum" nonDefaultSettings={[
-        "Composition of StudioTextInput + StudioSquareIconButton over a wrapping tag list; Enter, comma or the add button commits, Backspace on an empty input removes the last tag, duplicates are ignored.",
-        "Closeable variant: StudioCloseableBadge is sized to the selected size bracket, so input, add button and tags all share the tier height (60 / 44 / 28 / 20 / 12).",
-        "Spectrum variant: StudioSpectrumTag keeps its registered 20px or 15px height and the input + add button are sized to match it (20px = Mini tier; 15px drives the row to 15px). Clicking a tag removes it.",
-        "Controlled or uncontrolled via value / defaultValue + onChange; maxTags and maxTagLength cap input.",
-      ]} provenance={<Provenance primitive="StudioTagInputEditor" tsx="src/studio-ui/primitives/StudioTagInputEditor.tsx" css="src/styles/studio-extended-primitives.css" tokens="Five-size Studio tiers · StudioTextInput · StudioSquareIconButton · StudioCloseableBadge · StudioSpectrumTag" imports={["src/studio-ui/primitives/StudioTagInputEditor.tsx"]} />}>
-        {(["supreme", "standard", "compact", "mini", "micro"] as const).map((tier) => (
-          <div key={tier} className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
-            <span>CLOSEABLE · {tier.toUpperCase()}</span>
-            <StudioTagInputEditor variant="closeable" sizeVariant={tier} defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS"]} />
-          </div>
-        ))}
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
-          <span>SPECTRUM · 20PX TAGS · MINI INPUT + BUTTON</span>
-          <StudioTagInputEditor variant="spectrum" tagSize="20px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
-        </div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
-          <span>SPECTRUM · 15PX TAGS · 15PX INPUT + BUTTON</span>
-          <StudioTagInputEditor variant="spectrum" tagSize="15px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
-        </div>
-      </Family>
     </>
   )
-  return React.Children.toArray((content as React.ReactElement<{ children?: React.ReactNode }>).props.children)
+}
+
+const OverlaySpecimens: React.FC = () => {
+  const [modalOpen, setModalOpen] = React.useState(false)
+  const [drawerOpen, setDrawerOpen] = React.useState(false)
+  const { toasts, push, dismiss } = useStudioToasts()
+  return (
+    <>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTooltip">
+        <span>TOOLTIP · HOVER OR FOCUS</span>
+        <StudioTooltip label="Add to project"><StudioButton sizeVariant="compact">HOVER ME</StudioButton></StudioTooltip>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPopover">
+        <span>POPOVER · CLICK TO OPEN</span>
+        <StudioPopover trigger={<StudioButton sizeVariant="compact">FILTERS</StudioButton>}><div>Popover content</div></StudioPopover>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAlert">
+        <span>ALERT · WARNING + DANGER + INFO</span>
+        <StudioAlert tone="warning" title="API quota 90% used" action={{ label: "Details", onClick: () => undefined }}>Uploads pause at 100%.</StudioAlert>
+        <StudioAlert tone="danger" title="Channel auth expired" onDismiss={() => undefined}>Reconnect to keep syncing.</StudioAlert>
+        <StudioAlert tone="info" title="Scheduled">Publishes at 6 PM.</StudioAlert>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioModal">
+        <span>MODAL · DESTRUCTIVE CONFIRM</span>
+        <StudioButton sizeVariant="compact" onClick={() => setModalOpen(true)}>OPEN MODAL</StudioButton>
+        <StudioModal open={modalOpen} onClose={() => setModalOpen(false)} title="Delete video?" tone="danger" actions={<><StudioButton sizeVariant="compact" onClick={() => setModalOpen(false)}>CANCEL</StudioButton><StudioButton sizeVariant="compact" onClick={() => setModalOpen(false)}>DELETE</StudioButton></>}>This cannot be undone.</StudioModal>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDrawer">
+        <span>DRAWER · RIGHT EDGE SHEET</span>
+        <StudioButton sizeVariant="compact" onClick={() => setDrawerOpen(true)}>OPEN DRAWER</StudioButton>
+        <StudioDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title="Video details">Details panel body.</StudioDrawer>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioToastStack">
+        <span>TOAST STACK · PUSH TOASTS</span>
+        <StudioButton sizeVariant="compact" onClick={() => push({ tone: "success", title: "Saved", message: "Project updated", durationMs: 4000 })}>PUSH TOAST</StudioButton>
+        <StudioToastStack toasts={toasts} onDismiss={dismiss} inline />
+      </div>
+    </>
+  )
 }
 
 export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {

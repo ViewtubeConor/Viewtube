@@ -9,7 +9,7 @@ export const STUDIO_CATALOG_SIZE_LABELS: Record<StudioCatalogSize, string> = {
 export type ConfirmedCatalogFamilyId =
   | "representatives" | "text-fields" | "split-text-fields" | "buttons" | "icon-buttons" | "badges"
   | "tags-status" | "choice-toggles" | "counters" | "steppers-sliders" | "dropdowns" | "modules-frames"
-  | "accordions-layout" | "chat-meta" | "calendar" | "compositions" | "unsorted"
+  | "accordions-layout" | "chat-meta" | "calendar" | "compositions" | "overlays-feedback" | "unsorted"
 export const CONFIRMED_CATALOG_FAMILY_META: Record<Exclude<ConfirmedCatalogFamilyId, "representatives" | "unsorted">, { title: string; order: number; defaultOpen: boolean }> = {
   "text-fields": { title: "Text Fields", order: 1, defaultOpen: false },
   "split-text-fields": { title: "Split & Icon-Rail Text Fields", order: 2, defaultOpen: false },
@@ -26,6 +26,7 @@ export const CONFIRMED_CATALOG_FAMILY_META: Record<Exclude<ConfirmedCatalogFamil
   "chat-meta": { title: "Chat & Meta", order: 13, defaultOpen: false },
   calendar: { title: "Calendar", order: 14, defaultOpen: false },
   compositions: { title: "Compositions", order: 15, defaultOpen: false },
+  "overlays-feedback": { title: "Overlays & Feedback", order: 16, defaultOpen: false },
 }
 export const CONFIRMED_CATALOG_FAMILY_ORDER: Array<Exclude<ConfirmedCatalogFamilyId, "representatives" | "unsorted">> = (
   Object.entries(CONFIRMED_CATALOG_FAMILY_META) as Array<[Exclude<ConfirmedCatalogFamilyId, "representatives" | "unsorted">, { order: number }]>
@@ -88,6 +89,8 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
   { title: "Studio Video Selector · Searchable Split-left Menu", family: "dropdowns" },
   { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
+  { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
+  { title: "Studio Video Stand-In · 16:9 Placeholder Graphic", family: "dropdowns" },
   { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
   { title: "Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows", family: "dropdowns" },
   // Modules & Frames
@@ -134,7 +137,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon", "StudioAccentRailModule", "StudioIconTitleModule",
   "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
-  "StudioDataVisualModule", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
+  "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
 
@@ -158,6 +161,8 @@ const CLASSIFIERS: Matcher[] = [
   { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid/ },
   { family: "chat-meta", title: /StudioChatComposerDock|StudioChatResponseShell|Chat Response Shell|Response Meta Row|Response Metadata Row|StudioResponseMetaRow/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
+  { family: "overlays-feedback", title: /Overlays & Feedback/ },
+  { family: "dropdowns", title: /Video Stand-In/ },
   { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module/ },
 ]
 

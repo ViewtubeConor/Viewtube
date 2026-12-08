@@ -1948,7 +1948,7 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
         </button>
       </div>
       {open && !disabled && (
-        <div className="vt-studio-legend-menu" style={{ maxHeight: maxMenuHeight }} id={listId} role="listbox" aria-label={menuAccessibleLabel} aria-multiselectable={selectionMode === "multiple"}>
+        <div className="vt-studio-legend-menu" data-size={sizeVariant} style={{ maxHeight: maxMenuHeight }} id={listId} role="listbox" aria-label={menuAccessibleLabel} aria-multiselectable={selectionMode === "multiple"}>
           <div className="vt-studio-legend-options">
             {options.map(option => {
               const isSelected = selected.includes(option.value)

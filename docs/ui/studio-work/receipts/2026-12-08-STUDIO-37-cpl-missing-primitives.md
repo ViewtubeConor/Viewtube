@@ -1,7 +1,7 @@
 # Add missing production primitives to the CPL
 
 - Receipt: R-2026-12-08-37
-- Status: OPEN
+- Status: CLOSED
 - Tasks: STUDIO-37
 - Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ 0ec5158
 
@@ -19,13 +19,13 @@ Acceptance criteria: each of the 9 appears in the catalog with data-vt-library-c
 Verification to run: harness render + screenshot, studio audits, audit:studio-work.
 Known blockers: vitest offline.
 
-## Post-work (fill when done; set Status: CLOSED)
+## Post-work (CLOSED)
 
-Canonical owner:
-Files changed:
-Before/after screenshots (paths + what was seen when opened):
-Tests/build/runtime evidence (commands and results; baseline comparison):
-Fixed:
-Remaining:
-Blocked/at-risk:
-Exact next action:
+Canonical owner: StudioHubConfirmedPrimitiveCatalog.tsx + confirmedCatalogTaxonomy.ts (families); dropdown row geometry in src/styles/studio-dropdown-geometry.css.
+Files changed: StudioHubConfirmedPrimitiveCatalog.tsx (OverlaySpecimens, DataVisualSpecimens, VideoStandIn family; fixed a ReferenceError I had introduced by placing the Data Visual specimens where their state did not exist; intro paragraph now routed to the header instead of the Unsorted section), confirmedCatalogTaxonomy.ts (new "Overlays & Feedback" family, inventory, required exports, classifiers), confirmedCatalogRecovery.test.ts, StudioControls.tsx (legend menu now carries data-size), studio-dropdown-geometry.css (tier row rules).
+Before/after screenshots: Whole catalog rendered in Chrome (harness, 900-1000px). Overlays & Feedback family opened: tooltip and popover triggers, three alert tones with action and dismiss, modal, drawer and toast buttons, toast showing "SAVED / Project updated". Opened modal screenshot showed a pink title with close rail, body text, and CANCEL / DELETE buttons sized to their labels. StudioVideoStandIn and StudioDataVisualModule render (component counts 1 and 3). Unsorted section: only the intro paragraph was in it, now moved out.
+Tests/build/runtime evidence: Playwright opened all 63 dropdown triggers in the catalog; menus rendered, in view, 0 page errors. Measured option rows before: legend menus 45-48 / 30-32 / 43-44 / 43-44 px at standard / compact / mini / micro, simple dropdown rows had a 3px stroke and 3px margin on every tier. After: rows are exactly 60 / 44 / 28 / 20 / 12 px with 3 / 3 / 2 / 1.5 / 1 px strokes. Scoped !important on border-width and margin-bottom because option buttons carry data-vt-studio-control. Note the earlier harness lacked studio-dropdown-geometry.css (loaded only by main.tsx); remeasured with it. vitest could not run (offline).
+Fixed: nine components added or confirmed; dropdown open-menu row geometry follows tiers; legend menu size attribute.
+Remaining: Publishing Card clips its content at the Standard tier (SELECT and +ADD truncated, menus covered by the upload frame inside the card's overflow:hidden); Primitive Grid dropdown cell overlapped by a side counter in my harness (may be harness-only); menus are not portaled (STUDIO-16); StudioSimpleDropdown and StudioChoice are covered in the Complete catalog, not the Confirmed one.
+Blocked/at-risk: none.
+Exact next action: audit the Publishing Card at all tiers and decide portal vs overflow visible for card dropdowns.
