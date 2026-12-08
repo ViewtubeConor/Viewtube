@@ -285,7 +285,9 @@
       "status": "in-progress",
       "lane": "code",
       "source": "user 2026-12-05",
-      "commits": [],
+      "commits": [
+        "7ec3709"
+      ],
       "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
       "notes": ""
     },
@@ -357,6 +359,18 @@
       ],
       "receipt": "receipts/2026-12-06-STUDIO-30-31-data-visual-module.md",
       "notes": "Evidence HTML in docs/studio/component-library/; live React catalog row still required."
+    },
+    {
+      "id": "STUDIO-32",
+      "title": "Floating label rise: no overshoot on rise/reverse, flush settle with no black gap",
+      "status": "in-progress",
+      "lane": "code",
+      "source": "user 2026-12-06",
+      "commits": [
+        "7ec3709"
+      ],
+      "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
+      "notes": "Follow-up to STUDIO-15/24. Measured per-frame in the real catalog: no overshoot; settled bottom = stroke + 1px overlap."
     }
   ]
 }
