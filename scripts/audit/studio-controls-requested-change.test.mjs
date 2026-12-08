@@ -101,3 +101,11 @@ test("tag input editor composes text input + square icon button and sizes tags t
   assert.match(taxonomy, /"StudioTagInputEditor"/);
   assert.equal((catalog.match(/<StudioTagInputEditor /g) ?? []).length >= 4, true, "reps row + tier map + two spectrum specimens");
 });
+
+test("catalog family components classified by name keep a stable displayName (production minifies function names)", () => {
+  const taxonomy = read("src/components/studio-hub/confirmedCatalogTaxonomy.ts");
+  const catalogSrc = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx");
+  const names = [...taxonomy.matchAll(/componentNames:\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  assert.ok(names.length >= 20);
+  for (const name of names) assert.ok(catalogSrc.includes(`${name}.displayName = "${name}"`), `${name} needs an explicit displayName`);
+});

@@ -2398,3 +2398,26 @@ const ConfirmedStudioValueToggleFamily: React.FC = () => {
 }
 
 export default StudioHubConfirmedPrimitiveCatalog
+
+// Stable identities for the family classifier: production builds minify function names, so
+// classification by component name must use displayName (see confirmedCatalogTaxonomy.ts componentNames).
+CanonicalControlFamilies.displayName = "CanonicalControlFamilies"
+CanonicalSplitBadgeFamily.displayName = "CanonicalSplitBadgeFamily"
+CanonicalWordToggleFamily.displayName = "CanonicalWordToggleFamily"
+ConfirmedStudioButtonFamily.displayName = "ConfirmedStudioButtonFamily"
+ConfirmedStudioCounterFamily.displayName = "ConfirmedStudioCounterFamily"
+ConfirmedStudioDoubleSplitSliderFamily.displayName = "ConfirmedStudioDoubleSplitSliderFamily"
+ConfirmedStudioDoubleSplitTextInputFamily.displayName = "ConfirmedStudioDoubleSplitTextInputFamily"
+ConfirmedStudioDoubleSplitWordCounterFamily.displayName = "ConfirmedStudioDoubleSplitWordCounterFamily"
+ConfirmedStudioDropdownFamily.displayName = "ConfirmedStudioDropdownFamily"
+ConfirmedStudioLeftWordCounterFamily.displayName = "ConfirmedStudioLeftWordCounterFamily"
+ConfirmedStudioLeftWordSliderFamily.displayName = "ConfirmedStudioLeftWordSliderFamily"
+ConfirmedStudioNumericStepperFamily.displayName = "ConfirmedStudioNumericStepperFamily"
+ConfirmedStudioSideCounterFamily.displayName = "ConfirmedStudioSideCounterFamily"
+ConfirmedStudioSideTextCounterFamily.displayName = "ConfirmedStudioSideTextCounterFamily"
+ConfirmedStudioSideTextCounterIconFamily.displayName = "ConfirmedStudioSideTextCounterIconFamily"
+ConfirmedStudioSplitButtonFamily.displayName = "ConfirmedStudioSplitButtonFamily"
+ConfirmedStudioSplitLeftTextInputFamily.displayName = "ConfirmedStudioSplitLeftTextInputFamily"
+ConfirmedStudioSplitRightTextInputFamily.displayName = "ConfirmedStudioSplitRightTextInputFamily"
+ConfirmedStudioSplitTextInputFamily.displayName = "ConfirmedStudioSplitTextInputFamily"
+ConfirmedStudioValueToggleFamily.displayName = "ConfirmedStudioValueToggleFamily"
