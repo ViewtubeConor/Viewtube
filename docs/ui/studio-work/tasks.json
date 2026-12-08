@@ -385,10 +385,12 @@
     {
       "id": "STUDIO-34",
       "title": "Mouse-hover design variant of the accordion nav: section opens on icon hover; text/icon turns black when selected; small smooth pop/size-growth on hover and click",
-      "status": "in-progress",
+      "status": "done",
       "lane": "code",
       "source": "notebook 2026-12-08",
-      "commits": [],
+      "commits": [
+        "a86b84f"
+      ],
       "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
       "notes": "Variant of StudioSplitAccordion (variant=hover + openOnHover); no new primitive."
     },
