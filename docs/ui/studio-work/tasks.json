@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "statuses": [
     "open",
     "in-progress",
@@ -371,6 +371,46 @@
       ],
       "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
       "notes": "Follow-up to STUDIO-15/24. Measured per-frame in the real catalog: no overshoot; settled bottom = stroke + 1px overlap."
+    },
+    {
+      "id": "STUDIO-33",
+      "title": "Sliding-accordion top navigation primitive: logo fixed left, account dropdown + 'green lines' icon button (opens large vertical nav) fixed right, connected ~2:1 nav map underneath showing all buttons and highlighting the selected one",
+      "status": "open",
+      "lane": "code",
+      "source": "notebook 2026-12-08",
+      "commits": [],
+      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
+      "notes": "Studio UI + Confirmed Primitive Library."
+    },
+    {
+      "id": "STUDIO-34",
+      "title": "Mouse-hover design variant of the accordion nav: section opens on icon hover; text/icon turns black when selected; small smooth pop/size-growth on hover and click",
+      "status": "open",
+      "lane": "code",
+      "source": "notebook 2026-12-08",
+      "commits": [],
+      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
+      "notes": "Variant of STUDIO-33."
+    },
+    {
+      "id": "STUDIO-35",
+      "title": "Four size classes (mobile, tablet, screen, big-screen) with defaults, settings and options to change; mobile has no scroll bar",
+      "status": "open",
+      "lane": "code",
+      "source": "notebook 2026-12-08",
+      "commits": [],
+      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
+      "notes": "Table in the notebook is partly ambiguous; confirm column meanings before building."
+    },
+    {
+      "id": "STUDIO-36",
+      "title": "Wire the new nav into the production top bar (AdaptiveNavigationShell) after the primitive is verified",
+      "status": "open",
+      "lane": "code",
+      "source": "notebook 2026-12-08",
+      "commits": [],
+      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
+      "notes": "Blocked on STUDIO-33/34/35 and the user's go-ahead."
     }
   ]
 }
