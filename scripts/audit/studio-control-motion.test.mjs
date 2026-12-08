@@ -35,7 +35,7 @@ test("flat-shell policy does not suppress inner field motion or inline strokes",
 test("floating labels and field feedback have transitions", () => {
   assert.ok(css.includes(".vt-studio-floating-field > .vt-studio-floating-field-label"))
   assert.ok(css.includes(".vt-studio-floating-field > :is(input, textarea)"))
-  assert.match(css, /top\s+180ms/)
+  assert.match(css, /top\s+var\(--vt-studio-floating-label-rise-duration/)
   assert.match(css, /border-color\s+180ms/)
 })
 

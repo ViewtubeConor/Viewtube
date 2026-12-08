@@ -5105,15 +5105,15 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
    controls. Reduced-motion is handled by the shared block below this section. */
 .vt-studio-floating-field > .vt-studio-floating-field-label {
   transition:
-    top 220ms cubic-bezier(.2, .8, .2, 1),
-    left 220ms cubic-bezier(.2, .8, .2, 1),
-    transform 220ms cubic-bezier(.2, .8, .2, 1),
-    font-size 220ms cubic-bezier(.2, .8, .2, 1),
-    padding 220ms cubic-bezier(.2, .8, .2, 1),
-    border-radius 220ms cubic-bezier(.2, .8, .2, 1),
+    top var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    left var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    transform var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    font-size var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    padding var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    border-radius var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
     background-color 180ms ease,
     color 180ms ease,
-    -webkit-text-stroke-width 220ms ease,
+    -webkit-text-stroke-width var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
     -webkit-text-stroke-color 180ms ease;
   will-change: top, transform, font-size;
 }
@@ -6736,8 +6736,15 @@ button.vt-studio-resource-split-button.is-active {
   transform: translate(-2px, -2px);
   box-shadow: 5px 5px 0 #000;
 }
-button.vt-studio-resource-split-button.is-active[data-vt-studio-button="true"] [data-vt-studio-split-label] {
-  box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px) #000;
+/* Selected: single outline (no inner frame). The rail flips to black and the icon takes the pair colour. */
+html body button.vt-studio-resource-split-button.is-active[data-vt-studio-button="true"] [data-vt-studio-split-rail] {
+  /* Beats the global `html body button[data-vt-studio-button] [data-vt-studio-split-rail] !important` fill. */
+  background: #000 !important;
+  color: var(--vt-resource-pair-secondary, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)));
+}
+html body button.vt-studio-resource-split-button.is-active[data-vt-studio-button="true"] [data-vt-studio-split-rail] :is(svg, svg *) {
+  color: inherit;
+  stroke: currentColor;
 }
 .vt-studio-resource-split-button .vt-resource-complete-tag { flex: 0 0 auto; }
 
@@ -7041,38 +7048,48 @@ div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="
 }
 
 /* =============================================================================
-   Floating-label box — 2026-12-05
-   - Risen label is 150% of the previous size (18px type, 0.75px stroke, 1.5x padding).
-   - The box sits flush on the field: its bottom edge is the bottom of the black
-     outline stroke / top of the primary inline stroke, so the box and the inline
-     stroke connect. Stroke width follows the field tier (3 / 2 / 1px).
-   - Bottom corners are square; only the top corners are rounded.
-   - Letter-spacing is 0 for resting and risen labels.
-   - Rise motion: one longer, softer easing; transform carries the travel.
+   Floating-label box — single authority (2026-12-05, consolidated 2026-12-06)
+   - Risen label is 150% of the original size (18px type, 0.75px stroke).
+   - The box is an integer 26px tall (18px line + 4px padding top/bottom) and is
+     positioned with an explicit `top`, never a height-dependent translateY, so the
+     rise and the reverse cannot overshoot while font-size shrinks/grows.
+   - Its bottom edge sits flush on the field stroke and overlaps 1px into the
+     primary inline stroke (same colour) so no sub-pixel black seam can show.
+   - Bottom corners square, top corners rounded; letter-spacing 0.
+   - One timing for every layer (motion.css and the 5100 block read the same tokens).
    ============================================================================= */
+:root {
+  --vt-studio-floating-label-rise-duration: 420ms;
+  --vt-studio-floating-label-rise-ease: cubic-bezier(.45, 0, .2, 1);
+  --vt-studio-floating-label-risen-height: 26px;
+  --vt-studio-floating-label-seam-overlap: 1px;
+}
 .vt-studio-floating-field { --vt-floating-label-stroke: 3px; }
 .vt-studio-floating-field[data-size="compact"] { --vt-floating-label-stroke: 2px; }
+.vt-studio-floating-field[data-size="mini"] { --vt-floating-label-stroke: 1.5px; }
 .vt-studio-floating-field[data-size="micro"] { --vt-floating-label-stroke: 1px; }
 
 html body .vt-studio-floating-field > .vt-studio-floating-field-label {
   letter-spacing: 0 !important;
   transition:
-    top 380ms cubic-bezier(.33, 1, .68, 1),
-    left 380ms cubic-bezier(.33, 1, .68, 1),
-    transform 380ms cubic-bezier(.33, 1, .68, 1),
-    font-size 380ms cubic-bezier(.33, 1, .68, 1),
-    padding 380ms cubic-bezier(.33, 1, .68, 1),
-    border-radius 380ms cubic-bezier(.33, 1, .68, 1),
+    top var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    left var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    transform var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    font-size var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    padding var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    border-radius var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
+    -webkit-text-stroke-width var(--vt-studio-floating-label-rise-duration) var(--vt-studio-floating-label-rise-ease),
     background-color 240ms ease,
     color 240ms ease,
-    -webkit-text-stroke-width 380ms cubic-bezier(.33, 1, .68, 1),
     outline-color 240ms ease;
   will-change: top, transform, font-size;
 }
 html body .vt-studio-floating-field > :is(input, textarea):is(:focus, :focus-visible, :not(:placeholder-shown)) + .vt-studio-floating-field-label {
-  top: var(--vt-floating-label-stroke) !important;
+  top: calc(var(--vt-floating-label-stroke) + var(--vt-studio-floating-label-seam-overlap) - var(--vt-studio-floating-label-risen-height)) !important;
   left: 10px;
-  padding: 3.375px 6.75px;
+  box-sizing: border-box;
+  padding: 4px 7px;
+  line-height: 18px !important;
   border-radius: 4.5px 4.5px 0 0 !important;
-  transform: translateY(-100%) !important;
+  transform: none !important;
 }

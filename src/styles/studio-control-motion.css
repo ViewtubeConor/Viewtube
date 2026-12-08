@@ -26,16 +26,17 @@
 }
 
 .vt-studio-floating-field > .vt-studio-floating-field-label {
+  /* Timing is owned by the floating-label authority block in studio-control-system.css. */
   transition:
-    top 180ms ease-out,
-    left 180ms ease-out,
-    padding 180ms ease-out,
-    border-radius 180ms ease-out,
-    background-color 180ms ease-out,
-    color 180ms ease-out,
-    font-size 180ms ease-out,
-    transform 180ms ease-out,
-    outline-color 180ms ease-out;
+    top var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    left var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    padding var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    border-radius var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    font-size var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    transform var(--vt-studio-floating-label-rise-duration, 420ms) var(--vt-studio-floating-label-rise-ease, cubic-bezier(.45, 0, .2, 1)),
+    background-color 240ms ease-out,
+    color 240ms ease-out,
+    outline-color 240ms ease-out;
 }
 
 .vt-studio-floating-field > :is(input, textarea) {
