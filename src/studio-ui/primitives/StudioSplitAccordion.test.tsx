@@ -106,4 +106,25 @@ describe("StudioSplitAccordion", () => {
     expect(source).toContain("fromScrollLeft + (targetScrollLeft - fromScrollLeft) * progress");
     expect(source).not.toContain("const focusIndex = progress < .5 ? previous : next");
   });
+
+  it("hover variant opens on mouse hover; click variants do not", () => {
+    const hover = renderToStaticMarkup(<StudioSplitAccordion items={items} variant="hover" />);
+    expect(hover).toContain('data-variant="hover"');
+    expect(hover).toContain('data-open-on="hover"');
+    const click = renderToStaticMarkup(<StudioSplitAccordion items={items} />);
+    expect(click).toContain('data-open-on="click"');
+    const optedIn = renderToStaticMarkup(<StudioSplitAccordion items={items} variant="black" openOnHover />);
+    expect(optedIn).toContain('data-open-on="hover"');
+    const optedOut = renderToStaticMarkup(<StudioSplitAccordion items={items} variant="hover" openOnHover={false} />);
+    expect(optedOut).toContain('data-open-on="click"');
+  });
+
+  it("hover variant styles: black when selected, pop animation, reduced-motion safe", () => {
+    const css = readFileSync(resolve(__dirname, "../../styles/studio-split-accordion.css"), "utf8");
+    expect(css).toContain('[data-variant="hover"] .vt-studio-split-accordion__item[data-active="true"] .vt-studio-split-accordion__trigger { background: var(--vt-sa-s); color: #000; }');
+    expect(css).toContain("@keyframes vt-sa-pop");
+    expect(css).toContain("@keyframes vt-sa-text-pop");
+    const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
+    expect(reduced).toContain("animation: none !important");
+  });
 });

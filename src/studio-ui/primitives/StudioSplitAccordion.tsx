@@ -16,7 +16,9 @@ export type StudioSplitAccordionVariant =
   | "glow"
   | "soft"
   | "blackInset"
-  | "tinted";
+  | "tinted"
+  /** Mouse-hover navigation: opens a section when its icon is hovered; selected icon and text turn black; icons and text pop on hover/click. */
+  | "hover";
 
 /** Colour of the borders, dividers, gaps and the rail itself. */
 export type StudioSplitAccordionBorderTone = "black" | "white" | "transparent";
@@ -47,6 +49,10 @@ export interface StudioSplitAccordionProps extends Omit<React.HTMLAttributes<HTM
   accessibleLabel?: string;
   /** Duration of each icon's trip in milliseconds. Defaults to 1000ms. */
   motionDurationMs?: number;
+  /** Open a section when its icon is hovered with a mouse. Defaults to true for variant "hover", otherwise false. Touch and keyboard still select on tap/arrow. */
+  openOnHover?: boolean;
+  /** Pointer must rest on an icon this long before it opens (avoids thrash while sweeping across the rail). Defaults to 70ms. */
+  hoverIntentMs?: number;
 }
 
 const itemKey = (item: StudioSplitAccordionItem, index: number) => item.id ?? `${item.accessibleLabel}::${index}`;
@@ -164,7 +170,7 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
     {
       items, sizeVariant = "standard", layout = "left", variant = "saturated", borderTone = "black",
       activeIndex, defaultActiveIndex, onActiveIndexChange, disabled = false,
-      accessibleLabel = "Split accordion", motionDurationMs = 1000, className, onKeyDown, ...props
+      accessibleLabel = "Split accordion", motionDurationMs = 1000, openOnHover, hoverIntentMs = 70, className, onKeyDown, ...props
     },
     forwardedRef,
   ) => {
@@ -182,6 +188,8 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
     const labelSetRef = React.useRef<Set<number>>(new Set());
     const [uncontrolledIndex, setUncontrolledIndex] = React.useState(() => initialIndex(items, defaultActiveIndex));
     const [reducedMotion, setReducedMotion] = React.useState(false);
+    const hoverTimerRef = React.useRef<number | null>(null);
+    const hoverEnabled = openOnHover ?? variant === "hover";
 
     const controlled = activeIndex !== undefined;
     const openIndex = controlled
@@ -335,7 +343,19 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
 
     React.useEffect(() => () => {
       if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
     }, []);
+
+    const cancelHover = () => {
+      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    };
+    const scheduleHoverOpen = (index: number, event: React.PointerEvent) => {
+      // Mouse only: touch has no hover and pens hover unreliably; they keep tap-to-open.
+      if (!hoverEnabled || event.pointerType !== "mouse" || index === openRef.current) return;
+      cancelHover();
+      hoverTimerRef.current = window.setTimeout(() => { hoverTimerRef.current = null; setOpen(index); }, Math.max(0, hoverIntentMs));
+    };
 
     const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
       onKeyDown?.(event);
@@ -368,6 +388,7 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
         data-layout={layout}
         data-variant={variant}
         data-border={borderTone}
+        data-open-on={hoverEnabled ? "hover" : "click"}
         data-active-index={openIndex}
         data-section-count={items.length}
         onKeyDown={handleKeyDown}
@@ -398,7 +419,9 @@ export const StudioSplitAccordion = React.forwardRef<HTMLDivElement, StudioSplit
                     aria-label={item.accessibleLabel}
                     disabled={disabled || item.disabled}
                     tabIndex={selected ? 0 : -1}
-                    onClick={() => setOpen(index)}
+                    onClick={() => { cancelHover(); setOpen(index); }}
+                    onPointerEnter={(event) => scheduleHoverOpen(index, event)}
+                    onPointerLeave={cancelHover}
                   >
                     <span className="vt-studio-split-accordion__face" aria-hidden="true">{item.icon}</span>
                   </button>

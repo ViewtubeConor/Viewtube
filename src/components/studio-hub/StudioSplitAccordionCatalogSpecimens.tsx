@@ -171,6 +171,41 @@ function NavigationSpecimenRow({
   )
 }
 
+function HoverNavigationSpecimenRow({
+  title,
+  size,
+}: {
+  title: string
+  size: "supreme" | "standard" | "compact" | "mini" | "micro"
+}) {
+  const [activeIndex, setActiveIndex] = React.useState(0)
+  const items = React.useMemo(() => makeViewTubeNavigationItems(), [])
+  return (
+    <div
+      className="vt-confirmed-accordion-specimen"
+      data-vt-confirmed-specimen="viewtube-navigation-split-accordion-hover"
+      data-size={size}
+      data-count={items.length}
+      style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 4, marginBlock: 8, width: "100%", minWidth: 0 }}
+    >
+      <small style={{ display: "block", fontWeight: 1000, fontSize: 11, textTransform: "uppercase" }}>{title}</small>
+      <p style={{ margin: 0, fontSize: 10, fontWeight: 700, lineHeight: 1.4, color: "#444" }}>
+        Mouse-hover variant: hover an icon to open its section (touch and keyboard still select). Selected icon and text turn
+        black on the pair fill; icons and text pop on hover, press and selection.
+      </p>
+      <StudioSplitAccordion
+        sizeVariant={size}
+        variant="hover"
+        borderTone="black"
+        items={items}
+        activeIndex={activeIndex}
+        onActiveIndexChange={setActiveIndex}
+        accessibleLabel={title}
+      />
+    </div>
+  )
+}
+
 export const StudioSplitAccordionCatalogSpecimens: React.FC = () => (
   <div
     data-vt-confirmed-primitive="StudioSplitAccordion"
@@ -180,6 +215,8 @@ export const StudioSplitAccordionCatalogSpecimens: React.FC = () => (
   >
     <NavigationSpecimenRow title="ViewTube navigation · 10 pages · Standard" size="standard" />
     <NavigationSpecimenRow title="ViewTube navigation · 10 pages · Compact" size="compact" />
+    <HoverNavigationSpecimenRow title="ViewTube navigation · Mouse hover · Standard" size="standard" />
+    <HoverNavigationSpecimenRow title="ViewTube navigation · Mouse hover · Compact" size="compact" />
 
     <SpecimenRow title="60px Supreme · 5 sections" count={5} size="supreme" />
     <SpecimenRow title="44px Standard · 3 sections" count={3} size="standard" />

@@ -380,17 +380,17 @@
       "source": "notebook 2026-12-08",
       "commits": [],
       "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
-      "notes": "Studio UI + Confirmed Primitive Library."
+      "notes": "Extends StudioSplitAccordion; nav map + fixed logo/account/menu composition. Not started."
     },
     {
       "id": "STUDIO-34",
       "title": "Mouse-hover design variant of the accordion nav: section opens on icon hover; text/icon turns black when selected; small smooth pop/size-growth on hover and click",
-      "status": "open",
+      "status": "in-progress",
       "lane": "code",
       "source": "notebook 2026-12-08",
       "commits": [],
       "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
-      "notes": "Variant of STUDIO-33."
+      "notes": "Variant of StudioSplitAccordion (variant=hover + openOnHover); no new primitive."
     },
     {
       "id": "STUDIO-35",

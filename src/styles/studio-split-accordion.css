@@ -190,6 +190,37 @@
   box-shadow: 0 0 calc(var(--vt-sa-height) * .32) calc(var(--vt-sa-stroke) * .4) var(--vt-sa-s);
 }
 
+/* Mouse hover: black rail with coloured icons and text. The selected icon fills with the secondary colour and the
+ * selected icon and text turn black on the pair fill. Opens on icon hover (see openOnHover). */
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__trigger { background: #000; color: var(--vt-sa-s); }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__item[data-active="true"] .vt-studio-split-accordion__trigger { background: var(--vt-sa-s); color: #000; }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__panel {
+  background: #000; color: var(--vt-sa-p); box-shadow: inset 0 0 0 var(--vt-sa-stroke) var(--vt-sa-p);
+}
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__item[data-active="true"] .vt-studio-split-accordion__panel {
+  background: var(--vt-sa-p); color: #000; box-shadow: none;
+}
+
+/* Small smooth pop / size growth for icons and text on hover, press and selection. */
+.vt-studio-split-accordion[data-variant="hover"] {
+  --vt-sa-pop-ease: cubic-bezier(.2, .9, .3, 1.35);
+  --vt-sa-pop-ms: 220ms;
+}
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__face,
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__content-inner {
+  transition: transform var(--vt-sa-pop-ms) var(--vt-sa-pop-ease), color 160ms ease-out;
+  transform-origin: center;
+}
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__trigger:not(:disabled):hover .vt-studio-split-accordion__face { transform: scale(1.16); }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__trigger:not(:disabled):active .vt-studio-split-accordion__face { transform: scale(.92); transition-duration: 90ms; }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__item[data-active="true"] .vt-studio-split-accordion__face { animation: vt-sa-pop 340ms var(--vt-sa-pop-ease); }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__item[data-active="true"] .vt-studio-split-accordion__content-inner { animation: vt-sa-text-pop 380ms var(--vt-sa-pop-ease) 120ms backwards; }
+.vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__content-inner:hover { transform: scale(1.04); }
+@keyframes vt-sa-pop { 0% { transform: scale(1); } 45% { transform: scale(1.24); } 100% { transform: scale(1); } }
+@keyframes vt-sa-text-pop { 0% { transform: scale(.94); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   .vt-studio-split-accordion__track { will-change: auto; }
+  .vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__face,
+  .vt-studio-split-accordion[data-variant="hover"] .vt-studio-split-accordion__content-inner { transition: none; animation: none !important; transform: none !important; }
 }
