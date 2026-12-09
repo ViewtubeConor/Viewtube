@@ -99,7 +99,5 @@ test("canonical StudioSlider is represented in all three layouts and all five si
   assert.match(catalog, /<StudioSlider layout="left"/);
   assert.match(catalog, /<StudioSlider layout="right"/);
   assert.match(catalog, /<StudioSlider layout={layout}/);
-  for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
-    assert.match(catalog, new RegExp(`size={size}`));
-  }
+  assert.match(catalog, /size={size}/);\n  assert.match(catalog, /\["supreme", "standard", "compact", "mini", "micro"\]/);
 });
