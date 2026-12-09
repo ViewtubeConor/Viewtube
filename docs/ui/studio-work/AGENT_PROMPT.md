@@ -19,6 +19,13 @@ You are working on ViewTube Studio Controls. Read and obey `docs/domains/STUDIO_
 - Specimens and catalog rows import the real production primitive; the catalog is never a second implementation.
 - When a task shifts a global default or exception, update the exception index in the same change.
 
+## User-confirmed visual contract
+
+- Use the VT12 palette and semantic pair variables for widget/control text, strokes, borders, and focus outlines. No black widget text/strokes/borders.
+- Resting inputs use a very light active-pair tint, more saturated colored border, and colored caret. Focused inputs use white fill, bright palette-colored outline, soft outer glow, and colored caret.
+- Mobile widget/control rows fill available width and preserve established title typography; fix geometry rather than shrinking titles.
+- If source or an older reference conflicts, record the discrepancy and follow the current explicit user contract; do not silently copy the older black styling.
+
 ## Done means verified
 - Run the focused tests plus the relevant audit scripts; compare failures to baseline (`git worktree add /tmp/base <ref>`); never claim a pass you did not observe.
 - User-visible work: render it, take **before and after screenshots, open them, and describe what you actually saw** in the receipt. A screenshot that was not analyzed does not count. Check desktop and phone width, the selected/hover/focus/disabled states, and every size tier the family supports.

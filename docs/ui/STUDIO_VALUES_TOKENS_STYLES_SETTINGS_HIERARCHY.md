@@ -1,10 +1,12 @@
+> **User-confirmed visual override — 2026-12-09:** For widget surfaces and Studio Controls, use the VT12 semantic palette for text/glyphs, borders, strokes, and focus outlines. **No black widget text, strokes, or borders.** Resting inputs use a very light tint of the active pair with a more saturated colored border and colored caret. Focused inputs use white fill, a bright palette-colored outline, soft outer glow, and colored caret. This supersedes any later historical line in this document that specifies black widget text/strokes/borders or 50%/50% field fill. Black fills may remain only where the family contract explicitly uses them as a fill, never as text/stroke/border. Existing source that still implements black is a migration gap, not approval.
+
 # Studio UI — Values, Tokens, Styles & Settings Hierarchy
 
 **Status:** Normative architecture and reconciliation contract  
 **Scope:** ViewTube Studio UI, including Studio Controls, Studio Hub/Component Library, Brain surfaces that consume Studio primitives, and their shared styling layers.  
 **Integration branch:** resolve from current repository metadata for each task; do not hard-code a branch.  
 **Last reviewed:** 2026-10-30  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`
 
 This document defines **where decisions belong, which source wins, how exceptions are registered, and how changes are verified**. It does not claim that every existing implementation already conforms. Existing drift is a defect to reconcile, not an alternative source of truth.
@@ -197,8 +199,8 @@ The following discrepancies were visible when comparing the target branch's `src
 | Mini type/icon size | 17.5px | Token source and generated CSS declare 17.5px; system selector consumes generated variables | Source aligned; runtime verification outstanding |
 | Micro stroke/radius | 1px / 2px explicit Micro geometry | Tokens, generated CSS, and system selector align; duplicate tier declarations removed from core/recovery | Source aligned; runtime verification outstanding |
 | Micro focus outline | 0.975px (65% of the 1.5px Mini-system stroke), offset 0 | Token and generated CSS values are consumed by the system selector | Source aligned; runtime verification outstanding |
-| Focused text fields | Black outer border and black text/glyph stroke; primary inset remains; secondary outline | Verify all field selectors and textarea variants; any primary outer/focus stroke is a regression |
-| TextBox | Black text and glyph stroke; primary inset; secondary outline | Verify no inherited generic primary glyph rule overrides the TextBox contract |
+| Focused text fields | Colored VT12 border and palette text/glyph; primary inset remains; white fill; bright secondary outline + soft glow | Verify all field selectors and textarea variants; any primary outer/focus stroke is a regression |
+| TextBox | Palette-colored text/glyph; colored border; primary inset; white focused fill; bright secondary outline + soft glow | Verify no inherited generic primary glyph rule overrides the TextBox contract |
 | Catalog authority | Real production exports; catalog CSS only arranges specimens | Audit every specimen for direct production imports and prevent lookalike implementations |
 | Recovery overrides | Temporary, scoped, documented | Check whether a recovery stylesheet exists and is loaded last; do not assume a path merely because it is named in an earlier plan |
 
@@ -294,8 +296,8 @@ A catalog row is evidence of registration and wiring, not by itself evidence of 
 - `src/studio-ui/tokens.ts` defines Mini as 20px / 1.5px stroke / 3px radius / 17.5px type and icon. Generated CSS now reflects 17.5px; core/recovery no longer redeclare the tier.
 - Micro is 12px / 1px stroke / 2px radius / 10px type and icon, with a 0.65px outline and global `-0.02em` letter-spacing.
 - Micro uses the global `-0.02em` letter-spacing token; no Micro-specific exception is registered.
-- The restored split text-input family does not import `studio-split-text-input.css`; that badge-based stylesheet is deleted. `StudioSplitShell` owns the black perimeter and square rails, while `StudioTextInput` owns the single primary inset. Shared geometry and field states remain in `studio-control-fields.css`.
-- Editable fields use primary text/stroke and a primary inset at rest; focused fields switch text/stroke to black while retaining the primary inset and using a secondary outline at 65% of border width. TextBox remains black text/stroke with primary inset and secondary outline. The border, inset, and outline are independent layers.
+- The restored split text-input family does not import `studio-split-text-input.css`; that badge-based stylesheet is deleted. `StudioSplitShell` owns the colored VT12 perimeter and square rails, while `StudioTextInput` owns the single primary inset. Shared geometry and field states remain in `studio-control-fields.css`.
+- Editable fields use primary text/stroke and a primary inset at rest; focused fields retain palette-colored text/stroke and use white fill with a bright secondary outline and soft outer glow while retaining the primary inset. TextBox follows the same palette-driven contract. The border, inset, and outline are independent layers.
 
 ### Verification boundary
 
@@ -307,7 +309,7 @@ Source inspection and source/test updates covered the three target documents, to
 - **Split text centering:** split-left, split-right, and double-split badges center label text against the complete outer shell. Rail count and rail placement do not shift the center axis. Editable split text input remains left-aligned and is explicitly excluded from badge centering.
 - **Counter anatomy:** StudioCounter uses a 2×(h−2s) number-value region plus two (h−2s)-square rails, then adds the 2s outer border. StudioSideCounter uses the same 2×(h−2s) value region plus one square rail and the outer border. Their action rails remain 1:1 squares. This is a family geometry exception, not a second global size ladder. The ratio is sourced from STUDIO_COUNTER_NUMBER_TOKENS.valueAreaAspectRatio and emitted to CSS.
 - **Bar toggles:** empty segments are a 50%-white / 50%-primary blend; filled segments are black. Bars match the selected tier's text height, retain a 2.5:1 height-to-width ratio, and use a slight radius. STUDIO_BAR_TOGGLE_TOKENS is the family authority for height/text ratio, height/width ratio, radius, empty fill mix, and full fill color.
-- **Double-side toggles:** both sides reuse the shared side-toggle arrow controls and metrics. The central divider is a structural black seam only; the outer shell alone owns the secondary focus outline.
+- **Double-side toggles:** both sides reuse the shared side-toggle arrow controls and metrics. The central divider is a structural palette-colored seam only; the outer shell alone owns the secondary focus outline.
 - **Inter-modules:** full width by default, zero horizontal container inset, square split sections, and no inherited external 4px gap at their edges.
 - **Focus transition:** text fill and glyph stroke change together and use the same duration/easing. The secondary outline fades on blur; no abrupt reset.
 - **Confirmed Library:** top representatives are one-column/full-width, use actual production exports, and include a specimen for every primitive in the representative inventory. Family modules group related primitives; Counter and Side Counter are separate modules.
@@ -318,7 +320,7 @@ The permanent source regression suite is `scripts/audit/studio-controls-system-a
 
 1. Five-tier token/generated-CSS parity and actual component consumption.
 2. Default/focus field colors, matching glyph stroke, persistent primary inset, caret, secondary outline, and synchronized transitions.
-3. TextBox black text/glyph with primary inset and secondary outline.
+3. TextBox palette-colored text/glyph with primary inset and secondary outline.
 4. Outer-edge split badge centering, square rails, flush seams, and split-input editability.
 5. Counter 2:1 number areas and 1:1 rails; synchronized arrow-button metrics; outer-only double-side focus outline.
 6. Bar-toggle empty/full colors, 2.5:1 ratio, tier-matched height, radius, tooltip visibility.

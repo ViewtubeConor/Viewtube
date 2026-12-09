@@ -2,7 +2,7 @@
 
 **Status:** Canonical requirements reference; implementation and rendered verification must be checked against the source files below.  
 **Reviewed:** 2026-11-13  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Repository:** `ViewtubeConor/viewtube`  
 **Integration branch:** resolve from current repository metadata for each task; do not hard-code a branch.  
 **Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
@@ -10,6 +10,8 @@
 **Rendered reference:** `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` and `src/components/studio-hub/studio-hub-primitive-catalogs.css`
 
 > This document is the normative reference for Studio primitives. Historical notes and old audit snapshots elsewhere in this file are superseded by this section. When implementation differs, treat it as drift to fix—not as a new default—unless an exception is explicitly registered below and represented in the Confirmed Primitive Library.
+
+> **User-confirmed visual override — 2026-12-09:** For widget surfaces and Studio Controls, use the VT12 semantic palette for text/glyphs, borders, strokes, and focus outlines. **No black widget text, strokes, or borders.** Resting inputs use a very light tint of the active pair with a more saturated colored border and colored caret. Focused inputs use white fill, a bright palette-colored outline, soft outer glow, and colored caret. This supersedes any later historical line in this document that specifies black widget text/strokes/borders or 50%/50% field fill. Black fills may remain only where the family contract explicitly uses them as a fill, never as text/stroke/border. Existing source that still implements black is a migration gap, not approval.
 
 ## Confirmed catalog ownership and certification
 
@@ -114,7 +116,7 @@ A fixed ratio belongs to the actual control face, indicator, rail, or segment. I
 
 - **Dropdown chevrons:** one token-owned size/stroke source shared by the simple single-select, split-left dropdown, and Legend Multi dropdown. Standard glyph 28px / stroke 2.5; compact glyph 18px / stroke 1.65. The trailing chevron always occupies the right rail.
 - **Simple dropdown:** value pane plus trailing chevron only; it must not render a split rail.
-- **Split-left dropdown:** canonical split-shell outer border; fixed leading rail uses secondary fill and a centered black icon; the value pane flexes; a separate trailing rail contains the chevron. Do not put the chevron in the icon rail or add duplicate adjacent borders.
+- **Split-left dropdown:** canonical split-shell outer border; fixed leading rail uses secondary fill and a centered palette-colored icon; the value pane flexes; a separate trailing rail contains the chevron. Do not put the chevron in the icon rail or add duplicate adjacent borders.
 - **Side counter action divider:** horizontal separator is a centered overlay at the 50% boundary, with thickness equal to the selected counter stroke token. It does not consume either action row's height.
 - **Counter / slider numeral state:** at rest, number fill and glyph stroke share the 50% white mix of the number-area background. On focus, press, or hold, number fill and stroke are both black. Right-counter value-area background remains unchanged while active.
 - These are shared contracts, not family-specific size exceptions. Tokens own dimensions and state colors, generated CSS variables mirror the token module, CSS owns the rendering, and the production primitive owns semantic markup.
@@ -143,16 +145,16 @@ These are content-driven components, not fixed-width row controls. Their intrins
 ### Single-line input (default)
 
 - Typography ownership: the native input value/placeholder remains 38px standard / 24px compact. Floating-label presentation keeps the native input text unchanged; the shared raised label is 18px for every field type and size.
-- Floating-label shared metrics (identical for `StudioTextInput` and `StudioTextArea` at the same size tier): resting label typography follows the primitive: input 38px / 24px and textarea 18px / 14px, with matching primitive color and text-stroke; all raised labels share one 18px rule; the raised label sits 48% above the outer black border (prior 40% × the 1.2 offset ratio). Text inputs and text areas must read the same `floatingLabelHeight` / `floatingLabelOffsetRatio` tokens — no separate hard-coded values per field type.
+- Floating-label shared metrics (identical for `StudioTextInput` and `StudioTextArea` at the same size tier): resting label typography follows the primitive: input 38px / 24px and textarea 18px / 14px, with matching palette color and text-stroke; all raised labels share one 18px rule; the raised label sits 48% above the outer colored border (prior 40% × the 1.2 offset ratio). Text inputs and text areas must read the same `floatingLabelHeight` / `floatingLabelOffsetRatio` tokens — no separate hard-coded values per field type.
 - Alignment: left; vertically centered.
 - Standard/compact type: 38px / 24px, weight 1000, uppercase, `-0.02em` tracking, default line-height (`1`).
 - Geometry: 44px / 28px high, 3px / 2px border, 6px / 4px radius.
-- Resting fill: 50% white / 50% primary blend.
+- Resting fill: very light tint of the active VT12 primary/pair color.
 - Resting value, placeholder, and caret: primary color.
-- Outer border: black, size-tier stroke.
+- Outer border: colored VT12 semantic-pair stroke at the size-tier width.
 - Resting inline text stroke: primary color, matching the resting text color and selected size-tier width.
-- Focus fill: 85% white / 15% primary blend.
-- Focus text and inline text stroke: black (`#000000`), matching one another.
+- Focus fill: white.
+- Focus text and inline text stroke: palette-driven foreground matching the active VT12 semantic pair; never black.
 - Focus caret: primary color (`--pair-a`), not black.
 - Focus outline: secondary color at 100% opacity, width 65% of the selected border (1.95px standard / 1.3px compact / 0.975px Mini and 0.65px Micro), outline offset 0.
 - Focus must not shift layout. Do not add a gap between the field and its focus outline.
@@ -168,7 +170,7 @@ These are content-driven components, not fixed-width row controls. Their intrins
 - Geometry still follows the selected size tier: standard 44px family / 3px border / 6px radius; compact 28px family / 2px border / 4px radius. The 92px minimum surface may make the textarea taller than the nominal one-line control height.
 The multiline exception is sourced from `STUDIO_CONTROL_SIZE_BASE.multiline` in `src/studio-ui/tokens.ts` and emitted by `scripts/emit-studio-control-vars.mjs` into `src/styles/studio-control-vars.generated.css`. Do not use the single-line input font-size or text-stroke tokens for textarea glyphs.
 
-- Rest/focus fill and color contract matches the text input: 50% white / 50% primary blend at rest, 85% white / 15% primary blend on focus, primary text at rest, black text on focus, secondary 100%-opacity outline at 65% of the selected border width, offset 0.
+- Rest/focus fill and color contract matches the text input: very light active-pair tint at rest, white fill on focus, palette-colored text/caret, bright secondary-pair outline with soft outer glow and zero offset.
 - Floating/fixed label variants are presentation variants of the same textarea primitive, not separate typography or border systems. Resting floating labels match the native field primitive and size tier; every raised label is 18px, regardless of input/textarea type or standard/compact size.
 - No internal gap: textarea shells and any split anatomy inside them are flush; the 4px spacing unit is reserved for external gaps between whole controls.
 
@@ -268,7 +270,7 @@ Visual verification is still required in the running app for supreme/standard/co
 
 ## Brain status indicator variant family
 
-`StudioBrainStatusIndicator` uses rectangular 44/28/12px tiers with 6/4/2px corner radii. Its LED has a 1px black lens outline at 65% diameter with 60%-opacity white overlay, saturated state glow/ripples, and reduced-motion fallback. Dark variant uses white text; tinted variant uses black text. See the Studio Controls primitive and component-library source of truth.
+`StudioBrainStatusIndicator` uses rectangular 44/28/12px tiers with 6/4/2px corner radii. Its LED has a 1px palette-colored lens outline at 65% diameter with 60%-opacity white overlay, saturated state glow/ripples, and reduced-motion fallback. Dark variant uses white text; tinted variant uses palette-colored text. See the Studio Controls primitive and component-library source of truth.
 
 
 ## Confirmed Primitive Library grid contract — 2026-10-20
@@ -293,8 +295,8 @@ The Confirmed Primitive Library uses a **single 4px gap unit** for all catalog-l
 | Mini type/icon | 20px height; 1.5px / 3px geometry; 17.5px type/icon | Token and generated CSS align; duplicate tier declarations removed from core/recovery | Source aligned; runtime verification outstanding |
 | Micro | 12px; 1px stroke / 2px radius; 10px type/icon; 0.65px outline; `-0.02em` letter-spacing | Tokens, generated CSS, and system selector align | Source aligned; runtime verification outstanding |
 | Micro letter spacing | Shared `-0.02em` | TypeScript token matches the global contract | Source aligned; runtime verification outstanding |
-| Editable field inset | Primary inset persists at rest and focus; focus changes text/glyph to black | Shared field rules own editable text/stroke/color/caret; legacy split text-input families are quarantined and are not active. `StudioSideTextCounterIcon` is the supported editable single-icon split pattern | Source aligned; computed-style/browser verification outstanding |
-| TextBox | Primary text/glyph + 50% white/primary fill at rest; black text/glyph + 85% white/15% primary fill and secondary zero-offset outline when focusable; primary inset always | Field layer owns black outer border and primary inset; system layer owns primary resting glyphs; focus state switches glyphs to black | Source aligned; browser verification outstanding |
+| Editable field inset | Primary colored inset persists at rest and focus; text/glyph remains palette-driven | Shared field rules own editable text/stroke/color/caret; legacy split text-input families are quarantined and are not active. `StudioSideTextCounterIcon` is the supported editable single-icon split pattern | Source aligned; computed-style/browser verification outstanding |
+| TextBox | Palette-colored text/glyph + very light pair tint at rest; white fill, palette text/glyph, bright secondary outline + soft glow when focusable; primary inset always | Field layer owns colored outer border and primary inset; focus remains palette-driven | Source aligned; browser verification outstanding |
 | Catalog provenance | Real production exports; catalog CSS owns arrangement only | Confirmed catalog imports production primitives, including dedicated `StudioSplitAccordion`; split text-input families are quarantined | Source registration confirmed; visual certification outstanding |
 
 ### Required follow-up
@@ -327,15 +329,15 @@ The Confirmed Primitive Library uses a **single 4px gap unit** for all catalog-l
 
 ## Simplification ownership rule — 2026-10-27
 
-The token source in `src/studio-ui/tokens.ts` is authoritative. The emitter must derive tier values from that source; generated CSS is never hand-edited. Shared tier aliases and global shell defaults must have one CSS owner, while field appearance, split anatomy, and accordion motion remain in their family sheets. Do not remove recovery/parity styles until their required selectors have been migrated and covered by ownership tests. Preserve Mini's 17.5px type/icons and Micro's explicit 1px stroke / 2px radius / 0.65px outline. Global letter-spacing remains `-0.02em`; field defaults retain the black outer border, primary inset stroke, primary caret, and black focused text/glyph stroke with secondary zero-offset outline.
+The token source in `src/studio-ui/tokens.ts` is authoritative. The emitter must derive tier values from that source; generated CSS is never hand-edited. Shared tier aliases and global shell defaults must have one CSS owner, while field appearance, split anatomy, and accordion motion remain in their family sheets. Do not remove recovery/parity styles until their required selectors have been migrated and covered by ownership tests. Preserve Mini's 17.5px type/icons and Micro's explicit 1px stroke / 2px radius / 0.65px outline. Global letter-spacing remains `-0.02em`; field defaults use a colored VT12 outer border, primary inset stroke, palette caret, white focused fill, and bright secondary outline with soft outer glow.
 
 ## Studio counter, split-selection, and bar-toggle refinements — 2026-10-29
 
 - **StudioCounter controls:** the standard double-split counter uses the same left/right chevron glyphs as StudioBarToggle. Hold-repeat, min/max bounds, keyboard activation, and the existing split-shell rails remain unchanged.
-- **Word-counter defaults:** `StudioLeftWordCounter` retains its registered primary value-pane treatment and shared 50%-white / 50%-primary resting numeral token (`--vt-studio-number-rest-color`). `StudioDoubleSplitWordCounter` uses its solid primary value-pane fill and primary numeral color/stroke at rest; remove catalog/recovery overrides that introduce an unintended 50%-primary blend. Interaction focus switches its numeral fill/stroke to black. The opt-in color-cycle variant remains an explicit exception.
+- **Word-counter defaults:** `StudioLeftWordCounter` retains its registered primary value-pane treatment and shared 50%-white / 50%-primary resting numeral token (`--vt-studio-number-rest-color`). `StudioDoubleSplitWordCounter` uses its solid primary value-pane fill and primary numeral color/stroke at rest; remove catalog/recovery overrides that introduce an unintended 50%-primary blend. Interaction focus switches its numeral fill/stroke to the registered palette foreground. The opt-in color-cycle variant remains an explicit exception.
 - **All counter widths:** `StudioCounter` and `StudioSideCounter` retain a 2:1 width-to-height number-value area as a registered family geometry exception; their action rails remain square to the selected size tier. Other counter/word-counter families retain their own documented production geometry and must not receive an accidental fixed-width override.
 - **Selectable split buttons:** the label/text pane and rail exchange semantic pair fills on selection. Resting label = primary and rail = secondary; selected label = secondary and rail = primary. This applies consistently to split-left, split-right, and double-split buttons without changing their shared geometry or dividers.
-- **StudioBarToggle:** the bar track occupies only the flexible center cell between the square rails and paints above the rails without being clipped. Its focus outline uses the shared zero-offset secondary outline at 65% of the control stroke. The rightmost filled bar carries a compact, no-stroke secondary-fill / black-text percentage tooltip only while the control is focused; the displayed value is rounded to the nearest whole percent.
+- **StudioBarToggle:** the bar track occupies only the flexible center cell between the square rails and paints above the rails without being clipped. Its focus outline uses the shared zero-offset secondary outline at 65% of the control stroke. The rightmost filled bar carries a compact, no-stroke secondary-fill / palette-text percentage tooltip only while the control is focused; the displayed value is rounded to the nearest whole percent.
 
 These are production primitive/family rules, not catalog overrides. The bar track overflow exception is scoped to the bar-toggle shell so the floating percentage label can remain visible; the flexible center track is still constrained between the fixed rails.
 
@@ -344,9 +346,9 @@ These are production primitive/family rules, not catalog overrides. The bar trac
 All canonical Studio single-select dropdown variants (standard, simple, and split-left) inherit one open-menu contract from `STUDIO_DROPDOWN_MENU_TOKENS` in `src/studio-ui/tokens.ts`. The generated CSS variables are emitted by `scripts/emit-studio-control-vars.mjs`; `src/styles/studio-control-system.css` is the sole rendering owner.
 
 - The menu is detached from its trigger by an 8px gap. The trigger retains its full corner radius while open.
-- The menu uses a 4px inset, a full control-stroke black border, all four corners at the control radius, and the primary control fill.
+- The menu uses a 4px inset, a full control-stroke colored palette border, all four corners at the control radius, and the primary control fill.
 - Every option row uses the same stroke width and corner radius as the control, with the matching control-height typography and a 3px inter-row gap.
-- Unselected rows are white. Selected rows are secondary fill with black text. Hover/focus does not replace the selected/unselected palette contract. Menu and selected-row colors resolve through the active primary/secondary Toolbox pair; do not embed fallback pair hex values.
+- Unselected rows are white. Selected rows are secondary fill with palette-colored text. Hover/focus does not replace the selected/unselected palette contract. Menu and selected-row colors resolve through the active primary/secondary Toolbox pair; do not embed fallback pair hex values.
 - Trigger labels are centered independently of the trailing chevron. Split-left labels center within the full text pane, and the trailing chevron has a token-owned 6px horizontal inset.
 - Every option row follows the active control tier exactly: Supreme 60px, Standard 44px, Compact 28px, Mini 20px, Micro 12px. Row typography, stroke, and radius come from that same tier; no Standard-sized fallback or Compact-only hardcoded row rules are permitted.
 - Split-left option rows use a full-width two-cell grid: a leading square icon rail sized to the row's inner height (control height minus its two outer strokes), then a centered, clipped label. The icon rail starts flush at the option's inner left edge and shares the row's full inner height.
@@ -360,7 +362,7 @@ All canonical Studio single-select dropdown variants (standard, simple, and spli
 - Global ownership order: global component defaults → five global size tiers → family defaults → registered primitive exceptions → generated variables and production consumers. Do not create a parallel token source or duplicate family override layer.
 - Five tiers: Supreme 60px / 3px / 6px / 52px; Standard 44px / 3px / 6px / 38px; Compact 28px / 2px / 4px / 24px; Mini 20px / 1.5px / 3px / 17.5px; Micro 12px / 1px / 2px / 10px. The sequence and values live in `STUDIO_CONTROL_SIZE_BASE`.
 - Text alignment for split-left, split-right, and double-split badges is measured against the full outer shell. The internal rail count must not move the label's center axis. Legacy split text-input variants are quarantined; the active `StudioSideTextCounterIcon` uses centered editable text.
-- Editable field glyph stroke always matches glyph fill: primary at rest, black on focus. The primary inline inset remains present in both states. TextBox follows the same rest/focus field contract: primary text/glyph with a 50% white / 50% primary fill at rest; black text/glyph with an 85% white / 15% primary fill and secondary zero-offset outline when focusable.
+- Editable field glyph stroke always matches glyph fill: primary at rest, black on focus. The primary inline inset remains present in both states. TextBox follows the same rest/focus field contract: primary text/glyph with a 50% white / 50% primary fill at rest; palette-colored text/glyph with an 85% white / 15% primary fill and secondary zero-offset outline when focusable.
 - Focused text fill and glyph stroke share the same transition duration/easing. Focus outline fade-out must animate instead of disappearing abruptly.
 - Inter-modules default to full width and flush edges; split rails are square to their tier, with no inherited 4px container inset.
 - Counter and side-counter number areas use 2:1 width-to-height geometry; split action rails remain 1:1 squares. The double-split Counter shell derives total width from four inner-height units (two square rails plus a 2h value area) plus the outer border strokes; Side Counter derives width from three inner-height units (one rail plus the 2h value area) plus the outer border strokes. This is a named family geometry exception, not a generic content-width exception. Side Counter is a separate Confirmed Library family module, not nested in Counter. The ratio and rail counts are named by STUDIO_COUNTER_NUMBER_TOKENS.valueAreaAspectRatio, doubleSplitRailCount, and sideRailCount, and emitted as --vt-studio-counter-value-area-aspect-ratio / --vt-studio-counter-double-rail-count / --vt-studio-counter-side-rail-count.
