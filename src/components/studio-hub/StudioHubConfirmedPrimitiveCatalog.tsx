@@ -27,6 +27,7 @@ import {
   StudioCounter,
   StudioDoubleSplitSlider,
   StudioSlider,
+  StudioSlider,
   StudioSideCounter,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
@@ -401,9 +402,12 @@ const Family: React.FC<{ title: string; children: React.ReactNode; provenance: R
  */
 /** A visible, top-of-library composition grid using real production primitives. */
 const ConfirmedPrimitiveGridOverview: React.FC = () => {
-  const [counterValue, setCounterValue] = React.useState(24)
-  const [sideCounterValue, setSideCounterValue] = React.useState(36)
-  const [sliderValue, setSliderValue] = React.useState(58)
+  const [counterLeftValue, setCounterLeftValue] = React.useState(24)
+  const [counterRightValue, setCounterRightValue] = React.useState(36)
+  const [counterDoubleValue, setCounterDoubleValue] = React.useState(42)
+  const [sliderLeftValue, setSliderLeftValue] = React.useState(34)
+  const [sliderRightValue, setSliderRightValue] = React.useState(46)
+  const [sliderDoubleValue, setSliderDoubleValue] = React.useState(58)
   const [buttonPressed, setButtonPressed] = React.useState(false)
   const [splitButtonPressed, setSplitButtonPressed] = React.useState(false)
   const [arrowValue, setArrowValue] = React.useState("ONE")
@@ -412,7 +416,7 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
     <section className="vt-confirmed-primitive-grid-overview" data-vt-confirmed-primitive-grid="true" aria-labelledby="vt-confirmed-primitive-grid-title">
       <h2 id="vt-confirmed-primitive-grid-title">Primitive Grid · Live Production Components</h2>
       <p>Top-level quick reference: real production primitives across action, split, field, choice, counter, slider, and toggle designs. The complete standard representative inventory and detailed family variants follow below.</p>
-      <StudioComponentGrid cols={1} rows={9} size="standard" aria-label="Confirmed Studio primitive grid">
+      <StudioComponentGrid cols={1} rows={12} size="standard" aria-label="Confirmed Studio primitive grid">
         <StudioComponentGridCell col={1} row={1}>
           <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioButton">
             <span>BUTTON</span>
@@ -444,24 +448,42 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
           </div>
         </StudioComponentGridCell>
         <StudioComponentGridCell col={1} row={6}>
-          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter">
-            <span>COUNTER</span>
-            <StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Grid specimen counter" />
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="left">
+            <span>COUNTER · SPLIT LEFT</span>
+            <StudioCounter layout="left" size="standard" value={counterLeftValue} onValueChange={setCounterLeftValue} min={0} max={100} ariaLabel="Grid specimen split-left counter" />
           </div>
         </StudioComponentGridCell>
         <StudioComponentGridCell col={1} row={7}>
-          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSideCounter">
-            <span>SIDE COUNTER</span>
-            <StudioSideCounter value={sideCounterValue} onValueChange={setSideCounterValue} size="standard" min={0} max={100} ariaLabel="Grid specimen side counter" />
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="right">
+            <span>COUNTER · SPLIT RIGHT</span>
+            <StudioCounter layout="right" size="standard" value={counterRightValue} onValueChange={setCounterRightValue} min={0} max={100} ariaLabel="Grid specimen split-right counter" />
           </div>
         </StudioComponentGridCell>
         <StudioComponentGridCell col={1} row={8}>
-          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioDoubleSplitSlider">
-            <span>DOUBLE SPLIT SLIDER</span>
-            <StudioDoubleSplitSlider size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Grid specimen double split slider" />
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="double">
+            <span>COUNTER · DOUBLE SPLIT</span>
+            <StudioCounter layout="double" size="standard" value={counterDoubleValue} onValueChange={setCounterDoubleValue} min={0} max={100} ariaLabel="Grid specimen double-split counter" />
           </div>
         </StudioComponentGridCell>
         <StudioComponentGridCell col={1} row={9}>
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSlider" data-vt-slider-layout="left">
+            <span>SLIDER · SPLIT LEFT</span>
+            <StudioSlider layout="left" size="standard" value={sliderLeftValue} onValueChange={setSliderLeftValue} min={0} max={100} ariaLabel="Grid specimen split-left slider" />
+          </div>
+        </StudioComponentGridCell>
+        <StudioComponentGridCell col={1} row={10}>
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSlider" data-vt-slider-layout="right">
+            <span>SLIDER · SPLIT RIGHT</span>
+            <StudioSlider layout="right" size="standard" value={sliderRightValue} onValueChange={setSliderRightValue} min={0} max={100} ariaLabel="Grid specimen split-right slider" />
+          </div>
+        </StudioComponentGridCell>
+        <StudioComponentGridCell col={1} row={11}>
+          <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSlider" data-vt-slider-layout="double">
+            <span>SLIDER · DOUBLE SPLIT</span>
+            <StudioSlider layout="double" size="standard" value={sliderDoubleValue} onValueChange={setSliderDoubleValue} min={0} max={100} ariaLabel="Grid specimen double-split slider" />
+          </div>
+        </StudioComponentGridCell>
+        <StudioComponentGridCell col={1} row={12}>
           <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioArrowToggle">
             <span>ARROW TOGGLE</span>
             <StudioArrowToggle size="standard" value={arrowValue} options={options} onValueChange={setArrowValue} ariaLabel="Grid specimen arrow toggle" />
@@ -714,13 +736,13 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
       <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left">
         <strong>STUDIO COUNTERS · SPLIT LEFT</strong>
         <div className="vt-confirmed-counter-size-rows">
-          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioLeftCounter value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-left counter"} /></div>)}
+          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioCounter layout="left" value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-left counter"} /></div>)}
         </div>
       </div>
       <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right">
         <strong>STUDIO COUNTERS · SPLIT RIGHT</strong>
         <div className="vt-confirmed-counter-size-rows">
-          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioSideCounter value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-right counter"} /></div>)}
+          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioCounter layout="right" value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-right counter"} /></div>)}
         </div>
       </div>
     </Family>
@@ -729,47 +751,34 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
 
 
 const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
-  const [supremeA, setSupremeA] = React.useState(62)
-  const [standardA, setStandardA] = React.useState(62)
-  const [standardC, setStandardC] = React.useState(62)
-  const [miniA, setMiniA] = React.useState(38)
-  const [compactA, setCompactA] = React.useState(38)
-  const [microA, setMicroA] = React.useState(7)
-  const [leftLayoutValue, setLeftLayoutValue] = React.useState(62)
-  const [rightLayoutValue, setRightLayoutValue] = React.useState(62)
+  const [values, setValues] = React.useState({
+    left: [62, 62, 38, 38, 7],
+    right: [62, 62, 38, 38, 7],
+    double: [62, 62, 38, 38, 7],
+  })
+  const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
+  const labels = ["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"]
+  const update = (layout: "left" | "right" | "double", index: number, next: number) => {
+    setValues(current => ({ ...current, [layout]: current[layout].map((value, item) => item === index ? next : value) }))
+  }
   return (
     <Family
-      title="Studio Slider · Split Left / Split Right / Double Split · Five Sizes"
+      title="StudioSlider · Split Left / Split Right / Double Split · Five Sizes"
       nonDefaultSettings={[
-        "Uses an L1 range track inside the double-split shell; the numeric readout is bound to the same slider value.",
-        "Handle is white with a rounded corner radius and black structural stroke; the track has no black bar or inset stroke.",
-        "Both split rails use secondary; the center track stays primary, and the active progress fill is a 50% white/secondary blend.",
-        "The counter-controlled specimen shares its value with the slider.",
+        "One canonical StudioSlider exposes Split Left, Split Right, and Double Split through its layout prop.",
+        "The left and right layouts place the paired up/down counter rail on the corresponding side; double split retains the counter rail and live numeric readout.",
+        "All three layouts share the L1 range track, rectangular v2 handle, bounded range behavior, hold-repeat stepping, and five canonical size tiers.",
       ]}
-      provenance={<Provenance primitive="StudioSlider (layout: left | right | double) · StudioDoubleSplitSlider (compatibility alias) tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="60px / 44px / 28px / 20px / 12px · square double-split rails · rectangular v2 handle · 0–100 range." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      provenance={<Provenance primitive="StudioSlider (layout: left | right | double) · StudioDoubleSplitSlider (compatibility alias)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded range input." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioDoubleSplitSlider">
-        <div className="vt-confirmed-counter-size-rows">
-          <div className="vt-confirmed-counter-size-row"><small>60px SUPREME</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={supremeA} onValueChange={setSupremeA} size="supreme" ariaLabel="Supreme slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>44px STANDARD</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={standardA} onValueChange={setStandardA} size="standard" ariaLabel="Standard slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={compactA} onValueChange={setCompactA} size="compact" ariaLabel="Compact slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>COUNTER-CONTROLLED · UP / DOWN</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={standardC} onValueChange={setStandardC} size="standard" leftControls="counter" ariaLabel="Counter-controlled slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={miniA} onValueChange={setMiniA} size="mini" ariaLabel="Mini slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-slider-pair"><StudioSlider layout="double" value={microA} onValueChange={setMicroA} size="micro" ariaLabel="Micro slider" data-vt-library-component="StudioSlider" /></div></div>
+      {(["left", "right", "double"] as const).map(layout => (
+        <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioSlider" data-vt-slider-layout={layout} key={layout}>
+          <strong>STUDIO SLIDER · {layout === "left" ? "SPLIT LEFT" : layout === "right" ? "SPLIT RIGHT" : "DOUBLE SPLIT"}</strong>
+          <div className="vt-confirmed-counter-size-rows">
+            {sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{labels[index]}</small><div className="vt-confirmed-slider-pair"><StudioSlider layout={layout} value={values[layout][index]} onValueChange={next => update(layout, index, next)} size={size} min={0} max={100} ariaLabel={size + " " + layout + " slider"} /></div></div>)}
+          </div>
         </div>
-      </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-left">
-        <strong>STUDIO SLIDER · SPLIT LEFT</strong>
-        <StudioSlider layout="left" value={leftLayoutValue} onValueChange={setLeftLayoutValue} size="standard" ariaLabel="Split-left slider specimen" data-vt-library-component="StudioSlider" />
-      </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-right">
-        <strong>STUDIO SLIDER · SPLIT RIGHT</strong>
-        <StudioSlider layout="right" value={rightLayoutValue} onValueChange={setRightLayoutValue} size="standard" ariaLabel="Split-right slider specimen" data-vt-library-component="StudioSlider" />
-      </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="double-split">
-        <strong>STUDIO SLIDER · DOUBLE SPLIT</strong>
-        <StudioSlider layout="double" value={standardA} onValueChange={setStandardA} size="standard" ariaLabel="Double-split slider specimen" data-vt-library-component="StudioSlider" />
-      </div>
+      ))}
     </Family>
   )
 }
