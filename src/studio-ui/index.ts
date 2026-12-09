@@ -192,7 +192,7 @@ export { ConfirmedFamilyModule, ConfirmedPrimitiveModule, ConfirmedDefaultsModul
 export type { ConfirmedModuleProps } from "../components/studio-hub/ConfirmedCatalogModules"
 
 
-export { StudioInterModule } from "./primitives/StudioInterModule"
+export { StudioInterModule, StudioTwoLineInterModule } from "./primitives/StudioInterModule"
 export { StudioResponseMetaRow } from "./primitives/StudioResponseMetaRow"
 export type { StudioResponseMetaRowProps, StudioResponseMetaRowSize } from "./primitives/StudioResponseMetaRow"
 export type { StudioInterModuleProps, StudioInterModuleSize } from "./primitives/StudioInterModule"

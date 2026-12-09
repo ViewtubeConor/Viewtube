@@ -235,7 +235,9 @@ type CatalogPreviewGeometry = {
   portraitStack?: boolean
 }
 
-const CATALOG_PREVIEW_GEOMETRY: Partial<Record<StudioHubMigratedFamily, CatalogPreviewGeometry>> = {
+// Keys are the migrated families plus Toolbox-owned labels that are previewed here
+// from capture scripts without joining STUDIO_HUB_MIGRATED_FAMILIES (for example "LED Dot").
+const CATALOG_PREVIEW_GEOMETRY: { [family: string]: CatalogPreviewGeometry } = {
   "Studio Dropdown Family": { mode: "compound", inlineUnits: 6.5, portraitStack: true },
   "Studio Counter Family": { mode: "compound", inlineUnits: 5.8, portraitStack: true },
   "Studio Slider Family": { mode: "compound", inlineUnits: 5.8, portraitStack: true },
