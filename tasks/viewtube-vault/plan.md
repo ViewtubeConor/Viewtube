@@ -1,5 +1,176 @@
 # ViewTube Creator Vault — Revised Implementation Plan
 
+**Production Date:** 2026-12-09  
+**Last Edited:** 2026-12-09  
+**Class:** ACTIVE_PLAN  
+**Status:** ACTIVE — current controlling plan for Vault simplification and library/import consolidation  
+**Domain authority:** `docs/domains/VAULT.md`  
+**Technical authority:** `docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md`  
+**Task collection:** `tasks/viewtube-vault/todo.md` (historical lane ledger; new task identities/status changes remain subject to Task Authority)  
+**Plan family:** `PLAN-FAMILY-ASSET-VAULT`
+
+## 2026-12-09 — Current controlling execution plan
+
+### Why this update exists
+
+The Vault has accumulated overlapping panels, controls, filters and proposed features. The current objective is to simplify the creator-facing product around one useful asset library and one coherent import/organization flow. The supplied Vault wireframes, 60 improvement ideas, November 29 source analysis and earlier Vault plans are consolidated here.
+
+This section is the **current execution order**. Earlier Lane A–G and Workbench continuation material below is retained as provenance and technical planning history. Do not resume an older phase solely because it remains in this file or has unchecked items in the historical task ledger. Reconcile every candidate against current code, current Task Index state and this plan before implementation.
+
+### Product outcome
+
+A creator can import files, have their types detected automatically, assign tags and groups to all or selected staged files, and then find and manage those assets from one compact library. Search, sort, groups, tags and filters have one clear owner. The library shows truthful results and useful media-first cards on desktop and mobile.
+
+### Decisions for this execution
+
+1. **One library toolbar owns discovery.** Search, sort, Groups, Tags and filter access live together. Duplicate tag/group filter affordances are removed after the replacement controls are verified.
+2. **Groups reuse manual collections.** Keep existing IDs, membership and Brand Kit role. Groups use union semantics; Ungrouped is available; clear means SHOW ALL. Projects and Smart Collections remain distinct.
+3. **Tags are multi-select and case-insensitive.** Tags default to ANY matching; ALL is explicit. Migrate legacy single-tag state without losing saved workspaces.
+4. **Import is one flow.** Remove file-type selection and infer type from MIME → extension → magic bytes. Use one staged review experience with Apply to all and Apply to N selected for tags/groups.
+5. **No hidden import defaults.** The imported tag is visible/removable. Per-row edits remain independent; defaults apply when staging a new row.
+6. **No silent truncation.** Group filtering occurs before pagination/limits; the UI shows truthful totals and does not imply a truncated result set is complete.
+7. **Preserve canonical ownership.** Extend existing adapters, manual collections, workspace state, operation ledger and shared controls. Do not add a parallel asset store, group database, project system or UI primitive family.
+8. **Keep the UI focused.** Library first, media-first cards, contextual Inspector and selection actions, compact idle Task Center, progressive disclosure for advanced operations.
+9. **Keep implementation status honest.** The November 29 audit was static and branch/commit-specific. Recheck every finding on the exact target branch before treating it as current.
+
+### Phase 0 — Exact-head reconciliation and baseline
+
+- [ ] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests.
+- [ ] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size.
+- [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. Preserve historical IDs and completed evidence; do not bulk-close or recreate tasks.
+- [ ] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices.
+- [ ] Capture baseline focused tests, typecheck, changed-file lint, build and desktop/mobile behavior. Record existing failures separately.
+
+**Exit gate:** a source-backed current-state matrix distinguishes VERIFIED, PARTIAL, MISSING, BLOCKED and UNKNOWN. Every proposed change has an exact owner and no-loss migration path.
+
+### Phase 1 — Data and service foundations
+
+- [ ] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
+- [ ] Extend search inputs with selected-group allow-list and Ungrouped semantics; apply membership filters before result limits/pagination.
+- [ ] Normalize tag identity case-insensitively while retaining a canonical display label.
+- [ ] Compute group/tag counts from live assets and remove stale memberships when an asset is deleted.
+- [ ] Add batch collection membership writes and a batch asset-import write path so multi-file imports do not rewrite the full store once per file.
+- [ ] Add MIME → extension → magic-byte type detection and a table-driven test suite for generic/empty MIME and common file types.
+- [ ] Add backward-compatible workspace-state migration from selectedTag to selectedTags[] and persist selectedGroupIds, selectedTags and tagMatch.
+- [ ] Stabilize tag hotkey order using pinned tags first, then alphabetical; do not derive hotkeys from a shifting alphabetical array alone.
+
+**Acceptance:** service tests prove group union (including assets beyond the former first 100), Ungrouped, ANY/ALL tags, case normalization, migration, stale-group handling, type detection and one-write batch behavior. Existing asset IDs and collection memberships remain intact.
+
+### Checkpoint 1 — Foundation
+
+- [ ] Focused Vault service tests pass.
+- [ ] Existing saved workspaces and collections load without error.
+- [ ] No new duplicate persistence owner or unverified processor has been introduced.
+- [ ] Typecheck/build results are compared with the recorded baseline.
+
+### Phase 2 — Unified Library toolbar and filters
+
+- [ ] Place Search (with clear action), Sort, Groups, Tags and Filter access in one compact Library toolbar.
+- [ ] Sort by Title, Date, Type, Size, Last edited and Tag(s); define the date field explicitly and handle missing metadata deterministically.
+- [ ] Add Groups multi-select legend with live counts, Ungrouped, ALL GROUPS placeholder and SHOW ALL clear behavior.
+- [ ] Add Tags multi-select legend with live counts, Untagged, ALL TAGS placeholder, and ANY/ALL switch.
+- [ ] Add removable active-filter chips and one Clear all action.
+- [ ] Show Showing N of M when filters are active; add filter-aware zero-result states.
+- [ ] Persist the selected filters and match mode.
+- [ ] Remove duplicate tag-filter controls from secondary panels once parity is verified.
+- [ ] Reuse the existing StudioLegendMultiDropdown. Add searchable behavior to the shared primitive only if tag/group scale and measured usability justify the cross-system change; do not create a Vault-only dropdown.
+- [ ] Ensure mobile menus use the established sheet/panel pattern and do not overflow at narrow widths.
+
+**Acceptance:** selecting groups A and B shows their union without truncation; SHOW ALL restores the full library; tag ANY/ALL changes matching as expected; filters survive reload; removed groups are migrated away; Brand/brand resolve to one option; desktop and phone layouts remain usable.
+
+### Phase 3 — Simplified Import & Tags
+
+- [ ] Remove the per-file Type dropdown and show detected type as a read-only badge.
+- [ ] Remove the TAGS/IMPORT mode split and DIRECT/STAGED mode selector when the unified flow is ready.
+- [ ] Add single and batch file intake with staging rows and per-file status.
+- [ ] Add Apply to all controls for tags and groups.
+- [ ] Add row selection and Apply to N selected controls for tags and groups.
+- [ ] Keep per-row tag/group editing and make the imported default tag visible and removable.
+- [ ] Apply import defaults at staging time; changing defaults later must not rewrite existing staged rows.
+- [ ] Add group multi-select and optional canonical Project assignment during import.
+- [ ] Replace the two-mode choice with Skip review when no duplicates, preserving safe duplicate-preflight behavior.
+- [ ] Add actionable preflight failures, retry, per-file progress and batch summary.
+- [ ] Preserve exact-duplicate resolution to the existing canonical asset.
+- [ ] Verify Zone Tag behavior against the new tag controls rather than preserving duplicate tag-management UI.
+
+**Acceptance:** mixed file types are detected without a type selector; tags/groups apply to all or exactly the selected staged rows; removing the imported chip removes it from applicable staged rows; duplicate/failed items remain understandable and recoverable; no accidental project-name-only relationship is created.
+
+### Checkpoint 2 — Core creator workflow
+
+- [ ] A creator can import one file and a mixed batch.
+- [ ] A creator can apply one or several tags to one or many staged assets.
+- [ ] A creator can assign one or several groups to one or many staged assets.
+- [ ] A creator can find those assets using search, sort, group and tag filters.
+- [ ] A creator can clear all filters and recover the complete library.
+- [ ] Duplicate, failure and retry behavior is visible and tested.
+
+### Phase 4 — Cards, inspection and selection actions
+
+- [ ] Align cards to the media-first layout: title left, compact type/state icon right, appropriate preview and neutral landscape placeholder fallback.
+- [ ] Keep card metadata concise; move notes and deep metadata into the contextual Inspector.
+- [ ] Show compact tag/group membership without overwhelming the preview.
+- [ ] Keep one contextual selection action bar for single/multi-asset actions.
+- [ ] Preserve Quick Look, Compare, Inspector and existing supported workbench capabilities without duplicating their controls.
+- [ ] Verify selection, scroll, view mode and workspace preferences through navigation and orientation changes.
+- [ ] Make empty, loading, unsupported, permission-denied and failure states explicit.
+
+**Acceptance:** the first viewport is library-first; cards communicate asset type and state; Inspector and selection actions have one owner; no unnecessary panel stacks or clipped controls on desktop, mobile portrait or landscape.
+
+### Phase 5 — Storage, operations and handoff integrity
+
+- [ ] Reconcile the actual storage adapter and durability boundary. Clearly distinguish localStorage/browser cache from durable server storage.
+- [ ] Surface quota/storage warnings only when the adapter can provide truthful measurements.
+- [ ] Record import and group changes through the existing operation ledger where supported.
+- [ ] Verify asset identity, versions, duplicate resolution, deletion cleanup and lineage after bulk operations.
+- [ ] Verify explicit handoffs to Projects/ContentBuild, Asset Engine, Editor and other tools using their existing contracts.
+- [ ] Ensure external destinations are labeled as handoffs and cannot be confused with Vault-native operations.
+- [ ] Keep unsupported processors and unavailable services visibly blocked; do not simulate success.
+
+**Acceptance:** no lost asset/group membership, no duplicate identity, no stale counts, no silent partial failures, and no competing project/asset/operation stores.
+
+### Phase 6 — Certification and close-out
+
+- [ ] Replace brittle source-text tests with behavior tests for moved service logic where touched.
+- [ ] Run focused Vault service/view tests, relevant integration tests, TypeScript check, changed-file lint and production build.
+- [ ] Exercise import, mixed types, duplicate, failed preflight, retry, group filtering, tag ANY/ALL, migration and batch actions in the running app.
+- [ ] Capture and review desktop, mobile portrait and mobile landscape states. Screenshots support but do not replace behavior verification.
+- [ ] Update `docs/domains/VAULT.md`, `docs/Vault.md`, the technical master where needed, the Vault action capability map, shared Studio control inventory and canonical task records.
+- [ ] Record exact branch/head, commands, test outcomes, screenshots, runtime findings and unresolved blockers in the appropriate receipt/handoff.
+
+**Final exit gate:** core workflows pass acceptance; no new unexplained failures versus baseline; all implementation claims have source/test/runtime evidence; the exact target commit is read back and reverified; no duplicate system or task authority has been created.
+
+### Scope control and deferred work
+
+The existing broader Workbench plan includes Project Builder donor upgrades, editor transforms and matching-tool donor harvests. Those are not part of the first Vault simplification release. Keep them only where already implemented and verified or where a separate existing owner/plan explicitly requires them. Revisit them after the core library/import workflow is stable and after a gap audit proves a creator-facing need.
+
+Do not automatically create sixty implementation tasks from the sixty ideas. Ideas remain candidates; implement only the subset that improves the core workflow and is accepted through the existing task/convergence process.
+
+### Key risks
+
+| Risk | Mitigation |
+|---|---|
+| The large CreatorVaultOS view is shared across branches | Small vertical slices, exact-head reconciliation and no broad rewrite |
+| Existing workspaces contain legacy filter state | Backward-compatible migration with fixtures and regression tests |
+| Collections contain stale IDs | Derive counts from live assets and clean memberships on deletion |
+| Search caps hide matching assets | Filter before pagination and report truthful totals |
+| LocalStorage writes become expensive or hit quota | Batch writes; expose limits honestly; do not claim server durability |
+| Shared Studio controls changes affect other pages | Extend the canonical primitive only when justified; update shared inventory/tests |
+| Historical task ledger differs from Task Authority | Preserve lineage and reconcile before task lifecycle mutation |
+
+### Open decisions
+
+- Whether the visible word “Groups” should replace “Collections” throughout all Vault UI or only in the library controls. Default for this plan: use “Groups” for manual creator collections in the new library controls, preserve internal IDs and historical names, and migrate other labels only after a complete reference audit.
+- Whether the former 100-result cap is replaced by pagination or windowed rendering. Required outcome: no silent truncation; choose the smallest change compatible with the existing library.
+- Whether searchable dropdown support is needed immediately. Default: do not modify the shared primitive until measured group/tag scale demonstrates the need.
+
+---
+
+## Preserved prior plan and execution history
+
+The material below is retained to preserve prior decisions, donor findings, task references and implementation history. It is subordinate to the current controlling plan above. Reconcile each old item against current source and Task Authority before resuming it.
+
+# ViewTube Creator Vault — Revised Implementation Plan
+
 ## Reset reason
 
 The uploaded donor ZIP proved the earlier plan captured the large systems but missed several interaction/workflow details and cross-tool donor opportunities. This plan replaces the previous single-owner merge assumption.
