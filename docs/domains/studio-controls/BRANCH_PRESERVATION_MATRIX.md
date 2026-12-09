@@ -1,7 +1,7 @@
 # Studio Controls Branch Preservation Matrix — Initial Inventory
 
 **Production Date:** 2026-12-09  
-**Last Edited:** 2026-12-09  
+**Last Edited:** 2026-12-09 (lineage cross-check against Beta source and current recovery base)  
 **Class:** AUDIT / SOURCE INVENTORY  
 **Status:** PARTIAL — 12 high-signal candidates sampled from a 563-name discovery pool; full branch/PR provenance and patch review remain open  
 **Owner:** Studio Controls  
@@ -134,3 +134,14 @@ A source comparison against recovery-base commit `00570fcb5689ba9323de5d8ee8055f
 - The 53-commit recovery donor overlaps current base's split-input, token, CSS and catalog architecture. Treat it as historical source for tests/lineage; require file-by-file evidence before any selective port.
 
 This is source-level equivalence inspection, not a runtime or visual certification pass.
+
+
+## Additional lineage deduplication — 2026-12-09
+
+A targeted comparison identified `studio/confirmed-value-toggle-five-tier-modules-2026-11-15` as a mixed integration-line ancestor of the Beta readiness source, not an independent Studio-only donor:
+
+- Against recovery base `00570fcb5689ba9323de5d8ee8055fbb1753e170`: 114 commits ahead / 807 behind, 48 changed-path records.
+- Compared with Beta source head `9447dcec06900940f2721c18f13c8c810868440d`: the Studio-named branch is an ancestor; the Beta source is exactly 7 commits ahead / 0 behind it.
+- Those 7 additional commits change only `docs/programs/INTEGRATED_APPLICATION.md`, `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`, and `docs/registry.json`.
+
+**Disposition:** treat the 114-commit history as shared lineage already inventoried in the Beta feature matrix. Do not count it as a second independent set of Studio features, and do not route its Account/Billing or Brain work into Studio Controls merely because the branch name begins with `studio/`. Studio-owned UI patches remain Studio candidates; Account/Billing and Brain features retain their existing owners. This is a provenance/deduplication finding, not authorization to merge or port code.
