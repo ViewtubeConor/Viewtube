@@ -102,8 +102,8 @@ describe("confirmed composite primitive catalog", () => {
       "Bar Toggle · Five Sizes",
       "Word Toggle · Five Sizes × Four Skins",
       "Vertical Word Toggle · Five Sizes × Four Variants",
-      "StudioCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro",
+      "Studio Counters · Split Left / Split Right / Double Split · Five Sizes",
+      "Studio Slider · Split Left / Split Right / Double Split · Five Sizes",
     ]) {
       expect(source).toContain(`title="${title}"`)
     }
@@ -714,7 +714,7 @@ describe("confirmed primitive family taxonomy", () => {
     expect(classifyConfirmedCatalogItem(specimen("Dropdown Menu Rows · Standard"))).toBe("Dropdowns")
     expect(classifyConfirmedCatalogItem(specimen("Dropdown Family · Standard / Split-Left / Multi-Select"))).toBe("Dropdowns")
     expect(classifyConfirmedCatalogItem(specimen("StudioCounter · Standard"))).toBe("Controls")
-    expect(classifyConfirmedCatalogItem(specimen("StudioDoubleSplitSlider · Standard"))).toBe("Controls")
+    expect(classifyConfirmedCatalogItem(specimen("Studio Slider · Standard"))).toBe("Controls")
     expect(classifyConfirmedCatalogItem(specimen("Arrow / Side / Double Side / Bar Toggles"))).toBe("Controls")
     expect(classifyConfirmedCatalogItem(specimen("Studio Text Input · Standard"))).toBe("Text Fields")
     expect(classifyConfirmedCatalogItem(specimen("Studio Icon Rail Text Inputs · Non-Interactive"))).toBe("Text Fields")
@@ -958,10 +958,10 @@ describe("confirmed library cleanup and counter module visibility", () => {
     expect(source).toContain('defaultOpen={family === "Controls"}');
     expect(source).toContain('title="Switches / Toggles / Radio / Checkbox" className="vt-confirmed-family-group vt-confirmed-switch-toggle-family" defaultOpen');
     for (const title of [
-      "StudioCounter · Supreme + Standard + Compact + Mini + Micro",
+      "Studio Counters · Split Left / Split Right / Double Split · Five Sizes",
       "StudioSideCounter · Supreme + Standard + Compact + Mini + Micro",
       "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro",
+      "Studio Slider · Split Left / Split Right / Double Split · Five Sizes",
       "StudioLeftWordCounter · Four-State Cycle + Five Sizes",
       "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle",
       "StudioLeftWordSlider · Slider + Numeric Right Rail",
