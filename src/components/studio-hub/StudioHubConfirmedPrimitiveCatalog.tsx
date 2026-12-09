@@ -314,7 +314,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioLeftWordCounter · Four-State Cycle + Five Sizes": "Left Word Counter",
   "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle": "Double Word Counter",
   "Button · V1–V7 · Proportional size grid": "Buttons",
-  "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons",
+  "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons & Badges",
   "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select": "Dropdowns",
   "StudioChatComposerDock · Message Composer Layout": "Chat Composer",
   "StudioRadio · All Five Sizes": "Choice Controls",
@@ -1115,6 +1115,9 @@ const ConfirmedStudioSplitButtonFamily: React.FC = () => {
         <StudioSplitLeftButton sizeVariant={size} icon={<Check aria-hidden="true" />} aria-label={`${size} split-left button`}>LEFT</StudioSplitLeftButton>
         <StudioSplitRightButton sizeVariant={size} icon={<Settings2 aria-hidden="true" />} aria-label={`${size} split-right button`}>RIGHT</StudioSplitRightButton>
         <StudioDoubleSplitButton sizeVariant={size} leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />} aria-label={`${size} double-split button`}>DOUBLE</StudioDoubleSplitButton>
+        <StudioSplitLeftBadge sizeVariant={size} icon={<Check aria-hidden="true" />}>LEFT BADGE</StudioSplitLeftBadge>
+        <StudioSplitRightBadge sizeVariant={size} icon={<Settings2 aria-hidden="true" />}>RIGHT BADGE</StudioSplitRightBadge>
+        <StudioDoubleSplitBadge sizeVariant={size} leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />}>DOUBLE BADGE</StudioDoubleSplitBadge>
         <StudioTwoLineButton sizeVariant={size} firstLine="TWO LINE" secondLine="BUTTON" aria-label={`${size} two-line button`} />
         {(size === "standard" || size === "compact") && <StudioSplitTwoLineButton sizeVariant={size} icon={<Settings2 aria-hidden="true" />} firstLine="TWO LINE" secondLine="SPLIT BUTTON" aria-label={`${size} two-line split button`} />}
       </div>)}
