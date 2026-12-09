@@ -102,7 +102,7 @@ test("direct primitive representatives are grouped by related component family",
   assert.equal(has("SPLIT & ICON-RAIL TEXT FIELDS", "StudioSideTextCounterIcon"), true);
   assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioCheckbox"), true);
   assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioDoubleSideToggle"), true);
-  assert.equal(has("COUNTERS", "StudioSideCounter"), true);
+  assert.equal(has("COUNTERS", "StudioCounter"), true);
   assert.equal(has("TAGS & STATUS", "StudioBrainStatusBadge"), true);
   assert.equal(has("ACCORDIONS & LAYOUT", "StudioPanelAccordion"), true);
   assert.equal(has("COMPOSITIONS", "StudioLayoutBuilder"), true);
