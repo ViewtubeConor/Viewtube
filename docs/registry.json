@@ -1891,6 +1891,46 @@
         "docs/specifications/PROMPTS.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-DOMAIN-VAULT",
+      "path": "docs/domains/VAULT.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "creator-asset-import-organization-storage-discovery-management-and-production-handoff",
+      "owner": "Vault Domain",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/Vault.md",
+        "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
+        "docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md",
+        "docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md",
+        "docs/domains/FEATURES.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-VAULT-CORE",
+      "path": "tasks/viewtube-vault/plan.md",
+      "class": "ACTIVE_PLAN",
+      "status": "ACTIVE",
+      "concern": "vault-library-import-tags-groups-and-creator-asset-workflow-simplification",
+      "owner": "Vault Domain",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/VAULT.md",
+        "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
