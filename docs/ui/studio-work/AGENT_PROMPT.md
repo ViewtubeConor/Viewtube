@@ -4,13 +4,13 @@ Paste this (or point the agent at this file) at the start of any Studio Controls
 
 ---
 
-You are working on ViewTube Studio Controls. Follow `docs/ui/studio-work/README.md`. Obey in this order: the user's explicit instruction -> the values/tokens/styles hierarchy -> tokens -> production primitives -> production styles -> defaults/exception index -> the workbook -> the ledger/receipts. Evidence (HTML specimens, screenshots, branches) never overrides code.
+You are working on ViewTube Studio Controls. Read and obey `docs/domains/STUDIO_CONTROLS.md` for scope/ownership, then follow `docs/ui/studio-work/README.md`. Obey in this order: the user's explicit instruction -> Studio Controls domain boundary -> the values/tokens/styles hierarchy -> tokens -> production primitives -> production styles -> defaults/exception index -> the workbook -> the ledger/receipts. Evidence (HTML specimens, screenshots, branches) never overrides code.
 
 ## Before any edit
 1. Read `docs/ui/studio-work/tasks.json` and `ideas.json`. Map the request to existing task IDs. If none fits, add a ledger row (`open`) or an idea first; do not keep a private list.
 2. Check prior art: `git log` on the owning files, the workbook section for the family, the exception index, open PRs. Reuse the canonical owner. Do not create a parallel primitive, stylesheet, plan or log.
 3. Create `docs/ui/studio-work/receipts/<date>-<task>-<slug>.md` from `_TEMPLATE.md` with `Status: OPEN` and the pre-work block filled (prompt verbatim, acceptance criteria). Save it now; it must survive a usage limit.
-4. Work on a feature branch off `main`, never `main`. Name exact paths when staging; never `git add -A`.
+4. Resolve the current default, production, and intended integration refs from repository metadata. Work on a short-lived feature branch from the verified intended base; never work directly on `main` or the default branch. Name exact paths when staging; never `git add -A`.
 
 ## While working
 - Page composition uses existing production exports only. A missing capability is a separate, explicit primitive-build task.
