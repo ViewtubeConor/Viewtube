@@ -1,21 +1,23 @@
 # ViewTube Master System Rebuild Dependency Map
 
-**Status:** INITIAL / TO BE RECONCILED AGAINST MAIN
+**Status:** ALIGNED TO SOVEREIGN PLAN / TO BE RECONCILED AGAINST MAIN  
+**Current execution plan:** [ViewTube Sovereign System — Initial Implementation Plan](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)
 
 ## System graph
 
 ```
-Conversation OS
+Sovereign System (integration layer)
+      │
+      ├── Conversation OS
+      │        └── Crown / Royal Exchange
       │
       ├── Documentation Governance
-      │        │
       │        ├── Master resources
       │        ├── Source/ownership maps
       │        └── Verification / handoff
       │
-      ├── Quick Wins 100
-      │        │
-      │        └── implementation backlog
+      ├── Task Authority / Task Index
+      │        └── implementation backlog / Quick Wins
       │
       ├── Vault / Asset Workbench
       │        ├── Asset Engine
@@ -48,6 +50,7 @@ Brain / AI
 - Every master resource must have one canonical owner.
 - Durable work products follow the repository's documentation-routing rules once those rules are reconciled.
 - Historical/recovery sources provide provenance, not automatic authority.
+- Sovereign plan is subordinate to Integrated Application and existing constitutions; it does not replace them.
 
 ### Runtime dependencies
 - Runtime code must not depend on documentation-only artifacts.
@@ -68,12 +71,13 @@ Brain context should consume canonical contracts for:
 
 ## Implementation sequence
 
-1. Establish canonical governance and ownership.
-2. Reconcile account identity/permission boundaries.
-3. Establish Vault asset/workflow contracts.
-4. Establish canonical Quick Wins tracker.
-5. Connect Brain to stable contracts.
-6. Implement cross-system actions only after permission and verification boundaries are explicit.
+1. Establish canonical governance and ownership (Phase 0–1).
+2. Locate and extend Task Index foundation (Phase 3).
+3. Reconcile account identity/permission boundaries.
+4. Establish Vault asset/workflow contracts.
+5. Establish canonical Quick Wins tracker if still needed after Task Index.
+6. Connect Brain to stable contracts.
+7. Implement cross-system actions only after permission and verification boundaries are explicit.
 
 ## Open reconciliation questions
 
@@ -84,5 +88,6 @@ Brain context should consume canonical contracts for:
 - What current account/auth implementation is present on `main`?
 - What `@Thinking` material is available for account-system reconciliation?
 - Which recovered artifacts are historical versus current?
+- Where are the original Task Index HTML donor bytes?
 
 These are discovery tasks, not assumptions.
