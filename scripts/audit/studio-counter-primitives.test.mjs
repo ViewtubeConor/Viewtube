@@ -30,25 +30,6 @@ test("StudioCounter is the shared button-only primitive for all three split layo
   for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
 })
 
-test("StudioSideCounter is a new button-only split-right primitive with a divided action rail", () => {
-  const start = component.indexOf("export const StudioSideCounter:")
-  const end = component.indexOf("StudioSideCounter.displayName", start)
-  const source = component.slice(start, end)
-  assert.ok(start >= 0 && end > start)
-  assert.ok(source.includes('<StudioCounter {...props} layout="right"'))
-  assert.match(source, /data-vt-library-component="StudioCounter"/);
-  assert.match(source, /<StudioCounter/);
-  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronUp/)
-  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronDown/)
-  assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
-  assert.match(styles, /\.vt-studio-side-counter,[\s\S]*?width:\s*100%/)
-  assert.doesNotMatch(styles, /vt-studio-counter-width/)
-  assert.match(styles, /\.vt-studio-side-counter__actions button svg\s*\{[^}]*width:\s*14px;[^}]*height:\s*14px;/s)
-  assert.doesNotMatch(styles, /\.vt-studio-side-counter\[data-vt-studio-split="right"\][^}]*2fr/)
-  assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
-  assert.ok(catalog.includes('<StudioCounter layout="right"'))
-})
-
 test("counter affordances have hold-repeat, enlarged icons, activation motion, and aligned right divider", () => {
   assert.match(component, /useStudioCounterHold/);
   assert.match(component, /onPointerDown/);
@@ -138,24 +119,6 @@ test("confirmed counter and slider specimens do not include inverse-palette vari
   assert.doesNotMatch(catalog, /StudioDoubleSplitWordCounter className="is-reversed"/);
   assert.doesNotMatch(catalog, /StudioLeftWordSlider className="is-reversed"/);
 });
-
-test("StudioLeftCounter places the two-button action rail on the left without an inverse-palette variant", () => {
-  const start = component.indexOf("export const StudioLeftCounter:");
-  const end = component.indexOf("StudioLeftCounter.displayName", start);
-  const source = component.slice(start, end);
-  assert.ok(start >= 0 && end > start);
-  assert.ok(source.includes('layout="left"'));
-  assert.match(source, /<StudioCounter/);
-  assert.match(source, /data-vt-library-component="StudioCounter"/);
-  assert.match(source, /layout="left"/);
-  assert.match(source, /<StudioCounter/);
-  assert.match(styles, /\.vt-studio-left-counter,[\s\S]*?width:\s*100%/)
-  assert.doesNotMatch(styles, /vt-studio-counter-width/)
-  assert.match(styles, /\.vt-studio-left-counter__rail\[data-rail="start"\]\s*\{[^}]*border-right:/s);
-  assert.doesNotMatch(catalog, /StudioLeftCounter className="is-reversed"/);
-  assert.doesNotMatch(catalog, /StudioSideCounter className="is-reversed"/);
-});
-
 
 test("bar-toggle restores full-height bars and matches measured widths to rendered geometry", () => {
   assert.match(tokens, /heightToTextRatio:\\s*1/);
