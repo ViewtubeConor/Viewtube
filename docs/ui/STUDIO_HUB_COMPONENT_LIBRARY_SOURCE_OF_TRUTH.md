@@ -1,6 +1,10 @@
 # Studio Hub Component Library source of truth
 
+> **Visual-contract supersession — 2026-12-09:** For widget surfaces and Studio Controls, the user's current rule is VT12 palette-driven colored text/strokes/borders with no black widget text/strokes/borders. Resting inputs use a very light pair tint; focus uses white fill, a bright colored outline, soft outer glow, and colored caret. Older black-border/black-track/black-glyph statements below are historical donor decisions and must not be treated as current defaults. Reconcile each remaining black use against the named primitive and current user-approved contract before changing source. This note does not claim the runtime CSS is already compliant.
+
 **Status:** Canonical scoped Component Library / primitive-correction authority  
+**Last Edited:** 2026-12-09  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
 **Last audited main:** `988098840050f4b658a266e1a7d6fe1c4d939c81`  
 **Scope:** Studio Hub Component Library catalog wiring, catalog presentation, demonstrated primitive families, and named primitive-correction contracts.  
 **Studio Controls authoring guide:** [`STUDIO_CONTROLS_AUTHORING_GUIDE.md`](./STUDIO_CONTROLS_AUTHORING_GUIDE.md).  
@@ -14,7 +18,7 @@ This document is the master implementation/workflow workbook for Studio Controls
 
 - Source hierarchy: `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
 - Global defaults and exceptions: `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
-- Authoring workflow: `docs/Studio-Controls-Authoring-Guide.md`
+- Authoring workflow: `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`
 - Production catalog: `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
 - Production primitives: `src/studio-ui/primitives/`
 - Production styles: `src/styles/studio-control-*.css`
