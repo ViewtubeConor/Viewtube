@@ -1,0 +1,104 @@
+# Beta Branch Collection Domain Authority
+
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** DOMAIN_AUTHORITY  
+**Status:** ACTIVE — source inventory and selective integration remain in progress  
+**Concern:** beta-branch-provenance-feature-preservation-and-selective-integration  
+**Owner:** Beta Branch Collection  
+**Registry ID:** DOC-DOMAIN-BETA-BRANCH-COLLECTION  
+**Last Audited Main SHA:** null  
+**Supersedes:** None  
+**Related Authorities:** docs/governance/DOCUMENTATION.md; docs/governance/CONVERGENCE.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/architecture/PRODUCT_ARCHITECTURE.md; docs/programs/INTEGRATED_APPLICATION.md; docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md; governance/release-2026-08-22/RELEASE_RUNBOOK.md
+
+## Purpose
+
+This domain governs the discovery, provenance, preservation, comparison, classification, and selective integration of the ViewTube beta-related branch collection.
+
+It is an independent sibling domain under the ViewTube Sovereign Master System. It is not the Beta Launch product plan, a second release authority, or a parallel task/branch database.
+
+## Ownership boundary
+
+This domain owns:
+
+- The inventory and provenance of beta-related source branches, PRs, commits, patches, and branch-only documentation.
+- Feature-preservation analysis and branch disposition recommendations.
+- Identification of branch divergence, merge-base risk, conflicts, unique code, tests, migrations, environment assumptions, and integration dependencies.
+- Selective integration plans and evidence for beta-related donor material.
+
+This domain does not own:
+
+- Beta launch scope, release approval, invite readiness, or operational release gates. Those remain with the Integrated Application Program and Release authority.
+- Authentication, account, billing, analytics, Studio Controls, Brain, or other product-domain implementation truth. Each remains owned by its corresponding domain.
+- Canonical task status, which remains with Task Authority and the Task Index.
+- A permanent cross-domain integration framework.
+
+The active beta launch plan remains `docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md` (registry ID `DOC-PLAN-BETA-LAUNCH`, owner Integrated Application Program + Release). The branch-only beta readiness resource is supporting source material, not a replacement authority.
+
+## Initial source inventory and evidence
+
+### Beta readiness branch
+
+- Branch: `docs/beta-launch-readiness-master-resource-2026-11-16`.
+- Compared with current default/integration branch `fix/studio-controls-regression-recovery-2026-10-31`: GitHub reports **121 commits ahead and 792 behind**; status `diverged`.
+- The compare response exposed up to 300 file records in the initial inspection. This is not a complete commit-by-commit feature audit.
+- Branch-only resource: `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`, approximately 253 KB / 3,253 lines, structured around 40 beta-launch initiatives. It explicitly says it is a reference, not a second Task Index, capability registry, billing ledger, branch ledger, or source of product truth.
+- The resource's own baseline is `master/consolidated-feature-integration` at `8e68004691ab84385b5f0d24fee81b789256278a`; it explicitly does not claim a production-`main` audit.
+- GitHub search for a PR whose head is this exact branch returned no result at the time of this inspection. This does not prove that no related work exists under another PR head.
+
+The branch contains material beyond documentation. The initial comparison identified changes in `server/account-auth.mjs`, `server/account-store.mjs`, `server/billing-server.mjs`, account/billing tests, shared subscription-plan billing contracts, account coordination, Studio catalog components, and Studio CSS. These must be reviewed by their owning domains before any selective port.
+
+### PR #1 — beta launch and Studio Controls integration
+
+- PR: [#1 — Consolidate beta launch and Studio Controls work](https://github.com/ViewtubeConor/viewtube/pull/1).
+- Head: `fix/studio-controls-regression-recovery-2026-10-31`.
+- Base: `main`.
+- State: open; GitHub reports `mergeable=false`.
+- Reported diff: 1,652 changed files; 8,925 commits; 398,421 additions; 7,647 deletions.
+- The head branch is also the repository default branch at the time of inspection.
+- PR description reports `npm run build` passed and two focused focus-contract checks passed, while five full-focus-audit assertions remain failing and browser/screenshot verification was not performed.
+- No PR review submissions or inline review threads were returned in the inspected PR review endpoints.
+
+This PR is not a safe one-step merge. Its size, divergence, and reported conflicts require a complete feature-preservation and conflict-resolution review. Do not merge it wholesale, reset it, force-push it, or delete its source branches as part of this domain registration.
+
+### Explicit Studio Controls overlap
+
+The beta readiness branch comparison identifies shared file-level work in:
+
+- `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
+- `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md`
+- `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` and its test
+- `src/studio-ui/primitives/StudioPanelAccordion.tsx`
+- `src/styles/studio-panel-accordion.css`
+- `src/styles/studio-control-value-toggles.css`
+- `studio-control-system.css`
+- `tasks/p1-canonical-system-integration/workstreams/studio-controls/README.md`
+
+These are concrete ownership/interface overlaps. Studio Controls remains authoritative for control primitives, tokens, control CSS, and catalog certification; the Beta Branch Collection preserves the branch's feature provenance and routes any proposed port to the relevant owner. No combined Studio Controls + Beta subsystem is required.
+
+## Required branch reconciliation procedure
+
+1. Enumerate source refs and PRs; record exact head/base SHAs, last commit, merge base, ahead/behind counts, and source links.
+2. Inspect commit history and changed paths. Compare unique code, docs, tests, schemas, migrations, generated files, environment assumptions, and user-visible behavior.
+3. Classify every source branch or feature as one of: `INTEGRATED`, `READY_FOR_SELECTIVE_INTEGRATION`, `REWORK`, `SUPERSEDED`, `HISTORICAL`, `ABANDONED_WITH_RECOVERABLE_WORK`, `BLOCKED`, or `OWNER_DECISION`.
+4. Preserve unique features and provenance before proposing a port. A branch name, PR merge, passing build, or file presence alone is not proof of runtime acceptance.
+5. Route each changed file to its owning domain. Record only concrete dependencies at the relevant task, interface, or plan; do not create pairwise domain integration plans by default.
+6. Use isolated short-lived branches and reviewable PRs. No force-push, destructive reset, branch deletion, or production merge without explicit authorization.
+7. Run the owning domain's focused tests, required type/build checks, and runtime verification appropriate to the change. Record failures honestly.
+8. Reconcile canonical task candidates through Task Authority; this document is not a task ledger.
+
+## Completion gates
+
+- [ ] All beta-related branches and associated PRs enumerated, including branch aliases and renamed refs where discoverable.
+- [ ] Every branch has commit-level provenance and a documented disposition.
+- [ ] Every unique feature, test, migration, and document contribution is preserved or explicitly dispositioned.
+- [ ] Conflicts and shared-file ownership are resolved with the relevant domain owners.
+- [ ] Auth, account, persistence, billing, and Studio changes have independent owner review and appropriate tests.
+- [ ] The beta readiness reference is reconciled into the active release plan and relevant domain authorities without duplicating task or capability registries.
+- [ ] PR #1 has a complete conflict and feature-preservation report and is separately judged for merge readiness.
+- [ ] No branch is marked integrated or safe to delete without commit-level and verification evidence.
+
+## Master System relationship
+
+This domain is a sibling of Studio Controls and all other registered domains. Both inherit shared governance directly from the Master Sovereign System. Cross-domain coordination is exceptional and limited to demonstrated dependencies; the current Studio file overlaps are handled at file/interface level, not by a new cross-domain system.
