@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-08",
+  "lastEdited": "2026-12-09",
   "migrationState": "phase-b-task-index-recovery-baseline-registered",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -1499,6 +1499,27 @@
         "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
         "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
         "docs/recovery/task-index/PROVENANCE.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-BETA-FEATURE-MATRIX",
+      "path": "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
+      "class": "AUDIT",
+      "status": "IN_PROGRESS",
+      "concern": "beta-branch-commit-level-feature-preservation",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/BRAIN.md",
+        "docs/architecture/SIMPLE_AUTH_V1.md",
+        "docs/domains/STUDIO_CONTROLS.md"
       ]
     }
   ],
