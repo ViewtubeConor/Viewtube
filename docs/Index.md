@@ -69,6 +69,8 @@ Do not create a new document for an existing subject. Update or consolidate its 
 ## AI Platform & Monetization
 
 - [AI Platform & Monetization Domain](domains/AI_PLATFORM_AND_MONETIZATION.md) — provider/model governance, generation infrastructure, account AI settings, usage metering, credits and Stripe billing. Work backlog: [AI Platform & Monetization tasks](../tasks/ai-platform-monetization/todo.md).
+- [AI Platform Phase 0 Reconciliation](audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md) — current-source findings, existing Task Index identities and remaining evidence gates.
+- [AI Credit Reservation Donor Port Matrix](audits/AI_PLATFORM_MONETIZATION_BETA_DONOR_PORT_MATRIX_2026-12-09.md) — exact current-vs-Beta path comparison and safe selective-port plan.
 
 ## Sovereign system program
 
