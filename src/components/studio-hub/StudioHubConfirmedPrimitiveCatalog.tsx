@@ -1932,7 +1932,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         imports={["src/components/subtoolbox/VaultAssetModule.tsx", "src/studio-ui/primitives/StudioControls.tsx"]}
       />}
     >
-      <p className="vt-confirmed-defaults-summary">Intentional exception to global control geometry · exact Vault asset-module chip styling</p>
+      <p className="vt-confirmed-defaults-summary">Intentional exception to global control geometry · 50 continuous alphabetical spectrum samples · exact Vault asset-module chip styling</p>
       <div className="vt-confirmed-variant is-full-row vt-confirmed-spectrum-tag-variant" data-vt-library-component="StudioSpectrumTag">
         <span>16PX · 50 SPECTRUM SAMPLES</span>
         <div className="vt-confirmed-spectrum-tag-grid">
