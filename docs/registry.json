@@ -1820,7 +1820,7 @@
       "owner": "Partnerships & Strategic Resources",
       "productionDate": "2026-12-09",
       "lastEdited": "2026-12-09",
-      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/architecture/PRODUCT_ARCHITECTURE.md",
@@ -1842,7 +1842,7 @@
       "owner": "Partnerships & Strategic Resources",
       "productionDate": "2026-12-09",
       "lastEdited": "2026-12-09",
-      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
@@ -1860,7 +1860,7 @@
       "owner": "Partnerships & Strategic Resources",
       "productionDate": "2026-12-09",
       "lastEdited": "2026-12-09",
-      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
