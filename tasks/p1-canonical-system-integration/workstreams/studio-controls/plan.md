@@ -10,8 +10,6 @@
 **Last Audited Main SHA:** 61cfb726db9b32de53b9c89a5a339db696782a11  
 **Capabilities:** CAP-WIDGET-SURFACES, CAP-VERIFICATION  
 **Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`
-**Status:** PLANNED / DISCOVERY REQUIRED | **Owner:** Toolbox UI authority + Studio Controls token/primitive owners
-**Capabilities:** CAP-WIDGET-SURFACES, CAP-VERIFICATION
 
 ## Objective
 Certify one ownership chain from semantic token source through generated CSS, primitive styles, catalog presentation and production export. Remove duplicate owners only after parity and consumer proof.
