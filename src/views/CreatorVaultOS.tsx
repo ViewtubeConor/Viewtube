@@ -3066,7 +3066,7 @@ const CreatorVaultOS: React.FC = () => {
                key={tag}
                type="button"
                aria-pressed={selected}
-               aria-label={`Default import tag ${tag}. Drop files here to stage with this tag.`}
+               aria-label={`Zone Tag import ${tag}. Drop files here to stage with this tag.`}
                onClick={() => toggleImportTag(tag)}
                onDragOver={(event) => { if (event.dataTransfer?.types?.includes("Files")) event.preventDefault() }}
                onDrop={(event) => {
