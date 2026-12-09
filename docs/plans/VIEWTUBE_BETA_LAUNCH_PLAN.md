@@ -13,7 +13,7 @@
 
 ## Executive decision
 
-ViewTube should launch an **invite-only operational beta**, not a public feature-complete release. The beta is a bounded creator workflow: sign in, connect or intentionally sample a channel, synchronize or import evidence, receive a grounded Brain answer, create a Project, and save/use one approved Studio Hub tool.
+ViewTube should launch an **invite-only operational beta**, not a public feature-complete release. The beta is the first user-ready version of the ViewTube application: a new creator can understand the product, create/access an account, connect or sample a channel, use the main creator workspace, inspect analytics, use AI assistance, organize projects and assets, create and prepare content, manage publishing workflows, understand account/settings, and recover from ordinary errors on desktop and mobile. This is an application-completion release, not a Studio Controls release or an internal developer-system milestone.
 
 The beta must remain a thin allowlisted mode over current code. It must not delete full-app surfaces or require a merge into production main. The beta branch and any staging environment must have separate environment values and a fixed Postgres/Neon target.
 
@@ -56,7 +56,7 @@ Convergence decision: **MERGE** the donor material into this active plan and **E
 
 1. Google sign-in and the smallest useful YouTube authorization scope set.
 2. A sample-channel or public-handle fallback until live OAuth approval is complete.
-3. The Dashboard, Analytics, AI Brain, Projects, and a deliberately trimmed Studio Hub.
+3. The coherent creator-facing application: Dashboard, Analytics, AI Brain, Projects, asset/content workflows, metadata and publishing surfaces, account/settings, help/onboarding and the other user-facing capabilities selected by the first-release product inventory. Studio Controls internals are not a beta workstream.
 4. Bring-your-own Gemini key for launch wave 1. Hosted platform keys remain disabled.
 5. CSV/manual analytics import while live YouTube synchronization is not ready.
 6. Explicit beta banner, build identity, feedback channel, persistence notice and known issues.
@@ -66,17 +66,24 @@ Convergence decision: **MERGE** the donor material into this active plan and **E
 
 Hide or redirect all internal, diagnostic, legacy and unapproved routes. Keep full implementation code in place behind an environment feature allowlist.
 
-Recommended beta surfaces:
+Recommended first-release user surfaces (the exact visible navigation must be reconciled against the current page registry and actual runtime, not invented from this table):
 
-| Surface | Wave-1 action |
+| User-facing area | First-release requirement |
 |---|---|
-| Dashboard | Real or demo data; bounded empty/loading/error states |
-| Analytics | One canonical analytics surface; CSV fallback; quota and freshness truth |
-| AI Brain | BYO-key chat, bad-key, missing-key and rate-limit handling |
-| Projects | Builder and Board; confirm server vs browser persistence |
-| Studio Hub | Metadata Master, Script Architect and Video Publisher first; expose more only after runtime certification |
+| Welcome / onboarding | Explain what ViewTube does, guide first-run setup, show progress and let users resume. |
+| Account / identity | Sign-up or sign-in, session recovery, connected-channel status, account settings and safe sign-out. |
+| Dashboard | Useful landing page with real data or explicit demo state, actionable next steps and honest loading/empty/error states. |
+| Channel / YouTube connection | Clear connect, reconnect, permissions, disconnect and sample/public-channel fallback paths. |
+| Analytics | One canonical analytics experience with sync freshness, supported metrics, imports and understandable missing-data states. |
+| AI Brain | Creator-facing assistance grounded in available account, channel, analytics and project context; BYO-key setup and actionable failures. |
+| Projects / planning | Create, edit, resume and persist creator work with clear ownership and status. |
+| Assets / Vault / content creation | Find, organize and reuse assets; create or assemble content through the certified first-release creation path. |
+| Metadata / publishing / video management | Prepare metadata, review publishing state, save drafts and use only verified publishing actions with clear authorization. |
+| Help / feedback / privacy | Explain core workflows, known limitations, data handling and a usable feedback path. |
 
-Recommended hidden until separately accepted: editor hardening, Vault expansion, Video Director, Community Posts, Concept Scenes, Media Analyzer, design/internal reference surfaces, unapproved capability stubs and legacy analytics routes.
+Studio Controls is an implementation detail owned by its own domain. Beta acceptance evaluates whether the user-facing workflows are usable; it does not require a separate Studio Controls program or a Studio-specific release.
+
+Internal diagnostics, design catalogs, developer tools, legacy routes and unfinished capabilities may remain hidden until individually accepted. Do not hide a creator-facing capability merely because it belongs to a complex subsystem; decide based on whether the first-release user journey is complete, safe and understandable. Preserve deferred implementation rather than deleting it.
 
 ## Critical launch gates
 
@@ -164,7 +171,7 @@ Wave 2+:
 
 ## Release deployment
 
-The beta deployment must not silently redefine production topology. The canonical production path remains feature branch → PR preview → explicit merge approval → `main` → `viewtube.live`.
+The beta deployment must not silently redefine production topology. The canonical release process remains governed by the repository release authority. The application-completion work is the primary beta program; hosting, branches, CI and deployment mechanics are enabling constraints, not the product scope. The current repository default branch name contains a Studio Controls recovery label, but this does not change beta ownership or priorities. Do not turn the beta program into a Studio Controls branch program.
 
 For a beta staging release:
 
@@ -201,7 +208,7 @@ Exact work identities remain governed by Task Authority. Candidate work is group
 | Release/security | baseline, RCE/SSRF, auth consolidation, deployment and environment |
 | Data/account | Postgres durability, OAuth, channel boundary, entitlement truth |
 | AI | BYO-key onboarding, hosted gateway, metering, model/rate configuration |
-| Core beta UX | allowlist, Dashboard, Analytics, Brain, Projects, Studio trim |
+| First user-ready application | onboarding, account, channel connection, Dashboard, Analytics, Brain, Projects, assets/content creation, metadata/publishing, help, responsive behavior and end-to-end workflow completion |
 | Verification | smoke tests, mobile/desktop screenshots, feedback and rollback |
 | Billing | disabled by default; Stripe tests and reconciliation only in wave 2+ |
 
@@ -227,7 +234,7 @@ Merge record: the donor's static estimates, 20 ideas, 8-click journey and billin
 
 ## Quick-win execution sequence
 
-This section extends the existing Beta Launch Plan; it is not a second task ledger. The labels below are temporary planning references only. Task Authority must resolve each accepted item to an existing canonical VT task ID or create a governed candidate before lifecycle/status mutation. Do not write canonical task state from this table.
+This section extends the existing Beta Launch Plan; it is not a second task ledger. Its work is application-first: finish the user-facing product and its end-to-end creator journeys, not the internal UI-control system. The labels below are temporary planning references only. Task Authority must resolve each accepted item to an existing canonical VT task ID or create a governed candidate before lifecycle/status mutation. Do not write canonical task state from this table.
 
 ### Quick-win qualification
 
@@ -246,7 +253,7 @@ A beta quick win should be independently deliverable in roughly one focused work
 | BQ-07 | Verify the existing sample/public-channel and CSV fallback entry points; correct copy or wiring only where a focused regression is demonstrated. | P0 | M | A new beta user can reach the supported fallback without live OAuth or sync approval. |
 | BQ-08 | Verify BYO Gemini key onboarding and invalid/missing-key states; keep hosted platform keys out of the wave-1 path. | P0 | M | Key remains user-supplied, validation errors are actionable, and no platform key is present in the client bundle. |
 | BQ-09 | Verify Project create/save/reload behavior against the declared persistence contract. | P0 | M | Project ownership and persistence behavior are demonstrated across reload; browser-only state is disclosed if still present. |
-| BQ-10 | Verify one approved Studio Hub tool can save a result and that the result survives the documented reload/session boundary. | P0 | M | One complete tool workflow has focused test plus desktop/mobile runtime evidence. |
+| BQ-10 | Verify the first-release content workflow can create or update a content item, associate the right Project/assets, save a draft and recover it after reload. | P0 | M | A creator completes the supported content workflow with persistence evidence on desktop and mobile. |
 
 ### Mandatory release blockers (not quick wins)
 
@@ -262,10 +269,12 @@ These remain P0 gates and must be resolved before invites, regardless of estimat
 
 ### Execution order and stop conditions
 
-1. Start with BQ-01 and BQ-02 only after confirming the existing release metadata and beta-mode owners in code; extend those owners instead of adding parallel providers or flags.
-2. Do BQ-03 and BQ-04 using existing feedback and documentation destinations.
-3. Add BQ-05 to the existing smoke harness, then execute it against the beta preview.
-4. Run BQ-06 through BQ-10 only against the exact preview candidate and test account.
+1. Start with the user journey and existing app/page registry: identify what a first-time creator can actually do, what is incomplete, and which canonical surfaces already exist.
+2. Complete first-run onboarding, account/channel setup and the Dashboard landing experience before polishing secondary workflows.
+3. Verify Analytics, Brain, Projects and asset/content continuity as one connected creator workflow.
+4. Verify metadata, draft/publishing and video-management workflows using only currently supported, authorized actions.
+5. Add direct-route, refresh and responsive smoke coverage to the existing harness; run it against the exact beta candidate.
+6. Finish feedback, known-issues, build identity, recovery and accessibility checks; only then certify the end-to-end journey.
 5. Stop and route to the owning domain when a task requires a schema migration, broad architecture change, external provider approval, destructive feature removal or a consequential product decision.
 
 ### Current CI evidence to use as the starting baseline
@@ -274,7 +283,7 @@ The latest inspected release-gates run for commit `779e9d477841433eac1f3656faae4
 
 ### Working rules
 
-- Keep Studio Controls and Beta as separate bounded domains; Beta may depend on Studio verification but must not create a combined subsystem.
+- Keep the beta program centered on first-release application usability and creator workflows. Studio Controls remains a separate implementation domain and is not a beta program dependency except where a specific user-facing defect blocks a workflow.
 - Preserve all deferred code and routes; use allowlisting/hiding rather than deletion.
 - Do not weaken or skip failing tests to make CI green.
 - Do not mark a work item DONE from a commit or build alone. Apply Task Authority and Verification evidence rules.
@@ -292,3 +301,73 @@ Read-only account inspection found a deployment/repository mismatch that blocks 
 
 **Decision / stop condition:** Do not create, relink, or alter a Vercel project as an implicit side effect of beta code work. The next deployment step requires an explicit choice to create a separate beta project for `ViewtubeConor/viewtube` or to designate another existing non-production project. Do not connect the working repository to the production project merely to obtain a preview.
 
+
+
+## First user-ready application acceptance — governing scope correction (2026-12-09)
+
+The first beta is the first coherent, useful version of ViewTube that can be handed to real creators. It is not a demo of internal architecture, a Studio Controls showcase, or a partial Brain/Projects integration exercise.
+
+### Product completion priorities
+
+1. **Understand and enter:** landing/welcome, product explanation, account creation/sign-in, first-run onboarding, clear setup progress and resumable onboarding.
+2. **Connect and orient:** channel connect/reconnect/sample mode, permission explanations, Dashboard, channel identity and account settings.
+3. **Understand performance:** analytics availability, sync/import status, metric freshness, supported video-level views and transparent gaps.
+4. **Get useful assistance:** AI Brain setup, creator context, grounded answers, safe errors, usage/permission messaging and clear BYO-key instructions.
+5. **Plan and organize:** Projects, creator goals, content planning, durable save/resume and clear Project-to-content relationships.
+6. **Create and manage content:** asset discovery/selection, content creation or editing path, metadata generation/review, draft saving and video management.
+7. **Publish safely:** clearly distinguish draft, ready, scheduled and published states; require explicit authorization for external publishing; provide actionable failures and recovery.
+8. **Return and recover:** reload persistence, session expiry/reconnect, empty/loading/error states, mobile usability, help, privacy and feedback.
+
+### First-release completion test
+
+A first-time invited creator must be able to:
+
+- understand the purpose of ViewTube and the first steps without developer assistance;
+- create/access an account and safely recover or end a session;
+- connect a YouTube channel or intentionally enter a clearly labelled sample mode;
+- reach a useful Dashboard without dead ends;
+- inspect available analytics and understand freshness, missing data and import/sync state;
+- use Brain with relevant, permission-scoped context and understandable key/setup errors;
+- create and reopen a Project;
+- create or organize a content item and associate the correct Project and assets;
+- prepare/review metadata and save a draft;
+- use a publishing action only where the live integration is verified and authorization is explicit;
+- navigate the app on a phone and desktop;
+- reload, return later and understand what has or has not persisted;
+- find help, known limitations and a feedback path.
+
+The user journey must not depend on internal routes, manual database edits, localStorage manipulation, developer-only toggles, or an operator completing hidden steps.
+
+### Application-first quick-win work packages
+
+These are prioritization references only. Resolve each surviving item to the canonical Task Index / Task Authority before changing task lifecycle state.
+
+| Ref | Work package | Acceptance |
+|---|---|---|
+| APP-01 | First-run welcome and onboarding audit | A new user sees a clear value proposition, setup steps, progress and resume behavior. |
+| APP-02 | Account and channel connection audit | Sign-in, session state, connect/reconnect, sample mode and sign-out are coherent and tested. |
+| APP-03 | Main navigation and page reachability audit | Every first-release navigation item opens the correct page; no dead links, blank routes or internal-only destinations appear to users. |
+| APP-04 | Dashboard first-session completion | Dashboard explains what to do next and has useful loading, empty, disconnected and error states. |
+| APP-05 | Analytics first-use completion | User can see available data, freshness, sync/import status and limitations without misleading zeros or stale claims. |
+| APP-06 | Brain onboarding and first answer | User can configure BYO key, ask a starter question and understand missing/invalid key, quota and evidence limitations. |
+| APP-07 | Project create/save/resume | Project can be created, edited, reopened and tied to the active creator/channel context. |
+| APP-08 | Content and asset golden path | User can create a content item, select/reuse assets and preserve Project/content identity. |
+| APP-09 | Metadata and draft workflow | User can generate/edit/review metadata and save/reopen a draft without accidental external publishing. |
+| APP-10 | Publishing/video management readiness | Publish eligibility, confirmation, progress, success/failure, retry and remote-state truth are clear; unverified actions remain disabled. |
+| APP-11 | Account/settings/privacy/help | User can understand account/channel state, privacy/data controls, known limitations and support/feedback. |
+| APP-12 | Responsive and accessibility pass | Core journeys work on phone and desktop with keyboard/focus, readable states and no blocking overflow. |
+| APP-13 | Persistence and recovery pass | Saved Projects/content/settings survive the supported reload/session boundary; failure and recovery are explicit. |
+| APP-14 | End-to-end first-user acceptance | One new test account completes the entire accepted creator journey without developer intervention. |
+
+### What is deliberately out of scope
+
+- A standalone Studio Controls completion campaign.
+- A combined Beta × Studio Controls subsystem or cross-domain integration framework.
+- New governance dashboards, internal control rooms or parallel task registries.
+- New feature expansion before the existing first-release journeys are complete.
+- Paid billing or hosted AI credits as a prerequisite for the first free beta cohort.
+- Exposing every route or unfinished capability simply because it exists in the repository.
+
+### Prioritization rule
+
+When choosing the next task, prefer the smallest change that removes a real obstacle from a first-time creator's end-to-end journey. A visually small UI polish task is not automatically a quick win if the user still cannot sign in, connect a channel, understand analytics, save work or complete a content workflow. A deeper defect that blocks one of those core journeys takes precedence over internal subsystem cleanup.
