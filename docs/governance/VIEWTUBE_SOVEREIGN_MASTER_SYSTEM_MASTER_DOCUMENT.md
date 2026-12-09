@@ -3,7 +3,14 @@
 ## Master Operating Document, Work Register, Logs, Indexes, and Agent Instructions
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
-**Status:** `FOUNDATION / TASK INDEX JSON LANDED · DOMAIN GOVERNANCE EXPANSION IN PROGRESS`  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** PROGRAM  
+**Status:** ACTIVE / FOUNDATION · TASK INDEX JSON LANDED · DOMAIN GOVERNANCE EXPANSION IN PROGRESS  
+**Concern:** sovereign-master-system-operating-authority  
+**Owner:** Sovereign Master System  
+**Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER  
+**Last Audited Main SHA:** null  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Branch policy:** short-lived feature branches only; resolve the current default, production, and intended integration refs for each mission rather than hard-coding a work branch.  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
