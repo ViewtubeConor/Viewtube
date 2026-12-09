@@ -1,5 +1,7 @@
 # ViewTube Master System Rebuild Resource Index
 
+**Last Edited:** 2026-12-08  
+
 **Purpose:** Single navigation index for master resources used to reconstruct and continue ViewTube.
 
 **Operational front door:** [Master Operating Document](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md)  
@@ -16,9 +18,10 @@
 | Update implementation plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` | Phases A–F + design-wish checklist | ACTIVE |
 | Requirements / architecture plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | 10 systems, 47 decisions | PROPOSED |
 | Task Index operating guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` | Index process + skill summary | ACTIVE |
-| Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Status mapping + dual-write | ACTIVE interim |
+| Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Display-state mapping + read-only mutation boundary until writer certified | ACTIVE interim |
 | Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed mutation policy | ACTIVE |
-| Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Donor/merge record | ACTIVE |
+| Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Donor hashes, row-level reconciliation, recovery workspace lineage | ACTIVE |
+| Task Index recovery HTML | `docs/recovery/task-index/ViewTube-Task-Index.html` | Reconstructed 1,577-ID / 36-module baseline; not live status | NEEDS_REVIEW |
 | Docs index | `docs/Index.md` | Navigation | ACTIVE |
 
 ## Registered domain authorities
@@ -48,11 +51,11 @@ These are independent sibling domains under the Master System. They inherit shar
 
 - `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)  
 - `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`  
-- Task Index HTML working copy: workspace `artifacts/task-index/ViewTube-Task-Index.html` (land under `docs/recovery/task-index/` when size allows)
+- Task Index HTML recovery baseline: `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 unique IDs; 36 modules; read-only until Task Authority writer is certified)
 
 ## Program log
 
-Hosted in Master journal until WS-07 binds storage. Default email: `Viewtubeconor@proton.me`.
+Hosted in Master journal until WS-07 binds storage. Identity fields remain UNKNOWN unless explicitly authorized by the user in the current conversation; never infer or duplicate account emails.
 
 ## Source classes (priority order)
 
