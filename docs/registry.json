@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
   "lastEdited": "2026-12-08",
-  "migrationState": "phase-d-domain-and-branch-source-registration",
+  "migrationState": "phase-b-task-index-recovery-baseline-registered",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
     {
@@ -325,7 +325,10 @@
         "docs/governance/CROWN.md",
         "docs/governance/CONVERSATION_OS.md",
         "docs/governance/VERIFICATION.md",
-        "docs/governance/WORK_OBJECTS.md"
+        "docs/governance/WORK_OBJECTS.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/recovery/task-index/PROVENANCE.md"
       ]
     },
     {
@@ -1391,6 +1394,93 @@
         "docs/programs/INTEGRATED_APPLICATION.md",
         "docs/governance/TASK_AUTHORITY.md",
         "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-OPERATING-GUIDE",
+      "path": "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "task-index-donor-recovery-ui-projection-and-task-authority-operation",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/recovery/task-index/PROVENANCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-AUTHORITY-BIND",
+      "path": "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "task-index-display-state-mapping-and-canonical-task-mutation-boundary",
+      "owner": "Task Authority",
+      "productionDate": "2026-09-26",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-TASK-INDEX-PROVENANCE",
+      "path": "docs/recovery/task-index/PROVENANCE.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "task-index-donor-provenance-row-level-reconciliation-and-recovery-workspace-lineage",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-SOVEREIGN-MODULE-TASKS",
+      "path": "docs/recovery/task-index/sovereign-module-tasks.json",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-35-task-export-vt-2940-through-vt-2974",
+      "owner": "Task Authority",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/recovery/task-index/PROVENANCE.md"
+      ]
+    },
+    {
+      "id": "DOC-GENERATED-TASK-INDEX-RECOVERY-HTML",
+      "path": "docs/recovery/task-index/ViewTube-Task-Index.html",
+      "class": "GENERATED",
+      "status": "NEEDS_REVIEW",
+      "concern": "reconstructed-1577-task-36-module-read-only-task-index-recovery-projection",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/recovery/task-index/PROVENANCE.md"
       ]
     }
   ],
