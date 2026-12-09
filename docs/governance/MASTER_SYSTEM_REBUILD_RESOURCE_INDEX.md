@@ -39,7 +39,7 @@ These are independent sibling domains under the Master System. They inherit shar
 
 | System | Canonical resource | Status |
 |---|---|---|
-| Conversation OS | `docs/governance/CONVERSATION_OS.md` | TO RECONCILE |
+| Conversation OS | `docs/governance/CONVERSATION_OS.md` | ACTIVE | Existing canonical authority; continue to reuse it, with no competing OS. |
 | Documentation Governance | `docs/governance/DOCUMENTATION.md` | ACTIVE |
 | Crown | `docs/governance/CROWN.md` | ACTIVE (read-only task status) |
 | Verification | `docs/governance/VERIFICATION.md` | ACTIVE |
