@@ -7,14 +7,14 @@ import {
 } from "../vaultImport"
 
 describe("Vault import preparation", () => {
- it("infers the canonical Vault kind from the browser file type", () => {
+ it("infers the canonical Vault kind from the browser file type", async () => {
   expect(await inferVaultAssetKind(new File(["x"], "shot.png", { type: "image/png" }))).toBe("image")
   expect(await inferVaultAssetKind(new File(["x"], "clip.mp4", { type: "video/mp4" }))).toBe("video")
   expect(await inferVaultAssetKind(new File(["x"], "mix.wav", { type: "audio/wav" }))).toBe("audio")
   expect(await inferVaultAssetKind(new File(["x"], "notes.md", { type: "text/markdown" }))).toBe("document")
  })
 
- it("prepares a staged import without creating a canonical Vault identity", () => {
+ it("prepares a staged import without creating a canonical Vault identity", async () => {
   const file = new File(["hello"], "notes.txt", { type: "text/plain" })
   const prepared = await createPendingVaultImport(
    file,
