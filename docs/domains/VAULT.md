@@ -3,7 +3,7 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-09  
 **Class:** DOMAIN_AUTHORITY  
-**Status:** ACTIVE — domain established; implementation baseline and plan reconciliation remain in progress  
+**Status:** ACTIVE — domain established; first library/import simplification slice implemented on an isolated branch; runtime certification pending  
 **Concern:** creator asset import, organization, storage, discovery, inspection, management, editing, preparation and production handoff  
 **Owner:** Vault Domain  
 **Registry ID:** DOC-DOMAIN-VAULT  
@@ -413,3 +413,8 @@ This domain does not authorize:
 - permanent VT task IDs or lifecycle changes outside Task Authority;
 - broad cross-domain integration architecture without a demonstrated dependency.
 
+## 18. Current implementation checkpoint (2026-12-09)
+
+The first implementation slice is being developed on `codex/vault-service-foundations-2026-12-09`, based on `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`. It adds automatic file detection, immutable detected types, batch import and group membership services, stale membership cleanup, persistent multi-group/multi-tag filters, the unified library legends, requested sort dimensions, result counts/progressive loading, and a consolidated staged import UI with bulk tag/group application.
+
+The implementation is not yet certified. Focused tests have been added but have not yet been run; TypeScript, production build, mobile/desktop runtime, failed-preflight retry, canonical Project-ID import assignment and per-row group editing remain open. The controlling execution details and acceptance gates are in `tasks/viewtube-vault/plan.md`.
