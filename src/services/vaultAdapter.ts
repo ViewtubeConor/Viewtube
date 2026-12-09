@@ -63,6 +63,8 @@ export interface VaultAssetSearchInput {
  updatedBefore?: number | null
  /** Restrict results to this precomputed group-union allow-list before sorting and limiting. */
  assetIds?: string[] | null
+ unassigned?: boolean
+ untagged?: boolean
  limit?: number
 }
 
@@ -83,6 +85,7 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    if (allowedAssetIds && !allowedAssetIds.has(asset.id)) return false
    if (input.projectId != null && asset.projectId !== input.projectId) return false
    if (input.projectName != null && asset.projectName !== input.projectName) return false
+   if (input.unassigned && (asset.projectId || asset.projectName)) return false
    if (input.toolId != null && asset.toolId !== input.toolId) return false
    if (input.kind != null && asset.kind !== input.kind) return false
    if (input.generationId != null && asset.generationId !== input.generationId) return false
@@ -132,12 +135,13 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    if (input.special === "archive" && !metadata.archivedAt) return false
    if (input.special === "trash" && !metadata.trashedAt) return false
    if (input.special === "active" && (metadata.archivedAt || metadata.trashedAt)) return false
-   if (tags.length) {
-    const assetTags = (asset.tags || []).map((tag) => String(tag).toLowerCase())
-    const matchesTags = tagMode === "any"
-     ? tags.some((tag) => assetTags.includes(tag))
-     : tags.every((tag) => assetTags.includes(tag))
-    if (!matchesTags) return false
+   if (tags.length || input.untagged) {
+    const assetTags = (asset.tags || []).map((tag) => String(tag).trim().toLowerCase()).filter(Boolean)
+    const matchesTags = tags.length
+     ? (tagMode === "any" ? tags.some((tag) => assetTags.includes(tag)) : tags.every((tag) => assetTags.includes(tag)))
+     : false
+    const matchesUntagged = input.untagged === true && assetTags.length === 0
+    if (!matchesTags && !matchesUntagged) return false
    }
    if (query) {
     const haystack = [
