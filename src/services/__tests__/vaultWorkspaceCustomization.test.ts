@@ -57,3 +57,52 @@ describe("Vault Library-first module order", () => {
   expect(readVaultWorkspaceState().moduleOrder).toEqual(["inspector", "asset-library"])
  })
 })
+
+
+
+describe("Vault simplified default visibility", () => {
+ beforeEach(() => localStorage.clear())
+
+ it("shows only the core creator workflow by default", () => {
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toEqual([
+   "asset-library",
+   "import-tags",
+   "inspector",
+  ])
+ })
+
+ it("migrates an untouched legacy default workspace to the simplified core", () => {
+  localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
+   ...DEFAULT_VAULT_WORKSPACE_STATE,
+   visibleModules: [
+    "asset-library", "image-workbench", "video-workbench", "compare-versions",
+    "import-tags", "text-editor", "workspace-notes", "task-center",
+    "health-center", "relationship-review", "inspector",
+   ],
+   moduleOrder: [
+    "asset-library", "image-workbench", "video-workbench", "compare-versions",
+    "import-tags", "text-editor", "workspace-notes", "task-center",
+    "health-center", "relationship-review", "inspector",
+   ],
+  }))
+
+  expect(readVaultWorkspaceState().visibleModules).toEqual([
+   "asset-library",
+   "import-tags",
+   "inspector",
+  ])
+ })
+
+ it("preserves a creator's explicitly customized module visibility", () => {
+  writeVaultWorkspaceState({
+   ...DEFAULT_VAULT_WORKSPACE_STATE,
+   visibleModules: ["asset-library", "video-workbench", "inspector"],
+  })
+
+  expect(readVaultWorkspaceState().visibleModules).toEqual([
+   "asset-library",
+   "video-workbench",
+   "inspector",
+  ])
+ })
+})
