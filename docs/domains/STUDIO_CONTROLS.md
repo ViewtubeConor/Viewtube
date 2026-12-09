@@ -92,6 +92,10 @@ This authority is being registered from the current integration branch, not cert
 
 No Studio branch has been merged or deleted by this registration.
 
+
+
+The PR #1 Studio/Controls/Toolbox path triage is recorded in [`PR1_STUDIO_SOURCE_DISPOSITION.md`](studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md) (registry ID `DOC-AUDIT-STUDIO-PR1-PATHS`). It classifies 461 lexical path matches into source families and existing owners; it is not a feature count, import list, or runtime certification.
+
 ## Completion gates
 
 - [ ] Current canonical source paths and all production consumers reconciled.
