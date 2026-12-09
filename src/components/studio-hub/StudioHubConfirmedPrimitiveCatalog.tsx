@@ -319,7 +319,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle": "Double Word Counter",
   "StudioLeftWordSlider · Slider + Numeric Right Rail": "Left Word Slider",
   "Button · V1–V7 · Proportional size grid": "Buttons",
-  "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons",
+  "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons & Badges",
   "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select": "Dropdowns",
   "StudioChatComposerDock · Message Composer Layout": "Chat Composer",
   "StudioRadio · All Five Sizes": "Choice Controls",
