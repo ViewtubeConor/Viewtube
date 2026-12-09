@@ -2910,7 +2910,7 @@ const CreatorVaultOS: React.FC = () => {
        subtitle="Compare two selected assets"
        icon={<Database />}
        paletteIndex={4}
-       isOpenInitial={Boolean(comparePair || selectedVersionStack.length)}
+       isOpenInitial={Boolean(comparePair)}
        persistenceId="vault-compare-versions"
       >
        <div ref={compareVersionsRef} tabIndex={-1} data-vault-compare-versions className="flex flex-col gap-3">
