@@ -106,3 +106,10 @@ No Studio branch has been merged or deleted by this registration.
 ## Master System relationship
 
 This domain is a sibling of every other registered domain. It inherits shared governance directly from the Master Sovereign System. Domain-to-domain integration is not presumed; record only concrete dependencies at the relevant interface, task, or plan when they actually exist.
+
+
+## Branch-level feature preservation
+
+The initial 12-candidate branch inventory is recorded in [`docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md`](studio-controls/BRANCH_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-STUDIO-BRANCH-MATRIX`). A fully paginated `studio` search returned 563 unique names; 12 high-signal branches have been compared against the current recovery base. Three historical candidates are ancestors with no unique commits; four focused/divergent branches contain unique implementation work requiring selective review; broader integration branches contain audit/handoff documents that need owner reconciliation.
+
+The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. Those conflict with the current ViewTube requirement for palette-driven colored outlines and no black widget text/strokes/borders. Such changes must be excluded or adapted, not imported wholesale. The current base already has canonical Resource Split Button and Panel Accordion primitives, so their old donor implementations must not be reintroduced.

@@ -1522,6 +1522,25 @@
         "docs/architecture/SIMPLE_AUTH_V1.md",
         "docs/domains/STUDIO_CONTROLS.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-STUDIO-BRANCH-MATRIX",
+      "path": "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+      "class": "AUDIT",
+      "status": "IN_PROGRESS",
+      "concern": "studio-controls-branch-feature-preservation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md"
+      ]
     }
   ],
   "legacyGlobalSources": [

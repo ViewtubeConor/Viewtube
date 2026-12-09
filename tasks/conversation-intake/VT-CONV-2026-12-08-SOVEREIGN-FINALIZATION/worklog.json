@@ -879,7 +879,7 @@
     {
       "itemId": "VT-CWI-SOV-010",
       "title": "Register Studio Controls and Beta Branch as independent Master domains",
-      "summary": "Reconcile the Studio Controls and Beta Branch systems independently under the Master Sovereign System.",
+      "summary": "Initial 12-branch inventory is complete; unique code donors and stale/ancestor branches are classified for selective review.",
       "details": "Created separate domain authorities, aligned existing Studio Controls skills/plans/docs, preserved the Beta 40-initiative readiness reference, and added a permanent rule that domains remain independent siblings. No pairwise cross-domain system or runtime-code merge was created. PR #4 is open and unmerged.",
       "kind": "INTEGRATION",
       "conversationState": "PARTIAL",
@@ -926,16 +926,21 @@
         "Beta branch current divergence: 121 ahead / 806 behind recovery branch",
         "Fully paginated GitHub branch-name search query studio returned 563 unique candidate branches; broad discovery pool only, not verified domain membership.",
         "PR #4 latest head 3aecc72cdebc5fd612428e3cbc72117c8c869420; 31 changed files; 59 commits in PR history; latest compare 59 ahead / 0 behind base.",
-        "Release-gates run 48223823755: production build, local smoke, calendar contracts, Brain quality loop, conversation/document tests passed; Studio/source governance, typecheck, Gemini contract and full suite failed."
+        "Release-gates run 48223823755: production build, local smoke, calendar contracts, Brain quality loop, conversation/document tests passed; Studio/source governance, typecheck, Gemini contract and full suite failed.",
+        "Initial 12-candidate Studio branch matrix created at docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md and registered as DOC-AUDIT-STUDIO-BRANCH-MATRIX.",
+        "Fully paginated studio search returned 563 unique candidate names; 12 high-signal candidates compared against current recovery base.",
+        "Ten-commit full-row selection/toggle catalog repair donor; 96-commit calendar/global primitive donor; 53-commit stroke/consumer migration donor; five-commit Vault migration donor inspected at commit-message and changed-path level.",
+        "Calendar/global primitive donor includes black TextBox/textarea focus/stroke changes that conflict with current palette-driven no-black widget rule; exclude or rework those changes.",
+        "Current base already contains canonical StudioResourceSplitButton and StudioPanelAccordion files; do not reintroduce old donor copies."
       ],
       "dependencies": [
         "VT-CWI-SOV-001",
         "VT-CWI-SOV-004"
       ],
       "blockers": [
-        "Commit-level and feature-level inventory of Studio candidate branches remains incomplete.",
-        "Studio browser/mobile visual verification remains incomplete.",
-        "Release-gate failures need owner-specific triage and separate repair work."
+        "Only 12 of 563 broad candidate names have been compared; remaining candidates require duplicate-head/ancestry clustering and targeted review.",
+        "Patch-level comparison against current canonical primitives and CI remains incomplete for the four unique donor branches.",
+        "Master Studio audit/handoff donor documents and the 113-path preservation ledger need reconciliation with current owners."
       ],
       "similarityKeys": [
         "studio controls domain",

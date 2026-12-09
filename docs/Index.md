@@ -78,6 +78,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Studio Controls](domains/STUDIO_CONTROLS.md) — canonical ownership for control primitives, tokens, control CSS, catalog and visual certification.
 - [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — branch provenance and selective feature preservation; not a second release or task authority.
 - [Beta feature-preservation matrix](domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) — initial 121-commit source inventory, changed-path records and owning-domain routing; patch review remains open.
+- [Studio branch-preservation matrix](domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md) — initial 12-candidate inventory, feature families, design conflicts and selective-review order.
 
 ## Documentation operations
 
