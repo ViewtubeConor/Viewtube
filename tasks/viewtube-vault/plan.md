@@ -657,3 +657,10 @@ Confirmed source findings:
 - **No destructive changes:** editors and compare/version services remain intact; this slice only makes contextual actions reliably reachable.
 - **CI baseline:** the previous release-gates run 417 completed with failure. Production build and local smoke passed. Failures included repository-wide unrelated TypeScript errors, Studio controls/catalog contracts, Gemini key context contract, and existing full-suite failures. The Vault workspace tests were not separately included in the focused-contracts job at that time. This is why the new focused Vault test command is now wired into CI.
 - **Next:** route text editing through Inspector for text/document assets; fold duplicate review and version history into the selected-asset context; replace Task Center's permanent panel with an activity entry point; preserve/export Workspace Notes before retiring their standalone surface.
+
+
+### 2026-12-09 — Execution record: contextual text editing
+
+- **Implemented:** selected text/Markdown documents now expose an **Edit Text Document** action in Inspector. It reveals the Text Editor module if hidden and navigates to it; the existing selected-document loading and save behavior remains the source of truth.
+- **Tests:** extended the contextual module visibility contract to cover text-editor reveal.
+- **Simplification outcome:** text editing remains a capability for creators who need it, but it no longer needs to be part of the default visible workspace or a separate first-stop navigation step.
