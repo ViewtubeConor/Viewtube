@@ -27,4 +27,7 @@ Use `viewtube-agent-instruction-controls` to inspect plugin-authored rules, see 
 
 ## Governance
 
+The normative domain boundary is [Studio Controls Domain Authority](../../domains/STUDIO_CONTROLS.md). This plugin and its specialist skills are procedures and tools subordinate to the repository's current Studio tokens, production primitives, styles, and registered specifications; they do not establish a parallel token, primitive, or policy registry. The repository steward skill remains `.claude/skills/viewtube-studio-design/SKILL.md`; the Codex entry is a pointer only.
+
+
 The repository's current `docs/registry.json` and normative docs remain authoritative. This is a skills/workflow package, not an autonomous runtime, shadow registry, token store, test database, or background monitor. It does not grant repository, browser, persistence, deployment, or Git permissions. Report only evidence actually observed.
