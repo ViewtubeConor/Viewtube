@@ -87,6 +87,22 @@ export const DEVELOPMENT_API_PATHS = [
   }
 ] as const
 
+
+export const DEVELOPMENT_INTERNAL_TOOL_PATHS = [
+  ["creator-canvas-os", "Creator Canvas OS"],
+  ["audience-loop-studio", "Audience Loop Studio"],
+  ["packaging-lab-pro", "Packaging Lab Pro"],
+  ["series-and-theme-generator", "Series and Theme Generator"],
+  ["project-command-kanban", "Project Command Kanban"],
+  ["publishing-schedule-architect", "Publishing Schedule Architect"],
+  ["cinematic-analytics-lab", "Cinematic Analytics Lab"],
+  ["retention-autopsy-experiment-engine", "Retention Autopsy Experiment Engine"],
+  ["brain-command-center", "Brain Command Center"],
+  ["workflow-chain-builder", "Workflow Chain Builder"],
+  ["shorts-extraction-studio", "Shorts Extraction Studio"],
+  ["creator-vault-os", "Creator Vault OS"],
+] as const
+
 export const getDevelopmentPathEntries = (): DevelopmentPathEntry[] => {
   const pages: DevelopmentPathEntry[] = PAGE_REGISTRY.map((entry) => ({
     path: entry.path, title: entry.title, section: entry.section, lifecycle: entry.lifecycle,
@@ -94,6 +110,7 @@ export const getDevelopmentPathEntries = (): DevelopmentPathEntry[] => {
     kind: "page", description: entry.description,
   }))
   if (!pages.some((entry) => entry.path === "/capabilities")) pages.push({ path: "/capabilities", title: "Capability Hub", section: "studio", lifecycle: "lab", visibility: "hidden", href: "/capabilities", kind: "page" })
+  for (const [toolId, title] of DEVELOPMENT_INTERNAL_TOOL_PATHS) pages.push({ path: "/tools/" + toolId, title, section: "system", lifecycle: "lab", visibility: "hidden", href: "/tools/" + toolId, kind: "page" })
   const infrastructure: DevelopmentPathEntry[] = DEVELOPMENT_API_PATHS.map((entry) => ({
     path: entry.path, title: entry.title, section: entry.kind, lifecycle: "infrastructure",
     visibility: "not a page", href: entry.href || entry.path, kind: "api",
