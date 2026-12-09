@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioSlider, StudioLeftWordCounter, StudioLeftWordSlider, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
+import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioSlider, StudioLeftWordCounter, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
 import { StudioInteractiveChecklist } from "./StudioInteractiveChecklist"
 import { StudioHubCompletePrimitiveCatalog } from "../../components/studio-hub/StudioHubCompletePrimitiveCatalog"
 import { StudioHubConfirmedPrimitiveCatalog } from "../../components/studio-hub/StudioHubConfirmedPrimitiveCatalog"
@@ -1432,24 +1432,9 @@ describe("Studio left word counter and word slider", () => {
     expect(html).toContain('aria-label="Decrease Word counter test"');
   });
 
-  it("renders a four-position slider with a synchronized numeric right section", () => {
-    const html = renderToStaticMarkup(
-      <StudioLeftWordSlider value={3} onValueChange={() => undefined} ariaLabel="Word slider test" />,
-    );
-    expect(html).toContain('data-vt-library-component="StudioLeftWordSlider"');
-    expect(html).toContain('data-vt-studio-slider="left-word"');
-    expect(html).toContain('type="range"');
-    expect(html).toContain('min="1"');
-    expect(html).toContain('max="4"');
-    expect(html).toContain('value="3"');
-    expect(html).toContain('aria-label="Word slider test"');
-    expect(html).toContain('>3</output>');
-  });
-
   it("registers both production primitives in the confirmed representative library", () => {
     const html = renderToStaticMarkup(<StudioHubConfirmedPrimitiveCatalog />);
     expect(html).toContain('data-vt-library-component="StudioLeftWordCounter"');
-    expect(html).toContain('data-vt-library-component="StudioLeftWordSlider"');
   });
 
   it("defines palette-state and slider geometry rules in the dedicated stylesheet", () => {
@@ -1457,7 +1442,6 @@ describe("Studio left word counter and word slider", () => {
     expect(css).toContain('[data-vt-studio-word-index="2"]');
     expect(css).toContain('[data-vt-studio-word-index="3"]');
     expect(css).toContain('[data-vt-studio-word-index="4"]');
-    expect(css).toContain(".vt-studio-left-word-slider");
     expect(css).toContain("prefers-reduced-motion");
   });
 });
