@@ -2391,8 +2391,8 @@ export const StudioCounter: React.FC<StudioCounterProps> = ({
     <StudioSplitShell
       layout={layout}
       sizeVariant={size}
-      className={studioClasses("vt-studio-counter", layout !== "double" && "vt-studio-side-counter", layout === "left" && "vt-studio-left-counter", interactionFocus.active && "is-interaction-focus", `is-${size}`, className)}
-      railClassName="vt-studio-counter__rail"
+      className={studioClasses(layout === "double" ? "vt-studio-counter" : "vt-studio-side-counter", layout === "left" && "vt-studio-left-counter", interactionFocus.active && "is-interaction-focus", `is-${size}`, className)}
+      railClassName={layout === "double" ? "vt-studio-counter__rail" : layout === "left" ? "vt-studio-left-counter__rail" : "vt-studio-side-counter__rail"}
       leftRailContent={layout === "right" ? undefined : layout === "double" ? horizontalLeft : verticalActions}
       rightRailContent={layout === "left" ? undefined : layout === "double" ? horizontalRight : verticalActions}
       shellProps={{ ...props, "data-vt-interaction-focus": interactionFocus.active ? "true" : undefined, onPointerDownCapture: interactionFocus.start, onPointerUpCapture: interactionFocus.end, onPointerCancelCapture: interactionFocus.end, role: "group", "aria-label": ariaLabel, "data-vt-studio-control-family": "counter", "data-vt-studio-control-kind": "studio-counter", "data-vt-library-component": props["data-vt-library-component"] ?? "StudioCounter", "data-vt-counter-layout": layout }}
