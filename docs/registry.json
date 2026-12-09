@@ -261,7 +261,7 @@
       "owner": "AI Platform + Account/Billing",
       "productionDate": "2026-12-09",
       "lastEdited": "2026-12-09",
-      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "lastAuditedMainSha": "b610b6048886e5a7887c85159cbcb9ea6a4ca773",
       "supersedes": [],
       "relatedAuthorities": [
         "docs/domains/BRAIN.md",
@@ -269,7 +269,13 @@
         "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
         "docs/Account.md",
         "docs/governance/TASK_AUTHORITY.md",
-        "docs/governance/VERIFICATION.md"
+        "docs/governance/VERIFICATION.md",
+        "docs/audits/GEMINI_MODEL_AND_PROVIDER_MODERNIZATION_INVENTORY_2026-12-09.md",
+        "docs/architecture/GEMINI_PROVIDER_GOVERNANCE_AND_VERSION_POLICY.md",
+        "docs/architecture/GEMINI_MODEL_CALLSITE_INVENTORY.md",
+        "docs/plans/VIEWTUBE_BRAIN_MODEL_GATEWAY_CONVERGENCE_PLAN_2026-10-29.md",
+        "docs/plans/VIEWTUBE_AI_PROMPT_MIGRATION_AND_QUALITY_GOVERNANCE_PLAN_2026-10-29.md",
+        "docs/plans/VIEWTUBE_PROVIDER_CREDENTIAL_SECURITY_AND_BYOK_PLAN_2026-10-29.md"
       ]
     },
     {
@@ -1863,6 +1869,26 @@
       "relatedAuthorities": [
         "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
         "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-GEMINI-MODEL-MODERNIZATION-20261209",
+      "path": "docs/audits/GEMINI_MODEL_AND_PROVIDER_MODERNIZATION_INVENTORY_2026-12-09.md",
+      "class": "AUDIT",
+      "status": "PARTIAL",
+      "concern": "gemini-model-provider-sdk-api-and-generation-modernization",
+      "owner": "AI Platform + Gemini Provider Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "b610b6048886e5a7887c85159cbcb9ea6a4ca773",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/domains/BRAIN.md",
+        "docs/architecture/GEMINI_PROVIDER_GOVERNANCE_AND_VERSION_POLICY.md",
+        "docs/architecture/GEMINI_MODEL_CALLSITE_INVENTORY.md",
+        "docs/specifications/PROMPTS.md",
         "docs/governance/VERIFICATION.md"
       ]
     }
