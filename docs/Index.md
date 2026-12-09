@@ -107,3 +107,11 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Publisher/Manager channel-connected controls plan](plans/VIEWTUBE_PUBLISHER_MANAGER_CHANNEL_CONNECTED_CONTROLS_PLAN_2026-10-09.md)
 - [Publisher metadata and Render conversation record](recovery/Conversation-Publisher-Metadata-Render-2026-10-09.md)
 - [Publisher Render API Startup Blocker](recovery/Publisher-Render-API-Startup-Blocker-2026-10-16.md)
+
+
+## Partnerships & Strategic Resources
+
+- [Partnerships & Strategic Resources Domain](domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md) — external partnerships, strategic plans, pitches, grants, funding, provider credits, sponsorships, agreements and outcomes.
+- [Source Inventory](domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md) — active and historical source reconciliation with provenance.
+- [Verified Opportunity Register](domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md) — dated official-source review of startup credits and New York funding leads; eligibility remains unassessed.
+- [Implementation Plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md) — staged operationalization and ownership boundaries.
