@@ -50,6 +50,7 @@ test("validateDocumentRegistry rejects duplicate IDs and competing active author
       activeEntry({
         path: "docs/duplicate.md",
         owner: "Competing Owner",
+        class: "PROGRAM",
       }),
     ],
   });
