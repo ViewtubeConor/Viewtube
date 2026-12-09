@@ -45,7 +45,7 @@
   overflow: hidden;
 }
 
-[data-vt-studio-control="true"][data-vt-studio-split]:not(.vt-studio-split-face) {
+[data-vt-studio-control="true"][data-vt-studio-split]:not(.vt-studio-split-shell):not(.vt-studio-split-face) {
   border: var(--vt-studio-control-stroke, 3px) solid #000;
   border-radius: var(--vt-studio-control-radius, 6px);
 }
