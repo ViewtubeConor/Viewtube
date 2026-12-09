@@ -7,9 +7,9 @@ const styles = readFileSync("src/styles/studio-control-system.css", "utf8");
 const catalog = readFileSync("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx", "utf8");
 
 test("StudioDoubleSplitSlider is built on the canonical double-split shell", () => {
-  assert.match(controls, /export const StudioDoubleSplitSlider[\s\S]*?layout="double"/);
-  assert.match(controls, /"data-vt-studio-slider": "double-split"/);
-  assert.match(controls, /leftRailContent=\{[\s\S]*?rightRailContent=\{/);
+  assert.match(controls, /export const StudioDoubleSplitSlider[\s\S]*?layout=\{layout\}/);
+  assert.match(controls, /"data-vt-studio-slider": layout === "double" \? "double-split" : layout/);
+  assert.match(controls, /leftRailContent=\{layout !== "right"/);
 });
 
 test("StudioDoubleSplitSlider exposes an accessible range with live value and reset action", () => {
@@ -36,7 +36,7 @@ test("slider styling keeps the L1 track and rectangular v2 handle at all Studio 
 
 test("confirmed primitive catalog includes standard, compact, and micro slider specimens", () => {
   assert.match(catalog, /StudioDoubleSplitSlider/);
-  assert.match(catalog, /StudioDoubleSplitSlider · Supreme \+ Standard \+ Compact \+ Mini \+ Micro/);
+  assert.match(catalog, /Studio Slider · Split Left \/ Split Right \/ Double Split · Five Sizes/);
 });
 
 
@@ -84,9 +84,9 @@ test("slider counter button geometry and icon sizing are inherited from the shar
 
 
 test("StudioSlider supports all three rail positions from one implementation", () => {
-  assert.match(controls, /layout\\?: "left" \\| "right" \\| "double"/);
-  assert.match(controls, /leftRailContent=\\{layout !== "right"/);
-  assert.match(controls, /rightRailContent=\\{layout === "right"/);
+  assert.match(controls, /layout\?: "left" \| "right" \| "double"/);
+  assert.match(controls, /leftRailContent=\{layout !== "right"/);
+  assert.match(controls, /rightRailContent=\{layout === "right"/);
   assert.match(controls, /export const StudioSlider = StudioDoubleSplitSlider/);
   assert.match(catalog, /StudioSlider layout="left"/);
   assert.match(catalog, /StudioSlider layout="right"/);
