@@ -1991,6 +1991,24 @@
         "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
         "docs/Account.md"
       ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-BETAWORKS-CAMP-STRATEGY",
+      "path": "docs/domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "betaworks-camp-specific-positioning-application-readiness-and-evidence-plan",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "NOT_AUDITED — prepared on partnerships domain working branch",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
