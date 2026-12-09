@@ -46,7 +46,7 @@ describe("Vault asset adapter", () => {
   const assets = [
    { id: "tagged", name: "Tagged", kind: "image", source: "local", projectName: null, tags: ["Brand"], metadata: {}, updatedAt: 4 },
    { id: "untagged", name: "Untagged", kind: "image", source: "local", projectName: null, tags: [], metadata: {}, updatedAt: 3 },
-   { id: "assigned", name: "Assigned", kind: "image", source: "local", projectName: "Campaign", tags: [], metadata: {}, updatedAt: 2 },
+   { id: "assigned", name: "Assigned", kind: "image", source: "local", projectName: "Campaign", tags: ["sponsor"], metadata: {}, updatedAt: 2 },
   ]
   localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify(assets))
 
