@@ -35,7 +35,7 @@ test("split text field hosts and resting inputs cover the entire editable face w
     assert.ok(geometry.includes(selector), `missing field family ${selector}`);
   }
   assert.match(geometry, /background(?:-color)?:\s*var\(--vt-field-fill-rest/);
-  assert.match(geometry, /:not\\(:focus\\):not\\(:focus-visible\\)/);
+  assert.match(geometry, /:not\(:focus\):not\(:focus-visible\)/);
   assert.match(fields, /--vt-field-fill-rest/);
 });
 
