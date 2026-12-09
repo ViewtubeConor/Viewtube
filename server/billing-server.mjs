@@ -1,3 +1,4 @@
+import { StripeConfigurationError, compareEventRecency, resolveTopupGrant, verifyStripeSignature } from "./stripe-webhook.mjs";
 import http from "node:http";
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
@@ -436,38 +437,6 @@ const createBillingPortalSession = async ({ userId, returnUrl }) => {
   return { portalUrl: data.url };
 };
 
-const parseStripeSignature = (headerValue) => {
-  const parts = String(headerValue || "").split(",");
-  const out = {};
-  for (const part of parts) {
-    const [k, v] = part.split("=");
-    if (k && v) out[k.trim()] = v.trim();
-  }
-  return out;
-};
-
-const verifyStripeSignature = (rawBodyBuffer, signatureHeader) => {
-  if (!STRIPE_WEBHOOK_SECRET) {
-    throw new Error("Missing STRIPE_WEBHOOK_SECRET.");
-  }
-
-  const { t, v1 } = parseStripeSignature(signatureHeader);
-  if (!t || !v1) {
-    return false;
-  }
-
-  const signedPayload = `${t}.${rawBodyBuffer.toString("utf8")}`;
-  const expected = crypto
-    .createHmac("sha256", STRIPE_WEBHOOK_SECRET)
-    .update(signedPayload, "utf8")
-    .digest("hex");
-
-  const a = Buffer.from(expected, "utf8");
-  const b = Buffer.from(v1, "utf8");
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
-};
-
 const upsertEntitlementFromEvent = async (event) => {
   const object = event?.data?.object || {};
   const metadata = { ...(object.subscription_details?.metadata || {}), ...(object.metadata || {}) };
@@ -491,7 +460,11 @@ const upsertEntitlementFromEvent = async (event) => {
 
   if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
     if ((metadata.mode || "subscription") === "topup" && metadata.topupSku) {
-      const topupCredits = metadata.topupSku === "topup_5" ? 8000 : metadata.topupSku === "topup_10" ? 18000 : 50000;
+      // An unknown SKU fails the event loudly. The previous ternary granted
+      // 50,000 credits to any product it did not recognise.
+      const grant = resolveTopupGrant(metadata.topupSku);
+      if (!grant.ok) throw new Error(`Stripe top-up SKU could not be resolved (${grant.reason}): ${grant.sku || "missing"}`);
+      const topupCredits = grant.credits;
       entitlements[userId] = {
         ...current,
         creditBalance: Number(current.creditBalance || 0) + topupCredits,
@@ -570,6 +543,11 @@ const upsertEntitlementFromEvent = async (event) => {
     });
   }
 
+  // Remember how far forward this account has been advanced. Anything older is
+  // treated as stale on arrival rather than replayed.
+  if (entitlements[userId]) {
+    entitlements[userId] = { ...entitlements[userId], lastStripeEventCreated: Number(event.created) || 0 };
+  }
   await writeJson(ENTITLEMENTS_FILE, entitlements);
 
   if (event.type === "invoice.paid") {
@@ -592,11 +570,44 @@ const upsertEntitlementFromEvent = async (event) => {
   }
 };
 
+const resolveEventUserId = async (event) => {
+  const object = event?.data?.object || {};
+  const metadata = { ...(object.subscription_details?.metadata || {}), ...(object.metadata || {}) };
+  const linkedSubscription = object.customer
+    ? await findServerSubscriptionByStripeCustomerId(object.customer)
+    : null;
+  return normalizeOwnerId(metadata.userId || object.client_reference_id || linkedSubscription?.viewtubeUserId);
+};
+
+/**
+ * Task 13 — ordering guard. Returns "stale" when this event is older than the
+ * newest one already applied for the same account, so an out-of-order delivery
+ * cannot undo a cancellation or double-grant a month.
+ */
+const checkEventRecency = async (event) => {
+  const userId = await resolveEventUserId(event);
+  if (!userId) return "current";
+  const entitlements = await readJson(ENTITLEMENTS_FILE);
+  const lastApplied = Number(entitlements[userId]?.lastStripeEventCreated || 0);
+  return compareEventRecency({ eventCreated: event?.created, lastAppliedCreated: lastApplied });
+};
+
 const handleWebhook = async (req, res) => {
   const bodyBuffer = await readBody(req);
   const signature = req.headers["stripe-signature"];
 
-  if (!verifyStripeSignature(bodyBuffer, signature)) {
+  let verification;
+  try {
+    verification = verifyStripeSignature({ rawBody: bodyBuffer, signatureHeader: signature, secret: STRIPE_WEBHOOK_SECRET });
+  } catch (error) {
+    if (error instanceof StripeConfigurationError) {
+      console.error("[billing] Stripe webhook verification is not configured.");
+      return json(res, 500, { error: "Billing webhook is not configured." });
+    }
+    throw error;
+  }
+  if (!verification.ok) {
+    console.warn(`[billing] Rejected Stripe webhook: ${verification.reason}`);
     return json(res, 400, { error: "Invalid Stripe signature." });
   }
 
@@ -613,6 +624,15 @@ const handleWebhook = async (req, res) => {
 
   if (!(await claimWebhookEvent(event.id, event.type || "unknown"))) {
     return json(res, 200, { received: true, duplicate: true });
+  }
+
+  // Stripe does not guarantee delivery order. Applying an older event on top of
+  // a newer one can resurrect a cancelled subscription or re-grant a month, so a
+  // stale event is acknowledged and dropped.
+  const ordering = await checkEventRecency(event);
+  if (ordering === "stale") {
+    await completeWebhookEvent(event.id);
+    return json(res, 200, { received: true, stale: true });
   }
 
   try {
