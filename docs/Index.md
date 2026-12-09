@@ -120,3 +120,4 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Verified opportunity register](domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md)
 - [Partner pipeline & pitch data room](domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md)
 - [Implementation plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md)
+- [Betaworks Camp application strategy](domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md) — current thesis, ViewTube positioning, capability evidence, demo plan, interview prep and application readiness.
