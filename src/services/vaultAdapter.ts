@@ -2,6 +2,7 @@ import type { GenerationArtifact, SuperToolId, VaultAsset, VaultAssetKind } from
 import { nexusSyncService } from "./nexusSyncService"
 import { getVaultAttentionReasons } from "./vaultAttention"
 import { canMutateVaultAsset, isVaultAssetProtected } from "./vaultMutationPolicy"
+import { removeVaultAssetFromCollections } from "./vaultManualCollections"
 
 export type VaultAssetLifecycle =
  | "DRAFT"
@@ -178,6 +179,24 @@ export const findVaultDuplicateByHash = (contentHash: string): VaultAsset | null
  )) || null
 }
 
+export const createImportedVaultAssets = (
+ inputs: Array<Omit<VaultAsset, "id" | "createdAt" | "updatedAt">>,
+): VaultAsset[] => {
+ if (!inputs.length) return []
+ const existing = readAssets()
+ const now = Date.now()
+ const created = inputs.map((input): VaultAsset => ({
+  ...input,
+  id: crypto.randomUUID(),
+  createdAt: now,
+  updatedAt: now,
+  tags: [...input.tags],
+  metadata: { ...(input.metadata || {}) },
+ }))
+ writeAssets([...created, ...existing])
+ return created
+}
+
 export const addVaultAsset = (
  input: Omit<VaultAsset, "id" | "createdAt" | "updatedAt">,
 ): VaultAsset => {
@@ -318,6 +337,11 @@ export const deleteVaultAsset = (id: string): boolean => {
  if (!canMutateVaultAsset(existing, "permanent-delete")) return false
 
  writeAssets(assets.filter((asset) => asset.id !== id))
+ try {
+  removeVaultAssetFromCollections(id)
+ } catch (error) {
+  console.warn("[vaultAdapter] Failed to clean deleted asset from manual groups", error)
+ }
  return true
 }
 
