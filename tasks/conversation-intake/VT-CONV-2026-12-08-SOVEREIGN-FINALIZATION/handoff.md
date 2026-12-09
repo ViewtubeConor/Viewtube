@@ -8,7 +8,7 @@
 **Source conversation link:** UNKNOWN  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Intended target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Base HEAD for this update:** `4ce84034c73842ee7445825b5565dd00ef19a7e2`  
+**Base HEAD for this update:** `770fcc670aad534c788c70ef0ab1b92e2e2f052a`  
 **Mission:** `VT-WORK-SOVEREIGN-FINALIZATION-2026-12`  
 **Last updated:** 2026-12-08  
 **Package status:** PARTIALLY_RECONCILED
@@ -24,9 +24,9 @@ The user requested finalization of the existing Sovereign Master System, with re
 - [ ] `VT-CWI-SOV-004` — Reconcile registry, resource index and provenance — PLANNED — N/A — Next: audit registry entries against active canonical docs and path existence.
 - [ ] `VT-CWI-SOV-005` — Complete stewardship script/workflow inventory — DISCOVERED — N/A — Next: map read/write effects, test coverage and CI wiring of existing audits.
 - [ ] `VT-CWI-SOV-006` — Certify agent onboarding, interrupted-work resumption and overlapping-writer conflict scenarios — PLANNED — N/A — Next: define repeatable scenarios and receipts.
-- [ ] `VT-CWI-SOV-007` — Align active agent contract index and status vocabulary — DISCOVERED — N/A — Next: correct stale Herald-era authority statements while preserving donor history.
+- [x] `VT-CWI-SOV-007` — Align active agent contract index and status vocabulary — VERIFIED_IN_CONVERSATION — Commit: `ce04ef1cf662be3947641eb78e6b79db6e149f28` — Next: preserve Herald source as donor; no further authority change.
 - [ ] `VT-CWI-SOV-008` — Audit existing governance and legacy projection scripts — DISCOVERED — N/A — Next: inspect full implementation/tests and decide reuse vs gap.
-- [ ] `VT-CWI-SOV-009` — Finish package conformance to canonical handoff schema — IN PROGRESS — N/A — Next: validate updated worklog against `conversation-work-log.schema.json` and handoff contract test.
+- [ ] `VT-CWI-SOV-009` — Finish package conformance to canonical handoff schema — PARTIAL — custom required-field/enum preflight passed with zero issues; full JSON Schema/test runner not executed — Next: run focused contract test in a checkout.
 
 ## Complete user instruction register
 
@@ -64,7 +64,7 @@ The user requested finalization of the existing Sovereign Master System, with re
 
 | Branch | Target | PR | Opened SHA | Current SHA at base of this update | Post-PR work | Merge SHA | Target presence | Classification |
 |---|---|---|---|---|---|---|---|---|
-| `fix/studio-controls-regression-recovery-2026-10-31` | same branch | none | `11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1` | `4ce84034c73842ee7445825b5565dd00ef19a7e2` | `81b768d`, `426ea81`, `4ce8403` | N/A | YES | UNMERGED_BRANCH (direct default-branch work; no PR) |
+| `fix/studio-controls-regression-recovery-2026-10-31` | same branch | none | N/A (no PR) | `770fcc670aad534c788c70ef0ab1b92e2e2f052a` | `81b768d`, `426ea81`, `4ce8403`, `75cf638`, `ce04ef1`, `fdb5cc2`, `fb753b1`, `770fcc6` | N/A | YES | UNMERGED_BRANCH (direct default-branch work; no PR) |
 
 ## Feature and application integration gaps
 
@@ -121,3 +121,14 @@ The user requested finalization of the existing Sovereign Master System, with re
 - [ ] Review reconciled or remaining blockers explicitly retained.
 
 **Normative authority:** `docs/governance/CONVERSATION_HANDOFFS.md` and `docs/governance/conversation-work-log.schema.json`.
+
+
+## Continuation audit — additional findings
+
+- Third Library donor `ViewTube-Task-Index-Canonical-VT15-Recovery-UI-Tasks-Added.html`: 1,297 unique IDs, same ID set as VT14, SHA-256 `754d81e4f75e7066af8774d123ef5f019316876f3b2b6a6851b764c0c39b4619`. It is not the 1,598-row source.
+- Read-only structured VNext candidate `themotionvisual/ViewTubeBUILD@task-index-vnext-phase-e-2026-09-27`: 1,542 tasks, 35 shards, next ID `vt-2940`, null imported lifecycles, empty evidence JSONL and no sovereign shard. It is not the resolved canonical writer.
+- Document registry: 72 entries and 13 capabilities; IDs/paths unique and registered paths resolve. The document-system validator reports six competing ACTIVE concern groups (four P1 packet docs per group). Task Index guide/bind and Sovereign front-door docs are not registered. The docs/agents plan-family survivor is Integrated Application.
+- Convergence audit logic reproduced with zero issues across 12 plan families, 10 workflows and 228 idea records. AI-systems governance logic reproduced with zero record/owner/source issues, zero stale claims/collisions/missing receipts. Actual npm commands were not run because no local checkout is available.
+- Existing mission `VT-MISSION-current-main-backlog-reconciliation` is already in progress and blocks Task Index mutation until the VNext writer is resolved. External PR #529 is open/non-mergeable and overlaps registry, plan-family, archive and Integrated Application changes; treat it as read-only prior art.
+- Commit `ce04ef1cf662be3947641eb78e6b79db6e149f28` corrected the active agent-contract index/status vocabulary and preserved Herald donor history.
+- Master journal/account-email policy remains a creator decision; do not copy the account identifier into new handoffs.
