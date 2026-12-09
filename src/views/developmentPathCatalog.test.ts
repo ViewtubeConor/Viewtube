@@ -10,6 +10,8 @@ describe("development path directory", () => {
     expect(paths.has("/simple-analytics")).toBe(true)
     expect(paths.has("/capabilities/feature-discovery-registry")).toBe(true)
     expect(paths.has("/tools/:toolId")).toBe(true)
+    expect(paths.has("/tools/creator-canvas-os")).toBe(true)
+    expect(paths.has("/tools/creator-vault-os")).toBe(true)
     expect(paths.has("/render-bench/:benchId")).toBe(true)
   })
   it("provides concrete destinations for dynamic route patterns", () => {
