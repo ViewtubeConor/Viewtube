@@ -2127,10 +2127,17 @@ const CreatorVaultOS: React.FC = () => {
           if (next) setSort(next as VaultWorkspaceSort)
          }}
          options={[
-          { value: "updated-desc", label: "NEWEST" },
-          { value: "updated-asc", label: "OLDEST" },
-          { value: "name-asc", label: "NAME A–Z" },
-          { value: "name-desc", label: "NAME Z–A" },
+          { value: "name-asc", label: "TITLE A–Z" },
+          { value: "name-desc", label: "TITLE Z–A" },
+          { value: "created-desc", label: "DATE NEWEST" },
+          { value: "created-asc", label: "DATE OLDEST" },
+          { value: "kind-asc", label: "TYPE A–Z" },
+          { value: "kind-desc", label: "TYPE Z–A" },
+          { value: "size-desc", label: "SIZE LARGEST" },
+          { value: "size-asc", label: "SIZE SMALLEST" },
+          { value: "updated-desc", label: "LAST EDITED NEWEST" },
+          { value: "updated-asc", label: "LAST EDITED OLDEST" },
+          { value: "tags-asc", label: "TAGS A–Z" },
          ]}
         />
         <StudioLegendMultiDropdown
@@ -2257,6 +2264,7 @@ const CreatorVaultOS: React.FC = () => {
          onClick={() => {
           setSelectedTags([])
           setSelectedGroupIds([])
+          setTagMatch("any")
           setActiveCollectionId(null)
           setSource("all")
           setFilterKind("all")
