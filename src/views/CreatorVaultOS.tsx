@@ -844,16 +844,11 @@ const CreatorVaultOS: React.FC = () => {
   ]
  }, [manualCollections, allAssets])
  const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
+ const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
-  () => resolveGroupAllowList(manualCollections, effectiveGroupIds, allAssets),
-  [manualCollections, effectiveGroupIds.join("|"), allAssets],
+  () => resolveGroupAllowList(manualCollections, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
+  [manualCollections, effectiveGroupIdsKey, allAssets],
  )
- const toggleTagFilter = (tag: string) => {
-  const value = normalizeVaultTag(tag)
-  setSelectedTags((current) => current.includes(value)
-   ? current.filter((item) => item !== value)
-   : [...current, value])
- }
 
  useEffect(() => {
   setAttentionNoteDraft(
@@ -983,7 +978,7 @@ const CreatorVaultOS: React.FC = () => {
 
  const applySmartCollection = (collection: VaultSmartCollection) => {
   setQuery(collection.query)
-  setSelectedTag(collection.tags[0] || null)
+  setSelectedTags(collection.tags.map(normalizeVaultTag))
   setFilterKind(collection.kind)
   setSource(collection.source)
   setFilterLifecycle(collection.lifecycle)
@@ -2202,7 +2197,7 @@ const CreatorVaultOS: React.FC = () => {
       {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
        <section aria-label="Vault active filters" className="flex flex-wrap gap-1">
         {selectedTags.map((tag) => (
-         <button type="button" onClick={() => setSelectedTags((current) => current.filter((value) => value !== tag))} aria-label={`Clear tag filter ${tag}`}>
+         <button key={tag} type="button" onClick={() => setSelectedTags((current) => current.filter((value) => value !== tag))} aria-label={`Clear tag filter ${tag}`}>
           <StudioSpectrumTag label={`TAG · ${tag === "__untagged__" ? "UNTAGGED" : tag} ×`} spectrumKey={tag} />
          </button>
         ))}
