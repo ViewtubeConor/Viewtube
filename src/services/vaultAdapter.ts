@@ -77,7 +77,7 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
  const query = String(input.query || "").trim().toLowerCase()
  const tags = (input.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean)
  const tagMode = input.tagMode || "all"
- const limit = Math.max(1, Math.min(100, input.limit || 25))
+ const limit = Math.max(1, Math.min(100000, input.limit || 25))
  const allowedAssetIds = input.assetIds == null ? null : new Set(input.assetIds)
 
  const filtered = listVaultAssets()
