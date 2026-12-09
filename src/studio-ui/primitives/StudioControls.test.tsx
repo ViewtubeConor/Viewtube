@@ -966,8 +966,8 @@ describe("Studio counter divider alignment and slider counter hold", () => {
   it("wires the double-split slider counter variant to the shared counter hold hook", () => {
     const source = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8");
     const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    const start = source.indexOf("export const StudioDoubleSplitSlider:");
-    const end = source.indexOf("StudioDoubleSplitSlider.displayName", start);
+    const start = source.indexOf("export const StudioSlider:");
+    const end = source.indexOf("StudioSlider.displayName", start);
     const slider = source.slice(start, end);
     expect(slider).toContain('leftControls === "counter"');
     expect(slider).toContain('useStudioCounterHold(-1, current, min, max, safeStep, adjustCounter');
