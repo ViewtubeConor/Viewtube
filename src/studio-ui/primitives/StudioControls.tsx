@@ -2352,7 +2352,6 @@ export interface StudioLeftCounterProps extends StudioCounterProps {
 }
 
 export type StudioLeftWordCounterProps = Omit<StudioCounterProps, "min" | "max" | "step">;
-export type StudioLeftWordSliderProps = Omit<StudioDoubleSplitSliderProps, "min" | "max" | "step" | "leftControls">;
 
 import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
 export const STUDIO_LEFT_WORD_OPTIONS = STUDIO_WORD_COUNTER_OPTIONS;
@@ -3253,33 +3252,7 @@ export const StudioDoubleSplitSlider = StudioSlider;
 StudioDoubleSplitSlider.displayName = "StudioDoubleSplitSlider";
 
 /** Four-position left counter + slider with a live numeric value in the right rail. */
-export const StudioLeftWordSlider: React.FC<StudioLeftWordSliderProps> = ({
-  value, onValueChange, size = "standard", className, disabled = false, ariaLabel = "Word slider",
-  ...props
-}) => {
-  const wordIndex = normalizeStudioLeftWordIndex(value);
-  const handleValueChange = React.useCallback((nextValue: number) => {
-    onValueChange(normalizeStudioLeftWordIndex(nextValue));
-  }, [onValueChange]);
-  return (
-    <StudioDoubleSplitSlider
-      {...props}
-      value={wordIndex}
-      onValueChange={handleValueChange}
-      min={1}
-      max={STUDIO_LEFT_WORD_OPTIONS.length}
-      step={1}
-      size={size}
-      disabled={disabled}
-      ariaLabel={ariaLabel}
-      leftControls="counter"
-      className={studioClasses("vt-studio-left-word-slider", className)}
-      data-vt-studio-slider="left-word"
-      data-vt-library-component="StudioLeftWordSlider"
-    />
-  );
-};
-StudioLeftWordSlider.displayName = "StudioLeftWordSlider";
+
 
 
 
