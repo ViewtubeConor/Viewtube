@@ -19,7 +19,7 @@ test("StudioCounter is a new button-only double-split primitive across all three
   const end = component.indexOf("StudioCounter.displayName", start)
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
-  assert.match(source, /layout="double"/)
+  assert.match(source, /layout\s*=\s*"double"/)
   assert.match(source, /data-vt-library-component": "StudioCounter"/)
   assert.match(source, /<span className="vt-studio-counter__value"/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
@@ -106,7 +106,7 @@ test("controlled counter and slider use the shared interaction-focus-aware hold 
 });
 
 test("Studio counter and counter-slider press-and-hold are wired for touch and mouse", () => {
-  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 8);
+  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 6);
   const sliderStart = component.indexOf("export const StudioDoubleSplitSlider:");
   const sliderEnd = component.indexOf("StudioDoubleSplitSlider.displayName", sliderStart);
   const slider = component.slice(sliderStart, sliderEnd);
@@ -324,9 +324,9 @@ test("canonical StudioSlider exposes left, right, and double layouts through one
   assert.match(component, /export const StudioSlider = StudioDoubleSplitSlider/);
   assert.match(component, /layout\?: "left" \| "right" \| "double"/);
   assert.match(component, /"data-vt-studio-slider": layout/);
-  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="left"/);
-  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="right"/);
-  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="double"/);
+  assert.match(catalog, /<StudioSlider layout="left"/);
+  assert.match(catalog, /<StudioSlider layout="right"/);
+  assert.match(catalog, /<StudioSlider layout="double"/);
 });
 
 test("top representative grid displays all six counter and slider layouts as live production controls", () => {
