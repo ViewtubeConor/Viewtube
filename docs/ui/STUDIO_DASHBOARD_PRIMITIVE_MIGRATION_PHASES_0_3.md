@@ -17,8 +17,8 @@
 
 | Dashboard donor | Native Studio destination | Migration boundary |
 |---|---|---|
-| `WidgetAccentRailModule` | `StudioAccentRailModule` | Rebuild using Studio palette roles, size tokens, and Studio square icon action |
-| `WidgetIconTitleModule` | `StudioIconTitleModule` | Rebuild monochromatic split-left anatomy with semantic icon color |
+| `WidgetAccentRailModule` | _removed 2026-12-09 (STUDIO-39)_ | Does not follow the Studio Controls design style; deleted everywhere, no replacement |
+| `WidgetIconTitleModule` | `StudioToneIconTitleModule` (`StudioIconTitleModule.tsx`) | Spectrum-driven `StudioIconTitleModule` removed 2026-12-09 (STUDIO-39); the tone split-left module is the only icon + title module |
 | `WidgetTinySpectrumIcon` + `WIDGET_TINY_ICON_SET` | `StudioSpectrumIcon` / `StudioIconBadge` | Preserve icon registry concept; own Studio spectrum mapping |
 | `WIDGET_METRIC_ICON_SET` | `StudioMetricIcon` / `STUDIO_METRIC_ICON_SET` | Preserve semantic metric-to-glyph/color identity; no dashboard imports |
 | `WidgetVideoMiniCard` | `StudioVideoModule` | Rebuild title/media/metadata anatomy with responsive media frame |
@@ -58,9 +58,8 @@
 - No dashboard imports.
 
 ### Phase 2 — Information modules
-- Export `StudioAccentRailModule` and `StudioIconTitleModule`.
-- Accent rail module supports arbitrary-height content, title/subtitle, optional expansion, and an optional canonical square Studio icon action.
-- Icon-title module supports monochromatic split-left anatomy, title/subtitle, semantic icon, and optional action.
+- (Removed 2026-12-09, STUDIO-39: `StudioAccentRailModule` and the spectrum `StudioIconTitleModule`.)
+- The tone icon-title module supports monochromatic split-left anatomy, title/subtitle, semantic icon, and optional action.
 - Preserve full-width default and avoid fixed content height.
 
 ### Phase 3 — Video modules and selector

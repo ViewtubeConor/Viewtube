@@ -11,7 +11,7 @@ The active catalog had drifted from the preserved donor. This recovery restores:
 - Side Text Counter and Side Text Counter Icon, using the current SideTextCounter-based field architecture.
 - Inline and split numeric steppers (Standard and Compact only).
 - Semantic spectrum icons, icon badges, and the stable metric icon registry.
-- Daily Oracle Accent Rail and split-left Icon + Title information modules.
+- Daily Oracle module and the tone split-left Icon + Title module (the Accent Rail Module and spectrum Icon Title Module were removed 2026-12-09, STUDIO-39).
 - 16:9 video module and searchable split-left video selector.
 - Panel Accordion.
 - Chat Response Shell and Response Metadata Row.

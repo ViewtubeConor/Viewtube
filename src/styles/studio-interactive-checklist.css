@@ -4,6 +4,8 @@
   --vt-check-stroke: var(--vt-studio-control-stroke, 3px);
   --vt-check-radius: var(--vt-studio-control-radius, 6px);
   --vt-check-control-size: var(--vt-studio-control-height, 44px);
+  /* Colour pair: every tint derives from the secondary (pair-b); no literal colours. */
+  --vt-check-secondary: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -51,7 +53,7 @@
 }
 
 .vt-studio-checklist__row[data-checked="true"] {
-  background: color-mix(in srgb, #36e0f6 12%, transparent);
+  background: color-mix(in srgb, var(--vt-check-secondary) 18%, #fff);
 }
 
 .vt-studio-checklist__row[data-disabled="true"] {
@@ -93,7 +95,7 @@
   margin: 8px 10px 10px;
   border: 2px solid #000;
   border-radius: 6px;
-  background: color-mix(in srgb, #36e0f6 18%, white);
+  background: color-mix(in srgb, var(--vt-check-secondary) 16%, #fff);
   overflow: hidden;
 }
 
@@ -102,7 +104,7 @@
   left: 0;
   top: 0;
   bottom: 0;
-  background: #36e0f6;
+  background: color-mix(in srgb, var(--vt-check-secondary) 62%, #fff);
   transition: width 180ms ease-out;
 }
 

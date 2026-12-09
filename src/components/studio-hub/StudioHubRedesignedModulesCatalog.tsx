@@ -5,7 +5,6 @@ import {
   StudioToneIconTitleModule,
   StudioInteractiveChecklist,
   StudioSpectrumSurface,
-  StudioAccentRailModule,
   StudioVideoModule,
   StudioVideoSelector,
   StudioMetricIcon,
@@ -107,19 +106,6 @@ export function StudioHubRedesignedModulesCatalog() {
             actionIcon={<ArrowRight aria-hidden="true" />}
             actionAriaLabel="Review audience signal"
           />
-          <StudioAccentRailModule
-            spectrum="purple"
-            title="Daily Oracle"
-            subtitle="A creator insight based on the latest available signals."
-            action={{
-              icon: <Settings2 aria-hidden="true" />,
-              label: "Open insight",
-              onClick: () => undefined,
-            }}
-          >
-            Your recent uploads are building a stronger returning-viewer pattern.
-            Review the latest audience signals before planning the next release.
-          </StudioAccentRailModule>
         </div>
       </ConfirmedPrimitiveModule>
 

@@ -5,7 +5,6 @@ import {
   Timer, TrendingUp, Users, Video, type LucideIcon,
 } from "lucide-react"
 import type { StudioControlSize } from "../tokens"
-import { StudioSquareIconButton } from "./StudioControls"
 import "../../styles/studio-control-entry.css"
 import "../../styles/studio-dashboard-primitives.css"
 
@@ -105,117 +104,6 @@ export function StudioMetricIcon({
       label={label ?? definition.label}
       className={className}
     />
-  )
-}
-
-export interface StudioModuleAction {
-  icon: React.ReactNode
-  label: string
-  onClick: React.MouseEventHandler<HTMLButtonElement>
-  disabled?: boolean
-}
-
-export interface StudioAccentRailModuleProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
-  spectrum: StudioSpectrumName
-  title?: React.ReactNode
-  subtitle?: React.ReactNode
-  action?: StudioModuleAction
-  collapsible?: boolean
-  defaultExpanded?: boolean
-  expanded?: boolean
-  onExpandedChange?: (expanded: boolean) => void
-  size?: StudioControlSize
-  children?: React.ReactNode
-}
-
-export function StudioAccentRailModule({
-  spectrum, title, subtitle, action, collapsible = false, defaultExpanded = true,
-  expanded, onExpandedChange, size = "standard", children, className, ...props
-}: StudioAccentRailModuleProps) {
-  const [localExpanded, setLocalExpanded] = React.useState(defaultExpanded)
-  const isExpanded = expanded ?? localExpanded
-  const setExpanded = (next: boolean) => {
-    if (expanded === undefined) setLocalExpanded(next)
-    onExpandedChange?.(next)
-  }
-  return (
-    <section
-      {...props}
-      className={["vt-studio-accent-rail-module", className].filter(Boolean).join(" ")}
-      data-vt-studio-module="accent-rail"
-      data-spectrum={spectrum}
-      data-size={size}
-      aria-label={typeof title === "string" ? title : undefined}
-    >
-      <span className="vt-studio-accent-rail-module__rail" aria-hidden="true" />
-      <div className="vt-studio-accent-rail-module__main">
-        {(title || subtitle) ? (
-          <div className="vt-studio-accent-rail-module__heading">
-            {title ? <strong>{title}</strong> : null}
-            {subtitle ? <span>{subtitle}</span> : null}
-          </div>
-        ) : null}
-        {children && (!collapsible || isExpanded) ? (
-          <div className="vt-studio-accent-rail-module__content">{children}</div>
-        ) : null}
-      </div>
-      {(action || collapsible) ? (
-        <div className="vt-studio-accent-rail-module__actions">
-          {action ? (
-            <StudioSquareIconButton
-              icon={action.icon}
-              label={action.label}
-              sizeVariant={size}
-              disabled={action.disabled}
-              onClick={action.onClick}
-            />
-          ) : null}
-          {collapsible ? (
-            <button
-              type="button"
-              className="vt-studio-module-disclosure"
-              aria-label={isExpanded ? "Collapse information" : "Expand information"}
-              aria-expanded={isExpanded}
-              onClick={() => setExpanded(!isExpanded)}
-            >
-              <span aria-hidden="true">{isExpanded ? "−" : "+"}</span>
-            </button>
-          ) : null}
-        </div>
-      ) : null}
-    </section>
-  )
-}
-
-export interface StudioIconTitleModuleProps extends Omit<React.HTMLAttributes<HTMLElement>, "title"> {
-  spectrum: StudioSpectrumName
-  icon: React.ReactNode
-  title: React.ReactNode
-  subtitle?: React.ReactNode
-  action?: React.ReactNode
-  size?: StudioControlSize
-}
-
-export function StudioIconTitleModule({
-  spectrum, icon, title, subtitle, action, size = "standard", className, ...props
-}: StudioIconTitleModuleProps) {
-  return (
-    <section
-      {...props}
-      className={["vt-studio-icon-title-module", className].filter(Boolean).join(" ")}
-      data-vt-studio-module="icon-title"
-      data-spectrum={spectrum}
-      data-size={size}
-    >
-      <span className="vt-studio-icon-title-module__icon" aria-hidden="true">
-        <StudioSpectrumIcon icon={icon} spectrum={spectrum} size={size} shape="square" />
-      </span>
-      <span className="vt-studio-icon-title-module__copy">
-        <strong>{title}</strong>
-        {subtitle ? <span>{subtitle}</span> : null}
-      </span>
-      {action ? <span className="vt-studio-icon-title-module__action">{action}</span> : null}
-    </section>
   )
 }
 
@@ -397,8 +285,6 @@ export const STUDIO_DASHBOARD_MIGRATION_PRIMITIVES = {
   spectrumIcon: StudioSpectrumIcon,
   iconBadge: StudioIconBadge,
   metricIcon: StudioMetricIcon,
-  accentRailModule: StudioAccentRailModule,
-  iconTitleModule: StudioIconTitleModule,
   videoModule: StudioVideoModule,
   videoSelector: StudioVideoSelector,
 } as const

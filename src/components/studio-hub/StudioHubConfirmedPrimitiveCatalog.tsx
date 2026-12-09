@@ -87,8 +87,6 @@ import {
   StudioSpectrumIcon,
   StudioIconBadge,
   StudioMetricIcon,
-  StudioAccentRailModule,
-  StudioIconTitleModule,
   StudioVideoModule,
   StudioVideoSelector,
   STUDIO_METRIC_ICON_SET,
@@ -335,7 +333,6 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Layout Builder · Module + Tool": "Layout Builder",
   "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro": "Left Counter",
   "Studio Spectrum + Metric Icons · Semantic Icon System": "Spectrum Icons",
-  "Accent Rail + Icon Title Information Modules": "Accent Rail",
   "Studio Video Module · Thumbnail + Text Anatomy": "Video Module",
   "Studio Video Selector · Searchable Split-left Menu": "Video Selector",
   "Studio Text Input · Standalone + Simple + Floating + Fixed Label": "Text Input",
@@ -633,9 +630,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioInterModule"><span>InterModule · STANDARD REPRESENTATIVE</span><StudioInterModule className="vt-studio-inter-host--bleed" title="INTERMODULE" startIcon={<Home aria-hidden="true" />} sizeVariant="standard" defaultOpen><p className="vt-confirmed-intermodule-prompt">Production intermodule with its rails extending to the containing module's inner borders.</p></StudioInterModule></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTwoLineInterModule"><span>Two-Line InterModule · STANDARD</span><StudioTwoLineInterModule title="CHANNEL SETTINGS" description="Identity and publishing preferences" startIcon={<Settings2 aria-hidden="true" />} sizeVariant="standard" defaultOpen><p>Two-line production intermodule specimen.</p></StudioTwoLineInterModule></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioMultiSectionModule"><span>Multi Section Module · STANDARD</span><StudioMultiSectionModule sizeVariant="standard" accessibleLabel="Multi section module specimen" items={[{ label: "OVERVIEW", icon: <Home aria-hidden="true" />, content: <p>Overview content.</p> }, { label: "SCHEDULE", icon: <Info aria-hidden="true" />, content: <p>Schedule content.</p> }, { label: "METADATA", icon: <Settings2 aria-hidden="true" />, content: <p>Metadata content.</p> }]} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAccentRailModule"><span>Accent Rail Module · STANDARD</span><StudioAccentRailModule spectrum="purple" title="Daily Oracle" subtitle="A creator insight based on the latest available signals." size="standard" action={{ icon: <Sparkles aria-hidden="true" />, label: "Open Daily Oracle insight", onClick: () => undefined }} collapsible defaultExpanded><p style={{ margin: 0 }}>Review the latest audience signals before planning the next release.</p></StudioAccentRailModule></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioIconTitleModule"><span>Icon Title Module · STANDARD</span><StudioIconTitleModule spectrum="cyan" icon={<Info aria-hidden="true" />} title="Channel connection restored" subtitle="Your creator workspace is ready to use." size="standard" action={<StudioSquareIconButton icon={<Check aria-hidden="true" />} label="Acknowledge connection restored" sizeVariant="standard" />} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioToneIconTitleModule"><span>Tone Icon Title Module · COMPATIBILITY ALIAS</span><StudioToneIconTitleModule spectrum="green" icon={<Check aria-hidden="true" />} title="Upload verified" subtitle="Alias of StudioIconTitleModule." size="standard" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioToneIconTitleModule"><span>Tone Icon Title Module · SPLIT-LEFT</span><StudioToneIconTitleModule spectrum="green" icon={<Check aria-hidden="true" />} title="Upload verified" subtitle="Tone-based split-left icon + title module." size="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumSurface"><span>Spectrum Surface · STANDARD</span><StudioSpectrumSurface title="SPECTRUM SURFACE" size="standard"><p style={{ margin: 0 }}>Full-bleed gradient panel with a spectrum divider.</p></StudioSpectrumSurface></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDailyOracleModule"><span>Daily Oracle Module · STANDARD</span><StudioDailyOracleModule title="Daily Oracle" body="Your recent uploads are building a stronger returning-viewer pattern." actionIcon={<Sparkles aria-hidden="true" />} actionAriaLabel="Open Daily Oracle insight" size="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioInteractiveChecklist"><span>Interactive Checklist · STANDARD</span><StudioInteractiveChecklist title="LAUNCH CHECKLIST" size="standard" items={[{ id: "thumb", label: "Thumbnail approved", description: "Final art exported", badge: "HIGH", badgeTone: "high", checked: true }, { id: "title", label: "Title locked", badge: "TODAY", badgeTone: "today" }, { id: "schedule", label: "Schedule premiere", badgeTone: "neutral" }]} /></div>
@@ -1407,26 +1402,6 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
             <StudioIconBadge icon={<Check aria-hidden="true" />} spectrum="green" size="compact">Verified</StudioIconBadge>
             <StudioIconBadge icon={<Sparkles aria-hidden="true" />} spectrum="purple" size="standard">AI insight</StudioIconBadge>
           </div>
-        </div>
-      </Family>
-      <Family title="Accent Rail + Icon Title Information Modules" nonDefaultSettings={[
-        "Accent rail is full-width and content-height; long or expanded content does not clip or force a fixed module height.",
-        "The action is the existing StudioSquareIconButton, not a dashboard-specific or catalog-only button.",
-        "Icon-title uses one monochromatic split-left surface with a semantic icon bay, flexible copy, and optional action slot.",
-      ]} provenance={<Provenance primitive="StudioAccentRailModule / StudioIconTitleModule" tsx="src/studio-ui/primitives/StudioDashboardPrimitives.tsx" css="src/styles/studio-dashboard-primitives.css" tokens="Studio 5-tier size contract · semantic spectrum rail · black outer stroke · square icon action" imports={["src/studio-ui/primitives/StudioDashboardPrimitives.tsx", "src/studio-ui/primitives/StudioControls.tsx"]} />}>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAccentRailModule">
-          <span>DAILY ORACLE · FULL-WIDTH EXPANDABLE INFORMATION</span>
-          <StudioAccentRailModule spectrum="purple" title="Daily Oracle" subtitle="A creator insight based on the latest available signals." size="standard"
-            action={{ icon: <Sparkles aria-hidden="true" />, label: "Open Daily Oracle insight", onClick: () => undefined }}
-            collapsible defaultExpanded>
-            <p style={{ margin: 0 }}>Your recent uploads are building a stronger returning-viewer pattern. Review the latest audience signals before planning the next release.</p>
-          </StudioAccentRailModule>
-        </div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioIconTitleModule">
-          <span>ICON + TITLE · MONOCHROMATIC INFORMATION SPLIT</span>
-          <StudioIconTitleModule spectrum="cyan" icon={<Info aria-hidden="true" />} title="Channel connection restored"
-            subtitle="Your creator workspace is ready to use." size="standard"
-            action={<StudioSquareIconButton icon={<Check aria-hidden="true" />} label="Acknowledge connection restored" sizeVariant="standard" />} />
         </div>
       </Family>
       <Family title="Studio Video Module · Thumbnail + Text Anatomy" nonDefaultSettings={[

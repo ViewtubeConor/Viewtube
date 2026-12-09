@@ -1688,7 +1688,8 @@ describe("Studio module visual regression contracts", () => {
     expect(oracle).toContain("background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));");
     expect(oracle).not.toContain("max-width: 22px");
     expect(iconTitle).toContain("--vt-icon-title-height: var(--vt-studio-control-height, 44px);");
-    expect(iconTitle).toContain("width: var(--vt-studio-control-icon-size, 38px);");
+    expect(iconTitle).toContain("width: calc(var(--vt-icon-title-height) - 2 * var(--vt-icon-title-stroke));");
+    expect(iconTitle).toContain("padding: 0 12px;");
     expect(iconTitle).toContain("--vt-icon-title-fill: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));");
     expect(iconTitle).not.toContain("#a5f3fc");
     expect(iconTitle).not.toContain("max-width: 28px");

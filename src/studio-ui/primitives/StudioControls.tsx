@@ -1623,6 +1623,7 @@ export const StudioSquareIconButtonGroup = React.forwardRef<HTMLDivElement, Stud
         data-vt-studio-square-icon-button-group="true"
         data-size={sizeVariant}
         className={studioClasses("vt-studio-square-icon-button-group", className)}
+        style={{ ...rest.style, "--vt-icon-group-count": items.length } as React.CSSProperties}
       >
         {items}
       </div>

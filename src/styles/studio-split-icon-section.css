@@ -183,3 +183,18 @@
   margin: 0;
   line-height: 0;
 }
+
+/* -- 5. STUDIO-40: the group is exactly its sections wide ---------------------
+   Width = n faces + (n + 1) strokes (two outer borders + n - 1 dividers), set
+   explicitly from the section count instead of letting a browser measure
+   max-content, which left an 18px black strip after the last square on iOS.
+   The shell carries no black fill, so slack can never show as a black section. */
+div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] {
+  width: calc(
+    var(--vt-icon-group-count, 5) * var(--vt-icon-group-inner, calc(var(--vt-icon-group-size, 44px) - 2 * var(--vt-icon-group-stroke, 3px)))
+    + (var(--vt-icon-group-count, 5) + 1) * var(--vt-icon-group-stroke, 3px)
+  ) !important;
+  max-width: 100%;
+  background: transparent !important;
+  overflow: hidden;
+}

@@ -45,8 +45,6 @@ import {
   WidgetTinySpectrumIcon,
   WIDGET_TINY_ICON_SET,
   WIDGET_METRIC_ICON_SET,
-  WidgetAccentRailModule,
-  WidgetIconTitleModule,
   WidgetRainbowDivider,
   WidgetRainbowPanel,
   WidgetModuleHeader,
@@ -419,11 +417,9 @@ describe("expanded widget compound primitives", () => {
     expect(markup).toContain('aria-label="Views"')
   })
 
-  it("renders edge-to-edge rail, icon-title, rainbow, and generic module compounds", () => {
+  it("renders rainbow and generic module compounds", () => {
     const markup = renderToStaticMarkup(
       <div>
-        <WidgetAccentRailModule spectrum="rose" title="Priority" detail="Today" />
-        <WidgetIconTitleModule spectrum="cyan" icon={<span>Icon</span>} title="Account" subtitle="Connected source" />
         <WidgetRainbowPanel>System map</WidgetRainbowPanel>
         <WidgetRainbowDivider />
         <WidgetModuleFrame
@@ -433,8 +429,6 @@ describe("expanded widget compound primitives", () => {
         </WidgetModuleFrame>
       </div>,
     )
-    expect(markup).toContain("widget-accent-rail-module")
-    expect(markup).toContain("widget-icon-title-module")
     expect(markup).toContain("widget-rainbow-panel")
     expect(markup).toContain("widget-rainbow-divider")
     expect(markup).toContain("widget-module-header-controls")

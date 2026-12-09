@@ -14,7 +14,7 @@ describe("Confirmed Primitive Library recovery", () => {
     const expected = [
       "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioInlineStepper", "StudioSplitStepper",
       "StudioPanelAccordion", "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
-      "StudioAccentRailModule", "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
+      "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
       "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn",
       "StudioResponseMetaRow", "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",
     ]
@@ -29,7 +29,7 @@ describe("Confirmed Primitive Library recovery", () => {
     expect(classifyConfirmedCatalogTitle("Chat Response Shell + Response Metadata Row")).toBe("chat-meta")
     expect(classifyConfirmedCatalogTitle("Calendar Event Chips + Multi-day Bars + Thumbnail Events")).toBe("calendar")
     expect(classifyConfirmedCatalogTitle("Studio Spectrum + Metric Icons · Semantic Icon System")).toBe("tags-status")
-    expect(classifyConfirmedCatalogTitle("Accent Rail + Icon Title Information Modules")).toBe("modules-frames")
+    expect(classifyConfirmedCatalogTitle("Icon Title Information Modules")).toBe("modules-frames")
     expect(classifyConfirmedCatalogTitle("Studio Video Module · Thumbnail + Text Anatomy")).toBe("modules-frames")
     expect(classifyConfirmedCatalogTitle("Studio Video Selector · Searchable Split-left Menu")).toBe("dropdowns")
   })
@@ -37,8 +37,8 @@ describe("Confirmed Primitive Library recovery", () => {
   it("keeps the restored representatives and family specimens in the active nested catalog", () => {
     for (const name of [
       "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioInlineStepper", "StudioSplitStepper",
-      "StudioPanelAccordion", "StudioSpectrumIcon", "StudioMetricIcon", "StudioAccentRailModule",
-      "StudioIconTitleModule", "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
+      "StudioPanelAccordion", "StudioSpectrumIcon", "StudioMetricIcon",
+      "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
     "StudioDataVisualModule", "StudioResponseMetaRow",
       "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",
     ]) {
