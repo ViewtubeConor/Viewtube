@@ -2906,8 +2906,8 @@ const CreatorVaultOS: React.FC = () => {
 
       <SubToolbox
        style={moduleStyle("compare-versions" as VaultWorkspaceModuleId)}
-       title="Compare & Versions"
-       subtitle="Compare selected assets and inspect canonical versions"
+       title="Compare Assets"
+       subtitle="Compare two selected assets"
        icon={<Database />}
        paletteIndex={4}
        isOpenInitial={Boolean(comparePair || selectedVersionStack.length)}
@@ -3029,37 +3029,7 @@ const CreatorVaultOS: React.FC = () => {
         ) : (
          <StudioTextBox size="standard" role="status" aria-live="polite">{"Select exactly two assets to compare their previews and metadata differences."}</StudioTextBox>
         )}
-         <div>
-          <div className="mb-2 text-xs font-black uppercase opacity-60">Versions</div>
-          {selectedVersionStack.length ? (
-           <>
-            <div className="flex gap-2 overflow-x-auto pb-1">
-            {selectedVersionStack.map((version) => {
-             const asset = allAssets.find((candidate) => candidate.id === version.assetId)
-             return (
-              <SubToolboxInnerActionButton
-               key={version.id}
-               label={`V${version.version} · ${version.label || asset?.name || version.assetId}`}
-               iconName="layers"
-               tone={version.assetId === selectedAsset?.id ? "pink" : "cyan"}
-               onClick={() => setSelectedAssetIds([version.assetId])}
-              />
-             )
-            })}
-            </div>
-            {selectedVersionRecord ? (
-             <SubToolboxInnerActionButton
-              label="Detach Version as Independent Asset"
-              iconName="layers"
-              tone="purple"
-              onClick={detachSelectedVersion}
-             />
-            ) : null}
-           </>
-          ) : (
-           <StudioTextBox size="standard" role="status" aria-live="polite">{"No canonical version stack is recorded for this asset."}</StudioTextBox>
-          )}
-         </div>
+
 
        </div>
       </SubToolbox>
@@ -3878,6 +3848,37 @@ const CreatorVaultOS: React.FC = () => {
           </section>
          ) : null}
          <div>
+         <section aria-label="Version history" data-vault-inspector-version-history className="border-t-[3px] border-current pt-3">
+          <div className="mb-2 text-xs font-black uppercase opacity-60">Version History</div>
+          {selectedVersionStack.length ? (
+           <>
+            <div className="flex gap-2 overflow-x-auto pb-1">
+            {selectedVersionStack.map((version) => {
+             const asset = allAssets.find((candidate) => candidate.id === version.assetId)
+             return (
+              <SubToolboxInnerActionButton
+               key={version.id}
+               label={`V${version.version} · ${version.label || asset?.name || version.assetId}`}
+               iconName="layers"
+               tone={version.assetId === selectedAsset?.id ? "pink" : "cyan"}
+               onClick={() => setSelectedAssetIds([version.assetId])}
+              />
+             )
+            })}
+            </div>
+            {selectedVersionRecord ? (
+             <SubToolboxInnerActionButton
+              label="Detach Version as Independent Asset"
+              iconName="layers"
+              tone="purple"
+              onClick={detachSelectedVersion}
+             />
+            ) : null}
+           </>
+          ) : (
+           <StudioTextBox size="standard" role="status" aria-live="polite">{"No canonical version stack is recorded for this asset."}</StudioTextBox>
+          )}
+         </section>
           <div className="mb-2 text-xs font-black uppercase opacity-60">Notes</div>
           <StudioTextArea
            key={selectedAsset.id}
