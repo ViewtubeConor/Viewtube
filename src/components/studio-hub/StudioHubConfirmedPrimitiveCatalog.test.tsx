@@ -1294,3 +1294,24 @@ describe("Studio icon and expanded split-module geometry regressions", () => {
     expect(css).toContain("border-bottom: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px)) solid #000;");
   });
 });
+
+
+describe("split button and badge Confirmed Library parity", () => {
+  it("shows left, right, and double split buttons and badges together across all five size tiers", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
+    const start = source.indexOf("const ConfirmedStudioSplitButtonFamily");
+    const end = source.indexOf("const ConfirmedStudioDropdownFamily", start);
+    const family = source.slice(start, end);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    for (const primitive of [
+      "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
+      "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
+    ]) {
+      expect(family).toContain("<" + primitive);
+    }
+    for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
+      expect(family).toContain('sizeVariant={size}');
+    }
+  });
+});
