@@ -840,26 +840,6 @@ describe("Studio Circle Icon Button", () => {
   })
 })
 
-describe("confirmed Studio primitive catalog ownership", () => {
-  it("registers the simple dropdown and split stepper from the canonical Studio Controls module", () => {
-    const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
-    const controls = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8")
-    const publicApi = readFileSync(resolve(process.cwd(), "src/studio-ui/index.ts"), "utf8")
-    expect(catalog).toContain('import {')
-    expect(catalog).toContain('StudioSplitStepper')
-    expect(catalog).not.toContain('SubToolboxSplitStepper')
-    expect(catalog).toContain('primitive="StudioSplitStepper"')
-    expect(catalog).toContain('tsx="src/studio-ui/primitives/StudioControls.tsx"')
-    expect(catalog).toContain('primitive="StudioSimpleDropdown" tsx="src/studio-ui/primitives/StudioControls.tsx"')
-    expect(catalog).toContain('data-vt-library-component="StudioSplitStepper"')
-    expect(controls).toContain("export const StudioSplitStepper")
-    expect(controls).toContain("export const StudioSimpleDropdown")
-    expect(publicApi).toContain("StudioSplitStepper")
-    expect(publicApi).toContain("StudioSimpleDropdown")
-  })
-})
-
-
 describe("canonical Studio dropdown menu visual contract", () => {
   it("keeps the multi-select panel primary-filled with white rows and secondary selected rows", () => {
     const css = readStudioControlCss()
@@ -876,20 +856,18 @@ describe("canonical Studio dropdown menu visual contract", () => {
   })
 })
 
-describe("Studio Controls owns dropdown and stepper implementations", () => {
-  it("keeps the simple dropdown and both stepper variants inside the canonical StudioControls module", async () => {
+describe("Studio Controls owns dropdown implementations", () => {
+  it("keeps the simple dropdown inside the canonical StudioControls module", async () => {
     const controls = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8")
     const css = readStudioControlCss()
     expect(controls).toContain("export const StudioSimpleDropdown")
-    expect(controls).toContain("export const StudioSplitStepper")
-    expect(controls).toContain("export const StudioInlineStepper")
+    expect(controls).not.toContain("StudioSplitStepper")
+    expect(controls).not.toContain("StudioInlineStepper")
     expect(controls).toContain("export const StudioDropdown")
     expect(controls).toContain("export const StudioLegendMultiDropdown")
     expect(controls).not.toContain('from "./StudioSimpleDropdown"')
-    expect(controls).not.toContain('from "./StudioSplitStepper"')
-    expect(controls).not.toContain('from "./StudioInlineStepper"')
-    expect(css).toContain(".vt-studio-split-stepper")
-    expect(css).toContain(".vt-studio-inline-stepper")
+    expect(css).not.toContain(".vt-studio-split-stepper")
+    expect(css).not.toContain(".vt-studio-inline-stepper")
   })
 
   it("uses the canonical compact square-button size for tag editor actions", () => {

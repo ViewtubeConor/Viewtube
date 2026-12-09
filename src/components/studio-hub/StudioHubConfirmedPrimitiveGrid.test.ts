@@ -27,14 +27,11 @@ describe("Confirmed Primitive Library grid contract", () => {
     expect(grid).not.toMatch(/\.vt-confirmed-(?:catalog|family|variants|variant)[^{]*\{[^}]*\b(?:height|border-radius|box-shadow|font-size|font-weight):/s);
   });
 
-  it("registers the real inline and split stepper exports rather than mock controls", () => {
-    expect(catalog).toContain('primitive="StudioInlineStepper"');
-    expect(catalog).toContain('data-vt-library-component="StudioInlineStepper"');
-    expect(catalog).toContain('primitive="StudioSplitStepper"');
-    expect(catalog).toContain('data-vt-library-component="StudioSplitStepper"');
-    expect(controls).toContain("export const StudioInlineStepper");
-    expect(controls).toContain("export const StudioSplitStepper");
-    expect(publicApi).toContain("StudioInlineStepper");
-    expect(publicApi).toContain("StudioSplitStepper");
+  it("does not ship the removed inline and split steppers or the video module/selector", () => {
+    for (const name of ["StudioInlineStepper", "StudioSplitStepper", "StudioVideoModule", "StudioVideoSelector"]) {
+      expect(catalog).not.toContain(name);
+      expect(controls).not.toContain(name);
+      expect(publicApi).not.toContain(name);
+    }
   });
 });

@@ -21,8 +21,6 @@ export {
   StudioNumberInput,
   StudioSplitLeftDropdown,
   StudioBrainStatusIndicator,
-  StudioInlineStepper,
-  StudioSplitStepper,
   StudioDoubleSplitSlider,
   StudioTwoLineButton,
   StudioSplitTwoLineButton,
@@ -135,14 +133,12 @@ export type { StudioPanelAccordionProps, StudioPanelAccordionItem } from "./prim
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
 export { StudioVideoCatalogDropdown, StudioVideoStandIn } from "./primitives/StudioVideoCatalogDropdown"
-export type { StudioVideoCatalogDropdownProps } from "./primitives/StudioVideoCatalogDropdown"
+export type { StudioVideoCatalogDropdownProps, StudioVideoOption } from "./primitives/StudioVideoCatalogDropdown"
 export { StudioLayoutBuilder, STUDIO_LAYOUT_BUILDER_ENTRIES } from "./primitives/StudioLayoutBuilder"
 export {
   StudioSpectrumIcon,
   StudioIconBadge,
   StudioMetricIcon,
-  StudioVideoModule,
-  StudioVideoSelector,
   STUDIO_SPECTRUM_COLORS,
   STUDIO_METRIC_ICON_SET,
   STUDIO_DASHBOARD_MIGRATION_PRIMITIVES,
@@ -153,9 +149,6 @@ export type {
   StudioSpectrumIconProps,
   StudioIconBadgeProps,
   StudioMetricIconProps,
-  StudioVideoModuleProps,
-  StudioVideoOption,
-  StudioVideoSelectorProps,
 } from "./primitives/StudioDashboardPrimitives";
 export type { StudioLayoutBuilderProps, StudioLayoutBuilderEntry, StudioLayoutBuilderWidth } from "./primitives/StudioLayoutBuilder";
 export type { StudioComponentGridProps, StudioComponentGridCellProps, StudioGridSize, StudioGridCorners } from "./primitives/StudioComponentGrid";

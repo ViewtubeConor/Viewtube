@@ -61,8 +61,6 @@ import {
   StudioSideToggle,
   StudioDoubleSideToggle,
   StudioBarToggle,
-  StudioInlineStepper,
-  StudioSplitStepper,
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioPanelAccordion } from "../../studio-ui/primitives/StudioPanelAccordion"
 import { StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
@@ -78,8 +76,6 @@ import {
   StudioSpectrumIcon,
   StudioIconBadge,
   StudioMetricIcon,
-  StudioVideoModule,
-  StudioVideoSelector,
   STUDIO_METRIC_ICON_SET,
 } from "../../studio-ui/primitives/StudioDashboardPrimitives"
 import "./studio-hub-primitive-catalogs.css"
@@ -406,8 +402,6 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(12)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
   const [sideTextCounterIconValue, setSideTextCounterIconValue] = React.useState("36")
-  const [inlineStepperValue, setInlineStepperValue] = React.useState(24)
-  const [splitStepperValue, setSplitStepperValue] = React.useState(36)
   const [sideTextCounterValue, setSideTextCounterValue] = React.useState("42")
   const [composerValue, setComposerValue] = React.useState("Draft a response…")
   const [compatToggleValue, setCompatToggleValue] = React.useState(false)
@@ -429,7 +423,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         "The double-split face uses two square rails and one divider; module and accordion geometry is documented in the dedicated families.",
       ]}
       provenance={<Provenance
-        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioLeftWordSlider · StudioDoubleSplitSlider · StudioInlineStepper · StudioSplitStepper · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
+        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioLeftWordSlider · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
         tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
         css="src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css"
         tokens="44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract"
@@ -1116,12 +1110,6 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
   const [choiceChecks, setChoiceChecks] = React.useState<boolean[]>(Array(5).fill(false))
   const [leftCounterValues, setLeftCounterValues] = React.useState([6, 6, 6, 6, 6])
   const [number, setNumber] = React.useState("12")
-  const [migrationVideoId, setMigrationVideoId] = React.useState("video-1")
-  const migrationVideos = [
-    { id: "video-1", title: "Building a Better Creator Workflow", duration: "12:42", metadata: "8.4K views", status: "Published" },
-    { id: "video-2", title: "The Studio Setup Tour", duration: "08:18", metadata: "3.1K views", status: "Published" },
-    { id: "video-3", title: "Planning the Next Upload", duration: "15:30", metadata: "Draft", status: "In progress" },
-  ]
   const dropdownOptions = [
     { value: "balanced", label: "BALANCED" },
     { value: "focused", label: "FOCUSED" },
@@ -1246,33 +1234,6 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
             <StudioIconBadge icon={<Check aria-hidden="true" />} spectrum="green" size="compact">Verified</StudioIconBadge>
             <StudioIconBadge icon={<Sparkles aria-hidden="true" />} spectrum="purple" size="standard">AI insight</StudioIconBadge>
           </div>
-        </div>
-      </Family>
-      <Family title="Studio Video Module · Thumbnail + Text Anatomy" nonDefaultSettings={[
-        "The media frame retains a 16:9 ratio and uses object-fit cover; it is never stretched to fill arbitrary module height.",
-        "Eyebrow and title render above the thumbnail; supporting text, metadata, and footer render below it.",
-        "Missing thumbnails have an explicit fallback; selection state is optional and data remains caller-owned.",
-      ]} provenance={<Provenance primitive="StudioVideoModule" tsx="src/studio-ui/primitives/StudioDashboardPrimitives.tsx" css="src/styles/studio-dashboard-primitives.css" tokens="16:9 media frame · full-width content · responsive variable-height text regions" imports={["src/studio-ui/primitives/StudioDashboardPrimitives.tsx"]} />}>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoModule">
-          <span>VIDEO MODULE · UPPER TITLE + THUMBNAIL + LOWER METADATA</span>
-          <StudioVideoModule eyebrow="LATEST UPLOAD" title="Building a Better Creator Workflow" supportingText="A practical walkthrough of the new creator process."
-            metadata="12:42 · 8.4K views · Published" footer="Video details supplied by the consuming feature." selected />
-        </div>
-      </Family>
-      <Family title="Studio Video Selector · Searchable Split-left Menu" nonDefaultSettings={[
-        "Controlled value and onValueChange keep selection state in the owning workflow; the selector owns only query and open-menu state.",
-        "Search field sits in the menu's top row; option rows contain thumbnail, title, duration, metadata, and status.",
-        "Arrow keys move between options, Enter selects, and Escape closes the menu. Loading and empty states are explicit.",
-        "Video records and thumbnail URLs are supplied by the consumer; the selector performs no network requests.",
-      ]} provenance={<Provenance primitive="StudioVideoSelector" tsx="src/studio-ui/primitives/StudioDashboardPrimitives.tsx" css="src/styles/studio-dashboard-primitives.css" tokens="Standard / Compact · split thumbnail rail · searchable listbox · controlled selection" imports={["src/studio-ui/primitives/StudioDashboardPrimitives.tsx", "src/studio-ui/index.ts"]} />}>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoSelector">
-          <span>STANDARD · SEARCH AND SELECT A VIDEO</span>
-          <StudioVideoSelector label="Select a video" options={migrationVideos} value={migrationVideoId} onValueChange={setMigrationVideoId} />
-          <span aria-live="polite">SELECTED VIDEO: {migrationVideos.find(video => video.id === migrationVideoId)?.title ?? "None"}</span>
-        </div>
-        <div className="vt-confirmed-variant is-full-row">
-          <span>COMPACT · DISCONNECTED / EMPTY DATA</span>
-          <StudioVideoSelector label="No videos available" options={[]} value="" onValueChange={() => undefined} size="compact" emptyMessage="Connect a channel to browse videos." />
         </div>
       </Family>
     </>
@@ -1894,43 +1855,6 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       {additionalPrimitiveSections}
     </ConfirmedCatalogFamilyGroups>
   </ConfirmedCatalogSizeProvider>
-  )
-}
-
-const ConfirmedStudioNumericStepperFamily: React.FC = () => {
-  const sizes = ["standard", "compact"] as const
-  const [inlineValues, setInlineValues] = React.useState([12, 8])
-  const [splitValues, setSplitValues] = React.useState([12, 8])
-  const updateAt = (setter: React.Dispatch<React.SetStateAction<number[]>>, index: number, value: number) =>
-    setter(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
-  return (
-    <Family
-      title="Studio Numeric Steppers · Inline + Split"
-      nonDefaultSettings={[
-        "The production APIs support Standard and Compact only; Supreme, Mini, and Micro are intentionally not advertised.",
-        "Inline Stepper places decrement/increment actions around an editable number field.",
-        "Split Stepper keeps the editable number field beside one secondary action rail.",
-        "Each size and layout has independent controlled value state with the same min/max and step behavior.",
-      ]}
-      provenance={<Provenance primitive="StudioInlineStepper / StudioSplitStepper" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="44px Standard / 28px Compact · editable numeric value · bounded increment/decrement actions" imports={["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/tokens.ts"]} />}
-    >
-      <div className="vt-confirmed-toggle-subfamily">
-        <strong>INLINE STEPPER · STANDARD / COMPACT</strong>
-        {sizes.map((size, index) => <div className="vt-confirmed-variant is-full-row" key={"inline-" + size} data-vt-library-component="StudioInlineStepper">
-          <span>INLINE STEPPER · {size.toUpperCase()}</span>
-          <StudioInlineStepper size={size} value={inlineValues[index]} onValueChange={value => updateAt(setInlineValues, index, value)}
-            min={0} max={100} step={1} ariaLabel={size + " inline stepper value"} />
-        </div>)}
-      </div>
-      <div className="vt-confirmed-toggle-subfamily">
-        <strong>SPLIT STEPPER · STANDARD / COMPACT</strong>
-        {sizes.map((size, index) => <div className="vt-confirmed-variant is-full-row" key={"split-" + size} data-vt-library-component="StudioSplitStepper">
-          <span>SPLIT STEPPER · {size.toUpperCase()}</span>
-          <StudioSplitStepper size={size} value={splitValues[index]} onValueChange={value => updateAt(setSplitValues, index, value)}
-            min={0} max={100} step={1} ariaLabel={size + " split stepper value"} />
-        </div>)}
-      </div>
-    </Family>
   )
 }
 

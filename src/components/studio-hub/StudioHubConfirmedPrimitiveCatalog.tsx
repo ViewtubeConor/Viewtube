@@ -62,8 +62,6 @@ import {
   StudioSideToggle,
   StudioDoubleSideToggle,
   StudioBarToggle,
-  StudioInlineStepper,
-  StudioSplitStepper,
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioPanelAccordion } from "../../studio-ui/primitives/StudioPanelAccordion"
 import { StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
@@ -87,8 +85,6 @@ import {
   StudioSpectrumIcon,
   StudioIconBadge,
   StudioMetricIcon,
-  StudioVideoModule,
-  StudioVideoSelector,
   STUDIO_METRIC_ICON_SET,
 } from "../../studio-ui/primitives/StudioDashboardPrimitives"
 import "./studio-hub-primitive-catalogs.css"
@@ -355,7 +351,6 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Collapsing Two-Line Module · Standard": "Two-Line Module",
   "Status / navigation · LED badge and tab system": "Status / Navigation",
   "Calendar Event Chips & Multi-day Bars · Mini Representatives": "Calendar Events",
-  "Studio Numeric Steppers · Inline + Split": "Numeric Steppers",
   "Arrow Toggle · Five Sizes × Left / Right / Double Rails": "Arrow Toggle",
   "Side Toggle · Five Sizes × Left / Right Arrow Orientation": "Side Toggle",
   "Double Side Toggle · Five Sizes × V1 / V2 × Three Right Faces": "Double Side Toggle",
@@ -495,9 +490,9 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(12)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
   const [sideTextCounterIconValue, setSideTextCounterIconValue] = React.useState("36")
-  const [inlineStepperValue, setInlineStepperValue] = React.useState(24)
-  const [splitStepperValue, setSplitStepperValue] = React.useState(36)
-  const [repVideoId, setRepVideoId] = React.useState("video-1")
+  const [repModalOpen, setRepModalOpen] = React.useState(false)
+  const [repDrawerOpen, setRepDrawerOpen] = React.useState(false)
+  const { toasts: repToasts, push: repPushToast, dismiss: repDismissToast } = useStudioToasts()
   const [sideTextCounterValue, setSideTextCounterValue] = React.useState("42")
   const [composerValue, setComposerValue] = React.useState("Draft a response…")
   const [compatToggleValue, setCompatToggleValue] = React.useState(false)
@@ -519,7 +514,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         "The double-split face uses two square rails and one divider; module and accordion geometry is documented in the dedicated families.",
       ]}
       provenance={<Provenance
-        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioLeftWordSlider · StudioDoubleSplitSlider · StudioInlineStepper · StudioSplitStepper · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
+        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioLeftWordSlider · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
         tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
         css="src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css"
         tokens="44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract"
@@ -611,15 +606,12 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STEPPERS & SLIDERS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioInlineStepper"><span>Inline Stepper · STANDARD</span><StudioInlineStepper size="standard" value={inlineStepperValue} onValueChange={setInlineStepperValue} min={0} max={100} step={1} ariaLabel="Inline stepper standard specimen" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitStepper"><span>Split Stepper · STANDARD</span><StudioSplitStepper size="standard" value={splitStepperValue} onValueChange={setSplitStepperValue} min={0} max={100} step={1} ariaLabel="Split stepper standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSlider"><span>Double Split Slider · STANDARD</span><StudioDoubleSplitSlider size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Double split slider standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordSlider"><span>Left Word Slider · STANDARD</span><StudioLeftWordSlider size="standard" value={leftWordSliderValue} onValueChange={setLeftWordSliderValue} ariaLabel="Left word slider standard representative" /></div>
         <h4 className="vt-confirmed-representative-heading">DROPDOWNS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDropdown"><span>Studio Dropdown · STANDARD</span><StudioDropdown sizeVariant="standard" ariaLabel="Studio dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftDropdown"><span>Split Left Dropdown · STANDARD</span><StudioSplitLeftDropdown sizeVariant="standard" ariaLabel="Split left dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }]} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoSelector"><span>Video Selector · STANDARD</span><StudioVideoSelector label="Select a video" options={[{ id: "video-1", title: "Building a Better Creator Workflow", duration: "12:42", metadata: "8.4K views", status: "Published" }, { id: "video-2", title: "The Studio Setup Tour", duration: "08:18", metadata: "3.1K views", status: "Published" }]} value={repVideoId} onValueChange={setRepVideoId} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown"><span>Video Catalog Dropdown · STANDARD</span><StudioVideoCatalogDropdown label="Video catalog standard specimen" options={CATALOG_DROPDOWN_VIDEOS} defaultValue="catalog-2" sizeVariant="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor"><span>Tag Input Editor · STANDARD</span><StudioTagInputEditor variant="closeable" sizeVariant="standard" defaultValue={["EDITING", "SHORTS"]} /></div>
         <h4 className="vt-confirmed-representative-heading">MODULES & FRAMES</h4>
@@ -634,7 +626,6 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumSurface"><span>Spectrum Surface · STANDARD</span><StudioSpectrumSurface title="SPECTRUM SURFACE" size="standard"><p style={{ margin: 0 }}>Full-bleed gradient panel with a spectrum divider.</p></StudioSpectrumSurface></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDailyOracleModule"><span>Daily Oracle Module · STANDARD</span><StudioDailyOracleModule title="Daily Oracle" body="Your recent uploads are building a stronger returning-viewer pattern." actionIcon={<Sparkles aria-hidden="true" />} actionAriaLabel="Open Daily Oracle insight" size="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioInteractiveChecklist"><span>Interactive Checklist · STANDARD</span><StudioInteractiveChecklist title="LAUNCH CHECKLIST" size="standard" items={[{ id: "thumb", label: "Thumbnail approved", description: "Final art exported", badge: "HIGH", badgeTone: "high", checked: true }, { id: "title", label: "Title locked", badge: "TODAY", badgeTone: "today" }, { id: "schedule", label: "Schedule premiere", badgeTone: "neutral" }]} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoModule"><span>Video Module · STANDARD</span><StudioVideoModule eyebrow="LATEST UPLOAD" title="Building a Better Creator Workflow" supportingText="A practical walkthrough of the new creator process." metadata="12:42 · 8.4K views · Published" footer="Video details supplied by the consuming feature." selected /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioUploadFrame"><span>Upload Frame · STANDARD REPRESENTATIVE</span><StudioUploadFrame prompt="UPLOAD IMAGE OR VIDEO" aria-label="Upload frame standard specimen" /></div>
         <h4 className="vt-confirmed-representative-heading">ACCORDIONS & LAYOUT</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitAccordion"><span>Split Accordion · STANDARD</span><StudioSplitAccordion sizeVariant="standard" accessibleLabel="Confirmed split accordion" items={[{accessibleLabel:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview section content.</p>},{accessibleLabel:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings section content.</p>},{accessibleLabel:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status section content.</p>}]} /></div>
@@ -649,6 +640,38 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCalendarMultiDayBar"><span>Calendar Multi-Day Bar · TIMELINE / 20PX</span><StudioCalendarMultiDayBar label="CAMPAIGN WINDOW" kind="milestone" status="DAY 1–3" segment="start" channelWide /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCalendarThumbnailEventChip"><span>Calendar Thumbnail Event Chip · TIMELINE / 20PX</span><StudioCalendarThumbnailEventChip label="NEW VIDEO · CREATOR UPDATE" kind="publish" status="SCHEDULED" selected /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCalendarMediaRail"><span>Calendar Media Rail · STANDARD REPRESENTATIVE</span><StudioCalendarMediaRail label="Campaign thumbnail and event" aspectRatio="16:9" split="double" leftLabel="MEDIA" rightLabel="PUBLISH" /></div>
+        <h4 className="vt-confirmed-representative-heading">OVERLAYS & FEEDBACK</h4>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTooltip"><span>Tooltip · STANDARD</span><StudioTooltip label="Add to project"><StudioButton sizeVariant="compact">HOVER ME</StudioButton></StudioTooltip></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPopover"><span>Popover · STANDARD</span><StudioPopover trigger={<StudioButton sizeVariant="compact">FILTERS</StudioButton>}><div>Popover content</div></StudioPopover></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAlert"><span>Alert · WARNING + DANGER + INFO</span>
+          <StudioAlert tone="warning" title="API quota 90% used" action={{ label: "Details", onClick: () => undefined }}>Uploads pause at 100%.</StudioAlert>
+          <StudioAlert tone="danger" title="Channel auth expired" onDismiss={() => undefined}>Reconnect to keep syncing.</StudioAlert>
+          <StudioAlert tone="info" title="Scheduled">Publishes at 6 PM.</StudioAlert>
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioModal"><span>Modal · DESTRUCTIVE CONFIRM</span>
+          <StudioButton sizeVariant="compact" onClick={() => setRepModalOpen(true)}>OPEN MODAL</StudioButton>
+          <StudioModal open={repModalOpen} onClose={() => setRepModalOpen(false)} title="Delete video?" tone="danger" actions={<><StudioButton sizeVariant="compact" onClick={() => setRepModalOpen(false)}>CANCEL</StudioButton><StudioButton sizeVariant="compact" onClick={() => setRepModalOpen(false)}>DELETE</StudioButton></>}>This cannot be undone.</StudioModal>
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDrawer"><span>Drawer · RIGHT EDGE SHEET</span>
+          <StudioButton sizeVariant="compact" onClick={() => setRepDrawerOpen(true)}>OPEN DRAWER</StudioButton>
+          <StudioDrawer open={repDrawerOpen} onClose={() => setRepDrawerOpen(false)} title="Video details">Details panel body.</StudioDrawer>
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioToastStack"><span>Toast Stack · PUSH TOASTS</span>
+          <StudioButton sizeVariant="compact" onClick={() => repPushToast({ tone: "success", title: "Saved", message: "Project updated", durationMs: 4000 })}>PUSH TOAST</StudioButton>
+          <StudioToastStack toasts={repToasts} onDismiss={repDismissToast} inline />
+        </div>
+        <h4 className="vt-confirmed-representative-heading">DATA VISUAL & MEDIA</h4>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDataVisualModule"><span>Data Visual Module · STANDARD</span>
+          <StudioDataVisualModule railIcon="R" title="Shorts Retention" subtitle="Average view duration by second"
+            controllerRows={[[<StudioArrowToggle key="a" size="compact" value={arrowValue} options={options} onValueChange={setArrowValue} ariaLabel="Data visual range representative" />]]}
+            stats={[{ label: "AVG VIEWED", value: "72%", tone: "accent" }, { label: "STAYED", value: "58%" }, { label: "SWIPED AWAY", value: "42%", tone: "warn" }]}
+            insight={{ tag: "INSIGHT", text: "Retention drops sharply after second 3." }}>
+            <svg viewBox="0 0 400 120" width="100%" height="120" role="img" aria-label="Retention curve stand-in"><polyline points="0,20 40,28 80,44 120,60 160,64 200,72 240,80 280,84 320,92 360,96 400,100" fill="none" stroke="#000" strokeWidth="3" /></svg>
+          </StudioDataVisualModule>
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoStandIn"><span>Video Stand-In · TONES 0 – 3 · 16:9</span>
+          <div style={{ display: "flex", gap: 8 }}>{[0, 1, 2, 3].map(tone => <div key={tone} style={{ width: 160, aspectRatio: "16 / 9", position: "relative", border: "3px solid #000", overflow: "hidden" }}><StudioVideoStandIn tone={tone} /></div>)}</div>
+        </div>
         <h4 className="vt-confirmed-representative-heading">COMPOSITIONS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPublishingCard"><span>Publishing Card · STANDARD</span><StudioPublishingCard sizeVariant="standard" title="A CREATOR UPDATE" description="A representative publishing workflow card." tags={["VIEWTUBE", "CREATOR UPDATE"]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLayoutBuilder"><span>Layout Builder · STANDARD</span><StudioLayoutBuilder /></div>
@@ -1233,16 +1256,10 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
   const [choiceChecks, setChoiceChecks] = React.useState<boolean[]>(Array(5).fill(false))
   const [leftCounterValues, setLeftCounterValues] = React.useState([6, 6, 6, 6, 6])
   const [number, setNumber] = React.useState("12")
-  const [migrationVideoId, setMigrationVideoId] = React.useState("video-1")
   const [arrowValue, setArrowValue] = React.useState("ONE")
   const [sideValue, setSideValue] = React.useState("LOW")
   const [counterValue, setCounterValue] = React.useState(24)
   const options = ["ONE", "TWO", "THREE"] as const
-  const migrationVideos = [
-    { id: "video-1", title: "Building a Better Creator Workflow", duration: "12:42", metadata: "8.4K views", status: "Published" },
-    { id: "video-2", title: "The Studio Setup Tour", duration: "08:18", metadata: "3.1K views", status: "Published" },
-    { id: "video-3", title: "Planning the Next Upload", duration: "15:30", metadata: "Draft", status: "In progress" },
-  ]
   const dropdownOptions = [
     { value: "balanced", label: "BALANCED" },
     { value: "focused", label: "FOCUSED" },
@@ -1402,33 +1419,6 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
             <StudioIconBadge icon={<Check aria-hidden="true" />} spectrum="green" size="compact">Verified</StudioIconBadge>
             <StudioIconBadge icon={<Sparkles aria-hidden="true" />} spectrum="purple" size="standard">AI insight</StudioIconBadge>
           </div>
-        </div>
-      </Family>
-      <Family title="Studio Video Module · Thumbnail + Text Anatomy" nonDefaultSettings={[
-        "The media frame retains a 16:9 ratio and uses object-fit cover; it is never stretched to fill arbitrary module height.",
-        "Eyebrow and title render above the thumbnail; supporting text, metadata, and footer render below it.",
-        "Missing thumbnails have an explicit fallback; selection state is optional and data remains caller-owned.",
-      ]} provenance={<Provenance primitive="StudioVideoModule" tsx="src/studio-ui/primitives/StudioDashboardPrimitives.tsx" css="src/styles/studio-dashboard-primitives.css" tokens="16:9 media frame · full-width content · responsive variable-height text regions" imports={["src/studio-ui/primitives/StudioDashboardPrimitives.tsx"]} />}>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoModule">
-          <span>VIDEO MODULE · UPPER TITLE + THUMBNAIL + LOWER METADATA</span>
-          <StudioVideoModule eyebrow="LATEST UPLOAD" title="Building a Better Creator Workflow" supportingText="A practical walkthrough of the new creator process."
-            metadata="12:42 · 8.4K views · Published" footer="Video details supplied by the consuming feature." selected />
-        </div>
-      </Family>
-      <Family title="Studio Video Selector · Searchable Split-left Menu" nonDefaultSettings={[
-        "Controlled value and onValueChange keep selection state in the owning workflow; the selector owns only query and open-menu state.",
-        "Search field sits in the menu's top row; option rows contain thumbnail, title, duration, metadata, and status.",
-        "Arrow keys move between options, Enter selects, and Escape closes the menu. Loading and empty states are explicit.",
-        "Video records and thumbnail URLs are supplied by the consumer; the selector performs no network requests.",
-      ]} provenance={<Provenance primitive="StudioVideoSelector" tsx="src/studio-ui/primitives/StudioDashboardPrimitives.tsx" css="src/styles/studio-dashboard-primitives.css" tokens="Standard / Compact · split thumbnail rail · searchable listbox · controlled selection" imports={["src/studio-ui/primitives/StudioDashboardPrimitives.tsx", "src/studio-ui/index.ts"]} />}>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoSelector">
-          <span>STANDARD · SEARCH AND SELECT A VIDEO</span>
-          <StudioVideoSelector label="Select a video" options={migrationVideos} value={migrationVideoId} onValueChange={setMigrationVideoId} />
-          <span aria-live="polite">SELECTED VIDEO: {migrationVideos.find(video => video.id === migrationVideoId)?.title ?? "None"}</span>
-        </div>
-        <div className="vt-confirmed-variant is-full-row">
-          <span>COMPACT · DISCONNECTED / EMPTY DATA</span>
-          <StudioVideoSelector label="No videos available" options={[]} value="" onValueChange={() => undefined} size="compact" emptyMessage="Connect a channel to browse videos." />
         </div>
       </Family>
       <Family title="Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows" nonDefaultSettings={[
@@ -2270,43 +2260,6 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
   )
 }
 
-const ConfirmedStudioNumericStepperFamily: React.FC = () => {
-  const sizes = ["standard", "compact"] as const
-  const [inlineValues, setInlineValues] = React.useState([12, 8])
-  const [splitValues, setSplitValues] = React.useState([12, 8])
-  const updateAt = (setter: React.Dispatch<React.SetStateAction<number[]>>, index: number, value: number) =>
-    setter(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
-  return (
-    <Family
-      title="Studio Numeric Steppers · Inline + Split"
-      nonDefaultSettings={[
-        "The production APIs support Standard and Compact only; Supreme, Mini, and Micro are intentionally not advertised.",
-        "Inline Stepper places decrement/increment actions around an editable number field.",
-        "Split Stepper keeps the editable number field beside one secondary action rail.",
-        "Each size and layout has independent controlled value state with the same min/max and step behavior.",
-      ]}
-      provenance={<Provenance primitive="StudioInlineStepper / StudioSplitStepper" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="44px Standard / 28px Compact · editable numeric value · bounded increment/decrement actions" imports={["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/tokens.ts"]} />}
-    >
-      <div className="vt-confirmed-toggle-subfamily">
-        <strong>INLINE STEPPER · STANDARD / COMPACT</strong>
-        {sizes.map((size, index) => <div className="vt-confirmed-variant is-full-row" key={"inline-" + size} data-vt-library-component="StudioInlineStepper">
-          <span>INLINE STEPPER · {size.toUpperCase()}</span>
-          <StudioInlineStepper size={size} value={inlineValues[index]} onValueChange={value => updateAt(setInlineValues, index, value)}
-            min={0} max={100} step={1} ariaLabel={size + " inline stepper value"} />
-        </div>)}
-      </div>
-      <div className="vt-confirmed-toggle-subfamily">
-        <strong>SPLIT STEPPER · STANDARD / COMPACT</strong>
-        {sizes.map((size, index) => <div className="vt-confirmed-variant is-full-row" key={"split-" + size} data-vt-library-component="StudioSplitStepper">
-          <span>SPLIT STEPPER · {size.toUpperCase()}</span>
-          <StudioSplitStepper size={size} value={splitValues[index]} onValueChange={value => updateAt(setSplitValues, index, value)}
-            min={0} max={100} step={1} ariaLabel={size + " split stepper value"} />
-        </div>)}
-      </div>
-    </Family>
-  )
-}
-
 const ConfirmedStudioValueToggleFamily: React.FC = () => {
   const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
   const sizeLabels = ["60PX SUPREME", "44PX STANDARD", "28PX COMPACT", "20PX MINI", "12PX MICRO"] as const
@@ -2387,7 +2340,6 @@ ConfirmedStudioDoubleSplitWordCounterFamily.displayName = "ConfirmedStudioDouble
 ConfirmedStudioDropdownFamily.displayName = "ConfirmedStudioDropdownFamily"
 ConfirmedStudioLeftWordCounterFamily.displayName = "ConfirmedStudioLeftWordCounterFamily"
 ConfirmedStudioLeftWordSliderFamily.displayName = "ConfirmedStudioLeftWordSliderFamily"
-ConfirmedStudioNumericStepperFamily.displayName = "ConfirmedStudioNumericStepperFamily"
 ConfirmedStudioSideCounterFamily.displayName = "ConfirmedStudioSideCounterFamily"
 ConfirmedStudioSideTextCounterFamily.displayName = "ConfirmedStudioSideTextCounterFamily"
 ConfirmedStudioSideTextCounterIconFamily.displayName = "ConfirmedStudioSideTextCounterIconFamily"

@@ -3,8 +3,17 @@ import { ChevronDown, Search } from "lucide-react"
 import { VT_SPECTRUM_PALETTE_06 } from "../../styles/toolboxPalette"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
 import { StudioSplitLeftTextInput, StudioSplitShell } from "./StudioControls"
-import type { StudioVideoOption } from "./StudioDashboardPrimitives"
 import "../../styles/studio-video-catalog-dropdown.css"
+
+/** Catalog record shown by StudioVideoCatalogDropdown. */
+export interface StudioVideoOption {
+  id: string
+  title: string
+  thumbnailUrl?: string | null
+  duration?: string
+  metadata?: string
+  status?: string
+}
 
 export interface StudioVideoCatalogDropdownProps {
   /** Accessible name for the control and its listbox. */

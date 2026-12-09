@@ -51,7 +51,7 @@ test("critical public primitives have direct representatives in the confirmed ca
   const critical = [
     "StudioButton", "StudioTextInput", "StudioTextArea", "StudioTextBox",
     "StudioArrowToggle", "StudioSideToggle",
-    "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelAccordion", "StudioInlineStepper", "StudioSplitStepper",
+    "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelAccordion",
     "StudioDropdown", "StudioPublishingCard", "StudioLedBadgeTab",
     "StudioChatComposerDock", "StudioChatResponseShell",
     "StudioInput", "Studioarea", "Studiotoggle", "Studioswitch",
@@ -102,7 +102,6 @@ test("direct primitive representatives are grouped by related component family",
   assert.equal(has("SPLIT & ICON-RAIL TEXT FIELDS", "StudioSideTextCounterIcon"), true);
   assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioCheckbox"), true);
   assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioDoubleSideToggle"), true);
-  assert.equal(has("STEPPERS & SLIDERS", "StudioSplitStepper"), true);
   assert.equal(has("COUNTERS", "StudioSideCounter"), true);
   assert.equal(has("TAGS & STATUS", "StudioBrainStatusBadge"), true);
   assert.equal(has("ACCORDIONS & LAYOUT", "StudioPanelAccordion"), true);
@@ -140,17 +139,8 @@ test("vertical word toggle shows every canonical skin at all five size tiers", (
     "each size row should render the four canonical vertical skins");
 });
 
-test("numeric stepper primitives have a dedicated Controls family at their supported sizes", () => {
-  const start = catalog.indexOf("const ConfirmedStudioNumericStepperFamily");
-  const end = catalog.indexOf("const ConfirmedStudioValueToggleFamily", start);
-  assert.notEqual(start, -1, "numeric stepper family should exist");
-  assert.notEqual(end, -1, "numeric stepper family should close before the value-toggle family");
-  const family = catalog.slice(start, end);
-  assert.match(family, /const sizes = \["standard", "compact"\] as const/);
-  assert.ok(family.includes("<StudioInlineStepper size={size}"), "inline stepper should show both supported sizes");
-  assert.ok(family.includes("<StudioSplitStepper size={size}"), "split stepper should show both supported sizes");
-  assert.ok(family.includes('data-vt-library-component="StudioInlineStepper"'));
-  assert.ok(family.includes('data-vt-library-component="StudioSplitStepper"'));
-  assert.ok(catalog.includes("<ConfirmedStudioNumericStepperFamily />"), "numeric stepper family should be rendered in the catalog");
-  assert.ok(catalog.includes('componentName === "ConfirmedStudioNumericStepperFamily"'), "numeric stepper family should classify under Controls");
+test("removed inline/split steppers and video module/selector stay out of the catalog", () => {
+  for (const name of ["StudioInlineStepper", "StudioSplitStepper", "StudioVideoModule", "StudioVideoSelector", "ConfirmedStudioNumericStepperFamily"]) {
+    assert.ok(!catalog.includes(name), `${name} must not appear in the confirmed catalog`);
+  }
 });

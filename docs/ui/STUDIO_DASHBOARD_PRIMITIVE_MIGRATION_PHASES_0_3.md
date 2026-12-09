@@ -21,8 +21,8 @@
 | `WidgetIconTitleModule` | `StudioToneIconTitleModule` (`StudioIconTitleModule.tsx`) | Spectrum-driven `StudioIconTitleModule` removed 2026-12-09 (STUDIO-39); the tone split-left module is the only icon + title module |
 | `WidgetTinySpectrumIcon` + `WIDGET_TINY_ICON_SET` | `StudioSpectrumIcon` / `StudioIconBadge` | Preserve icon registry concept; own Studio spectrum mapping |
 | `WIDGET_METRIC_ICON_SET` | `StudioMetricIcon` / `STUDIO_METRIC_ICON_SET` | Preserve semantic metric-to-glyph/color identity; no dashboard imports |
-| `WidgetVideoMiniCard` | `StudioVideoModule` | Rebuild title/media/metadata anatomy with responsive media frame |
-| `WidgetVideoSelect` | `StudioVideoSelector` | Rebuild controlled searchable selection with keyboard support and video rows |
+| `WidgetVideoMiniCard` | _removed 2026-12-09 (STUDIO-41)_ | `StudioVideoModule` deleted; no Studio replacement |
+| `WidgetVideoSelect` | `StudioVideoCatalogDropdown` | `StudioVideoSelector` deleted 2026-12-09 (STUDIO-41); the catalog dropdown is the only video picker |
 | `WidgetChecklistProgress` | Phase 4, deferred | Do not implement in phases 0–3 |
 
 ### Inspected source files
@@ -63,7 +63,7 @@
 - Preserve full-width default and avoid fixed content height.
 
 ### Phase 3 — Video modules and selector
-- Export `StudioVideoModule` and `StudioVideoSelector`.
+- (Removed 2026-12-09, STUDIO-41: `StudioVideoModule` and `StudioVideoSelector`.)
 - Preserve 16:9 thumbnails, optional upper/lower text, metadata, selection, loading/empty states, and missing-thumbnail fallback.
 - Selector supports controlled selection, searchable menu, keyboard navigation, Escape dismissal, and accessible listbox/option semantics.
 - No data fetching; caller supplies video options and image URLs.

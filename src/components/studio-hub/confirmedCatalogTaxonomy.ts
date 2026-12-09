@@ -84,10 +84,8 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   // Steppers & Sliders
   { title: "StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro", family: "steppers-sliders" },
   { title: "StudioLeftWordSlider · Slider + Numeric Right Rail", family: "steppers-sliders" },
-  { title: "Studio Numeric Steppers · Inline + Split", family: "steppers-sliders" },
   // Dropdowns
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
-  { title: "Studio Video Selector · Searchable Split-left Menu", family: "dropdowns" },
   { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
   { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
   { title: "Studio Video Stand-In · 16:9 Placeholder Graphic", family: "dropdowns" },
@@ -95,7 +93,6 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows", family: "dropdowns" },
   // Modules & Frames
   { title: "Accent Rail + Icon Title Information Modules", family: "modules-frames" },
-  { title: "Studio Video Module · Thumbnail + Text Anatomy", family: "modules-frames" },
   { title: "Top Split Module · Left / Right / Double / None", family: "modules-frames" },
   { title: "Upload Frame · Standard + Compact", family: "modules-frames" },
   { title: "InterModule · Standard", family: "modules-frames" },
@@ -122,7 +119,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "Studioarea", "Studiotoggle", "Studioswitch",
   "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
   "StudioCounter", "StudioSideCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioLeftCounter",
-  "StudioLeftWordCounter", "StudioLeftWordSlider", "StudioInlineStepper", "StudioSplitStepper", "StudioDoubleSplitSlider",
+  "StudioLeftWordCounter", "StudioLeftWordSlider", "StudioDoubleSplitSlider",
   "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter",
   "StudioTwoLineButton", "StudioSplitTwoLineButton", "StudioActionButton", "StudioSquareIconButton",
   "StudioSquareIconButtonGroup", "StudioCircleIconButton", "StudioPlayPauseButton", "StudioSplitLeftButton",
@@ -136,7 +133,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput",
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
-  "StudioVideoModule", "StudioVideoSelector", "StudioVideoCatalogDropdown", "StudioTagInputEditor",
+  "StudioVideoCatalogDropdown", "StudioTagInputEditor",
   "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
@@ -154,8 +151,8 @@ const CLASSIFIERS: Matcher[] = [
   { family: "badges", title: /Split-left Badge|Split-right Badge|Double-split Badge|StudioSplitLeftBadge|StudioSplitRightBadge|StudioDoubleSplitBadge|Closeable Badge|StudioCloseableBadge/, componentNames: ["CanonicalSplitBadgeFamily"] },
   { family: "tags-status", title: /SpectrumTag|TagEditor|Tag Editor|Tag Input Editor|Spectrum Tags|Ranked Metadata Tag|Brain Status|StudioBrainStatusBadge|StudioBrainStatusIndicator|StudioLedBadgeTab|Status \/ navigation|LED|StudioSpectrumIcon|StudioIconBadge|StudioMetricIcon|Spectrum \+ Metric Icons|Metric Icons|Semantic Icon/ },
   { family: "counters", title: /StudioCounter|StudioSideCounter|StudioLeftCounter|StudioLeftWordCounter|StudioDoubleSplitWordCounter|DoubleSplitWordCounter|Double Split Word|Side Counter|Left Word Counter/, componentNames: ["ConfirmedStudioCounterFamily", "ConfirmedStudioSideCounterFamily", "ConfirmedStudioLeftWordCounterFamily", "ConfirmedStudioDoubleSplitWordCounterFamily"] },
-  { family: "steppers-sliders", title: /Studio Numeric Steppers|StudioDoubleSplitSlider|Double Split Slider|Stepper|StudioInlineStepper|StudioSplitStepper|LeftWordSlider|StudioLeftWordSlider|Slider/, componentNames: ["ConfirmedStudioDoubleSplitSliderFamily", "ConfirmedStudioNumericStepperFamily", "ConfirmedStudioLeftWordSliderFamily"] },
-  { family: "dropdowns", title: /Dropdown|StudioVideoSelector|Video Selector/, componentNames: ["ConfirmedStudioDropdownFamily"] },
+  { family: "steppers-sliders", title: /StudioDoubleSplitSlider|Double Split Slider|LeftWordSlider|StudioLeftWordSlider|Slider/, componentNames: ["ConfirmedStudioDoubleSplitSliderFamily", "ConfirmedStudioNumericStepperFamily", "ConfirmedStudioLeftWordSliderFamily"] },
+  { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
   { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|StudioVideoModule|Video Module|Multi Section Module|StudioMultiSectionModule/ },
   { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid/ },

@@ -79,9 +79,8 @@ describe("Studio Hub canonical controls", () => {
   })
 
 
-  it("keeps split-left and split-stepper shells flat and stationary", () => {
+  it("keeps split-left shells flat and stationary", () => {
     const css = readStudioControlCss()
-    expect(css).toContain('.vt-studio-split-stepper::before { content: none; display: none; }')
     expect(css).toContain('[data-vt-studio-control="true"] {')
     expect(css).toContain("box-shadow: none;")
     expect(css).not.toContain("var(--vt-studio-control-shadow-x, 3px) var(--vt-studio-control-shadow-y, 3px) 0 0")

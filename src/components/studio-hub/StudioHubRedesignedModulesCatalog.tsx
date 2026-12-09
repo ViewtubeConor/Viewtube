@@ -5,8 +5,6 @@ import {
   StudioToneIconTitleModule,
   StudioInteractiveChecklist,
   StudioSpectrumSurface,
-  StudioVideoModule,
-  StudioVideoSelector,
   StudioMetricIcon,
   StudioSpectrumIcon,
   STUDIO_METRIC_ICON_SET,
@@ -50,34 +48,10 @@ const CHECKLIST_DEMO: StudioChecklistItem[] = [
   },
 ]
 
-const VIDEO_OPTIONS = [
-  {
-    id: "v1",
-    title: "How we grew 10k subs in 30 days",
-    thumbnailUrl: null,
-    duration: "12:41",
-    metadata: "Published · 48k views",
-  },
-  {
-    id: "v2",
-    title: "Studio controls redesign walkthrough",
-    thumbnailUrl: null,
-    duration: "8:05",
-    metadata: "Draft",
-  },
-  {
-    id: "v3",
-    title: "Audience signal deep dive",
-    thumbnailUrl: null,
-    duration: "15:22",
-    metadata: "Scheduled",
-  },
-] as const
-
 /**
  * Confirmed catalog specimens for the redesigned dashboard → Studio modules.
- * Renders the intended look from the design images (accent rail, icon+title,
- * checklist progress, spectrum surface, metric icons, video module/selector).
+ * Renders the intended look from the design images (icon+title,
+ * checklist progress, spectrum surface, metric icons).
  *
  * Place at: src/components/studio-hub/StudioHubRedesignedModulesCatalog.tsx
  * Mount in StudioHubConfirmedPrimitiveCatalog (or Complete catalog) as:
@@ -85,7 +59,6 @@ const VIDEO_OPTIONS = [
  *   <StudioHubRedesignedModulesCatalog />
  */
 export function StudioHubRedesignedModulesCatalog() {
-  const [videoId, setVideoId] = React.useState("v1")
   const [checklist, setChecklist] = React.useState(CHECKLIST_DEMO)
 
   return (
@@ -209,25 +182,6 @@ export function StudioHubRedesignedModulesCatalog() {
             shape="plain"
             icon={<BarChart3 aria-hidden="true" />}
             label="Plain analytics"
-          />
-        </div>
-      </ConfirmedPrimitiveModule>
-
-      <ConfirmedPrimitiveModule title="Video module + video selector" defaultOpen>
-        <div style={{ display: "grid", gap: 14 }}>
-          <StudioVideoModule
-            title="How we grew 10k subs in 30 days"
-            eyebrow="Published"
-            supportingText="A full walkthrough of the growth loop."
-            metadata="12:41 · 48k views"
-            selected
-          />
-          <StudioVideoSelector
-            label="Videos"
-            options={[...VIDEO_OPTIONS]}
-            value={videoId}
-            onValueChange={setVideoId}
-            searchPlaceholder="Search videos"
           />
         </div>
       </ConfirmedPrimitiveModule>
