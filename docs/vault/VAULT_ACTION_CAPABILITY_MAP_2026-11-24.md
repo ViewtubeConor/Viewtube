@@ -1,7 +1,7 @@
 # Vault Action → Capability Map (RH-CAP200–205)
 
 **Date:** 2026-11-24
-**Target:** `codex/vault-service-foundations-2026-12-09` (base `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`)
+**Target:** `codex/vault-service-foundations-2026-12-09-rebased` (base `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`)
 **Scope:** every visible action in `/vault` (`src/views/CreatorVaultOS.tsx`), the adaptive workbench host, and the Vault server routes.
 
 Columns: entry point → page handler → canonical service → permission / policy → output / receipt → recovery → tests.
