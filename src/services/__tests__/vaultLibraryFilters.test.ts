@@ -17,6 +17,7 @@ describe("Vault library filter helpers", () => {
 
  it("migrates the legacy single selected tag and deduplicates multi-tag values", () => {
   expect(migrateSelectedTag(" Brand ", undefined)).toEqual(["brand"])
+  expect(migrateSelectedTag(" Brand ", [])).toEqual(["brand"])
   expect(migrateSelectedTag("Brand", ["brand", " Logo ", "LOGO"])).toEqual(["brand", "logo"])
   expect(migrateSelectedTag(null, [])).toEqual([])
  })
