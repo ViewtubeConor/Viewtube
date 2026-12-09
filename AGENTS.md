@@ -22,7 +22,7 @@ For any work that creates, edits, consolidates, renames, archives, audits, or ma
 5. Living documents use brief names without dates and carry Production Date + Last Edited metadata.
 6. Preserve superseded sources through lossless consolidation and `archive/removed/`; never discard unique content.
 7. For code changes, follow `docs/governance/VERIFICATION.md`: tests/build are not enough when runtime/interaction/visual proof is relevant. Visible UI work requires screenshot capture and analysis, correction, and reverification.
-8. Exact work status belongs in the Task Index; conversations/PRs/skills/docs do not create competing status ledgers.
+8. Task Authority owns canonical task identity and lifecycle mutation; the Task Index is the human-facing projection/continuity cache mapped by `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`. Conversations/PRs/skills/docs do not create competing status ledgers.
 
 For substantial work, use the Conversation & Improvement OS. Create a Crown Mission when the work crosses the mission threshold. Propose canonical task changes to Task Authority; never maintain a private status ledger.
 

@@ -23,7 +23,7 @@ For any audit, plan, implementation, review, merge, status, product/system desig
 - `docs/governance/TASK_AUTHORITY.md`
 - `.claude/skills/viewtube-conversation-os/SKILL.md` for substantial audit/plan/build/fix/research/continuation work
 
-The Product Completion Constitution defines what complete ViewTube means. Product Architecture defines the product/capability topology. Integrated Application owns cross-system convergence. Exact work/status belongs in the Task Index. Scoped domain authorities remain primary for bounded internals. Current code/tests/runtime verify implementation claims.
+The Product Completion Constitution defines what complete ViewTube means. Product Architecture defines the product/capability topology. Integrated Application owns cross-system convergence. Task Authority owns canonical task identity and lifecycle mutation; the Task Index is the human-facing projection/continuity cache mapped by `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`. Scoped domain authorities remain primary for bounded internals. Current code/tests/runtime verify implementation claims.
 
 Conversation OS handles continuity, prior-art reconciliation and proactive improvement. Crown coordinates substantial missions. Task Authority alone commits canonical task-state mutations. Convergence Governance prevents parallel plan/tool/system creation by routing work through capability homes, plan families, Ideas Registry and Existing Work Checked.
 
