@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import {
  DEFAULT_VAULT_WORKSPACE_STATE,
  readVaultWorkspaceState,
+ revealVaultWorkspaceModule,
  writeVaultWorkspaceState,
 } from "../vaultWorkspaceState"
 
@@ -104,5 +105,18 @@ describe("Vault simplified default visibility", () => {
    "video-workbench",
    "inspector",
   ])
+ })
+})
+
+
+describe("Vault contextual module access", () => {
+ it("reveals a hidden contextual tool without changing the existing workspace order", () => {
+  expect(revealVaultWorkspaceModule(["asset-library", "import-tags", "inspector"], "image-workbench"))
+   .toEqual(["asset-library", "import-tags", "inspector", "image-workbench"])
+ })
+
+ it("does not duplicate a tool that is already visible", () => {
+  expect(revealVaultWorkspaceModule(["asset-library", "video-workbench", "inspector"], "video-workbench"))
+   .toEqual(["asset-library", "video-workbench", "inspector"])
  })
 })
