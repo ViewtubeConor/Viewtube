@@ -4,6 +4,7 @@
 **Implementation status:** Reference architecture is defined. Phases 0–6 have implementation work; phases 7–10 are now being advanced on `vault/phases-0-1-2-workbench`. Exact-head CI, cross-system certification, server authorization/durable queue, and production runtime certification remain pending. Do not infer completion from branch writes alone.  
 **Canonical repository:** viewtube-dev/viewtube  
 **Primary owner document:** docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md  
+**Product/domain authority:** docs/domains/VAULT.md  
 **Related overview:** docs/Vault.md  
 **Recovery evidence:** docs/recovery/handoffs/VIEWTUBE_VAULT_PROJECTS_CONVERSATION_RECOVERY_2026-10-04.md
 
