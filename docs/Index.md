@@ -62,6 +62,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 ## Conversation continuity and work reconciliation
 
 - [Conversation Handoffs](governance/CONVERSATION_HANDOFFS.md) — living unfinished-work log, complete user-instruction register, branch/PR reconciliation, feature integration gaps and cross-agent continuity.
+- [Conversation Handoff Schema](governance/conversation-handoff.schema.json) and [Conversation Work-Log Schema](governance/conversation-work-log.schema.json) — machine-readable handoff/worklog contracts, including resumable agent-session identity.
 - Continue an existing package in place: **Update the unfinished work log.** See [conversation intake index](../tasks/conversation-intake/INDEX.md).
 
 ## Sovereign system program

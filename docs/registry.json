@@ -1394,6 +1394,40 @@
         "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-SCHEMA-CONVERSATION-HANDOFF",
+      "path": "docs/governance/conversation-handoff.schema.json",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "conversation-handoff-record-schema-contract",
+      "owner": "Conversation & Improvement OS",
+      "productionDate": "2026-10-29",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md",
+        "docs/governance/TASK_AUTHORITY.md"
+      ]
+    },
+    {
+      "id": "DOC-SCHEMA-CONVERSATION-WORK-LOG",
+      "path": "docs/governance/conversation-work-log.schema.json",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "conversation-work-log-and-agent-session-schema-contract",
+      "owner": "Conversation & Improvement OS",
+      "productionDate": "2026-10-29",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md",
+        "docs/governance/TASK_AUTHORITY.md"
+      ]
     }
   ],
   "legacyGlobalSources": [

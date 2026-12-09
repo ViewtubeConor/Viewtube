@@ -26,7 +26,7 @@ You do **not** create a second task database, Conversation OS, Crown, or evidenc
 
 1. Read the latest program journal entry in the Master document.
 2. Read Task Authority, the Task Index bind and operating guide before touching task-related state.
-3. Resolve the exact current canonical Task Index artifact, source repository/branch, saved state and writer. If unresolved, treat all recovered HTML as donor/read-only.
+3. Resolve the exact current canonical Task Index artifact and repository/branch. The versioned HTML in this repository is the current Task Index projection/UI. Distinguish its committed baseline from browser-local state. Until a receipt-backed Task Authority writer is certified, treat lifecycle/status controls as READ / RECONCILE / PROPOSE only; non-lifecycle content edits may proceed under the shared-file review/concurrency rules.
 4. Read the relevant Task Authority record, code/test/runtime evidence, task notes and provenance before broad repo or chat search.
 5. Confirm the authorized repository/branch. Do not switch repositories or write to a different canonical repo without explicit authorization.
 6. Prefer: current code/test/runtime evidence → Task Authority record → exact source path → targeted search → broad search last.
@@ -52,9 +52,11 @@ Task Authority owns canonical identity/lifecycle mutation. The Task Index's eigh
 
 The Master document's grid mirrors major phases and micro `vt-*` IDs. It is read-only for canonical status. Update it only as a derived program summary after Task Authority evidence is established.
 
-## Logging journal
+## Logging journal and agent session identity
 
 Append a program log entry to the Master document when required by its runbook. Preserve unknown values as `UNKNOWN`; never invent account identifiers or expose secrets. Keep the Master journal scoped to the program and use the global Conversation Handoff package for complete cross-domain instruction/work reconciliation.
+
+For every substantial agent session, update the existing worklog's optional `agentSession` object as defined by `docs/governance/conversation-work-log.schema.json`. Record the agent/session ID, platform/model, non-secret integration label, repository, branch, starting commit, mission/task refs, inspected/modified paths, decisions, blockers, tests, verification, resulting commit/PR and exact next action. Never store credentials, tokens or unnecessary personal identifiers. Update the same session record on resume; do not create a competing log.
 
 ## Operating principles
 
@@ -70,6 +72,7 @@ Append a program log entry to the Master document when required by its runbook. 
 
 - [ ] Task Authority proposals prepared for any requested canonical task changes; no direct legacy HTML status writes.
 - [ ] Evidence and receipts recorded in the owning authority / Mission.
+- [ ] `agentSession` in the existing worklog updated with actual model/platform, repo/branch/base SHA, paths, tests, evidence and next action.
 - [ ] Program journal updated if required; incomplete identity fields remain UNKNOWN until supplied.
 - [ ] Master major→micro mirror remains read-only and evidence-backed.
 - [ ] Task Index export saved only through a certified canonical writer after approved state changes.
@@ -79,8 +82,10 @@ Append a program log entry to the Master document when required by its runbook. 
 
 ```
 Sovereign agent: use the Master front door, Task Authority, Task Index bind/guide,
-Conversation OS/Handoffs, Crown and Verification. Treat legacy Task Index HTML
-as donor/read-only until its canonical source, live state and Task Authority-backed
-writer are certified. Never mutate canonical status directly through the HTML.
+Conversation OS/Handoffs, Crown and Verification. Treat the repository Task Index HTML
+as the versioned projection/UI; lifecycle/status changes remain READ / RECONCILE /
+PROPOSE until a receipt-backed Task Authority writer is certified. Record every
+substantial session in the existing agentSession worklog schema. Never mutate
+canonical status directly through the HTML.
 Preserve vt-* identity, evidence, provenance and branch safety. No second task DB.
 ```
