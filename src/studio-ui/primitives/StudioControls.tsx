@@ -1519,11 +1519,9 @@ export const StudioDoubleSplitButton = React.forwardRef<HTMLButtonElement, Studi
       className={studioClasses("vt-studio-double-split-button", className)}
       data-vt-studio-split="double" data-icon-size-variant={iconSizeVariant}
       data-vt-library-component="StudioDoubleSplitButton" {...props}>
-      <span data-vt-studio-split-face="true" data-vt-studio-split="double" data-size={sizeVariant} className="vt-studio-split-face">
-        <StudioSplitIconSection side="start">{leftIcon}</StudioSplitIconSection>
-        <span data-vt-studio-split-label>{children}</span>
-        <StudioSplitIconSection side="end">{rightIcon}</StudioSplitIconSection>
-      </span>
+      <StudioSplitShell layout="double" sizeVariant={sizeVariant} iconLeft={leftIcon} iconRight={rightIcon} faceOnly>
+        {children}
+      </StudioSplitShell>
     </StudioButton>
   ),
 )
@@ -1541,10 +1539,9 @@ export const StudioSplitRightButton = React.forwardRef<HTMLButtonElement, Studio
       className={studioClasses("vt-studio-split-right-button", className)}
       data-split-right="true" data-vt-studio-split="right" data-icon-size-variant={iconSizeVariant}
       data-vt-library-component="StudioSplitRightButton" {...props}>
-      <span data-vt-studio-split-face="true" data-vt-studio-split="right" data-size={sizeVariant} className="vt-studio-split-face">
-        <span data-vt-studio-split-label>{children}</span>
-        <StudioSplitIconSection side="end">{icon}</StudioSplitIconSection>
-      </span>
+      <StudioSplitShell layout="right" sizeVariant={sizeVariant} iconRight={icon} faceOnly>
+        {children}
+      </StudioSplitShell>
     </StudioButton>
   ),
 )
