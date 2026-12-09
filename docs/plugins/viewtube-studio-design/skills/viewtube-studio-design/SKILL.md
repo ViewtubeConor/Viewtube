@@ -1,9 +1,21 @@
 ---
 name: viewtube-studio-design
-description: Use when designing, implementing, auditing, or maintaining ViewTube front-end pages, sections, responsive layouts, Studio Controls primitives, reusable components, design tokens, palette/theme values, production styles, or the Studio component-library documentation. Page composition must use existing approved ViewTube components; primitive creation and design-system maintenance are separate explicit workflows.
+description: Use when designing, implementing, auditing, or maintaining ViewTube front-end pages, sections, responsive layouts, Studio Controls primitives, reusable components, design tokens, palette/theme values, production styles, or the Studio component-library documentation. Page composition must use existing approved ViewTube components; primitive creation and design-system maintenance are separate explicit workflows. Always start from the Sovereign Master System and studio-work ledger.
 ---
 
 # ViewTube Studio Design System Steward
+
+## Operating system (front door)
+
+This skill is a **design-contract steward**, not a task system or agent OS.
+
+Before any Studio Controls work:
+
+1. Follow **Step 0** in `viewtube-design-command-center` (or, if invoked alone): load `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` + latest Master journal, open Task Index (`sovereign-master-system` + relevant modules), read `docs/ui/studio-work/tasks.json` / `ideas.json`, and open an OPEN receipt for Studio work before editing.
+2. Obey the Studio Controls sovereign order in `docs/ui/studio-work/README.md` (user instruction → hierarchy → tokens → primitives → styles → exception index → workbook → ledger/receipts).
+3. Prefer existing STUDIO-* ledger tasks; never invent a private task list. Program-level work uses `vt-*` via Task Authority.
+
+The design hierarchy below remains the contract authority for visual/system decisions. The Sovereign Master and studio-work system remain the process authority for sessions, tasks, receipts, and logging.
 
 ## Mission
 
