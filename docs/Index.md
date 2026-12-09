@@ -11,10 +11,6 @@
 5. Toolbox — Toolbox/SubToolbox/widget capability surface.
 6. UI — UI Reference Library, style, tokens, primitives and size system.
 
-## Sovereign System
-
-- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — integrated documentation, task, agent, logging, communication, evidence, and system-quality program (2026-12-08). Subordinate to Integrated Application; reuses existing authorities. Task Index recovery deferred.
-
 ## Product systems
 
 | System | Canonical document |
@@ -63,6 +59,10 @@ Do not create a new document for an existing subject. Update or consolidate its 
 ## Conversation continuity and work reconciliation
 
 - [Conversation Handoffs](governance/CONVERSATION_HANDOFFS.md) — living unfinished-work log, complete user-instruction register, branch/PR reconciliation, feature integration gaps and cross-agent continuity. Update an existing log by opening its link and saying **“Update the unfinished work log.”**
+
+## Sovereign system program
+
+- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — approved requirements baseline, existing-authority crosswalk, ten foundational systems, 50 capability proposals, Constitution principles, phased implementation, audit findings, and reference map. Current state: proposed; Phase 0 audit remains first.
 
 ## Documentation operations
 
