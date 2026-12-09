@@ -1780,6 +1780,24 @@
         "docs/governance/CROWN.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-BETA-PR1-PATHS",
+      "path": "docs/domains/beta-branch-collection/PR1_BETA_SOURCE_DISPOSITION.md",
+      "class": "AUDIT",
+      "status": "INITIAL / PARTIAL",
+      "concern": "pr1-beta-release-account-billing-path-disposition",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
