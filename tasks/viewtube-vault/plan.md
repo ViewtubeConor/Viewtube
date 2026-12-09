@@ -93,6 +93,19 @@ GitHub Actions run `48295477559` was triggered by the push at the audited head:
 
 The static source reconciliation and branch inventory are complete. Phase 0 is **not closed**: canonical Task Index reconciliation and a complete executable/runtime baseline remain outstanding. Phase 1 must be performed as narrow service slices with behavior tests written first. No claim of test success may be based on GitHub source readback alone.
 
+### Phase 1 progress — first service slice (2026-12-09)
+
+**Execution branch:** `vault/library-import-foundations-2026-12-09`  
+**Draft review:** [PR #11](https://github.com/ViewtubeConor/Viewtube/pull/11), targeting the designated 10-31 Vault work line.
+
+Implemented as an initial, unverified service slice:
+
+- Added `src/services/vaultLibraryFilters.ts` with pure helpers for tag normalization, legacy single-tag migration, case-insensitive tag options/counts, and group-union / Ungrouped allow-list resolution.
+- Added `assetIdAllowList` to `VaultAssetSearchInput`; `searchVaultAssets` now applies that allow-list before sorting and the existing result limit.
+- Added behavior tests first in `src/services/__tests__/vaultLibraryFilters.test.ts` and `src/services/__tests__/vaultAdapterGroupFilter.test.ts`.
+
+**Not yet complete:** the new tests have not been executed in this connector-only workflow; the draft PR has no reported CI runs. The new helpers are not yet wired into `CreatorVaultOS`, and the workspace migration, import staging, batch writes, deletion cleanup and type detection remain pending. Do not mark Phase 1 acceptance complete until focused tests and exact-branch CI run.
+
 ### Phase 1 — Data and service foundations
 
 - [ ] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
