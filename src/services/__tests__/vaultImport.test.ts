@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from "vitest"
 import {
+ addGroupsToPending,
+ addTagsToPending,
  createPendingVaultImport,
  inferVaultAssetKind,
  updatePendingVaultImport,
@@ -69,6 +71,20 @@ describe("Vault import preparation", () => {
 
  it("prefers a reliable MIME type over a conflicting extension", async () => {
   expect(await inferVaultAssetKind(new File(["text"], "not-really.png", { type: "text/plain" }))).toBe("document")
+ })
+
+ it("applies tags and groups to exactly the selected pending imports", async () => {
+  const file = new File(["x"], "asset.txt", { type: "text/plain" })
+  const first = await createPendingVaultImport(file, ["Research"], "pending-a")
+  const second = await createPendingVaultImport(file, ["Brand"], "pending-b")
+
+  const tagged = addTagsToPending([first, second], ["pending-a"], [" research ", "Logo", "logo"])
+  expect(tagged[0].tags).toEqual(["Research", "Logo"])
+  expect(tagged[1].tags).toEqual(["Brand"])
+
+  const grouped = addGroupsToPending(tagged, ["pending-b"], ["group-1", "group-1", "group-2"])
+  expect(grouped[0].groupIds).toEqual([])
+  expect(grouped[1].groupIds).toEqual(["group-1", "group-2"])
  })
 
 })
