@@ -1,7 +1,7 @@
 # Studio Controls Branch Preservation Matrix — Initial Inventory
 
 **Production Date:** 2026-12-09  
-**Last Edited:** 2026-12-09 (lineage cross-check against Beta source and current recovery base)  
+**Last Edited:** 2026-12-09 (lineage cross-check against Beta source; current default head `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f`)  
 **Class:** AUDIT / SOURCE INVENTORY  
 **Status:** PARTIAL — 12 high-signal candidates sampled from a 563-name discovery pool; full branch/PR provenance and patch review remain open  
 **Owner:** Studio Controls  
@@ -11,6 +11,8 @@
 ## Executive result
 
 A fully paginated search for `studio` returned **563 unique candidate branch names**. This is deliberately a broad discovery pool, not 563 verified Studio Controls branches. Twelve high-signal candidates were compared against the current recovery base. The inventory separates branches with unique commits from branches already behind the base with no unique commits.
+
+**Branch-comparison note:** individual candidate counts below are historical snapshots at their stated base SHAs. The current default branch has advanced to `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f`; refresh every candidate comparison before making an integration decision.
 
 **No runtime code from these donor branches has been imported by PR #4.** PR #4 is limited to domain registration, documentation/skills/workflows, and provenance. Runtime changes require a separate bounded repair/integration PR after file-level comparison and owner review.
 
