@@ -1744,6 +1744,42 @@
         "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
         "docs/governance/DOCUMENTATION.md"
       ]
+    },
+    {
+      "id": "DOC-PLAN-SOVEREIGN-SYSTEM-INITIAL",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md",
+      "class": "PLAN",
+      "status": "REFERENCE",
+      "concern": "sovereign-system-initial-requirements-baseline",
+      "owner": "ViewTube Sovereign System Program",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-SOVEREIGN-AI-AGENT-PROMPT",
+      "path": "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "sovereign-agent-session-and-task-index-operation-instructions",
+      "owner": "Conversation & Improvement OS + Task Authority",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CROWN.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
