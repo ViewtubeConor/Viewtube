@@ -82,6 +82,7 @@ jobs:
           run_check convergence-audit npm run audit:convergence
           run_check prompt-registry-test node --test scripts/audit/prompt-registry-governance.test.mjs
           run_check crown-exchange-report node scripts/report-crown-links.mjs
+          run_check crown-exchange-validation node scripts/validate-crown-exchange.mjs
 
           if [ -f docs/recovery/task-index/ViewTube-Task-Index.html ]; then
             run_check crown-task-index-links node scripts/report-crown-links.mjs --task-index=docs/recovery/task-index/ViewTube-Task-Index.html
