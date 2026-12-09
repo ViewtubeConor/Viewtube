@@ -81,3 +81,14 @@ test("slider counter button geometry and icon sizing are inherited from the shar
   assert.doesNotMatch(styles, /\.vt-studio-double-split-slider\.is-counter-controls \.vt-studio-double-split-slider__counter > button\s*\{/);
   assert.doesNotMatch(styles, /\.vt-studio-double-split-slider\.is-counter-controls \.vt-studio-double-split-slider__counter svg\s*\{/);
 });
+
+
+test("StudioSlider supports all three rail positions from one implementation", () => {
+  assert.match(controls, /layout\\?: "left" \\| "right" \\| "double"/);
+  assert.match(controls, /leftRailContent=\\{layout !== "right"/);
+  assert.match(controls, /rightRailContent=\\{layout === "right"/);
+  assert.match(controls, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(catalog, /StudioSlider layout="left"/);
+  assert.match(catalog, /StudioSlider layout="right"/);
+  assert.match(catalog, /StudioSlider layout="double"/);
+});
