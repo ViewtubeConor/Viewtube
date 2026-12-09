@@ -31,7 +31,7 @@ export const migrateSelectedTag = (
  selectedTag: unknown,
  selectedTags: unknown,
 ): string[] => {
- const source = Array.isArray(selectedTags) ? selectedTags : [selectedTag]
+ const source = Array.isArray(selectedTags) && selectedTags.length > 0 ? selectedTags : [selectedTag]
  const seen = new Set<string>()
  const result: string[] = []
 
