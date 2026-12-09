@@ -1097,7 +1097,8 @@
       "GitHub Actions Governance Steward on 018b634: document-system 5/5; handoff contract 7/7; AI systems 12/12; Herald projection 8/8; convergence 11/11; document audit 80 docs/13 capabilities/0 issues; convergence audit 0 issues.",
       "GitHub Actions handoff contract on 2c11a12: 8/8 passed, including agentSession schema/template test.",
       "GitHub Actions release gates on 2c11a12: production build and local smoke passed; typecheck, full suite, confirmed catalog, Studio regression and Gemini governance failed, with same failure categories on starting baseline 00570.",
-      "Crown validator regression tests added in eca2469; pending CI execution."
+      "Crown validator regression tests added in eca2469; pending CI execution.",
+      "Release gates run 48242435870 completed: production build/local smoke/Brain quality/calendar/handoff passed; typecheck, Gemini governance, confirmed-catalog, Studio tooltip contract and full-suite failed. Full-suite, confirmed-catalog and tooltip failures reproduced on starting baseline 00570."
     ],
     "verification": [
       "Confirmed repository default branch and push permission.",
@@ -1108,6 +1109,6 @@
     ],
     "resultingCommit": null,
     "pullRequest": null,
-    "nextAction": "Verify Governance Steward on the eca2469 commit; inspect Crown validation and task cross-links; then complete agent onboarding/resumption/conflict scenarios and Task Authority writer certification."
+    "nextAction": "Continue with the existing Task Index VNext Phase E design and implement a single Task Authority-backed structured writer/storage path; then browser-verify the projection and close no-loss archive work. Keep inherited release failures visible."
   }
 }

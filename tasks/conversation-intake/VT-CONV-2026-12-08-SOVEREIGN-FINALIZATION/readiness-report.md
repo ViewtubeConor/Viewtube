@@ -62,9 +62,9 @@ The Task Index cross-link report detects 1,584 distinct VT-ID strings in the com
 
 ## Release-gate status
 
-The release-gates run on checkpoint `ae257f2937bcfe220cfd94ad4dfc1cb78e79fdbd` was still in progress at report time. Its production build, local smoke, Brain quality loop, calendar contracts and handoff contract had passed. Typecheck, Gemini governance, confirmed-catalog audit and the Studio counter/dropdown regression contract had failed; full-suite was still running.
+The release-gates run [48242435870](https://github.com/ViewtubeConor/Viewtube/actions/runs/48242435870) on checkpoint `ae257f2937bcfe220cfd94ad4dfc1cb78e79fdbd` completed with FAILURE. Production build, local smoke, Brain quality loop, calendar contracts and handoff contract passed. Typecheck, Gemini governance, confirmed-catalog audit, Studio counter/dropdown regression contract and full-suite failed.
 
-The same failing job categories were present on the starting baseline `00570fcb5689ba9323de5d8ee8055fbb1753e170`. The focused Studio regression failure is specifically the missing `.vt-studio-value-toggle__bar-tooltip` hidden-visibility rule; it reproduces on both baseline and current checkpoint. Do not attribute these failures to the governance documentation/schema work. Do not claim the overall release gates are green.
+The same failing job categories were present on the starting baseline `00570fcb5689ba9323de5d8ee8055fbb1753e170`. The full-suite failures also reproduce on baseline: a stale Studio module-catalog specimen expectation and `VtSyncDataVisualsEmptyState.test.tsx` calling `.trim()` on an undefined value. The focused Studio regression failure is the missing `.vt-studio-value-toggle__bar-tooltip` hidden-visibility rule; it reproduces identically on baseline and current checkpoint. Confirmed-catalog failures are the same eight assertions on baseline and current. Do not attribute these failures to the governance documentation/schema work. Do not claim the overall release gates are green.
 
 ## Known blockers and risks
 
@@ -93,3 +93,8 @@ The same failing job categories were present on the starting baseline `00570fcb5
 6. Re-run the final certification checklist and issue a complete receipt only when every acceptance criterion is evidenced.
 
 **Certification decision:** NOT CERTIFIED — the foundational governance checks pass, but the Task Authority writer, browser runtime, archive migration and full release gates remain incomplete.
+
+
+## Release-gate follow-up — completed run
+
+Run 48242435870 completed with FAILURE. Production build, local smoke, Brain quality, calendar contracts and handoff contract passed. The full suite failed on the same two assertions present on the starting baseline: an outdated Studio module-catalog specimen expectation and the VtSync empty-state `.trim()` failure. Typecheck, Gemini governance, confirmed-catalog audit and the Studio tooltip contract also failed; the confirmed-catalog and tooltip failures reproduce on baseline. A later release-gates run on the readiness-report commit is queued/in progress and is not yet evidence of a green release.

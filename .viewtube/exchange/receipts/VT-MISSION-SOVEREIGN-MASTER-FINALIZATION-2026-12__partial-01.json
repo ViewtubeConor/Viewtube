@@ -68,9 +68,13 @@
     },
     {
       "name": "Release gates",
-      "result": "PENDING",
+      "result": "FAIL_BASELINE",
       "evidence": [
-        "Latest release-gates workflow was running on commit 2c11a121a637d96dc47ce83d7a63d28c18d5386d"
+        "Run 48242435870 completed with FAILURE.",
+        "Production build, local smoke, Brain quality, calendar contracts and handoff contract passed.",
+        "Typecheck, Gemini governance, confirmed-catalog audit, Studio counter/dropdown regression contract and full suite failed.",
+        "Full-suite, confirmed-catalog and Studio tooltip failures reproduce on starting baseline 00570; the Studio tooltip assertion is identical.",
+        "No deployment occurred."
       ]
     }
   ],
@@ -79,7 +83,8 @@
     "Current browser localStorage state is not observable from repository source.",
     "Pre-existing mission dossiers currently have zero taskRefs.",
     "Full agent onboarding, interrupted-work and writer-conflict simulations remain pending.",
-    "No canonical task lifecycle or ID mutations were performed."
+    "No canonical task lifecycle or ID mutations were performed.",
+    "Release-gates run 48242435870 completed with failure; same full-suite, confirmed-catalog and Studio tooltip issues are present on baseline 00570."
   ],
   "relatedTaskIds": [
     "vt-2940",

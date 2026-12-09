@@ -309,3 +309,6 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 6. Release gates on commit `2c11a121a637d96dc47ce83d7a63d28c18d5386d` failed in typecheck, full suite, confirmed catalog, Studio regression contract and Gemini governance. The same five job categories failed on starting baseline `00570fcb5689ba9323de5d8ee8055fbb1753e170`; they are pre-existing baseline blockers, not introduced by the documentation/schema changes. Production build and local smoke passed on the 2c11 run.
 
 **Next:** verify the new Crown validator tests and Steward workflow on the next path-triggered run; continue the three agent scenarios and final certification. No production main changes or deployment occurred.
+
+
+**Release-gate follow-up:** run 48242435870 completed with FAILURE. Production build/local smoke/Brain quality/calendar/handoff passed. Typecheck, Gemini governance, confirmed-catalog, Studio tooltip contract and full-suite failed. Full-suite failures (stale Studio catalog expectation and VtSync empty-state `.trim()` error), confirmed-catalog failures and Studio tooltip failure were verified on the starting baseline as well; do not attribute them to the governance changes. The next release run is still pending.

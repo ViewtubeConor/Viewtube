@@ -148,3 +148,6 @@ The current repository default branch was re-fetched and verified at execution s
 - Created Crown mission `VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12`, work order `VT-EXEC-SOVEREIGN-MASTER-FINALIZATION-2026-12-01`, and partial receipt `VT-RECEIPT-SOVEREIGN-MASTER-FINALIZATION-2026-12-01`. The mission links 26 existing VT tasks; no task IDs or lifecycle statuses were changed.
 - The first Crown Exchange validation surfaced three compatibility issues in existing records. The validator and regression tests were updated in `eca2469c3c2c15cb6340b3b07c43203c8453e664`; a new Steward run is still required to confirm.
 - Release gate failures on 2c11 were compared with starting baseline 00570 and reproduced in the same five job categories, confirming pre-existing blockers: typecheck, full suite, confirmed catalog, Studio regression contract and Gemini governance. Production build and local smoke passed.
+
+
+Release-gate follow-up: run 48242435870 completed with FAILURE. Production build/local smoke/Brain quality/calendar/handoff passed; typecheck, Gemini, confirmed-catalog, Studio tooltip contract and full-suite failed. Full-suite and Studio/catalog failures reproduce on the starting baseline; the governance checks remain green. A newer release run is pending.
