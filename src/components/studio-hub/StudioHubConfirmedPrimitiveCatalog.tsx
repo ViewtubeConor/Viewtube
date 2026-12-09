@@ -1126,15 +1126,18 @@ const ConfirmedStudioSplitButtonFamily: React.FC = () => {
   return (
     <Family title="Split Button Family · All Sizes × Left / Right / Double / Two-Line" nonDefaultSettings={[
       "Every supported size is shown for split-left, split-right, double-split, two-line, and split two-line designs.",
-      "Split-left and split-right use one square rail; double-split uses two square rails; all keep a single black divider per boundary.",
+      "Split buttons and badges share StudioSplitShell for identical geometry; buttons add action semantics while badges remain informational. One square rail for left/right and two for double; one divider per boundary.",
       "Two-line variants keep both lines inside one face at the selected size; no second control or increased shell height is introduced.",
       "Primary face and secondary rails remain the canonical palette; no catalog-only style overrides are applied.",
-    ]} provenance={<Provenance primitive="StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Supreme / Standard / Compact / Mini / Micro · secondary square rails · single black divider · clipped centered labels" imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+    ]} provenance={<Provenance primitive="StudioSplitShell · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioSplitLeftBadge · StudioSplitRightBadge · StudioDoubleSplitBadge · StudioTwoLineButton · StudioSplitTwoLineButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Supreme / Standard / Compact / Mini / Micro · shared StudioSplitShell · secondary square rails · single black divider · clipped centered labels" imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
       {sizes.map(size => <div className="vt-confirmed-variant is-full-row" data-vt-library-component={`StudioSplitButtonFamily-${size}`} key={size}>
         <span>{size.toUpperCase()} · SPLIT VARIANTS</span>
         <StudioSplitLeftButton sizeVariant={size} icon={<Check aria-hidden="true" />} aria-label={`${size} split-left button`}>LEFT</StudioSplitLeftButton>
         <StudioSplitRightButton sizeVariant={size} icon={<Settings2 aria-hidden="true" />} aria-label={`${size} split-right button`}>RIGHT</StudioSplitRightButton>
         <StudioDoubleSplitButton sizeVariant={size} leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />} aria-label={`${size} double-split button`}>DOUBLE</StudioDoubleSplitButton>
+        <StudioSplitLeftBadge sizeVariant={size} icon={<Check aria-hidden="true" />}>LEFT BADGE</StudioSplitLeftBadge>
+        <StudioSplitRightBadge sizeVariant={size} icon={<Settings2 aria-hidden="true" />}>RIGHT BADGE</StudioSplitRightBadge>
+        <StudioDoubleSplitBadge sizeVariant={size} leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />}>DOUBLE BADGE</StudioDoubleSplitBadge>
         <StudioTwoLineButton sizeVariant={size} firstLine="TWO LINE" secondLine="BUTTON" aria-label={`${size} two-line button`} />
         {(size === "standard" || size === "compact") && <StudioSplitTwoLineButton sizeVariant={size} icon={<Settings2 aria-hidden="true" />} firstLine="TWO LINE" secondLine="SPLIT BUTTON" aria-label={`${size} two-line split button`} />}
       </div>)}
