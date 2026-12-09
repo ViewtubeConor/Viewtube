@@ -98,7 +98,7 @@ Steward **may not:** mutate Task Authority outside protocol; create parallel tas
 
 **Session end**
 1. Update Task Index statuses/notes for work done.  
-2. Append journal entry (template v2 + `Viewtubeconor@proton.me`).  
+2. Append journal entry using template v2; identity fields remain `UNKNOWN` unless explicitly authorized by the user in the current conversation.  
 3. Refresh §3 micro lines if status changed.  
 4. Save Task Index HTML after material Index edits.
 
