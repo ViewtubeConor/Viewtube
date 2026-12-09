@@ -80,7 +80,7 @@ The source-backed catalog taxonomy and public export list contain items that the
 
 - **Text and split fields:** `StudioNumberInput`, `StudioSideTextCounter`, `StudioSideTextCounterIcon`, `StudioSplitLeftTextInput`, `StudioSplitRightTextInput`, `StudioDoubleSplitTextInput`.
 - **Toggles, counters and sliders:** `StudioVerticalWordToggle`, `StudioLeftWordSlider`, `StudioDoubleSplitSlider`, `StudioLeftWordCounter`, `StudioDoubleSplitWordCounter`.
-- **Buttons and reusable shells:** `StudioResourceSplitButton).
+- **Buttons and reusable shells:** `StudioResourceSplitButton`.
 - **Modules and accordions:** `StudioTwoLineInterModule`, `StudioMultiSectionModule`, `StudioPanelAccordion`, `StudioSplitIconSection`, `StudioSpectrumSurface`, `StudioToneIconTitleModule`.
 - **Tags, icons and compositions:** `StudioTagInputEditor`, `StudioSpectrumIcon`, `StudioIconBadge`, `StudioMetricIcon`, `StudioDataVisualModule`, `StudioLayoutBuilder`.
 - **Video and overlays:** `StudioVideoCatalogDropdown`, `StudioVideoStandIn`, `StudioTooltip`, `StudioPopover`, `StudioModal`, `StudioDrawer`, `StudioAlert`, `StudioToastStack`.
