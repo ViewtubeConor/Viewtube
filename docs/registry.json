@@ -1810,6 +1810,64 @@
         "docs/domains/BETA_BRANCH_COLLECTION.md",
         "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md"
       ]
+    },
+    {
+      "id": "DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES",
+      "path": "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "partnerships-strategic-resources",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/BRAIN.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-STRATEGIC-RESOURCES-SOURCE-MAP",
+      "path": "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+      "class": "REFERENCE",
+      "status": "IN_PROGRESS",
+      "concern": "partnerships-strategic-resources-source-provenance",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-PARTNERSHIPS-STRATEGIC-RESOURCES",
+      "path": "docs/domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md",
+      "class": "PLAN",
+      "status": "ACTIVE",
+      "concern": "partnerships-strategic-resources-consolidation-and-implementation",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "779e9d477841433eac1f3656faae4cbdc88b2b73",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
