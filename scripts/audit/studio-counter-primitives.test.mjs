@@ -21,7 +21,7 @@ test("StudioCounter is the shared button-only primitive for all three split layo
   assert.ok(start >= 0 && end > start)
   assert.match(source, /layout\s*=\s*"double"/)
   assert.match(source, /data-vt-library-component": props\["data-vt-library-component"\] \?\? "StudioCounter"/);
-  assert.match(source, /layout === "double" \? "vt-studio-counter__value" : "vt-studio-side-counter__value"/)
+  assert.match(source, /className="vt-studio-counter__value"/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
@@ -262,7 +262,7 @@ test("split-left input and side text counter bind every size tier to distinct ve
 });
 
 
-test("canonical StudioCounter owns all three split layouts and compatibility counters delegate to it", () => {
+test("canonical StudioCounter owns all three split layouts in one implementation", () => {
   const start = component.indexOf("export const StudioCounter:");
   const end = component.indexOf("StudioCounter.displayName", start);
   const canonical = component.slice(start, end);
