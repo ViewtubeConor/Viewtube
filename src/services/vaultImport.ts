@@ -46,7 +46,8 @@ export const inferVaultAssetKind = (file: File): VaultAssetKind => {
 export const inferVaultAssetKindFromFile = async (file: File): Promise<VaultAssetKind> => {
  const inferred = inferVaultAssetKind(file)
  if (inferred !== "other" || typeof file.slice !== "function") return inferred
- const bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer())
+ let bytes: Uint8Array
+ try { bytes = new Uint8Array(await file.slice(0, 16).arrayBuffer()) } catch { return inferred }
  const ascii = (start: number, length: number) => String.fromCharCode(...bytes.slice(start, start + length))
  if (bytes[0] === 0x89 && ascii(1, 3) === "PNG") return "image"
  if (ascii(0, 3) === "GIF") return "image"
@@ -108,10 +109,11 @@ export const createPendingVaultImport = (
  id: string = crypto.randomUUID(),
  metadata: Record<string, unknown> = {},
  previewUrl: string | null = null,
+ detectedKind: VaultAssetKind = inferVaultAssetKind(file),
 ): PendingVaultImport => ({
  id,
  name: file.name,
- kind: inferVaultAssetKind(file),
+ kind: detectedKind,
  mimeType: file.type || null,
  size: file.size,
  tags: mergeTags([], tags),
