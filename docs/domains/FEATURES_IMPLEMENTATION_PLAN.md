@@ -3,10 +3,12 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-09  
 **Class:** DOMAIN_IMPLEMENTATION_PLAN  
-**Status:** READY FOR FEATURE RECONCILIATION; implementation waves are sequenced, feature-level readiness is not yet certified  
+**Status:** SUPERSEDED — the 40 additional feature entries were replaced by a repository-evidenced inventory on 2026-12-09; do not execute this plan until IDs, scope, dependencies and waves are re-reconciled  
 **Parent Authority:** `docs/domains/FEATURES.md`  
 **Owner:** Features Domain  
 **Scope:** Reconcile, prioritize, complete and verify the 49 feature families in the Central Features Domain.
+
+> **Supersession notice — 2026-12-09:** This plan was authored against the earlier speculative FTR-010–FTR-049 list. The parent catalog now replaces those 40 entries with repository-evidenced feature systems. This document is retained as planning history only. Its feature mapping, implementation waves, dependency assumptions and completion criteria are not an approved execution sequence until rebuilt against the current `docs/domains/FEATURES.md`. Do not create tasks or implement from this version.
 
 ## 1. Purpose and execution contract
 
