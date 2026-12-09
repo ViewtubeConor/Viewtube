@@ -78,3 +78,28 @@ describe("Vault workspace memory", () => {
    "inspector",
   ]))
  })
+
+describe("Vault workspace filter migration", () => {
+ beforeEach(() => localStorage.clear())
+
+ it("migrates a legacy selectedTag into normalized multi-tag state", () => {
+  localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
+   selectedTag: "Brand",
+   selectedTags: ["brand", " Logo ", ""],
+   selectedGroupIds: ["group-1"],
+   tagMatch: "any",
+  }))
+
+  const state = readVaultWorkspaceState()
+  expect(state.selectedTags).toEqual(["Brand", "Logo"])
+  expect(state.selectedGroupIds).toEqual(["group-1"])
+  expect(state.tagMatch).toBe("any")
+ })
+
+ it("defaults to an unfiltered group and tag library", () => {
+  const state = readVaultWorkspaceState()
+  expect(state.selectedTags).toEqual([])
+  expect(state.selectedGroupIds).toEqual([])
+  expect(state.tagMatch).toBe("any")
+ })
+})
