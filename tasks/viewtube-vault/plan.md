@@ -35,8 +35,8 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 0 — Exact-head reconciliation and baseline
 
-- [ ] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests.
-- [ ] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size.
+- [x] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests.
+- [x] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size.
 - [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. Preserve historical IDs and completed evidence; do not bulk-close or recreate tasks.
 - [ ] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices.
 - [ ] Capture baseline focused tests, typecheck, changed-file lint, build and desktop/mobile behavior. Record existing failures separately.
@@ -45,14 +45,14 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 1 — Data and service foundations
 
-- [ ] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
-- [ ] Extend search inputs with selected-group allow-list and Ungrouped semantics; apply membership filters before result limits/pagination.
-- [ ] Normalize tag identity case-insensitively while retaining a canonical display label.
-- [ ] Compute group/tag counts from live assets and remove stale memberships when an asset is deleted.
-- [ ] Add batch collection membership writes and a batch asset-import write path so multi-file imports do not rewrite the full store once per file.
-- [ ] Add MIME → extension → magic-byte type detection and a table-driven test suite for generic/empty MIME and common file types.
-- [ ] Add backward-compatible workspace-state migration from selectedTag to selectedTags[] and persist selectedGroupIds, selectedTags and tagMatch.
-- [ ] Stabilize tag hotkey order using pinned tags first, then alphabetical; do not derive hotkeys from a shifting alphabetical array alone.
+- [x] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
+- [x] Extend search inputs with selected-group allow-list and Ungrouped semantics; apply membership filters before result limits/pagination.
+- [x] Normalize tag identity case-insensitively while retaining a canonical display label.
+- [x] Compute group/tag counts from live assets and remove stale memberships when an asset is deleted.
+- [x] Add batch collection membership writes and a batch asset-import write path so multi-file imports do not rewrite the full store once per file.
+- [x] Add MIME → extension → magic-byte type detection and focused tests for generic/empty MIME and common file types.
+- [x] Add backward-compatible workspace-state migration from selectedTag to selectedTags[] and persist selectedGroupIds, selectedTags and tagMatch.
+- [x] Stabilize tag hotkey order using pinned tags first, then alphabetical; do not derive hotkeys from a shifting alphabetical array alone.
 
 **Acceptance:** service tests prove group union (including assets beyond the former first 100), Ungrouped, ANY/ALL tags, case normalization, migration, stale-group handling, type detection and one-write batch behavior. Existing asset IDs and collection memberships remain intact.
 
@@ -65,14 +65,14 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 2 — Unified Library toolbar and filters
 
-- [ ] Place Search (with clear action), Sort, Groups, Tags and Filter access in one compact Library toolbar.
-- [ ] Sort by Title, Date, Type, Size, Last edited and Tag(s); define the date field explicitly and handle missing metadata deterministically.
-- [ ] Add Groups multi-select legend with live counts, Ungrouped, ALL GROUPS placeholder and SHOW ALL clear behavior.
-- [ ] Add Tags multi-select legend with live counts, Untagged, ALL TAGS placeholder, and ANY/ALL switch.
-- [ ] Add removable active-filter chips and one Clear all action.
-- [ ] Show Showing N of M when filters are active; add filter-aware zero-result states.
-- [ ] Persist the selected filters and match mode.
-- [ ] Remove duplicate tag-filter controls from secondary panels once parity is verified.
+- [x] Place Search (with clear action), Sort, Groups, Tags and Filter access in one compact Library toolbar.
+- [x] Sort by Title, Date (createdAt), Type, Size, Last edited (updatedAt) and Tag(s); missing sizes sort as zero.
+- [x] Add Groups multi-select legend with live counts, Ungrouped, ALL GROUPS placeholder and SHOW ALL clear behavior.
+- [x] Add Tags multi-select legend with live counts, Untagged, ALL TAGS placeholder, and ANY/ALL switch.
+- [x] Add removable active-filter chips and one Clear all action.
+- [x] Show Showing N of M when group/tag filters are active and progressively load additional results; filter-specific empty-state wording remains to verify.
+- [x] Persist the selected filters and match mode.
+- [x] Remove duplicate tag-filter controls from the Filters panel; Zone Tag remains an import drop-target, not a filter.
 - [ ] Reuse the existing StudioLegendMultiDropdown. Add searchable behavior to the shared primitive only if tag/group scale and measured usability justify the cross-system change; do not create a Vault-only dropdown.
 - [ ] Ensure mobile menus use the established sheet/panel pattern and do not overflow at narrow widths.
 
@@ -80,18 +80,18 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 3 — Simplified Import & Tags
 
-- [ ] Remove the per-file Type dropdown and show detected type as a read-only badge.
-- [ ] Remove the TAGS/IMPORT mode split and DIRECT/STAGED mode selector when the unified flow is ready.
-- [ ] Add single and batch file intake with staging rows and per-file status.
-- [ ] Add Apply to all controls for tags and groups.
-- [ ] Add row selection and Apply to N selected controls for tags and groups.
+- [x] Remove the per-file Type dropdown and show detected type as a read-only badge.
+- [x] Remove the TAGS/IMPORT mode split and DIRECT/STAGED mode selector; use Skip review when no duplicates.
+- [x] Add single and batch file intake with staging rows and per-file READY/DUPLICATE status.
+- [x] Add Apply to all controls for tags and groups.
+- [x] Add row selection and Apply to N selected controls for tags and groups.
 - [ ] Keep per-row tag/group editing and make the imported default tag visible and removable.
 - [ ] Apply import defaults at staging time; changing defaults later must not rewrite existing staged rows.
 - [ ] Add group multi-select and optional canonical Project assignment during import.
 - [ ] Replace the two-mode choice with Skip review when no duplicates, preserving safe duplicate-preflight behavior.
 - [ ] Add actionable preflight failures, retry, per-file progress and batch summary.
 - [ ] Preserve exact-duplicate resolution to the existing canonical asset.
-- [ ] Verify Zone Tag behavior against the new tag controls rather than preserving duplicate tag-management UI.
+- [x] Retain Zone Tag as a drop-to-import tag action, not a second library filter.
 
 **Acceptance:** mixed file types are detected without a type selector; tags/groups apply to all or exactly the selected staged rows; removing the imported chip removes it from applicable staged rows; duplicate/failed items remain understandable and recoverable; no accidental project-name-only relationship is created.
 
@@ -144,6 +144,16 @@ A creator can import files, have their types detected automatically, assign tags
 The existing broader Workbench plan includes Project Builder donor upgrades, editor transforms and matching-tool donor harvests. Those are not part of the first Vault simplification release. Keep them only where already implemented and verified or where a separate existing owner/plan explicitly requires them. Revisit them after the core library/import workflow is stable and after a gap audit proves a creator-facing need.
 
 Do not automatically create sixty implementation tasks from the sixty ideas. Ideas remain candidates; implement only the subset that improves the core workflow and is accepted through the existing task/convergence process.
+
+
+### 2026-12-09 — Execution record: first implementation slice
+
+- **Reconciled base:** `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`.
+- **Isolated implementation branch:** `codex/vault-service-foundations-2026-12-09`, based on that exact branch head. No production/default branch was modified.
+- **Implemented:** MIME/extension/magic-byte detection; immutable detected type; pending tag/group helpers; batch asset creation; batch group membership; stale membership cleanup; group allow-list filtering before limit; unassigned/untagged search; persistent multi-group/multi-tag state; Groups/Tags toolbar legends; ANY/ALL; counts; progressive loading; requested sort dimensions; simplified import staging with default groups/tags, bulk apply and selected-row apply; skip-review checkbox.
+- **Tests added/updated:** Vault import, library-filter helper, adapter, manual-collection and workspace migration coverage; updated the manual-collection view contract test for centralized group filtering.
+- **Not yet certified:** Tests, TypeScript, lint, production build and desktop/mobile runtime flows have not been executed in this environment. Phase 1/2/3 acceptance gates remain open until those results are recorded. The import flow still needs canonical Project-ID assignment, per-row group editing, failed-preflight retry/error display and final progress/summary verification.
+- **Next:** run focused CI and resolve failures; complete remaining import recovery/project assignment; then verify desktop/mobile and update the action capability map from tested behavior.
 
 ### Key risks
 
