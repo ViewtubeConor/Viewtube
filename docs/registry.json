@@ -1830,6 +1830,41 @@
         "docs/domains/BETA_BRANCH_COLLECTION.md",
         "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-AI-PLATFORM-PHASE0-20261209",
+      "path": "docs/audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md",
+      "class": "AUDIT",
+      "status": "PARTIAL",
+      "concern": "ai-platform-provider-model-credits-stripe-source-reconciliation",
+      "owner": "AI Platform & Monetization",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "103fccd2561cf19db3deab1f52ad9b6b75d13235",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-AI-PLATFORM-BETA-DONOR-20261209",
+      "path": "docs/audits/AI_PLATFORM_MONETIZATION_BETA_DONOR_PORT_MATRIX_2026-12-09.md",
+      "class": "AUDIT",
+      "status": "REVIEWED",
+      "concern": "ai-credit-reservation-and-usage-donor-selective-port",
+      "owner": "AI Platform & Monetization",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": "103fccd2561cf19db3deab1f52ad9b6b75d13235",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
