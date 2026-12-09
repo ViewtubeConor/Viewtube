@@ -25,7 +25,7 @@
 | Projects | Projects.md |
 | Resource Library | Resource-Library.md |
 | Studio Hub | Studio-Hub.md |
-| Vault | Vault.md |
+| Vault | domains/VAULT.md (domain authority); Vault.md (overview) |
 | YouTube | YouTube.md |
 
 ## Engineering / operations
