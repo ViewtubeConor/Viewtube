@@ -1258,10 +1258,10 @@ describe("Studio field, module, and resource primitive defaults", () => {
     expect(css).toContain("Arrow Toggle uses the global value-toggle text defaults");
   });
 
-  it("shows Panel Accordion and Resource Button as independent Confirmed Library modules", () => {
+  it("shows Panel Module and Resource Button as independent Confirmed Library modules", () => {
     const html = renderToStaticMarkup(<StudioHubConfirmedPrimitiveCatalog />);
-    expect(html).toContain('data-vt-primitive-title="Panel Accordion"');
-    expect((html.match(/data-vt-library-component="StudioPanelAccordion"/g) || []).length).toBeGreaterThanOrEqual(3);
+    expect(html).toContain('data-vt-primitive-title="Panel Module"');
+    expect((html.match(/data-vt-library-component="StudioPanelModule"/g) || []).length).toBeGreaterThanOrEqual(3);
     expect(html).toContain('data-vt-primitive-title="Resource Button"');
     expect(html).toContain('<h3 title="Calendar Event Chips &amp; Multi-day Bars · Mini Representatives">Calendar Events</h3>');
     const moduleHeadings = [...html.matchAll(/<h3 title="[^"]*">([^<]*)<\/h3>/g)].map(match => match[1]);

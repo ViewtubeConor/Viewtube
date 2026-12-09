@@ -66,8 +66,14 @@
   border-right: var(--vt-studio-control-stroke, 3px) solid #000;
 }
 
+/* The end rail occupies the LAST EXPLICIT track: -2 / -1, never a bare -1.
+   A bare `grid-column: -1` resolves to the end line, so the browser starts the
+   item there and auto-creates an extra implicit column. That pushed the end
+   rail one track past the label, painted the shell's primary background
+   through the empty gap, and made the rail overhang the shell's right border
+   on split-right and double-split text inputs. */
 [data-vt-studio-control="true"] [data-vt-studio-split-rail][data-rail="end"] {
-  grid-column: -1;
+  grid-column: -2 / -1;
   border-left: var(--vt-studio-control-stroke, 3px) solid #000;
 }
 

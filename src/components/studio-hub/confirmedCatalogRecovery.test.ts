@@ -13,7 +13,7 @@ describe("Confirmed Primitive Library recovery", () => {
   it("registers restored public primitives in the canonical inventory", () => {
     const expected = [
       "StudioSideTextCounter", "StudioSideTextCounterIcon",
-      "StudioPanelAccordion", "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
+      "StudioPanelModule", "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
       "StudioVideoCatalogDropdown", "StudioTagInputEditor",
       "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn",
       "StudioResponseMetaRow", "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",
@@ -24,7 +24,7 @@ describe("Confirmed Primitive Library recovery", () => {
   it("classifies every restored family under its canonical category", () => {
     expect(classifyConfirmedCatalogTitle("StudioSideTextCounter · Editable Text + Numeric Stepper · Five Sizes")).toBe("split-text-fields")
     expect(classifyConfirmedCatalogTitle("StudioSideTextCounterIcon · Editable Text + Single Icon Rail · Five Sizes")).toBe("split-text-fields")
-    expect(classifyConfirmedCatalogTitle("Panel Accordion · StudioPanelAccordion · Standard + Compact")).toBe("accordions-layout")
+    expect(classifyConfirmedCatalogTitle("Panel Module · StudioPanelModule · Standard + Compact")).toBe("accordions-layout")
     expect(classifyConfirmedCatalogTitle("Chat Response Shell + Response Metadata Row")).toBe("chat-meta")
     expect(classifyConfirmedCatalogTitle("Calendar Event Chips + Multi-day Bars + Thumbnail Events")).toBe("calendar")
     expect(classifyConfirmedCatalogTitle("Studio Spectrum + Metric Icons · Semantic Icon System")).toBe("tags-status")
@@ -34,7 +34,7 @@ describe("Confirmed Primitive Library recovery", () => {
   it("keeps the restored representatives and family specimens in the active nested catalog", () => {
     for (const name of [
       "StudioSideTextCounter", "StudioSideTextCounterIcon",
-      "StudioPanelAccordion", "StudioSpectrumIcon", "StudioMetricIcon",
+      "StudioPanelModule", "StudioSpectrumIcon", "StudioMetricIcon",
       "StudioVideoCatalogDropdown", "StudioTagInputEditor",
     "StudioDataVisualModule", "StudioResponseMetaRow",
       "StudioChatResponseShell", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip",

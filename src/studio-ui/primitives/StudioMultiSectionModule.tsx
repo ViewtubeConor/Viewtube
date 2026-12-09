@@ -6,7 +6,7 @@
  *
  * Distinct from:
  * - StudioSplitAccordion (horizontal train expand)
- * - StudioPanelAccordion (icon-rail panel switcher)
+ * - StudioPanelModule (icon-rail panel switcher)
  * - StudioCollapsingSplitModule (single collapsing shell)
  *
  * Behavior: every section header stays visible when collapsed; panels open
@@ -20,6 +20,7 @@ import React, { useCallback, useId, useMemo, useState } from "react"
 import type { StudioControlSize } from "../tokens"
 import "../../styles/studio-control-entry.css"
 import "../../styles/studio-multi-section-module.css"
+import { StudioTextBox } from "./StudioControls"
 
 export type StudioMultiSectionModuleSize = StudioControlSize
 
@@ -171,7 +172,7 @@ export const StudioMultiSectionModule = React.forwardRef<
               data-open={isOpen ? "true" : "false"}
               aria-hidden={isOpen ? undefined : true}
             >
-              <div className="vt-studio-msm__panel-inner">{item.content}</div>
+              <StudioTextBox className="vt-studio-msm__panel-inner vt-studio-module-body" size={sizeVariant}>{item.content}</StudioTextBox>
             </div>
           </div>
         )

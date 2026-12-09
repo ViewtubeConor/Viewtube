@@ -51,7 +51,7 @@ test("critical public primitives have direct representatives in the confirmed ca
   const critical = [
     "StudioButton", "StudioTextInput", "StudioTextArea", "StudioTextBox",
     "StudioArrowToggle", "StudioSideToggle",
-    "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelAccordion",
+    "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelModule",
     "StudioDropdown", "StudioPublishingCard", "StudioLedBadgeTab",
     "StudioChatComposerDock", "StudioChatResponseShell",
     "StudioInput", "Studioarea", "Studiotoggle", "Studioswitch",
@@ -104,7 +104,7 @@ test("direct primitive representatives are grouped by related component family",
   assert.equal(has("SWITCHES / TOGGLES / RADIO / CHECKBOX", "StudioDoubleSideToggle"), true);
   assert.equal(has("COUNTERS", "StudioCounter"), true);
   assert.equal(has("TAGS & STATUS", "StudioBrainStatusBadge"), true);
-  assert.equal(has("ACCORDIONS & LAYOUT", "StudioPanelAccordion"), true);
+  assert.equal(has("ACCORDIONS & LAYOUT", "StudioPanelModule"), true);
   assert.equal(has("COMPOSITIONS", "StudioLayoutBuilder"), true);
 });
 

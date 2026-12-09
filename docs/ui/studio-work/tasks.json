@@ -493,6 +493,16 @@
       "commits": [],
       "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
       "notes": "49 failures at base commit; outside Studio Controls primitive ownership (Toolbox/SubToolbox/Script Architect). Split per domain before changing assertions."
+    },
+    {
+      "id": "STUDIO-45",
+      "title": "Split-right / double-split icon rail overhang; rename the panel accordion to the panel module and give every module body one shared styling source",
+      "status": "done",
+      "lane": "code",
+      "source": "notebook: STUDIO CONTROLS + user screenshot 2026-12-09",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-split-end-rail-and-shared-module-body.md",
+      "notes": "End split rails occupied the grid end line, so the browser auto-created an implicit column: the primary shell fill showed as a saturated strip and the rail sat past the field. Rails now use -2 / -1. Panel accordion renamed to StudioPanelModule (component, file, CSS, classes, catalog copy). Top split, collapsing, two-line and multi-section module bodies now render StudioTextBox with the shared vt-studio-module-body contract owned by studio-panel-module.css."
     }
   ]
 }
