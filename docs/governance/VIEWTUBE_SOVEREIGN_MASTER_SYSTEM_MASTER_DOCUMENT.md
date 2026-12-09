@@ -314,12 +314,12 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 4. PR #1 remains open and non-mergeable (1,652 files / 8,925 commits); five PR-reported focus-audit failures and browser/screenshot verification remain unresolved.
 5. A branch-name search for `studio` returned 562 candidates; this is not yet a commit-level feature inventory.
 6. Registry and plan-family JSON parsed successfully with no duplicate registry IDs or paths. Application build/runtime tests were not run because this tranche changes documentation and governance only.
-7. PR #4 mergeability responses fluctuated between false and true; the latest check reports `mergeable=false`. No merge was performed.
+7. PR #4 mergeability responses fluctuated between false and true; the most recent metadata check returned `mergeable=true`. No merge was performed.
 
 **Notes:**
 1. The first PR attempt was superseded after the integration branch advanced; the refreshed branch preserves the intervening Master and prompt updates.
 2. The current PR is stacked against the integration head because a PR directly to production main would replay PR #1's large ancestry/diff.
-3. PR #4 mergeability responses have fluctuated; the latest check reports `mergeable=false`. Recheck before any merge, and do not merge without user approval.
+3. PR #4 mergeability responses have fluctuated; the most recent check returned `mergeable=true`. Recheck before any merge, and do not merge without user approval.
 4. Cross-domain overlap is handled at specific file/interface ownership boundaries only.
 
 **Ideas:**
