@@ -6,6 +6,9 @@ import {
   QuoteSecretMissingError,
 } from "./ai-credit-pricing.mjs";
 import { spendGuard } from "./ai-spend-guard.mjs";
+import { createCanonicalAnalyticsStore } from "./analytics-canonical.mjs";
+
+const canonicalAnalytics = createCanonicalAnalyticsStore();
 import {
   consumeOAuthState,
   consumeAiCredits,
@@ -963,6 +966,54 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     if (!FREE_PLAN_IDS.has(planId)) return json(res, 400, { error: "Paid plans require Stripe Checkout." }), true;
     await setServerSubscription(userId, { status: "active", planId });
     return json(res, 200, await buildSnapshot(userId)), true;
+  }
+
+  // --- Canonical analytics (task 18) ----------------------------------------
+  //
+  // Ingestion is server-side and provenance is mandatory; reads return the
+  // freshness stamp and the list of metrics the batch did not contain, so the
+  // dashboard can say "not reported" instead of drawing a zero.
+
+  if (method === "POST" && pathname === "/api/account/analytics/ingest") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    const snapshot = await getAccountSnapshotData(userId);
+    const connectedChannelId = snapshot?.channelId ?? null;
+    if (!connectedChannelId) return json(res, 409, { error: "Connect a channel before importing analytics." }), true;
+    if (String(payload.channelId ?? "") !== connectedChannelId) {
+      return json(res, 403, { error: "Analytics may only be imported for your connected channel." }), true;
+    }
+    const result = canonicalAnalytics.ingest(payload);
+    if (!result.ok) return json(res, 422, { error: "The import was rejected.", ...result }), true;
+    return json(res, 200, {
+      ok: true,
+      id: result.batch.id,
+      freshness: result.batch.freshness,
+      provenance: result.batch.provenance,
+      missingMetrics: result.batch.missingMetrics,
+      partial: result.batch.partial,
+    }), true;
+  }
+
+  if (method === "GET" && pathname === "/api/account/analytics/canonical") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const snapshot = await getAccountSnapshotData(userId);
+    const channelId = snapshot?.channelId ?? null;
+    if (!channelId) return json(res, 409, { error: "Connect a channel to read analytics." }), true;
+    const windowKey = String(parsedUrl?.searchParams?.get("window") || "last_28_days");
+    const read = canonicalAnalytics.read({ channelId, window: windowKey });
+    return json(res, read.ok ? 200 : 404, read), true;
+  }
+
+  if (method === "GET" && pathname === "/api/account/analytics/inventory") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const snapshot = await getAccountSnapshotData(userId);
+    const channelId = snapshot?.channelId ?? null;
+    if (!channelId) return json(res, 409, { error: "Connect a channel to read analytics." }), true;
+    return json(res, 200, { channelId, batches: canonicalAnalytics.inventory({ channelId }) }), true;
   }
 
   // --- AI credits -----------------------------------------------------------
