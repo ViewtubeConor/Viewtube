@@ -44,3 +44,10 @@
    data-visual-canvas.css). Loaded after controls so controller cells inherit
    production primitives without this sheet restyling them. */
 @import "./studio-data-visual-module.css";
+
+/* Requested refinements (2026-12-09): menu reveal animation, legend checkbox
+   rows, closed-label centring, video-catalog closed height and tag column,
+   module body stroking, secondary focus outlines, beta shadow doubling,
+   icon-group geometry, two-line spacing, badge/checkbox parity and the new
+   double split counter + bar toggle families. MUST stay last. */
+@import "./studio-control-requested-refinements-2026-12-09.css";

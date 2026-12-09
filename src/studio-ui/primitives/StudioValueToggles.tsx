@@ -320,3 +320,127 @@ export function StudioDoubleSplitWordCounter({
 }
 
 export const STUDIO_VALUE_TOGGLE_VARIANTS = ["v1", "v2"] as const;
+
+
+export type StudioDoubleSplitBarToggleProps = StudioBarToggleProps & {
+  /** Rail that carries the stacked up/down buttons; the other rail becomes the value readout. */
+  actionSide?: "left" | "right";
+  /** Show the numeric readout with a trailing percent sign in the split value rail. */
+  valueSuffix?: string;
+};
+
+/**
+ * Double split bar toggle: the canonical bar meter with the up/down buttons stacked in one
+ * split rail and the slider-style number readout in the opposite split rail.
+ */
+export function StudioDoubleSplitBarToggle({
+  value, onValueChange, disabled = false, size = "standard", appearance, ariaLabel = "Level",
+  holdDelayMs = 350, repeatIntervalMs = 100, className, barCount: barCountProp,
+  actionSide = "right", valueSuffix = "%",
+}: StudioDoubleSplitBarToggleProps) {
+  const barsRef = useRef<HTMLDivElement | null>(null);
+  const interactionFocus = useStudioInteractionFocus();
+  const [measuredCount, setMeasuredCount] = React.useState(10);
+  useEffect(() => {
+    if (barCountProp != null) return;
+    const element = barsRef.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const measure = () => {
+      const style = getComputedStyle(element);
+      const inner = element.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+      const gap = parseFloat(style.columnGap) || 0;
+      const fallback = BAR_METRICS[size] ?? BAR_METRICS.standard;
+      const bar = element.querySelector<HTMLElement>(".vt-studio-value-toggle__bar")?.getBoundingClientRect().width || fallback.bar;
+      const count = Math.floor((inner + gap) / (bar + gap));
+      setMeasuredCount(Math.max(4, Math.min(40, count || 4)));
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    measure();
+    return () => observer.disconnect();
+  }, [size, barCountProp]);
+
+  const barCount = barCountProp ?? measuredCount;
+  const stepSize = 100 / barCount;
+  const clamped = Math.max(0, Math.min(100, value));
+  const filled = Math.max(0, Math.min(barCount, Math.round((clamped / 100) * barCount)));
+  const repeatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const repeatActive = useRef(false);
+  const [adjusting, setAdjusting] = React.useState(false);
+  const adjustTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const flashTooltip = useCallback(() => {
+    setAdjusting(true);
+    if (adjustTimer.current !== null) clearTimeout(adjustTimer.current);
+    adjustTimer.current = setTimeout(() => setAdjusting(false), 1400);
+    interactionFocus.pulse();
+  }, [interactionFocus.pulse]);
+  useEffect(() => () => { if (adjustTimer.current !== null) clearTimeout(adjustTimer.current); }, []);
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  const stopRepeat = useCallback(() => {
+    repeatActive.current = false;
+    if (repeatTimer.current !== null) clearTimeout(repeatTimer.current);
+    repeatTimer.current = null;
+  }, []);
+  useEffect(() => stopRepeat, [stopRepeat]);
+  const step = useCallback((direction: -1 | 1) => {
+    if (disabled) return;
+    const current = Math.max(0, Math.min(100, valueRef.current));
+    const at = Math.round(current / stepSize) * stepSize;
+    const next = Math.max(0, Math.min(100, at + direction * stepSize));
+    valueRef.current = next;
+    onValueChange(next);
+    flashTooltip();
+  }, [disabled, onValueChange, stepSize, flashTooltip]);
+  const startRepeat = (direction: -1 | 1) => {
+    stopRepeat();
+    step(direction);
+    repeatActive.current = true;
+    repeatTimer.current = setTimeout(function repeat() {
+      if (!repeatActive.current) return;
+      step(direction);
+      repeatTimer.current = setTimeout(repeat, repeatIntervalMs);
+    }, holdDelayMs);
+  };
+  const onPointerDown = (direction: -1 | 1) => (event: React.PointerEvent<HTMLButtonElement>) => {
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    startRepeat(direction);
+  };
+  const readout = <output className="vt-studio-double-split-bar-toggle__value" data-vt-studio-bar-toggle-value aria-live="polite">
+    {Math.round(clamped)}{valueSuffix}
+  </output>;
+  const actions = <span className="vt-studio-side-counter__actions" data-size={size}>
+    <button type="button" aria-label={`Increase ${ariaLabel}`} disabled={disabled || clamped >= 100}
+      onPointerDown={onPointerDown(1)} onPointerUp={stopRepeat} onPointerLeave={stopRepeat} onPointerCancel={stopRepeat} onLostPointerCapture={stopRepeat}
+      onClick={() => {}} onKeyDown={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); step(1); } }}>
+      <ChevronUp aria-hidden="true" focusable="false" />
+    </button>
+    <button type="button" aria-label={`Decrease ${ariaLabel}`} disabled={disabled || clamped <= 0}
+      onPointerDown={onPointerDown(-1)} onPointerUp={stopRepeat} onPointerLeave={stopRepeat} onPointerCancel={stopRepeat} onLostPointerCapture={stopRepeat}
+      onClick={() => {}} onKeyDown={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); step(-1); } }}>
+      <ChevronDown aria-hidden="true" focusable="false" />
+    </button>
+  </span>;
+  return <StudioSplitShell layout="double" sizeVariant={size}
+    className={["vt-studio-value-toggle", "vt-studio-value-toggle--bar", "vt-studio-double-split-bar-toggle", className].filter(Boolean).join(" ")}
+    shellProps={{
+      ...studioInteractionFocusShellProps(interactionFocus),
+      role: "group", "aria-label": ariaLabel,
+      "data-vt-studio-value-toggle": "bar-double-split",
+      "data-vt-studio-control-family": "toggle",
+      "data-vt-studio-control-kind": "studio-double-split-bar-toggle",
+      "data-vt-library-component": "StudioDoubleSplitBarToggle",
+      "data-action-side": actionSide,
+      "data-size": size,
+      style: focusModeStyle(size, appearance),
+    }}
+    leftRailContent={actionSide === "left" ? actions : readout}
+    rightRailContent={actionSide === "right" ? actions : readout}>
+    <div ref={barsRef} className="vt-studio-value-toggle__bars" role="meter" aria-label={ariaLabel}
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(clamped)} data-bar-count={barCount} data-adjusting={adjusting ? "true" : undefined}>
+      {Array.from({ length: barCount }, (_, index) => (
+        <span key={index} className="vt-studio-value-toggle__bar" data-active={index < filled ? "true" : "false"} />
+      ))}
+    </div>
+  </StudioSplitShell>;
+}

@@ -32,7 +32,6 @@ import {
   StudioSplitTwoLineButton,
   StudioActionButton,
   StudioChoice,
-  StudioIconButton,
   StudioSplitRightButton,
   StudioCollapsingTwoLineModule,
   StudioRadio,
@@ -41,12 +40,11 @@ import {
   StudioLegendMultiDropdown,
   StudioCounter,
   StudioDoubleSplitSlider,
-  StudioSideCounter,
+  StudioDoubleSplitSideTextCounter,
+  StudioDoubleSplitSideCounter,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
-  StudioLeftCounter,
   StudioLeftWordCounter,
-  StudioLeftWordSlider,
   StudioSplitLeftButton,
   StudioDoubleSplitButton,
   StudioSplitLeftBadge,
@@ -79,9 +77,11 @@ import {
   StudioBarToggle,
   StudioInlineStepper,
   StudioSplitStepper,
+  StudioSlider,
 } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioControls"
-import { StudioPanelAccordion } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioPanelAccordion"
-import { StudioDoubleSplitWordCounter } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioValueToggles"
+import { StudioPanelModule as StudioPanelAccordion } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioPanelModule"
+import { StudioDoubleSplitBarToggle, StudioDoubleSplitWordCounter } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioValueToggles"
+import { StudioVideoCatalogDropdown } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioSplitAccordion } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioCalendarPrimitives"
 import { StudioDropdown } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioDropdown"
@@ -90,6 +90,8 @@ import { StudioLedBadgeTab } from "/home/claude/viewtube-dev/viewtube/src/studio
 import { StudioChatComposerDock } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioChatComposerDock"
 import "/home/claude/viewtube-dev/viewtube/src/components/studio-hub/studio-hub-primitive-catalogs.css"
 import "/home/claude/viewtube-dev/viewtube/src/styles/studio-confirmed-catalog-modules.css"
+import "/home/claude/viewtube-dev/viewtube/src/styles/studio-video-catalog-dropdown.css"
+import "/home/claude/viewtube-dev/viewtube/src/styles/studio-control-requested-refinements-2026-12-09.css"
 
 const conciseFamilyHeaders: Record<string,string> = {"Direct Imported Primitive Representatives · Standard":"Direct Primitives"}
 const Provenance: React.FC<{ primitive: string; tsx: string; css: string; tokens: string; imports: string[] }> = ({ primitive, tsx, css, tokens, imports }) => (
@@ -170,6 +172,13 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
     { value: "focused", label: "FOCUSED" },
     { value: "expanded", label: "EXPANDED" },
   ]
+
+const catalogVideos = [
+  { id: "lib-1", title: "Building a Better Creator Workflow", thumbnailUrl: null, viewCount: "184K", duration: "14:22", format: "long", publishedAt: "12 FEB 2026" },
+  { id: "lib-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: null, viewCount: "1.2M", duration: "32:08", format: "long", publishedAt: "04 JAN 2026" },
+  { id: "lib-3", title: "Studio Setup Tour", thumbnailUrl: null, viewCount: "96K", duration: "0:48", format: "short", publishedAt: "28 NOV 2025" },
+  { id: "lib-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: null, viewCount: "412K", duration: "21:35", format: "long", publishedAt: "17 OCT 2025" },
+] as const
   return (
     <Family
       title="Direct Imported Primitive Representatives · Standard" defaultOpen
@@ -194,7 +203,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTwoLineButton"><span>Two Lines Button · STANDARD</span><StudioTwoLineButton sizeVariant="standard" firstLine="TWO LINE" secondLine="BUTTON" aria-label="Two lines button standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitTwoLineButton"><span>Two Lines Split Button · STANDARD</span><StudioSplitTwoLineButton sizeVariant="standard" icon={<Settings2 aria-hidden="true" />} firstLine="TWO LINE" secondLine="SPLIT BUTTON" aria-label="Two lines split button standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioActionButton"><span>Action Button · STANDARD</span><StudioActionButton sizeVariant="standard" aria-label="Action button standard specimen">PRIMARY ACTION</StudioActionButton></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioIconButton"><span>Icon Button · STANDARD</span><StudioIconButton icon={<Settings2 aria-hidden="true" />} label="SETTINGS" sizeVariant="standard" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioIconButton"><span>Icon Button · STANDARD</span><StudioCircleIconButton icon={<Settings2 aria-hidden="true" />} label="SETTINGS" aria-label="Icon button standard specimen" sizeVariant="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSquareIconButton"><span>Square Icon Button · STANDARD</span><StudioSquareIconButton icon={<Settings2 aria-hidden="true" />} label="SETTINGS" aria-label="Square icon button standard specimen" sizeVariant="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCircleIconButton"><span>Circle Icon Button · STANDARD</span><StudioCircleIconButton icon={<Check aria-hidden="true" />} label="CONFIRM" aria-label="Circle icon button standard specimen" sizeVariant="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSquareIconButtonGroup"><span>Square Icon Button Group · STANDARD</span><StudioSquareIconButtonGroup sizeVariant="standard" aria-label="Standard icon button group" /></div>
@@ -215,8 +224,10 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioFloatingTextAreaCompact"><span>Floating Text Area · COMPACT · B · REVERSE</span><StudioTextArea className="is-reverse-colors" variant="floating-label" floatingLabelVariant="b" label="DESCRIPTION" sizeVariant="compact" rows={4} aria-label="Floating-label textarea compact B reverse colors" /></div>
         <h4 className="vt-confirmed-representative-heading">DROPDOWNS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDropdown"><span>Studio Dropdown · STANDARD</span><StudioDropdown sizeVariant="standard" ariaLabel="Studio dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }]} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }, { value: "long", label: "LONG FORM" }, { value: "live", label: "LIVE" }]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftDropdown"><span>Split Left Dropdown · STANDARD</span><StudioSplitLeftDropdown sizeVariant="standard" ariaLabel="Split left dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown"><span>Video Catalog Dropdown · STANDARD · FILTER + SORT + STAT TAG COLUMN</span><StudioVideoCatalogDropdown label="Video catalog standard specimen" options={catalogVideos} defaultValue="lib-2" sizeVariant="standard" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVideoCatalogDropdown" data-control-size="compact"><span>Video Catalog Dropdown · COMPACT · 1.75× CLOSED HEIGHT</span><StudioVideoCatalogDropdown label="Video catalog compact specimen" options={catalogVideos} defaultValue="lib-3" sizeVariant="compact" /></div>
         <h4 className="vt-confirmed-representative-heading">SELECTION CONTROLS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSwitch"><span>Switch · STANDARD</span><StudioSwitch shape="rect" skin="solid" checked={compatSwitchValue} onClick={() => setCompatSwitchValue(value => !value)} sizeVariant="standard" aria-label="Switch standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioRadio"><span>Radio · STANDARD</span><StudioRadio skin="solid" checked={compatRadioValue} onClick={() => setCompatRadioValue(value => !value)} sizeVariant="standard" aria-label="Radio standard specimen" /></div>
@@ -231,14 +242,40 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSideToggle"><span>Double Side Toggle · STANDARD</span><StudioDoubleSideToggle size="standard" variant="v1" left={{ value: doubleLeft, options: ["SOURCE", "INPUT", "ORIGIN"], onValueChange: setDoubleLeft, ariaLabel: "Double side toggle left representative" }} right={{ value: doubleRight, options: ["TARGET", "OUTPUT", "DESTINATION"], onValueChange: setDoubleRight, ariaLabel: "Double side toggle right representative" }} /></div>
         <h4 className="vt-confirmed-representative-heading">COUNTERS, STEPPERS & SLIDERS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter"><span>Studio Counter · STANDARD</span><StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Studio counter standard specimen" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideCounter"><span>Side Counter · STANDARD</span><StudioSideCounter size="standard" value={sideCounterValue} onValueChange={setSideCounterValue} min={0} max={100} ariaLabel="Side counter standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftCounter"><span>Left Counter · STANDARD</span><StudioLeftCounter size="standard" value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={0} max={100} ariaLabel="Left counter standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideCounter"><span>Side Counter · STANDARD</span><StudioCounter layout="right" size="standard" value={sideCounterValue} onValueChange={setSideCounterValue} min={0} max={100} ariaLabel="Side counter standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftCounter"><span>Left Counter · STANDARD</span><StudioCounter layout="left" size="standard" value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={0} max={100} ariaLabel="Left counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideTextCounter"><span>Side Text Counter · STANDARD</span><StudioSideTextCounter value={sideTextCounterValue} onValueChange={setSideTextCounterValue} size="standard" ariaLabel="Standard side text counter representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideTextCounterIcon"><span>Side Text Counter + Icon Rail · STANDARD</span><StudioSideTextCounterIcon value={sideTextCounterIconValue} onValueChange={setSideTextCounterIconValue} icon={<Search aria-hidden="true" />} size="standard" ariaLabel="Standard side text counter icon representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
+        <h4 className="vt-confirmed-representative-heading">DOUBLE SPLIT SIDE COUNTERS · ACTIONS LEFT / ACTIONS RIGHT</h4>
+        {(["supreme", "standard", "compact", "mini", "micro"] as const).map(size => (
+          <React.Fragment key={`double-split-counter-${size}`}>
+            <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter" data-control-size={size}>
+              <span>Double Split Side Text Counter · {size.toUpperCase()} · ACTIONS LEFT / ACTIONS RIGHT</span>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitSideTextCounter size={size} actionSide="left" value={sideTextCounterValue} onValueChange={setSideTextCounterValue} resetValue={42} ariaLabel={`${size} double split side text counter, actions left`} />
+                <StudioDoubleSplitSideTextCounter size={size} actionSide="right" value={sideTextCounterValue} onValueChange={setSideTextCounterValue} resetValue={42} ariaLabel={`${size} double split side text counter, actions right`} />
+              </div>
+            </div>
+            <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideCounter" data-control-size={size}>
+              <span>Double Split Number Counter · {size.toUpperCase()} · ACTIONS LEFT / ACTIONS RIGHT</span>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitSideCounter size={size} actionSide="left" value={counterValue} onValueChange={setCounterValue} resetValue={24} ariaLabel={`${size} double split number counter, actions left`} />
+                <StudioDoubleSplitSideCounter size={size} actionSide="right" value={counterValue} onValueChange={setCounterValue} resetValue={24} ariaLabel={`${size} double split number counter, actions right`} />
+              </div>
+            </div>
+            <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitBarToggle" data-control-size={size}>
+              <span>Double Split Bar Toggle · {size.toUpperCase()} · ACTIONS LEFT / ACTIONS RIGHT</span>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitBarToggle size={size} actionSide="left" value={barValue} onValueChange={setBarValue} ariaLabel={`${size} double split bar toggle, actions left`} />
+                <StudioDoubleSplitBarToggle size={size} actionSide="right" value={barValue} onValueChange={setBarValue} ariaLabel={`${size} double split bar toggle, actions right`} />
+              </div>
+            </div>
+          </React.Fragment>
+        ))}
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSlider"><span>Double Split Slider · STANDARD</span><StudioDoubleSplitSlider size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Double split slider standard specimen" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordSlider"><span>Left Word Slider · STANDARD</span><StudioLeftWordSlider size="standard" value={leftWordSliderValue} onValueChange={setLeftWordSliderValue} ariaLabel="Left word slider standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordSlider"><span>Left Word Slider · STANDARD</span><StudioSlider layout="left" size="standard" value={leftWordSliderValue} onValueChange={setLeftWordSliderValue} min={0} max={100} ariaLabel="Left word slider standard representative" /></div>
         <h4 className="vt-confirmed-representative-heading">BADGES & STATUS INDICATORS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadge"><span>Split Left Badge · STANDARD</span><StudioSplitLeftBadge icon={<Check aria-hidden="true" />} sizeVariant="standard">READY</StudioSplitLeftBadge></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitRightBadge"><span>Split Right Badge · STANDARD</span><StudioSplitRightBadge icon={<Settings2 aria-hidden="true" />} sizeVariant="standard">READY</StudioSplitRightBadge></div>
@@ -348,7 +385,7 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
         <StudioComponentGridCell col={1} row={7}>
           <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSideCounter">
             <span>SIDE COUNTER</span>
-            <StudioSideCounter value={sideCounterValue} onValueChange={setSideCounterValue} size="standard" min={0} max={100} ariaLabel="Grid specimen side counter" />
+            <StudioCounter layout="right" value={sideCounterValue} onValueChange={setSideCounterValue} size="standard" min={0} max={100} ariaLabel="Grid specimen side counter" />
           </div>
         </StudioComponentGridCell>
         <StudioComponentGridCell col={1} row={8}>
