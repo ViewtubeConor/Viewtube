@@ -99,7 +99,7 @@ Every check runs even if another check fails. Logs are retained as a workflow ar
 | Conversation handoff package shape | `scripts/audit/conversation-handoff-contract.test.mjs` | Does not detect every mission that may need a handoff record |
 | Prompt registry contract | `scripts/audit/prompt-registry-governance.test.mjs` | Registry reachability/population is explicitly incomplete |
 | Crown Exchange orphan references | `scripts/report-crown-links.mjs` | Reports orphaned records; does not independently prove missing handoffs |
-| Task Index rows and cross-links | Crown report can accept a Task Index path | Canonical HTML artifact is not tracked in this repository; row-level duplicate/orphan validation is not available |
+| Task Index rows and cross-links | Crown report can accept a Task Index path | Reconstructed 1,577-ID / 36-module recovery baseline is tracked at docs/recovery/task-index/ViewTube-Task-Index.html; donor ID reconciliation is recorded in PROVENANCE.md. Live browser state and canonical writer remain uncertified |
 | Generic Markdown broken links and archive integrity | No dedicated validator found | Remains an explicit stewardship gap |
 | Current Conversation OS writer leases | Schema and Crown policy | No runtime lease manager/enforcer is connected to the governance audit |
 
