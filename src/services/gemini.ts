@@ -606,13 +606,13 @@ export const getAiClient = () => {
    const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
    if (unifiedMetering) {
     await consumeUnifiedAiCredits({
-     credits: finalQuote.creditDebitEstimate,
+     modelId: effectiveCanonicalModel,
+     inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
+     outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
      idempotencyKey: chargeId,
      metadata: {
-      modelId: effectiveCanonicalModel,
-      inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
-      outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
       reason: inputTokens > 0 || outputTokens > 0 ? "usage_metadata" : "fallback_estimate",
+      localCreditEstimate: finalQuote.creditDebitEstimate,
      },
     })
    } else {
@@ -733,13 +733,13 @@ export const getAiClient = () => {
      const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
      if (unifiedMetering) {
       await consumeUnifiedAiCredits({
-       credits: finalQuote.creditDebitEstimate,
+       modelId: effectiveCanonicalModel,
+       inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
+       outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
        idempotencyKey: chargeId,
        metadata: {
-        modelId: effectiveCanonicalModel,
-        inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
-        outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
         reason: inputTokens > 0 || outputTokens > 0 ? "usage_metadata" : "fallback_estimate",
+        localCreditEstimate: finalQuote.creditDebitEstimate,
        },
       })
      } else {

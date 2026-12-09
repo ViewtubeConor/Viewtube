@@ -1,5 +1,11 @@
 import crypto from "node:crypto";
 import {
+  authorizeCharge,
+  quoteAiCredits,
+  signQuote,
+  QuoteSecretMissingError,
+} from "./ai-credit-pricing.mjs";
+import {
   consumeOAuthState,
   consumeAiCredits,
   createAccountSession,
@@ -9,6 +15,9 @@ import {
   getSessionUserId,
   markGoogleConnectionExpired,
   markGoogleConnectionRevoked,
+  releaseAiCreditReservation,
+  reserveAiCredits,
+  settleAiCreditReservation,
   resolveGoogleAccount,
   revokeAccountSession,
   saveGoogleConnection,
@@ -955,16 +964,122 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     return json(res, 200, await buildSnapshot(userId)), true;
   }
 
+  // --- AI credits -----------------------------------------------------------
+  //
+  // Task 10: the browser may ask what a call costs and may present a signed
+  // quote back, but it may never state the amount. Every debit below resolves
+  // its credit count through authorizeCharge, which only trusts a quote this
+  // server signed.
+
+  if (method === "POST" && pathname === "/api/account/ai-credits/quote") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    const quote = quoteAiCredits({
+      modelId: payload.modelId,
+      capability: payload.capability,
+      inputTokens: payload.inputTokens,
+      outputTokens: payload.outputTokens,
+    });
+    if (!quote.ok) return json(res, 422, { error: "This call cannot be priced.", reason: quote.reason, modelId: quote.modelId ?? null }), true;
+    try {
+      return json(res, 200, { quote: signQuote(quote) }), true;
+    } catch (error) {
+      if (error instanceof QuoteSecretMissingError) return json(res, 503, { error: "AI credit quoting is not configured." }), true;
+      throw error;
+    }
+  }
+
+  if (method === "POST" && pathname === "/api/account/ai-credits/reserve") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    let authorized;
+    try {
+      authorized = authorizeCharge({ payload });
+    } catch (error) {
+      if (error instanceof QuoteSecretMissingError) return json(res, 503, { error: "AI credit quoting is not configured." }), true;
+      throw error;
+    }
+    if (!authorized.ok) return json(res, authorized.status, { error: "A signed credit quote is required.", reason: authorized.reason }), true;
+    try {
+      const result = await reserveAiCredits(userId, {
+        credits: authorized.credits,
+        idempotencyKey: payload.idempotencyKey,
+        metadata: { ...(payload.metadata || {}), quoteId: authorized.quote.quoteId, modelId: authorized.quote.modelId },
+      });
+      if (!result.allowed) return json(res, 409, { error: "Insufficient AI credits.", ...result }), true;
+      return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;
+    } catch (error) {
+      return json(res, 400, { error: error instanceof Error ? error.message : "Credit reservation failed." }), true;
+    }
+  }
+
+  if (method === "POST" && pathname === "/api/account/ai-credits/settle") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    if (!payload.reservationId) return json(res, 400, { error: "reservationId is required." }), true;
+    let authorized;
+    try {
+      authorized = authorizeCharge({ payload });
+    } catch (error) {
+      if (error instanceof QuoteSecretMissingError) return json(res, 503, { error: "AI credit quoting is not configured." }), true;
+      throw error;
+    }
+    if (!authorized.ok) return json(res, authorized.status, { error: "A signed credit quote is required.", reason: authorized.reason }), true;
+    try {
+      const result = await settleAiCreditReservation(userId, {
+        reservationId: String(payload.reservationId),
+        actualCredits: authorized.credits,
+        idempotencyKey: payload.idempotencyKey,
+        metadata: { ...(payload.metadata || {}), quoteId: authorized.quote.quoteId },
+      });
+      return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;
+    } catch (error) {
+      return json(res, 400, { error: error instanceof Error ? error.message : "Credit settlement failed." }), true;
+    }
+  }
+
+  if (method === "POST" && pathname === "/api/account/ai-credits/release") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    if (!payload.reservationId) return json(res, 400, { error: "reservationId is required." }), true;
+    try {
+      const result = await releaseAiCreditReservation(userId, {
+        reservationId: String(payload.reservationId),
+        idempotencyKey: payload.idempotencyKey,
+      });
+      return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;
+    } catch (error) {
+      return json(res, 400, { error: error instanceof Error ? error.message : "Credit release failed." }), true;
+    }
+  }
+
   if (method === "POST" && pathname === "/api/account/ai-credits/consume") {
     const userId = await sessionUserId(req);
     if (!userId) return json(res, 401, { error: "Authentication required." }), true;
     const payload = await readJsonBody(req, readBody);
-    const credits = Math.trunc(Number(payload.credits));
-    if (!Number.isFinite(credits) || credits <= 0) return json(res, 400, { error: "credits must be a positive integer." }), true;
+    let authorized;
+    try {
+      authorized = authorizeCharge({ payload });
+    } catch (error) {
+      if (error instanceof QuoteSecretMissingError) return json(res, 503, { error: "AI credit quoting is not configured." }), true;
+      throw error;
+    }
+    if (!authorized.ok) {
+      return json(res, authorized.status, {
+        error: authorized.reason === "client_supplied_amount"
+          ? "Credits are priced by the server. Request a quote first."
+          : "A signed credit quote is required.",
+        reason: authorized.reason,
+      }), true;
+    }
     const result = await consumeAiCredits(userId, {
-      credits,
+      credits: authorized.credits,
       idempotencyKey: payload.idempotencyKey,
-      metadata: payload.metadata || {},
+      metadata: { ...(payload.metadata || {}), quoteId: authorized.quote.quoteId, modelId: authorized.quote.modelId },
     });
     if (!result.allowed) return json(res, 409, { error: "Insufficient AI credits.", ...result }), true;
     return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;

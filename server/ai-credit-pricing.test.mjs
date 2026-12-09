@@ -5,6 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   CREDIT_RATE_CARD,
+  authorizeCharge,
   QUOTE_TTL_MS,
   QuoteSecretMissingError,
   quoteAiCredits,
@@ -96,3 +97,20 @@ test("a missing or trivial secret is an error, not an unsigned quote", () => {
     if (previous !== undefined) process.env.VT_CREDIT_QUOTE_SECRET = previous;
   }
 });
+
+test("the ledger amount only ever comes from a verified quote", () => {
+  const signed = signQuote(quoteAiCredits({ modelId: "gemini-3.1-flash", inputTokens: 1000 }), { secret: SECRET });
+
+  const authorized = authorizeCharge({ payload: { quote: signed }, secret: SECRET });
+  assert.equal(authorized.ok, true);
+  assert.equal(authorized.credits, signed.credits);
+
+  assert.deepEqual(authorizeCharge({ payload: { credits: 50_000 }, secret: SECRET }), {
+    ok: false, reason: "client_supplied_amount", status: 400,
+  });
+  assert.deepEqual(authorizeCharge({ payload: {}, secret: SECRET }), {
+    ok: false, reason: "quote_required", status: 400,
+  });
+  assert.equal(authorizeCharge({ payload: { quote: { ...signed, credits: 1 } }, secret: SECRET }).reason, "bad_signature");
+});
+

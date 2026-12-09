@@ -176,3 +176,27 @@ export const verifyQuote = (quote, options = {}) => {
 
   return { ok: true, reason: "verified", credits: quote.credits, quote };
 };
+
+// --- Charge authorization ------------------------------------------------------
+//
+// One question, asked in one place: may this request debit the ledger, and for
+// how much? The answer must never come from the request body.
+
+/**
+ * @param {{ payload: object, secret?: string, now?: number }} input
+ * @returns {{ ok: true, credits: number, quote: object } | { ok: false, reason: string, status: number }}
+ */
+export const authorizeCharge = ({ payload, secret, now } = {}) => {
+  const body = payload && typeof payload === "object" ? payload : {};
+
+  if (body.quote && typeof body.quote === "object") {
+    const verified = verifyQuote(body.quote, { secret, now });
+    if (!verified.ok) return { ok: false, reason: verified.reason, status: 400 };
+    return { ok: true, credits: verified.credits, quote: verified.quote };
+  }
+
+  // A client-supplied amount is not a degraded mode, it is the defect this
+  // module exists to remove. Say so explicitly instead of ignoring it.
+  if (body.credits !== undefined) return { ok: false, reason: "client_supplied_amount", status: 400 };
+  return { ok: false, reason: "quote_required", status: 400 };
+};
