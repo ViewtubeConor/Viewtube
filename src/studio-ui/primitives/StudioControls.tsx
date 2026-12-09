@@ -3302,6 +3302,9 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
   );
 };
 StudioDoubleSplitSlider.displayName = "StudioSlider";
+/** Canonical public name; StudioDoubleSplitSlider remains a compatibility alias. */
+export const StudioSlider = StudioDoubleSplitSlider;
+export type StudioSliderProps = StudioDoubleSplitSliderProps;
 
 /** Four-position left counter + slider with a live numeric value in the right rail. */
 export const StudioLeftWordSlider: React.FC<StudioLeftWordSliderProps> = ({
