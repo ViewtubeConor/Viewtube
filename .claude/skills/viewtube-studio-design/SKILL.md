@@ -35,6 +35,8 @@ For any Studio Controls work follow `docs/ui/studio-work/AGENT_PROMPT.md` and `d
 
 ## Source-of-truth hierarchy
 
+The bounded owner is `docs/domains/STUDIO_CONTROLS.md`. It governs Studio Controls scope, ownership, and routing. Detailed token/style precedence remains in the current hierarchy document and executable tokens/CSS; this skill remains a procedure, not a competing design authority.
+
 Follow the current hierarchy document and explicit current product requirements. The current documented hierarchy is:
 
 1. Explicit current product contract or approved override for the exact concern.
@@ -50,6 +52,8 @@ Follow the current hierarchy document and explicit current product requirements.
 If the current hierarchy document has moved or been superseded on the target branch, find the current authoritative version and record the change. Do not assume a commit-linked reference is current on every branch.
 
 ## Required repository inspection
+
+Read `docs/domains/STUDIO_CONTROLS.md` and the active canonical authoring guide `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`; treat `docs/Studio-Controls-Authoring-Guide.md` as preserved donor material, not the active authoring procedure.
 
 Before coding, inspect the target branch, working tree, relevant imports/exports, and actual component implementation. Do not use Codespaces unless explicitly requested. Do not change branches, create a PR, or target a branch without following the user's stated repository workflow.
 
