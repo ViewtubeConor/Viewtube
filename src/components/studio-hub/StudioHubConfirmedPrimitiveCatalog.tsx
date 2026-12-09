@@ -304,8 +304,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Vertical Word Toggle · Five Sizes × Four Variants": "Vertical Toggle",
   "Direct Imported Primitive Representatives · Standard": "Direct Primitives",
   "Studio Counters · Split Left / Split Right / Double Split · Five Sizes": "Counters",
-  "StudioSlider · Split Left / Split Right / Double Split · Five Sizes": "Sliders",
-  "StudioSideCounter · Supreme + Standard + Compact + Mini + Micro": "Side Counter",
+  "Studio Slider · Split Left / Split Right / Double Split · Five Sizes": "Sliders",
   "StudioSideTextCounter · Editable Text + Numeric Stepper · Five Sizes": "Side Text Counter",
   "StudioSideTextCounterIcon · Editable Text + Single Icon Rail · Five Sizes": "Side Text + Icon",
   "StudioSplitTextInput · Left / Right / Double · Five Sizes": "Split Text Input",
@@ -323,7 +322,6 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Compatibility Control Exports · Standard": "Compat Controls",
   "Component Grid · Grid / Cell / Row": "Component Grid",
   "Layout Builder · Module + Tool": "Layout Builder",
-  "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro": "Left Counter",
   "Studio Spectrum + Metric Icons · Semantic Icon System": "Spectrum Icons",
   "Studio Video Module · Thumbnail + Text Anatomy": "Video Module",
   "Studio Video Selector · Searchable Split-left Menu": "Video Selector",
@@ -531,7 +529,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         "The double-split face uses two square rails and one divider; module and accordion geometry is documented in the dedicated families.",
       ]}
       provenance={<Provenance
-        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
+        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioLeftWordCounter · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
         tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
         css="src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css"
         tokens="44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract"
@@ -714,9 +712,9 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
         "One counter family with three visual layouts: Split Left, Split Right, and Double Split; all expose the same bounded numeric increment/decrement behavior.",
         "Split Left places the vertically divided up/down action rail on the left; Split Right mirrors it on the right; Double Split uses left/right horizontal action cells at both ends.",
         "All layouts share the Studio split-shell geometry, five canonical size tiers, hold-repeat behavior, and 0–100 specimen range.",
-        "Legacy StudioLeftCounter and StudioSideCounter remain compatibility entry points during migration; the confirmed design identity is Studio Counters.",
+        "Split Left, Split Right, and Double Split are layout variants of the single StudioCounter primitive; no separate counter design families are catalogued.",
       ]}
-      provenance={<Provenance primitive="StudioCounter (layout: left | right | double) · StudioLeftCounter + StudioSideCounter (compatibility entry points)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded numeric stepping." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      provenance={<Provenance primitive="StudioCounter (layout: left | right | double)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded numeric stepping." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
       <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioCounter">
         <div className="vt-confirmed-counter-size-rows">
@@ -757,7 +755,7 @@ const ConfirmedStudioSliderFamily: React.FC = () => {
   }
   return (
     <Family
-      title="StudioSlider · Split Left / Split Right / Double Split · Five Sizes"
+      title="Studio Slider · Split Left / Split Right / Double Split · Five Sizes"
       nonDefaultSettings={[
         "One canonical StudioSlider exposes Split Left, Split Right, and Double Split through its layout prop.",
         "The left and right layouts place the paired up/down counter rail on the corresponding side; double split retains the counter rail and live numeric readout.",
