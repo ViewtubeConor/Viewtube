@@ -45,13 +45,12 @@ import {
  writeVaultWorkspaceState,
  DEFAULT_VAULT_MODULE_ORDER,
  type VaultAssetOperationsMode,
- type VaultImportTagsMode,
  type VaultWorkspaceDensity,
  type VaultWorkspaceModuleId,
  type VaultWorkspaceSort,
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
-import { createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
+import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
@@ -203,6 +202,7 @@ const CORE_TAGS = [
  "Script",
  "SFX",
  "Thumbnail",
+ "imported",
 ] as const
 
 const vaultPreviewAspectRatio = (asset: VaultAsset): number => {
@@ -270,7 +270,6 @@ const CreatorVaultOS: React.FC = () => {
  const [sort, setSort] = useState<VaultWorkspaceSort>(initialWorkspace.sort)
  const [special, setSpecial] = useState(initialWorkspace.special)
  const [assetOperationsMode, setAssetOperationsMode] = useState<VaultAssetOperationsMode>(initialWorkspace.assetOperationsMode)
- const [importTagsMode, setImportTagsMode] = useState<VaultImportTagsMode>(initialWorkspace.importTagsMode)
  const [filterLifecycle, setFilterLifecycle] = useState(initialWorkspace.filterLifecycle)
  const [filterOrientation, setFilterOrientation] = useState(initialWorkspace.filterOrientation)
  const [filterUpdatedFrom, setFilterUpdatedFrom] = useState(initialWorkspace.filterUpdatedFrom)
@@ -298,9 +297,14 @@ const CreatorVaultOS: React.FC = () => {
  const [batchTag, setBatchTag] = useState("")
  const [batchPrefix, setBatchPrefix] = useState("")
  const [pending, setPending] = useState<PendingVaultImport[]>([])
- const [importMode, setImportMode] = useState<"direct" | "staged">("staged")
+ const [skipReview, setSkipReview] = useState(false)
  const [importProject, setImportProject] = useState("")
  const [importTags, setImportTags] = useState<string[]>(["imported"])
+ const [importGroupIds, setImportGroupIds] = useState<string[]>([])
+ const [importTagDraft, setImportTagDraft] = useState("")
+ const [bulkTagDraft, setBulkTagDraft] = useState("")
+ const [bulkGroupIds, setBulkGroupIds] = useState<string[]>([])
+ const [pendingSelectedIds, setPendingSelectedIds] = useState<string[]>([])
  const [quickLookCurrent, setQuickLookCurrent] = useState(0)
  const [quickLookPlaying, setQuickLookPlaying] = useState(false)
  const [serverCapabilities, setServerCapabilities] = useState<VaultServerCapabilities>(UNCHECKED_VAULT_SERVER_CAPABILITIES)
@@ -512,7 +516,7 @@ const CreatorVaultOS: React.FC = () => {
    filterMinBytesMb,
    filterMaxBytesMb,
    assetOperationsMode,
-   importTagsMode,
+   importTagsMode: "import",
    viewMode,
    density,
    arrangeMode,
@@ -540,7 +544,6 @@ const CreatorVaultOS: React.FC = () => {
   filterMinBytesMb,
   filterMaxBytesMb,
   assetOperationsMode,
-  importTagsMode,
   viewMode,
   density,
   arrangeMode,
@@ -1219,7 +1222,7 @@ const CreatorVaultOS: React.FC = () => {
     return createPendingVaultImport(file, initialTags, crypto.randomUUID(), {}, null, detectedKind)
    }
   }))
-  if (importMode === "direct") {
+  if (skipReview) {
    const duplicates = prepared.filter((item) => item.metadata.duplicateAssetId)
    const unique = prepared.filter((item) => !item.metadata.duplicateAssetId)
    createImportedRecords(unique, "direct")
@@ -3064,7 +3067,7 @@ const CreatorVaultOS: React.FC = () => {
             multiple
             accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.csv,.zip"
             aria-label="Vault asset import"
-            prompt={importMode === "direct" ? "Drop or choose · import directly" : "Drop or choose · review in staging"}
+            prompt={skipReview ? "Drop or choose · skip review for unique files" : "Drop or choose · review staged assets"}
             onFilesChange={(files) => { void stageFiles(files) }}
            />
            <div className="flex min-w-0 flex-col gap-3">
