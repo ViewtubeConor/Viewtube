@@ -52,6 +52,7 @@ Studio Controls does not own:
 | Specialist plugin procedures | `docs/plugins/viewtube-studio-design/` (versioned skill snapshot; subordinate to this authority) |
 | CSS-focused Grok helper | `.grok/skills/css-ui-system-organizer/SKILL.md` (specialist helper; subordinate to this authority) |
 | Work protocol | `docs/ui/studio-work/README.md` and `AGENT_PROMPT.md` |
+| 100-design improvement register and inventory redundancy audit | `docs/domains/studio-controls/STUDIO_CONTROLS_100_DESIGN_REGISTER_AND_REDUNDANCY_AUDIT.md` |
 
 The authoring guide and global defaults index are subordinate specifications. This domain authority defines ownership and routing; it does not copy their detailed component contracts.
 
