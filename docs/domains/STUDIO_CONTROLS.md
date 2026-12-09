@@ -1,7 +1,7 @@
 # Studio Controls Domain Authority
 
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Class:** DOMAIN_AUTHORITY  
 **Status:** ACTIVE — implementation certification remains evidence-gated  
 **Concern:** studio-controls-primitives-tokens-catalog-and-visual-certification  
@@ -85,9 +85,9 @@ Use the repository's current Verification authority and the existing Studio work
 
 This authority is being registered from the current integration branch, not certified against production `main`.
 
-- PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub reports 1,652 changed files, 8,925 commits, 398,421 additions, 7,647 deletions, and `mergeable=false`.
+- PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub's latest PR metadata reports 1,661 changed files, 8,940 commits, 399,550 additions, 7,710 deletions, and `mergeable=false`.
 - The PR description reports a passing build and two focused checks, but also five remaining full-focus-audit failures and no browser/screenshot verification. These are PR-reported results, not tests rerun by this domain-registration change.
-- A branch-name search for `studio` returned 562 candidate branches. This is a source pool, not proof that all 562 are Studio Controls branches or contain unique, unmerged work.
+- A fully paginated branch-name search for `studio` returned 563 unique candidate branches. This intentionally broad search includes Brain, Vault, calendar, test, audit, and other branches that mention Studio; it is a discovery pool, not a validated count of Studio Controls source branches. This is a source pool, not proof that all 562 are Studio Controls branches or contain unique, unmerged work.
 - The Beta Branch Collection currently has file-level overlap with this domain in the Studio defaults index, component-library source of truth, token hierarchy, confirmed primitive catalog and tests, StudioPanelAccordion, and Studio control CSS. Route each overlapping file to its owning domain and preserve its branch/commit provenance. This is a specific coordination need, not justification for a permanent cross-domain system.
 
 No Studio branch has been merged or deleted by this registration.
