@@ -27,7 +27,14 @@
       "pullRequests": [],
       "commits": [
         "81b768de0b30efb1385f8b6d483ca743af4b56cb",
-        "426ea81e0778de8162312ba59d229b8eecfe8bc9"
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+        "4ce84034c73842ee7445825b5565dd00ef19a7e2",
+        "75cf63891670eb570e74bef8fbf55e949fd66694",
+        "ce04ef1cf662be3947641eb78e6b79db6e149f28",
+        "fdb5cc2aa54f781c4f025400408ded061ba1e142",
+        "fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a",
+        "770fcc670aad534c788c70ef0ab1b92e2e2f052a",
+        "0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5"
       ],
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "deliveryState": "COMMITTED",
@@ -91,7 +98,17 @@
         "fix/studio-controls-regression-recovery-2026-10-31"
       ],
       "pullRequests": [],
-      "commits": [],
+      "commits": [
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb",
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+        "4ce84034c73842ee7445825b5565dd00ef19a7e2",
+        "75cf63891670eb570e74bef8fbf55e949fd66694",
+        "ce04ef1cf662be3947641eb78e6b79db6e149f28",
+        "fdb5cc2aa54f781c4f025400408ded061ba1e142",
+        "fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a",
+        "770fcc670aad534c788c70ef0ab1b92e2e2f052a",
+        "0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5"
+      ],
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "deliveryState": "UNKNOWN",
       "evidenceRefs": [
@@ -190,7 +207,11 @@
         "Library: ViewTube-Task-Index-Canonical-VT15-Recovery-UI-Tasks-Added.html",
         "themotionvisual/ViewTubeBUILD@task-index-vnext-phase-e-2026-09-27/tasks/index/index.json"
       ],
-      "changedPaths": [],
+      "changedPaths": [
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md"
+      ],
       "branchPrRefs": [
         "fix/studio-controls-regression-recovery-2026-10-31"
       ],
@@ -201,7 +222,8 @@
         "Commit 0c115971d1871b89bf5abc431f7b71ba2ad825cd cites separate 1598-row source",
         "embedded snapshot savedAt:null; AI_BACKEND_REFERENCE points to themotionvisual/ViewTubeBUILD/main",
         "Alternate 1297-row copy SHA-256 754d81e4f75e7066af8774d123ef5f019316876f3b2b6a6851b764c0c39b4619",
-        "VNext branch head 9170094afd38d2884512bc8c71b3eaec2efa4d01; manifest taskCount 1542, nextTaskId vt-2940; evidence.jsonl empty; no sovereign shard"
+        "VNext branch head 9170094afd38d2884512bc8c71b3eaec2efa4d01; manifest taskCount 1542, nextTaskId vt-2940; evidence.jsonl empty; no sovereign shard",
+        "commit fdb5cc2aa54f781c4f025400408ded061ba1e142 updated Task Index guide/bind and Sovereign agent prompt to enforce read-only legacy donor handling"
       ],
       "dependencies": [],
       "blockers": [
@@ -265,14 +287,23 @@
         "docs/governance/CONVERSATION_HANDOFFS.md",
         "docs/governance/CROWN.md"
       ],
-      "changedPaths": [],
+      "changedPaths": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "agent/contracts/README.md",
+        "agent/contracts/herald-out.md",
+        "agent/contracts/status-vocabulary.md",
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md"
+      ],
       "branchPrRefs": [
         "fix/studio-controls-regression-recovery-2026-10-31"
       ],
       "evidenceRefs": [
         "agent/contracts/conversation-os.md and schema inspected",
         "Claude full skills and Codex pointer entrypoints inspected",
-        "commit ce04ef1cf662be3947641eb78e6b79db6e149f28 corrected active agent contract map"
+        "commit ce04ef1cf662be3947641eb78e6b79db6e149f28 corrected active agent contract map",
+        "commit ce04ef1cf662be3947641eb78e6b79db6e149f28 corrected agent contract index/status vocabulary",
+        "commit fdb5cc2aa54f781c4f025400408ded061ba1e142 removed account-email defaults from the Sovereign agent prompt and preserved UNKNOWN for missing identity"
       ],
       "dependencies": [
         "VT-CWI-SOV-001"
@@ -653,12 +684,20 @@
         ".claude/skills/viewtube-conversation-handoff/templates/handoff-template.md",
         "scripts/audit/conversation-handoff-contract.test.mjs"
       ],
-      "changedPaths": [],
+      "changedPaths": [
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json"
+      ],
       "branchPrRefs": [
         "fix/studio-controls-regression-recovery-2026-10-31"
       ],
       "evidenceRefs": [
-        "Custom worklog required-field/enum preflight: zero issues"
+        "Custom worklog required-field/enum preflight: zero issues",
+        "Commit 75cf63891670eb570e74bef8fbf55e949fd66694 introduced schema-valid worklog shape",
+        "Commit fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a updated worklog with reproduced audit evidence",
+        "Commit 770fcc670aad534c788c70ef0ab1b92e2e2f052a updated review",
+        "Commit 0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5 updated handoff"
       ],
       "dependencies": [],
       "blockers": [
@@ -690,7 +729,7 @@
       "harvestedMaterial": [
         "Schema and template contract inspected; package conformance correction in progress."
       ],
-      "reviewNotes": "Use existing schema and test; do not invent a new worklog schema."
+      "reviewNotes": "Custom required-field/enum preflight passed with zero issues; full schema validator and focused contract test remain unexecuted."
     }
   ],
   "branchPrReconciliation": [
@@ -699,14 +738,17 @@
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "pullRequest": null,
       "openedHeadSha": null,
-      "currentHeadSha": "fdb5cc2aa54f781c4f025400408ded061ba1e142",
+      "currentHeadSha": "0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5",
       "commitsAfterPrOpen": [
         "81b768de0b30efb1385f8b6d483ca743af4b56cb",
         "426ea81e0778de8162312ba59d229b8eecfe8bc9",
         "4ce84034c73842ee7445825b5565dd00ef19a7e2",
         "75cf63891670eb570e74bef8fbf55e949fd66694",
         "ce04ef1cf662be3947641eb78e6b79db6e149f28",
-        "fdb5cc2aa54f781c4f025400408ded061ba1e142"
+        "fdb5cc2aa54f781c4f025400408ded061ba1e142",
+        "fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a",
+        "770fcc670aad534c788c70ef0ab1b92e2e2f052a",
+        "0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5"
       ],
       "postPrChangedPaths": [],
       "mergeCommitSha": null,
@@ -719,9 +761,12 @@
         "426ea81e0778de8162312ba59d229b8eecfe8bc9",
         "75cf63891670eb570e74bef8fbf55e949fd66694",
         "ce04ef1cf662be3947641eb78e6b79db6e149f28",
-        "fdb5cc2aa54f781c4f025400408ded061ba1e142"
+        "fdb5cc2aa54f781c4f025400408ded061ba1e142",
+        "fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a",
+        "770fcc670aad534c788c70ef0ab1b92e2e2f052a",
+        "0d294572d54d4a2b6758b0a12a8fc8c4e8f371a5"
       ],
-      "notes": "No PR exists because the user authorized direct commits to the repository default branch itself. UNMERGED_BRANCH records the absence of PR/merge lineage; current target HEAD is recorded. Production main and external repositories remain untouched."
+      "notes": "No PR exists; direct commits were made to the default target branch by explicit user authorization. This record tracks the branch head before this worklog refresh. Production main and external repositories remain untouched."
     }
   ],
   "conversationName": "Sovereign Master System Finalization",
@@ -876,6 +921,27 @@
       "status": "COMMITTED",
       "relatedItemIds": [
         "VT-CWI-SOV-002"
+      ]
+    },
+    {
+      "title": "Sovereign agent prompt",
+      "path": "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+      "url": "https://github.com/ViewtubeConor/Viewtube/blob/fix/studio-controls-regression-recovery-2026-10-31/docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+      "kind": "PROMPT",
+      "status": "UPDATED",
+      "relatedItemIds": [
+        "VT-CWI-SOV-002",
+        "VT-CWI-SOV-003"
+      ]
+    },
+    {
+      "title": "Agent contract status vocabulary",
+      "path": "agent/contracts/status-vocabulary.md",
+      "url": "https://github.com/ViewtubeConor/Viewtube/blob/fix/studio-controls-regression-recovery-2026-10-31/agent/contracts/status-vocabulary.md",
+      "kind": "CONTRACT",
+      "status": "UPDATED",
+      "relatedItemIds": [
+        "VT-CWI-SOV-007"
       ]
     }
   ],
