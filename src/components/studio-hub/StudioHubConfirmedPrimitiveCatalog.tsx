@@ -1126,7 +1126,7 @@ const ConfirmedStudioSplitButtonFamily: React.FC = () => {
   return (
     <Family title="Split Button Family · All Sizes × Left / Right / Double / Two-Line" nonDefaultSettings={[
       "Every supported size is shown for split-left, split-right, double-split, two-line, and split two-line designs.",
-      "Split buttons and badges share StudioSplitShell for identical geometry; buttons add action semantics while badges remain informational. One square rail for left/right and two for double; one divider per boundary.",
+      "Split buttons and badges share StudioSplitShell for identical rail and label geometry; buttons add action semantics while badges remain informational. The button root owns the single perimeter and its faceOnly shell is borderless; badges use the shell itself as perimeter owner. One square rail for left/right and two for double; one divider per boundary.",
       "Two-line variants keep both lines inside one face at the selected size; no second control or increased shell height is introduced.",
       "Primary face and secondary rails remain the canonical palette; no catalog-only style overrides are applied.",
     ]} provenance={<Provenance primitive="StudioSplitShell · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioSplitLeftBadge · StudioSplitRightBadge · StudioDoubleSplitBadge · StudioTwoLineButton · StudioSplitTwoLineButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Supreme / Standard / Compact / Mini / Micro · shared StudioSplitShell · secondary square rails · single black divider · clipped centered labels" imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
