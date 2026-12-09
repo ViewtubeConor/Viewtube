@@ -10,10 +10,11 @@
 - **Composition:** 1,542 VT15 tasks (`vt-0193`–`vt-2939`) plus 35 Sovereign Master tasks (`vt-2940`–`vt-2974`).
 - **Embedded operating skill:** `ViewTube Task Index — Shared Manager Skill`, accessible through the HTML's **Edit AI Skill** control.
 - **Shared persistence:** Git version history. Browser localStorage is per-device working state, not shared synchronization.
+- **Writer status:** Task Authority receipt-backed lifecycle writer not certified; do not mutate lifecycle/status through the HTML controls.
 
 ## Operational model
 
-The HTML is the shared task workspace and human-facing UI. Human maintainers edit through the browser controls and Save Changes; AI agents and developers update the same file through Git. Every shared update lands at the canonical path. Task Authority remains the governing contract for stable IDs, lifecycle, acceptance, evidence and DONE.
+The HTML is the shared task workspace and human-facing UI. Human maintainers edit non-lifecycle content through the browser controls and Save Changes; AI agents and developers update the same file through Git. Every shared update lands at the canonical path. Task Authority remains the sole governed interface for stable IDs, lifecycle, acceptance, evidence and DONE. Until a receipt-backed Task Authority writer is certified, lifecycle/status changes are READ / RECONCILE / PROPOSE only; the HTML status controls are a projection surface, not an authority decision.
 
 The historical 1,598-task count is not a blocker for this operational baseline. Continue with the established 1,577 tasks; do not pause implementation to recover alternate historical source bytes.
 

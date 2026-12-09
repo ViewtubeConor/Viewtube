@@ -54,12 +54,12 @@ Rules:
 
 The canonical operational file is `docs/recovery/task-index/ViewTube-Task-Index.html`. It is the shared, source-controlled task workspace used by human maintainers, developers and AI agents.
 
-1. Human contributors may edit task text, display status, notes, tags, code/resource badges and the embedded skill in the HTML UI. Use **Save Changes** to export a self-contained snapshot, then commit that complete file to the canonical path.
-2. AI agents and developers may update the same canonical HTML directly in Git, provided they follow this Task Authority contract, preserve stable IDs, record rationale/evidence, validate the file and commit the complete result.
+1. Human contributors may edit non-lifecycle task content, notes, tags, code/resource badges and the embedded skill in the HTML UI. Lifecycle/status changes are READ / RECONCILE / PROPOSE until Task Authority accepts a mutation proposal and records its history/evidence receipt. Only then update the corresponding HTML status projection. Use **Save Changes** to export a self-contained snapshot, then commit that complete file to the canonical path.
+2. AI agents and developers may update non-lifecycle content in the same canonical HTML directly in Git, provided they follow this Task Authority contract, preserve stable IDs, record rationale/evidence, validate the file and commit the complete result. Do not change lifecycle/status fields without an accepted Task Authority proposal and receipt.
 3. The Task Index file in Git is the shared version. Browser localStorage is only a per-browser working copy and must never be treated as synchronized or newer than the latest repository version.
 4. Before editing, fetch the latest default-branch file. For parallel work, use separate branches/PRs or serialize commits; reconcile overlapping edits by stable task ID and preserve unique notes, code, resources and evidence.
-5. Task Authority remains the governing contract for task identity, lifecycle, acceptance, evidence and DONE. The HTML UI display state is the human-readable projection of those rules.
-6. Agents may update the HTML task workspace when authorized; they must not silently invent task IDs, renumber/reuse IDs, overwrite another contributor's newer work, or mark Finished/DONE without acceptance criteria and supporting verification evidence.
+5. Task Authority remains the sole governed interface for task identity, lifecycle, acceptance, evidence and DONE. The HTML UI display state is a human-readable projection of those rules, not the mechanism that authorizes them.
+6. Agents may update the HTML task workspace when authorized; they must not silently invent task IDs, renumber/reuse IDs, overwrite another contributor's newer work, or change lifecycle/status fields without a Task Authority receipt. Finished/DONE additionally requires acceptance criteria and supporting verification evidence.
 7. Crown and the Sovereign Master remain read-only mirrors of canonical task status. Conversation handoffs and work logs are provenance, not competing task ledgers.
 8. Automation may validate and prepare reviewable changes; destructive edits, task deletion, mass status rewrites and consequential governance changes require explicit review.
 
