@@ -196,3 +196,63 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 | Sovereign tasks JSON | `docs/recovery/task-index/sovereign-module-tasks.json` |
 | Update plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
 | Resource index | `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
+
+
+### LOG-PROGRAM-0009 — Sovereign finalization execution and source reconciliation
+
+- **occurred_at:** `2026-12-09T02:00:00Z (approx.)` · **date/time:** `2026-12-08 ~21:00 EST (approx.)`
+- **ai_application:** ChatGPT
+- **ai_account_email:** `cbrewsterart@gmail.com` (provided by the user for this account in this session; the program's preferred default email above is unchanged)
+- **ai_conversation_title:** `VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION` (stable conversation ID)
+- **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`
+- **pull_requests:** none created or merged
+- **edited_files:**
+  - `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md`
+  - `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json`
+  - `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md`
+  - `tasks/conversation-intake/INDEX.md`
+  - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` (this journal update)
+- **tasks_completed:** execution orientation and governing-document inspection; initial handoff/review/worklog package committed and indexed
+- **tasks_in_progress:** Task Index donor recovery and row-level reconciliation; Phase B source-of-truth and writer resolution
+- **tasks_not_changed:** no canonical task IDs or lifecycle statuses; no Task Authority policy; no production branch or deployment
+
+**Outcome / evidence:**
+1. Confirmed the authorized working branch is `fix/studio-controls-regression-recovery-2026-10-31`, with `main` remaining the production branch and untouched.
+2. Created and indexed the Sovereign Finalization intake package in commit `81b768de0b30efb1385f8b6d483ca743af4b56cb`.
+3. Inspected the master document, update plan, initial implementation plan, Task Authority, Task Index guide/bind, provenance, sovereign module JSON, Conversation OS/Handoffs, Crown, Verification and documentation registry.
+4. Confirmed a documented conflict between the 1,567-task figure in the operating guide and the 1,577-task figure in the master/provenance; the sovereign JSON has 35 records, `vt-2940`–`vt-2974`. These figures remain unreconciled at row level.
+5. The current branch tree does not contain the referenced merged Task Index HTML at the expected paths. A VT15 donor HTML was located in the user's Library and materialized for inspection, but the VT14 donor and merged workspace artifact have not yet been fully recovered or compared.
+6. Searched two other ViewTube repositories to locate the missing artifact; neither current default-branch tree exposed the expected Task Index HTML. Those repositories were inspected only and were not modified.
+7. Repository writes are now succeeding through the connected GitHub integration. The branch's current master document is being updated through this journal entry; commit identity is controlled by the connected GitHub integration, while the account email recorded above is the user-supplied ChatGPT account email.
+
+**Notes:**
+1. Preserve the distinction between the account email supplied for this ChatGPT session and the Master System's existing preferred program-log email. Do not silently change the program-wide default.
+2. The donor HTML in the Library is not itself proof of the canonical Task Index storage path or writer.
+3. The 1,567 / 1,577 / 1,598 figures must not be collapsed into a single count without row-level source evidence.
+4. Continue on the authorized recovery branch only; do not merge PR #1/#2 or touch production `main`.
+
+**Ideas:**
+1. Generate a deterministic donor comparison report containing hashes, row counts, ID sets, duplicate IDs, gaps, module distribution and status-field distributions.
+2. Record the canonical Task Index path and writer contract only after the exact live artifact and mutation route are proven.
+3. Add a registry drift audit using the existing documentation registry and governance scripts, not a parallel registry.
+4. Reuse existing Conversation OS/Handoffs/Crown structures for agent resumption and conflict handling.
+5. Keep stewardship automation report-only until Task Authority and approval boundaries are fully verified.
+
+**Resources:**
+- `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`
+- `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`
+- `docs/governance/TASK_AUTHORITY.md`
+- `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`
+- `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`
+- `docs/recovery/task-index/PROVENANCE.md`
+- `docs/recovery/task-index/sovereign-module-tasks.json`
+- `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/`
+- Library donor: `ViewTube-Task-Index-Canonical-VT15-Recovery-UI-Tasks-Added.html`
+
+**Suggested next tasks:**
+1. Inspect the recovered VT15 donor HTML structure and calculate exact task IDs, duplicates, status values and hash.
+2. Recover VT14 donor bytes and compare its ID set against VT15.
+3. Locate the merged 1,577-task working copy or prove it is unavailable; reconcile the 25-vs-35 module difference.
+4. Resolve and document the canonical Task Index artifact path and writer before any task mutation.
+5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B evidence is stable.
+
