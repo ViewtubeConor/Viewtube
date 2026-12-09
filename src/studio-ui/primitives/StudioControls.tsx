@@ -3237,7 +3237,7 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
         "data-vt-studio-slider": layout === "double" ? "double-split" : layout,
         "data-vt-studio-slider-layout": layout,
         "data-vt-studio-slider-left-controls": leftControls,
-        "data-vt-library-component": props["data-vt-library-component"] ?? (layout === "double" ? "StudioDoubleSplitSlider" : "StudioSlider"),
+        "data-vt-library-component": props["data-vt-library-component"] ?? "StudioSlider",
         "data-size": size,
         "aria-disabled": disabled || !validBounds ? "true" : undefined,
       }}
