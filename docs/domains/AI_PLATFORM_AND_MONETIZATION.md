@@ -287,6 +287,8 @@ No separate active Stripe-only domain authority was identified in this initial s
 - `src/services/brain/BrainRuntimeSnapshot.ts` — read-side trace/provenance projection; reuse, do not duplicate.
 
 ## Phase 0 source reconciliation record
+The selective donor comparison is documented in `docs/audits/AI_PLATFORM_MONETIZATION_BETA_DONOR_PORT_MATRIX_2026-12-09.md`. It identifies the exact current-vs-donor paths and blobs, what can be recovered, and the security/test gaps that must be fixed before hosted paid AI. The reservation lifecycle is a high-priority donor, not a wholesale branch merge.
+
 
 The first source reconciliation is recorded in `docs/audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md`.
 
