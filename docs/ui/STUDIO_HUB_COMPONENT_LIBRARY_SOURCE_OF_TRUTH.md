@@ -14,7 +14,7 @@ This document is the master implementation/workflow workbook for Studio Controls
 
 - Source hierarchy: `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
 - Global defaults and exceptions: `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
-- Authoring workflow: `docs/Studio-Controls-Authoring-Guide.md`
+- Authoring workflow: `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`
 - Production catalog: `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
 - Production primitives: `src/studio-ui/primitives/`
 - Production styles: `src/styles/studio-control-*.css`
