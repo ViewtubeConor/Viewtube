@@ -1,10 +1,34 @@
 # Vault Action → Capability Map (RH-CAP200–205)
 
 **Date:** 2026-11-24
-**Target:** `fix/studio-controls-regression-recovery-2026-10-31` (base `ac3237e1c`)
+**Target:** `codex/vault-service-foundations-2026-12-09` (base `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`)
 **Scope:** every visible action in `/vault` (`src/views/CreatorVaultOS.tsx`), the adaptive workbench host, and the Vault server routes.
 
 Columns: entry point → page handler → canonical service → permission / policy → output / receipt → recovery → tests.
+
+## Library discovery and organization (new unified toolbar)
+
+| Action | Handler / state | Canonical service | Behavior | Recovery / tests |
+|---|---|---|---|---|
+| Search | `query` + clear button | `searchVaultAssets` | Searches asset name, project, tool, kind, tags and metadata | Clear query; adapter tests |
+| Sort | `setSort` | `searchVaultAssets` | Title, created date, type, size, last edited, tags | Change sort; adapter tests |
+| Groups | `selectedGroupIds` | `resolveGroupAllowList` + `searchVaultAssets({ assetIds })` | Manual-group union, live counts, Ungrouped; allow-list applied before limit | SHOW ALL; `vaultLibraryFilters`, adapter tests |
+| Tags | `selectedTags`, `tagMatch` | `buildVaultTagOptions` + `searchVaultAssets` | Multi-tag case-insensitive matching; ANY/ALL; Untagged; live counts | SHOW ALL; import/filter/workspace tests |
+| Active filters | selected group/tag and metadata chips | Vault view state | Remove one filter or Clear all | Clear all restores unfiltered library |
+| Progressive loading | `libraryLimit` | `searchVaultAssets({ limit })` | Shows matching count and loads additional assets in batches of 100 | Load more; adapter tests |
+
+## Import & Tags (single staged flow)
+
+| Action | Handler / state | Canonical service | Behavior | Recovery / tests |
+|---|---|---|---|---|
+| Add files | `stageFiles` | `inferVaultAssetKindFromFile`, metadata/hash/preview preflight | Single or multi-file intake; automatic MIME → extension → magic-byte detection | Failed preflight recovery remains to implement |
+| Detected type | read-only `item.kind` badge | `vaultImport` | No manual per-file type override | Correct the detector; import tests |
+| Default tags | `importTags` | `createPendingVaultImport` | Defaults apply to new staged rows; imported tag is visible/removable | Toggle default tag |
+| Default groups | `importGroupIds` | `PendingVaultImport.groupIds` | One or more groups assigned at staging | Clear group defaults |
+| Apply to all | `applyPendingTagsAndGroups(null)` | `addTagsToPending`, `addGroupsToPending` | Applies the same tag and group selection to all staged rows | Per-row chip removal |
+| Apply to selected | `pendingSelectedIds` + `applyPendingTagsAndGroups(ids)` | same pure helpers | Applies to exactly the checked rows | Uncheck rows / per-row edit |
+| Ingest batch | `createImportedRecords` | `createImportedVaultAssets`, `assignVaultAssetsToGroups` | One asset-store write and one grouped membership write | Duplicate review and canonical existing-asset resolution |
+| Skip review | `skipReview` checkbox | duplicate preflight + batch import | Imports unique files directly; duplicates remain staged | Review duplicates before ingest |
 
 ## Selection toolbar (contextual, appears only with ≥1 selected asset)
 
@@ -83,6 +107,10 @@ Accessibility (RH-CAP205): `role="tablist"` mode tabs with roving tabindex and A
 | `/api/media/compress-analysis` (existing) | FFmpeg video processor | capability probe reports FFmpeg missing |
 
 Configuration: `VAULT_AI_GEMINI_API_KEY` (or `GEMINI_API_KEY`), optional `VAULT_AI_MODEL` (default `gemini-2.5-flash`), `ffmpeg` on the API host PATH. Key is sent in the `x-goog-api-key` header, never in the URL.
+
+## New simplification slice — verification status
+
+The entries above describe the implementation on the target branch. They are not yet runtime-certified: focused tests, TypeScript, production build, desktop/mobile interaction and failure-recovery verification remain open. In particular, canonical Project-ID assignment at import, per-row group editing, retryable preflight failures and final import progress/summary remain outstanding.
 
 ## Still not certified
 
