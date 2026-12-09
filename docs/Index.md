@@ -110,3 +110,13 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Publisher/Manager channel-connected controls plan](plans/VIEWTUBE_PUBLISHER_MANAGER_CHANNEL_CONNECTED_CONTROLS_PLAN_2026-10-09.md)
 - [Publisher metadata and Render conversation record](recovery/Conversation-Publisher-Metadata-Render-2026-10-09.md)
 - [Publisher Render API Startup Blocker](recovery/Publisher-Render-API-Startup-Blocker-2026-10-16.md)
+
+
+## Partnerships & Strategic Resources
+
+- [Domain authority](domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md)
+- [Source inventory](domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md)
+- [Historical reconciliation](domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md)
+- [Verified opportunity register](domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md)
+- [Partner pipeline & pitch data room](domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md)
+- [Implementation plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md)
