@@ -38,7 +38,7 @@ const DevelopmentPage: React.FC = () => {
             {PATH_GROUPS.map((group) => {
               const groupEntries = group.id === "api" ? apiEntries : pageEntries.filter((entry) => group.sections.includes(entry.section as never))
               if (!groupEntries.length) return null
-              return <section key={group.id} className="space-y-2"><h3 className="border-b-[3px] border-black pb-2 text-xs font-black uppercase tracking-wider">{group.label} <span className="opacity-50">({groupEntries.length})</span></h3><div className="grid grid-cols-1 gap-2 lg:grid-cols-2">{groupEntries.map((entry) => <PathRow key={entry.kind + \":\" + entry.path} entry={entry} />)}</div></section>
+              return <section key={group.id} className="space-y-2"><h3 className="border-b-[3px] border-black pb-2 text-xs font-black uppercase tracking-wider">{group.label} <span className="opacity-50">({groupEntries.length})</span></h3><div className="grid grid-cols-1 gap-2 lg:grid-cols-2">{groupEntries.map((entry) => <PathRow key={entry.kind + ":" + entry.path} entry={entry} />)}</div></section>
             })}
           </div>
         </ToolboxScaffold>
