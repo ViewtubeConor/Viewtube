@@ -9,28 +9,29 @@
     {
       "instructionId": "REQ-001",
       "text": "Proceed with the Sovereign Master System finalization mission.",
-      "status": "STARTED",
+      "status": "IN_PROGRESS",
       "relatedWorkItemIds": [
         "VT-CWI-SOV-001",
         "VT-CWI-SOV-002"
       ],
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
-      "deliveryState": "INSPECTED_NO_CANONICAL_MUTATION",
+      "deliveryState": "HANDOFF_COMMITTED_AND_SOURCE_AUDIT_ADVANCED",
       "evidenceRefs": [
-        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+        "VT14/VT15 donor parse and SHA-256 audit"
       ]
     },
     {
       "instructionId": "REQ-002",
       "text": "Write directly to the repository default branch as previously authorized; do not switch to production main.",
-      "status": "IN_PROGRESS",
+      "status": "COMPLETED",
       "relatedWorkItemIds": [
         "VT-CWI-SOV-001"
       ],
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
-      "deliveryState": "HANDOFF_COMMIT_PENDING",
+      "deliveryState": "COMMITTED_TO_AUTHORIZED_DEFAULT_BRANCH",
       "evidenceRefs": [
-        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb"
       ]
     }
   ],
@@ -101,7 +102,7 @@
       "itemId": "VT-CWI-SOV-002",
       "title": "Reconcile Task Index source corpus and canonical writer",
       "summary": "Determine exact Task Index source records, row counts, ID lineage, status semantics and canonical storage/writer.",
-      "details": "Found concrete 1,567 vs 1,577 discrepancy; 35 sovereign JSON rows; Task Index HTML absent from inspected branch tree. Current canonical path/writer remains unresolved, so Task Authority prohibits mutations.",
+      "details": "Recovered and parsed VT14 schema14 (1297 rows, 1297 unique) and VT15 schema15 ViewTube-Task-Index(5).html (1542 rows, 1542 unique), both 35 modules. VT14 is a strict subset; VT15 adds 245 IDs. Sovereign JSON contributes 35 contiguous IDs vt-2940..vt-2974, yielding 1577 unique IDs with this exact VT15 donor. A separate historical commit cites ViewTube-Task-Index5.html (without parentheses) as 1598 tasks; its bytes remain missing. The recovered VT15 hidden reference points to themotionvisual/ViewTubeBUILD/main; embedded snapshot savedAt:null and the implementation stores working state in localStorage then exports HTML. Current live state and canonical writer/repository remain unresolved.",
       "kind": "MIGRATION",
       "conversationState": "PARTIAL",
       "domains": [
@@ -118,23 +119,27 @@
         "docs/recovery/task-index/PROVENANCE.md",
         "docs/recovery/task-index/sovereign-module-tasks.json",
         "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
-        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md"
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "Library: ViewTube-Task-Index(5).html",
+        "Library: ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html"
       ],
       "changedPaths": [],
       "branchPrRefs": [
         "fix/studio-controls-regression-recovery-2026-10-31"
       ],
       "evidenceRefs": [
-        "recursive tree at 11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
-        "35 parsed sovereign JSON records",
-        "72-entry docs/registry.json"
+        "VT15 SHA-256 8f40d451973bea5679b68b314b6a4d4f9c69fa2bb960a5ea4d397b54c080c47b",
+        "VT14 SHA-256 4424a52137edb2284a6f2d5965c576a61c62e0a08edd211b9235c8fb5cc58f33",
+        "VT14 strict subset: 1297 shared, 245 VT15-only, zero duplicates",
+        "Commit 0c115971d1871b89bf5abc431f7b71ba2ad825cd cites separate 1598-row source",
+        "embedded snapshot savedAt:null; AI_BACKEND_REFERENCE points to themotionvisual/ViewTubeBUILD/main"
       ],
       "dependencies": [],
       "blockers": [
-        "VT14/VT15 donor bytes not recovered",
-        "merged HTML not present in branch tree",
-        "canonical writer/path unresolved",
-        "1,567 vs 1,577 mismatch unresolved"
+        "Separate ViewTube-Task-Index5.html 1598-row donor bytes not recovered",
+        "Latest live browser localStorage/export state unavailable",
+        "Canonical writer/repository mismatch requires user decision",
+        "Donor status values are not current verified statuses"
       ],
       "similarityKeys": [
         "task index",
@@ -163,11 +168,12 @@
         "docs/recovery/task-index/PROVENANCE.md"
       ],
       "harvestedMaterial": [
-        "corpus discrepancy",
-        "missing committed artifact",
-        "module JSON count and range"
+        "parsed donor hashes and row counts",
+        "strict subset proof",
+        "separate 1598 source claim",
+        "localStorage/save-file persistence evidence"
       ],
-      "reviewNotes": "No Task Authority or task record changes until storage/writer resolution."
+      "reviewNotes": "Do not mutate tasks or alter the index until exact canonical source, live state and writer are resolved."
     },
     {
       "itemId": "VT-CWI-SOV-003",
@@ -413,17 +419,27 @@
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "pullRequest": null,
       "openedHeadSha": null,
-      "currentHeadSha": "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
-      "commitsAfterPrOpen": [],
-      "postPrChangedPaths": [],
+      "currentHeadSha": "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+      "commitsAfterPrOpen": [
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb",
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9"
+      ],
+      "postPrChangedPaths": [
+        "tasks/conversation-intake/INDEX.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md",
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md"
+      ],
       "mergeCommitSha": null,
-      "targetContainsChanges": "UNKNOWN",
+      "targetContainsChanges": "YES",
       "classification": "CURRENT_WORK_BRANCH_NO_PR",
       "recoveryDestination": null,
       "evidenceRefs": [
-        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb"
       ],
-      "notes": "Current default branch used by explicit user authorization. No PR or new commit had been created at the time of initial inspection."
+      "notes": "User authorized direct commits to this default branch. Intake package/index and a subsequent master journal entry are present. No PR, deployment or production merge."
     }
   ]
 }
