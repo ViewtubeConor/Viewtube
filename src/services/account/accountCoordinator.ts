@@ -620,11 +620,28 @@ const postCreditAction = async (path: string, body: Record<string, unknown>): Pr
   return payload.snapshot
 }
 
+/**
+ * Reserves credits for a quoted call and returns both the refreshed snapshot and
+ * the server's reservation id. Settlement and release are addressed by that id,
+ * so the caller must keep it.
+ */
 export const reserveUnifiedAiCredits = async (input: {
   quote: AiCreditQuote
   idempotencyKey: string
   metadata?: Record<string, unknown>
-}): Promise<UnifiedAccountSnapshot> => postCreditAction("/api/account/ai-credits/reserve", input)
+}): Promise<UnifiedAccountSnapshot & { reservationId?: string }> => {
+  const response = await fetch(accountUrl("/api/account/ai-credits/reserve"), {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(input),
+  })
+  const payload = await readJson<{ snapshot: UnifiedAccountSnapshot; reservationId?: string }>(response)
+  if (!isValidAccountSnapshot(payload?.snapshot)) throw new Error("Account snapshot response was malformed.")
+  cacheAccountSnapshot(payload.snapshot)
+  window.dispatchEvent(new CustomEvent("vt_account_snapshot_changed", { detail: payload.snapshot }))
+  return { ...payload.snapshot, reservationId: payload.reservationId }
+}
 
 export const settleUnifiedAiCreditReservation = async (input: {
   reservationId: string
