@@ -1,4 +1,5 @@
 import type { VaultAssetKind } from "../types"
+import { normalizeTag } from "./vaultLibraryFilters"
 
 export type PendingVaultImport = {
  id: string
@@ -7,6 +8,7 @@ export type PendingVaultImport = {
  mimeType: string | null
  size: number
  tags: string[]
+ groupIds: string[]
  metadata: Record<string, unknown>
  previewUrl: string | null
 }
@@ -124,6 +126,7 @@ export const createPendingVaultImport = async (
  id: string = crypto.randomUUID(),
  metadata: Record<string, unknown> = {},
  previewUrl: string | null = null,
+ groupIds: string[] = [],
 ): Promise<PendingVaultImport> => ({
  id,
  name: file.name,
@@ -131,9 +134,55 @@ export const createPendingVaultImport = async (
  mimeType: file.type || null,
  size: file.size,
  tags: [...tags],
+ groupIds: [...groupIds],
  metadata: { ...metadata },
  previewUrl,
 })
+
+export const addTagsToPending = (
+ items: readonly PendingVaultImport[],
+ ids: readonly string[],
+ tags: readonly string[],
+): PendingVaultImport[] => {
+ const selectedIds = new Set(ids)
+ const additions: string[] = []
+ const seen = new Set<string>()
+ for (const rawTag of tags) {
+  const tag = rawTag.trim()
+  const identity = normalizeTag(tag)
+  if (!identity || seen.has(identity)) continue
+  seen.add(identity)
+  additions.push(tag)
+ }
+
+ if (!selectedIds.size || !additions.length) return [...items]
+ return items.map((item) => {
+  if (!selectedIds.has(item.id)) return item
+  const existing = new Set(item.tags.map(normalizeTag))
+  const nextTags = [...item.tags]
+  for (const tag of additions) {
+   const identity = normalizeTag(tag)
+   if (!existing.has(identity)) {
+    existing.add(identity)
+    nextTags.push(tag)
+   }
+  }
+  return { ...item, tags: nextTags }
+ })
+}
+
+export const addGroupsToPending = (
+ items: readonly PendingVaultImport[],
+ ids: readonly string[],
+ groupIds: readonly string[],
+): PendingVaultImport[] => {
+ const selectedIds = new Set(ids)
+ const additions = Array.from(new Set(groupIds.map((id) => id.trim()).filter(Boolean)))
+ if (!selectedIds.size || !additions.length) return [...items]
+ return items.map((item) => item.id !== undefined && selectedIds.has(item.id)
+  ? { ...item, groupIds: Array.from(new Set([...item.groupIds, ...additions])) }
+  : item)
+}
 
 export const updatePendingVaultImport = (
  item: PendingVaultImport,
@@ -143,5 +192,6 @@ export const updatePendingVaultImport = (
  ...patch,
  id: item.id,
  tags: patch.tags ? [...patch.tags] : item.tags,
+ groupIds: patch.groupIds ? [...patch.groupIds] : item.groupIds,
  metadata: patch.metadata ? { ...item.metadata, ...patch.metadata } : item.metadata,
 })
