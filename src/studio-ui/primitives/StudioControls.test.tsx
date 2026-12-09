@@ -1538,14 +1538,15 @@ describe("confirmed counter representative and focus-surface regressions", () =>
     expect(css).not.toMatch(/\.vt-studio-counter\[data-size="supreme"\] \.vt-studio-stepper-button\s*,\s*\/\* Global dropdown menu contract/);
   });
 
-  it("keeps only the correctly designed left-rail specimen for each StudioSideCounter size", () => {
+  it("shows split-left, split-right, and double-split in one StudioCounter family", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const start = catalog.indexOf("const ConfirmedStudioSideCounterFamily");
-    const end = catalog.indexOf("const ConfirmedStudioSideTextCounterFamily", start);
+    const start = catalog.indexOf("const ConfirmedStudioCounterFamily");
+    const end = catalog.indexOf("const ConfirmedStudioSliderFamily", start);
     const family = catalog.slice(start, end);
-    expect(family).toContain("<StudioLeftCounter");
-    expect(family).not.toContain("<StudioSideCounter");
-    expect((family.match(/<StudioLeftCounter/g) ?? []).length).toBe(5);
+    expect(family).toContain('<StudioCounter layout="left"');
+    expect(family).toContain('<StudioCounter layout="right"');
+    expect(family).toContain('<StudioCounter value={supremePrimary}');
+    expect(family).not.toContain("ConfirmedStudioSideCounterFamily");
   });
 
   it("does not repaint counter text panels to 50% primary while an action is focused or held", () => {
