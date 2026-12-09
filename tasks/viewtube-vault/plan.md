@@ -110,21 +110,21 @@ The static source reconciliation and branch inventory are complete. Phase 0 is *
 
 Implemented and covered by behavior tests:
 
-- `src/services/vaultLibraryFilters.ts`: normalized tag identity, legacy selected-tag migration, case-insensitive tag options with first-seen display labels and per-asset counts, group-union and Ungrouped allow-list resolution.
+- `src/services/vaultLibraryFilters.ts`: normalized tag identity, legacy selected-tag migration, case-insensitive tag options with first-seen display labels and per-asset counts, stable pinned-first tag-hotkey ordering, live group counts, Ungrouped count, and group-union / Ungrouped allow-list resolution.
 - `src/services/vaultAdapter.ts`: `assetIdAllowList` support applied before sorting and the existing result limit; one-write `createImportedVaultAssets` batch path; stale manual-group membership cleanup when a trashed asset is permanently deleted.
 - `src/services/vaultManualCollections.ts`: one-write multi-group membership addition and cross-group asset-membership cleanup.
-- `src/services/vaultImport.ts`: asynchronous MIME → extension → short signature detection. The current Vault kind taxonomy maps ZIP/archive containers to the existing `document` kind; no new asset kind was introduced.
-- Added behavior tests before implementation for tag/group helpers, pre-limit group filtering, batch group writes, batch asset writes, deletion cleanup and MIME/extension/signature detection.
+- `src/services/vaultImport.ts`: asynchronous MIME → extension → short signature detection; pending imports now carry `groupIds`; pure bulk helpers apply tags and groups to selected pending rows. ZIP/archive containers map to the existing `document` kind; no new asset kind was introduced.
+- `src/services/vaultWorkspaceState.ts`: read-side migration from the legacy single tag into normalized `selectedTags[]`, plus normalized `selectedGroupIds[]` and ANY/ALL mode. The legacy `selectedTag` display casing is preserved for the still-unmigrated view.
 
-**Exact PR CI evidence:** run `48301533781` at head `94580a303f47ad3c7e2e968530a72b3de9ace022`.
+**Exact PR CI evidence:** run `48304201680` at head `e386692031be498cd5caff8252bcc82c02df40c8`.
 
-- New Vault tests passed: `vaultImport` (6), `vaultLibraryFilters` (6), `vaultManualCollections` (4), `vaultAdapterBatchImport` (2), and `vaultAdapterGroupFilter` (2). Existing `CreatorVaultOS.pendingTags` and `CreatorVaultOS.zoneTag` tests also passed.
+- New Vault service tests passed: `vaultImport` (7), `vaultLibraryFilters` (9), `vaultWorkspaceState` (5), `vaultManualCollections` (4), `vaultAdapterBatchImport` (2), and `vaultAdapterGroupFilter` (2) — 29 tests total. Existing `CreatorVaultOS.pendingTags` and `CreatorVaultOS.zoneTag` tests also passed.
 - `production-build` and `local-smoke`: PASS.
-- `full-suite`: FAIL, with 64/681 test files failing and 284/3,807 tests failing elsewhere in the repository; the 20 new Vault tests listed above passed. Failures are concentrated in existing Studio Controls/catalog, Brain/evidence, and other unrelated contracts.
+- `full-suite`: FAIL, with 64/681 test files failing and 284/3,813 tests failing elsewhere in the repository. The 29 new Vault service tests and the two existing focused Vault view tests passed; the failure count matches the prior repository baseline.
 - `static-quality`: FAIL on repository-wide TypeScript errors in Studio, Brain, settings and other non-Vault files; no new Vault-file type errors were reported in that run.
 - `source-governance`, `focused-contracts` and `gemini-governance`: existing non-Vault failures remain. Do not claim repository-wide CI is green.
 
-**Still pending in Phase 1:** group-option counts (including live Ungrouped count), pending-import `groupIds` and bulk tag/group helpers, wiring the new helper APIs into the page, workspace migration to `selectedGroupIds` / `selectedTags[]` / ANY-ALL, stable tag-hotkey ordering, and exact-branch focused rerun after the next service slice. The current Type dropdown and DIRECT/STAGED controls are intentionally not removed yet; that remains a later import UI phase.
+**Still pending in Phase 1:** normalize tag matching inside the adapter's existing search predicate; write-through persistence from the still-single-tag view; drop stale selected group IDs once live groups are loaded; wire group/tag helper APIs into the page; use the batch import path from the actual import flow; and complete the focused service rerun after the next slice. The current Type dropdown, DIRECT/STAGED controls, hidden `imported` default, and lack of import-time group UI are intentionally not removed yet; that remains a later import UI phase.
 
 ### Phase 1 — Data and service foundations
 
