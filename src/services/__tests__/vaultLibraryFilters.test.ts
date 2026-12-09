@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import {
+ buildGroupOptions,
  buildTagOptions,
  migrateSelectedTag,
  normalizeTag,
@@ -67,4 +68,20 @@ describe("Vault library filter helpers", () => {
 
   expect([...allowList || []].sort()).toEqual(["b", "c"])
  })
+ it("builds group counts from live asset IDs and places Ungrouped last", () => {
+  const options = buildGroupOptions(
+   [{ id: "a" }, { id: "b" }, { id: "c" }],
+   [
+    { id: "logos", name: "Logos", assetIds: ["a", "a", "deleted"] },
+    { id: "research", name: "Research", assetIds: ["b"] },
+   ],
+  )
+
+  expect(options).toEqual([
+   { value: "logos", label: "Logos", count: 1 },
+   { value: "research", label: "Research", count: 1 },
+   { value: "__ungrouped__", label: "Ungrouped", count: 1, special: "ungrouped" },
+  ])
+ })
+
 })
