@@ -1541,6 +1541,209 @@
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-MASTER-STUDIO-113-PATH-LEDGER",
+      "path": "docs/audits/VIEWTUBE_MASTER_STUDIO_113_PATH_PRESERVATION_LEDGER_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "master-studio-113-path-preservation",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-MASTER-STUDIO-CAPABILITY-HOME",
+      "path": "docs/audits/VIEWTUBE_MASTER_STUDIO_CAPABILITY_HOME_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "master-studio-capability-home",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-MASTER-STUDIO-SOURCE",
+      "path": "docs/audits/VIEWTUBE_MASTER_STUDIO_RECONCILIATION_SOURCE_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "studio-source-token-css-reconciliation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-STUDIO-CALENDAR-PROJECTION",
+      "path": "docs/audits/VIEWTUBE_CALENDAR_PROJECTION_AND_PRIMITIVE_RECONCILIATION_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "studio-calendar-projection-primitives",
+      "owner": "Projects / Calendar",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-RESOURCE-LIBRARY-STUDIO-ROWS",
+      "path": "docs/audits/VIEWTUBE_RESOURCE_LIBRARY_STUDIO_ROW_RECONCILIATION_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "resource-library-studio-row-reconciliation",
+      "owner": "Resource Library",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-ANALYTICS-METRIC-RAIL",
+      "path": "docs/audits/VIEWTUBE_ANALYTICS_METRIC_RAIL_RECONCILIATION_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "analytics-visual-context-metric-rail",
+      "owner": "Analytics",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-BRAIN-COMPOSER-DOCK",
+      "path": "docs/audits/VIEWTUBE_BRAIN_COMPOSER_DOCK_RECONCILIATION_AUDIT_2026-11-15.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "brain-composer-dock-reconciliation",
+      "owner": "Brain",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-RESOURCE-VAULT-BRAIN-POSTMERGE",
+      "path": "docs/audits/VIEWTUBE_RESOURCE_VAULT_BRAIN_POST_MERGE_BRANCH_AUDIT_2026-11-16.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "resource-vault-brain-post-merge-branch-audit",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-BACKEND-OPERATIONAL-RECONCILIATION",
+      "path": "docs/audits/VIEWTUBE_BACKEND_AND_OPERATIONAL_RECONCILIATION_AUDIT_2026-11-16.md",
+      "class": "AUDIT",
+      "status": "NEEDS_REVIEW",
+      "concern": "backend-operational-reconciliation",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-MASTER-STUDIO-RECONCILIATION-HANDOFF",
+      "path": "docs/handoffs/VIEWTUBE_MASTER_STUDIO_RECONCILIATION_BASELINE_2026-11-15.md",
+      "class": "REFERENCE",
+      "status": "NEEDS_REVIEW",
+      "concern": "master-studio-reconciliation-handoff",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-STUDIO-CALENDAR-INTEGRATION-HISTORICAL",
+      "path": "docs/plans/VIEWTUBE_STUDIO_CALENDAR_INTEGRATION_PLAN_2026-10-29.md",
+      "class": "PLAN",
+      "status": "NEEDS_REVIEW",
+      "concern": "historical-studio-calendar-integration",
+      "owner": "Projects / Calendar",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-STUDIO-DONOR-RESOURCE-INDEX",
+      "path": "docs/domains/studio-controls/DONOR_RESOURCE_INDEX.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "studio-master-reconciliation-donor-navigation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+        "docs/governance/DOCUMENTATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [

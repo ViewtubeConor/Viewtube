@@ -125,3 +125,8 @@ The current visual contract is the colorful neo-brutalist ViewTube system using 
 The initial 12-candidate branch inventory is recorded in [`docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md`](studio-controls/BRANCH_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-STUDIO-BRANCH-MATRIX`). A fully paginated `studio` search returned 563 unique names; 12 high-signal branches have been compared against the current recovery base. Three historical candidates are ancestors with no unique commits; four focused/divergent branches contain unique implementation work requiring selective review; broader integration branches contain audit/handoff documents that need owner reconciliation.
 
 The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. Those conflict with the current ViewTube requirement for palette-driven colored outlines and no black widget text/strokes/borders. Such changes must be excluded or adapted, not imported wholesale. The current base already has canonical Resource Split Button and Panel Accordion primitives, so their old donor implementations must not be reintroduced.
+
+
+## Preserved Master–Studio donor resources
+
+The historical Master–Studio audit package is preserved and routed through [`docs/domains/studio-controls/DONOR_RESOURCE_INDEX.md`](studio-controls/DONOR_RESOURCE_INDEX.md). It includes the 113-path ledger, capability-home and source audits, calendar/resource-library/analytics/Brain consumer audits, backend/Vault/Brain branch audits, a historical Calendar plan, and the archived Master–Studio handoff. All are registered as `NEEDS_REVIEW` references; none supersedes this domain authority or the owning domain for cross-domain capabilities.

@@ -79,6 +79,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — branch provenance and selective feature preservation; not a second release or task authority.
 - [Beta feature-preservation matrix](domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) — initial 121-commit source inventory, changed-path records and owning-domain routing; patch review remains open.
 - [Studio branch-preservation matrix](domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md) — initial 12-candidate inventory, feature families, design conflicts and selective-review order.
+- [Studio donor resource index](domains/studio-controls/DONOR_RESOURCE_INDEX.md) — preserved Master–Studio audit, plan and handoff sources, all explicitly historical/non-authoritative.
 
 ## Documentation operations
 

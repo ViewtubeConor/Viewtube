@@ -934,7 +934,8 @@
         "Current base already contains canonical StudioResourceSplitButton and StudioPanelAccordion files; do not reintroduce old donor copies.",
         "Current-base source review confirms full-width toggle row contract already exists in current Studio catalog test; Vault migration import and CreatorVaultOS.studioControlsMigration.test.ts also exist.",
         "Calendar donor MiniCalendarWidget.tsx is byte-identical to current base; current base already owns StudioResourceSplitButton and StudioPanelAccordion; donor ProjectPlannerCalendar is an older implementation.",
-        "User-confirmed no-black VT12 visual contract is not yet satisfied by current source: studio-control-fields.css and related styles still contain black border/text/glyph rules. P1 palette/field-state reconciliation workstream added."
+        "User-confirmed no-black VT12 visual contract is not yet satisfied by current source: studio-control-fields.css and related styles still contain black border/text/glyph rules. P1 palette/field-state reconciliation workstream added.",
+        "Preserved 10 historical Master–Studio audit/handoff documents plus the existing historical Calendar plan from integration/reconciled-master-studio-2026-11-15 as registered NEEDS_REVIEW references; created docs/domains/studio-controls/DONOR_RESOURCE_INDEX.md. No source/runtime code was imported."
       ],
       "dependencies": [
         "VT-CWI-SOV-001",
@@ -944,7 +945,8 @@
         "Only 12 of 563 broad candidate names have been compared; remaining candidates require duplicate-head/ancestry clustering and targeted review.",
         "Patch-level comparison against current canonical primitives and CI remains incomplete for the four unique donor branches.",
         "Master Studio audit/handoff donor documents and the 113-path preservation ledger need reconciliation with current owners.",
-        "Current source implementation still contains black widget/field styling contrary to user-confirmed VT12 palette contract; bounded source/CSS migration and browser proof remain open."
+        "Current source implementation still contains black widget/field styling contrary to user-confirmed VT12 palette contract; bounded source/CSS migration and browser proof remain open.",
+        "Historical donor audit recommendations and their 113-path ledger require current-base and owner revalidation before selective implementation."
       ],
       "similarityKeys": [
         "studio controls domain",
