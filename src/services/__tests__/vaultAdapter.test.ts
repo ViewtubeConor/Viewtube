@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest"
 import {
  createImportedVaultAssets,
  searchVaultAssets,
-} from "./vaultAdapter"
+} from "../vaultAdapter"
 
 describe("Vault asset adapter", () => {
  beforeEach(() => localStorage.clear())
