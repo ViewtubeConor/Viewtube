@@ -62,8 +62,8 @@ test("arrow, side, double-side, and double-split word controls use counter chara
 
 
 test("slider counter rails render the exact shared side-counter action buttons", () => {
-  const sliderStart = controls.indexOf("export const StudioDoubleSplitSlider:");
-  const sliderEnd = controls.indexOf("StudioDoubleSplitSlider.displayName", sliderStart);
+  const sliderStart = controls.indexOf("export const StudioSlider:");
+  const sliderEnd = controls.indexOf("StudioSlider.displayName", sliderStart);
   const slider = controls.slice(sliderStart, sliderEnd);
   assert.match(slider, /className="vt-studio-side-counter__actions"/);
   assert.match(slider, /<button type="button" className=\{increment\.isHolding \? "is-holding" : undefined\}/);
@@ -87,7 +87,7 @@ test("StudioSlider supports all three rail positions from one implementation", (
   assert.match(controls, /layout\?: "left" \| "right" \| "double"/);
   assert.match(controls, /leftRailContent=\{layout !== "right"/);
   assert.match(controls, /rightRailContent=\{layout === "right"/);
-  assert.match(controls, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(controls, /export const StudioSlider:/);
   assert.match(catalog, /StudioSlider layout="left"/);
   assert.match(catalog, /StudioSlider layout="right"/);
   assert.match(catalog, /StudioSlider layout="double"/);
@@ -95,7 +95,7 @@ test("StudioSlider supports all three rail positions from one implementation", (
 
 
 test("canonical StudioSlider is represented in all three layouts and all five size tiers", () => {
-  assert.match(controls, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(controls, /export const StudioSlider:/);
   assert.match(catalog, /<StudioSlider layout="left"/);
   assert.match(catalog, /<StudioSlider layout="right"/);
   assert.match(catalog, /<StudioSlider layout={layout}/);
