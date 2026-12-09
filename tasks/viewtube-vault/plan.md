@@ -664,3 +664,14 @@ Confirmed source findings:
 - **Implemented:** selected text/Markdown documents now expose an **Edit Text Document** action in Inspector. It reveals the Text Editor module if hidden and navigates to it; the existing selected-document loading and save behavior remains the source of truth.
 - **Tests:** extended the contextual module visibility contract to cover text-editor reveal.
 - **Simplification outcome:** text editing remains a capability for creators who need it, but it no longer needs to be part of the default visible workspace or a separate first-stop navigation step.
+
+
+### 2026-12-09 — Execution record: Inspector, Compare and Activity consolidation
+
+- **Version history:** moved the canonical version stack and detach-version action from the standalone Compare & Versions panel into the selected-asset Inspector under Version History. Compare is now labeled Compare Assets and opens only when an actual two-asset comparison is active.
+- **Duplicate review:** exact SHA-256 duplicate groups now appear in the selected asset's Inspector, scoped to groups containing that asset. The separate Similarity & Usage Review panel now focuses on visual similarity and ContentBuild usage signals; it no longer duplicates exact duplicate review.
+- **Activity:** renamed Task Center to Activity. Active and failed jobs remain visible with progress, inspect details and supported retry. Completed jobs are hidden until View Task History is explicitly enabled; Clear Completed is available only while history is open.
+- **Regression coverage:** updated the CreatorVaultOS selection/Inspector contract tests for version ownership, duplicate ownership, Compare visibility and Activity history behavior.
+- **Preservation:** no task records, versions, duplicate assets, notes or relationship data are deleted. The existing persistence IDs and service ownership are retained.
+- **Verification:** latest code commit is `e924e6595cd7f2494a4bc2a17dbd2ee8587afdb8`. GitHub Actions run 48364619205 was queued/pending when recorded. Runtime desktop/mobile walkthrough and final CI acceptance remain open.
+- **Next:** reduce Workspace Notes to a safe export/migration path and remove it from the core workspace picker; make the workspace preferences affordance compact; replace the standalone Asset Health surface with equivalent Library filters; then finish the Similarity & Usage Review scope and audit unused panel callers before removing any persistence or services.
