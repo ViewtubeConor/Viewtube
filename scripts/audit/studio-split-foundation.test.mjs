@@ -9,6 +9,8 @@ const foundation = read("src/styles/studio-split-foundation.css");
 const splitFamily = read("src/styles/studio-control-split.css");
 const iconSections = read("src/styles/studio-split-icon-section.css");
 const sideRails = read("src/styles/studio-side-rail-unify.css");
+const buttonGeometry = read("src/styles/studio-split-button-geometry.css");
+const fields = read("src/styles/studio-control-fields.css");
 
 test("split foundation is registered immediately after the split family layer", () => {
   assert.ok(entry.indexOf('studio-control-split.css') >= 0);
@@ -53,4 +55,33 @@ test("icon sizing and side-stepper interactions remain in their existing owners"
 test("foundation and split family stylesheets parse as valid CSS", () => {
   assert.doesNotThrow(() => postcss.parse(foundation));
   assert.doesNotThrow(() => postcss.parse(splitFamily));
+});
+
+
+test("split buttons have one perimeter owner and editable split fields keep transparent shells", () => {
+  assert.match(
+    foundation,
+    /data-vt-studio-split\]:not\(\.vt-studio-split-shell\):not\(\.vt-studio-split-face\):not\(\[data-vt-studio-button="true"\]\)/,
+    "the generic split-shell perimeter must exclude native split buttons",
+  );
+  assert.match(
+    buttonGeometry,
+    /button\[data-vt-studio-button="true"\]:is\(\[data-vt-studio-split\], \[data-split-left="true"\]\)\s*\{[^}]*border:\s*var\(--vt-studio-control-stroke, 3px\) solid #000/s,
+    "native split-button root must own the single perimeter",
+  );
+  assert.match(
+    buttonGeometry,
+    /button\[data-vt-studio-button="true"\]:is\(\[data-vt-studio-split\], \[data-split-left="true"\]\) > \[data-vt-studio-button-face\]\s*\{[^}]*border:\s*0/s,
+    "the nested button face must remain borderless",
+  );
+  assert.match(
+    fields,
+    /html body \.vt-studio-split-text-input,\s*html body \.vt-studio-side-text-counter\s*\{\s*background:\s*transparent\s*!important/s,
+    "editable split-text and side-counter shells must not expose the saturated backing fill",
+  );
+  assert.doesNotMatch(
+    splitFamily,
+    /\.vt-studio-split-left-badge,\s*\.vt-studio-split-right-badge,\s*\.vt-studio-double-split-badge\s*\{[^}]*border:/s,
+    "badge perimeter must be owned by StudioSplitShell, not duplicated in the family sheet",
+  );
 });
