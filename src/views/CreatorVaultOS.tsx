@@ -42,6 +42,7 @@ import {
 } from "../services/vaultAdapter"
 import {
  readVaultWorkspaceState,
+ revealVaultWorkspaceModule,
  writeVaultWorkspaceState,
  DEFAULT_VAULT_MODULE_ORDER,
  type VaultAssetOperationsMode,
@@ -1344,6 +1345,12 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const isModuleVisible = (id: VaultWorkspaceModuleId) => visibleModules.includes(id)
+
+ const revealAndOpenModule = (id: VaultWorkspaceModuleId, node: HTMLElement | null) => {
+  setVisibleModules((current) => revealVaultWorkspaceModule(current, id))
+  // Let React commit the visibility change before scrolling to the contextual tool.
+  window.setTimeout(() => scrollToVaultSurface(node), 0)
+ }
 
  const toggleModuleVisibility = (id: VaultWorkspaceModuleId) => {
   setVisibleModules((current) => current.includes(id)
@@ -3778,9 +3785,9 @@ const CreatorVaultOS: React.FC = () => {
             "send-to": () => { setAssetOperationsMode("tools"); scrollToVaultSurface(assetLibraryRef.current) },
             archive: archiveSelection,
             delete: permanentlyDeleteSelection,
-            compare: () => scrollToVaultSurface(compareVersionsRef.current),
-            "image-edit": () => scrollToVaultSurface(imageWorkbenchRef.current),
-            "video-process": () => scrollToVaultSurface(videoWorkbenchRef.current),
+            compare: () => revealAndOpenModule("compare-versions", compareVersionsRef.current),
+            "image-edit": () => revealAndOpenModule("image-workbench", imageWorkbenchRef.current),
+            "video-process": () => revealAndOpenModule("video-workbench", videoWorkbenchRef.current),
            }}
           />
          ) : null}
