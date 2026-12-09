@@ -30,7 +30,7 @@
 | Work log: date, time, AI app, account email, conversation title, branch, repo, PRs, files, tasks | Journal §5 + template v2 | **Live** |
 | Log narrative: notes, ideas, resources, suggested tasks | Template v2 required blocks | **Live** |
 | “Contains” related docs via index not dump | Authority map + resource index + links | **Live** |
-| Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (HTML land pending) |
+| Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (1,577-row recovery baseline landed; canonical writer pending) |
 | AI-efficient Index skill / process | TASK_INDEX_OPERATING_GUIDE + agent prompt | **Live** |
 | Agents ask for email if unknown | Default `Viewtubeconor@proton.me`; else ask | **Live** |
 | Logging agents / stewards keep system alive | Steward runbook (this plan §2 Phase E) | **Next** |
@@ -47,11 +47,12 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 
 | Item | Status |
 |---|---|
-| Recover Task Index donors | VT14/VT15 recovered; VT15 base + sovereign module |
-| Provenance | `docs/recovery/task-index/PROVENANCE.md` |
+| Recover Task Index donors | VT14 1,297 + VT15 1,542 recovered; 245 VT15-only IDs; strict subset; no duplicate IDs |
+| Provenance | `docs/recovery/task-index/PROVENANCE.md` — hashes, row-level comparison, duplicate analysis, and source caveats |
 | Authority bind map | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
-| Wire major→micro to `vt-*` | Sovereign block mirrored; full Index land pending |
-| Land full HTML on branch | Workspace artifact; Codespaces/git for ~568KB |
+| Wire major→micro to `vt-*` | Sovereign block mirrored; verified union 1,577 unique IDs / 36 modules |
+| Land full HTML on branch | `docs/recovery/task-index/ViewTube-Task-Index.html`; 568,220 bytes; 36 modules / 1,577 unique IDs; reconstructed baseline only |
+| Remaining source-of-truth gap | `ViewTube-Task-Index5.html` (1,598 claim) not found; VT15 `savedAt:null`; canonical repo/writer unresolved |
 
 ### Phase C — Log system — **IN PROGRESS**
 
@@ -110,10 +111,11 @@ One write path per concern · log at session boundaries · AI identity fields ·
 ## 5. Acceptance criteria (updated)
 
 - [x] Master alone suffices to log work and find next tasks  
-- [x] Closed logs have AI app, account email, conversation title  
+- [x] Closed logs record AI app and conversation title; account email is included only when explicitly supplied and otherwise marked UNKNOWN (never inferred)  
 - [x] Closed logs have notes / ideas / resources / suggested tasks  
 - [x] Major→micro view exists and is read-only for status  
-- [x] Task Index recovered (donors + merge; full HTML path pending)  
+- [x] Task Index donors recovered and row-level reconciled; 1,577-ID / 36-module recovery baseline landed  
+- [ ] Exact 1,598 source and latest live browser state recovered; canonical repository/writer certified  
 - [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
 - [ ] ≥1 donor harvested or explicitly deferred with owner  
@@ -123,13 +125,13 @@ One write path per concern · log at session boundaries · AI identity fields ·
 
 ## 6. Immediate next order
 
-1. Steward runbook discipline (this section) every session  
-2. Complete commit-level inventory and feature-preservation matrix for the Beta Branch Collection and PR #1; do not merge either wholesale  
-3. vt-2940 source inventory table (governance sovereign set)  
-4. vt-2941 PR #1290 reconciliation when ready  
-5. Land Task Index HTML under `docs/recovery/task-index/`  
-6. registry.json for any remaining verified DOC-GOV / DOC-PROGRAM entries  
-7. Phase D no-loss harvest matrix and branch dispositions  
+1. Complete commit-level inventory and feature-preservation matrix for the Beta Branch Collection and PR #1; do not merge either wholesale  
+2. Recover the exact 1,598 source and latest saved browser state; resolve the canonical Task Index repository and writer  
+3. Verify the reconstructed HTML in a browser and record screenshot/interaction evidence  
+4. vt-2940 source inventory table (governance sovereign set)  
+5. vt-2941 PR #1290 reconciliation when ready  
+6. Phase D no-loss harvest matrix and branch dispositions  
+7. Steward runbook discipline and Phase C–F certification  
 
 ## 7. Risks
 
