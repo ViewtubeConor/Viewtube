@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import {
  addAssetsToVaultCollection,
+ addAssetsToVaultCollections,
  createVaultCollection,
  listVaultCollections,
  removeAssetFromVaultCollection,
+ removeVaultAssetFromCollections,
 } from "../vaultManualCollections"
 
 describe("Vault manual collections", () => {
@@ -25,4 +27,32 @@ describe("Vault manual collections", () => {
 
   expect(updated?.assetIds).toEqual(["b"])
  })
+ it("adds assets to multiple groups with one collection-store write", () => {
+  const first = createVaultCollection("First")
+  const second = createVaultCollection("Second")
+  const setItem = vi.spyOn(Storage.prototype, "setItem")
+  setItem.mockClear()
+
+  const updated = addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2", "asset-1"])
+
+  expect(updated.map((item) => item.assetIds)).toEqual([
+   ["asset-1", "asset-2"],
+   ["asset-1", "asset-2"],
+  ])
+  expect(setItem.mock.calls.filter(([key]) => key === "vt_creator_vault_manual_collections_v1")).toHaveLength(1)
+  setItem.mockRestore()
+ })
+
+ it("removes a deleted asset from every manual group in one operation", () => {
+  const first = createVaultCollection("First")
+  const second = createVaultCollection("Second")
+  addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2"])
+
+  expect(removeVaultAssetFromCollections("asset-1")).toBe(true)
+  expect(listVaultCollections().map((item) => item.assetIds)).toEqual([
+   ["asset-2"],
+   ["asset-2"],
+  ])
+ })
+
 })
