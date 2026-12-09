@@ -344,3 +344,12 @@ html body .vt-studio-split-text-input input.vt-studio-side-text-counter__input:i
 html body .vt-studio-split-text-input input.vt-studio-split-text-input__field:is(:focus, :focus-visible) {
   background: var(--vt-field-fill-focus, color-mix(in srgb, white 85%, var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) 15%)) !important;
 }
+
+
+/* Editable split text fields use the nested input's mixed fill. The shared
+   counter shell's legacy primary backing must not show through as a saturated
+   square beside the end rail. Numeric display counters keep their own fill. */
+html body .vt-studio-split-text-input,
+html body .vt-studio-side-text-counter {
+  background: transparent !important;
+}
