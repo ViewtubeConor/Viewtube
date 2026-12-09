@@ -51,7 +51,7 @@ import {
  type VaultWorkspaceSort,
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
-import { createPendingVaultImport, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
+import { createPendingVaultImport, inferVaultAssetKindFromFile, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -1087,6 +1087,7 @@ const CreatorVaultOS: React.FC = () => {
   if (!files?.length) return
   const initialTags = Array.from(new Set([...importTags, ...forcedTags]))
   const prepared = await Promise.all(Array.from(files).map(async (file) => {
+   const detectedKind = await inferVaultAssetKindFromFile(file)
    const task = createVaultTask({
     type: "ingest-preflight",
     label: `Preflight · ${file.name}`,
@@ -1165,6 +1166,7 @@ const CreatorVaultOS: React.FC = () => {
       duplicateAssetName: duplicate?.name || null,
      },
      previewUrl,
+     detectedKind,
     )
    } catch (error) {
     updateVaultTask(task.id, {
@@ -1173,7 +1175,7 @@ const CreatorVaultOS: React.FC = () => {
      detail: error instanceof Error ? error.message : "Preflight failed.",
     })
     setTaskRefresh((value) => value + 1)
-    return createPendingVaultImport(file, initialTags)
+    return createPendingVaultImport(file, initialTags, crypto.randomUUID(), {}, null, detectedKind)
    }
   }))
   if (importMode === "direct") {
