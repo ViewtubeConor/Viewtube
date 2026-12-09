@@ -356,6 +356,7 @@ const CreatorVaultOS: React.FC = () => {
  const compareVersionsRef = useRef<HTMLDivElement | null>(null)
  const imageWorkbenchRef = useRef<HTMLDivElement | null>(null)
  const videoWorkbenchRef = useRef<HTMLDivElement | null>(null)
+ const textEditorRef = useRef<HTMLDivElement | null>(null)
 
  const allAssets = useMemo(() => listVaultAssets(), [refreshTick])
   const assetDeepLink = useMemo(
@@ -3315,8 +3316,8 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </SubToolbox>
 
+      <div ref={textEditorRef} tabIndex={-1} data-vault-text-editor-module style={moduleStyle("text-editor" as VaultWorkspaceModuleId)}>
       <SubToolbox
-       style={moduleStyle("text-editor" as VaultWorkspaceModuleId)}
        title="Text Editor"
        subtitle="Create and edit canonical Vault text and Markdown documents"
        icon={<FileText />}
@@ -3367,6 +3368,7 @@ const CreatorVaultOS: React.FC = () => {
           />
          </div>
       </SubToolbox>
+      </div>
 
       <SubToolbox
        style={moduleStyle("workspace-notes" as VaultWorkspaceModuleId)}
@@ -3789,6 +3791,14 @@ const CreatorVaultOS: React.FC = () => {
             "image-edit": () => revealAndOpenModule("image-workbench", imageWorkbenchRef.current),
             "video-process": () => revealAndOpenModule("video-workbench", videoWorkbenchRef.current),
            }}
+          />
+         ) : null}
+         {editableTextAsset ? (
+          <SubToolboxInnerActionButton
+           label="Edit Text Document"
+           iconName="edit"
+           tone="cyan"
+           onClick={() => revealAndOpenModule("text-editor", textEditorRef.current)}
           />
          ) : null}
          <div>
