@@ -3218,6 +3218,8 @@ export interface StudioDoubleSplitSliderProps extends Omit<React.HTMLAttributes<
   size?: StudioControlSize;
   disabled?: boolean;
   ariaLabel?: string;
+  /** Position of the shared slider action rail. Double keeps the trailing value readout. */
+  layout?: "left" | "right" | "double";
   /** Use the Studio side-counter up/down controls instead of the reset action. */
   leftControls?: "reset" | "counter";
 }
@@ -3228,7 +3230,7 @@ export interface StudioDoubleSplitSliderProps extends Omit<React.HTMLAttributes<
  */
 export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = ({
   value, onValueChange, min = 0, max = 100, step = 1,
-  size = "standard", disabled = false, ariaLabel = "Slider value", leftControls = "counter",
+  size = "standard", disabled = false, ariaLabel = "Slider value", layout = "double", leftControls = "counter",
   className, ...props
 }) => {
   const interactionFocus = useStudioInteractionFocus();
@@ -3256,31 +3258,30 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
   };
   return (
     <StudioSplitShell
-      layout="double"
+      layout={layout}
       sizeVariant={size}
       fieldSlot
-      className={studioClasses("vt-studio-double-split-slider", interactionFocus.active && "is-interaction-focus", `is-${size}`, leftControls === "counter" && "is-counter-controls", className)}
+      className={studioClasses("vt-studio-double-split-slider", `is-${layout}-layout`, interactionFocus.active && "is-interaction-focus", `is-${size}`, leftControls === "counter" && "is-counter-controls", className)}
       railClassName="vt-studio-double-split-slider__rail"
-      leftRailContent={leftControls === "counter" ? (
+      leftRailContent={layout !== "right" ? (leftControls === "counter" ? (
         <span className="vt-studio-side-counter__actions" data-size={size} aria-label={`Adjust ${ariaLabel}`}>
           <button type="button" className={increment.isHolding ? "is-holding" : undefined} data-press-holding={increment.isHolding ? "true" : undefined} aria-label={`Increase ${ariaLabel}`} title={`Increase ${ariaLabel}`} disabled={disabled || !validBounds || current >= max} {...increment.events}><ChevronUp aria-hidden="true" focusable="false" /></button>
           <button type="button" className={decrement.isHolding ? "is-holding" : undefined} data-press-holding={decrement.isHolding ? "true" : undefined} aria-label={`Decrease ${ariaLabel}`} title={`Decrease ${ariaLabel}`} disabled={disabled || !validBounds || current <= min} {...decrement.events}><ChevronDown aria-hidden="true" focusable="false" /></button>
         </span>
       ) : (
-        <button
-          type="button"
-          className="vt-studio-double-split-slider__reset"
-          aria-label={`Reset ${ariaLabel}`}
-          title={`Reset ${ariaLabel}`}
-          disabled={disabled || !validBounds || current === min}
-          onClick={() => { interactionFocus.pulse(); onValueChange(min); }}
-        >↺</button>
-      )}
-      rightRailContent={<output className="vt-studio-double-split-slider__value" aria-live="off">{current}</output>}
+        <button type="button" className="vt-studio-double-split-slider__reset" aria-label={`Reset ${ariaLabel}`} title={`Reset ${ariaLabel}`} disabled={disabled || !validBounds || current === min} onClick={() => { interactionFocus.pulse(); onValueChange(min); }}>↺</button>
+      )) : undefined}
+      rightRailContent={layout === "right" ? (
+        <span className="vt-studio-side-counter__actions" data-size={size} aria-label={`Adjust ${ariaLabel}`}>
+          <button type="button" className={increment.isHolding ? "is-holding" : undefined} data-press-holding={increment.isHolding ? "true" : undefined} aria-label={`Increase ${ariaLabel}`} title={`Increase ${ariaLabel}`} disabled={disabled || !validBounds || current >= max} {...increment.events}><ChevronUp aria-hidden="true" focusable="false" /></button>
+          <button type="button" className={decrement.isHolding ? "is-holding" : undefined} data-press-holding={decrement.isHolding ? "true" : undefined} aria-label={`Decrease ${ariaLabel}`} title={`Decrease ${ariaLabel}`} disabled={disabled || !validBounds || current <= min} {...decrement.events}><ChevronDown aria-hidden="true" focusable="false" /></button>
+        </span>
+      ) : layout === "double" ? <output className="vt-studio-double-split-slider__value" aria-live="off">{current}</output> : undefined}
       shellProps={{ ...props, "data-vt-interaction-focus": interactionFocus.active ? "true" : undefined,
-        "data-vt-studio-slider": "double-split",
+        "data-vt-studio-slider": layout,
+        "data-vt-studio-slider-layout": layout,
         "data-vt-studio-slider-left-controls": leftControls,
-        "data-vt-library-component": "StudioDoubleSplitSlider",
+        "data-vt-library-component": "StudioSlider",
         "data-size": size,
         "aria-disabled": disabled || !validBounds ? "true" : undefined,
       }}
@@ -3300,7 +3301,7 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
     </StudioSplitShell>
   );
 };
-StudioDoubleSplitSlider.displayName = "StudioDoubleSplitSlider";
+StudioDoubleSplitSlider.displayName = "StudioSlider";
 
 /** Four-position left counter + slider with a live numeric value in the right rail. */
 export const StudioLeftWordSlider: React.FC<StudioLeftWordSliderProps> = ({
