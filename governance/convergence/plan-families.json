@@ -1,6 +1,6 @@
 {
   "schemaVersion": "viewtube.plan-families.v1",
-  "lastEdited": "2026-12-04",
+  "lastEdited": "2026-12-09",
   "families": [
     {
       "id": "PLAN-FAMILY-BETA-LAUNCH",
@@ -133,7 +133,8 @@
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
         "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
         "docs/Studio-Controls-Authoring-Guide.md",
-        "docs/studio/component-library/library.html"
+        "docs/studio/component-library/library.html",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md"
       ],
       "status": "RECONCILING"
     },
