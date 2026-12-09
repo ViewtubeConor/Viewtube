@@ -51,7 +51,8 @@ import {
  type VaultWorkspaceSort,
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
-import { createPendingVaultImport, inferVaultAssetKindFromFile, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
+import { createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
+import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -261,7 +262,9 @@ const CreatorVaultOS: React.FC = () => {
  const [refreshTick, setRefreshTick] = useState(0)
  const [query, setQuery] = useState(initialWorkspace.query)
  const [filterKind, setFilterKind] = useState<"all" | VaultAssetKind>(initialWorkspace.filterKind)
- const [selectedTag, setSelectedTag] = useState<string | null>(initialWorkspace.selectedTag)
+ const [selectedTags, setSelectedTags] = useState<string[]>(initialWorkspace.selectedTags.map(normalizeVaultTag))
+ const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>(initialWorkspace.selectedGroupIds)
+ const [tagMatch, setTagMatch] = useState<"any" | "all">(initialWorkspace.tagMatch)
  const [source, setSource] = useState(initialWorkspace.source)
  const [sort, setSort] = useState<VaultWorkspaceSort>(initialWorkspace.sort)
  const [special, setSpecial] = useState(initialWorkspace.special)
@@ -357,9 +360,9 @@ const CreatorVaultOS: React.FC = () => {
   )
  const vaultTagLibrary = useMemo(
   () => Array.from(new Set([
-   ...CORE_TAGS.map((tag) => tag.toUpperCase()),
-   ...allAssets.flatMap((asset) => asset.tags.map((tag) => tag.toUpperCase())),
-  ])).sort((a, b) => a.localeCompare(b)),
+   ...CORE_TAGS.map((tag) => normalizeVaultTag(tag)),
+   ...allAssets.flatMap((asset) => (asset.tags || []).map(normalizeVaultTag)),
+  ])).filter(Boolean),
   [allAssets],
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
@@ -447,63 +450,44 @@ const CreatorVaultOS: React.FC = () => {
  const checklistItems = useMemo(() => listVaultChecklistItems(), [checklistRefresh])
  const customFields = useMemo(() => listVaultCustomFields(), [customFieldRefresh])
  const explorerGroups = useMemo(() => buildVaultExplorerGroups(allAssets), [allAssets])
- const visibleAssets = useMemo(() => {
-  const base = searchVaultAssets({
-   query,
-   kind: filterKind === "all" ? null : filterKind,
-   tags: selectedTag ? [selectedTag] : [],
-   source: source === "all" ? null : source,
-   sort,
-   special,
-   lifecycle: filterLifecycle === "all" ? null : filterLifecycle,
-   orientation: filterOrientation === "all" ? null : filterOrientation,
-   updatedAfter: filterUpdatedFrom ? new Date(`${filterUpdatedFrom}T00:00:00`).getTime() : null,
-   updatedBefore: filterUpdatedTo ? new Date(`${filterUpdatedTo}T23:59:59.999`).getTime() : null,
-   mimeType: filterMimeType.trim() || null,
-   minWidth: filterMinWidth ? Number(filterMinWidth) : null,
-   minHeight: filterMinHeight ? Number(filterMinHeight) : null,
-   minDurationSec: filterMinDuration ? Number(filterMinDuration) : null,
-   maxDurationSec: filterMaxDuration ? Number(filterMaxDuration) : null,
-   minBytes: filterMinBytesMb ? Number(filterMinBytesMb) * 1024 * 1024 : null,
-   maxBytes: filterMaxBytesMb ? Number(filterMaxBytesMb) * 1024 * 1024 : null,
-   limit: 100,
-  })
-  let scoped = base
-  if (explorerProject === "unassigned") scoped = base.filter((asset) => !asset.projectName)
-  else if (explorerProject !== "all") scoped = base.filter((asset) => asset.projectName === explorerProject)
-  if (!activeCollectionId) return scoped
-  const collection = manualCollections.find((item) => item.id === activeCollectionId)
-  if (!collection) return scoped
-  const ids = new Set(collection.assetIds)
-  return scoped.filter((asset) => ids.has(asset.id))
- }, [
+ const visibleAssets = useMemo(() => searchVaultAssets({
   query,
-  filterKind,
-  selectedTag,
-  source,
+  kind: filterKind === "all" ? null : filterKind,
+  tags: selectedTags.filter((tag) => tag !== "__untagged__"),
+  tagMode: tagMatch,
+  untagged: selectedTags.includes("__untagged__"),
+  assetIds: groupAllowList,
+  projectName: explorerProject !== "all" && explorerProject !== "unassigned" ? explorerProject : null,
+  unassigned: explorerProject === "unassigned",
+  source: source === "all" ? null : source,
   sort,
   special,
-  filterLifecycle,
-  filterOrientation,
-  filterUpdatedFrom,
-  filterUpdatedTo,
-  filterMimeType,
-  filterMinWidth,
-  filterMinHeight,
-  filterMinDuration,
-  filterMaxDuration,
-  filterMinBytesMb,
-  filterMaxBytesMb,
-  explorerProject,
-  activeCollectionId,
-  manualCollections,
-  refreshTick,
+  lifecycle: filterLifecycle === "all" ? null : filterLifecycle,
+  orientation: filterOrientation === "all" ? null : filterOrientation,
+  updatedAfter: filterUpdatedFrom ? new Date(`${filterUpdatedFrom}T00:00:00`).getTime() : null,
+  updatedBefore: filterUpdatedTo ? new Date(`${filterUpdatedTo}T23:59:59.999`).getTime() : null,
+  mimeType: filterMimeType.trim() || null,
+  minWidth: filterMinWidth ? Number(filterMinWidth) : null,
+  minHeight: filterMinHeight ? Number(filterMinHeight) : null,
+  minDurationSec: filterMinDuration ? Number(filterMinDuration) : null,
+  maxDurationSec: filterMaxDuration ? Number(filterMaxDuration) : null,
+  minBytes: filterMinBytesMb ? Number(filterMinBytesMb) * 1024 * 1024 : null,
+  maxBytes: filterMaxBytesMb ? Number(filterMaxBytesMb) * 1024 * 1024 : null,
+  limit: 100,
+ }), [
+  query, filterKind, selectedTags, tagMatch, groupAllowList, explorerProject, source, sort, special,
+  filterLifecycle, filterOrientation, filterUpdatedFrom, filterUpdatedTo, filterMimeType,
+  filterMinWidth, filterMinHeight, filterMinDuration, filterMaxDuration, filterMinBytesMb,
+  filterMaxBytesMb, refreshTick,
  ])
 
  useEffect(() => {
   writeVaultWorkspaceState({
    query,
-   selectedTag,
+   selectedTag: selectedTags[0] || null,
+   selectedTags,
+   selectedGroupIds,
+   tagMatch,
    filterKind,
    source,
    sort,
@@ -529,7 +513,9 @@ const CreatorVaultOS: React.FC = () => {
   })
  }, [
   query,
-  selectedTag,
+  selectedTags,
+  selectedGroupIds,
+  tagMatch,
   filterKind,
   source,
   sort,
@@ -833,11 +819,41 @@ const CreatorVaultOS: React.FC = () => {
   return null
  }, [selectedAsset, allAssets])
 
- const availableTags = useMemo(
-  () => Array.from(new Set([...CORE_TAGS, ...allAssets.flatMap((asset) => asset.tags || [])]))
-   .sort((a, b) => a.localeCompare(b)),
-  [allAssets],
+ const tagOptions = useMemo(() => buildVaultTagOptions(allAssets), [allAssets])
+ const availableTags = useMemo(() => {
+  const labels = new Map<string, string>()
+  for (const tag of CORE_TAGS) labels.set(normalizeVaultTag(tag), tag)
+  for (const option of tagOptions) if (!labels.has(option.value)) labels.set(option.value, option.label)
+  return [...CORE_TAGS, ...[...labels.entries()]
+   .filter(([key]) => !CORE_TAGS.some((tag) => normalizeVaultTag(tag) === key))
+   .map(([, label]) => label).sort((a, b) => a.localeCompare(b))]
+ }, [tagOptions])
+ const tagLegendOptions = useMemo(() => [
+  ...tagOptions.map((option) => ({ value: option.value, label: `${option.label.toUpperCase()} · ${option.count}` })),
+  { value: "__untagged__", label: `UNTAGGED · ${allAssets.filter((asset) => !(asset.tags || []).some((tag) => tag.trim())).length}` },
+ ], [tagOptions, allAssets])
+ const groupLegendOptions = useMemo(() => {
+  const liveIds = new Set(allAssets.map((asset) => asset.id))
+  const groupedIds = new Set(manualCollections.flatMap((group) => group.assetIds.filter((id) => liveIds.has(id))))
+  return [
+   ...manualCollections.map((group) => ({
+    value: group.id,
+    label: `${group.name.toUpperCase()} · ${group.assetIds.filter((id) => liveIds.has(id)).length}`,
+   })),
+   { value: "ungrouped", label: `UNGROUPED · ${allAssets.filter((asset) => !groupedIds.has(asset.id)).length}` },
+  ]
+ }, [manualCollections, allAssets])
+ const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
+ const groupAllowList = useMemo(
+  () => resolveGroupAllowList(manualCollections, effectiveGroupIds, allAssets),
+  [manualCollections, effectiveGroupIds.join("|"), allAssets],
  )
+ const toggleTagFilter = (tag: string) => {
+  const value = normalizeVaultTag(tag)
+  setSelectedTags((current) => current.includes(value)
+   ? current.filter((item) => item !== value)
+   : [...current, value])
+ }
 
  useEffect(() => {
   setAttentionNoteDraft(
@@ -2145,13 +2161,13 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </section>
 
-      {selectedTag || source !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
+      {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
        <section aria-label="Vault active filters" className="flex flex-wrap gap-1">
-        {selectedTag ? (
-         <button type="button" onClick={() => setSelectedTag(null)} aria-label={`Clear tag filter ${selectedTag}`}>
-          <StudioSpectrumTag label={`TAG · ${selectedTag} ×`} spectrumKey={selectedTag} />
+        {selectedTags.map((tag) => (
+         <button type="button" onClick={() => setSelectedTags((current) => current.filter((value) => value !== tag))} aria-label={`Clear tag filter ${tag}`}>
+          <StudioSpectrumTag label={`TAG · ${tag === "__untagged__" ? "UNTAGGED" : tag} ×`} spectrumKey={tag} />
          </button>
-        ) : null}
+        ))}
         {source !== "all" ? (
          <button type="button" onClick={() => setSource("all")} aria-label={`Clear source filter ${source}`}>
           <StudioSpectrumTag label={`SOURCE · ${source} ×`} spectrumKey={source} />
@@ -2303,8 +2319,8 @@ const CreatorVaultOS: React.FC = () => {
            <button
             key={tag}
             type="button"
-            aria-pressed={selectedTag === tag}
-            onClick={() => setSelectedTag((current) => current === tag ? null : tag)}
+            aria-pressed={selectedTags.includes(normalizeVaultTag(tag))}
+            onClick={() => toggleTagFilter(tag)}
             className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
            >
             <StudioSpectrumTag
@@ -2359,7 +2375,7 @@ const CreatorVaultOS: React.FC = () => {
         </section>
         <div className="mt-2 flex flex-wrap gap-2">
          <SubToolboxInnerActionButton
-          label={selectedTag ? `Clear Tag: ${selectedTag}` : "All Spectrum Tags"}
+          label={selectedTags.length ? `Clear Tags (${selectedTags.length})` : "All Spectrum Tags"}
           iconName="tag"
           tone="cyan"
           onClick={() => setSelectedTag(null)}
@@ -2938,7 +2954,7 @@ const CreatorVaultOS: React.FC = () => {
          <div>
           <div className="mb-2 text-xs font-black uppercase opacity-60">Spectrum Tags</div>
           <div className="mb-2 text-[10px] font-bold uppercase opacity-55">
-           Click to filter · 1–9 applies visible tags to selection · drop files on a tag for Zone Tag import
+           1–9 applies visible tags to selection · drop files on a tag to add it during import
           </div>
           <div className="flex flex-wrap gap-2">
            {availableTags.map((tag) => (
