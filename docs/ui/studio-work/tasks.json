@@ -573,6 +573,16 @@
       "commits": [],
       "receipt": "receipts/2026-12-09-field-traits-and-beta-button-design.md",
       "notes": "The badge now rides a dense ladder of 44/28/20/16/12 (supreme/standard/compact/mini/micro) with tokens, so the 20px pill is Compact and the default variant is compact instead of mini. Rendering is unchanged at the default; every tier is one proportional step."
+    },
+    {
+      "id": "STUDIO-53",
+      "title": "Reflect the 2026-12-09 design changes in the Confirmed Primitive Library modules and representatives",
+      "status": "done",
+      "lane": "code",
+      "source": "follow-up: confirmed primitive library accuracy",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-confirmed-library-reflection.md",
+      "notes": "Spectrum tag module now documents both brackets and renders a 20px grid; the closeable badge module replaced the fixed-20px exception with the 44/28/20/16/12 ladder plus the default compact render; field, counter, icon-button, radio, tag-editor and Global Defaults prose were corrected to match the code; representative rows gained edge-flush/caret labels and the tag/badge bracket rows. Also fixed the spectrum tag provenance line that was appending px to unit-bearing registry values."
     }
   ]
 }

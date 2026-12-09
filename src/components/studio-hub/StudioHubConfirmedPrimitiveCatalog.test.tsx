@@ -291,13 +291,13 @@ describe("confirmed composite primitive catalog", () => {
 
   it("registers the production closeable badge and animated tag editor under global rule exceptions", () => {
     const html = renderToStaticMarkup(<StudioHubConfirmedPrimitiveCatalog />)
-    expect(html).toContain("StudioCloseableBadge · Fixed 20px Exception")
+    expect(html).toContain("StudioCloseableBadge · Size System · 44 / 28 / 20 / 16 / 12")
     expect(html).toContain("StudioTagEditor · Tokenized Actions")
     expect(html).toContain('data-vt-studio-badge="true"')
     expect(html).toContain('data-vt-studio-tag-editor="true"')
     expect(html).toContain("StudioCloseableBadge")
     expect(html).toContain("StudioTagEditor")
-    expect(html).toContain("20px pill")
+    expect(html).toContain("default compact 20px")
     expect(html).toContain("action H 28px")
     expect(html).toContain("vt-studio-tag-editor__square-action")
   })
