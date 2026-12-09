@@ -3259,6 +3259,19 @@ const CreatorVaultOS: React.FC = () => {
                }}
               />
              </div>
+             <StudioLegendMultiDropdown
+              className="vault-sort-state-view-dropdown"
+              sizeVariant="compact"
+              label="Groups"
+              accessibleLabel={`Groups assigned to ${item.name}`}
+              selectionMode="multiple"
+              value={item.groupIds.filter((id) => manualCollections.some((group) => group.id === id))}
+              onChange={(values) => patchPending(item.id, { groupIds: values })}
+              placeholder="NO GROUPS"
+              clearLabel="CLEAR GROUPS"
+              options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+             />
+             {groupLabels.some((label) => label === "Deleted group") ? <StudioTextBox size="standard" role="status">A selected group was deleted. It will be skipped when this asset is imported.</StudioTextBox> : null}
              {groupLabels.length ? (
               <div className="flex flex-wrap gap-1" aria-label={`Groups assigned to ${item.name}`}>
                {groupLabels.map((label, index) => <StudioSpectrumTag key={`${item.groupIds[index]}-${label}`} label={`GROUP · ${label}`} spectrumKey={label} />)}
