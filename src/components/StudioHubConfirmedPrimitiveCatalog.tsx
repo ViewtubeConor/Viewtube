@@ -535,34 +535,32 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
 }
 
 const ConfirmedStudioCounterFamily: React.FC = () => {
-  const [supremePrimary, setSupremePrimary] = React.useState(22)
-  const [standardPrimary, setStandardPrimary] = React.useState(22)
-  const [miniPrimary, setMiniPrimary] = React.useState(3)
-  const [compactPrimary, setCompactPrimary] = React.useState(3)
-  const [microPrimary, setMicroPrimary] = React.useState(7)
+  const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const;
+  const labels = ["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"];
+  const [values, setValues] = React.useState({ left: [22, 22, 3, 3, 7], right: [22, 22, 3, 3, 7], double: [22, 22, 3, 3, 7] });
+  const update = (layout: "left" | "right" | "double", index: number, next: number) =>
+    setValues(current => ({ ...current, [layout]: current[layout].map((value, item) => item === index ? next : value) }));
   return (
     <Family
-      title="StudioCounter · Supreme + Standard + Compact + Mini + Micro"
+      title="Studio Counters · Split Left / Split Right / Double Split · Five Sizes"
       nonDefaultSettings={[
-        "Uses button-only increment/decrement rails; no legacy stepper shell or nested numeric field.",
-        "Both action rails use the secondary fill; the numeric value face remains primary across size variants.",
-        "All size specimens constrain the numeric value to 0–100.",
+        "One canonical StudioCounter owns the shared bounded numeric value and increment/decrement behavior.",
+        "Split Left places the vertically divided up/down rail on the left; Split Right mirrors it on the right; Double Split uses horizontal left/right action cells.",
+        "All three layouts are represented at Supreme, Standard, Compact, Mini, and Micro sizes with hold-repeat behavior.",
       ]}
-      provenance={<Provenance primitive="StudioCounter" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="60px / 44px / 28px / 20px / 12px · fixed geometry · 0–100 specimen range." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      provenance={<Provenance primitive="StudioCounter (layout: left | right | double)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioCounter">
-        <div className="vt-confirmed-counter-size-rows">
-          <div className="vt-confirmed-counter-size-row"><small>60px SUPREME</small><div className="vt-confirmed-counter-pair"><StudioCounter value={supremePrimary} onValueChange={setSupremePrimary} size="supreme" min={0} max={100} ariaLabel="Supreme counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>44px STANDARD</small><div className="vt-confirmed-counter-pair"><StudioCounter value={standardPrimary} onValueChange={setStandardPrimary} size="standard" min={0} max={100} ariaLabel="Standard counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-counter-pair"><StudioCounter value={compactPrimary} onValueChange={setCompactPrimary} size="compact" min={0} max={100} ariaLabel="Compact counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-counter-pair"><StudioCounter value={miniPrimary} onValueChange={setMiniPrimary} size="mini" min={0} max={100} ariaLabel="Mini counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-counter-pair"><StudioCounter value={microPrimary} onValueChange={setMicroPrimary} size="micro" min={0} max={100} ariaLabel="Micro counter" /></div></div>
+      {(["left", "right", "double"] as const).map(layout => (
+        <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioCounter" data-vt-counter-layout={layout} key={layout}>
+          <strong>STUDIO COUNTERS · {layout === "left" ? "SPLIT LEFT" : layout === "right" ? "SPLIT RIGHT" : "DOUBLE SPLIT"}</strong>
+          <div className="vt-confirmed-counter-size-rows">
+            {sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{labels[index]}</small><div className="vt-confirmed-counter-pair"><StudioCounter layout={layout} value={values[layout][index]} onValueChange={next => update(layout, index, next)} size={size} min={0} max={100} ariaLabel={size + " " + layout + " counter"} /></div></div>)}
+          </div>
         </div>
-      </div>
+      ))}
     </Family>
   )
 }
-
 
 const ConfirmedStudioSliderFamily: React.FC = () => {
   const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const;
