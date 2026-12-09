@@ -46,6 +46,8 @@ Recovery state lives at the repository root:
 
 Recovery-specific operating material lives in recovery/Index.md.
 
+Task Index recovery/provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
+
 ## Navigation rule
 
 Canonical current knowledge belongs directly under docs/.
@@ -62,9 +64,10 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## Sovereign system program
 
-- [ViewTube Sovereign Master System — Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — **operational front door**: work register, major→micro task view, agent instructions, program work log (`DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`). Start here for day-to-day execution.
-- [Sovereign Master System — Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F to align the master with the single living junction design (Phase A applied).
-- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline, ten foundational systems, 47 confirmed decisions, Constitution principles (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`).
+- [ViewTube Sovereign Master System — Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — **operational front door**: work register, major→micro task view, agent instructions (including ask-for-email), program work log.
+- [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — Task Index process, 8 statuses, AI-efficient manager skill, sovereign module `vt-2940+`, logging email rule.
+- [Sovereign Master System — Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
+- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`).
 
 ## Documentation operations
 
@@ -79,13 +82,12 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## UI implementation guide
 
-- [Studio Controls Authoring Guide](Studio-Controls-Authoring-Guide.md) — canonical authoring rules for src/studio-ui/primitives/StudioControls.tsx and src/styles/studio-control-system.css, including shared defaults, height variants, non-height-system components, layout safety, and truthful confirmed-library specimens.
-- [Studio Controls Global Defaults & Exception Index](ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md) — standard/compact global contracts, verified CSS conflicts, component-family exception inventory, and correction/verification plan.
+- [Studio Controls Authoring Guide](Studio-Controls-Authoring-Guide.md)
+- [Studio Controls Global Defaults & Exception Index](ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md)
 
 ## Current implementation / conversation records
 
-- [Publisher metadata persistence plan](plans/VIEWTUBE_PUBLISHER_METADATA_PROJECT_PACKAGE_PERSISTENCE_PLAN_2026-10-08.md) — current implementation state and remaining verification gates.
-- [Publisher/Manager channel-connected controls plan](plans/VIEWTUBE_PUBLISHER_MANAGER_CHANNEL_CONNECTED_CONTROLS_PLAN_2026-10-09.md) — four-state visibility workflow, channel playlists, location autocomplete, audience/AI semantics, API boundaries, implementation slices, and acceptance criteria.
-- [Publisher metadata and Render conversation record](recovery/Conversation-Publisher-Metadata-Render-2026-10-09.md) — decisions, implementation summary, deployment evidence, known blockers, and next steps.
-
-- [Publisher Render API Startup Blocker](recovery/Publisher-Render-API-Startup-Blocker-2026-10-16.md) — live Publisher dashboard loads, but API routes return HTTP 502; documents the confirmed start-command mismatch, remediation, and remaining certification blockers.
+- [Publisher metadata persistence plan](plans/VIEWTUBE_PUBLISHER_METADATA_PROJECT_PACKAGE_PERSISTENCE_PLAN_2026-10-08.md)
+- [Publisher/Manager channel-connected controls plan](plans/VIEWTUBE_PUBLISHER_MANAGER_CHANNEL_CONNECTED_CONTROLS_PLAN_2026-10-09.md)
+- [Publisher metadata and Render conversation record](recovery/Conversation-Publisher-Metadata-Render-2026-10-09.md)
+- [Publisher Render API Startup Blocker](recovery/Publisher-Render-API-Startup-Blocker-2026-10-16.md)
