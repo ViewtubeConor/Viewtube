@@ -56,7 +56,7 @@ test("layout builder dropdown lists every confirmed component family from one sh
     "StudioDropdown", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown",
     "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioWordToggle", "StudioVerticalWordToggle",
     "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle",
-    "StudioCounter", "StudioSideCounter", "StudioLeftCounter", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter", "StudioDoubleSplitSlider", "StudioLeftWordSlider",
+    "StudioCounter", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter", "StudioSlider",
     "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioSpectrumTag", "StudioTagEditor",
     "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule", "StudioInterModule", "StudioUploadFrame",
     "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid",

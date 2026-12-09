@@ -80,7 +80,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "StudioLeftWordCounter · Four-State Cycle + Five Sizes", family: "counters" },
   { title: "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle", family: "counters" },
   // Steppers & Sliders
-  { title: "StudioSlider · Split Left / Split Right / Double Split · Five Sizes", family: "steppers-sliders" },
+  { title: "Studio Slider · Split Left / Split Right / Double Split · Five Sizes", family: "steppers-sliders" },
   // Dropdowns
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
   { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },

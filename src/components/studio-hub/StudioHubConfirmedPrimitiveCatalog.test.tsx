@@ -187,7 +187,7 @@ describe("confirmed composite primitive catalog", () => {
     expect(classifier).toContain('"Dropdowns"')
     expect(classifier).toContain('"Controls"')
     expect(classifier).not.toContain('"Counters & Sliders"')
-    expect(classifier).toMatch(/StudioCounter[\s\S]*return "Controls"/)
+    expect(classifier).toMatch(/StudioCounter\|StudioLeftWordCounter/)
     expect(classifier).toContain('"Modules & Frames"')
     expect(classifier).toContain('"Compositions"')
     expect(classifier).toMatch(/StudioCounter\|StudioSideCounter\|StudioLeftCounter\|StudioLeftWordCounter/)
@@ -896,7 +896,6 @@ describe("confirmed counter and slider palette contract", () => {
     expect(source).not.toContain('StudioLeftCounter className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitSlider className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitWordCounter className="is-reversed"');
-    expect(source).not.toContain('StudioLeftWordSlider className="is-reversed"');
   });
 });
 

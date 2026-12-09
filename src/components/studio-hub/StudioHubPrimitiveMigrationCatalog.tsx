@@ -106,7 +106,7 @@ import { VaultAssetModule, type VaultAssetModuleKind, type VaultAssetModuleVaria
 import { TagRankTag } from "../metadata/TagRankTag"
 import { EducationTimestampNotes } from "../metadata/EducationTimestampNotes"
 import { SubToolboxNestedSquareChoice, SubToolboxTagActionRow } from "../subtoolbox/SubToolboxCompoundPrimitives"
-import { StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioDropdown, StudioSplitLeftDropdown, StudioSquareIconButton, StudioLegendMultiDropdown, StudioUploadFrame, StudioSideCounter, StudioCounter, StudioLeftCounter, StudioLeftWordCounter, StudioDoubleSplitSlider, StudioLeftWordSlider, StudioTextInput, StudioInput, StudioNumberInput, StudioTextArea } from "../../studio-ui/primitives/StudioControls"
+import { StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioDropdown, StudioSplitLeftDropdown, StudioSquareIconButton, StudioLegendMultiDropdown, StudioUploadFrame, StudioCounter, StudioLeftWordCounter, StudioSlider, StudioTextInput, StudioInput, StudioNumberInput, StudioTextArea } from "../../studio-ui/primitives/StudioControls"
 import "./studio-hub-primitive-migration-catalog.css"
 
 type StudioHubComponentLevel = ToolboxControlLevel
@@ -491,9 +491,9 @@ const PrimitiveMigrationControl: React.FC<{
   if (name === "Studio Counter Family") {
     return (
       <div className="vt-catalog-counter-family" role="group" aria-label="Counter primitive family">
-        <div className="vt-catalog-family-variant"><span>SIDE COUNTER</span><StudioSideCounter size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Side counter" /></div>
+        <div className="vt-catalog-family-variant"><span>SIDE COUNTER</span><StudioCounter layout="right" size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Split-right counter" /></div>
         <div className="vt-catalog-family-variant"><span>DOUBLE-SIDE</span><StudioCounter size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Double-side counter" /></div>
-        <div className="vt-catalog-family-variant"><span>LEFT COUNTER</span><StudioLeftCounter size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Left counter" /></div>
+        <div className="vt-catalog-family-variant"><span>LEFT COUNTER</span><StudioCounter layout="left" size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Split-left counter" /></div>
         <div className="vt-catalog-family-variant"><span>WORD COUNTER</span><StudioLeftWordCounter size="standard" value={wordCounterValue} onValueChange={setWordCounterValue} ariaLabel="Word counter" /></div>
         <details className="vt-catalog-variants"><summary>VARIANTS</summary><p>Side, double-side, left-rail, and word-option counters share the standard counter family. Numeric counter rails use secondary fill; the word counter defaults to primary fill with black text. Background alternatives belong here rather than as duplicate representatives.</p></details>
       </div>
@@ -504,8 +504,8 @@ const PrimitiveMigrationControl: React.FC<{
       <div className="vt-catalog-slider-family" role="group" aria-label="Slider primitive family">
         <div className="vt-catalog-family-variant"><span>VALUE SLIDER</span><SubToolboxSlider level={level} value={sliderValue} onValueChange={setSliderValue} railIcon={<span>S</span>} onReset={() => setSliderValue(62)} /></div>
         <div className="vt-catalog-family-variant"><span>RANGE SLIDER</span><SubToolboxRangeSlider level={level} low={rangeLow} high={rangeHigh} onLowChange={setRangeLow} onHighChange={setRangeHigh} railIcon={<SlidersHorizontal />} onReset={() => { setRangeLow(22); setRangeHigh(76) }} /></div>
-        <div className="vt-catalog-family-variant"><span>DOUBLE-SPLIT</span><StudioDoubleSplitSlider size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Double split slider" /></div>
-        <div className="vt-catalog-family-variant"><span>WORD VALUE</span><StudioLeftWordSlider size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Word slider" /></div>
+        <div className="vt-catalog-family-variant"><span>DOUBLE-SPLIT</span><StudioSlider layout="double" size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Double split slider" /></div>
+        <div className="vt-catalog-family-variant"><span>WORD VALUE</span><StudioSlider layout="left" size="standard" value={sliderValue} onValueChange={setSliderValue} ariaLabel="Split-left slider" /></div>
         <details className="vt-catalog-variants"><summary>VARIANTS</summary><p>Single-value, range, double-split, and word-value sliders live in one family. Active center fill is primary; split sections and rails are secondary.</p></details>
       </div>
     )
@@ -526,7 +526,7 @@ const PrimitiveMigrationControl: React.FC<{
     return <StudioTextArea sizeVariant={level === "l2" ? "compact" : "standard"} defaultValue="DESCRIPTION" aria-label="Textarea primitive" />
   }
   if (name === "Stepper") {
-    return <StudioSideCounter size={level === "l2" ? "compact" : "standard"} value={stepperValue} onValueChange={setStepperValue} ariaLabel="Demo value" />
+    return <StudioCounter layout="right" size={level === "l2" ? "compact" : "standard"} value={stepperValue} onValueChange={setStepperValue} ariaLabel="Demo value" />
   }
   if (name === "Studio Left Word Counter") {
     return (

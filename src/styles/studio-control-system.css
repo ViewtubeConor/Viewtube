@@ -3229,7 +3229,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
 }
 
 
-/* New independent StudioCounter / StudioSideCounter primitives.
+/* Canonical StudioCounter: one primitive with left, right, and double layouts.
    Geometry comes from the global 60/44/28/12 size lattice; no legacy stepper rules. */
 .vt-studio-counter,
 .vt-studio-side-counter,
@@ -3531,7 +3531,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-studio-number-active-stroke, #000);
 }
 
-/* StudioDoubleSplitSlider — double-split rails contrast with the center fill.
+/* StudioSlider — shared left, right, and double layouts; double rails contrast with the center fill.
    The rectangular v2 handle stays compact, white, and black-outlined. */
 .vt-studio-double-split-slider {
   --vt-studio-number-background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
@@ -5727,7 +5727,7 @@ button[data-vt-studio-button="true"].vt-studio-double-split-button:is([data-sele
  * ============================================================================= */
 
 /* Split text inputs are owned by studio-split-text-input.css.
-   The only remaining fieldSlot consumer is StudioDoubleSplitSlider; its geometry
+   The canonical fieldSlot consumer is StudioSlider; its geometry
    is scoped to that primitive in studio-control-split.css. */
 
 /* Standalone text input (non-split): same primary inset ring on all edges */

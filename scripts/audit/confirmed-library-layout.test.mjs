@@ -547,8 +547,8 @@ test("confirmed primitive grid is visible first and covers core and advanced Stu
     "StudioTextInput",
     "StudioTextArea",
     "StudioCounter",
-    "StudioSideCounter",
-    "StudioDoubleSplitSlider",
+    "StudioCounter",
+    "StudioSlider",
     "StudioArrowToggle",
   ]) assert.ok(grid.includes(`data-vt-library-component="${primitive}"`), `top grid is missing ${primitive}`);
   for (const primitive of [
@@ -597,11 +597,11 @@ test("split-left, split-right, double-split, and two-line buttons share one fami
 test("counter and slider primitive modules preserve the global full-row auto-width contract", () => {
   const moduleTitles = [
     "StudioCounter",
-    "StudioSideCounter",
-    "StudioDoubleSplitSlider",
+    "StudioCounter",
+    "StudioSlider",
     "StudioLeftWordCounter",
     "StudioDoubleSplitWordCounter",
-    "StudioLeftWordSlider",
+    
   ];
   for (const title of moduleTitles) {
     assert.ok(catalog.includes(`title="${title}`), `${title} module remains in the confirmed library`);
@@ -627,11 +627,11 @@ test("counter and slider primitive modules preserve the global full-row auto-wid
 test("six confirmed counter and slider families stretch through every catalog wrapper", () => {
   const familyNames = [
     "StudioCounter",
-    "StudioSideCounter",
-    "StudioDoubleSplitSlider",
+    "StudioCounter",
+    "StudioSlider",
     "StudioLeftWordCounter",
     "StudioDoubleSplitWordCounter",
-    "StudioLeftWordSlider",
+    
   ];
   for (const name of familyNames) {
     assert.ok(styles.includes(`[data-vt-primitive-title^="${name}"]`), `${name} family is included in the full-row contract`);
