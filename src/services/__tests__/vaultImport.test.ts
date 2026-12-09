@@ -12,9 +12,9 @@ describe("Vault import preparation", () => {
   expect(inferVaultAssetKind(new File(["x"], "clip.mp4", { type: "video/mp4" }))).toBe("video")
   expect(inferVaultAssetKind(new File(["x"], "mix.wav", { type: "audio/wav" }))).toBe("audio")
   expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "text/markdown" }))).toBe("document")
-  expect(inferVaultAssetKind(new File(["x"], "archive.zip", { type: "" }))).toBe("other")
-  expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "" }))).toBe("other")
-  expect(inferVaultAssetKind(new File(["x"], "typeface.ttf", { type: "" }))).toBe("other")
+  expect(inferVaultAssetKind(new File(["x"], "archive.zip", { type: "" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "typeface.ttf", { type: "" }))).toBe("font")
  })
 
  it("prepares a staged import without creating a canonical Vault identity", () => {
