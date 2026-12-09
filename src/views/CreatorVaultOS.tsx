@@ -1903,10 +1903,21 @@ const CreatorVaultOS: React.FC = () => {
 
  const addPendingTag = (id: string, rawTag: string) => {
   const tag = rawTag.trim()
-  if (!tag || itemHasTag(tag)) return
+  if (!tag) return
   const item = pending.find((candidate) => candidate.id === id)
-  if (!item) return
+  if (!item || item.tags.some((value) => normalizeVaultTag(value) === normalizeVaultTag(tag))) return
   patchPending(id, { tags: [...item.tags, tag] })
+ }
+
+ const applyPendingTagsAndGroups = (ids: string[] | null) => {
+  if (!bulkTagDraft.trim() && !bulkGroupIds.length) return
+  setPending((current) => addGroupsToPending(
+   addTagsToPending(current, ids, bulkTagDraft.trim() ? [bulkTagDraft.trim()] : []),
+   ids,
+   bulkGroupIds,
+  ))
+  if (ids) setPendingSelectedIds([])
+  setBulkTagDraft("")
  }
 
  const rejectPending = (id: string) => {
