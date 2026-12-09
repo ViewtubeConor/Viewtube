@@ -1,71 +1,101 @@
 # Task Index ↔ Task Authority Bind
 
-**Document ID:** `DOC-GOV-TASK-INDEX-AUTHORITY-BIND`  
-**Status:** `ACTIVE / INTERIM`  
-**Path:** `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`  
-**Related:** `TASK_AUTHORITY.md` · `TASK_INDEX_OPERATING_GUIDE.md` · Sovereign Master  
-**Tasks:** vt-2944, vt-2945  
-**Log email (program):** `Viewtubeconor@proton.me`
+**Production Date:** 2026-09-26  
+**Last Edited:** 2026-12-08  
+**Class:** SPECIFICATION  
+**Status:** ACTIVE / INTERIM — READ, RECONCILE, PROPOSE UNTIL WRITER CERTIFIED  
+**Concern:** Task Index display-state mapping and canonical Task Authority mutation boundary  
+**Owner:** Task Authority  
+**Registry ID:** DOC-GOV-TASK-INDEX-AUTHORITY-BIND  
+**Last Audited Main SHA:** NOT AUDITED — this update is branch-only  
+**Related Authorities:** `docs/governance/TASK_AUTHORITY.md`; `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`; `docs/governance/CONVERSATION_OS.md`; `docs/governance/VERIFICATION.md`
 
 ## 1. Roles
 
 | Layer | Role |
 |---|---|
-| **Task Authority** | Sole governed interface for canonical identity and lifecycle *policy*; mutation protocol; DONE gates |
-| **Task Index HTML** | Foundational human UI + AI continuity cache; `vt-*` IDs; 8 visual statuses; badges/notes/debug |
-| **Crown** | Read-only with respect to canonical task status |
-| **Sovereign Master** | Program log + major→micro mirror (not a second ledger) |
+| **Task Authority** | Sole governed interface for canonical task identity and lifecycle mutation; validates proposals, owners, transitions, acceptance, evidence and history |
+| **Task Index HTML** | Human-facing roadmap/UI projection and continuity cache; `vt-*` IDs; eight display states; notes/badges/debug presentation |
+| **Crown** | Mission/work-order coordination; read-only with respect to canonical task status |
+| **Sovereign Master** | Program front door, journal and major→micro mirror; read-only projection of task status |
+| **Conversation Handoffs** | Resumability and work provenance; not a task ledger |
 
 ## 2. Identity
 
-- Permanent IDs: `vt-<number>` (Task Index namespace; Task Authority VT namespace).
-- Sovereign program tasks: `vt-2940` … (allocated in merged Index).
-- Aliases: planning labels (`TASK-01`, `MS-003`) may appear in notes; they do **not** replace `vt-*`.
-- Never reuse a referenced ID. Prefer SUPERSEDED / DUPLICATE over delete.
+- Permanent IDs use `vt-<number>`; once referenced, an ID is never reused.
+- Imported historical IDs and program labels remain aliases/provenance; they do not replace canonical VT identity.
+- Sovereign module export currently contains `vt-2940` through `vt-2974`.
+- Do not allocate, renumber, merge or supersede canonical task identities outside Task Authority.
+- Search Task Index donors, Product Architecture capabilities, Domain Authority, active Mission/PR and current code before proposing a candidate.
 
 ## 3. Status mapping (UI ↔ Authority)
 
-Task Index uses **8 UI states**. Task Authority uses **lifecycle** + **health flags** (not the same axis).
+Task Index uses eight human-facing display states. Task Authority owns lifecycle plus separate health flags and priority; these are different axes.
 
-| Task Index UI (approx) | Task Authority lifecycle | Health flags |
+| Task Index UI display | Task Authority lifecycle | Health / priority |
 |---|---|---|
 | Not Started (0) | IDEA / CANDIDATE / ACCEPTED / PLANNED / READY | — |
 | Started (1) | IN_PROGRESS | — |
 | Nearly Finished (2) | VERIFYING | — |
-| Finished (3) | DONE | — (only with evidence) |
-| Urgent (4) | (keep lifecycle) | treat as priority P0 + optional AT_RISK; not a lifecycle state |
-| Needs Clarification (5) | (keep lifecycle) | NEEDS_CLARIFICATION |
+| Finished (3) | DONE only after acceptance and evidence | — |
+| Urgent (4) | Keep lifecycle | Priority P0; optional AT_RISK |
+| Needs Clarification (5) | Keep lifecycle | NEEDS_CLARIFICATION |
 | Deferred (6) | DEFERRED | — |
-| Needs Debugging (7) | IN_PROGRESS or VERIFYING | NEEDS_DEBUGGING |
+| Needs Debugging (7) | Keep IN_PROGRESS or VERIFYING | NEEDS_DEBUGGING |
 
-**Rules:**
-- UI “Finished” must not be claimed as Authority DONE without acceptance criteria + evidence.
-- BLOCKED / NEEDS_DEBUGGING / NEEDS_CLARIFICATION are **health flags**, not lifecycle replacements.
-- Quick Win remains a tag/boolean, not a lifecycle state.
+Rules:
+- UI labels are projections, not canonical lifecycle values.
+- BLOCKED / NEEDS_DEBUGGING / NEEDS_CLARIFICATION are health flags, not lifecycle replacements.
+- Quick Win is a tag/boolean, not a lifecycle state.
+- Donor `initialStatus` values and prior UI badges do not establish current canonical status.
+- Task Authority's DONE criteria and evidence assessments govern completion.
 
-## 4. Interim dual-write policy
+## 4. Interim storage and mutation policy — no dual writer
 
-Until VNext structured storage is certified:
+Until Task Index VNext structured storage and a Task Authority-backed writer are fully established and certified:
 
-1. Agents update **Task Index HTML** status/notes for day-to-day work.  
-2. Consequential DONE / REJECTED / SUPERSEDED claims must satisfy Task Authority acceptance + evidence rules.  
-3. Program-level progress is mirrored in Sovereign Master §3 (read-only).  
-4. Do not create a third ledger (spreadsheet, ad-hoc markdown task DB, etc.).  
-5. Resolve the actual Task Index path before mutation; never guess status from chat memory alone.
+1. Treat recovered/legacy Task Index HTML files as donor/import sources and read-only projections.
+2. Agents, conversations, Crown, CI and reviewers may inspect, reconcile and propose task changes; they must not directly cycle HTML status, create canonical IDs, or edit canonical task state through a legacy HTML copy.
+3. Resolve the exact current canonical Task Index artifact, source repository/branch, live saved state and writer before any mutation.
+4. Submit identity/lifecycle changes through Task Authority with proposal ID, task ID or candidate, requested fields, rationale, acceptance criteria, evidence refs, source mission/conversation and creator-review requirement.
+5. Task Authority validates identity, owner, lifecycle transition, acceptance/evidence, consequential decision boundary and history append.
+6. The Task Index is updated/generated as a projection only through the certified writer/export path after the canonical mutation is accepted.
+7. Program-level progress in the Sovereign Master remains a read-only mirror; do not create a third ledger.
+8. Never infer current status from conversation memory, donor defaults, branch-only code or unverified screenshots.
 
-## 5. Mutation protocol (summary)
+This supersedes the earlier interim dual-write instruction that allowed agents to update legacy Task Index HTML status directly. The earlier rule conflicts with the current Task Authority constitution and is no longer active.
 
-Proposals should include: proposalId, taskId, requested changes, reason, evidence refs, source conversation, confidence, whether creator review is required.
+## 5. Mutation proposal protocol
 
-Task Authority validates identity, lifecycle transition, acceptance/evidence, and history append.
+Proposals should include:
+- `proposalId`;
+- `taskId` or candidate identity;
+- requested field changes;
+- reason and observable acceptance criteria;
+- evidence/receipt refs and evidence assessment;
+- source conversation / mission / PR;
+- confidence;
+- whether creator review is required.
 
-## 6. Acceptance / DONE (unchanged from Task Authority)
+Task Authority validates the proposal and appends canonical history when accepted. A conversation handoff or PR is not itself a task mutation.
 
-DONE requires: acceptance criteria satisfied; required verification gates; supporting evidence; no mandatory unresolved blocker; intact identity/owner relationships. Code existence or merge alone is insufficient.
+## 6. Acceptance / DONE
+
+DONE requires:
+- acceptance criteria satisfied;
+- required task-specific verification gates passed;
+- supporting evidence;
+- no mandatory unresolved blocker;
+- intact canonical owner and identity relationships.
+
+Code existence, a passing build, a merged PR, or discussion alone is insufficient.
 
 ## 7. Next bind steps
 
-1. Keep merged Index HTML as working UI (`artifacts/task-index/` → land under `docs/recovery/task-index/` when size allows).  
-2. For each sovereign `vt-2940+` task, ensure acceptance criteria in notes when moving past Started.  
-3. Do not implement a second mutation API until inventory of existing runtimes is complete (SEARCH first).  
-4. Crown remains read-only on status.  
+1. Recover the exact `ViewTube-Task-Index5.html` source cited as 1,598 tasks and compare it with the recovered 1,542-row VT15 donor.
+2. Recover the latest saved HTML export or current browser state; the recovered Library donor has `savedAt:null`.
+3. Resolve the intended canonical repository and writer with the creator; do not write to another repository without authorization.
+4. Reconcile the 35 sovereign module records and their provenance against the selected canonical corpus.
+5. Certify a single Task Authority-backed writer and projection/export path before any task mutation.
+6. Keep Crown read-only on canonical status.
+

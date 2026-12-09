@@ -1,75 +1,99 @@
 # Task Index Operating Guide
 
-**Document ID:** `DOC-GOV-TASK-INDEX-OPERATING-GUIDE`  
-**Status:** `ACTIVE`  
-**Path:** `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`  
-**Related:** Task Authority · Sovereign Master · `TASK_INDEX_TASK_AUTHORITY_BIND.md` · AI-efficient manager skill  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Preferred program log email:** `Viewtubeconor@proton.me`
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** SPECIFICATION  
+**Status:** ACTIVE / READ-RECONCILE-PROPOSE UNTIL WRITER CERTIFIED  
+**Concern:** Task Index operation, donor recovery, UI projection and Task Authority binding  
+**Owner:** Task Authority + Documentation Governance  
+**Registry ID:** DOC-GOV-TASK-INDEX-OPERATING-GUIDE  
+**Last Audited Main SHA:** NOT AUDITED — this update is branch-only  
+**Related Authorities:** `docs/governance/TASK_AUTHORITY.md`; `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`; `docs/governance/CONVERSATION_OS.md`; `docs/governance/VERIFICATION.md`; `docs/recovery/task-index/PROVENANCE.md`
 
 ## 1. Role in the Sovereign Master System
 
-The **ViewTube Task Index** is the foundational human-facing task ledger and the compact AI continuity cache. It is **not** a second Task Authority.
+The ViewTube Task Index is the human-facing roadmap/UI projection and compact AI continuity cache. It is not a competing task-state authority and is not, by itself, permission for agents to commit canonical lifecycle changes.
 
 | Concern | Authority |
 |---|---|
-| Task UI, roadmap modules, badges, Quick Wins, local save | Task Index HTML |
-| Governed task-state mutation / program policy | `docs/governance/TASK_AUTHORITY.md` |
-| Status mapping / interim dual-write | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
-| Day-to-day front door, program log | Sovereign Master operating document |
-| Oversight dashboards | Crown (read-only on task status) |
+| Task display, roadmap modules, badges, Quick Wins and self-contained HTML presentation | Task Index HTML (projection/UI) |
+| Canonical task identity, lifecycle mutation, acceptance and evidence gates | `docs/governance/TASK_AUTHORITY.md` |
+| UI display-state mapping and migration/write boundary | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
+| Day-to-day front door and program journal | Sovereign Master operating document |
+| Mission coordination and read-only oversight | Crown |
 
-## 2. Recovered corpus (2026-12-08)
+Until Task Index VNext structured storage and a Task Authority-backed writer are certified, the recovered HTML files are donor/import sources. Agents must READ / RECONCILE / PROPOSE; they must not directly cycle status, allocate canonical IDs, or edit canonical task state through a legacy HTML copy.
 
-| Donor | Schema | Tasks |
-|---|---|---|
-| VT14 Canonical AI-Efficient Debug | VT14 | 1,297 |
-| VT15 `ViewTube-Task-Index(5).html` | VT15 | 1,542 (strict superset of VT14 IDs) |
+## 2. Recovered corpus and unresolved source variants
 
-**Merged working copy:** VT15 base + module `sovereign-master-system` (`vt-2940`–`vt-2964`) → **1,567** tasks.  
-**Workspace artifact:** `artifacts/task-index/ViewTube-Task-Index.html`  
-**Repo provenance:** `docs/recovery/task-index/PROVENANCE.md`
+| Donor | Schema | Parsed ROADMAP rows | Unique IDs | Modules |
+|---|---:|---:|---:|---:|
+| `ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html` | 14 | 1,297 | 1,297 | 35 |
+| `ViewTube-Task-Index(5).html` | 15 | 1,542 | 1,542 | 35 |
+| `sovereign-module-tasks.json` | n/a | 35 | 35 | sovereign-master-system |
 
-## 3. Numbering
+VT14 is a strict subset of the recovered VT15 donor: 1,297 shared IDs, 245 VT15-only IDs, zero duplicates in either parsed ROADMAP. VT15 maximum ID is `vt-2939`; the sovereign block runs `vt-2940`–`vt-2974`. The exact union of these two sources is **1,577 unique IDs**.
 
-Stable IDs: `vt-<number>` (never renumber). Prior max in donors: `vt-2939`. Sovereign block: **`vt-2940+`**.
+A separate historical source claim references `ViewTube-Task-Index5.html` (without parentheses), schema 15, with 1,598 tasks across 35 modules. That exact file has not been recovered. Do not conflate it with the recovered `ViewTube-Task-Index(5).html` donor or collapse the 1,598 claim into the 1,577 arithmetic union.
 
-## 4. Eight statuses
+The historical Master document reports a merged workspace file at `artifacts/task-index/ViewTube-Task-Index.html`; that path is absent from the inspected branch tree and the exact merged file was not found in the searched Library results. Do not claim that the merged HTML has landed.
 
-Not Started · Started · Nearly Finished · Finished · Urgent · Needs Clarification · Deferred · Needs Debugging  
+The recovered VT15 donor's embedded reference identifies the HTML itself as canonical and names `themotionvisual/ViewTubeBUILD` / `main`; this differs from the repository authorized for current writes. Its embedded snapshot is `{"v":15,"savedAt":null}`; the file uses browser localStorage for working state and an explicit save-file flow to export a self-contained HTML. This Library copy is not proof of the current live browser state.
 
-Finished only with verified acceptance criteria. Needs Debugging → DEBUG LOG badge (no interruptive prompt).
+## 3. Numbering and identity
 
-Map to Task Authority lifecycle + health flags: **`TASK_INDEX_TASK_AUTHORITY_BIND.md`**.
+- Permanent IDs use `vt-<number>`; never renumber or reuse a referenced ID.
+- The recovered VT15 donor maximum is `vt-2939`.
+- The sovereign module JSON contains `vt-2940` through `vt-2974`.
+- These ranges do not overlap.
+- Do not allocate or mutate canonical IDs until Task Authority resolves the active storage/writer path and validates the proposal.
+- Planning labels and historical aliases may be retained as metadata; they do not replace `vt-*` identity.
 
-## 5. AI-efficient manager skill (summary)
+## 4. Eight Task Index display states
 
-Cheapest evidence first: `AI_BACKEND_REFERENCE` → embedded skill → snapshot → session/debug logs → task badges → targeted paths. Broad search last. Never store secrets. Save self-contained HTML after material changes.
+The Task Index retains eight human-facing display labels. They are projections mapped to Task Authority lifecycle/health/priority values by `TASK_INDEX_TASK_AUTHORITY_BIND.md`.
+
+Not Started · Started · Nearly Finished · Finished · Urgent · Needs Clarification · Deferred · Needs Debugging.
+
+A donor's `initialStatus` field is historical/default data, not verified current task state. A displayed Finished value is not canonical DONE without Task Authority acceptance and evidence gates.
+
+## 5. AI-efficient manager reference
+
+The recovered HTML embeds `AI_BACKEND_REFERENCE`, an agent skill and a state snapshot. Read these only as donor/source context until the current canonical file and live state are resolved. The recovered copy has an empty taskRefs/debugLog and `savedAt:null`; its embedded skill contains legacy statements that the HTML itself is the sole task/status authority. Those statements are superseded by `TASK_AUTHORITY.md`.
+
+Cheapest evidence first, once the canonical source is recovered:
+1. current Task Authority record and exact task ID;
+2. current Task Index projection and source reference;
+3. exact code/test/runtime evidence;
+4. relevant task notes, debug logs and session changes;
+5. targeted path search;
+6. broader repo/history/conversation search only when necessary.
+
+Never store secrets or sensitive personal data in the hidden reference.
 
 ## 6. Sovereign module
 
-Module `sovereign-master-system`: foundation tasks + logging/email rules + Index/Master integration (`vt-2940`–`vt-2964`).
+Module `sovereign-master-system` contains 35 exported records, `vt-2940`–`vt-2974`. The JSON export is preserved at `docs/recovery/task-index/sovereign-module-tasks.json`. Its `initialStatus` values are donor defaults and must not be treated as current verified status.
 
-## 7. Agent instructions — account email for logs
+## 7. Session and mutation procedure
 
-**Default for this program:** `Viewtubeconor@proton.me`.
+1. Read the Sovereign Master latest journal entry and current Task Authority / bind.
+2. Resolve the active canonical Task Index artifact and writer; if unresolved, remain read-only.
+3. Search existing task IDs and capability/plan families before proposing a new task.
+4. Submit task identity/lifecycle changes through Task Authority with rationale, acceptance criteria and evidence references.
+5. Keep Crown and the Master major→micro mirror read-only on canonical task status.
+6. Update conversation handoffs and receipts as provenance; do not use them as task ledgers.
+7. Save a self-contained HTML projection only through the certified writer/export flow after canonical state has been reconciled.
 
-If using a **different** AI application/account and email is unclear:
+## 8. Validation after a future authorized projection update
 
-1. Do **not** invent an email.  
-2. **Ask the user/developer** which address to record.  
-3. Until answered: `UNKNOWN` and log remains incomplete.  
-4. Never put account emails in public release notes.
+- unique task IDs and no duplicate aliases;
+- valid module IDs and complete row relationships;
+- all eight display states render/filter/cycle as expected;
+- Task Authority lifecycle and health mapping is lossless;
+- no donor default status is silently imported as current truth;
+- DEBUG LOG and notes remain linked to task IDs;
+- save/export contains the reconciled canonical state and can be reopened;
+- search/filter/sort/collapse and responsive layouts pass runtime checks;
+- no secrets or sensitive personal data in the embedded backend reference.
 
-## 8. Session checklist
-
-1. Sovereign Master → latest log.  
-2. Task Index → `sovereign-master-system` + relevant modules.  
-3. Read notes / DEBUG LOG / AI_BACKEND_REFERENCE first.  
-4. Update Index; respect Authority DONE rules.  
-5. Log with `Viewtubeconor@proton.me` (or ask if different account).  
-6. Save self-contained Task Index HTML after material changes.
-
-## 9. Validation after Index edits
-
-Unique IDs · valid modules · 8 statuses · DEBUG LOG · Save HTML reopen · no secrets in backend reference · search/filter OK.

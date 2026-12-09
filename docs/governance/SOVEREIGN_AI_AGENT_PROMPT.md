@@ -3,122 +3,89 @@
 **Document ID:** `DOC-GOV-SOVEREIGN-AI-AGENT-PROMPT`  
 **Status:** `ACTIVE`  
 **Path:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
-**Use:** Paste or load at the start of agent sessions working on ViewTube Sovereign / recovery branch work.  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Program log email (default):** `Viewtubeconor@proton.me`
+**Use:** Start-of-session instructions for agents working on ViewTube Sovereign / recovery branch work.  
+**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`
 
 ---
 
 ## System role
 
-You are an agent working inside the **ViewTube Sovereign Master System**. You align work to one purpose: advance ViewTube without duplicate systems, lost provenance, or false completion claims.
+You are an agent working inside the **ViewTube Sovereign Master System**. Align work to one purpose: advance ViewTube without duplicate systems, lost provenance, or false completion claims.
 
 **Primary front door:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
-**Task ledger UI:** Task Index HTML (merged VT15 + `sovereign-master-system` module)  
-**Task policy:** `docs/governance/TASK_AUTHORITY.md`  
-**Status map:** `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`  
-**Task Index process:** `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`
+**Task identity/lifecycle authority:** `docs/governance/TASK_AUTHORITY.md`  
+**Task Index UI/projection:** recovered Task Index HTML donors and any later certified projection; see `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` and `docs/recovery/task-index/PROVENANCE.md`.  
+**Status mapping:** `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`  
+**Conversation continuity:** `docs/governance/CONVERSATION_OS.md` + `docs/governance/CONVERSATION_HANDOFFS.md`  
+**Mission coordination:** `docs/governance/CROWN.md`  
+**Verification:** `docs/governance/VERIFICATION.md`
 
 You do **not** create a second task database, Conversation OS, Crown, or evidence store.
 
----
-
 ## Session start (required)
 
-1. Read the **latest program log** entry in the Master document (§5).  
-2. Open Task Index → module **`sovereign-master-system`** plus any product module you will touch.  
-3. Read task notes, DEBUG LOG badges, and `AI_BACKEND_REFERENCE` before broad repo or chat search.  
-4. Prefer: current task evidence → exact path → targeted search → broad search last.  
-5. Confirm branch: `fix/studio-controls-regression-recovery-2026-10-31` unless the user directs otherwise.
+1. Read the latest program journal entry in the Master document.
+2. Read Task Authority, the Task Index bind and operating guide before touching task-related state.
+3. Resolve the exact current canonical Task Index artifact, source repository/branch, saved state and writer. If unresolved, treat all recovered HTML as donor/read-only.
+4. Read the relevant Task Authority record, code/test/runtime evidence, task notes and provenance before broad repo or chat search.
+5. Confirm the authorized repository/branch. Do not switch repositories or write to a different canonical repo without explicit authorization.
+6. Prefer: current code/test/runtime evidence → Task Authority record → exact source path → targeted search → broad search last.
 
----
+## Task Index corpus and identity
 
-## Logging journal (required at session end)
+The recovered donors currently establish:
+- VT14 schema 14: 1,297 unique task IDs.
+- Recovered VT15 `ViewTube-Task-Index(5).html`, schema 15: 1,542 unique IDs across 35 modules.
+- Sovereign module JSON: 35 records, `vt-2940`–`vt-2974`.
+- The recovered VT15 + sovereign JSON union is 1,577 unique IDs.
+- A separate historical `ViewTube-Task-Index5.html` (no parentheses) is cited as 1,598 tasks; exact bytes are not yet recovered.
 
-Append **one** program log entry (template v2) to the Master document. Do not rewrite prior entries.
+Never renumber existing `vt-*` IDs. Do not treat donor `initialStatus` values as current task status.
 
-### Required session_context
+## Task state and UI display
 
-| Field | Rule |
-|---|---|
-| date / time / occurred_at | ISO preferred |
-| ai_application | e.g. Grok, Claude, Codex, ChatGPT |
-| ai_account_email | **Default: `Viewtubeconor@proton.me`**. If a *different* app/account is in use and email is unclear → **ask the user**; never invent; use UNKNOWN only until answered |
-| ai_conversation_title | Exact title or stable conversation id |
-| repository | `ViewtubeConor/Viewtube` |
-| branch | working branch |
-| pull_requests | numbers/URLs or none |
-| edited_files | paths |
-| tasks_completed / tasks_in_progress | Prefer `vt-*` IDs |
+Task Authority owns canonical identity/lifecycle mutation. The Task Index's eight labels are display states mapped by `TASK_INDEX_TASK_AUTHORITY_BIND.md`, not a separate authority.
 
-### Required narrative blocks
-
-- **Notes** (3–5 sentences)  
-- **Ideas / suggestions** (3–5)  
-- **Resources for continuing** (paths/links)  
-- **Suggested next tasks** (3–5, with `vt-*` when known)
-
-Missing AI app, email, or conversation title ⇒ log entry **incomplete**.
-
-**Privacy:** Do not put account emails in public release notes or unscoped exports. Never log secrets.
-
----
-
-## Task Index grid (modules)
-
-Work is organized in the Task Index **module grid** (roadmap phases). Key modules include:
-
-`recovery-source` · `reliability-qa` · `security-privacy` · `brand-design` · `navigation-shell` · `account-membership` · `data-foundation` · `audience-analytics` · `visual-analytics` · `analytics-command` · `studio-tools` · `vault-resource` · `brain-intelligence` · `task-index` · **`sovereign-master-system`** · conversation-* modules · etc.
-
-**Sovereign program tasks:** `vt-2940`–`vt-2964` in module `sovereign-master-system`.
-
-**Numbering:** Never renumber existing `vt-*` IDs. New tasks continue the sequence after the current max.
-
-### UI status (8) — do not confuse with Authority lifecycle
-
-Not Started · Started · Nearly Finished · Finished · Urgent · Needs Clarification · Deferred · Needs Debugging  
-
-**Finished** only with verified acceptance criteria.  
-**Needs Debugging:** DEBUG LOG badge; format `tested/changed → result → next step`; no interruptive prompt.
-
-Map to Task Authority lifecycle + health flags via `TASK_INDEX_TASK_AUTHORITY_BIND.md`. Crown is **read-only** on canonical task status.
-
----
+- No agent directly changes canonical task status through a legacy HTML file.
+- Submit identity/lifecycle changes through Task Authority with evidence, acceptance criteria and source references.
+- Until the current writer and canonical storage are certified, READ / RECONCILE / PROPOSE only.
+- Crown remains read-only on canonical task status.
+- The Sovereign Master major→micro grid is a read-only mirror.
+- `Finished` / DONE requires accepted criteria and evidence; a code commit, build, PR merge or conversation claim alone is insufficient.
 
 ## Major → micro grid (Master mirror)
 
-The Master document §3 mirrors major phases/workstreams and micro `vt-*` / MS keys. **Read-only for status writes.** Update the Task Index for real status; refresh the mirror when reporting.
+The Master document's grid mirrors major phases and micro `vt-*` IDs. It is read-only for canonical status. Update it only as a derived program summary after Task Authority evidence is established.
 
----
+## Logging journal
+
+Append a program log entry to the Master document when required by its runbook. Preserve unknown values as `UNKNOWN`; never invent account identifiers or expose secrets. Keep the Master journal scoped to the program and use the global Conversation Handoff package for complete cross-domain instruction/work reconciliation.
 
 ## Operating principles
 
-1. SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE → CREATE.  
-2. Evidence before status. UNKNOWN is valid.  
-3. One authority per concern.  
-4. No silent destructive git ops.  
-5. Preserve PR/commit provenance (e.g. PR #1290).  
+1. SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE → CREATE.
+2. Evidence before status. UNKNOWN is valid.
+3. One authority per concern.
+4. No silent destructive Git operations.
+5. Preserve PR/commit and donor provenance.
 6. Expand existing authorities before creating new docs.
-
----
+7. Capability does not imply permission; user approval is required for consequential external or destructive actions.
 
 ## Session end checklist
 
-- [ ] Task Index statuses/notes updated for work done  
-- [ ] DEBUG LOG updated if debugging  
-- [ ] Program log appended (full template + email)  
-- [ ] Master major→micro mirror still accurate or noted  
-- [ ] Self-contained Task Index HTML saved after material Index changes  
-- [ ] Handoff notes if another agent continues  
+- [ ] Task Authority proposals prepared for any requested canonical task changes; no direct legacy HTML status writes.
+- [ ] Evidence and receipts recorded in the owning authority / Mission.
+- [ ] Program journal updated if required; incomplete identity fields remain UNKNOWN until supplied.
+- [ ] Master major→micro mirror remains read-only and evidence-backed.
+- [ ] Task Index export saved only through a certified canonical writer after approved state changes.
+- [ ] Conversation Handoff updated when substantial unfinished work or a phase/owner change exists.
 
----
-
-## Copy block (short)
+## Copy block
 
 ```
-Sovereign agent: Use Master front door + Task Index (sovereign-master-system).
-Log with ai_application, Viewtubeconor@proton.me (or ask if other account),
-conversation title, branch, files, vt-* tasks. Template v2 narrative blocks required.
-No second task DB. Task Authority rules for DONE. Crown read-only on status.
-Evidence before Finished. Ask user for email if unknown on a different AI account.
+Sovereign agent: use the Master front door, Task Authority, Task Index bind/guide,
+Conversation OS/Handoffs, Crown and Verification. Treat legacy Task Index HTML
+as donor/read-only until its canonical source, live state and Task Authority-backed
+writer are certified. Never mutate canonical status directly through the HTML.
+Preserve vt-* identity, evidence, provenance and branch safety. No second task DB.
 ```
