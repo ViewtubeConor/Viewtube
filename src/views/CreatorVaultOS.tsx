@@ -2194,7 +2194,7 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </section>
 
-      {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
+      {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterKind !== "all" || special !== "active" || explorerProject !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
        <section aria-label="Vault active filters" className="flex flex-wrap gap-1">
         {selectedTags.map((tag) => (
          <button key={tag} type="button" onClick={() => setSelectedTags((current) => current.filter((value) => value !== tag))} aria-label={`Clear tag filter ${tag}`}>
@@ -2423,12 +2423,6 @@ const CreatorVaultOS: React.FC = () => {
          </div>
         </section>
         <div className="mt-2 flex flex-wrap gap-2">
-         <SubToolboxInnerActionButton
-          label={selectedTags.length ? `Clear Tags (${selectedTags.length})` : "All Spectrum Tags"}
-          iconName="tag"
-          tone="cyan"
-          onClick={() => setSelectedTags([])}
-         />
          <SubToolboxInnerActionButton
           label="Clear Metadata Filters"
           iconName="x"
