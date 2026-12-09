@@ -68,6 +68,7 @@ The next product decision is not "what else can we add?" It is "which of these f
 
 - [x] Create a source-backed disposition for every currently rendered SubToolbox.
 - [x] Inventory every visible control/action/setting within each panel and classify KEEP-CORE, KEEP-CONTEXTUAL, MERGE, REMOVE or VERIFY in `SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`.
+- [x] Simplify the default visible workspace to Asset Library, Import & Tags and contextual Inspector; retain advanced modules in Workspace Layout for opt-in use. Migrate untouched legacy default visibility to the new core without overriding explicitly customized visibility.
 - [ ] Trace each candidate removal through source callers, routes, keyboard shortcuts, workspace persistence IDs, tests, feature flags, task history, canonical services and data ownership.
 - [ ] Identify which existing panels are already contextual and verify that no empty/irrelevant toolbox consumes page space when no compatible asset is selected.
 - [ ] Prototype the target hierarchy: Library, Import, selected-asset Inspector/Edit, compact Activity and explicit Send to ViewTube handoffs.
@@ -636,3 +637,13 @@ Confirmed source findings:
 - Multiline text areas remain tall enough for real editing; mobile input font-size contract is preserved.
 - No behavior, metadata, derivative lineage, import review, or handoff semantics regress.
 - Exact commit has a successful build and the desktop/portrait/landscape screenshot review is recorded.
+
+
+### 2026-12-09 — Execution record: simplified default workspace
+
+- **Branch:** `codex/vault-service-foundations-2026-12-09-rebased`.
+- **Implemented:** the default visible Vault modules are now Asset Library, Import & Tags and Inspector. Image/Video Workbench, Compare & Versions, Text Editor, Workspace Notes, Task Center, Asset Health and Relationships & Duplicates remain available as opt-in workspace modules; no underlying service, asset, note, task, version, group or relationship data was deleted.
+- **Migration safety:** an untouched legacy default layout is migrated to the simplified visibility set. Explicitly customized module visibility is preserved. The module-order registry remains complete so users can re-enable and arrange advanced modules.
+- **Regression coverage added:** default visibility, migration from the prior default layout and preservation of creator-customized visibility.
+- **Verification:** GitHub Actions release-gates workflow runs 414 (pull_request) and 415 (push) were queued/in progress at the time of this record. No test, typecheck, build or runtime result is claimed until those runs finish and the focused Vault behavior is inspected.
+- **Next implementation slice:** move Image/Video/Text editing behind selected-asset contextual actions; merge Compare/Versions and duplicate review into Inspector/import; compact Task Center into activity-only UI; remove standalone Health/Relationships/Notes panels only after caller, persistence and migration checks.
