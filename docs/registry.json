@@ -1906,6 +1906,36 @@
         "docs/Account.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-HISTORICAL-RECONCILIATION",
+      "path": "docs/domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "historical-partner-pitch-strategy-and-proposal-source-reconciliation",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-HISTORICAL-SOURCE-SNAPSHOTS",
+      "path": "docs/domains/partnerships-and-strategic-resources/historical/README.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "immutable-historical-partner-pitch-strategy-and-proposal-snapshots",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
