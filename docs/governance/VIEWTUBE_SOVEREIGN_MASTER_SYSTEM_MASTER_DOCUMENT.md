@@ -38,7 +38,7 @@
 4. Create/finish tasks per §5–§6.  
 5. Log per §7 with `Viewtubeconor@proton.me`.
 
-**Agent rules:** no second task DB · Crown read-only on status · evidence before Finished · other AI account email → ask user.
+**Agent rules:** no second task DB · Crown read-only on status · evidence before Finished · never infer or persist account email without explicit current-session authorization.
 
 ---
 
@@ -152,7 +152,7 @@ Map UI ↔ Authority: `TASK_INDEX_TASK_AUTHORITY_BIND.md`.
 |---|---|
 | date / time / occurred_at | Required |
 | ai_application | e.g. Grok |
-| ai_account_email | **`Viewtubeconor@proton.me`** unless another account — then **ask user** |
+| ai_account_email | `UNKNOWN` by default; record only with explicit user authorization in the current conversation; never infer from account metadata or memory |
 | ai_conversation_title | Exact title or stable id |
 | repository / branch | `ViewtubeConor/Viewtube` + branch |
 | pull_requests | If any |
@@ -161,7 +161,7 @@ Map UI ↔ Authority: `TASK_INDEX_TASK_AUTHORITY_BIND.md`.
 
 **Required narrative:** Notes (3–5) · Ideas (3–5) · Resources · Suggested next tasks (3–5).
 
-**Incomplete** if app, email, or conversation title missing.  
+**Incomplete** if application or conversation title is missing. Email remains `UNKNOWN` unless the user explicitly authorizes recording it in the current conversation; never infer it.  
 **Privacy:** no emails in public release notes; never log secrets.  
 **Append only** in §8; corrections = new entry referencing prior id.
 
@@ -178,7 +178,7 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 
 - **occurred_at:** `2026-12-09T01:56:00Z` · **date/time:** 2026-12-08 ~20:56 EST  
 - **ai_application:** Grok  
-- **ai_account_email:** `Viewtubeconor@proton.me`  
+- **ai_account_email:** `UNKNOWN` (do not infer or persist an account identifier without explicit current-session authorization)  
 - **ai_conversation_title:** Sovereign documentation / master system continuation  
 - **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`  
 - **edited_files:**  
