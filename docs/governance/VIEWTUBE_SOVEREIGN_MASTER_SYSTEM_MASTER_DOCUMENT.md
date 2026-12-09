@@ -413,3 +413,38 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 | Resource index | `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
 | Studio Controls domain | `docs/domains/STUDIO_CONTROLS.md` |
 | Beta Branch Collection domain | `docs/domains/BETA_BRANCH_COLLECTION.md` |
+
+
+---
+
+### LOG-PROGRAM-0013 — Continue Studio/Beta provenance reconciliation and release-gate triage
+
+- **occurred_at:** `2026-12-09 (UTC; exact execution time not recorded)`
+- **ai_application:** ChatGPT
+- **ai_account_email:** UNKNOWN — not supplied in this continuation
+- **ai_conversation_title:** `Repository Access Confirmed`
+- **repository / branch:** `ViewtubeConor/Viewtube` · `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`
+- **pull request:** [PR #4](https://github.com/ViewtubeConor/viewtube/pull/4) remains open and unmerged.
+- **latest feature head at this receipt:** `fd8971feb855ed95bee2c01788a1be9252add499`
+- **reconciled recovery-base parent:** `5819d3d1dcbb8e0af5e69a1bab00a4368414e44d`
+- **merge receipt:** manual content reconciliation was recorded as a two-parent merge commit, with the feature head as first parent and recovery base as second parent. The branch ref advanced by fast-forward; no force-push was used.
+- **tasks_completed:** inspected failed Actions job logs; distinguished inherited release-gate failures from the documentation-only PR delta; refreshed Beta and Studio branch-preservation matrices; reconciled the Task Index governance updates and registry; deduplicated the mixed Studio-named/Beta source lineage.
+- **tasks_in_progress:** latest PR release-gate run; remaining owner review of Account/Billing, Brain and Studio donor features; PR #1 preservation review; browser/mobile Task Index and Studio verification; Master System Phase C–F certification.
+- **tasks_not_changed:** no production `main` edits, no runtime feature imports from Beta/Studio donors, no task lifecycle/status mutation, no branch deletion, no deployment and no PR merge.
+
+**Outcome / evidence:**
+1. The Beta source head `9447dcec06900940f2721c18f13c8c810868440d` is 121 commits ahead / 807 behind current recovery base `00570fcb5689ba9323de5d8ee8055fbb1753e170`; its 10 merge and 111 non-merge commits remain divergent. No wholesale merge.
+2. Concrete unique Beta donors remain: shared subscription-plan billing metadata; idempotent reserve/settle/release credit lifecycle; separate BYOK provider-usage telemetry; and a Brain learning evidence-completeness gate. Their owning authorities remain Account/Billing and Brain; no pairwise integration subsystem was created.
+3. Reservation tests cover idempotency, insufficient balance, release, Executive/unlimited accounts, over-estimate settlement, concurrency and BYOK no-credit-debit behavior. These are source-level/test review findings, not runtime certification or port approval.
+4. The Studio branch search returned 563 candidate names. The current preservation matrix has 12 initial high-signal comparisons plus four additional targeted branch checks. Several stale donor styles explicitly retain black text/borders and are marked REWORK/HISTORICAL, not safe source snapshots.
+5. `studio/confirmed-value-toggle-five-tier-modules-2026-11-15` is a 114-commit ancestor of the Beta source; the Beta source is seven documentation-only commits ahead. The shared 114-commit lineage is deduplicated across the two domain matrices rather than counted as independent Studio work.
+6. Registry validation reports 100 entries, zero duplicate IDs and zero duplicate paths. The two missing sovereign source records were added.
+7. The prior release-gate run on PR head failed the same five gate families as the recovery-base run: focused Studio bar-toggle, confirmed-catalog source audit, TypeScript typecheck, Gemini source-contract test and full suite. Production build, local smoke, calendar contracts, Brain quality loop and conversation/document checks passed. No unrelated runtime repair was mixed into PR #4.
+8. Latest Actions run `48240616593` was pending at this receipt. GitHub reported PR #4 mergeable at the last PR metadata check; recheck after the latest run and any recovery-base movement.
+
+**Next actions:**
+1. Complete latest PR #4 CI and record exact job outcomes.
+2. Keep Account/Billing reservation/billing/usage candidates and Brain evidence-gate candidate with their existing domain owners for bounded implementation PRs.
+3. Continue Studio commit/patch review; do not resurrect stale black-style snapshots.
+4. Complete PR #1 commit/path feature-preservation review; no wholesale merge.
+5. Finish Task Index browser/mobile verification and Master System Phase C–F certification.
