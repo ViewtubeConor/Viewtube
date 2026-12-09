@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioSlider, StudioLeftWordCounter, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
+import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioSlider, StudioLeftWordCounter, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
 import { StudioInteractiveChecklist } from "./StudioInteractiveChecklist"
 import { StudioHubCompletePrimitiveCatalog } from "../../components/studio-hub/StudioHubCompletePrimitiveCatalog"
 import { StudioHubConfirmedPrimitiveCatalog } from "../../components/studio-hub/StudioHubConfirmedPrimitiveCatalog"
@@ -926,7 +926,7 @@ describe("Studio text input and split-left badge typography parity", () => {
 
 describe("Studio counter divider alignment and slider counter hold", () => {
   it("renders side-counter action buttons with accessible controls", () => {
-    const html = renderToStaticMarkup(<StudioSideCounter value={5} onValueChange={() => {}} ariaLabel="Quantity" />);
+    const html = renderToStaticMarkup(<StudioCounter layout="right" value={5} onValueChange={() => {}} ariaLabel="Quantity" />);
     expect(html).toContain('aria-label="Increase Quantity"');
     expect(html).toContain('aria-label="Decrease Quantity"');
     expect(html).toContain('class="vt-studio-side-counter__actions"');
@@ -1110,19 +1110,15 @@ describe("Supreme and Micro production size contract", () => {
 describe("Studio counter single-click regression", () => {
   it("preserves each counter button's increment/decrement click handler while pulsing focus", () => {
     const source = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8");
-    for (const [startMarker, endMarker] of [
-      ["export const StudioCounter:", "StudioCounter.displayName"],
-      ["export const StudioSideCounter:", "StudioSideCounter.displayName"],
-      ["export const StudioLeftCounter:", "StudioLeftCounter.displayName"],
-    ]) {
-      const start = source.indexOf(startMarker);
-      const end = source.indexOf(endMarker, start);
-      expect(start, startMarker).toBeGreaterThanOrEqual(0);
-      expect(end, endMarker).toBeGreaterThan(start);
-      const component = source.slice(start, end);
-      expect(component).toContain("onClick={(event) => { increment.events.onClick(event); interactionFocus.pulse(); }}");
-      expect(component).toContain("onClick={(event) => { decrement.events.onClick(event); interactionFocus.pulse(); }}");
-    }
+    const start = source.indexOf("export const StudioCounter:");
+    const end = source.indexOf("StudioCounter.displayName", start);
+    expect(start).toBeGreaterThanOrEqual(0);
+    expect(end).toBeGreaterThan(start);
+    const component = source.slice(start, end);
+    expect(component).toContain('layout === "left"');
+    expect(component).toContain('layout === "right"');
+    expect(component).toContain("onClick={event => { increment.events.onClick(event); interactionFocus.pulse(); }}");
+    expect(component).toContain("onClick={event => { decrement.events.onClick(event); interactionFocus.pulse(); }}");
   });
 });
 
