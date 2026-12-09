@@ -43,13 +43,14 @@ These remain source candidates, not replacements for the verified VT14/VT15 pair
 - **Canonical recovery path:** `docs/recovery/task-index/ViewTube-Task-Index.html`
 - **Modules:** 36
 - **Task IDs:** 1,577 unique
-- **File size:** 568,220 bytes
-- **Git blob SHA:** `be3fb5ab7ac1697d5a516e618d832c1fce65653f`
+- **File size:** 568,615 bytes
+- **Git blob SHA (current):** `2808fbc6e2b7d3bd1d8d0071ded804470e1cbbc1`
 - **Creation commit:** `53c4034d87c63b93d1fed682b7868d27415d0935`
+- **Last label/provenance edit commit:** `ab7132871020c18d2050c9a4af3ace884a87e684`
 - **Construction:** exact VT15 HTML donor + the 35 records from `sovereign-module-tasks.json`, appended as module `sovereign-master-system` / display number `36`.
 - **Validation:** 36 modules, 1,577 rows, 1,577 unique IDs, no ID overlap between VT15 and the sovereign module; maximum ID `vt-2974`.
 
-This is a reconstructed recovery baseline and UI projection, not a recovered latest browser save, not proof of current live status, and not the canonical task mutation path. Donor `initialStatus` values remain defaults only. Task Authority remains the sole canonical lifecycle authority.
+The HTML header now visibly labels the page as a recovery baseline, 1,577 task IDs / 36 modules, local-save-only, with Task Authority owning canonical status. This is a reconstructed recovery baseline and UI projection, not a recovered latest browser save, not proof of current live status, and not the canonical task mutation path. Donor `initialStatus` values remain defaults only. Task Authority remains the sole canonical lifecycle authority.
 
 ## Unresolved sources and boundaries
 
