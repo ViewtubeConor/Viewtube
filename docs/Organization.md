@@ -111,7 +111,7 @@ Each subject gets one primary current document.
 | Widgets | docs/Widgets.md | widget-specific material from Toolbox/UI/workspace sources |
 | Tools catalog | docs/Tools.md | Creator Workspaces Master Tool Context + tool inventories |
 | Studio Hub | docs/Studio-Hub.md | all three Studio Hub product/architecture documents |
-| Vault | docs/Vault.md | docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md + Vault recovery |
+| Vault | docs/domains/VAULT.md (domain authority); docs/Vault.md (navigation overview) | docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md + Vault recovery and implementation plans |
 | Analytics | docs/Analytics.md | Analytics recovery + workspace tool context |
 | Projects | docs/Projects.md | Projects recovery + workspace tool context |
 | Editor | docs/Editor.md | Editor/workspace/recovery material |
