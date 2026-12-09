@@ -15,6 +15,8 @@
 
 ## 1. Mission and outcome
 
+- **Partnership / funding source routing:** see `docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md` and `docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md`. The older partner playbook, pitch pack, product strategy dossier and 75-proposal resource are historical donor sources recoverable through immutable commit links in that inventory; their former paths are not active files on this branch.
+
 Make ViewTube a coherent, secure, demonstrably functional creator platform for public beta and partner evaluation. The target creator loop is: account and YouTube connection → canonical channel data/VT-SYNC → analytics and evidence → Brain/creator context → project and ContentBuild → generation/assets/Vault → Editor/Remotion/export → approved publishing → post-publication analytics/outcomes → account plans, credits and billing.
 
 Beta scope is not equivalent to finishing every long-term roadmap idea. A feature may be invite-only, limited, deferred or explicitly unsupported. No feature may be marketed as complete without evidence appropriate to its claim.
