@@ -305,6 +305,8 @@ const CreatorVaultOS: React.FC = () => {
  const [bulkTagDraft, setBulkTagDraft] = useState("")
  const [bulkGroupIds, setBulkGroupIds] = useState<string[]>([])
  const [pendingSelectedIds, setPendingSelectedIds] = useState<string[]>([])
+ const [importSummary, setImportSummary] = useState<string | null>(null)
+ const pendingSourceFilesRef = useRef<Map<string, File>>(new Map())
  const [quickLookCurrent, setQuickLookCurrent] = useState(0)
  const [quickLookPlaying, setQuickLookPlaying] = useState(false)
  const [serverCapabilities, setServerCapabilities] = useState<VaultServerCapabilities>(UNCHECKED_VAULT_SERVER_CAPABILITIES)
@@ -1097,13 +1099,12 @@ const CreatorVaultOS: React.FC = () => {
 
  const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
   if (!items.length) return []
-  const projectName = importProject.trim() || null
   const created = createImportedVaultAssets(items.map((item) => ({
    name: item.name,
    kind: item.kind,
    source: "imported" as const,
    projectId: null,
-   projectName,
+   projectName: typeof item.metadata.projectName === "string" && item.metadata.projectName.trim() ? item.metadata.projectName.trim() : null,
    toolId: "creator-vault-os",
    generationId: null,
    driveFileId: null,
@@ -1135,10 +1136,17 @@ const CreatorVaultOS: React.FC = () => {
  const createImportedRecord = (item: PendingVaultImport, mode: "direct" | "staged") =>
   createImportedRecords([item], mode)[0]
 
- const stageFiles = async (files: FileList | null, forcedTags: string[] = []) => {
+ const stageFiles = async (
+  files: FileList | null,
+  forcedTags: string[] = [],
+  overrides: { tags?: string[]; groupIds?: string[]; projectName?: string | null } = {},
+ ) => {
   if (!files?.length) return
-  const initialTags = Array.from(new Set([...importTags, ...forcedTags]))
-  const prepared = await Promise.all(Array.from(files).map(async (file) => {
+  const filesToStage = Array.from(files)
+  const initialTags = Array.from(new Set([...(overrides.tags ?? importTags), ...forcedTags]))
+  const groupsForStage = overrides.groupIds ?? importGroupIds
+  const projectForStage = overrides.projectName ?? (importProject.trim() || null)
+  const prepared = await Promise.all(filesToStage.map(async (file) => {
    const detectedKind = await inferVaultAssetKindFromFile(file)
    const task = createVaultTask({
     type: "ingest-preflight",
@@ -1206,6 +1214,7 @@ const CreatorVaultOS: React.FC = () => {
      crypto.randomUUID(),
      {
       ...metadata,
+      projectName: projectForStage,
       contentHash,
       exifMake: exif.make || null,
       exifModel: exif.model || null,
@@ -1220,7 +1229,7 @@ const CreatorVaultOS: React.FC = () => {
      previewUrl,
      detectedKind,
     )
-    return { ...pendingItem, groupIds: [...importGroupIds] }
+    return { ...pendingItem, groupIds: [...groupsForStage] }
    } catch (error) {
     updateVaultTask(task.id, {
      status: "failed",
@@ -1228,13 +1237,16 @@ const CreatorVaultOS: React.FC = () => {
      detail: error instanceof Error ? error.message : "Preflight failed.",
     })
     setTaskRefresh((value) => value + 1)
-    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), {}, null, detectedKind), groupIds: [...importGroupIds] }
+    const errorMessage = error instanceof Error ? error.message : "Preflight failed."
+    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupIds: [...groupsForStage] }
    }
   }))
+  prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
   if (skipReview) {
    const duplicates = prepared.filter((item) => item.metadata.duplicateAssetId)
    const unique = prepared.filter((item) => !item.metadata.duplicateAssetId)
    createImportedRecords(unique, "direct")
+   unique.forEach((item) => pendingSourceFilesRef.current.delete(item.id))
    if (duplicates.length) {
     setPending((current) => [...current, ...duplicates])
    }
@@ -1253,7 +1265,9 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const ingestOne = (item: PendingVaultImport) => {
+  if (item.metadata.duplicateAssetId || item.metadata.preflightError) return
   createImportedRecord(item, "staged")
+  pendingSourceFilesRef.current.delete(item.id)
   setPending((current) => current.filter((candidate) => candidate.id !== item.id))
   setPendingSelectedIds((current) => current.filter((value) => value !== item.id))
   setRefreshTick((value) => value + 1)
@@ -1266,6 +1280,7 @@ const CreatorVaultOS: React.FC = () => {
   if (!duplicateId) return
   const existing = allAssets.find((asset) => asset.id === duplicateId)
   if (!existing) return
+  pendingSourceFilesRef.current.delete(item.id)
   setPending((current) => current.filter((candidate) => candidate.id !== item.id))
   setPendingSelectedIds((current) => current.filter((value) => value !== item.id))
   setSelectedAssetIds([duplicateId])
@@ -1930,15 +1945,33 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const rejectPending = (id: string) => {
+  pendingSourceFilesRef.current.delete(id)
   setPending((current) => current.filter((item) => item.id !== id))
   setPendingSelectedIds((current) => current.filter((value) => value !== id))
  }
 
  const ingestAll = () => {
-  createImportedRecords(pending, "staged")
-  setPending([])
-  setPendingSelectedIds([])
+  const ready = pending.filter((item) => !item.metadata.duplicateAssetId && !item.metadata.preflightError)
+  const held = pending.filter((item) => item.metadata.duplicateAssetId || item.metadata.preflightError)
+  createImportedRecords(ready, "staged")
+  ready.forEach((item) => pendingSourceFilesRef.current.delete(item.id))
+  setPending(held)
+  setPendingSelectedIds((current) => current.filter((id) => held.some((item) => item.id === id)))
+  setImportSummary(`${ready.length} imported · ${held.filter((item) => item.metadata.duplicateAssetId).length} duplicates to review · ${held.filter((item) => item.metadata.preflightError).length} failed`)
   setRefreshTick((value) => value + 1)
+ }
+
+ const retryPendingPreflight = (item: PendingVaultImport) => {
+  const file = pendingSourceFilesRef.current.get(item.id)
+  if (!file) return
+  pendingSourceFilesRef.current.delete(item.id)
+  setPending((current) => current.filter((candidate) => candidate.id !== item.id))
+  setPendingSelectedIds((current) => current.filter((id) => id !== item.id))
+  void stageFiles([file] as unknown as FileList, item.tags, {
+   tags: item.tags,
+   groupIds: item.groupIds,
+   projectName: typeof item.metadata.projectName === "string" ? item.metadata.projectName : null,
+  })
  }
 
  return (
