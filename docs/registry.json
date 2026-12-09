@@ -1790,6 +1790,25 @@
         "docs/programs/INTEGRATED_APPLICATION.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-PR4-SECTIONED-RECONCILIATION",
+      "path": "docs/handoffs/PR4_SECTIONED_DEFAULT_RECONCILIATION_2026-12-09.md",
+      "class": "AUDIT",
+      "status": "COMPLETE",
+      "concern": "pr4-sectioned-reconciliation-to-default-branch",
+      "owner": "Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
