@@ -1,9 +1,18 @@
 # ViewTube Sovereign Master System — Update Implementation Plan
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN`  
-**Status:** `ACTIVE / PHASE A DONE · B–C IN PROGRESS · D DOMAIN REGISTRATION STARTED`  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** PROGRAM  
+**Status:** ACTIVE / PHASE A DONE · B–C IN PROGRESS · D DOMAIN REGISTRATION STARTED  
+**Concern:** sovereign-master-system-implementation-and-certification  
+**Owner:** Sovereign Master System  
+**Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN  
+**Last Audited Main SHA:** null  
 **Repository:** `ViewtubeConor/Viewtube`  
-**Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Integration baseline at last inspection:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Production target:** `main` (verify before each PR)  
+**Working branch:** short-lived branch recorded in each PR  
 **Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
 **Log email:** `Viewtubeconor@proton.me`
