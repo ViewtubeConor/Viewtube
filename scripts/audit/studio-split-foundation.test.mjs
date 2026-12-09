@@ -54,3 +54,39 @@ test("foundation and split family stylesheets parse as valid CSS", () => {
   assert.doesNotThrow(() => postcss.parse(foundation));
   assert.doesNotThrow(() => postcss.parse(splitFamily));
 });
+
+
+test("split buttons and badges share one shell perimeter owner", async () => {
+  const controls = read("src/studio-ui/primitives/StudioControls.tsx");
+  for (const [name, layout] of [
+    ["StudioSplitLeftButton", "left"],
+    ["StudioSplitRightButton", "right"],
+    ["StudioDoubleSplitButton", "double"],
+  ]) {
+    const start = controls.indexOf(`export const ${name} =`);
+    const end = controls.indexOf(`${name}.displayName`, start);
+    const component = controls.slice(start, end);
+    assert.ok(component.includes(`<StudioSplitShell layout="${layout}"`), `${name} must use StudioSplitShell`);
+    assert.match(component, /faceOnly/);
+  }
+  assert.match(
+    foundation,
+    /\[data-vt-studio-control="true"\]\[data-vt-studio-split\]:not\(\.vt-studio-split-shell\):not\(\.vt-studio-split-face\):not\(\[data-vt-studio-button="true"\]\)/,
+    "the generic split-shell perimeter must not add a second border to button roots",
+  );
+});
+
+test("editable split text fields never expose the counter shell's saturated primary background", () => {
+  const fields = read("src/styles/studio-control-fields.css");
+  assert.match(
+    fields,
+    /\.vt-studio-split-text-input[\s\S]*?background:\s*transparent\s*!important/s,
+    "split-right and double-split input shells must not show the counter's primary backing fill",
+  );
+  assert.match(
+    fields,
+    /\.vt-studio-side-text-counter[\s\S]*?background:\s*transparent\s*!important/s,
+    "editable text-counter shells must leave the mixed field fill visible",
+  );
+});
+
