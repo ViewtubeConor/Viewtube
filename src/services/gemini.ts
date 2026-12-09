@@ -67,6 +67,12 @@ import {
  isUnifiedAccountServerEnabled,
 } from "./account/accountCoordinator"
 import { beginAiCreditReservation, type AiCreditReservation } from "./account/aiCreditReservation"
+import {
+ buildGenerationEnvelope,
+ buildGenerationReceipt,
+ readProviderUsage,
+ recordGenerationReceipt,
+} from "./brain/generationBoundary"
 
 // --- Actionable Tactics Logic ---
 
@@ -624,6 +630,21 @@ export const getAiClient = () => {
     outputTokensEstimate: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
    })
    const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+   // Provenance: record which model actually served the call, separately from
+   // the one that was requested (task 12).
+   recordGenerationReceipt(
+    buildGenerationReceipt({
+     envelope: buildGenerationEnvelope({
+      operationId: chargeId,
+      modality: "text",
+      requestedModel: modelId,
+      capability: "text",
+     }),
+     servedModel: effectiveCanonicalModel,
+     apiSurface: "generate_content",
+     usage: readProviderUsage(usage),
+    }),
+   )
    if (unifiedMetering) {
     if (reservation) {
      // Settle the reservation against what the provider actually reported. The
