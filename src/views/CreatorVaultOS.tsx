@@ -298,7 +298,7 @@ const CreatorVaultOS: React.FC = () => {
  const [batchPrefix, setBatchPrefix] = useState("")
  const [pending, setPending] = useState<PendingVaultImport[]>([])
  const [skipReview, setSkipReview] = useState(false)
- const [importProject, setImportProject] = useState("")
+ const [importProjectId, setImportProjectId] = useState("")
  const [importTags, setImportTags] = useState<string[]>(["imported"])
  const [importGroupIds, setImportGroupIds] = useState<string[]>([])
  const [importTagDraft, setImportTagDraft] = useState("")
@@ -1103,8 +1103,8 @@ const CreatorVaultOS: React.FC = () => {
    name: item.name,
    kind: item.kind,
    source: "imported" as const,
-   projectId: null,
-   projectName: typeof item.metadata.projectName === "string" && item.metadata.projectName.trim() ? item.metadata.projectName.trim() : null,
+   projectId: typeof item.metadata.projectId === "string" && brain.projects.some((project) => project.id === item.metadata.projectId) ? item.metadata.projectId : null,
+   projectName: brain.projects.find((project) => project.id === item.metadata.projectId)?.name || null,
    toolId: "creator-vault-os",
    generationId: null,
    driveFileId: null,
@@ -1139,13 +1139,15 @@ const CreatorVaultOS: React.FC = () => {
  const stageFiles = async (
   files: FileList | null,
   forcedTags: string[] = [],
-  overrides: { tags?: string[]; groupIds?: string[]; projectName?: string | null } = {},
+  overrides: { tags?: string[]; groupIds?: string[]; projectId?: string | null; projectName?: string | null } = {},
  ) => {
   if (!files?.length) return
   const filesToStage = Array.from(files)
   const initialTags = Array.from(new Set([...(overrides.tags ?? importTags), ...forcedTags]))
   const groupsForStage = overrides.groupIds ?? importGroupIds
-  const projectForStage = overrides.projectName ?? (importProject.trim() || null)
+  const projectForStageId = overrides.projectId ?? (importProjectId || null)
+  const projectForStage = overrides.projectName ?? brain.projects.find((project) => project.id === projectForStageId)?.name ?? null
+  setImportSummary(null)
   const prepared = await Promise.all(filesToStage.map(async (file) => {
    const detectedKind = await inferVaultAssetKindFromFile(file)
    const task = createVaultTask({
@@ -1214,6 +1216,7 @@ const CreatorVaultOS: React.FC = () => {
      crypto.randomUUID(),
      {
       ...metadata,
+      projectId: projectForStageId,
       projectName: projectForStage,
       contentHash,
       exifMake: exif.make || null,
@@ -1238,7 +1241,7 @@ const CreatorVaultOS: React.FC = () => {
     })
     setTaskRefresh((value) => value + 1)
     const errorMessage = error instanceof Error ? error.message : "Preflight failed."
-    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupIds: [...groupsForStage] }
+    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupIds: [...groupsForStage] }
    }
   }))
   prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
@@ -1970,6 +1973,7 @@ const CreatorVaultOS: React.FC = () => {
   void stageFiles([file] as unknown as FileList, item.tags, {
    tags: item.tags,
    groupIds: item.groupIds,
+   projectId: typeof item.metadata.projectId === "string" ? item.metadata.projectId : null,
    projectName: typeof item.metadata.projectName === "string" ? item.metadata.projectName : null,
   })
  }
@@ -3072,12 +3076,14 @@ const CreatorVaultOS: React.FC = () => {
           onFilesChange={(files) => { void stageFiles(files) }}
          />
          <div className="flex min-w-0 flex-col gap-3">
-          <StandardInput
-           value={importProject}
-           onChange={(event) => setImportProject(event.target.value)}
-           placeholder="Optional project name"
-           aria-label="Import project name"
-          />
+          <SubToolboxSelect
+           value={importProjectId}
+           onChange={(event) => setImportProjectId(event.target.value)}
+           aria-label="Assign imported assets to a project"
+          >
+           <option value="">NO PROJECT</option>
+           {brain.projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+          </SubToolboxSelect>
           <StudioLegendMultiDropdown
            className="vault-sort-state-view-dropdown"
            sizeVariant="compact"
