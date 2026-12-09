@@ -1,4 +1,6 @@
 import type { VaultAssetKind } from "@/types"
+import { listVaultCollections } from "./vaultManualCollections"
+import { migrateSelectedTags } from "./vaultLibraryFilters"
 
 export type VaultWorkspaceViewMode = "grid" | "masonry" | "filmstrip" | "lineage" | "list" | "timeline"
 export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
@@ -54,7 +56,11 @@ const LEGACY_FULL_PAGE_MODULES = new Set<VaultWorkspaceModuleId>([
 
 export interface VaultWorkspaceState {
  query: string
+ /** @deprecated Read-only migration field; use selectedTags. */
  selectedTag: string | null
+ selectedTags: string[]
+ selectedGroupIds: string[]
+ tagMatch: "any" | "all"
  filterKind: "all" | VaultAssetKind
  source: "all" | "local" | "drive" | "generated" | "project" | "imported"
  sort: VaultWorkspaceSort
@@ -84,6 +90,9 @@ const STORAGE_KEY = "vt_creator_vault_workspace_v1"
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
  selectedTag: null,
+ selectedTags: [],
+ selectedGroupIds: [],
+ tagMatch: "any",
  filterKind: "all",
  source: "all",
  sort: "updated-desc",
@@ -166,9 +175,21 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
    ? "import"
    : "tags"
 
+  const selectedTags = migrateSelectedTags(parsed.selectedTag, parsed.selectedTags)
+  const availableGroupIds = new Set(listVaultCollections().map((group) => group.id))
+  const selectedGroupIds = Array.from(new Set(
+   (Array.isArray(parsed.selectedGroupIds) ? parsed.selectedGroupIds : [])
+    .map((id) => String(id))
+    .filter((id) => id === "ungrouped" || availableGroupIds.has(id)),
+  ))
+  const tagMatch = parsed.tagMatch === "all" ? "all" : "any"
+
   return {
    ...DEFAULT_VAULT_WORKSPACE_STATE,
    ...parsed,
+   selectedTags,
+   selectedGroupIds,
+   tagMatch,
    assetOperationsMode,
    importTagsMode,
    visibleModules,
