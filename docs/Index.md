@@ -46,9 +46,8 @@ Recovery state lives at the repository root:
 
 Recovery-specific operating material lives in recovery/Index.md.
 
-Task Index recovery/provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).  
-- [Reconstructed Task Index HTML — 1,577 IDs / 36 modules](recovery/task-index/ViewTube-Task-Index.html) — read-only recovery baseline; not live Task Authority state.
-- [Beta Launch Readiness 40-Initiative Reference](references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md) — preserved source reference; NEEDS_REVIEW, not a release authority.
+Task Index: [ViewTube-Task-Index.html](recovery/task-index/ViewTube-Task-Index.html) — shared human/agent/developer task workspace with its manager skill embedded.  
+Task Index provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
 
 ## Navigation rule
 
@@ -69,7 +68,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 - [Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — front door, **logging journal**, and read-only major→micro / Task Index mirrors.
 - [Sovereign AI Agent Prompt](governance/SOVEREIGN_AI_AGENT_PROMPT.md) — **copy-ready agent prompt**: session start/end, journal fields, module grid, status rules, and privacy-safe identity handling.
-- [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — Task Index process, 8 statuses, AI-efficient manager skill, `vt-2940+`.
+- [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — shared HTML workflow, human/agent collaboration, 8 statuses and embedded AI-efficient manager skill.
 - [Task Index ↔ Task Authority Bind](governance/TASK_INDEX_TASK_AUTHORITY_BIND.md) — UI status ↔ lifecycle mapping.
 - [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.

@@ -4,9 +4,9 @@
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Class:** PROGRAM  
-**Status:** ACTIVE / FOUNDATION · TASK INDEX JSON LANDED · DOMAIN GOVERNANCE EXPANSION IN PROGRESS  
+**Status:** FOUNDATION / SHARED TASK INDEX HTML ESTABLISHED · MANAGEMENT SKILL EMBEDDED  
 **Concern:** sovereign-master-system-operating-authority  
 **Owner:** Sovereign Master System  
 **Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER  
@@ -16,7 +16,7 @@
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Preferred program log email:** `Viewtubeconor@proton.me`  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
-**Task Index:** `docs/recovery/task-index/` (see §4)  
+**Task Index:** `docs/recovery/task-index/ViewTube-Task-Index.html` (shared human/agent workspace; see §4)  
 **Sovereign tasks export:** `docs/recovery/task-index/sovereign-module-tasks.json` (`vt-2940`–`vt-2974`)
 
 > Single day-to-day front door: navigate → tasks → create/finish correctly → log → continue.
@@ -87,7 +87,7 @@ They are sibling domains. Their specific shared-file overlaps are handled throug
 
 **Major:** Phase A done · B/C active · steward runbook ready.  
 **Micro:** `vt-2940`–`vt-2974` in module `sovereign-master-system`.  
-**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577 unique task IDs across 36 modules** in the reconstructed recovery workspace at `docs/recovery/task-index/ViewTube-Task-Index.html` (baseline only; not live status).
+**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577** tasks in the canonical source-controlled HTML workspace.
 
 ---
 
@@ -97,9 +97,9 @@ They are sibling domains. Their specific shared-file overlaps are handled throug
 |---|---|
 | Sovereign tasks JSON (on branch) | `docs/recovery/task-index/sovereign-module-tasks.json` |
 | Provenance | `docs/recovery/task-index/PROVENANCE.md` |
-| Reconstructed HTML workspace (read-only baseline) | `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 unique IDs; 36 modules; see provenance) |
+| Canonical shared HTML workspace | `docs/recovery/task-index/ViewTube-Task-Index.html` — 1,577 unique tasks across 36 modules; human/agent/developer editable; manager skill embedded |
 
-**Integration:** UI status in Index · DONE policy via Task Authority · bind map for 8-status ↔ lifecycle.
+**Integration:** Task Index HTML is the shared source-controlled task UI · Task Authority governs identity/lifecycle/evidence/DONE · bind map defines the 8-status ↔ lifecycle relationship. Git commits share updates; browser localStorage remains device-local.
 
 ---
 
@@ -115,7 +115,7 @@ They are sibling domains. Their specific shared-file overlaps are handled throug
 6. Set acceptance criteria before moving past Started / into READY (Authority).  
 7. Tag Quick Win only for genuinely small, high-value items.
 
-**Where to create:** Task Index HTML (+ button on module) or controlled import into `sovereign-master-system` for program work.  
+**Where to create:** Task Index HTML (+ button on module) after searching existing IDs; commit the updated self-contained file to the canonical path.  
 **Do not** create parallel markdown/spreadsheet task ledgers.
 
 **Program IDs:** Sovereign block `vt-2940`–`vt-2974` (see JSON export).
@@ -385,6 +385,21 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 4. Complete Phase C agent identity/continuity, then Phase D–F and final certification.
 
 ---
+
+
+
+### LOG-PROGRAM-0012 — Adopt the shared source-controlled Task Index operating baseline
+
+- **occurred_at:** `2026-12-09T05:34:00Z`
+- **ai_application:** ChatGPT
+- **ai_account_email:** UNKNOWN — not recorded in this continuation
+- **ai_conversation_title:** `VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION`
+- **repository / branch:** `ViewtubeConor/Viewtube` · `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`
+- **base synchronization:** adopted recovery-base commit `00570fcb5689ba9323de5d8ee8055fbb1753e170` while preserving the Studio/Beta domain architecture and Beta feature-preservation matrix.
+- **canonical Task Index:** `docs/recovery/task-index/ViewTube-Task-Index.html` is the shared source-controlled human/agent/developer workspace per the updated Task Index operating guide and Task Authority bind.
+- **corpus:** 1,577 unique tasks across 36 modules remains the established operational baseline; the historical 1,598 count is not a blocker to continuing current work.
+- **verification boundary:** source and ID checks are recorded in provenance; browser runtime rendering/interaction and screenshot certification remain pending.
+- **outcome:** base Task Index policy adopted; Studio/Beta domain sections and new commit-level Beta feature matrix retained; registry merged by stable ID with no duplicate IDs/paths.
 
 # 9. Related documents
 

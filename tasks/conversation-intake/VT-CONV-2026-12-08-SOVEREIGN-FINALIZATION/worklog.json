@@ -303,7 +303,7 @@
     {
       "itemId": "VT-CWI-SOV-002",
       "title": "Reconcile Task Index source corpus and canonical writer",
-      "summary": "Determine exact Task Index source records, row counts, ID lineage, status semantics and canonical storage/writer.",
+      "summary": "The 1,577-task / 36-module HTML workspace is established as the shared operational source; historical 1,598-row donor recovery is non-blocking.",
       "details": "Correct VT14 donor: 1,297 unique IDs / 35 modules; three copies are byte-identical. Correct VT15 donor ViewTube-Task-Index(5).html: 1,542 unique IDs / 35 modules. VT14 is a strict subset of VT15: 1,297 shared, 245 VT15-only, zero VT14-only. The 35 sovereign JSON records add non-overlapping IDs vt-2940..vt-2974. Reconstructed docs/recovery/task-index/ViewTube-Task-Index.html now contains 36 modules / 1,577 unique IDs and is visibly labelled as a local recovery baseline. The separate ViewTube-Task-Index5.html 1,598-row source remains missing; VT15 savedAt:null; canonical writer/repository and latest browser state remain unresolved.",
       "kind": "MIGRATION",
       "conversationState": "PARTIAL",
@@ -348,14 +348,14 @@
         "Sovereign JSON: 35 unique non-overlapping IDs vt-2940..vt-2974",
         "Recovery HTML: 36 modules, 1,577 rows, 1,577 unique IDs; Git blob 2808fbc6e2b7d3bd1d8d0071ded804470e1cbbc1",
         "1,598-row ViewTube-Task-Index5.html not found in Library inventory/search",
-        "VT15 embedded savedAt:null; legacy reference points to themotionvisual/ViewTubeBUILD/main"
+        "VT15 embedded savedAt:null; legacy reference points to themotionvisual/ViewTubeBUILD/main",
+        "Recovery base commit 00570fcb5689ba9323de5d8ee8055fbb1753e170 establishes docs/recovery/task-index/ViewTube-Task-Index.html as the shared source-controlled human/agent/developer workspace.",
+        "Base Task Index Operating Guide and Task Authority Bind were adopted during PR branch synchronization; 1,577 tasks across 36 modules is the operational baseline.",
+        "Historical 1,598-row donor remains unrecovered, but current base policy explicitly says it is not a blocker to continuing implementation."
       ],
       "dependencies": [],
       "blockers": [
-        "Exact ViewTube-Task-Index5.html 1,598-row donor remains unrecovered",
-        "Latest browser localStorage/export state unavailable",
-        "Canonical Task Index repository and Task Authority-backed writer not certified",
-        "Recovery HTML has not yet been browser/screenshot tested"
+        "Browser runtime rendering/interaction and screenshot certification remain pending."
       ],
       "similarityKeys": [
         "task index",

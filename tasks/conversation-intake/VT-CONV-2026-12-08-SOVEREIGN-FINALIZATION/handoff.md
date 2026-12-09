@@ -168,3 +168,8 @@ The PR #4 delta is documentation/governance scoped; these reported failing paths
 6. Complete browser/mobile visual verification and multi-agent continuity simulations; final certification remains open.
 
 No branch deletion, force-push, production write, PR merge, or deployment is authorized by this update.
+
+
+## Task Index authority update — 2026-12-09
+
+The recovery branch advanced with commit `00570fcb5689ba9323de5d8ee8055fbb1753e170`, which establishes `docs/recovery/task-index/ViewTube-Task-Index.html` as the shared, source-controlled human/agent/developer workspace. Its current operating baseline is 1,577 unique tasks across 36 modules; Task Authority remains the governing lifecycle/evidence contract. The exact historical 1,598-row donor remains unrecovered, but the updated base authority explicitly states that this historical count is not a blocker. This supersedes earlier handoff statements that treated canonical writer resolution and the 1,598-row source as blocking Phase B. Browser runtime rendering, interaction and screenshot verification remain open.
