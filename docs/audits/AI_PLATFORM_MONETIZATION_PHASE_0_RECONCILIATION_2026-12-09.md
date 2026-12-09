@@ -158,6 +158,10 @@ The matrix states that these capabilities are present on the Beta source but abs
 
 Required next action: inspect the exact donor branch/commit files and tests, compare them against the current default branch, then port the smallest coherent slice with regression tests. Do not overwrite current account/auth, subscription or billing work.
 
+## 5A. Selective Beta donor comparison
+
+The path-by-path donor comparison is recorded in `docs/audits/AI_PLATFORM_MONETIZATION_BETA_DONOR_PORT_MATRIX_2026-12-09.md`. It confirms that the donor adds reservation/provider-usage tables and reserve/settle/release methods to `server/account-store.mjs`, authenticated routes in `server/account-auth.mjs`, a unified client API, streaming/non-streaming generation lifecycle and a nine-case test suite. The current branch has immediate consume only. The donor remains a starting point: client-supplied amounts, browser-side Gemini execution and missing PostgreSQL integration coverage must be addressed before hosted paid AI.
+
 ## 6. Phase 0 completion checklist
 
 - [x] Confirm repository default branch and current HEAD visible at audit time.
@@ -168,7 +172,7 @@ Required next action: inspect the exact donor branch/commit files and tests, com
 - [x] Identify Beta donor reservation lifecycle and source commits in preservation matrix.
 - [ ] Run `npm run audit:ai-generation-callers` on a clean checkout of audited SHA and retain its JSON artifact.
 - [ ] Run focused Gemini/provider/key/gateway tests and inspect exact-head CI results.
-- [ ] Inspect exact donor branch source and tests for reservation lifecycle; produce path-by-path port matrix.
+- [x] Inspect exact donor branch source and tests for reservation lifecycle; produce path-by-path port matrix.
 - [ ] Verify all webhook events and credit grants with Stripe test-mode fixtures.
 - [ ] Verify current deployment environment, PostgreSQL persistence and route reachability.
 - [ ] Complete manual classification of every generation caller and all static scanner results.
