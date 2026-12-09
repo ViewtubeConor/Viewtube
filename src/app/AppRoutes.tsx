@@ -5,6 +5,7 @@ import { lazyRoute, RouteSuspense } from "./lazyRoute"
 import { isMountableSuperTool, superToolRoute } from "./superToolViewRegistry"
 import { CAPABILITY_ROUTES } from "./capabilitiesRoutes"
 import { BrainRouteErrorBoundary } from "./BrainRouteErrorBoundary"
+import { BetaRouteGate } from "./BetaRouteGate"
 
 // `lazyRoute` = `React.lazy` + one retry on chunk-load failure + a single
 // hard-reload backstop when the retry also fails (usually a stale
@@ -89,7 +90,8 @@ const InternalToolRedirect: React.FC = () => {
 export const AppRoutes: React.FC = () => {
  return (
   <RouteSuspense>
-   <Routes>
+   <BetaRouteGate>
+    <Routes>
     <Route path="/" element={<Dashboard />} />
     <Route path="/dashboard-legacy" element={<DashboardLegacy />} />
     <Route path="/studio" element={<StudioHub />} />
@@ -203,7 +205,8 @@ export const AppRoutes: React.FC = () => {
 
     {CAPABILITY_ROUTES}
     <Route path="*" element={<Navigate to="/" replace />} />
-   </Routes>
+    </Routes>
+   </BetaRouteGate>
   </RouteSuspense>
  )
 }

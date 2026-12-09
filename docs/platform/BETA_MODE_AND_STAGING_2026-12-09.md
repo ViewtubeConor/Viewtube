@@ -49,11 +49,14 @@ These are enforced by `src/config/betaMode.test.ts`:
 - `hidden` — `lab`, `legacy`, `hidden`, `unclassified`, or any internal prefix.
   Never offered in a menu.
 
-Two projections consume the policy:
+Three consumers apply the policy:
 
 - `pagesForNavigation(surface, context)` in `src/app/pageRegistry.ts`, used by
   the top nav and drawer.
 - `quickSwitcherPages(context)` in `src/services/recentDestinationHistory.ts`.
+- `BetaRouteGate` in `src/app/AppRoutes.tsx`, which wraps the whole route table.
+  This is what makes `VITE_BETA_ROUTE_ALLOWLIST` a real gate rather than a
+  navigation hint: a promoted path is refused by direct URL too.
 
 `PAGE_REGISTRY` itself is never filtered. That matters for two reasons: the
 `AppRoutes.tsx` lockstep governance test keeps working, and deep links to lab or

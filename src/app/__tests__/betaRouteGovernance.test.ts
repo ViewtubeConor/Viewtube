@@ -33,6 +33,20 @@ describe("beta route governance", () => {
     ).toEqual([])
   })
 
+  it("enforces the same policy at the router for allowlisted paths", () => {
+    // The gate must wrap the route table, otherwise VITE_BETA_ROUTE_ALLOWLIST
+    // only hides navigation while direct URLs still render.
+    expect(appRoutesSource).toContain("<BetaRouteGate>")
+    const gateIndex = appRoutesSource.indexOf("<BetaRouteGate>")
+    const routesIndex = appRoutesSource.indexOf("<Routes>")
+    const closeIndex = appRoutesSource.indexOf("</BetaRouteGate>")
+    expect(routesIndex).toBeGreaterThan(gateIndex)
+    expect(closeIndex).toBeGreaterThan(routesIndex)
+    const gate = read("src/app/BetaRouteGate.tsx")
+    expect(gate).toContain("isRouteVisible(entry")
+    expect(gate).toContain("routeAllowlist: config.routeAllowlist")
+  })
+
   it("keeps the guard and the policy importable without a registry cycle", () => {
     // pageRegistry imports the policy; the policy only imports registry types.
     const policy = read("src/config/betaMode.ts")
