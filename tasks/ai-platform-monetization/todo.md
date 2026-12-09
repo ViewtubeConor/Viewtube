@@ -50,6 +50,13 @@
 
 These are existing permanent IDs. The Task Index's embedded `initialStatus` values are not canonical lifecycle state. No lifecycle mutation was made; reconcile status through Task Authority.
 
+### Donor comparison result
+
+- [x] Path-by-path comparison completed for account-store, account-auth, account schema, reservation tests, account coordinator, Gemini service and shared plan contract.
+- [x] Documented donor limitations: client-supplied quote/settlement amounts, browser-side provider execution, file-store-only tests and no demonstrated reservation expiry/reconciliation worker.
+- [ ] Port the lifecycle test-first; add PostgreSQL integration tests before treating donor behavior as verified.
+- [ ] Preserve BYOK no-charge and separate provider-usage telemetry from ViewTube credit debits.
+
 ### Remaining Phase 0 evidence work
 
 - [ ] Run `npm run audit:ai-generation-callers` on a clean checkout of the audited SHA and retain the JSON artifact.
