@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef } from "react";
 import "../../styles/studio-control-entry.css";
 import "../../styles/studio-control-value-toggles.css";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
-import { StudioSplitShell, STUDIO_LEFT_WORD_OPTIONS } from "./StudioControls";
+import { StudioSplitShell } from "./StudioControls";
+import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex, resolveStudioWordCounterOptions } from "./StudioWordCounter";
 import { useStudioInteractionFocus, studioInteractionFocusShellProps } from "./useStudioInteractionFocus";
 import { STUDIO_GLOBAL_DEFAULTS, STUDIO_CONTROL_SIZE_BASE, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize } from "../tokens";
 
@@ -283,12 +284,12 @@ export type StudioDoubleSplitWordCounterProps = {
 
 /** Three-cell word counter with matching square chevron rails and cyclic word steps. */
 export function StudioDoubleSplitWordCounter({
-  value, onValueChange, options = STUDIO_LEFT_WORD_OPTIONS, size = "standard",
+  value, onValueChange, options = STUDIO_WORD_COUNTER_OPTIONS, size = "standard",
   disabled = false, ariaLabel = "Word", className,
 }: StudioDoubleSplitWordCounterProps) {
-  const safeOptions = options.length ? options : STUDIO_LEFT_WORD_OPTIONS;
-  const currentIndex = Math.max(0, Math.min(safeOptions.length - 1, Math.round(value) - 1));
-  const current = safeOptions[currentIndex] ?? safeOptions[0] ?? "ONE";
+  const safeOptions = resolveStudioWordCounterOptions(options);
+  const currentIndex = normalizeStudioWordCounterIndex(value, safeOptions.length) - 1;
+  const current = safeOptions[currentIndex] ?? safeOptions[0] ?? STUDIO_WORD_COUNTER_OPTIONS[0];
   const step = (direction: -1 | 1) => {
     if (disabled) return;
     onValueChange((currentIndex + direction + safeOptions.length) % safeOptions.length + 1);
@@ -301,14 +302,17 @@ export function StudioDoubleSplitWordCounter({
     aria-label={`Next ${ariaLabel}`} disabled={disabled} onClick={() => step(1)}>
     <ChevronRight aria-hidden="true" focusable="false" />
   </button>;
+  const interactionFocus = useStudioInteractionFocus();
   return <StudioSplitShell layout="double" sizeVariant={size}
     className={["vt-studio-value-toggle", "vt-studio-word-counter", className].filter(Boolean).join(" ")}
     shellProps={{
+      ...studioInteractionFocusShellProps(interactionFocus),
       role: "group", "aria-label": ariaLabel, "aria-disabled": disabled || undefined,
       "data-vt-studio-control-family": "counter",
       "data-vt-studio-control-kind": "studio-double-split-word-counter",
       "data-vt-library-component": "StudioDoubleSplitWordCounter",
       "data-word-count": String(safeOptions.length), "data-size": size,
+      style: focusModeStyle(size),
     }}
     leftRailContent={leftButton} rightRailContent={rightButton}>
     <span className="vt-studio-word-counter__value" aria-live="polite" aria-atomic="true">{current}</span>

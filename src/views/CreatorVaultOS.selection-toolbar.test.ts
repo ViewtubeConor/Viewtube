@@ -23,8 +23,8 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('xl:grid-cols-[minmax(220px,0.72fr)_minmax(0,2.1fr)_minmax(260px,0.9fr)]')
  })
 
- it("keeps Task Center compact while idle and exposes a live job summary", () => {
-  expect(source).toContain('title="Task Center"')
+ it("keeps Activity compact while idle and exposes a live job summary", () => {
+  expect(source).toContain('title="Activity"')
   expect(source).toContain("subtitle={activeVaultTasks.length ?")
   expect(source).toContain("isOpenInitial={Boolean(activeVaultTasks.length || failedVaultTasks.length)}")
   expect(source).toContain("No active jobs")
@@ -32,9 +32,10 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
  })
 
  it("provides duplicate, similarity, and unreferenced-asset review tools", () => {
-  expect(source).toContain('title="Relationships & Duplicates"')
+  expect(source).toContain('title="Similarity & Usage Review"')
   expect(source).toContain('data-vault-relationship-review')
-  expect(source).toContain('data-vault-exact-duplicates')
+  expect(source).toContain('data-vault-inspector-duplicates')
+  expect(source).not.toContain('data-vault-exact-duplicates')
   expect(source).toContain('data-vault-similar-pairs')
   expect(source).toContain('data-vault-unreferenced-assets')
   expect(source).toContain('hammingDistanceHex(')
@@ -58,20 +59,25 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('label="Set Active"')
  })
 
- it("keeps recent completed jobs visible in Task Center history", () => {
+ it("keeps completed jobs collapsed behind Activity history", () => {
   expect(source).toContain('const completedVaultTasks = tasks.filter((task) => task.status === "completed")')
   /* Completed history is collapsed behind an explicit toggle instead of a hard slice. */
-  expect(source).toContain('[...failedVaultTasks, ...activeVaultTasks, ...(showVaultTaskHistory ? completedVaultTasks : completedVa')
+  expect(source).toContain('...(showVaultTaskHistory ? completedVaultTasks : [])')
+  expect(source).toContain('showVaultTaskHistory && tasks.some((task) => task.status === "completed")')
   expect(source).toContain("showVaultTaskHistory")
   expect(source).toContain('data-vault-task-status={task.status}')
   expect(source).toContain('label="Clear Completed"')
  })
 
- it("renders Compare & Versions as its own configurable SubToolbox module", () => {
-  expect(source).toContain('title="Compare & Versions"')
+ it("renders Compare Assets separately while version history belongs to Inspector", () => {
+  expect(source).toContain('title="Compare Assets"')
   expect(source).toContain('persistenceId="vault-compare-versions"')
   expect(source).toContain('moduleStyle("compare-versions" as VaultWorkspaceModuleId)')
   expect(source).toContain('data-vault-compare-versions')
+  expect(source).toContain('isOpenInitial={Boolean(comparePair)}')
+  expect(source).toContain('data-vault-inspector-version-history')
+  expect(source).toContain('aria-label="Version history"')
+  expect(source).not.toMatch(/title="Compare Assets"[\s\S]{0,900}Version History/)
  })
 
  it("preserves the contextual action set and keeps Compare gated to exactly two assets", () => {
@@ -98,7 +104,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('Retry attempts:')
  })
 
- it("exposes task progress as an accessible progress bar in Task Center", () => {
+ it("exposes task progress as an accessible progress bar in Activity", () => {
   expect(source).toContain('role="progressbar"')
   expect(source).toContain('aria-valuemin={0}')
   expect(source).toContain('aria-valuemax={100}')

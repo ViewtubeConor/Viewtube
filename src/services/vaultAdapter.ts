@@ -2,6 +2,7 @@ import type { GenerationArtifact, SuperToolId, VaultAsset, VaultAssetKind } from
 import { nexusSyncService } from "./nexusSyncService"
 import { getVaultAttentionReasons } from "./vaultAttention"
 import { canMutateVaultAsset, isVaultAssetProtected } from "./vaultMutationPolicy"
+import { removeAssetFromVaultCollections } from "./vaultManualCollections"
 
 export type VaultAssetLifecycle =
  | "DRAFT"
@@ -47,7 +48,7 @@ export interface VaultAssetSearchInput {
  tags?: string[]
  tagMode?: "all" | "any"
  source?: VaultAsset["source"] | null
- sort?: "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
+ sort?: "updated-desc" | "updated-asc" | "name-asc" | "name-desc" | "created-desc" | "created-asc" | "kind-asc" | "kind-desc" | "size-desc" | "size-asc" | "tags-asc"
  special?: "active" | "recent" | "generated" | "inbox" | "favorites" | "archive" | "trash" | null
  mimeType?: string | null
  lifecycle?: string | null
@@ -60,6 +61,10 @@ export interface VaultAssetSearchInput {
  orientation?: "all" | "landscape" | "portrait" | "square" | null
  updatedAfter?: number | null
  updatedBefore?: number | null
+ /** Restrict results to this precomputed group-union allow-list before sorting and limiting. */
+ assetIds?: string[] | null
+ unassigned?: boolean
+ untagged?: boolean
  limit?: number
 }
 
@@ -72,12 +77,15 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
  const query = String(input.query || "").trim().toLowerCase()
  const tags = (input.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean)
  const tagMode = input.tagMode || "all"
- const limit = Math.max(1, Math.min(100, input.limit || 25))
+ const limit = Math.max(1, Math.min(100000, input.limit || 25))
+ const allowedAssetIds = input.assetIds == null ? null : new Set(input.assetIds)
 
  const filtered = listVaultAssets()
   .filter((asset) => {
+   if (allowedAssetIds && !allowedAssetIds.has(asset.id)) return false
    if (input.projectId != null && asset.projectId !== input.projectId) return false
    if (input.projectName != null && asset.projectName !== input.projectName) return false
+   if (input.unassigned && (asset.projectId || asset.projectName)) return false
    if (input.toolId != null && asset.toolId !== input.toolId) return false
    if (input.kind != null && asset.kind !== input.kind) return false
    if (input.generationId != null && asset.generationId !== input.generationId) return false
@@ -127,12 +135,13 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    if (input.special === "archive" && !metadata.archivedAt) return false
    if (input.special === "trash" && !metadata.trashedAt) return false
    if (input.special === "active" && (metadata.archivedAt || metadata.trashedAt)) return false
-   if (tags.length) {
-    const assetTags = (asset.tags || []).map((tag) => String(tag).toLowerCase())
-    const matchesTags = tagMode === "any"
-     ? tags.some((tag) => assetTags.includes(tag))
-     : tags.every((tag) => assetTags.includes(tag))
-    if (!matchesTags) return false
+   if (tags.length || input.untagged) {
+    const assetTags = (asset.tags || []).map((tag) => String(tag).trim().toLowerCase()).filter(Boolean)
+    const matchesTags = tags.length
+     ? (tagMode === "any" ? tags.some((tag) => assetTags.includes(tag)) : tags.every((tag) => assetTags.includes(tag)))
+     : false
+    const matchesUntagged = input.untagged === true && assetTags.length === 0
+    if (!matchesTags && !matchesUntagged) return false
    }
    if (query) {
     const haystack = [
@@ -156,6 +165,20 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
     return a.name.localeCompare(b.name)
    case "name-desc":
     return b.name.localeCompare(a.name)
+   case "created-asc":
+    return Number(a.createdAt || 0) - Number(b.createdAt || 0)
+   case "created-desc":
+    return Number(b.createdAt || 0) - Number(a.createdAt || 0)
+   case "kind-asc":
+    return a.kind.localeCompare(b.kind)
+   case "kind-desc":
+    return b.kind.localeCompare(a.kind)
+   case "size-asc":
+    return Number(a.metadata?.byteSize || 0) - Number(b.metadata?.byteSize || 0)
+   case "size-desc":
+    return Number(b.metadata?.byteSize || 0) - Number(a.metadata?.byteSize || 0)
+   case "tags-asc":
+    return (a.tags || []).map((tag) => tag.trim().toLowerCase()).sort().join("|").localeCompare((b.tags || []).map((tag) => tag.trim().toLowerCase()).sort().join("|"))
    case "updated-desc":
    default:
     return b.updatedAt - a.updatedAt
@@ -173,19 +196,24 @@ export const findVaultDuplicateByHash = (contentHash: string): VaultAsset | null
  )) || null
 }
 
-export const addVaultAsset = (
- input: Omit<VaultAsset, "id" | "createdAt" | "updatedAt">,
-): VaultAsset => {
+export const createImportedVaultAssets = (
+ inputs: Array<Omit<VaultAsset, "id" | "createdAt" | "updatedAt">>,
+): VaultAsset[] => {
+ if (!inputs.length) return []
  const now = Date.now()
- const asset: VaultAsset = {
+ const assets = inputs.map((input) => ({
   ...input,
   id: crypto.randomUUID(),
   createdAt: now,
   updatedAt: now,
- }
- writeAssets([asset, ...readAssets()])
- return asset
+ }))
+ writeAssets([...assets, ...readAssets()])
+ return assets
 }
+
+export const addVaultAsset = (
+ input: Omit<VaultAsset, "id" | "createdAt" | "updatedAt">,
+): VaultAsset => createImportedVaultAssets([input])[0]
 
 
 const isProtectedContentMutation = (
@@ -313,6 +341,7 @@ export const deleteVaultAsset = (id: string): boolean => {
  if (!canMutateVaultAsset(existing, "permanent-delete")) return false
 
  writeAssets(assets.filter((asset) => asset.id !== id))
+ removeAssetFromVaultCollections(id)
  return true
 }
 

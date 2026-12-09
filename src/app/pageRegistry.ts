@@ -75,6 +75,7 @@ export const PAGE_REGISTRY: readonly PageRegistryEntry[] = Object.freeze([
  { path: "/", title: "Dashboard", section: "studio", navigationVisibility: "top-nav", lifecycle: "production" },
  { path: "/dashboard-legacy", title: "Dashboard (legacy)", section: "studio", navigationVisibility: "hidden", lifecycle: "legacy" },
  { path: "/studio", title: "Studio Hub", section: "studio", navigationVisibility: "top-nav", lifecycle: "production" },
+ { path: "/development", title: "Development", section: "system", navigationVisibility: "hidden", lifecycle: "lab", description: "Developer workbench, component libraries and complete route directory." },
  { path: "/performance", title: "Performance Hub", section: "analytics", navigationVisibility: "top-nav", lifecycle: "production" },
  { path: "/legacy/channelytics", title: "Channelytics (legacy)", section: "analytics", navigationVisibility: "hidden", lifecycle: "legacy" },
  { path: "/legacy/research-lab", title: "Research Lab (legacy)", section: "reference", navigationVisibility: "hidden", lifecycle: "legacy" },

@@ -1519,11 +1519,7 @@ export const StudioDoubleSplitButton = React.forwardRef<HTMLButtonElement, Studi
       className={studioClasses("vt-studio-double-split-button", className)}
       data-vt-studio-split="double" data-icon-size-variant={iconSizeVariant}
       data-vt-library-component="StudioDoubleSplitButton" {...props}>
-      <span data-vt-studio-split-face="true" data-vt-studio-split="double" data-size={sizeVariant} className="vt-studio-split-face">
-        <StudioSplitIconSection side="start">{leftIcon}</StudioSplitIconSection>
-        <span data-vt-studio-split-label>{children}</span>
-        <StudioSplitIconSection side="end">{rightIcon}</StudioSplitIconSection>
-      </span>
+      <StudioSplitShell layout="double" sizeVariant={sizeVariant} iconLeft={leftIcon} iconRight={rightIcon} faceOnly>{children}</StudioSplitShell>
     </StudioButton>
   ),
 )
@@ -1541,10 +1537,7 @@ export const StudioSplitRightButton = React.forwardRef<HTMLButtonElement, Studio
       className={studioClasses("vt-studio-split-right-button", className)}
       data-split-right="true" data-vt-studio-split="right" data-icon-size-variant={iconSizeVariant}
       data-vt-library-component="StudioSplitRightButton" {...props}>
-      <span data-vt-studio-split-face="true" data-vt-studio-split="right" data-size={sizeVariant} className="vt-studio-split-face">
-        <span data-vt-studio-split-label>{children}</span>
-        <StudioSplitIconSection side="end">{icon}</StudioSplitIconSection>
-      </span>
+      <StudioSplitShell layout="right" sizeVariant={sizeVariant} iconRight={icon} faceOnly>{children}</StudioSplitShell>
     </StudioButton>
   ),
 )
@@ -2357,14 +2350,11 @@ export interface StudioLeftCounterProps extends StudioCounterProps {
 export type StudioLeftWordCounterProps = Omit<StudioCounterProps, "min" | "max" | "step">;
 export type StudioLeftWordSliderProps = Omit<StudioDoubleSplitSliderProps, "min" | "max" | "step" | "leftControls">;
 
-export const STUDIO_LEFT_WORD_OPTIONS = ["ONE", "TWO", "THREE", "FOUR"] as const;
-export type StudioLeftWord = typeof STUDIO_LEFT_WORD_OPTIONS[number];
+import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
+export const STUDIO_LEFT_WORD_OPTIONS = STUDIO_WORD_COUNTER_OPTIONS;
+export const normalizeStudioLeftWordIndex = normalizeStudioWordCounterIndex;
+export type StudioLeftWord = typeof STUDIO_WORD_COUNTER_OPTIONS[number];
 export type StudioLeftWordVariant = StudioLeftWord;
-
-export const normalizeStudioLeftWordIndex = (value: number): number => {
-  if (!Number.isFinite(value)) return 1;
-  return ((Math.round(value) - 1 + STUDIO_LEFT_WORD_OPTIONS.length) % STUDIO_LEFT_WORD_OPTIONS.length + STUDIO_LEFT_WORD_OPTIONS.length) % STUDIO_LEFT_WORD_OPTIONS.length + 1;
-};
 
 /** Three-part counter: square action rails and a flexible full-row value pane. */
 export const StudioCounter: React.FC<StudioCounterProps> = ({
@@ -2792,9 +2782,9 @@ export const StudioLeftWordCounter: React.FC<StudioLeftWordCounterProps> = ({
   value, onValueChange, size = "standard", className, disabled = false, ariaLabel = "Word",
   ...props
 }) => {
-  const wordIndex = normalizeStudioLeftWordIndex(value);
+  const wordIndex = normalizeStudioWordCounterIndex(value);
   const handleValueChange = React.useCallback((nextValue: number) => {
-    onValueChange(normalizeStudioLeftWordIndex(nextValue));
+    onValueChange(normalizeStudioWordCounterIndex(nextValue));
   }, [onValueChange]);
   return (
     <StudioLeftCounter

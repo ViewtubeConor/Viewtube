@@ -13,7 +13,7 @@
 
 ### Why this update exists
 
-The Vault has accumulated overlapping panels, controls, filters and proposed features. The current objective is to simplify the creator-facing product around one useful asset library and one coherent import/organization flow. The supplied Vault wireframes, 60 improvement ideas, November 29 source analysis and earlier Vault plans are consolidated here.
+The Vault has accumulated overlapping panels, controls, filters and proposed features. The current objective is to simplify the creator-facing product around one useful asset library and one coherent import/organization flow. The new SubToolbox utility audit is a required gate: no panel or feature is preserved solely because it exists. The supplied Vault wireframes, 60 improvement ideas, November 29 source analysis and earlier Vault plans are consolidated here.
 
 This section is the **current execution order**. Earlier Lane A–G and Workbench continuation material below is retained as provenance and technical planning history. Do not resume an older phase solely because it remains in this file or has unchecked items in the historical task ledger. Reconcile every candidate against current code, current Task Index state and this plan before implementation.
 
@@ -35,74 +35,61 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 0 — Exact-head reconciliation and baseline
 
-- [x] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests. (2026-12-09 static source audit; target head `1845cbeaa1d8e6562c932edccfa4dce93bf523ee`.)
-- [x] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size. (Findings below.)
-- [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. The canonical Task Index location/state was not discoverable from the current repository search; preserve historical IDs and completed evidence and do not bulk-close or recreate tasks.
-- [x] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices. (2026-12-09: no open Vault-specific PR identified; the 10-31 target and separate `vault/phases-0-1-2-workbench` / `vault/phase-8-operation-store-current` branches are divergent donor lines, not merge-ready replacements.)
-- [ ] Capture a complete baseline focused test, typecheck, changed-file lint, build and desktop/mobile runtime matrix. Partial GitHub Actions evidence is recorded below; local checkout and browser certification remain unavailable in this pass.
+- [x] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests.
+- [x] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size.
+- [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. Preserve historical IDs and completed evidence; do not bulk-close or recreate tasks.
+- [ ] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices.
+- [ ] Capture baseline focused tests, typecheck, changed-file lint, build and desktop/mobile behavior. Record existing failures separately.
 
 **Exit gate:** a source-backed current-state matrix distinguishes VERIFIED, PARTIAL, MISSING, BLOCKED and UNKNOWN. Every proposed change has an exact owner and no-loss migration path.
 
+### Phase 0.5 — SubToolbox usefulness audit and product simplification
 
-### Phase 0 audit snapshot — 2026-12-09
+**Authority:** `tasks/viewtube-vault/SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`
 
-**Exact refs inspected**
+The next product decision is not "what else can we add?" It is "which of these features does an average YouTube creator actually need, and which need their own SubToolbox?" Audit both the visible panels and every meaningful control/action inside them. A useful feature does not automatically justify a standalone panel.
 
-- Implementation target: `fix/studio-controls-regression-recovery-2026-10-31` at `1845cbeaa1d8e6562c932edccfa4dce93bf523ee`.
-- Current default branch: `main` at `524fbcefd37f34b12d34a57d2725b2280c6692ab`.
-- The target branch compares as 68 commits behind `main` and divergent. Its Vault view contains materially more Vault-specific work than the current main view (4,255 lines versus 3,486 at the inspected refs). Do not fast-forward, rebase, merge or replace either line without a path-level preservation audit. Continue this Vault work on an isolated branch based on the designated 10-31 target; treat eventual integration with main as a separate merge gate.
-- Related donor branches found: `vault/phases-0-1-2-workbench` at `a6f5d7f98f70cf6572ce54281e979d8133a4adcd` and `vault/phase-8-operation-store-current` at `460f1f6532c9ba877f32a41a96117d94f7703b5d`. Their existing work is evidence/donor material only until exact file-level comparison proves a needed, non-duplicative change.
-- The two open repository PRs found during this audit concern Partnerships and Studio Controls/Beta domains; neither is a Vault implementation PR.
+**Current disposition based on source review and control-level audit:**
 
-**Source-backed status matrix on the 10-31 target**
+| Panel | Decision |
+|---|---|
+| Workspace Layout | Move to a compact popover/sheet; remove from normal page flow. |
+| Asset Library | Keep as primary/default surface. |
+| Image Workbench | Contextual, only for selected images. |
+| Video Workbench | Contextual, only for selected videos; verify each operation. |
+| Compare & Versions | Merge into Inspector/asset history and contextual Compare. |
+| Import & Tags | Keep Import; move ongoing tag management to Library and selection actions. |
+| Text Editor | Contextual, only for selected/new text assets. |
+| Workspace Notes | Retire from core Vault unless creator testing proves recurring value; preserve/export existing notes and migrate useful notes to asset/project context. |
+| Task Center | Compact activity/status indicator with an on-demand drawer. |
+| Asset Health | Remove as a standalone browser; retain actionable Library filters. |
+| Relationships & Duplicates | Merge duplicate review into import and Inspector; keep lineage in asset history. |
+| Inspector | Keep as the contextual selected-asset details/Quick Look surface. |
 
-| Concern | Status | Exact evidence / implication |
-|---|---|---|
-| Route and page | VERIFIED | `src/app/AppRoutes.tsx` mounts `/vault` to `src/views/CreatorVaultOS.tsx`. The page is an existing integrated workspace, not a blank slate. |
-| Asset identity and storage | VERIFIED | `src/services/vaultAdapter.ts` owns asset records; browser `localStorage` is the current persistence boundary. Do not describe it as server-durable storage. |
-| Import type detection | MISSING (target behavior) | `src/services/vaultImport.ts` classifies from MIME only. No extension map or byte sniffing exists. |
-| Import type override | PRESENT, SHOULD REMOVE | `PendingVaultImport.kind` remains patchable; the view renders a per-row Type dropdown with nine options. |
-| Import mode split | PRESENT, SHOULD REMOVE | The Import Station exposes DIRECT/STAGED; `importTagsMode` also remains in the view and persisted workspace model. |
-| Hidden default tag | PRESENT | The import default is `[\"imported\"]`; the visible import chips are generated from `CORE_TAGS`, which omits `imported`. |
-| Import groups | MISSING | `PendingVaultImport` has no `groupIds`; import UI has no group assignment in staging. |
-| Pending bulk actions | MISSING | Per-row tag editing exists; there is no shared Apply to all / Apply to N selected tag-and-group bar. |
-| Manual groups | VERIFIED, PARTIAL | Existing manual Collections and Brand Kit role are canonical starting points. Current service exposes single-collection membership writes only. |
-| Group cleanup on asset deletion | MISSING | `deleteVaultAsset` removes the asset record but does not clean manual-collection membership. |
-| Search result cap | PRESENT, DEFECT | `searchVaultAssets` clamps results to 100 before the caller can apply group membership. |
-| Group allow-list / Ungrouped filtering | MISSING | Search input has no group allow-list or ungrouped constraint. |
-| Tag search matching | PARTIAL | Search accepts `tags[]` and `tagMode`, but workspace state and view still store one `selectedTag`. |
-| Tag identity and option counts | NOT CONSOLIDATED | No shared normalization/option builder exists; case-insensitive identity is not enforced consistently across the view. |
-| Filter persistence | PARTIAL | Workspace state persists one selected tag, but group selections and multi-tag match mode do not exist. `activeCollectionId` is view-local state. |
-| Batch asset writes | MISSING | Import ingestion uses the per-asset adapter path; no batch import write API exists. |
-| Test quality | PARTIAL | Service tests cover current simple behavior. `CreatorVaultOS.pendingTags.test.ts` and `CreatorVaultOS.zoneTag.test.ts` assert source strings rather than user-visible outcomes. Replace these only when the corresponding behavior is moved or changed. |
+- [x] Create a source-backed disposition for every currently rendered SubToolbox.
+- [x] Inventory every visible control/action/setting within each panel and classify KEEP-CORE, KEEP-CONTEXTUAL, MERGE, REMOVE or VERIFY in `SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`.
+- [x] Simplify the default visible workspace to Asset Library, Import & Tags and contextual Inspector; retain advanced modules in Workspace Layout for opt-in use. Migrate untouched legacy default visibility to the new core without overriding explicitly customized visibility.
+- [ ] Trace each candidate removal through source callers, routes, keyboard shortcuts, workspace persistence IDs, tests, feature flags, task history, canonical services and data ownership.
+- [ ] Identify which existing panels are already contextual and verify that no empty/irrelevant toolbox consumes page space when no compatible asset is selected.
+- [ ] Prototype the target hierarchy: Library, Import, selected-asset Inspector/Edit, compact Activity and explicit Send to ViewTube handoffs.
+- [ ] Run creator task walkthroughs: mixed-file import; find asset; bulk tag/group; preview common media types; edit thumbnail/script; resolve duplicate; inspect version; retry failed job; send asset to Project/ContentBuild.
+- [ ] Remove duplicate entry points only after the replacement owner and migration are verified. Preserve useful services and all user data.
+- [ ] Update workspace-state migrations, behavior tests, capability map, task authority, documentation and desktop/mobile screenshots.
 
-**CI baseline at the inspected target head**
+**Acceptance:** a creator can complete the core asset tasks without navigating a maze of toolboxes; each capability has one clear owner; low-frequency actions are contextual; no asset, group, tag, note, version, lineage or task data is lost; every retained feature has an observable creator outcome. The source-backed panel and control decisions are recorded; dependency tracing, migrations, UI changes and runtime validation are still open.
 
-GitHub Actions run `48295477559` was triggered by the push at the audited head:
-
-- `production-build`: PASS.
-- `local-smoke`: PASS.
-- `test:vault-operation-store`: PASS (5 tests).
-- Existing focused Vault tests observed in the full-suite log, including `vaultImport`, `vaultWorkspaceState`, `vaultManualCollections`, `CreatorVaultOS.pendingTags` and `CreatorVaultOS.zoneTag`: PASS at this head.
-- `full-suite`: FAIL from unrelated current failures, including Brain UI assertions, evidence presentation assertions, a missing `@testing-library/react` package in a settings test, and other non-Vault contracts. The log did not show failures in the focused Vault tests listed above.
-- `static-quality`: FAIL in repository-wide TypeScript checks, with reported failures in Studio component catalogs, Brain services/tests, settings tests and other non-Vault areas.
-- `source-governance` and `focused-contracts`: FAIL in Studio catalog/dropdown contracts, not in the Vault import/group/tag tests.
-- No local command execution, changed-file lint, desktop/mobile browser walkthrough or screenshot certification was performed in this pass.
-
-**Phase 0 disposition**
-
-The static source reconciliation and branch inventory are complete. Phase 0 is **not closed**: canonical Task Index reconciliation and a complete executable/runtime baseline remain outstanding. Phase 1 must be performed as narrow service slices with behavior tests written first. No claim of test success may be based on GitHub source readback alone.
+**Implementation rule:** do not mass-delete services or persistence when removing a SubToolbox. First simplify presentation and ownership, then remove genuinely unused code only after a caller/dependency audit and passing tests.
 
 ### Phase 1 — Data and service foundations
 
-- [ ] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
-- [ ] Extend search inputs with selected-group allow-list and Ungrouped semantics; apply membership filters before result limits/pagination.
-- [ ] Normalize tag identity case-insensitively while retaining a canonical display label.
-- [ ] Compute group/tag counts from live assets and remove stale memberships when an asset is deleted.
-- [ ] Add batch collection membership writes and a batch asset-import write path so multi-file imports do not rewrite the full store once per file.
-- [ ] Add MIME → extension → magic-byte type detection and a table-driven test suite for generic/empty MIME and common file types.
-- [ ] Add backward-compatible workspace-state migration from selectedTag to selectedTags[] and persist selectedGroupIds, selectedTags and tagMatch.
-- [ ] Stabilize tag hotkey order using pinned tags first, then alphabetical; do not derive hotkeys from a shifting alphabetical array alone.
+- [x] Add or consolidate pure helpers for normalized tags, tag option counts, selected-tag migration and group allow-list resolution.
+- [x] Extend search inputs with selected-group allow-list and Ungrouped semantics; apply membership filters before result limits/pagination.
+- [x] Normalize tag identity case-insensitively while retaining a canonical display label.
+- [x] Compute group/tag counts from live assets and remove stale memberships when an asset is deleted.
+- [x] Add batch collection membership writes and a batch asset-import write path so multi-file imports do not rewrite the full store once per file.
+- [x] Add MIME → extension → magic-byte type detection and focused tests for generic/empty MIME and common file types.
+- [x] Add backward-compatible workspace-state migration from selectedTag to selectedTags[] and persist selectedGroupIds, selectedTags and tagMatch.
+- [x] Stabilize tag hotkey order using pinned tags first, then alphabetical; do not derive hotkeys from a shifting alphabetical array alone.
 
 **Acceptance:** service tests prove group union (including assets beyond the former first 100), Ungrouped, ANY/ALL tags, case normalization, migration, stale-group handling, type detection and one-write batch behavior. Existing asset IDs and collection memberships remain intact.
 
@@ -115,14 +102,14 @@ The static source reconciliation and branch inventory are complete. Phase 0 is *
 
 ### Phase 2 — Unified Library toolbar and filters
 
-- [ ] Place Search (with clear action), Sort, Groups, Tags and Filter access in one compact Library toolbar.
-- [ ] Sort by Title, Date, Type, Size, Last edited and Tag(s); define the date field explicitly and handle missing metadata deterministically.
-- [ ] Add Groups multi-select legend with live counts, Ungrouped, ALL GROUPS placeholder and SHOW ALL clear behavior.
-- [ ] Add Tags multi-select legend with live counts, Untagged, ALL TAGS placeholder, and ANY/ALL switch.
-- [ ] Add removable active-filter chips and one Clear all action.
-- [ ] Show Showing N of M when filters are active; add filter-aware zero-result states.
-- [ ] Persist the selected filters and match mode.
-- [ ] Remove duplicate tag-filter controls from secondary panels once parity is verified.
+- [x] Place Search (with clear action), Sort, Groups, Tags and Filter access in one compact Library toolbar.
+- [x] Sort by Title, Date (createdAt), Type, Size, Last edited (updatedAt) and Tag(s); missing sizes sort as zero.
+- [x] Add Groups multi-select legend with live counts, Ungrouped, ALL GROUPS placeholder and SHOW ALL clear behavior.
+- [x] Add Tags multi-select legend with live counts, Untagged, ALL TAGS placeholder, and ANY/ALL switch.
+- [x] Add removable active-filter chips and one Clear all action.
+- [x] Show Showing N of M when group/tag filters are active and progressively load additional results; filter-specific empty-state wording remains to verify.
+- [x] Persist the selected filters and match mode.
+- [x] Remove duplicate tag-filter controls from the Filters panel; Zone Tag remains an import drop-target, not a filter.
 - [ ] Reuse the existing StudioLegendMultiDropdown. Add searchable behavior to the shared primitive only if tag/group scale and measured usability justify the cross-system change; do not create a Vault-only dropdown.
 - [ ] Ensure mobile menus use the established sheet/panel pattern and do not overflow at narrow widths.
 
@@ -130,18 +117,18 @@ The static source reconciliation and branch inventory are complete. Phase 0 is *
 
 ### Phase 3 — Simplified Import & Tags
 
-- [ ] Remove the per-file Type dropdown and show detected type as a read-only badge.
-- [ ] Remove the TAGS/IMPORT mode split and DIRECT/STAGED mode selector when the unified flow is ready.
-- [ ] Add single and batch file intake with staging rows and per-file status.
-- [ ] Add Apply to all controls for tags and groups.
-- [ ] Add row selection and Apply to N selected controls for tags and groups.
+- [x] Remove the per-file Type dropdown and show detected type as a read-only badge.
+- [x] Remove the TAGS/IMPORT mode split and DIRECT/STAGED mode selector; use Skip review when no duplicates.
+- [x] Add single and batch file intake with staging rows and per-file READY/DUPLICATE status.
+- [x] Add Apply to all controls for tags and groups.
+- [x] Add row selection and Apply to N selected controls for tags and groups.
 - [ ] Keep per-row tag/group editing and make the imported default tag visible and removable.
 - [ ] Apply import defaults at staging time; changing defaults later must not rewrite existing staged rows.
-- [ ] Add group multi-select and optional canonical Project assignment during import.
+- [x] Add group multi-select and canonical Project-ID assignment during import; free-text project names are not accepted.
 - [ ] Replace the two-mode choice with Skip review when no duplicates, preserving safe duplicate-preflight behavior.
-- [ ] Add actionable preflight failures, retry, per-file progress and batch summary.
+- [x] Add actionable preflight failures, retry, per-file task progress, and batch import summary; failed rows remain staged and cannot be ingested until retried or rejected.
 - [ ] Preserve exact-duplicate resolution to the existing canonical asset.
-- [ ] Verify Zone Tag behavior against the new tag controls rather than preserving duplicate tag-management UI.
+- [x] Retain Zone Tag as a drop-to-import tag action, not a second library filter.
 
 **Acceptance:** mixed file types are detected without a type selector; tags/groups apply to all or exactly the selected staged rows; removing the imported chip removes it from applicable staged rows; duplicate/failed items remain understandable and recoverable; no accidental project-name-only relationship is created.
 
@@ -194,6 +181,17 @@ The static source reconciliation and branch inventory are complete. Phase 0 is *
 The existing broader Workbench plan includes Project Builder donor upgrades, editor transforms and matching-tool donor harvests. Those are not part of the first Vault simplification release. Keep them only where already implemented and verified or where a separate existing owner/plan explicitly requires them. Revisit them after the core library/import workflow is stable and after a gap audit proves a creator-facing need.
 
 Do not automatically create sixty implementation tasks from the sixty ideas. Ideas remain candidates; implement only the subset that improves the core workflow and is accepted through the existing task/convergence process.
+
+
+### 2026-12-09 — Execution record: first implementation slice
+
+- **Reconciled base:** `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`.
+- **Isolated implementation branch:** `codex/vault-service-foundations-2026-12-09-rebased`, based on that exact branch head. No production/default branch was modified.
+- **Implemented:** MIME/extension/magic-byte detection; immutable detected type; pending tag/group helpers; batch asset creation; batch group membership; stale membership cleanup; group allow-list filtering before limit; unassigned/untagged search; persistent multi-group/multi-tag state; Groups/Tags toolbar legends; ANY/ALL; counts; progressive loading; requested sort dimensions; simplified import staging with default groups/tags, bulk apply and selected-row apply; skip-review checkbox.
+- **Tests added/updated:** Vault import, library-filter helper, adapter, manual-collection and workspace migration coverage; updated the manual-collection view contract test for centralized group filtering.
+- **CI evidence (run 48305422156, head `4c33c4775edb4ac5e101d05de63854fb4e0c1d16`):** `production-build` PASS; `local-smoke` PASS; `calendar-contracts`, `brain-quality-loop`, and `conversation-handoff-contract` PASS. `full-suite` FAIL with numerous pre-existing Studio/Brain failures and one new Vault adapter fixture expectation error (the assigned test asset was also untagged); that fixture was corrected in commit `2fa1107379b042101be58da8ea3a03b25f064952`. `static-quality` FAIL included one Vault view declaration-order error (`groupAllowList` used before declaration) plus unrelated repository-wide TypeScript failures; the Vault error was corrected in commit `8ce4d1e800b3994f7ffe5fa55896f297e7d078d8`. `focused-contracts` and `source-governance` fail in existing Studio control/catalog contracts. `gemini-governance` fails in the unrelated Gemini key-context contract. No CI rerun has yet certified the two Vault corrections.
+- **Not yet certified:** Full test suite, typecheck, lint, production build at the latest head, desktop/mobile runtime flows and screenshot acceptance remain open. Phase 1/2/3 code slices are implemented, but acceptance gates remain open until the corrected head passes focused Vault tests and the runtime matrix.
+- **Next:** complete Phase 0.5's control-by-control inventory and creator-utility decisions before further UI expansion; then rerun CI on the corrected head; resolve any Vault-specific failures; inspect focused Vault tests separately from inherited failures; then verify desktop/mobile and update the action capability map from tested behavior. Reconcile outstanding Task Index items before closing Phase 0.
 
 ### Key risks
 
@@ -639,3 +637,41 @@ Confirmed source findings:
 - Multiline text areas remain tall enough for real editing; mobile input font-size contract is preserved.
 - No behavior, metadata, derivative lineage, import review, or handoff semantics regress.
 - Exact commit has a successful build and the desktop/portrait/landscape screenshot review is recorded.
+
+
+### 2026-12-09 — Execution record: simplified default workspace
+
+- **Branch:** `codex/vault-service-foundations-2026-12-09-rebased`.
+- **Implemented:** the default visible Vault modules are now Asset Library, Import & Tags and Inspector. Image/Video Workbench, Compare & Versions, Text Editor, Workspace Notes, Task Center, Asset Health and Relationships & Duplicates remain available as opt-in workspace modules; no underlying service, asset, note, task, version, group or relationship data was deleted.
+- **Migration safety:** an untouched legacy default layout is migrated to the simplified visibility set. Explicitly customized module visibility is preserved. The module-order registry remains complete so users can re-enable and arrange advanced modules.
+- **Regression coverage added:** default visibility, migration from the prior default layout and preservation of creator-customized visibility.
+- **Verification:** GitHub Actions release-gates workflow runs 414 (pull_request) and 415 (push) were queued/in progress at the time of this record. No test, typecheck, build or runtime result is claimed until those runs finish and the focused Vault behavior is inspected.
+- **Next implementation slice:** move Image/Video/Text editing behind selected-asset contextual actions; merge Compare/Versions and duplicate review into Inspector/import; compact Task Center into activity-only UI; remove standalone Health/Relationships/Notes panels only after caller, persistence and migration checks.
+
+
+### 2026-12-09 — Execution record: contextual workbench access
+
+- **Implemented:** Inspector's existing adaptive workbench actions for Compare, Image Edit and Video Process now reveal the relevant module if it is hidden, then navigate to it. This fixes the default-layout dead end where an Inspector action attempted to scroll to a module hidden by the simplified workspace.
+- **Behavior:** revealing a module appends it to the visible module list only if it is not already present; existing module order and visibility are otherwise preserved.
+- **Tests:** added idempotent visibility-helper tests and a dedicated `npm run test:vault-workspace` command; added that command to the focused-contracts release-gate workflow.
+- **No destructive changes:** editors and compare/version services remain intact; this slice only makes contextual actions reliably reachable.
+- **CI baseline:** the previous release-gates run 417 completed with failure. Production build and local smoke passed. Failures included repository-wide unrelated TypeScript errors, Studio controls/catalog contracts, Gemini key context contract, and existing full-suite failures. The Vault workspace tests were not separately included in the focused-contracts job at that time. This is why the new focused Vault test command is now wired into CI.
+- **Next:** route text editing through Inspector for text/document assets; fold duplicate review and version history into the selected-asset context; replace Task Center's permanent panel with an activity entry point; preserve/export Workspace Notes before retiring their standalone surface.
+
+
+### 2026-12-09 — Execution record: contextual text editing
+
+- **Implemented:** selected text/Markdown documents now expose an **Edit Text Document** action in Inspector. It reveals the Text Editor module if hidden and navigates to it; the existing selected-document loading and save behavior remains the source of truth.
+- **Tests:** extended the contextual module visibility contract to cover text-editor reveal.
+- **Simplification outcome:** text editing remains a capability for creators who need it, but it no longer needs to be part of the default visible workspace or a separate first-stop navigation step.
+
+
+### 2026-12-09 — Execution record: Inspector, Compare and Activity consolidation
+
+- **Version history:** moved the canonical version stack and detach-version action from the standalone Compare & Versions panel into the selected-asset Inspector under Version History. Compare is now labeled Compare Assets and opens only when an actual two-asset comparison is active.
+- **Duplicate review:** exact SHA-256 duplicate groups now appear in the selected asset's Inspector, scoped to groups containing that asset. The separate Similarity & Usage Review panel now focuses on visual similarity and ContentBuild usage signals; it no longer duplicates exact duplicate review. Workspace labels now use Activity and Similarity & Usage Review consistently.
+- **Activity:** renamed Task Center to Activity. Active and failed jobs remain visible with progress, inspect details and supported retry. Completed jobs are hidden until View Task History is explicitly enabled; Clear Completed is available only while history is open.
+- **Regression coverage:** updated the CreatorVaultOS selection/Inspector contract tests for version ownership, duplicate ownership, Compare visibility and Activity history behavior.
+- **Preservation:** no task records, versions, duplicate assets, notes or relationship data are deleted. The existing persistence IDs and service ownership are retained.
+- **Verification:** release-gates run 48369174594 passed the production build, local smoke, calendar contracts, Brain quality loop and conversation/document contracts. Vault-specific checks passed: `vault-workspace` (11 tests), `vault-operation-store` (5 tests), and the newly wired `CreatorVaultOS.selection-toolbar.test.ts` (10 tests). The focused job still fails later in the pre-existing Studio counter/dropdown regression contract; source-governance and Gemini governance also fail in unrelated catalog/Brain areas. Full-suite and typecheck jobs were still running at the time of this record. Runtime desktop/mobile walkthrough and final CI acceptance remain open.
+- **Next:** reduce Workspace Notes to a safe export/migration path and remove it from the core workspace picker; make the workspace preferences affordance compact; replace the standalone Asset Health surface with equivalent Library filters; then finish the Similarity & Usage Review scope and audit unused panel callers before removing any persistence or services.
