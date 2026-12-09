@@ -5,6 +5,7 @@ import {
   signQuote,
   QuoteSecretMissingError,
 } from "./ai-credit-pricing.mjs";
+import { spendGuard } from "./ai-spend-guard.mjs";
 import {
   consumeOAuthState,
   consumeAiCredits,
@@ -1002,6 +1003,24 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
       throw error;
     }
     if (!authorized.ok) return json(res, authorized.status, { error: "A signed credit quote is required.", reason: authorized.reason }), true;
+
+    // Task 14: kill switches and spend limits are enforced here, on the server,
+    // before any credits are held. The browser cannot opt out of either.
+    const clientIp = String(req.headers?.["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+    const gate = spendGuard.check({
+      accountId: userId,
+      ip: clientIp,
+      credits: authorized.credits,
+      modality: String(authorized.quote?.capability || "text"),
+    });
+    if (!gate.ok) {
+      const status = gate.reason.startsWith("kill_switch") ? 503 : 429;
+      return json(res, status, {
+        error: "AI generation is temporarily unavailable.",
+        reason: gate.reason,
+        retryAfterSeconds: gate.retryAfterSeconds,
+      }), true;
+    }
     try {
       const result = await reserveAiCredits(userId, {
         credits: authorized.credits,
@@ -1009,6 +1028,9 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
         metadata: { ...(payload.metadata || {}), quoteId: authorized.quote.quoteId, modelId: authorized.quote.modelId },
       });
       if (!result.allowed) return json(res, 409, { error: "Insufficient AI credits.", ...result }), true;
+      // The hold succeeded, so the spend counts against the rate limits.
+      spendGuard.begin({ accountId: userId, ip: clientIp, credits: authorized.credits });
+      spendGuard.finish();
       return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;
     } catch (error) {
       return json(res, 400, { error: error instanceof Error ? error.message : "Credit reservation failed." }), true;
