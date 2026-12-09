@@ -262,6 +262,7 @@ const CreatorVaultOS: React.FC = () => {
  const [refreshTick, setRefreshTick] = useState(0)
  const [query, setQuery] = useState(initialWorkspace.query)
  const [filterKind, setFilterKind] = useState<"all" | VaultAssetKind>(initialWorkspace.filterKind)
+ const [libraryLimit, setLibraryLimit] = useState(100)
  const [selectedTags, setSelectedTags] = useState<string[]>(initialWorkspace.selectedTags.map(normalizeVaultTag))
  const [selectedGroupIds, setSelectedGroupIds] = useState<string[]>(initialWorkspace.selectedGroupIds)
  const [tagMatch, setTagMatch] = useState<"any" | "all">(initialWorkspace.tagMatch)
@@ -450,7 +451,7 @@ const CreatorVaultOS: React.FC = () => {
  const checklistItems = useMemo(() => listVaultChecklistItems(), [checklistRefresh])
  const customFields = useMemo(() => listVaultCustomFields(), [customFieldRefresh])
  const explorerGroups = useMemo(() => buildVaultExplorerGroups(allAssets), [allAssets])
- const visibleAssets = useMemo(() => searchVaultAssets({
+ const librarySearchInput = useMemo(() => ({
   query,
   kind: filterKind === "all" ? null : filterKind,
   tags: selectedTags.filter((tag) => tag !== "__untagged__"),
@@ -473,13 +474,20 @@ const CreatorVaultOS: React.FC = () => {
   maxDurationSec: filterMaxDuration ? Number(filterMaxDuration) : null,
   minBytes: filterMinBytesMb ? Number(filterMinBytesMb) * 1024 * 1024 : null,
   maxBytes: filterMaxBytesMb ? Number(filterMaxBytesMb) * 1024 * 1024 : null,
-  limit: 100,
  }), [
   query, filterKind, selectedTags, tagMatch, groupAllowList, explorerProject, source, sort, special,
   filterLifecycle, filterOrientation, filterUpdatedFrom, filterUpdatedTo, filterMimeType,
   filterMinWidth, filterMinHeight, filterMinDuration, filterMaxDuration, filterMinBytesMb,
-  filterMaxBytesMb, refreshTick,
+  filterMaxBytesMb,
  ])
+ const visibleAssets = useMemo(
+  () => searchVaultAssets({ ...librarySearchInput, limit: libraryLimit }),
+  [librarySearchInput, libraryLimit, refreshTick],
+ )
+ const filteredAssetCount = useMemo(
+  () => searchVaultAssets({ ...librarySearchInput, limit: 100000 }).length,
+  [librarySearchInput, refreshTick],
+ )
 
  useEffect(() => {
   writeVaultWorkspaceState({
@@ -2770,6 +2778,20 @@ const CreatorVaultOS: React.FC = () => {
            : "No Vault assets yet. Use Import Station to stage your first batch."}</StudioTextBox>
         )}
        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2" data-vault-library-result-count>
+         <div className="text-[10px] font-black uppercase opacity-65" role="status" aria-live="polite">
+          Showing {visibleAssets.length} of {filteredAssetCount} matching assets · {allAssets.length} total assets
+         </div>
+         {visibleAssets.length < filteredAssetCount ? (
+          <button
+           type="button"
+           className="min-h-9 border-2 border-current px-3 text-[10px] font-black uppercase"
+           onClick={() => setLibraryLimit((current) => Math.min(current + 100, filteredAssetCount))}
+          >
+           Load 100 more · {filteredAssetCount - visibleAssets.length} remaining
+          </button>
+         ) : null}
+        </div>
       </SubToolbox>
       </div>
 
