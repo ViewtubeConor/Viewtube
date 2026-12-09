@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioLeftWordCounter, StudioLeftWordSlider, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
+import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioLeftWordCounter, StudioLeftWordSlider, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
 import { StudioInteractiveChecklist } from "./StudioInteractiveChecklist"
 import { StudioHubCompletePrimitiveCatalog } from "../../components/studio-hub/StudioHubCompletePrimitiveCatalog"
 import { StudioHubConfirmedPrimitiveCatalog } from "../../components/studio-hub/StudioHubConfirmedPrimitiveCatalog"
@@ -1735,5 +1735,33 @@ describe("Studio module visual regression contracts", () => {
     expect(css).toContain("width: max-content;");
     expect(css).toContain("flex-direction: row;");
     expect(css).toContain("flex-wrap: nowrap;");
+  });
+});
+
+describe("shared split button shell geometry", () => {
+  it("renders split-left, split-right, and double-split buttons through the shared face-only shell", () => {
+    const html = renderToStaticMarkup(
+      <>
+        <StudioSplitLeftButton icon={<span>L</span>}>LEFT</StudioSplitLeftButton>
+        <StudioSplitRightButton icon={<span>R</span>}>RIGHT</StudioSplitRightButton>
+        <StudioDoubleSplitButton leftIcon={<span>L</span>} rightIcon={<span>R</span>}>DOUBLE</StudioDoubleSplitButton>
+      </>
+    );
+    expect(html.match(/data-vt-studio-split-face="true"/g)).toHaveLength(3);
+    expect(html).toContain('data-vt-studio-split="left"');
+    expect(html).toContain('data-vt-studio-split="right"');
+    expect(html).toContain('data-vt-studio-split="double"');
+    expect(html).toContain('data-vt-library-component="StudioSplitLeftButton"');
+    expect(html).toContain('data-vt-library-component="StudioSplitRightButton"');
+    expect(html).toContain('data-vt-library-component="StudioDoubleSplitButton"');
+  });
+
+  it("gives the button root the only perimeter and contains the borderless face", () => {
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-button-geometry.css"), "utf8");
+    expect(css).toContain('button[data-vt-studio-button="true"]:is([data-vt-studio-split], [data-split-left="true"])');
+    expect(css).toContain("border: var(--vt-studio-control-stroke, 3px) solid #000;");
+    expect(css).toContain("height: 100%;");
+    expect(css).toContain("border: 0;");
+    expect(css).toContain("overflow: hidden;");
   });
 });

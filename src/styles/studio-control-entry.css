@@ -30,9 +30,10 @@
    MUST remain last so it wins over recovery / distill sheets. */
 @import "./studio-control-corrections-10-31.css";
 
-/* Single sources for split icon sections and the text caret. Imported after
-   every other studio sheet; no other sheet sizes split icons or carets. */
+/* Final shared geometry owners: split icon sections, split button perimeters,
+   and the text caret. Keep these after family/correction layers. */
 @import "./studio-split-icon-section.css";
+@import "./studio-split-button-geometry.css";
 @import "./studio-text-caret.css";
 
 /* STUDIO-30: Data Visual module chrome composition (canvas geometry stays in
