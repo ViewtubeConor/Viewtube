@@ -20,7 +20,7 @@ test("StudioCounter is a new button-only double-split primitive across all three
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
   assert.match(source, /layout\s*=\s*"double"/)
-  assert.match(source, /data-vt-library-component": "StudioCounter"/)
+  assert.match(source, /data-vt-library-component": props\["data-vt-library-component"\] \?\? "StudioCounter"/);
   assert.match(source, /<span className="vt-studio-counter__value"/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-counter,[\s\S]*?width:\s*100%/)
@@ -36,8 +36,8 @@ test("StudioSideCounter is a new button-only split-right primitive with a divide
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
   assert.match(source, /layout="right"/)
-  assert.match(source, /data-vt-library-component": "StudioSideCounter"/)
-  assert.match(source, /<span className="vt-studio-side-counter__value"/)
+  assert.match(source, /data-vt-library-component="StudioCounter"/);
+  assert.match(source, /<StudioCounter/);
   assert.match(source, /<ChevronUp/)
   assert.match(source, /<ChevronDown/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
