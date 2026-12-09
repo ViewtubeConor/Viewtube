@@ -2397,7 +2397,7 @@ export const StudioCounter: React.FC<StudioCounterProps> = ({
       rightRailContent={layout === "left" ? undefined : layout === "double" ? horizontalRight : verticalActions}
       shellProps={{ ...props, "data-vt-interaction-focus": interactionFocus.active ? "true" : undefined, onPointerDownCapture: interactionFocus.start, onPointerUpCapture: interactionFocus.end, onPointerCancelCapture: interactionFocus.end, role: "group", "aria-label": ariaLabel, "data-vt-studio-control-family": "counter", "data-vt-studio-control-kind": "studio-counter", "data-vt-library-component": props["data-vt-library-component"] ?? "StudioCounter", "data-vt-counter-layout": layout }}
     >
-      <span className="vt-studio-counter__value" data-vt-studio-counter-value aria-live="polite">{displayValue ?? String(current)}</span>
+      <span className={layout === "double" ? "vt-studio-counter__value" : "vt-studio-side-counter__value"} data-vt-studio-counter-value aria-live="polite">{displayValue ?? String(current)}</span>
     </StudioSplitShell>
   );
 };
