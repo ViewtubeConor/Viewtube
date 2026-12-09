@@ -71,6 +71,15 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 
+## Registered domain authorities
+
+The canonical domain directory is `registry.json` (entries with class `DOMAIN_AUTHORITY`). Current domain authorities relevant to the Sovereign System mission:
+
+- [Studio Controls](domains/STUDIO_CONTROLS.md) — primitives, tokens, control CSS, catalog, and visual certification.
+- [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — beta branch provenance, feature preservation, and selective integration.
+
+Domains are independent siblings under shared governance. No pairwise cross-domain system is created by default.
+
 ## Documentation operations
 
 | Subject | Canonical document |
