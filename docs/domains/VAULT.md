@@ -54,6 +54,21 @@ A capability belongs in Vault only when it materially improves asset intake, org
 
 This document is the product/domain authority for Vault purpose, boundaries, user workflows, simplification decisions and domain-level priorities.
 
+### Reference pattern for future page domains
+
+This Vault domain also establishes a reusable structure for future page-scoped work domains such as Studio, Analytics and other ViewTube pages. Reuse the governance and documentation pattern, not Vault-specific capabilities:
+
+- define the page's purpose and explicit non-goals;
+- establish one product-facing owner and map adjacent system ownership;
+- describe the primary creator workflow and page information architecture;
+- define the core entities, controls, filters and state boundaries;
+- separate current capabilities from planned ideas and unverified claims;
+- maintain one controlling implementation plan with ordered phases and observable acceptance;
+- link existing task identities, technical authorities, skills and verification evidence;
+- preserve prior work and provenance while removing duplicate presentation and competing ownership.
+
+Each future page domain remains independent under the Master Sovereign System. Shared governance applies, but no permanent cross-domain integration layer is created unless a concrete dependency requires it.
+
 The existing technical authority remains `docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md`. It owns detailed technical capability contracts, operation semantics, lineage, adaptive workbench architecture and technical verification requirements. The short `docs/Vault.md` page is the navigation overview. The active implementation plan remains `tasks/viewtube-vault/plan.md`; the existing task ledger remains subject to Task Authority.
 
 Authority order:
