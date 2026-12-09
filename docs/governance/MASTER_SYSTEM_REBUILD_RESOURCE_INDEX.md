@@ -1,54 +1,54 @@
 # ViewTube Master System Rebuild Resource Index
 
-**Purpose:** Single navigation index for the master resources used to reconstruct and continue ViewTube.
+**Purpose:** Single navigation index for master resources used to reconstruct and continue ViewTube.
 
-**Operational front door:** [ViewTube Sovereign Master System — Master Operating Document](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) (`DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`)
+**Operational front door:** [Master Operating Document](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md)  
+**AI agent prompt:** [SOVEREIGN_AI_AGENT_PROMPT.md](SOVEREIGN_AI_AGENT_PROMPT.md)  
+**Update plan:** [VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md)  
+**Requirements plan:** [VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)
 
-**Requirements / architecture plan:** [ViewTube Sovereign System — Initial Implementation Plan](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`)
+## Sovereign operating set (current)
 
-## Master systems
-
-| System | Canonical resource | Status | Notes |
+| Resource | Path | Role | Status |
 |---|---|---|---|
-| Sovereign Master (ops) | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` | FOUNDATION | Front door, work register, program log |
-| Sovereign plan (reqs) | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | PROPOSED | Requirements, 10 systems, 47 decisions |
-| Conversation OS | `docs/governance/CONVERSATION_OS.md` or existing canonical equivalent | TO RECONCILE | Do not create a competing OS |
-| Documentation Governance | existing canonical governance resource under `docs/governance/` | TO RECONCILE | Consolidate overlaps |
-| Vault / Asset Workbench | `docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md` | PLANNED | Create only if no equivalent exists |
-| Quick Wins 100 | existing tracker/plan or `docs/governance/QUICK_WINS_100_MASTER.md` | PLANNED | Recover before recreating |
-| Account System | `docs/account/VIEWTUBE_ACCOUNT_SYSTEM_MASTER.md` | PLANNED | Lane 2 architecture work |
+| Master operating document | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` | Front door, journal, grids | ACTIVE foundation |
+| AI agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` | Copy-ready agent instructions | ACTIVE |
+| Update implementation plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` | Phases A–F + design-wish checklist | ACTIVE |
+| Requirements / architecture plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | 10 systems, 47 decisions | PROPOSED |
+| Task Index operating guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` | Index process + skill summary | ACTIVE |
+| Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Status mapping + dual-write | ACTIVE interim |
+| Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed mutation policy | ACTIVE |
+| Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Donor/merge record | ACTIVE |
+| Docs index | `docs/Index.md` | Navigation | ACTIVE |
 
-## Shared resources
+## Other master systems
 
-- `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` (operational master)
-- `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` (plan)
-- `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)
-- `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`
+| System | Canonical resource | Status |
+|---|---|---|
+| Conversation OS | `docs/governance/CONVERSATION_OS.md` | TO RECONCILE |
+| Documentation Governance | `docs/governance/DOCUMENTATION.md` | ACTIVE |
+| Crown | `docs/governance/CROWN.md` | ACTIVE (read-only task status) |
+| Verification | `docs/governance/VERIFICATION.md` | ACTIVE |
+| Vault / Asset Workbench | `docs/vault/…` | PLANNED if missing |
+| Quick Wins 100 | recover before recreate | PLANNED |
+| Account System | recover before recreate | PLANNED |
 
-## Required supporting artifacts
+## Shared / donor
 
-- system inventory
-- source map
-- ownership map
-- dependency map
-- migration/consolidation matrix
-- verification matrix
-- handoff/receipt record
-- program work log (hosted in master document §16 until WS-07 binds storage)
+- `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)  
+- `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`  
+- Task Index HTML working copy: workspace `artifacts/task-index/ViewTube-Task-Index.html` (land under `docs/recovery/task-index/` when size allows)
 
-## Source classes
+## Program log
 
-1. current `main`
-2. verified implementation/tests/deployments
-3. current project documents
-4. explicit user-approved decisions
-5. recovery artifacts
-6. historical branches/PRs
-7. conversation-derived plans
-8. external prior art
+Hosted in Master journal until WS-07 binds storage. Default email: `Viewtubeconor@proton.me`.
+
+## Source classes (priority order)
+
+1. current `main` · 2. verified implementation · 3. current project documents · 4. explicit user decisions · 5. recovery artifacts · 6. historical branches/PRs · 7. conversation plans · 8. external prior art  
 
 Lower-ranked material must not silently override higher-ranked evidence.
 
 ## Status rule
 
-This index tracks the rebuild program. It does not claim that a listed resource has been implemented merely because a target filename is proposed.
+This index does not claim implementation merely because a filename is listed.
