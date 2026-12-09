@@ -375,6 +375,8 @@ const CreatorVaultOS: React.FC = () => {
  useEffect(() => {
   const liveGroupIds = new Set(manualCollections.map((group) => group.id))
   setSelectedGroupIds((current) => current.filter((id) => id === "ungrouped" || liveGroupIds.has(id)))
+  setImportGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
+  setBulkGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
  }, [manualCollections])
  const brandKit = useMemo(
   () => manualCollections.find((collection) => collection.role === "brand-kit") || null,
@@ -1126,6 +1128,7 @@ const CreatorVaultOS: React.FC = () => {
    }
   })
   assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
+  if (groupAssignments.size) setManualCollectionRefresh((value) => value + 1)
   return created
  }
 
