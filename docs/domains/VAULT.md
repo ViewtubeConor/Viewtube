@@ -350,7 +350,69 @@ These are domain opportunities, not sixty approved implementation tasks. The fir
 59. Add a clear storage-health view for supported adapters, distinguishing local cache/quota from durable server storage.
 60. Complete keyboard, touch, focus, screen-reader and responsive verification for the core library/import workflows.
 
-## 12. Simplification rules
+## 12. SubToolbox utility and simplification audit
+
+The controlling assessment for current panels is `tasks/viewtube-vault/SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`. Every SubToolbox and every meaningful control inside it must justify its existence by helping an average YouTube creator import, find, organize, preview, manage, edit or prepare assets.
+
+The governing question is:
+
+> Would a typical YouTube creator regularly need this capability to manage assets and content, and does it need a separate SubToolbox to do that?
+
+A feature can be useful without deserving a permanent panel. Distinguish **feature utility** from **panel utility**. Preserve a useful capability but move it into a contextual surface when it is needed only for a selected asset, an import, a duplicate, a version stack or an active background task.
+
+### Current panel disposition
+
+| Existing panel | Product decision |
+|---|---|
+| Workspace Layout | Remove from normal page flow; keep preferences in a compact popover/sheet. |
+| Asset Library | Keep as the primary/default surface. |
+| Image Workbench | Keep contextual for selected images. |
+| Video Workbench | Keep contextual for selected videos; verify each operation. |
+| Compare & Versions | Merge into Inspector/asset history and contextual Compare. |
+| Import & Tags | Keep Import as core; consolidate tag management into Library and selection actions. |
+| Text Editor | Keep contextual for text/Markdown assets. |
+| Workspace Notes | Remove from core Vault unless creator testing proves recurring need; preserve/export existing notes and migrate useful notes to asset/project context. |
+| Task Center | Keep as compact activity/status entry and on-demand drawer. |
+| Asset Health | Remove as standalone browser; expose actionable states as Library filters. |
+| Relationships & Duplicates | Merge exact duplicate review into import and contextual Inspector; keep relationships/lineage with asset history. |
+| Inspector | Keep as the contextual selected-asset details surface, including Quick Look. |
+
+### Required feature-level decision
+
+For every control, action, setting, section, and supporting service, classify it:
+- **KEEP — CORE:** directly supports a frequent creator task.
+- **KEEP — CONTEXTUAL:** valuable only for a selected asset, action, or active task.
+- **MERGE:** duplicate entry point or responsibility; retain one canonical owner.
+- **REMOVE FROM VAULT:** no meaningful average-creator outcome, redundant, misleading, or owned elsewhere.
+- **VERIFY:** usefulness or actual wiring is not yet demonstrated.
+
+Do not preserve a control merely because it exists. Do not remove a backend capability merely because its current panel is removed. Search callers, task history, workspace persistence, data ownership, permissions, lineage and migration requirements first. Preserve creator data and canonical services unless their removal is separately justified and verified.
+
+### Single-owner rules
+
+- Search, sort, view and filters: Asset Library toolbar.
+- Groups and tags: Library legends plus contextual single/bulk selection actions.
+- Import defaults and staged assignments: Import staging only.
+- Bulk actions: one selection action bar.
+- Selected metadata, provenance and Quick Look: Inspector.
+- Versions, derivatives and lineage: Inspector asset history.
+- Exact duplicates: import preflight and contextual duplicate resolution.
+- Image/video/text editing: selected-asset type-specific Edit action.
+- Background progress and failures: compact Activity indicator and drawer.
+- Readiness gaps: actionable Library filters, not a duplicate asset browser.
+- Projects and ContentBuild: canonical Projects system.
+- AI execution and suggestions: canonical Brain/AI system.
+- External destinations: explicit Send to ViewTube handoffs.
+
+No panel may create a second owner for a capability listed above.
+
+### Removal gate
+
+Before hiding or removing a toolbox, audit source callers, routes, keyboard shortcuts, persistence IDs, tests, feature flags, task references and data dependencies. Replace the old entry point first, add behavior/migration tests, preserve user data, then remove dead UI and only later simplify unused services. Verify desktop, mobile portrait, mobile landscape, keyboard and touch behavior.
+
+This audit is a product recommendation grounded in the current source inventory, not proof of usage frequency. Validate borderline decisions with practical creator tasks and observable completion/confusion measures. The audit may be revised by evidence, but additions require the same usefulness test.
+
+## 13. Simplification rules
 
 A proposed feature or control is rejected, deferred or removed from the Vault surface when:
 - its user outcome is unclear;
@@ -364,7 +426,7 @@ A proposed feature or control is rejected, deferred or removed from the Vault su
 
 Prefer one control with coherent modes over several nearly identical controls. Prefer progressive disclosure over permanent chrome. Prefer a reusable shared primitive over page-local visual systems. Prefer a direct, reliable basic workflow over an expansive set of speculative advanced features.
 
-## 13. Implementation priorities and release gates
+## 14. Implementation priorities and release gates
 
 The controlling execution sequence is in `tasks/viewtube-vault/plan.md`. Its current priority is:
 1. Exact-head source and task reconciliation.
@@ -387,7 +449,7 @@ The detailed implementation plan supplied on 2026-11-29 was a static source revi
 - Existing saved workspaces, collections, Brand Kit membership and asset IDs survive migration.
 - Runtime, storage durability, server authorization, processor availability and cross-system handoffs are marked UNKNOWN until the relevant evidence exists.
 
-## 14. Domain change protocol
+## 15. Domain change protocol
 
 When a material Vault decision or capability changes:
 1. Update this authority when purpose, boundary or durable product behavior changes.
@@ -399,7 +461,7 @@ When a material Vault decision or capability changes:
 7. Verify implementation claims under `docs/governance/VERIFICATION.md`.
 8. Preserve donor/recovery sources and unique provenance; do not delete useful history as part of simplification.
 
-## 15. Explicit non-goals
+## 16. Explicit non-goals
 
 This domain does not authorize:
 - a new asset database or parallel asset identity;
@@ -413,7 +475,7 @@ This domain does not authorize:
 - permanent VT task IDs or lifecycle changes outside Task Authority;
 - broad cross-domain integration architecture without a demonstrated dependency.
 
-## 18. Current implementation checkpoint (2026-12-09)
+## 17. Current implementation checkpoint (2026-12-09)
 
 The first implementation slice is being developed on `codex/vault-service-foundations-2026-12-09-rebased`, based on `fix/studio-controls-regression-recovery-2026-10-31` at `0d5eeb227f608d7164ded399cb0170d988ab9aff`. It adds automatic file detection, immutable detected types, batch import and group membership services, stale membership cleanup, persistent multi-group/multi-tag filters, the unified library legends, requested sort dimensions, result counts/progressive loading, and a consolidated staged import UI with bulk tag/group application.
 
