@@ -93,6 +93,7 @@ export const getDevelopmentPathEntries = (): DevelopmentPathEntry[] => {
     visibility: entry.navigationVisibility, href: DYNAMIC_ROUTE_TARGETS[entry.path] || entry.path,
     kind: "page", description: entry.description,
   }))
+  if (!pages.some((entry) => entry.path === "/capabilities")) pages.push({ path: "/capabilities", title: "Capability Hub", section: "studio", lifecycle: "lab", visibility: "hidden", href: "/capabilities", kind: "page" })
   const infrastructure: DevelopmentPathEntry[] = DEVELOPMENT_API_PATHS.map((entry) => ({
     path: entry.path, title: entry.title, section: entry.kind, lifecycle: "infrastructure",
     visibility: "not a page", href: entry.href || entry.path, kind: "api",
