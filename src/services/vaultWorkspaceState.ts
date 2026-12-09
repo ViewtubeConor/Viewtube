@@ -1,4 +1,5 @@
 import type { VaultAssetKind } from "@/types"
+import { migrateSelectedTag } from "./vaultLibraryFilters"
 
 export type VaultWorkspaceViewMode = "grid" | "masonry" | "filmstrip" | "lineage" | "list" | "timeline"
 export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
@@ -55,6 +56,9 @@ const LEGACY_FULL_PAGE_MODULES = new Set<VaultWorkspaceModuleId>([
 export interface VaultWorkspaceState {
  query: string
  selectedTag: string | null
+ selectedTags?: string[]
+ selectedGroupIds?: string[]
+ tagMatch?: "any" | "all"
  filterKind: "all" | VaultAssetKind
  source: "all" | "local" | "drive" | "generated" | "project" | "imported"
  sort: VaultWorkspaceSort
@@ -84,6 +88,9 @@ const STORAGE_KEY = "vt_creator_vault_workspace_v1"
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
  selectedTag: null,
+ selectedTags: [],
+ selectedGroupIds: [],
+ tagMatch: "any",
  filterKind: "all",
  source: "all",
  sort: "updated-desc",
@@ -166,9 +173,22 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
    ? "import"
    : "tags"
 
+  const selectedTags = migrateSelectedTag(parsed.selectedTag, parsed.selectedTags)
+  const selectedGroupIds = Array.isArray(parsed.selectedGroupIds)
+   ? Array.from(new Set(parsed.selectedGroupIds
+    .filter((id): id is string => typeof id === "string")
+    .map((id) => id.trim())
+    .filter(Boolean)))
+   : []
+  const tagMatch = parsed.tagMatch === "all" ? "all" : "any"
+
   return {
    ...DEFAULT_VAULT_WORKSPACE_STATE,
    ...parsed,
+   selectedTag: selectedTags[0] || null,
+   selectedTags,
+   selectedGroupIds,
+   tagMatch,
    assetOperationsMode,
    importTagsMode,
    visibleModules,
