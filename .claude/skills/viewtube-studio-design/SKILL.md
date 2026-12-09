@@ -35,6 +35,8 @@ For any Studio Controls work follow `docs/ui/studio-work/AGENT_PROMPT.md` and `d
 
 ## Source-of-truth hierarchy
 
+The bounded owner is `docs/domains/STUDIO_CONTROLS.md`. It governs Studio Controls scope, ownership, and routing. Detailed token/style precedence remains in the current hierarchy document and executable tokens/CSS; this skill remains a procedure, not a competing design authority.
+
 Follow the current hierarchy document and explicit current product requirements. The current documented hierarchy is:
 
 1. Explicit current product contract or approved override for the exact concern.
@@ -50,6 +52,8 @@ Follow the current hierarchy document and explicit current product requirements.
 If the current hierarchy document has moved or been superseded on the target branch, find the current authoritative version and record the change. Do not assume a commit-linked reference is current on every branch.
 
 ## Required repository inspection
+
+Read `docs/domains/STUDIO_CONTROLS.md` and the active canonical authoring guide `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`; treat `docs/Studio-Controls-Authoring-Guide.md` as preserved donor material, not the active authoring procedure.
 
 Before coding, inspect the target branch, working tree, relevant imports/exports, and actual component implementation. Do not use Codespaces unless explicitly requested. Do not change branches, create a PR, or target a branch without following the user's stated repository workflow.
 
@@ -144,10 +148,10 @@ The supplied source documents currently describe these intended rules; verify th
 - Supreme uses the Standard stroke/radius system; Micro uses the Mini stroke/radius system.
 - Inter font stack, heavy Studio labels, uppercase control text, and tight tracking according to canonical tokens.
 - Primary/secondary semantic roles are sourced from palette pair variables, not page-local hex literals.
-- Black outer border by default; field inset stroke and focus outline are distinct layers.
-- Resting fields: primary text/glyph treatment, primary 50% fill, black border, persistent primary inset stroke, primary caret.
-- Focused fields: black text/glyph treatment, primary 15% fill, black outer border, persistent primary inset stroke, secondary focus outline at the documented ratio/offset, primary caret.
-- TextBox has its own explicit black text/glyph rule while retaining the primary inset and secondary outline.
+- Widget text, strokes, borders, and focus outlines use VT12 semantic palette colors; no black widget text/strokes/borders.
+- Resting fields: very light active-pair tint, more saturated palette-colored border, palette-colored text/glyph and caret.
+- Focused fields: white fill, bright secondary-pair outline, soft outer glow, palette-colored text/glyph and caret; focus never shifts layout.
+- TextBox follows the same palette-driven field contract; any exception must be explicitly approved and registered.
 - Flush split seams, correct rails/dividers, zero unintended internal gaps, clipping rather than unintended ellipses, and flat default interactions.
 - Generated CSS variables must come from the canonical emitter when that generation path is active.
 
