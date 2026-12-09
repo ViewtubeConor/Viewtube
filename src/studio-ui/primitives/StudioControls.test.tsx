@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioLeftWordCounter, StudioLeftWordSlider, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
+import { StudioActionButton, StudioButton, StudioTwoLineButton, StudioSplitTwoLineButton, StudioSquareIconButtonGroup, StudioTopSplitModule, StudioSplitLeftBadge, StudioDoubleSplitBadge, StudioSplitLeftButton, StudioSplitRightButton, StudioDoubleSplitButton, StudioSplitLeftDropdown, StudioDropdown, StudioSquareIconButton, StudioCircleIconButton, StudioPlayPauseButton, StudioLegendMultiDropdown, StudioSimpleDropdown, StudioTextArea, StudioTextBox, StudioTextInput, StudioWordToggle, StudioSwitch, StudioRadio, StudioSpectrumTag, StudioChoice, StudioUploadFrame, StudioCounter, StudioSideCounter, StudioSideTextCounter, StudioSideTextCounterIcon, StudioDoubleSplitSlider, StudioSlider, StudioLeftWordCounter, StudioLeftWordSlider, normalizeStudioLeftWordIndex, STUDIO_LEFT_WORD_OPTIONS, StudioVerticalWordToggle, StudioCloseableBadge, StudioBrainStatusBadge, StudioBrainStatusIndicator, STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS, getStudioCounterRepeatDelay } from "./StudioControls"
 import { StudioInteractiveChecklist } from "./StudioInteractiveChecklist"
 import { StudioHubCompletePrimitiveCatalog } from "../../components/studio-hub/StudioHubCompletePrimitiveCatalog"
 import { StudioHubConfirmedPrimitiveCatalog } from "../../components/studio-hub/StudioHubConfirmedPrimitiveCatalog"
@@ -1505,6 +1505,29 @@ describe("StudioSideTextCounter field-layer perimeter ownership", () => {
 });
 
 
+describe("unified Studio counter and slider layout APIs", () => {
+  it("renders all three counter layouts from StudioCounter with one canonical library identity", () => {
+    for (const layout of ["left", "right", "double"] as const) {
+      const html = renderToStaticMarkup(<StudioCounter layout={layout} value={7} onValueChange={() => {}} ariaLabel={layout + " counter"} />);
+      expect(html).toContain('data-vt-library-component="StudioCounter"');
+      expect(html).toContain('data-vt-counter-layout="' + layout + '"');
+      expect(html).toContain('aria-label="Increase ' + layout + ' counter"');
+      expect(html).toContain('aria-label="Decrease ' + layout + ' counter"');
+    }
+  });
+
+  it("renders all three slider layouts from the canonical StudioSlider export", () => {
+    for (const layout of ["left", "right", "double"] as const) {
+      const html = renderToStaticMarkup(<StudioSlider layout={layout} value={40} onValueChange={() => {}} ariaLabel={layout + " slider"} />);
+      expect(html).toContain('data-vt-library-component="StudioSlider"');
+      expect(html).toContain('data-vt-studio-slider-layout="' + layout + '"');
+      expect(html).toContain('type="range"');
+      if (layout === "double") expect(html).toContain('>40</output>');
+      else expect(html).toContain('aria-label="Increase ' + layout + ' slider"');
+    }
+  });
+});
+
 describe("confirmed counter representative and focus-surface regressions", () => {
   it("places StudioCounter action rails on opposite sides and gives Supreme the same split grid geometry", () => {
     const html = renderToStaticMarkup(<StudioCounter value={7} onValueChange={() => {}} size="supreme" ariaLabel="Supreme counter" />);
@@ -1515,14 +1538,15 @@ describe("confirmed counter representative and focus-surface regressions", () =>
     expect(css).not.toMatch(/\.vt-studio-counter\[data-size="supreme"\] \.vt-studio-stepper-button\s*,\s*\/\* Global dropdown menu contract/);
   });
 
-  it("keeps only the correctly designed left-rail specimen for each StudioSideCounter size", () => {
+  it("shows split-left, split-right, and double-split in one StudioCounter family", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const start = catalog.indexOf("const ConfirmedStudioSideCounterFamily");
-    const end = catalog.indexOf("const ConfirmedStudioSideTextCounterFamily", start);
+    const start = catalog.indexOf("const ConfirmedStudioCounterFamily");
+    const end = catalog.indexOf("const ConfirmedStudioSliderFamily", start);
     const family = catalog.slice(start, end);
-    expect(family).toContain("<StudioLeftCounter");
-    expect(family).not.toContain("<StudioSideCounter");
-    expect((family.match(/<StudioLeftCounter/g) ?? []).length).toBe(5);
+    expect(family).toContain('<StudioCounter layout="left"');
+    expect(family).toContain('<StudioCounter layout="right"');
+    expect(family).toContain('<StudioCounter value={supremePrimary}');
+    expect(family).not.toContain("ConfirmedStudioSideCounterFamily");
   });
 
   it("does not repaint counter text panels to 50% primary while an action is focused or held", () => {

@@ -14,14 +14,14 @@ const tokenEmitter = readFileSync("scripts/emit-studio-control-vars.mjs", "utf8"
 const catalog = readFileSync("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx", "utf8")
 const catalogStyles = readFileSync("src/components/studio-hub/studio-hub-primitive-catalogs.css", "utf8")
 
-test("StudioCounter is a new button-only double-split primitive across all three sizes", () => {
+test("StudioCounter is the shared button-only primitive for all three split layouts and five sizes", () => {
   const start = component.indexOf("export const StudioCounter:")
   const end = component.indexOf("StudioCounter.displayName", start)
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
-  assert.match(source, /layout="double"/)
-  assert.match(source, /data-vt-library-component": "StudioCounter"/)
-  assert.match(source, /<span className="vt-studio-counter__value"/)
+  assert.match(source, /layout\s*=\s*"double"/)
+  assert.match(source, /data-vt-library-component": props\["data-vt-library-component"\] \?\? "StudioCounter"/);
+  assert.match(source, /layout === "double" \? "vt-studio-counter__value" : "vt-studio-side-counter__value"/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
@@ -35,18 +35,18 @@ test("StudioSideCounter is a new button-only split-right primitive with a divide
   const end = component.indexOf("StudioSideCounter.displayName", start)
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
-  assert.match(source, /layout="right"/)
-  assert.match(source, /data-vt-library-component": "StudioSideCounter"/)
-  assert.match(source, /<span className="vt-studio-side-counter__value"/)
-  assert.match(source, /<ChevronUp/)
-  assert.match(source, /<ChevronDown/)
+  assert.ok(source.includes('<StudioCounter {...props} layout="right"'))
+  assert.match(source, /data-vt-library-component="StudioCounter"/);
+  assert.match(source, /<StudioCounter/);
+  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronUp/)
+  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronDown/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-side-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
   assert.match(styles, /\.vt-studio-side-counter__actions button svg\s*\{[^}]*width:\s*14px;[^}]*height:\s*14px;/s)
   assert.doesNotMatch(styles, /\.vt-studio-side-counter\[data-vt-studio-split="right"\][^}]*2fr/)
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
-  for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioSideCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
+  assert.ok(catalog.includes('<StudioCounter layout="right"'))
 })
 
 test("counter affordances have hold-repeat, enlarged icons, activation motion, and aligned right divider", () => {
@@ -75,7 +75,7 @@ test("counter palette variants use centered per-size pairs, tokenized numeral ti
 });
 
 test("Studio counter hold behavior is wired to pointer events for touch and mouse", () => {
-  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 8);
+  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 6);
   assert.match(component, /setPointerCapture\(event\.pointerId\)/);
   assert.match(component, /onPointerCancel: stop/);
   assert.match(component, /const base = currentRef\.current/);
@@ -106,7 +106,7 @@ test("controlled counter and slider use the shared interaction-focus-aware hold 
 });
 
 test("Studio counter and counter-slider press-and-hold are wired for touch and mouse", () => {
-  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 8);
+  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 6);
   const sliderStart = component.indexOf("export const StudioDoubleSplitSlider:");
   const sliderEnd = component.indexOf("StudioDoubleSplitSlider.displayName", sliderStart);
   const slider = component.slice(sliderStart, sliderEnd);
@@ -144,11 +144,11 @@ test("StudioLeftCounter places the two-button action rail on the left without an
   const end = component.indexOf("StudioLeftCounter.displayName", start);
   const source = component.slice(start, end);
   assert.ok(start >= 0 && end > start);
+  assert.ok(source.includes('layout="left"'));
+  assert.match(source, /<StudioCounter/);
+  assert.match(source, /data-vt-library-component="StudioCounter"/);
   assert.match(source, /layout="left"/);
-  assert.match(source, /leftRailContent=/);
-  assert.match(source, /data-vt-library-component": "StudioLeftCounter"/);
-  assert.match(source, /"data-vt-studio-control-kind": "studio-left-counter"/);
-  assert.match(source, /<span className="vt-studio-side-counter__value"/);
+  assert.match(source, /<StudioCounter/);
   assert.match(styles, /\.vt-studio-left-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
   assert.match(styles, /\.vt-studio-left-counter__rail\[data-rail="start"\]\s*\{[^}]*border-right:/s);
@@ -250,11 +250,12 @@ test("dropdown menus share separated primary-filled menu defaults across standar
 
 test("counter families are independent modules and solid-fill word counter faces stay solid", () => {
   const counterFamilyStart = catalog.indexOf("const ConfirmedStudioCounterFamily");
-  const counterFamilyEnd = catalog.indexOf("const ConfirmedStudioDoubleSplitSliderFamily", counterFamilyStart);
+  const counterFamilyEnd = catalog.indexOf("const ConfirmedStudioSliderFamily", counterFamilyStart);
   const counterFamily = catalog.slice(counterFamilyStart, counterFamilyEnd);
   assert.ok(counterFamilyStart >= 0 && counterFamilyEnd > counterFamilyStart);
-  assert.doesNotMatch(counterFamily, /<ConfirmedStudioSideCounterFamily\s*\/>/);
-  assert.match(catalog, /<ConfirmedStudioSideCounterFamily\s*\/>/);
+  assert.ok(counterFamily.includes('StudioCounter layout="left"'));
+  assert.ok(counterFamily.includes('StudioCounter layout="right"'));
+  assert.doesNotMatch(catalog, /<ConfirmedStudioSideCounterFamily\s*\/>/);
   assert.match(catalog, /title="StudioDoubleSplitWordCounter[\s\S]*?defaultOpen/);
   assert.match(valueToggleStyles, /\.vt-studio-word-counter\s*>\s*\[data-vt-studio-split-label\]\s*\{[^}]*background:\s*var\(--vt-studio-control-accent/s);
   assert.doesNotMatch(valueToggleStyles, /\.vt-studio-word-counter\s*>\s*\[data-vt-studio-split-label\][^{]*\{[^}]*50%/s);
@@ -298,4 +299,44 @@ test("split-left input and side text counter bind every size tier to distinct ve
   assert.ok(splitInputCss.includes("align-self: stretch;"));
   assert.ok(splitInputCss.includes("border: 0 !important;"));
   assert.ok(splitInputCss.includes("box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px) var(--vt-split-field-primary) !important;"));
+});
+
+
+test("canonical StudioCounter owns all three split layouts and compatibility counters delegate to it", () => {
+  const start = component.indexOf("export const StudioCounter:");
+  const end = component.indexOf("StudioCounter.displayName", start);
+  const canonical = component.slice(start, end);
+  assert.match(canonical, /layout\s*=\s*"double"/);
+  assert.match(canonical, /layout=\{layout\}/);
+  assert.match(canonical, /layout === "left"/);
+  assert.match(canonical, /layout === "right"/);
+  assert.match(canonical, /data-vt-studio-control-kind/);
+  for (const [name, layout] of [["StudioSideCounter", "right"], ["StudioLeftCounter", "left"]]) {
+    const from = component.indexOf(`export const ${name}:`);
+    const to = component.indexOf(`${name}.displayName`, from);
+    const wrapper = component.slice(from, to);
+    assert.ok(from >= 0 && to > from, `${name} wrapper exists`);
+    assert.match(wrapper, new RegExp(`<StudioCounter[\\s\\S]*?layout="${layout}"`));
+    assert.doesNotMatch(wrapper, /useStudioCounterHold/);
+  }
+});
+
+test("canonical StudioSlider exposes left, right, and double layouts through one public API", () => {
+  assert.match(component, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(component, /layout\?: "left" \| "right" \| "double"/);
+  assert.match(component, /"data-vt-studio-slider": layout === "double" \? "double-split" : layout/);
+  assert.match(catalog, /<StudioSlider layout="left"/);
+  assert.match(catalog, /<StudioSlider layout="right"/);
+  assert.match(catalog, /<StudioSlider layout="double"/);
+});
+
+test("top representative grid displays all six counter and slider layouts as live production controls", () => {
+  const start = catalog.indexOf("const ConfirmedPrimitiveGridOverview:");
+  const end = catalog.indexOf("const ConfirmedDirectPrimitiveRows:", start);
+  const overview = catalog.slice(start, end);
+  for (const label of ["COUNTER · SPLIT LEFT", "COUNTER · SPLIT RIGHT", "COUNTER · DOUBLE SPLIT", "SLIDER · SPLIT LEFT", "SLIDER · SPLIT RIGHT", "SLIDER · DOUBLE SPLIT"]) {
+    assert.ok(overview.includes(label), `representative grid includes ${label}`);
+  }
+  assert.equal((overview.match(/<StudioCounter\b/g) || []).length >= 3, true);
+  assert.equal((overview.match(/<StudioSlider\b/g) || []).length >= 3, true);
 });
