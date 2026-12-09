@@ -1,7 +1,7 @@
 # Beta Branch Feature-Preservation Matrix — Initial Commit Inventory
 
 **Production Date:** 2026-12-09  
-**Last Edited:** 2026-12-09 (revalidated against recovery-base `00570fcb5689ba9323de5d8ee8055fbb1753e170`)  
+**Last Edited:** 2026-12-09 (revalidated against default-branch head `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f`)  
 **Class:** AUDIT / SOURCE INVENTORY  
 **Status:** PARTIAL — commit and changed-path inventory captured; patch-by-patch review and acceptance remain open  
 **Owner:** Beta Branch Collection  
@@ -12,7 +12,7 @@
 
 ## Executive result
 
-GitHub's compare endpoint returned **121 commits ahead** of the merge base, **10 merge commits**, and **111 non-merge commits**. The branch is 121 commits ahead / 807 behind the current recovery branch and is therefore divergent, not a candidate for wholesale merge.
+GitHub's compare endpoint returned **121 commits ahead** of the merge base, **10 merge commits**, and **111 non-merge commits**. Against default-branch head `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f`, the branch is 121 commits ahead / 887 behind and is therefore divergent, not a candidate for wholesale merge.
 
 This inventory captures every commit returned by the compare endpoint and all 50 changed-file records returned by that endpoint. The automated group labels below are derived from commit subjects; they are triage buckets, not final owner approvals or feature dispositions. The API compare file list is complete only to the extent returned by GitHub's endpoint for this request; the 50 records returned here are retained verbatim below.
 
