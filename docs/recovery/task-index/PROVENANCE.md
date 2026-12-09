@@ -4,22 +4,26 @@
 
 | File | Schema | Tasks | Notes |
 |------|--------|-------|-------|
-| ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html | VT14 | 1,297 | Subset of VT15 IDs (0 unique-only) |
-| ViewTube-Task-Index(5).html | VT15 | 1,542 | Canonical merge base |
+| ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html | VT14 | 1,297 | Subset of VT15 IDs |
+| ViewTube-Task-Index(5).html | VT15 | 1,542 | Merge base |
 
-## Merged working copy
+## On branch
 
-- **Base:** VT15 (strict superset of VT14 task IDs)
-- **Added module:** `sovereign-master-system` — tasks `vt-2940` … `vt-2964` (25 tasks)
-- **Total tasks:** 1,567
-- **Workspace artifact:** `artifacts/task-index/ViewTube-Task-Index.html` (~568KB)
-- **Numbering:** existing `vt-<n>` scheme; prior max `vt-2939`
+| Artifact | Path |
+|----------|------|
+| Sovereign module tasks (JSON) | `docs/recovery/task-index/sovereign-module-tasks.json` |
+| This provenance | `docs/recovery/task-index/PROVENANCE.md` |
+
+## Merged HTML working copy
+
+- **Workspace:** `artifacts/task-index/ViewTube-Task-Index.html` (1,577 tasks; VT15 + sovereign module through **vt-2974**)
+- **Gitignore:** repo rule `docs/*` ignores normal add — use `git add -f docs/recovery/task-index/ViewTube-Task-Index.html` in Codespaces to land full HTML
+- **Module:** `sovereign-master-system` — 35 tasks (`vt-2940`–`vt-2974`)
+
+## New task block (2026-12-08 evening)
+
+`vt-2965` task-creation rules · `vt-2966` finishing skill · `vt-2967` logging instructions on Master · `vt-2968` land HTML · `vt-2969`–`vt-2974` handoff/steward/registry/verify
 
 ## Policy
 
-Preserve all prior task IDs. Never infer completion from discussion alone. Task Authority remains sole governed mutation authority when bind completes. Agents must ask the user for AI account email when unknown before closing program logs.
-
-## Related
-
-- `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`
-- `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` §4
+Preserve IDs. Evidence before Finished. Log email: `Viewtubeconor@proton.me`.
