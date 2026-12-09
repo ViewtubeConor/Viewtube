@@ -62,7 +62,8 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## Sovereign system program
 
-- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — approved requirements baseline, existing-authority crosswalk, ten foundational systems, 50 capability proposals, Constitution principles, phased implementation, audit findings, and reference map. Current state: proposed; Phase 0 audit remains first.
+- [ViewTube Sovereign Master System — Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — **operational front door**: work register, authority map, workstreams, agent instructions, and program work log (`DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`). Start here for day-to-day execution.
+- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline, ten foundational systems, 47 confirmed decisions, Constitution principles, phased architecture (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`). Current state: proposed; Phase 0 audit remains first.
 
 ## Documentation operations
 
