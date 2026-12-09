@@ -4,7 +4,7 @@
 **Status:** `ACTIVE`  
 **Path:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
 **Use:** Start-of-session instructions for agents working on ViewTube Sovereign / recovery branch work.  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`
+**Branch policy:** resolve the current default and production branches from repository metadata before acting; never assume they are identical.
 
 ---
 
