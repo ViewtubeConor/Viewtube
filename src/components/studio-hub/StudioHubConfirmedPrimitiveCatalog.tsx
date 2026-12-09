@@ -27,7 +27,6 @@ import {
   StudioCounter,
   StudioDoubleSplitSlider,
   StudioSlider,
-  StudioSlider,
   StudioSideCounter,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
