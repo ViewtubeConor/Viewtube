@@ -74,6 +74,12 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 
+## Domain authorities
+
+- [Studio Controls](domains/STUDIO_CONTROLS.md) — canonical ownership for control primitives, tokens, control CSS, catalog and visual certification.
+- [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — branch provenance and selective feature preservation; not a second release or task authority.
+- [Beta feature-preservation matrix](domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) — initial 121-commit source inventory, changed-path records and owning-domain routing; patch review remains open.
+
 ## Documentation operations
 
 | Subject | Canonical document |
