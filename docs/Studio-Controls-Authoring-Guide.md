@@ -1,9 +1,13 @@
 # ViewTube CSS Primitives & Studio Controls Authoring Guide
 
-**Status:** ACTIVE — canonical authoring guide
-**Authority:** How to extend the Studio Controls system and represent it in the confirmed primitive library
-**Owner:** UI system / Studio Controls
-**Canonical location:** docs/Studio-Controls-Authoring-Guide.md
+**Status:** DONOR — historical prior art; not the active authoring authority
+**Class:** DONOR
+**Authority:** Historical guidance for extending Studio Controls and representing controls in the confirmed primitive library
+**Owner:** Studio Controls
+**Historical location:** docs/Studio-Controls-Authoring-Guide.md
+**Current authoring guide:** docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md
+
+> This document is preserved for its unique system-layer, CSS-safety, component-selection, catalog, and workflow guidance. Use the current authoring guide and Studio Controls Domain Authority for active instructions. Do not treat historical values here as overriding current tokens, code, or the Global Defaults & Exception Index.
 **Created / Last Updated:** 2026-10-13 (America/New_York; EDT)
 **Related:** docs/UI.md, docs/Toolbox.md, docs/Widgets.md, docs/Testing.md
 **Canonical implementation files:** src/studio-ui/primitives/StudioControls.tsx and src/styles/studio-control-system.css
