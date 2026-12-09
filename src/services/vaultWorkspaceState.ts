@@ -185,7 +185,9 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
   return {
    ...DEFAULT_VAULT_WORKSPACE_STATE,
    ...parsed,
-   selectedTag: selectedTags[0] || null,
+   selectedTag: typeof parsed.selectedTag === "string" && parsed.selectedTag.trim()
+    ? parsed.selectedTag.trim()
+    : null,
    selectedTags,
    selectedGroupIds,
    tagMatch,
