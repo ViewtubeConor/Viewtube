@@ -5,6 +5,7 @@ export type VaultLibraryTagAsset = {
 
 export type VaultLibraryGroup = {
  id: string
+ name?: string
  assetIds: readonly string[]
 }
 
@@ -82,6 +83,38 @@ export const buildTagOptions = (
   })
  }
 
+ return options
+}
+
+export type VaultLibraryGroupOption = {
+ value: string
+ label: string
+ count: number
+ special?: "ungrouped"
+}
+
+export const buildGroupOptions = (
+ assets: readonly { id: string }[],
+ groups: readonly VaultLibraryGroup[],
+): VaultLibraryGroupOption[] => {
+ const liveAssetIds = new Set(assets.map((asset) => asset.id))
+ const groupedAssetIds = new Set<string>()
+ const options: VaultLibraryGroupOption[] = groups.map((group) => {
+  const groupAssetIds = new Set(group.assetIds.filter((assetId) => liveAssetIds.has(assetId)))
+  groupAssetIds.forEach((assetId) => groupedAssetIds.add(assetId))
+  return {
+   value: group.id,
+   label: group.name?.trim() || group.id,
+   count: groupAssetIds.size,
+  }
+ })
+
+ options.push({
+  value: "__ungrouped__",
+  label: "Ungrouped",
+  count: assets.filter((asset) => !groupedAssetIds.has(asset.id)).length,
+  special: "ungrouped",
+ })
  return options
 }
 
