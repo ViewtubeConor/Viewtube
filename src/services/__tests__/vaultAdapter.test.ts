@@ -41,4 +41,19 @@ describe("Vault asset adapter", () => {
   expect(JSON.parse(localStorage.getItem("vt_creator_vault_assets_v1") || "[]")).toHaveLength(2)
   expect(setItem).toHaveBeenCalledTimes(1)
  })
+
+ it("treats untagged as a virtual tag option and filters unassigned assets before limiting", () => {
+  const assets = [
+   { id: "tagged", name: "Tagged", kind: "image", source: "local", projectName: null, tags: ["Brand"], metadata: {}, updatedAt: 4 },
+   { id: "untagged", name: "Untagged", kind: "image", source: "local", projectName: null, tags: [], metadata: {}, updatedAt: 3 },
+   { id: "assigned", name: "Assigned", kind: "image", source: "local", projectName: "Campaign", tags: [], metadata: {}, updatedAt: 2 },
+  ]
+  localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify(assets))
+
+  expect(searchVaultAssets({ tags: ["brand"], untagged: true }).map((asset) => asset.id))
+   .toEqual(["tagged", "untagged"])
+  expect(searchVaultAssets({ unassigned: true }).map((asset) => asset.id))
+   .toEqual(["tagged", "untagged"])
+ })
+
 })
