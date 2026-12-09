@@ -2357,14 +2357,10 @@ export interface StudioLeftCounterProps extends StudioCounterProps {
 export type StudioLeftWordCounterProps = Omit<StudioCounterProps, "min" | "max" | "step">;
 export type StudioLeftWordSliderProps = Omit<StudioDoubleSplitSliderProps, "min" | "max" | "step" | "leftControls">;
 
-export const STUDIO_LEFT_WORD_OPTIONS = ["ONE", "TWO", "THREE", "FOUR"] as const;
-export type StudioLeftWord = typeof STUDIO_LEFT_WORD_OPTIONS[number];
+export { STUDIO_WORD_COUNTER_OPTIONS as STUDIO_LEFT_WORD_OPTIONS, normalizeStudioWordCounterIndex as normalizeStudioLeftWordIndex } from "./StudioWordCounter";
+import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
+export type StudioLeftWord = typeof STUDIO_WORD_COUNTER_OPTIONS[number];
 export type StudioLeftWordVariant = StudioLeftWord;
-
-export const normalizeStudioLeftWordIndex = (value: number): number => {
-  if (!Number.isFinite(value)) return 1;
-  return ((Math.round(value) - 1 + STUDIO_LEFT_WORD_OPTIONS.length) % STUDIO_LEFT_WORD_OPTIONS.length + STUDIO_LEFT_WORD_OPTIONS.length) % STUDIO_LEFT_WORD_OPTIONS.length + 1;
-};
 
 /** Three-part counter: square action rails and a flexible full-row value pane. */
 export const StudioCounter: React.FC<StudioCounterProps> = ({
@@ -2792,9 +2788,9 @@ export const StudioLeftWordCounter: React.FC<StudioLeftWordCounterProps> = ({
   value, onValueChange, size = "standard", className, disabled = false, ariaLabel = "Word",
   ...props
 }) => {
-  const wordIndex = normalizeStudioLeftWordIndex(value);
+  const wordIndex = normalizeStudioWordCounterIndex(value);
   const handleValueChange = React.useCallback((nextValue: number) => {
-    onValueChange(normalizeStudioLeftWordIndex(nextValue));
+    onValueChange(normalizeStudioWordCounterIndex(nextValue));
   }, [onValueChange]);
   return (
     <StudioLeftCounter
