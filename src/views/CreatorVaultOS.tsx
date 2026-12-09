@@ -185,7 +185,7 @@ const VAULT_MODULE_LABELS: Record<VaultWorkspaceModuleId, string> = {
  "asset-library": "Asset Library",
  "image-workbench": "Image Workbench",
  "video-workbench": "Video Workbench",
- "compare-versions": "Compare & Versions",
+ "compare-versions": "Compare Assets",
  "task-center": "Task Center",
  "health-center": "Asset Health",
  "relationship-review": "Relationships & Duplicates",
@@ -3437,7 +3437,7 @@ const CreatorVaultOS: React.FC = () => {
      <div className="flex min-w-0 flex-col gap-4">
       <SubToolbox
        style={moduleStyle("task-center" as VaultWorkspaceModuleId)}
-       title="Task Center"
+       title="Activity"
        subtitle={activeVaultTasks.length ? `${activeVaultTasks.length} active · ${failedVaultTasks.length} failed` : failedVaultTasks.length ? `${failedVaultTasks.length} failed · open to review` : tasks.some((task) => task.status === "completed") ? `${tasks.filter((task) => task.status === "completed").length} completed · no active jobs` : "No active jobs"}
        icon={<Database />}
        paletteIndex={2}
@@ -3531,7 +3531,7 @@ const CreatorVaultOS: React.FC = () => {
           />
          </div>
         ) : null}
-        {tasks.some((task) => task.status === "completed") ? (
+        {showVaultTaskHistory && tasks.some((task) => task.status === "completed") ? (
          <SubToolboxInnerActionButton
           label="Clear Completed"
           iconName="checklist"
