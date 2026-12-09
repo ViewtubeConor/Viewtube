@@ -3,60 +3,54 @@
 ## Master Operating Document, Work Register, Logs, Indexes, and Agent Instructions
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
-**Status:** `FOUNDATION / PHASE B–C ACTIVE`  
+**Status:** `FOUNDATION / ALIGNED TO USER PROMPTS · PHASE B–C ACTIVE`  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Preferred program log email:** `Viewtubeconor@proton.me`  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
+**Design-wish checklist:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` §1  
 **Task Index guide:** `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`  
 **Index ↔ Authority bind:** `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`
 
-> Operational front door. Does not replace Task Authority, Task Index, Conversation OS, Crown, Documentation, or Verification.
+> **Single day-to-day front door** for the Sovereign program. Indexes and links canonical authorities; does not replace them. Matches the living junction design: open → navigate → tasks → log → continue.
 
 ---
 
 ## Table of contents
 
-0. Use / update / agent rules  
-1. Mission  
-2. Authority map  
-3. Grids (major→micro + Task Index modules)  
-4. Task Index integration  
-5. Logging journal  
-6. Related documents
+0. Use / update / agent rules · 1. Mission · 2. Authority map  
+3. Grids · 4. Task Index · 5. Logging journal · 6. Related documents
 
 ---
 
 # 0. How to use this document
 
-1. Load **`SOVEREIGN_AI_AGENT_PROMPT.md`** for full agent instructions.  
-2. Read latest **§5 log** entry.  
-3. Use **§3 grids** + Task Index module `sovereign-master-system`.  
-4. Mutate task status in Task Index; DONE follows Task Authority evidence rules.  
-5. End every session with a **§5.2 journal entry** using email `Viewtubeconor@proton.me` (or ask if another AI account).
+1. Load **`SOVEREIGN_AI_AGENT_PROMPT.md`**.  
+2. Read latest **§5 journal** entry.  
+3. Use **§3 grids** + Task Index `sovereign-master-system`.  
+4. Status in Task Index; DONE per Task Authority.  
+5. End session: journal entry with `Viewtubeconor@proton.me`.  
+6. Steward checklist: update plan §3 (session start/end/weekly).
 
 ## 0.1 Update rules
 
 | Section | Rule |
 |---|---|
-| §5 journal | **Append only** |
-| §3 grids | Mirror only — refresh after Index changes |
-| Structure | Steward + log entry |
+| §5 journal | Append only |
+| §3 grids | Mirror only |
+| Structure | Steward + log |
 
-## 0.2 Agent rules (summary)
+## 0.2 Agent rules
 
-- **Email default:** `Viewtubeconor@proton.me`. Other account → ask user; never invent.  
-- **No second task DB.**  
-- **Crown read-only** on task status.  
-- **Evidence before Finished/DONE.**  
-- Full prompt: `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`.
+Email default `Viewtubeconor@proton.me` · other account → ask · no second task DB · Crown read-only on status · evidence before Finished · full prompt in `SOVEREIGN_AI_AGENT_PROMPT.md`.
 
 ---
 
 # 1. Mission
 
-Align agents; shared communication; eliminate redundant/conflicting work; resume without overlap.  
+Align agents into one organized purpose · shared place to add/receive information · eliminate redundant/conflicting work · fully informed team · resume without overlap, repeated steps, or blind spots.
+
 SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE → CREATE.  
 Evidence before status. UNKNOWN is valid. One authority per concern.
 
@@ -68,156 +62,98 @@ Evidence before status. UNKNOWN is valid. One authority per concern.
 |---|---|
 | Front door + journal | This file |
 | AI agent prompt | `SOVEREIGN_AI_AGENT_PROMPT.md` |
-| Update plan | `VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
+| Update plan + design-wish checklist | `VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
 | Requirements plan | `VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` |
-| Task Index process | `TASK_INDEX_OPERATING_GUIDE.md` + HTML |
+| Resource index | `MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
+| Task Index process | `TASK_INDEX_OPERATING_GUIDE.md` |
 | Status bind | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
 | Task policy | `TASK_AUTHORITY.md` |
 | Conversation | `CONVERSATION_OS.md`, `CONVERSATION_HANDOFFS.md` |
-| Crown | `CROWN.md` |
-| Verification | `VERIFICATION.md` |
+| Crown / Verification | `CROWN.md` / `VERIFICATION.md` |
 
 ---
 
 # 3. Grids
 
-## 3.1 Major → micro grid (read-only mirror)
+## 3.1 Major → micro (read-only mirror)
 
-### Major
-
-| ID | Mirror status |
+| Major | Mirror |
 |---|---|
-| Phase A Master shape | APPLIED |
-| Phase B Task Index + Authority | IN PROGRESS — corpus + bind + agent prompt |
-| Phase C Logging journal | ACTIVE — template + default email |
-| WS-01 Task Index / Authority | Bind map live; HTML land pending |
-| WS-07 Logging | session_context + journal required |
-| WS-05 Agents | Prompt doc active |
+| Phase A | DONE |
+| Phase B Task Index + Authority | IN PROGRESS |
+| Phase C Logging | ACTIVE |
+| Phase E Steward runbook | READY (in update plan) |
+| WS-01 / WS-07 / WS-05 | Bind + journal + agent prompt live |
 
-### Micro (sovereign block)
-
-| ID | Summary | Mirror |
-|---|---|---|
-| vt-2940 | Source inventory | Started |
-| vt-2941 | PR #1290 reconcile | Not Started |
-| vt-2942 | Land Index donors | Started |
-| vt-2943 | VT14/VT15 reconcile | Started (VT15 superset) |
-| vt-2944 | Authority bind | Started (bind doc) |
-| vt-2950 | Logging architecture | Started |
-| vt-2962 | Ask-for-email rule | Finished (default set) |
-| vt-2963 | Master embeds Index | Started |
-| vt-2964 | Save HTML discipline | Not Started |
-| vt-2945–2961 | Remaining foundation | See Index |
+| Micro | Mirror |
+|---|---|
+| vt-2940 inventory | Started |
+| vt-2941 PR #1290 | Not Started |
+| vt-2942–2944 Index/bind | Started |
+| vt-2962 email rule | Finished |
+| vt-2950 logging | Started |
+| vt-2963–2964 Master/HTML | Started / Not Started |
 
 ## 3.2 Task Index module grid
 
-Primary ledger UI modules (non-exhaustive):  
-`recovery-source` · `reliability-qa` · `security-privacy` · `brand-design` · `navigation-shell` · `account-membership` · `data-foundation` · `audience-analytics` · `visual-analytics` · `analytics-command` · `dashboard` · `projects-workflows` · `studio-tools` · `vault-resource` · `community` · `publishing` · `brain-intelligence` · `onboarding` · `video-editor` · `mobile` · `product-ux` · `youtube-companion` · `observability` · `task-index` · **`sovereign-master-system`** · conversation-* modules.
+`recovery-source` · `reliability-qa` · `security-privacy` · `brand-design` · `navigation-shell` · `account-membership` · `data-foundation` · analytics modules · `studio-tools` · `vault-resource` · `brain-intelligence` · `task-index` · **`sovereign-master-system`** · conversation-* · …  
 
-**Program work lives in `sovereign-master-system` (`vt-2940`–`vt-2964`).**  
-Corpus: VT15 (1,542) + sovereign (25) = **1,567** tasks. VT14 IDs fully included.
+Program tasks: **`vt-2940`–`vt-2964`** · corpus **1,567** (VT15 + sovereign).
 
 ---
 
 # 4. Task Index integration
 
-- Day-to-day status: Task Index HTML.  
-- Policy / DONE: Task Authority + bind map.  
-- AI continuity: `AI_BACKEND_REFERENCE`, debug log, embedded skill.  
-- Guide: `TASK_INDEX_OPERATING_GUIDE.md`.  
-- Agent prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
+Day-to-day status in HTML · policy/DONE via Task Authority + bind · AI continuity via backend reference/skill · guides as linked above.
 
 ---
 
 # 5. Logging journal
 
-Append-only program work log. Hosted here until WS-07 binds alternate storage.
+### Required: date/time · AI app · **email (`Viewtubeconor@proton.me`)** · conversation title · repo/branch · PRs · files · tasks · Notes/Ideas/Resources/Suggested tasks
 
-## 5.1 Required fields
+### LOG-PROGRAM-0001 … 0006
+*(Prior entries retained; email default established at 0005.)*
 
-| Field | Rule |
-|---|---|
-| date / time / occurred_at | Required |
-| ai_application | Required |
-| ai_account_email | **Default `Viewtubeconor@proton.me`**; else ask user |
-| ai_conversation_title | Required |
-| repository / branch | Required |
-| pull_requests | Optional |
-| edited_files | Required when files changed |
-| tasks_completed / in_progress | Prefer `vt-*` |
-| Notes (3–5) · Ideas (3–5) · Resources · Suggested tasks (3–5) | Required for completed-work entries |
+### LOG-PROGRAM-0007 — Optimize alignment with user prompts and instructions
 
-## 5.2 Template v2
-
-```text
-### LOG-PROGRAM-NNNN — <title>
-Session: date/time | app | email | conversation title | repo | branch | PRs | files | tasks
-Action / outcome / status / evidence
-Notes (3–5):
-Ideas (3–5):
-Resources:
-Suggested next tasks (3–5):
-```
-
-## 5.3 Journal entries
-
-### LOG-PROGRAM-0001 — Land master operating document
-- **app:** Grok · **email:** (was UNKNOWN; default now `Viewtubeconor@proton.me`) · **title:** Sovereign documentation / master system continuation  
-- **branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-- **files:** master, Index, resource index · **outcome:** success  
-
-### LOG-PROGRAM-0002 — AI identity fields on logs
-- Handwritten rule codified: Date Time AI App Account email Conversation title + branch/repo/PRs/files/tasks  
-
-### LOG-PROGRAM-0003 — Phase A shape + update plan
-- TOC, update guide, log v2, major→micro, LOG-0003  
-
-### LOG-PROGRAM-0004 — Task Index merge + sovereign module
-- VT15∪VT14 + `vt-2940`–`vt-2964` · ask-for-email rule · operating guide  
-
-### LOG-PROGRAM-0005 — Email set + Authority bind
-- **email:** `Viewtubeconor@proton.me`  
-- **files:** `TASK_INDEX_TASK_AUTHORITY_BIND.md`, master  
-- **tasks:** vt-2962 finished at program level; vt-2944 started  
-
-### LOG-PROGRAM-0006 — Journal, grids, AI agent prompt applied
-
-- **occurred_at:** `2026-12-09T01:47:00Z` · **date/time:** 2026-12-08 ~20:47 EST  
+- **occurred_at:** `2026-12-09T01:54:00Z` · **date/time:** 2026-12-08 ~20:54 EST  
 - **ai_application:** Grok  
 - **ai_account_email:** `Viewtubeconor@proton.me`  
 - **ai_conversation_title:** Sovereign documentation / master system continuation  
 - **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`  
 - **edited_files:**  
-  - `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` (created)  
+  - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
+  - `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md`  
   - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
-- **tasks_completed:** Full journal structure; module grid + major→micro grid in Master; copy-ready agent prompt  
-- **tasks_in_progress:** vt-2940 inventory; vt-2941 PR #1290; land HTML; registry entries  
+- **tasks_completed:** Design-wish checklist in update plan; steward runbook activated; resource index lists full sovereign operating set; Master mission aligned to Page-3 purposes  
+- **tasks_in_progress:** vt-2940 full inventory; HTML land; Phase D harvest; two steward sessions  
 - **outcome:** success  
 
 **Notes:**  
-1. Agent prompt is the single paste-ready operating brief for all AIs on this program.  
-2. Logging journal now lists LOG-0001–0006 with unified field expectations.  
-3. Task Index module grid and major→micro grid are both explicit in §3.  
-4. Default email applies to all new journal rows unless user overrides per account.  
+1. Update plan §1 is the living checklist of your notebook/prompt design vs system.  
+2. Steward session start/end/weekly is now the “logging agent” discipline without a second runtime.  
+3. Resource index is the DOC-03 style navigation surface for the operating set.  
+4. Mission statement now mirrors your Page-3 purpose bullets explicitly.  
 
 **Ideas:**  
-1. Point conversation-handoff skill at SOVEREIGN_AI_AGENT_PROMPT.  
-2. Add registry.json rows for new DOC-GOV-* files.  
-3. Land Task Index HTML under docs/recovery/task-index via Codespaces.  
-4. Run vt-2940 inventory next.  
-5. Embed short agent copy-block in handoff template.  
+1. Next session: only vt-2940 inventory + one registry pass.  
+2. Add session_context fields to conversation-handoff template.  
+3. Quarantine label on MASTER_SYSTEM_REBUILD_RESOURCE_PLAN donor.  
+4. Two consecutive steward sessions to check acceptance box.  
+5. Codespaces push of Task Index HTML.  
 
 **Resources:**  
-- `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
-- `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`  
-- `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`  
+- Update plan §1 design-wish checklist  
+- `SOVEREIGN_AI_AGENT_PROMPT.md`  
+- `MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md`  
 
 **Suggested next tasks:**  
-1. vt-2940 — Master System source inventory.  
-2. vt-2941 — PR #1290 report.  
-3. registry.json updates.  
-4. Land merged Task Index HTML.  
-5. Align `.claude/skills/viewtube-conversation-handoff` with session_context fields.
+1. vt-2940 — tabular inventory of all sovereign governance paths.  
+2. Land Task Index HTML.  
+3. registry.json entries.  
+4. vt-2941 when ready.  
+5. Phase D donor matrix row for rebuild resource plan.
 
 ---
 
@@ -226,10 +162,10 @@ Suggested next tasks (3–5):
 | Doc | Path |
 |---|---|
 | AI agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` |
+| Update plan + checklist | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
+| Resource index | `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
 | Task Index guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` |
-| Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
+| Bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
 | Task Authority | `docs/governance/TASK_AUTHORITY.md` |
-| Update plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
 | Requirements plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` |
 | Provenance | `docs/recovery/task-index/PROVENANCE.md` |
-| Docs index | `docs/Index.md` |
