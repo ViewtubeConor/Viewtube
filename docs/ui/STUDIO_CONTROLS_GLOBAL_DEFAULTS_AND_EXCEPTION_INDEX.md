@@ -118,7 +118,7 @@ A fixed ratio belongs to the actual control face, indicator, rail, or segment. I
 - **Simple dropdown:** value pane plus trailing chevron only; it must not render a split rail.
 - **Split-left dropdown:** canonical split-shell outer border; fixed leading rail uses secondary fill and a centered palette-colored icon; the value pane flexes; a separate trailing rail contains the chevron. Do not put the chevron in the icon rail or add duplicate adjacent borders.
 - **Side counter action divider:** horizontal separator is a centered overlay at the 50% boundary, with thickness equal to the selected counter stroke token. It does not consume either action row's height.
-- **Counter / slider numeral state:** at rest, number fill and glyph stroke share the 50% white mix of the number-area background. On focus, press, or hold, number fill and stroke are both black. Right-counter value-area background remains unchanged while active.
+- **Counter / slider numeral state:** at rest, number fill and glyph stroke share the registered palette mix of the number-area background. On focus, press, or hold, number fill and stroke use the registered VT12 palette foreground; never black. Right-counter value-area background remains unchanged while active.
 - These are shared contracts, not family-specific size exceptions. Tokens own dimensions and state colors, generated CSS variables mirror the token module, CSS owns the rendering, and the production primitive owns semantic markup.
 
 ## 4. Text-content-width primitive families
