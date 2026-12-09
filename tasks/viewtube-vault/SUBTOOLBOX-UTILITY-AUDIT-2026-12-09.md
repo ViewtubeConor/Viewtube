@@ -134,3 +134,159 @@ Record task completion, time, misclicks, confusion, and whether the toolbox was 
 ## Explicit caution
 
 The existing source has more capability than the original 11-panel list alone communicates. Some operations may be valuable even when their panel is not. This audit recommends simplifying the presentation and ownership first. A feature is removed only after confirming it has no unique creator outcome, no canonical dependency and no data that requires migration.
+
+
+## Control-by-control utility review
+
+This inventory was checked against the current rendered source in `CreatorVaultOS.tsx`, plus the dedicated Image and Video Workbench components. Recommendations below distinguish the value of an operation from the value of its current location.
+
+### Asset Library selection actions
+
+| Current action | Useful to average creator? | Decision |
+|---|---|---|
+| Tag selected assets | Yes, frequent organization task. | Keep in the single selection action bar. |
+| Batch | Yes, when it means batch operations on selected assets. | Keep one compact contextual action; do not create a second batch workspace for the same operations. |
+| Group / quick-add to collection | Yes, frequent organization task. | Keep; use the canonical Groups membership control. |
+| Compare | Sometimes. | Contextual only when two comparable assets/versions are selected; route to Compare in Inspector. |
+| Metadata | Yes, when editing practical metadata. | Keep as Inspector action; do not duplicate a separate metadata editor. |
+| Export | Sometimes. | Keep only supported, clearly labeled exports; move into More/Export menu rather than a primary full-width action. |
+| Send to ViewTube | Yes, for production handoff. | Keep one explicit handoff menu with destination names and clear external/transfer semantics. |
+| Clear selection | Yes. | Keep as a small selection-state control. |
+
+### Image Workbench controls
+
+| Current action / setting | Useful? | Decision |
+|---|---|---|
+| Crop, resize, preserve aspect ratio | Yes, especially thumbnails and graphics. | Keep contextual; simplify the form to common presets plus optional advanced dimensions. |
+| Rotate / flip | Sometimes. | Keep under More/Adjust if real creator use justifies it; do not crowd the default action row. |
+| Thumbnail Preset | Yes, direct YouTube creator value. | Keep as a one-tap preset. |
+| Web Optimize | Yes, useful for upload/web delivery. | Keep if output settings and result are explained plainly. |
+| Apply & Preview | Yes. | Keep as the single primary processing action. |
+| Extract Palette | Niche utility for design work. | Move to Advanced/More or remove if usage evidence is absent; do not present as a primary action. |
+| Reset | Yes, safety/recovery. | Keep as secondary action. |
+| Download Output | Sometimes. | Keep only when a processed result exists. |
+| Save Derivative to Vault | Yes, preserves reusable output. | Keep; make source relationship and derivative identity clear. |
+
+### Video Workbench controls
+
+| Current operation/action | Useful? | Decision |
+|---|---|---|
+| Trim | Yes, basic preparation. | Keep contextual, with plain start/end controls and safe preview. |
+| Create proxy | Useful for large/slow media, but not a routine creator task. | Keep under Advanced/Performance; expose only when the source/processor supports it. |
+| Transcode / compress | Useful sometimes. | Keep contextual/advanced; explain output format, quality and file-size trade-off. |
+| Extract frame | Useful for thumbnails/stills. | Keep as a simple contextual action if output is saved as a related asset. |
+| Extract audio | Useful sometimes for repurposing. | Keep under More/Extract only if actual processor and output handling are verified. |
+| Process & Preview | Yes. | Keep as one primary operation action. |
+| Download Output | Sometimes. | Keep only after successful processing. |
+| Save Derivative | Yes. | Keep; preserve source lineage and operation receipt. |
+
+### Compare & Versions controls
+
+| Current action | Useful? | Decision |
+|---|---|---|
+| Compare selected assets / before-after reveal | Sometimes, when a creator is choosing between thumbnails or edits. | Contextual Compare action; do not keep a standalone always-visible toolbox. |
+| Asset comparison differences | Useful when comparison is requested. | Show only inside Compare; avoid permanent technical diff UI. |
+| Version list / version labels | Yes, protects work and supports rollback. | Keep in Inspector > Version History. |
+| Detach Version as Independent Asset | Rare and potentially confusing. | Move to an advanced overflow menu with an explanation and confirmation; do not expose as a routine action. |
+
+### Import controls
+
+| Current action | Useful? | Decision |
+|---|---|---|
+| Single/multiple file picker and drag/drop | Yes, core. | Keep. |
+| Automatic file type detection | Yes, removes unnecessary decisions. | Keep; detected type is read-only. |
+| Assign to Project | Sometimes useful at intake. | Keep optional and connected to canonical Project IDs; do not require it. |
+| Default Groups | Yes. | Keep multi-select with no group as the default. |
+| Zone Tag drop target | Useful shortcut but not required. | Keep only if it is discoverable and does not create a second tag-management surface; otherwise remove. |
+| Default tag entry / suggestions | Yes, for repeated workflows. | Keep one chip input with existing-tag suggestions; expose the default imported tag and allow removal. |
+| Apply tags/groups to all | Yes, core batch organization. | Keep in one Apply to all row. |
+| Apply tags/groups to selected staged rows | Yes, core batch organization. | Keep, clearly scoped to the selected staging rows. |
+| Per-row tags/groups | Yes, when files need different organization. | Keep compact inline editing. |
+| Per-row preview | Yes, helps identify the file before import. | Keep a small preview/Quick Look, not a large repeated panel. |
+| Retry failed preflight | Yes, recovery. | Keep only for retryable failures; show why retry is available. |
+| Use Existing Duplicate | Yes, prevents duplicate library entries. | Keep and explain which existing asset is reused. |
+| Ingest / Reject | Yes, core commit and removal from staging. | Keep, with clear selection scope and confirmation only where consequential. |
+
+### Text Editor controls
+
+| Current action | Useful? | Decision |
+|---|---|---|
+| Create New Text Asset | Yes, scripts and copy are creator assets. | Keep as a contextual New Text Asset action from Library/Import. |
+| Title and plain-text/Markdown format | Yes. | Keep minimal. Avoid requiring format selection unless it changes the actual document behavior. |
+| Edit/save selected text asset | Yes. | Keep contextual for text/Markdown assets. |
+| Full-screen or large permanent editor panel | Not needed during ordinary asset browsing. | Open as a focused editor surface and return to the same library selection/scroll state. |
+
+### Workspace Notes controls
+
+| Current action | Useful? | Decision |
+|---|---|---|
+| Standalone scratchpad title/content | Not central to asset management. | Remove from core Vault unless user testing proves recurring use. |
+| Save/delete scratchpad | Not a core Vault workflow. | Deprecate with export/migration for existing notes. |
+| Checklist items | Could be useful for production planning, but that is Project/task territory. | Move to canonical Project/Task system if supported; otherwise retire after preserving user content. |
+
+### Task Center controls
+
+| Current action | Useful? | Decision |
+|---|---|---|
+| Active task progress | Yes, essential for long-running operations. | Keep as compact Activity indicator/drawer. |
+| Failed task details | Yes, needed for recovery. | Keep visible until resolved/dismissed. |
+| Retry Task | Yes, if operation is retryable. | Keep with clear reason and idempotency protection. |
+| Select Result Asset | Yes, useful after derivative creation. | Keep as contextual completion action. |
+| Completed task history | Occasionally useful for audit. | Hide by default; make accessible from Activity history. |
+| Clear Completed | Low-frequency housekeeping. | Keep only in Activity history overflow, not as primary chrome. |
+
+### Asset Health controls
+
+Current checks include Unassigned assets, Untagged assets, Flagged for review and Missing preview source, with actions such as Set Active.
+
+| Current feature | Useful? | Decision |
+|---|---|---|
+| Unassigned / Untagged counts | Yes, but they are organization filters. | Move to Groups/Tags legend options and Library filters. |
+| Flagged for review | Yes, if the flag has a clear user workflow. | Keep as a Library state/filter and a contextual Inspector action. |
+| Missing preview source | Sometimes, if it blocks identification or production. | Keep as an actionable Needs Preview filter only if a real repair path exists. |
+| Standalone health dashboard | No, duplicates the library and filters. | Remove as a separate SubToolbox. |
+| Set Active | Ambiguous without clear creator meaning. | Verify the exact state transition and user outcome; remove or rename if it is internal/technical. |
+
+### Relationships & Duplicates controls
+
+| Current feature | Useful? | Decision |
+|---|---|---|
+| Exact duplicate groups | Yes, prevents wasted storage and confusion. | Keep detection in import preflight and contextual duplicate review. |
+| Compare Group / Compare Pair | Sometimes. | Show only for a selected duplicate group or comparison request. |
+| Visually similar images | Potentially useful, but can produce false positives. | Verify detector quality, cost and clear "similar, not duplicate" language; otherwise remove from default Vault. |
+| Assets with no recorded ContentBuild usage | Not a reliable "orphan" signal for every creator. | Do not present as a health problem by default; make an optional filter only if usage coverage is complete and accurate. |
+| Inspect | Yes, contextual. | Open the canonical Inspector for the selected asset. |
+| Standalone relationship dashboard | Not necessary for ordinary asset management. | Merge useful actions into Import and Inspector; remove the separate panel. |
+
+### Inspector controls and metadata groups
+
+Inspector currently combines a large number of unrelated actions. Keep the Inspector as the contextual surface, but divide its contents into a short default summary and optional sections.
+
+| Current feature/control | Useful? | Decision |
+|---|---|---|
+| Quick Look / media preview | Yes, core. | Keep at top of selected-asset Inspector. |
+| Tags and Groups | Yes, core. | Keep one shared organization section; reuse canonical controls. |
+| Project assignment | Sometimes. | Keep optional, linked to canonical Project IDs. |
+| Favorite | Useful for quick retrieval. | Keep if Favorites is a real Library state/filter; otherwise remove the disconnected toggle. |
+| Replace preview image | Useful for videos/documents with poor generated previews. | Keep contextual, only where supported and with clear source/preview distinction. |
+| Basic metadata (type, size, dates, dimensions, duration, source) | Yes. | Keep concise in the default summary. |
+| Asset notes | Useful when attached to the asset. | Keep as a collapsed per-asset Notes section; do not duplicate Workspace Notes. |
+| Archive / Trash / Restore / Delete Permanently | Yes, lifecycle management. | Keep in one clearly separated Lifecycle menu; confirm permanent deletion and preserve recovery semantics. |
+| Review flag / clear review flag | Useful only if the review workflow is clear. | Keep only as a simple Needs Attention state used by Library filters; remove if no downstream action consumes it. |
+| Suggested tags / accept / dismiss | Helpful but optional. | Keep as a contextual suggestion card; proposals must be reviewed and never auto-applied silently. |
+| Generate Proxy | Useful for large media, but specialist. | Keep under Advanced Media actions when supported; Task Center owns progress. |
+| Acquire YouTube Transcript / Transcribe Local File | Useful for repurposing, accessibility and scripts, but not core asset management. | Move to a contextual AI/Transcript action or canonical Brain/Content workflow; do not embed a second transcription workbench in Inspector. |
+| Caption line editing / add line / save caption artifact / SRT and VTT export | Valuable for creators who work with captions, but a distinct editing workflow. | Move to the canonical Caption/Editor workflow. Vault may show/import/store the resulting caption asset and offer a handoff. |
+| Create Script From Transcript | Useful content workflow, not asset-library management. | Move to canonical Brain/ContentBuild/Script workflow; Vault can pass the selected transcript as source. |
+| Custom fields (create/delete field, type selection) | Advanced and potentially confusing for most creators. | Hide behind Advanced metadata only if there is a clear use case, stable schema and search support; otherwise defer/remove from default Vault. |
+| Asset lifecycle state | Yes, if it means active/archive/trash. | Keep in the single Lifecycle control; remove duplicate state selectors elsewhere. |
+| Palette extraction / copy color | Niche design utility. | Keep only in Image Workbench Advanced, not in the default Inspector. |
+| License / rights / attribution / expiry / restrictions | Yes, can prevent copyright and usage mistakes. | Keep as a collapsed Rights & Usage section with plain-language fields and reminders; do not expose a complex compliance console by default. |
+| Rights review findings | Useful if based on explicit metadata/rules. | Keep only when findings are explainable/actionable; no speculative AI/legal conclusions. |
+| Recent operation receipts | Useful for provenance and troubleshooting. | Keep in collapsed History/Activity section, not in the default viewport. |
+
+## Audit outcome
+
+The highest-value permanent creator surfaces are **Library**, **Import**, and **selected-asset details**. Editing and processing are valuable but contextual. Activity is necessary when work is running or failed. Workspace Notes, standalone Asset Health, and standalone Relationships & Duplicates do not currently justify separate permanent SubToolboxes.
+
+The next implementation should therefore reduce the number of visible surfaces, not add more features. First inventory all call sites and migration dependencies, then move the retained controls to their single owners, and only then remove redundant UI.
