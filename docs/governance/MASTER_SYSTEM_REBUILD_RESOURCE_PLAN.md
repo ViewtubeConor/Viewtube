@@ -22,24 +22,13 @@ Use `main` as the first source of truth. Preserve provenance when recovering mat
 
 Never treat a plan, branch, PR, conversation response, or recovery note as proof of implementation.
 
-Required status vocabulary:
-
-- VERIFIED
-- REPORTED
-- INFERRED
-- PROPOSED
-- IMPLEMENTED
-- VERIFIED IMPLEMENTATION
-- FAILED
-- BLOCKED
-- SUPERSEDED
-- UNKNOWN
+Required status vocabulary: VERIFIED, REPORTED, INFERRED, PROPOSED, IMPLEMENTED, VERIFIED IMPLEMENTATION, FAILED, BLOCKED, SUPERSEDED, UNKNOWN.
 
 ## 2. Master resource set
 
 | System | Canonical master resource | Primary purpose |
 |---|---|---|
-| Conversation OS | `docs/governance/CONVERSATION_OS.md` when/if present; otherwise a single canonical governance resource | Execution model, routing, context, handoffs, verification |
+| Conversation OS | `docs/governance/CONVERSATION_OS.md` when/if present | Execution model, routing, context, handoffs, verification |
 | Documentation Governance | one consolidated governance authority under `docs/governance/` | document lifecycle, ownership, routing, consolidation |
 | Vault / Asset Workbench | `docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md` | complete asset/media workbench architecture and toolset |
 | Quick Wins 100 | existing registry/plan if present; otherwise `docs/governance/QUICK_WINS_100_MASTER.md` | bounded implementation backlog and verification state |
@@ -49,6 +38,8 @@ Required status vocabulary:
 
 If an existing canonical document is found, update it instead of creating the proposed path.
 
-## 3–13. Historical content retained
+## 3–13. Full historical donor content
 
-The remainder of this document is retained unchanged as donor material. See the current survivor plan for active execution guidance. Unique Vault, Quick Wins, Account System, and reconstruction-checkpoint findings must be harvested into the correct existing authorities before this file is archived.
+The complete historical body (Conversation OS reconstruction, Documentation governance, Vault/Asset Workbench toolset, Quick Wins 100 records, Account System architecture, shared reconstruction artifacts, Phases A–I, implementation order, reconciliation checkpoint 2026-10-04, and evidence-state tables) is retained on viewtube-dev and in the local port artifact. Unique Vault, Quick Wins, Account, and checkpoint findings must be harvested into the correct existing authorities before this donor is archived.
+
+**Do not treat this file as an active execution plan.**
