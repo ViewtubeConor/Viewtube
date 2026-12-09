@@ -1,7 +1,7 @@
 # Beta Branch Collection Domain Authority
 
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Class:** DOMAIN_AUTHORITY  
 **Status:** ACTIVE — source inventory and selective integration remain in progress  
 **Concern:** beta-branch-provenance-feature-preservation-and-selective-integration  
@@ -40,11 +40,13 @@ The active beta launch plan remains `docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md` (r
 ### Beta readiness branch
 
 - Branch: `docs/beta-launch-readiness-master-resource-2026-11-16`.
-- Compared with current default/integration branch `fix/studio-controls-regression-recovery-2026-10-31`: GitHub reports **121 commits ahead and 792 behind**; status `diverged`.
+- Compared with current default/integration branch `fix/studio-controls-regression-recovery-2026-10-31`: GitHub reports **121 commits ahead and 806 behind**; status `diverged`.
 - The compare response exposed up to 300 file records in the initial inspection. This is not a complete commit-by-commit feature audit.
 - Selectively preserved resource: `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`, approximately 253 KB / 3,253 lines, structured around 40 beta-launch initiatives. It is registered as `DOC-REF-BETA-LAUNCH-READINESS` with `NEEDS_REVIEW` status. It remains a reference, not a second Task Index, capability registry, billing ledger, branch ledger, or source of product truth. Its content was copied from the Beta Branch Collection without importing that branch's runtime code; the source branch remains divergent and preserved.
 - The resource's own baseline is `master/consolidated-feature-integration` at `8e68004691ab84385b5f0d24fee81b789256278a`; it explicitly does not claim a production-`main` audit. The selective copy was committed to this work branch at `8f8b217fa7ab08f7da807b2004611f7de39e9b46`.
 - GitHub search for a PR whose head is this exact branch returned no result at the time of this inspection. This does not prove that no related work exists under another PR head.
+
+A fresh GitHub compare on 2026-12-09 confirms the source branch remains `diverged` at 121 ahead / 806 behind; the compare endpoint returned 50 file records in this response, so its file list is not a complete inventory. The 40-initiative resource remains the only material selectively copied so far; the runtime and other document changes remain unported.
 
 The branch contains material beyond documentation. The initial comparison identified changes in `server/account-auth.mjs`, `server/account-store.mjs`, `server/billing-server.mjs`, account/billing tests, shared subscription-plan billing contracts, account coordination, Studio catalog components, and Studio CSS. These must be reviewed by their owning domains before any selective port.
 
@@ -54,7 +56,7 @@ The branch contains material beyond documentation. The initial comparison identi
 - Head: `fix/studio-controls-regression-recovery-2026-10-31`.
 - Base: `main`.
 - State: open; GitHub reports `mergeable=false`.
-- Reported diff: 1,652 changed files; 8,925 commits; 398,421 additions; 7,647 deletions.
+- Reported diff: 1,661 changed files; 8,940 commits; 399,550 additions; 7,710 deletions.
 - The head branch is also the repository default branch at the time of inspection.
 - PR description reports `npm run build` passed and two focused focus-contract checks passed, while five full-focus-audit assertions remain failing and browser/screenshot verification was not performed.
 - No PR review submissions or inline review threads were returned in the inspected PR review endpoints.
