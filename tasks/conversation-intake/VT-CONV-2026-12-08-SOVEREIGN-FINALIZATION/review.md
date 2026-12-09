@@ -155,3 +155,14 @@ Not verified yet:
 - Browser/mobile visual verification, runtime VT12 migration, and donor code/test harvest.
 
 No PR merge, deployment, production-main write, force-push, branch deletion, or runtime donor import occurred.
+
+
+## Final PR #4 comparison and CI checkpoint — 2026-12-09
+
+- Default branch head: `f4a8afd0b58035ae1972eed9f3c990308e265d7f`; PR #4 head: `2d168c69a9ddebf2491b34a2c35d5028a150941f`.
+- Compare: 97 ahead / 75 behind, diverged; mergeable=false. PR remains open/unmerged.
+- Registry: 103 entries, zero duplicate IDs/paths. Task Index: 1,577 unique IDs, 36 modules, zero duplicate IDs; task statuses unchanged.
+- Latest release-gates run 48257334609 and Governance Steward run 48257334610 were pending at this checkpoint.
+- Earlier release run 48256770005's source-governance and focused-contract failures exactly match recovery-base run 48236864991. Production build, calendar contracts, Brain quality loop and handoff/document checks passed on 48256770005; other jobs were still running/cancelled after a newer push.
+
+This is a documentation/governance reconciliation, not runtime certification. No production main write, deployment, merge, force-push, or branch deletion occurred.
