@@ -323,7 +323,7 @@ test("canonical StudioCounter owns all three split layouts and compatibility cou
 test("canonical StudioSlider exposes left, right, and double layouts through one public API", () => {
   assert.match(component, /export const StudioSlider = StudioDoubleSplitSlider/);
   assert.match(component, /layout\?: "left" \| "right" \| "double"/);
-  assert.match(component, /"data-vt-studio-slider": layout/);
+  assert.match(component, /"data-vt-studio-slider": layout === "double" \? "double-split" : layout/);
   assert.match(catalog, /<StudioSlider layout="left"/);
   assert.match(catalog, /<StudioSlider layout="right"/);
   assert.match(catalog, /<StudioSlider layout="double"/);
