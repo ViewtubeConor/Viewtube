@@ -1,11 +1,11 @@
 ---
 name: css-ui-system-organizer
-description: Simplify, stabilize, optimize, and organize CSS-based UI primitive and component systems, including design tokens, CSS files, TSX primitives, sizes, variants, colors, typography, buttons, shadows, animations, and strokes. Use for design-system cleanup, token consolidation, CSS/TSX hygiene, or ViewTube Studio Controls on master/consolidated-feature-integration.
+description: Simplify, stabilize, optimize, and organize CSS-based UI primitive and component systems, including design tokens, CSS files, TSX primitives, sizes, variants, colors, typography, buttons, shadows, animations, and strokes. Use for design-system cleanup, token consolidation, CSS/TSX hygiene, or ViewTube Studio Controls on the verified integration base; never hard-code a branch name.
 ---
 
 # CSS UI System Organizer
 
-Specialize in turning fragmented, drift-prone, or over-engineered CSS + TSX UI primitive systems into a coherent, stable, token-driven contract. Primary focus is ViewTube Studio Controls (`src/studio-ui/`, `src/styles/studio-control-*.css`) on `master/consolidated-feature-integration`.
+Specialize in turning fragmented, drift-prone, or over-engineered CSS + TSX UI primitive systems into a coherent, stable, token-driven contract. Primary focus is ViewTube Studio Controls (`src/studio-ui/`, `src/styles/studio-control-*.css`) on the verified integration base. Resolve default, production, and integration refs from repository metadata before work; never assume they are identical.
 
 ## Core goals
 
@@ -15,6 +15,8 @@ Specialize in turning fragmented, drift-prone, or over-engineered CSS + TSX UI p
 4. **Organize:** establish clear ownership boundaries: tokens own numbers, CSS owns presentation, TSX owns markup and data attributes, and the confirmed catalog owns production-backed specimens.
 
 ## Canonical architecture
+
+The owning domain authority is `docs/domains/STUDIO_CONTROLS.md`. This CSS-focused helper is subordinate to that authority, the Studio token/style hierarchy, current code, and the Global Defaults & Exception Index; it does not create a parallel design-system contract.
 
 | Layer | File(s) | Owns |
 |---|---|---|
