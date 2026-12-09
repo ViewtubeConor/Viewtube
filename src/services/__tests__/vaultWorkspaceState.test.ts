@@ -83,6 +83,7 @@ describe("Vault workspace filter migration", () => {
  beforeEach(() => localStorage.clear())
 
  it("migrates a legacy selectedTag into normalized multi-tag state", () => {
+  localStorage.setItem("vt_creator_vault_manual_collections_v1", JSON.stringify([{ id: "group-1", name: "Group 1", role: "standard", assetIds: [], createdAt: 1, updatedAt: 1 }]))
   localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
    selectedTag: "Brand",
    selectedTags: ["brand", " Logo ", ""],
