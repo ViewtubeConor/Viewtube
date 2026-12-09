@@ -156,3 +156,23 @@ Release-gate follow-up: run 48242435870 completed with FAILURE. Production build
 ## 2026-12-09 Task Index VNext approval gate
 
 Recovered the prior Section 9C design source from viewtube-dev and linked it from this repository's reference plan. Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` is pending Creator decision. The design requires one repo-native structured Task Index, deterministic Task Authority writer, append-only history, generated read-only HTML and no-loss migration/backup/restore. The reported prototype counts are unverified. No writer/storage cutover or destructive donor migration was implemented. Continue READ / RECONCILE / PROPOSE for lifecycle/status fields.
+
+
+## PR #4 section-by-section reconciliation — 2026-12-09
+
+The user directed reconciliation of PR #4 into the repository's actual default branch, section by section. Repository metadata confirms the default branch is `fix/studio-controls-regression-recovery-2026-10-31`. This is also PR #4's base. The work below was committed directly to that default branch under the user's explicit direction; production `main` was not changed.
+
+### Reconciled sections
+
+1. **Domain authorities and provenance:** added Studio Controls and Beta Branch Collection sibling authorities, Studio and Beta preservation matrices, donor index, and PR #1 source-disposition audits. No runtime donor code was imported.
+2. **Master governance and navigation:** added the domain-autonomy gate to Convergence, documented the 100+ domain scaling rule in the Master operating document, updated the resource index and agent prompt, linked the domains from `docs/Index.md`, and registered the authorities and audits.
+3. **Studio authoring and visual contracts:** marked the root-level legacy authoring guide as a preserved donor; aligned the canonical guide, defaults index, token/style hierarchy, Component Library source of truth, Studio work instructions, plugin README, Claude steward skill, and Grok CSS helper with the domain boundary and user-confirmed VT12/no-black widget contract. The P1 workstream records the runtime migration as PLANNED; no runtime CSS/token code was changed.
+4. **Historical source preservation:** added nine historical reconciliation audits, the Master–Studio handoff, and the 40-initiative Beta readiness reference. Registered these as NEEDS_REVIEW references/audits rather than treating them as active authorities. The Beta launch plan links the readiness reference; the historical Studio Calendar plan is explicitly marked non-authoritative.
+5. **Existing plan/workflow alignment:** updated the Studio P1 plan and plan-family membership, Conversation Intake index, and read-only governance steward branch trigger. No workflow gained write permissions.
+
+### Current boundaries and verification
+
+- Registry JSON parses with 103 entries after the additions; full repository document-system and governance CI checks have not yet been rerun on the resulting default-branch head.
+- The source PR #4 remains open/unmerged and must be refreshed against the now-advanced default branch before any further comparison. No PR-wide merge was performed.
+- Studio runtime visual migration, browser/mobile screenshots, source donor feature imports, and final Task Authority certification remain outstanding.
+- No production `main` write, deployment, branch deletion, force-push, or runtime code import occurred.
