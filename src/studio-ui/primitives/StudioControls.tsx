@@ -3173,7 +3173,8 @@ export interface StudioDoubleSplitSliderProps extends Omit<React.HTMLAttributes<
  * Range slider using the canonical double-split shell: secondary-color rails,
  * L1-style filled track and readout, with the rectangular v2 range handle.
  */
-export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = ({
+export type StudioSliderProps = StudioDoubleSplitSliderProps;
+export const StudioSlider: React.FC<StudioSliderProps> = ({
   value, onValueChange, min = 0, max = 100, step = 1,
   size = "standard", disabled = false, ariaLabel = "Slider value", layout = "double", leftControls = "counter",
   className, ...props
@@ -3246,10 +3247,10 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
     </StudioSplitShell>
   );
 };
-StudioDoubleSplitSlider.displayName = "StudioSlider";
-/** Canonical public name; StudioDoubleSplitSlider remains a compatibility alias. */
-export const StudioSlider = StudioDoubleSplitSlider;
-export type StudioSliderProps = StudioDoubleSplitSliderProps;
+StudioSlider.displayName = "StudioSlider";
+/** Compatibility alias; all layouts are implemented by StudioSlider. */
+export const StudioDoubleSplitSlider = StudioSlider;
+StudioDoubleSplitSlider.displayName = "StudioDoubleSplitSlider";
 
 /** Four-position left counter + slider with a live numeric value in the right rail. */
 export const StudioLeftWordSlider: React.FC<StudioLeftWordSliderProps> = ({
