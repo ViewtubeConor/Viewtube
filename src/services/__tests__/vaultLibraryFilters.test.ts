@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
  buildGroupOptions,
+ buildStableTagHotkeys,
  buildTagOptions,
  migrateSelectedTag,
  normalizeTag,
@@ -82,6 +83,22 @@ describe("Vault library filter helpers", () => {
    { value: "research", label: "Research", count: 1 },
    { value: "__ungrouped__", label: "Ungrouped", count: 1, special: "ungrouped" },
   ])
+ })
+
+ it("keeps an Untagged option available even when its live count is zero", () => {
+  expect(buildTagOptions([{ id: "a", tags: ["Brand"] }]).at(-1)).toEqual({
+   value: "__untagged__",
+   label: "Untagged",
+   count: 0,
+   special: "untagged",
+  })
+ })
+
+ it("orders pinned tag hotkeys first and keeps the remainder alphabetical", () => {
+  expect(buildStableTagHotkeys(
+   ["Research", "Brand", "brand", "Logo", "Draft"],
+   ["Logo", "Brand"],
+  )).toEqual(["Logo", "Brand", "Draft", "Research"])
  })
 
 })
