@@ -2270,6 +2270,7 @@ const CreatorVaultOS: React.FC = () => {
          type="button"
          aria-label="Clear all Vault library filters"
          onClick={() => {
+          setQuery("")
           setSelectedTags([])
           setSelectedGroupIds([])
           setTagMatch("any")
@@ -2295,6 +2296,11 @@ const CreatorVaultOS: React.FC = () => {
          Clear all
         </button>
        </section>
+      ) : null}
+      {(selectedTags.length > 0 || effectiveGroupIds.length > 0) ? (
+       <div data-vault-filter-summary className="border-l-[3px] border-current px-3 py-2 text-[10px] font-black uppercase opacity-75" role="status" aria-live="polite">
+        Showing {visibleAssets.length} of {filteredAssetCount} matching assets · {allAssets.length} total assets
+       </div>
       ) : null}
 
       {libraryNavigationOpen ? (
@@ -2761,11 +2767,8 @@ const CreatorVaultOS: React.FC = () => {
            : "No Vault assets yet. Use Import Station to stage your first batch."}</StudioTextBox>
         )}
        </div>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2" data-vault-library-result-count>
-         <div className="text-[10px] font-black uppercase opacity-65" role="status" aria-live="polite">
-          Showing {visibleAssets.length} of {filteredAssetCount} matching assets · {allAssets.length} total assets
-         </div>
-         {visibleAssets.length < filteredAssetCount ? (
+        {visibleAssets.length < filteredAssetCount ? (
+         <div className="mt-3 flex justify-center" data-vault-library-load-more>
           <button
            type="button"
            className="min-h-9 border-2 border-current px-3 text-[10px] font-black uppercase"
@@ -2773,8 +2776,8 @@ const CreatorVaultOS: React.FC = () => {
           >
            Load 100 more · {filteredAssetCount - visibleAssets.length} remaining
           </button>
-         ) : null}
-        </div>
+         </div>
+        ) : null}
       </SubToolbox>
       </div>
 
