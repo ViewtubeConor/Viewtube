@@ -29,30 +29,62 @@ import crypto from "node:crypto";
  * `ai-credit-pricing.test.mjs` cross-checks every multiplier in this table
  * against the registry, so the two cannot drift silently.
  */
+const RATE_SOURCE = "src/services/geminiModelGovernance.ts#GEMINI_MODEL_REGISTRY";
+
+/**
+ * One rate row. `source` names where the number came from, `currency` and `unit`
+ * say what it is denominated in, and the effective/retirement window says when
+ * it may be applied. A retired rate is a refusal, not a fallback.
+ */
+const rateEntry = (modelId, costMultiplier, overrides = {}) =>
+  Object.freeze({
+    modelId,
+    costMultiplier,
+    currency: "credits",
+    unit: "1k_tokens",
+    source: RATE_SOURCE,
+    effectiveDate: "2026-12-01T00:00:00.000Z",
+    retirementDate: null,
+    verified: false,
+    ...overrides,
+  });
+
 export const CREDIT_RATE_CARD = Object.freeze({
   version: "2026-12-01",
   currency: "credits",
   unit: "1k_tokens",
+  // Provider invoice verification is still outstanding (task 14 acceptance
+  // requires an invoice-backed figure, not the registry schedule). Every entry
+  // therefore carries `verified: false` and the card names the source it came
+  // from, so an unverified rate is visible rather than assumed.
   providerRateVerified: false,
   effectiveFrom: "2026-12-01T00:00:00.000Z",
   entries: Object.freeze([
-    { modelId: "gemini-3.1-pro-preview", costMultiplier: 15 },
-    { modelId: "gemini-3.1-flash-lite", costMultiplier: 1 },
-    { modelId: "gemini-3.1-flash-image-preview", costMultiplier: 5 },
-    { modelId: "gemini-3-flash-preview", costMultiplier: 2 },
-    { modelId: "gemini-3.1-pro", costMultiplier: 15 },
-    { modelId: "gemini-3.1-flash", costMultiplier: 1.5 },
-    { modelId: "gemini-3.0-pro", costMultiplier: 10 },
-    { modelId: "gemini-3.0-flash", costMultiplier: 1 },
+    rateEntry("gemini-3.1-pro-preview", 15),
+    rateEntry("gemini-3.1-flash-lite", 1),
+    rateEntry("gemini-3.1-flash-image-preview", 5),
+    rateEntry("gemini-3-flash-preview", 2),
+    rateEntry("gemini-3.1-pro", 15),
+    rateEntry("gemini-3.1-flash", 1.5),
+    rateEntry("gemini-3.0-pro", 10),
+    rateEntry("gemini-3.0-flash", 1),
   ]),
 });
+
 
 const OUTPUT_MULTIPLIER = 3;
 
 const normalizeModelId = (value) => String(value ?? "").trim().replace(/^models\//, "").toLowerCase();
 
-const rateFor = (modelId) =>
-  CREDIT_RATE_CARD.entries.find((entry) => entry.modelId === normalizeModelId(modelId)) ?? null;
+const rateFor = (modelId, now = Date.now()) => {
+  const entry = CREDIT_RATE_CARD.entries.find((item) => item.modelId === normalizeModelId(modelId)) ?? null;
+  if (!entry) return null;
+  const effective = Date.parse(entry.effectiveDate);
+  const retired = entry.retirementDate ? Date.parse(entry.retirementDate) : null;
+  if (Number.isFinite(effective) && now < effective) return { ...entry, notYetEffective: true };
+  if (retired !== null && Number.isFinite(retired) && now >= retired) return { ...entry, retired: true };
+  return entry;
+};
 
 const refuse = (reason, detail = {}) => ({ ok: false, reason, credits: null, ...detail });
 
@@ -67,6 +99,8 @@ export const quoteAiCredits = (input = {}) => {
 
   const entry = rateFor(modelId);
   if (!entry) return refuse("unknown_model", { modelId });
+  if (entry.retired) return refuse("retired_model", { modelId });
+  if (entry.notYetEffective) return refuse("rate_not_yet_effective", { modelId });
 
   const capability = String(input.capability ?? "text").trim().toLowerCase();
 
@@ -92,6 +126,14 @@ export const quoteAiCredits = (input = {}) => {
     outputTokens,
     credits,
     rateCardVersion: CREDIT_RATE_CARD.version,
+    rate: {
+      currency: entry.currency,
+      unit: entry.unit,
+      source: entry.source,
+      effectiveDate: entry.effectiveDate,
+      retirementDate: entry.retirementDate,
+      verified: entry.verified,
+    },
     breakdown: {
       inputCredits: Number(inputCredits.toFixed(6)),
       outputCredits: Number(outputCredits.toFixed(6)),

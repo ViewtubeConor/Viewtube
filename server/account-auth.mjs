@@ -5,6 +5,10 @@ import {
   signQuote,
   QuoteSecretMissingError,
 } from "./ai-credit-pricing.mjs";
+import { spendGuard } from "./ai-spend-guard.mjs";
+import { createCanonicalAnalyticsStore } from "./analytics-canonical.mjs";
+
+const canonicalAnalytics = createCanonicalAnalyticsStore();
 import {
   consumeOAuthState,
   consumeAiCredits,
@@ -964,6 +968,54 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     return json(res, 200, await buildSnapshot(userId)), true;
   }
 
+  // --- Canonical analytics (task 18) ----------------------------------------
+  //
+  // Ingestion is server-side and provenance is mandatory; reads return the
+  // freshness stamp and the list of metrics the batch did not contain, so the
+  // dashboard can say "not reported" instead of drawing a zero.
+
+  if (method === "POST" && pathname === "/api/account/analytics/ingest") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const payload = await readJsonBody(req, readBody);
+    const snapshot = await getAccountSnapshotData(userId);
+    const connectedChannelId = snapshot?.channelId ?? null;
+    if (!connectedChannelId) return json(res, 409, { error: "Connect a channel before importing analytics." }), true;
+    if (String(payload.channelId ?? "") !== connectedChannelId) {
+      return json(res, 403, { error: "Analytics may only be imported for your connected channel." }), true;
+    }
+    const result = canonicalAnalytics.ingest(payload);
+    if (!result.ok) return json(res, 422, { error: "The import was rejected.", ...result }), true;
+    return json(res, 200, {
+      ok: true,
+      id: result.batch.id,
+      freshness: result.batch.freshness,
+      provenance: result.batch.provenance,
+      missingMetrics: result.batch.missingMetrics,
+      partial: result.batch.partial,
+    }), true;
+  }
+
+  if (method === "GET" && pathname === "/api/account/analytics/canonical") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const snapshot = await getAccountSnapshotData(userId);
+    const channelId = snapshot?.channelId ?? null;
+    if (!channelId) return json(res, 409, { error: "Connect a channel to read analytics." }), true;
+    const windowKey = String(parsedUrl?.searchParams?.get("window") || "last_28_days");
+    const read = canonicalAnalytics.read({ channelId, window: windowKey });
+    return json(res, read.ok ? 200 : 404, read), true;
+  }
+
+  if (method === "GET" && pathname === "/api/account/analytics/inventory") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "Authentication required." }), true;
+    const snapshot = await getAccountSnapshotData(userId);
+    const channelId = snapshot?.channelId ?? null;
+    if (!channelId) return json(res, 409, { error: "Connect a channel to read analytics." }), true;
+    return json(res, 200, { channelId, batches: canonicalAnalytics.inventory({ channelId }) }), true;
+  }
+
   // --- AI credits -----------------------------------------------------------
   //
   // Task 10: the browser may ask what a call costs and may present a signed
@@ -1002,6 +1054,24 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
       throw error;
     }
     if (!authorized.ok) return json(res, authorized.status, { error: "A signed credit quote is required.", reason: authorized.reason }), true;
+
+    // Task 14: kill switches and spend limits are enforced here, on the server,
+    // before any credits are held. The browser cannot opt out of either.
+    const clientIp = String(req.headers?.["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+    const gate = spendGuard.check({
+      accountId: userId,
+      ip: clientIp,
+      credits: authorized.credits,
+      modality: String(authorized.quote?.capability || "text"),
+    });
+    if (!gate.ok) {
+      const status = gate.reason.startsWith("kill_switch") ? 503 : 429;
+      return json(res, status, {
+        error: "AI generation is temporarily unavailable.",
+        reason: gate.reason,
+        retryAfterSeconds: gate.retryAfterSeconds,
+      }), true;
+    }
     try {
       const result = await reserveAiCredits(userId, {
         credits: authorized.credits,
@@ -1009,6 +1079,9 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
         metadata: { ...(payload.metadata || {}), quoteId: authorized.quote.quoteId, modelId: authorized.quote.modelId },
       });
       if (!result.allowed) return json(res, 409, { error: "Insufficient AI credits.", ...result }), true;
+      // The hold succeeded, so the spend counts against the rate limits.
+      spendGuard.begin({ accountId: userId, ip: clientIp, credits: authorized.credits });
+      spendGuard.finish();
       return json(res, 200, { ...result, snapshot: await buildSnapshot(userId) }), true;
     } catch (error) {
       return json(res, 400, { error: error instanceof Error ? error.message : "Credit reservation failed." }), true;

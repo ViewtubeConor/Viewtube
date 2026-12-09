@@ -109,3 +109,39 @@ test("reserve, settle and release all demand a signature", async () => {
   assert.equal(release.status, 400);
   assert.match(release.body.error, /reservationId/);
 });
+
+// --- Task 14: kill switches and spend limits are enforced by the route -------
+
+test("a kill switch stops a reservation before any credit is held", async () => {
+  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash", inputTokens: 1000 });
+  process.env.VT_KILL_AI_HOSTED = "1";
+  try {
+    const res = await call("/api/account/ai-credits/reserve", { quote: quoted.body.quote, idempotencyKey: "kill-1" });
+    assert.equal(res.status, 503);
+    assert.equal(res.body.reason, "kill_switch_hosted_ai");
+  } finally {
+    delete process.env.VT_KILL_AI_HOSTED;
+  }
+});
+
+test("exceeding the account daily ceiling returns 429 with a retry hint", async () => {
+  const { spendGuard } = await import("./ai-spend-guard.mjs");
+  const { getSessionUserId } = await import("./account-store.mjs");
+  const userId = await getSessionUserId(session.token);
+  spendGuard.reset();
+  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash", inputTokens: 90_000 });
+  // Isolate the daily ceiling: the per-minute window would otherwise trip first.
+  const originalMinute = spendGuard.limits.accountPerMinuteCredits;
+  spendGuard.limits.accountPerMinuteCredits = 100_000;
+  spendGuard.begin({ accountId: userId, ip: "198.51.100.7", credits: 5000 });
+  spendGuard.finish();
+  try {
+    const res = await call("/api/account/ai-credits/reserve", { quote: quoted.body.quote, idempotencyKey: "limit-1" });
+    assert.equal(res.status, 429);
+    assert.equal(res.body.reason, "account_daily_limit");
+    assert.equal(res.body.retryAfterSeconds, 3600);
+  } finally {
+    spendGuard.limits.accountPerMinuteCredits = originalMinute;
+    spendGuard.reset();
+  }
+});
