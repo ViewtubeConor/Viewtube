@@ -2,12 +2,16 @@
 
 **Purpose:** Single navigation index for the master resources used to reconstruct and continue ViewTube.
 
-**Current execution plan:** [ViewTube Sovereign System — Initial Implementation Plan](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)
+**Operational front door:** [ViewTube Sovereign Master System — Master Operating Document](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) (`DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`)
+
+**Requirements / architecture plan:** [ViewTube Sovereign System — Initial Implementation Plan](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`)
 
 ## Master systems
 
 | System | Canonical resource | Status | Notes |
 |---|---|---|---|
+| Sovereign Master (ops) | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` | FOUNDATION | Front door, work register, program log |
+| Sovereign plan (reqs) | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | PROPOSED | Requirements, 10 systems, 47 decisions |
 | Conversation OS | `docs/governance/CONVERSATION_OS.md` or existing canonical equivalent | TO RECONCILE | Do not create a competing OS |
 | Documentation Governance | existing canonical governance resource under `docs/governance/` | TO RECONCILE | Consolidate overlaps |
 | Vault / Asset Workbench | `docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md` | PLANNED | Create only if no equivalent exists |
@@ -16,7 +20,8 @@
 
 ## Shared resources
 
-- `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` (current survivor)
+- `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` (operational master)
+- `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` (plan)
 - `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)
 - `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`
 
@@ -29,6 +34,7 @@
 - migration/consolidation matrix
 - verification matrix
 - handoff/receipt record
+- program work log (hosted in master document §16 until WS-07 binds storage)
 
 ## Source classes
 
