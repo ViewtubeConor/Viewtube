@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
   "lastEdited": "2026-12-08",
-  "migrationState": "phase-d-domain-and-studio-procedure-registration",
+  "migrationState": "phase-d-domain-and-branch-source-registration",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
     {
@@ -13,7 +13,7 @@
       "concern": "invite-beta-launch-security-release-and-first-run",
       "owner": "Integrated Application Program + Release",
       "productionDate": "2026-12-04",
-      "lastEdited": "2026-12-04",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "c7d0d44c5ac71653f27d1e827acad3ef5843ce89",
       "supersedes": [],
       "relatedAuthorities": [
@@ -21,7 +21,8 @@
         "docs/governance/TASK_AUTHORITY.md",
         "governance/release-2026-08-22/RELEASE_RUNBOOK.md",
         "docs/Account.md",
-        "docs/programs/INTEGRATED_APPLICATION.md"
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md"
       ]
     },
     {
@@ -1294,7 +1295,8 @@
         "docs/architecture/PRODUCT_ARCHITECTURE.md",
         "docs/programs/INTEGRATED_APPLICATION.md",
         "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
-        "governance/release-2026-08-22/RELEASE_RUNBOOK.md"
+        "governance/release-2026-08-22/RELEASE_RUNBOOK.md",
+        "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md"
       ]
     },
     {
@@ -1369,6 +1371,25 @@
       "relatedAuthorities": [
         "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
         "docs/domains/STUDIO_CONTROLS.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-BETA-LAUNCH-READINESS",
+      "path": "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md",
+      "class": "REFERENCE",
+      "status": "NEEDS_REVIEW",
+      "concern": "beta-launch-readiness-40-initiative-source-reference",
+      "owner": "Integrated Application Program",
+      "productionDate": "2026-11-16",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
       ]
     }
   ],
