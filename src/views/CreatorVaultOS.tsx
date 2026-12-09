@@ -186,9 +186,9 @@ const VAULT_MODULE_LABELS: Record<VaultWorkspaceModuleId, string> = {
  "image-workbench": "Image Workbench",
  "video-workbench": "Video Workbench",
  "compare-versions": "Compare Assets",
- "task-center": "Task Center",
+ "task-center": "Activity",
  "health-center": "Asset Health",
- "relationship-review": "Relationships & Duplicates",
+ "relationship-review": "Similarity & Usage Review",
  inspector: "Inspector",
 }
 
