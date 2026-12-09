@@ -3,9 +3,16 @@
 ## Master Operating Document, Work Register, Logs, Indexes, and Agent Instructions
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
-**Status:** `FOUNDATION / TASK INDEX LANDED (JSON) · MANAGEMENT SKILLS ACTIVE`  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** PROGRAM  
+**Status:** ACTIVE / FOUNDATION · TASK INDEX JSON LANDED · DOMAIN GOVERNANCE EXPANSION IN PROGRESS  
+**Concern:** sovereign-master-system-operating-authority  
+**Owner:** Sovereign Master System  
+**Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER  
+**Last Audited Main SHA:** null  
 **Repository:** `ViewtubeConor/Viewtube`  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Branch policy:** use short-lived feature branches; resolve default, production, and intended integration refs for each mission.  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Preferred program log email:** `Viewtubeconor@proton.me`  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
@@ -18,7 +25,7 @@
 
 ## Table of contents
 
-0. Use / agents · 1. Mission · 2. Authorities · 3. Grids  
+0. Use / agents · 1. Mission · 2. Authorities · 2.1 Domain architecture · 3. Grids  
 4. Task Index land + integration · **5. Task creation management** · **6. Finishing skill** · **7. Logging instructions** · 8. Journal · 9. Related
 
 ---
@@ -53,6 +60,26 @@ SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE �
 | Status bind | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
 | Task policy | `TASK_AUTHORITY.md` |
 | Update plan | `VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
+| Domain directory | `docs/registry.json` entries with class `DOMAIN_AUTHORITY` |
+
+---
+
+## 2.1 Domain architecture and scale
+
+The Master Sovereign System is the single top-level governance authority. Registered domain authorities are independent sibling scopes beneath it, not a mesh of pairwise systems.
+
+- Each domain owns one bounded concern, one canonical authority, and its own relevant plans, specifications, skills, workflows, implementation references, and verification evidence.
+- Every domain inherits the same Master-level governance: Documentation Governance, Product Completion, Product Architecture, Integrated Application where genuine application-level dependencies exist, Task Authority, Task Index, Conversation OS, Crown, Convergence, and Verification.
+- `docs/registry.json` is the canonical domain directory. Register each domain there and link its authority. Do not copy a growing 100+ domain catalogue into this operating document.
+- Adding a domain does not require creating links, plans, or integration systems with every other domain.
+- Cross-domain coordination is exceptional. Record a demonstrated dependency at the relevant interface, task, or owning plan. Create a formal cross-domain integration section or plan only when an actual shared implementation, dependency, conflict, or operational requirement makes it necessary; scope it narrowly and retire it when the need ends.
+- Do not create pairwise integration matrices, permanent domain-to-domain governance layers, or combined systems merely because two domains are being reconciled.
+
+Current registrations:
+- [Studio Controls](../domains/STUDIO_CONTROLS.md) — independent UI primitive/token/catalog domain.
+- [Beta Branch Collection](../domains/BETA_BRANCH_COLLECTION.md) — independent branch provenance and selective-integration domain.
+
+They are sibling domains. Their specific shared-file overlaps are handled through the relevant owners and file/interface contracts. No combined Studio Controls + Beta subsystem is being created.
 
 ---
 
@@ -186,18 +213,6 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 
 ---
 
-# 9. Related documents
-
-| Doc | Path |
-|---|---|
-| Agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` |
-| Task Index guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` |
-| Bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
-| Sovereign tasks JSON | `docs/recovery/task-index/sovereign-module-tasks.json` |
-| Update plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
-| Resource index | `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
-
-
 ### LOG-PROGRAM-0009 — Sovereign finalization execution and source reconciliation
 
 - **occurred_at:** `2026-12-09T02:00:00Z (approx.)` · **date/time:** `2026-12-08 ~21:00 EST (approx.)`
@@ -256,3 +271,15 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 4. Resolve and document the canonical Task Index artifact path and writer before any task mutation.
 5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B evidence is stable.
 
+# 9. Related documents
+
+| Doc | Path |
+|---|---|
+| Agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` |
+| Task Index guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` |
+| Bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` |
+| Sovereign tasks JSON | `docs/recovery/task-index/sovereign-module-tasks.json` |
+| Update plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
+| Resource index | `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md` |
+| Studio Controls domain | `docs/domains/STUDIO_CONTROLS.md` |
+| Beta Branch Collection domain | `docs/domains/BETA_BRANCH_COLLECTION.md` |
