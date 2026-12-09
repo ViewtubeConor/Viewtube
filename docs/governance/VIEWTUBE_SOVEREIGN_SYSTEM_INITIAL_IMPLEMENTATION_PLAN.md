@@ -141,3 +141,14 @@ Use existing status vocabularies. Plans/branches/PRs/conversations are not verif
 | 45 | Separate beta and development tracks with explicit release gates. |
 | 46 | Honest readiness classification; exclude internal/private/test-only content from public releases. |
 | 47 | User retains ultimate authority; agents distinguish suggestions, approvals, implementation facts, and unresolved questions. |
+
+
+## Source and Task Index VNext design disposition
+
+**Full source plan:** https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md  
+**Source blob:** `1982a88b744d1bc92e2da30313148a240e834ddb` (65,136-byte source document)  
+**Disposition in this repository:** REFERENCE / DONOR. The active execution authority is `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`; this file is not a competing master plan.
+
+The source plan's Section 9C defines a proposed Task Index VNext contract: one logical Task Index; repo-native structured task records as canonical state; generated read-only HTML projections; an append-only mutation history; manifest/shards/alias index/evidence references as candidate storage components; a deterministic Task Authority writer; idempotent import/export/backup/restore; full provenance and reconciliation of legacy statuses; and no new database unless a demonstrated requirement justifies it. The prior prototype's reported 35 shards, 228 aliases and 230 backend references are unverified design evidence, not implementation facts.
+
+**Approval boundary:** The source plan explicitly requires schema review, donor recovery, migration/no-loss verification and Creator approval before canonical writer/storage changes or destructive donor migration. This mission has not performed that cutover. Until approval and implementation exist, keep lifecycle/status operations READ / RECONCILE / PROPOSE and preserve the current HTML as a versioned legacy corpus/projection source.

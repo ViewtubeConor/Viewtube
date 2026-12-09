@@ -312,3 +312,14 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 
 
 **Release-gate follow-up:** run 48242435870 completed with FAILURE. Production build/local smoke/Brain quality/calendar/handoff passed. Typecheck, Gemini governance, confirmed-catalog, Studio tooltip contract and full-suite failed. Full-suite failures (stale Studio catalog expectation and VtSync empty-state `.trim()` error), confirmed-catalog failures and Studio tooltip failure were verified on the starting baseline as well; do not attribute them to the governance changes. The next release run is still pending.
+
+
+### LOG-PROGRAM-0013 — Task Index VNext prior-art recovery and approval gate
+
+- **occurred_at:** `2026-12-09` · **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`
+- **source plan:** https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md
+- **source blob:** `1982a88b744d1bc92e2da30313148a240e834ddb`
+
+Recovered the existing Task Index VNext design contract from the referenced viewtube-dev branch rather than inventing a new architecture. Section 9C specifies one logical Task Index; repo-native structured records as canonical state; generated read-only HTML; a deterministic Task Authority writer; append-only history; alias/evidence/provenance references; candidate manifest/shards; idempotent import/export; backup/restore; no-loss migration and full verification. The reported 35 shards / 228 aliases / ~230 backend references are unverified prototype evidence only. The same source plan explicitly requires schema review and Creator approval before canonical writer/storage changes or destructive donor migration.
+
+**Decision:** preserve this as the next approval-gated implementation workstream. No new task ledger, DB, storage schema or canonical cutover was created. Continue READ / RECONCILE / PROPOSE for task lifecycle/status until the existing design is reviewed and approved. The current Task Index HTML remains the versioned legacy corpus/projection source, not a certified Task Authority system of record.

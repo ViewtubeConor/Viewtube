@@ -121,3 +121,12 @@ One write path per concern · log at session boundaries · AI identity fields ·
 | Task mirror drifts | Read-only; end-session refresh |
 | Email in git history | Single agreed log email; redaction |
 | Scope creep | Finish B/C before new runtimes |
+
+
+## Task Index VNext — recovered design baseline and approval gate
+
+The detailed proposed contract is preserved in the referenced donor plan Section 9C: [full source plan](https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) (blob `1982a88b744d1bc92e2da30313148a240e834ddb`). This is a design input, not an implementation or frozen schema.
+
+**Required architecture to reconcile before coding:** one logical Task Index; repo-native structured records as canonical state; generated read-only HTML; a deterministic Task Authority writer; append-only mutation history; alias/evidence/provenance references; candidate manifest/sharded storage; idempotent import/export; backup/restore; atomic failure/recovery; no-loss donor parity; and independent verification. The historical prototype report (35 shards / 228 aliases / ~230 backend references) is unverified and must not be treated as an existing implementation.
+
+**Approval gate:** finalize schema, manifest, identity/alias rules, history model, writer API, importer, generated projection and migration/rollback tests. The source plan requires Creator approval before canonical writer/storage migration or destructive donor migration. Record that decision in Crown before implementation. Until then, do not mutate canonical task lifecycle/status; use READ / RECONCILE / PROPOSE.

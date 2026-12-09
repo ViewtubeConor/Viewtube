@@ -35,7 +35,8 @@
     "No second task ledger, governance hierarchy, registry or cross-domain integration framework.",
     "No canonical Task Index lifecycle/status mutation without Task Authority acceptance and receipt.",
     "No production main changes, deployment, unrelated PR merge or permission/secret change.",
-    "No donor archive/delete before no-loss harvesting and inbound-reference verification."
+    "No donor archive/delete before no-loss harvesting and inbound-reference verification.",
+    "Do not implement the Task Index VNext canonical writer/storage or perform donor cutover before Creator approval of the recovered Section 9C design and migration contract."
   ],
   "domains": [
     "documentation",
@@ -59,7 +60,8 @@
     "Sovereign governance sources registered without competing authority claims.",
     "Stewardship checks are report-only and validate canonical Task Index/Crown exchange.",
     "Three agent continuity/conflict scenarios exercised with evidence or explicit limitations.",
-    "Final readiness report records tests, blockers and production safety."
+    "Final readiness report records tests, blockers and production safety.",
+    "Recover and review the existing Task Index VNext Section 9C design; obtain Creator approval before canonical writer/storage or destructive donor migration."
   ],
   "authorization": {
     "externalWrites": false,
@@ -76,6 +78,7 @@
     "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
     "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json",
     "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
-    "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md"
+    "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+    "https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md"
   ]
 }
