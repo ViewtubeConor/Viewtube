@@ -1931,6 +1931,23 @@
         "docs/governance/TASK_AUTHORITY.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-VAULT-OVERVIEW",
+      "path": "docs/Vault.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "vault-domain-navigation-overview",
+      "owner": "Vault Domain",
+      "productionDate": "2026-09-26",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/VAULT.md",
+        "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
+        "tasks/viewtube-vault/plan.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
