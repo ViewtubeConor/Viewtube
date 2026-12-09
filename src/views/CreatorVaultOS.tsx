@@ -3445,7 +3445,7 @@ const CreatorVaultOS: React.FC = () => {
        persistenceId="vault-task-center"
       >
        <div className="flex flex-col gap-2">
-        {activeVaultTasks.length || failedVaultTasks.length || completedVaultTasks.length ? [...failedVaultTasks, ...activeVaultTasks, ...(showVaultTaskHistory ? completedVaultTasks : completedVaultTasks.slice(0, 5))].slice(0, showVaultTaskHistory ? 100 : 12).map((task) => (
+        {activeVaultTasks.length || failedVaultTasks.length || completedVaultTasks.length ? [...failedVaultTasks, ...activeVaultTasks, ...(showVaultTaskHistory ? completedVaultTasks : [])].slice(0, showVaultTaskHistory ? 100 : 12).map((task) => (
          <React.Fragment key={task.id}>
          <div data-vault-task-status={task.status} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
           <div className="min-w-0">
@@ -3847,7 +3847,6 @@ const CreatorVaultOS: React.FC = () => {
            ) : <div className="mt-2 text-xs font-black uppercase">No inspection findings.</div>}
           </section>
          ) : null}
-         <div>
          <section aria-label="Version history" data-vault-inspector-version-history className="border-t-[3px] border-current pt-3">
           <div className="mb-2 text-xs font-black uppercase opacity-60">Version History</div>
           {selectedVersionStack.length ? (
@@ -3879,6 +3878,7 @@ const CreatorVaultOS: React.FC = () => {
            <StudioTextBox size="standard" role="status" aria-live="polite">{"No canonical version stack is recorded for this asset."}</StudioTextBox>
           )}
          </section>
+         <div>
           <div className="mb-2 text-xs font-black uppercase opacity-60">Notes</div>
           <StudioTextArea
            key={selectedAsset.id}
