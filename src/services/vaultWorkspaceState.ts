@@ -229,3 +229,11 @@ export const writeVaultWorkspaceState = (state: VaultWorkspaceState): void => {
  if (!canUseStorage()) return
  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
 }
+
+/** Add a contextual module to the current visible set without reordering or duplicating existing entries. */
+export const revealVaultWorkspaceModule = (
+ visibleModules: VaultWorkspaceModuleId[],
+ moduleId: VaultWorkspaceModuleId,
+): VaultWorkspaceModuleId[] => (
+ visibleModules.includes(moduleId) ? visibleModules : [...visibleModules, moduleId]
+)
