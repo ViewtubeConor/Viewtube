@@ -27,7 +27,6 @@ describe("Vault manual collections", () => {
 
   expect(updated?.assetIds).toEqual(["b"])
  })
-})
 
  it("adds assets to several groups in one consistent membership operation", () => {
   const first = createVaultCollection("First")
@@ -43,3 +42,4 @@ describe("Vault manual collections", () => {
   removeAssetFromVaultCollections("asset-1")
   expect(listVaultCollections().map((group) => group.assetIds)).toEqual([["asset-2"], ["asset-2"]])
  })
+})
