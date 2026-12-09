@@ -3,11 +3,13 @@
 ## Master Operating Document, Work Register, Logs, Indexes, and Agent Instructions
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
-**Status:** `FOUNDATION / SHARED TASK INDEX HTML ESTABLISHED · MANAGEMENT SKILL EMBEDDED`  
+**Status:** `FOUNDATION / SHARED TASK INDEX RECOVERY BASELINE ESTABLISHED · MANAGEMENT SKILL EMBEDDED`  
+**Last Edited:** 2026-12-09  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Program log identity:** record `UNKNOWN` unless the user explicitly authorizes an identifier in the current conversation.  
+**Historical log note:** prior entries are preserved as historical evidence; their identifiers are not defaults for new entries.  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
 **Task Index:** `docs/recovery/task-index/ViewTube-Task-Index.html` (shared human/agent workspace; see §4)  
 **Sovereign tasks export:** `docs/recovery/task-index/sovereign-module-tasks.json` (`vt-2940`–`vt-2974`)
@@ -29,7 +31,7 @@
 2. Read latest journal (§8).  
 3. Open Task Index / sovereign module (`vt-2940`–`vt-2974`).  
 4. Create/finish tasks per §5–§6.  
-5. Log per §7 with `Viewtubeconor@proton.me`.
+5. Log per §7; identity fields remain `UNKNOWN` unless explicitly authorized by the user in the current conversation.
 
 **Agent rules:** no second task DB · Crown read-only on status · evidence before Finished · other AI account email → ask user.
 
