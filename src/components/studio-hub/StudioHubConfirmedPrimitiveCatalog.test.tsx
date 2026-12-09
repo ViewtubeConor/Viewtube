@@ -523,28 +523,17 @@ describe("confirmed primitive edge and open-state regression coverage", () => {
   })
 })
 
-describe("confirmed double-split slider specimen isolation", () => {
-  it("gives each standard, compact, and micro slider specimen an independent value state", () => {
-    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
-    const family = source.slice(source.indexOf("const ConfirmedStudioSliderFamily"), source.indexOf("const ConfirmedStudioSideTextCounterFamily"))
-
-    expect(family).toContain("const [standardA, setStandardA] = React.useState(62)")
-    expect(family).toContain("const [standardB, setStandardB] = React.useState(62)")
-    expect(family).toContain("const [standardC, setStandardC] = React.useState(62)")
-    expect(family).toContain("value={standardA} onValueChange={setStandardA} size=\"standard\" ariaLabel=\"Standard slider\"")
-    expect(family).toContain("value={standardB} onValueChange={setStandardB} size=\"standard\" ariaLabel=\"Standard slider secondary palette\"")
-    expect(family).toContain("value={standardC} onValueChange={setStandardC} size=\"standard\" leftControls=\"counter\" ariaLabel=\"Counter-controlled slider\"")
-
-    expect(family).toContain("const [compactA, setCompactA] = React.useState(38)")
-    expect(family).toContain("const [compactB, setCompactB] = React.useState(38)")
-    expect(family).toContain("const [microA, setMicroA] = React.useState(7)")
-    expect(family).toContain("const [microB, setMicroB] = React.useState(7)")
-    expect(family).not.toContain("value={standardValue} onValueChange={setStandardValue}")
-    expect(family).not.toContain("value={compactValue} onValueChange={setCompactValue}")
-    expect(family).not.toContain("value={microValue} onValueChange={setMicroValue}")
-  })
-})
-
+describe("confirmed StudioSlider specimen isolation", () => {
+  it("shows left, right, and double layouts with independent value arrays across all five size tiers", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
+    const family = source.slice(source.indexOf("const ConfirmedStudioSliderFamily"), source.indexOf("const ConfirmedStudioSideTextCounterFamily"));
+    for (const layout of ["left", "right", "double"]) {
+      expect(family).toContain(layout + ": [62, 62, 38, 38, 7]");
+      expect(family).toContain('data-vt-slider-layout={layout}');
+    }
+    for (const tier of ['"supreme"', '"standard"', '"compact"', '"mini"', '"micro"']) expect(family).toContain(tier);
+  });
+});
 
 describe("confirmed counter specimen isolation", () => {
   it("gives every counter palette specimen independent state", () => {
