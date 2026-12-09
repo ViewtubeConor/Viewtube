@@ -29,7 +29,7 @@ for (const file of filesIn(path.join(ROOT, 'missions'))) {
   if (!data.objective) errors.push(`${file}: objective required`);
   if (!Array.isArray(data.acceptance) || data.acceptance.length === 0) errors.push(`${file}: acceptance criteria required`);
   if (!data.authorization || typeof data.authorization !== 'object') errors.push(`${file}: authorization object required`);
-  if (!['draft','approved-for-execution','executing','in_progress','verification','complete','partial','blocked'].includes(data.state)) errors.push(`${file}: invalid mission state`); errors.push(`${file}: invalid mission state`);
+  if (!['draft','approved-for-execution','executing','in_progress','verification','complete','partial','blocked'].includes(data.state)) errors.push(`${file}: invalid mission state`);
   if (data.missionId) missions.set(data.missionId, data);
 }
 
