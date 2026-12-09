@@ -87,7 +87,8 @@ jobs:
           if [ -f docs/recovery/task-index/ViewTube-Task-Index.html ]; then
             run_check crown-task-index-links node scripts/report-crown-links.mjs --task-index=docs/recovery/task-index/ViewTube-Task-Index.html
           else
-            printf '### Task Index cross-link coverage\nSKIPPED: reconstructed recovery baseline is not present at docs/recovery/task-index/ViewTube-Task-Index.html.\n\n' >> "$GITHUB_STEP_SUMMARY"
+            printf '### Task Index cross-link coverage\nFAIL: canonical Task Index HTML is missing from docs/recovery/task-index/.\n\n' >> "$GITHUB_STEP_SUMMARY"
+            failures=1
           fi
 
           exit "$failures"
