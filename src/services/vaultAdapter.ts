@@ -3,6 +3,7 @@ import { nexusSyncService } from "./nexusSyncService"
 import { getVaultAttentionReasons } from "./vaultAttention"
 import { canMutateVaultAsset, isVaultAssetProtected } from "./vaultMutationPolicy"
 import { removeVaultAssetFromCollections } from "./vaultManualCollections"
+import { normalizeTag } from "./vaultLibraryFilters"
 
 export type VaultAssetLifecycle =
  | "DRAFT"
@@ -72,7 +73,7 @@ export interface VaultAssetSearchInput {
  */
 export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset[] => {
  const query = String(input.query || "").trim().toLowerCase()
- const tags = (input.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean)
+ const tags = (input.tags || []).map(normalizeTag).filter(Boolean)
  const tagMode = input.tagMode || "all"
  const limit = Math.max(1, Math.min(100, input.limit || 25))
  const assetIdAllowList = input.assetIdAllowList == null
@@ -134,10 +135,10 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    if (input.special === "trash" && !metadata.trashedAt) return false
    if (input.special === "active" && (metadata.archivedAt || metadata.trashedAt)) return false
    if (tags.length) {
-    const assetTags = (asset.tags || []).map((tag) => String(tag).toLowerCase())
+    const assetTags = new Set((asset.tags || []).map(normalizeTag).filter(Boolean))
     const matchesTags = tagMode === "any"
-     ? tags.some((tag) => assetTags.includes(tag))
-     : tags.every((tag) => assetTags.includes(tag))
+     ? tags.some((tag) => assetTags.has(tag))
+     : tags.every((tag) => assetTags.has(tag))
     if (!matchesTags) return false
    }
    if (query) {
