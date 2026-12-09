@@ -1837,7 +1837,7 @@ const CreatorVaultOS: React.FC = () => {
  }
 
 
- const patchPending = (id: string, patch: Partial<Omit<PendingVaultImport, "id">>) => {
+ const patchPending = (id: string, patch: Partial<Omit<PendingVaultImport, "id" | "kind">>) => {
   setPending((current) => current.map((item) => (
    item.id === id ? updatePendingVaultImport(item, patch) : item
   )))
@@ -3028,12 +3028,9 @@ const CreatorVaultOS: React.FC = () => {
                onChange={(event) => patchPending(item.id, { name: event.target.value })}
                aria-label={`Pending asset name ${item.name}`}
               />
-              <SubToolboxDropdownControl
-               label="Type"
-               value={item.kind}
-               onChange={(value) => patchPending(item.id, { kind: value as VaultAssetKind })}
-               options={["image", "video", "audio", "document", "json", "font", "template", "generated", "other"]}
-              />
+              <div className="inline-flex w-fit items-center gap-2 border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
+               DETECTED TYPE · {item.kind}
+              </div>
               <div>
                <div className="mb-2 text-[10px] font-black uppercase opacity-60">Pending tags for {item.name}</div>
                <div className="mb-2 flex flex-wrap gap-1">
