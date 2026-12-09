@@ -1,120 +1,115 @@
 # ViewTube Sovereign Master System — Update Implementation Plan
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN`  
-**Status:** `ACTIVE / PHASE A IN PROGRESS`  
+**Status:** `ACTIVE / PHASE A DONE · B–C IN PROGRESS`  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Prepared:** 2026-12-08  
+**Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
-**Related:** Master `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`; requirements plan `DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`
+**Log email:** `Viewtubeconor@proton.me`
 
-> Closes the gap between the handwritten / prompt design (single living junction document) and the federated authority model. The master remains the day-to-day front door; Task Authority, Task Index, Conversation OS, Crown, Documentation, and Verification stay sole owners of their concerns.
+> Closes the gap between the handwritten / prompt design (single living junction document) and the federated authority model. The master is the day-to-day front door; Task Authority, Task Index, Conversation OS, Crown, Documentation, and Verification stay sole owners of their concerns.
 
-## 1. Design stance
+## 1. Design wish → realization (alignment checklist)
 
-| Design wish | Realization |
+| Your prompt / notebook wish | Realization | Status |
+|---|---|---|
+| One living main resource (open → navigate → tasks → log → continue) | Master operating document | **Live** |
+| Opening description + navigate/update guide | Master §0 / §0.1 | **Live** |
+| Organized index of sections | TOC + §3 grids | **Live** |
+| Master task list major → micro | §3.1 mirror + Task Index module grid §3.2 | **Live** (mirror read-only) |
+| Work log: date, time, AI app, account email, conversation title, branch, repo, PRs, files, tasks | Journal §5 + template v2 | **Live** |
+| Log narrative: notes, ideas, resources, suggested tasks | Template v2 required blocks | **Live** |
+| “Contains” related docs via index not dump | Authority map + resource index + links | **Live** |
+| Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (HTML land pending) |
+| AI-efficient Index skill / process | TASK_INDEX_OPERATING_GUIDE + agent prompt | **Live** |
+| Agents ask for email if unknown | Default `Viewtubeconor@proton.me`; else ask | **Live** |
+| Logging agents / stewards keep system alive | Steward runbook (this plan §2 Phase E) | **Next** |
+| Harvest donors; quarantine; no duplicate authorities | Phase D + provenance | **Partial** |
+| Align agents; team resume; no conflict/overlap | Mission + agent prompt + bind | **In progress** |
+
+## 2. Phases — progress
+
+### Phase A — Master document shape — **DONE**
+
+TOC · how-to-update · log template v2 · major→micro · LOG-0003+
+
+### Phase B — Task foundation — **IN PROGRESS**
+
+| Item | Status |
 |---|---|
-| One main living resource | Master operating document = only day-to-day entry |
-| “Contains” plans, skills, handoffs | Indexes + status + digests + links; bodies at canonical paths |
-| Master task list major → micro | Read-only mirror; mutations only via Task Authority / Task Index |
-| Work log with AI app, account email, conversation title | Required session_context + narrative blocks (template v2) |
-| Logging agents keep system alive | Steward role: append logs, refresh mirrors, flag drift — no direct task-status writes |
-| Eliminate redundancy | Harvest → reconcile → quarantine |
+| Recover Task Index donors | VT14/VT15 recovered; VT15 base + sovereign module |
+| Provenance | `docs/recovery/task-index/PROVENANCE.md` |
+| Authority bind map | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
+| Wire major→micro to `vt-*` | Sovereign block mirrored; full Index land pending |
+| Land full HTML on branch | Workspace artifact; Codespaces/git for ~568KB |
 
-## 2. Phases
+### Phase C — Log system — **IN PROGRESS**
 
-### Phase A — Master document shape (execute first)
+| Item | Status |
+|---|---|
+| session_context fields | Required in Master + agent prompt |
+| Default email | `Viewtubeconor@proton.me` |
+| Privacy / incomplete rules | Documented |
+| Long-term storage bind | Still hosted in Master journal (acceptable interim) |
 
-1. Self-navigation / how-to-update-this-file guide  
-2. Full section TOC  
-3. Log template v2: session_context + Notes (3–5) + Ideas (3–5) + Resources + Suggested tasks (3–5)  
-4. Major → micro read-only task view (WS/MS mirror)  
-5. LOG-PROGRAM-0003; backfill narrative on 0001/0002  
+### Phase D — Consolidation — **NOT STARTED** (inventory next)
 
-**Exit:** New contributor can log work and find next tasks from the master alone.
+### Phase E — Steward — **READY TO LAND RUNBOOK**
 
-### Phase B — Task foundation
+Steward **may:** append program logs; refresh major→micro; flag broken links; propose MS/WS updates; open handoff drafts.  
+Steward **may not:** mutate Task Authority outside protocol; create parallel task DBs; force-push/reset/delete without approval; claim verified without evidence.
 
-1. Recover Task Index HTML/data + Phase E/VNext (provenance, hashes, counts)  
-2. Map lifecycle to Task Authority  
-3. Wire major→micro mirror to real IDs  
+### Phase F — Communication / resume — **NOT STARTED**
 
-**Exit:** One task identity path; no second task store.
+## 3. Steward runbook (Phase E — use now)
 
-### Phase C — Log system completeness
+**Session start**
+1. Open Master → latest journal entry.  
+2. Open Task Index → `sovereign-master-system`.  
+3. Load `SOVEREIGN_AI_AGENT_PROMPT.md` if a new agent/session.  
+4. Cheapest evidence first (Index backend reference before broad search).
 
-1. Bind long-term log storage  
-2. Formal event envelope with required session_context  
-3. Privacy/redaction rules for account email  
-4. Incomplete-entry rule enforced in steward checklist  
+**Session end**
+1. Update Task Index statuses/notes for work done.  
+2. Append journal entry (template v2 + `Viewtubeconor@proton.me`).  
+3. Refresh §3 micro lines if status changed.  
+4. Save Task Index HTML after material Index edits.
 
-**Exit:** Sample task traced intake → completion with full context + narrative.
+**Weekly**
+1. Link check: Master → guide → bind → Index → plans.  
+2. One consolidation item (donor label or registry entry).  
+3. Flag stale UNKNOWN items.
 
-### Phase D — Consolidation
+## 4. Best practices (unchanged)
 
-1. Inventory canonical / supporting / donor / superseded  
-2. Donor harvest matrix  
-3. Handoff merge by category; align with session_context  
-4. Selective path reconciliation only (no wholesale PR merges)  
+One write path per concern · log at session boundaries · AI identity fields · micro names major · digest+link · UNKNOWN legal · steward before automation · evidence before status · quarantine ≠ delete · human owns email policy.
 
-**Exit:** No duplicate authorities; donors labeled; registry validates.
+## 5. Acceptance criteria (updated)
 
-### Phase E — Steward / logging agents
-
-Steward **may:** append program logs; refresh major→micro mirror; flag broken links; propose MS/WS updates; open handoff drafts.  
-Steward **may not:** change Task Authority status directly; create parallel task DBs; force-push/reset/delete without approval; claim verified without evidence.
-
-Deliverable: steward runbook (session start/end + weekly pass).
-
-### Phase F — Communication and resume
-
-1. session_context required on every handoff  
-2. Resume pack = latest log + open micro tasks + canonical links  
-3. Command Center remains read-only for task truth (later)  
-
-## 3. Best practices
-
-1. One write path per concern  
-2. Log at session boundaries  
-3. Always fill AI identity fields or mark incomplete  
-4. Every micro task names its major  
-5. Digest + link; do not dump full specs into the master  
-6. UNKNOWN is legal  
-7. Steward before builder automation  
-8. Evidence before status  
-9. Quarantine ≠ delete  
-10. Human owns the log account-email policy  
-
-## 4. Day-to-day use
-
-**Start:** Open master → latest log → major/micro view → claim via Task Authority when IDs exist.  
-**During:** No new tracking files; update canonical owners.  
-**End:** One template-v2 log entry; refresh micro lines; leave 3–5 suggested tasks.  
-**Weekly:** Steward pass (links, quarantine, mirror, one consolidation item).
-
-## 5. Acceptance criteria
-
-- [ ] Master alone suffices to log work and find next tasks  
-- [ ] Closed logs have AI app, account email, conversation title (or explicit UNKNOWN + reason)  
-- [ ] Closed logs have notes / ideas / resources / suggested tasks  
-- [ ] Major→micro view exists and is read-only for status  
-- [ ] Task Index recovered or formally UNKNOWN with search record  
-- [ ] No competing task/doc/evidence system  
+- [x] Master alone suffices to log work and find next tasks  
+- [x] Closed logs have AI app, account email, conversation title  
+- [x] Closed logs have notes / ideas / resources / suggested tasks  
+- [x] Major→micro view exists and is read-only for status  
+- [x] Task Index recovered (donors + merge; full HTML path pending)  
+- [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
 - [ ] ≥1 donor harvested or explicitly deferred with owner  
 
-## 6. Immediate execution order
+## 6. Immediate next order
 
-1. Land this plan (done in same change set as Phase A start)  
-2. Execute Phase A on the master document  
-3. Link this plan from `docs/Index.md` and the resource index  
-4. Proceed to Phase B only after Phase A exit gate  
+1. Steward runbook discipline (this section) every session  
+2. vt-2940 source inventory table (governance sovereign set)  
+3. vt-2941 PR #1290 reconciliation when ready  
+4. Land Task Index HTML under `docs/recovery/task-index/`  
+5. registry.json for new DOC-GOV / DOC-PROGRAM entries  
+6. Phase D harvest matrix  
 
 ## 7. Risks
 
 | Risk | Mitigation |
 |---|---|
-| Master becomes a wiki dump | Digest + link rule; steward trims |
-| Task mirror drifts | Read-only label; steward refresh |
-| Email in git history | Single agreed log email; redaction policy |
-| Scope creep before foundation | A → B → C before E automation |
+| Master becomes wiki dump | Digest + link; steward trims |
+| Task mirror drifts | Read-only; end-session refresh |
+| Email in git history | Single agreed log email; redaction |
+| Scope creep | Finish B/C before new runtimes |
