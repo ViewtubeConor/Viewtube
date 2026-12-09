@@ -87,5 +87,5 @@ as the versioned projection/UI; lifecycle/status changes remain READ / RECONCILE
 PROPOSE until a receipt-backed Task Authority writer is certified. Record every
 substantial session in the existing agentSession worklog schema. Never mutate
 canonical status directly through the HTML.
-Preserve vt-* identity, evidence, provenance and branch safety. No second task DB.
+Preserve vt-* identity, evidence, provenance and branch safety. No second task DB. Domains remain independent siblings; create cross-domain integration only when a demonstrated dependency requires it.
 ```
