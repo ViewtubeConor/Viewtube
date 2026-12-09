@@ -132,3 +132,39 @@ The user requested finalization of the existing Sovereign Master System, with re
 - Existing mission `VT-MISSION-current-main-backlog-reconciliation` is already in progress and blocks Task Index mutation until the VNext writer is resolved. External PR #529 is open/non-mergeable and overlaps registry, plan-family, archive and Integrated Application changes; treat it as read-only prior art.
 - Commit `ce04ef1cf662be3947641eb78e6b79db6e149f28` corrected the active agent-contract index/status vocabulary and preserved Herald donor history.
 - Master journal/account-email policy remains a creator decision; do not copy the account identifier into new handoffs.
+
+
+## Superseding continuation update — 2026-12-09
+
+This section supersedes earlier statements in this handoff that said the mission was writing directly to the repository default branch. The user later directed isolated-branch execution and a reviewable PR. The active work is on `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`, with PR [#4](https://github.com/ViewtubeConor/Viewtube/pull/4) targeting `fix/studio-controls-regression-recovery-2026-10-31`. Production `main` has not been changed, and no PR has been merged or deployment performed.
+
+### Current branch and PR evidence
+
+- PR #4: open, unmerged, latest GitHub metadata reports `mergeable=true`; head `3aecc72cdebc5fd612428e3cbc72117c8c869420`, base `43bd795b7d12dafed6f0c57cdf58713b4894a5f8`; 31 changed files and 59 commits in PR history. Mergeability is not a passing verification result.
+- PR #1: open, unmerged, `mergeable=false`; latest metadata reports 1,661 changed files, 8,940 commits, +399,550 / -7,710. It remains a separate high-risk review and is not approved for merge.
+- Beta readiness source `docs/beta-launch-readiness-master-resource-2026-11-16` compared with the recovery branch: diverged, 121 ahead / 806 behind. Only its 40-initiative reference has been selectively preserved; no runtime code has been imported.
+- The older Sovereign branch `agent/sovereign-domain-registration-studio-controls-beta-2026-12-08` compared with the recovery branch: diverged, 38 ahead / 15 behind. The current PR branch is the refreshed descendant and compares 59 ahead / 0 behind the base.
+- Fully paginated `studio` branch-name search returned 563 unique candidate branches. This is a broad discovery pool, not 563 verified Studio Controls branches. Commit-level and feature-level disposition is still outstanding.
+
+### PR #4 release-gate verification — run 48223823755
+
+GitHub Actions completed on PR #4 head `3aecc72cdebc5fd612428e3cbc72117c8c869420`. Passed jobs/steps include production build, local smoke, calendar contracts, Brain quality loop, conversation-handoff/document-system tests, and the public-page resolver plus Vault operation-store tests. Failed checks include:
+
+- Focused contracts: the Studio bar-toggle tooltip regression test expects a hidden-visibility rule that is absent.
+- Source governance: eight confirmed-catalog assertions fail, covering square icon group width, bar-toggle geometry, disclosure defaults, family declarations/classification, fail-closed unknown families, and SideTextCounter representative coverage.
+- Static quality: TypeScript typecheck fails across Studio catalog/layout, Brain retry/evidence, and other source/test files; runtime lint was skipped after typecheck failed.
+- Gemini governance: 20 of 21 files passed; one GeminiKeyContext test expects the old `setApiKey(trimmedKey);` source text.
+- Full suite: multiple contract and test failures, including missing `@testing-library/react`, provider-boundary errors, stale source-shape assertions, and an empty-state `trim` TypeError.
+
+The PR #4 delta is documentation/governance scoped; these reported failing paths are outside its 31-file changed set. This establishes that the current integration base is not certified, but does not prove the failures were introduced by this PR. Do not make broad runtime repairs inside this governance PR. Route each failure to its owning domain/workstream and create a separate bounded repair PR only after confirming the canonical owner and intended behavior.
+
+### Next execution sequence
+
+1. Continue branch provenance: retrieve exact head SHAs and compare histories for the 563 Studio search candidates; cluster identical heads/merge bases, then inspect high-signal branches and related PRs before assigning dispositions.
+2. Build a separate Beta feature-preservation matrix from the 121 unique source commits and the complete changed-path/patch set; route account/auth/billing/Brain/Studio changes to their owning domains.
+3. Inspect PR #1's complete changed-path and commit history, then classify feature groups and conflicts without merging it wholesale.
+4. Recover the missing 1,598-row Task Index source and verify the authorized canonical writer; do not mutate canonical task status from the recovery HTML.
+5. Triage the release-gate failures by owner in separate workstreams; re-run the failed checks after verified repairs.
+6. Complete browser/mobile visual verification and multi-agent continuity simulations; final certification remains open.
+
+No branch deletion, force-push, production write, PR merge, or deployment is authorized by this update.
