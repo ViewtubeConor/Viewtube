@@ -284,7 +284,7 @@ export type StudioDoubleSplitWordCounterProps = {
 
 /** Three-cell word counter with matching square chevron rails and cyclic word steps. */
 export function StudioDoubleSplitWordCounter({
-  value, onValueChange, options = STUDIO_LEFT_WORD_OPTIONS, size = "standard",
+  value, onValueChange, options = STUDIO_WORD_COUNTER_OPTIONS, size = "standard",
   disabled = false, ariaLabel = "Word", className,
 }: StudioDoubleSplitWordCounterProps) {
   const safeOptions = resolveStudioWordCounterOptions(options);
