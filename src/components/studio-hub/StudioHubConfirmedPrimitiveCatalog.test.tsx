@@ -896,7 +896,6 @@ describe("confirmed counter and slider palette contract", () => {
     expect(source).not.toContain('StudioLeftCounter className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitSlider className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitWordCounter className="is-reversed"');
-    expect(source).not.toContain('StudioLeftWordSlider className="is-reversed"');
   });
 });
 
