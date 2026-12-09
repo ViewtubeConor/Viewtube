@@ -18,6 +18,49 @@
 - [ ] Reconcile active tasks, archived donors, branches and PRs; record exact disposition and evidence.
 - [ ] Register domain in `docs/registry.json` and `docs/Index.md`.
 
+## Phase 0 reconciliation — 2026-12-09
+
+**Audited default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Audited HEAD at inspection time:** `103fccd2561cf19db3deab1f52ad9b6b75d13235`  
+**Evidence report:** `docs/audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md`
+
+### Completed source-inspection steps
+
+- [x] Confirm repository default branch and HEAD visible at audit time.
+- [x] Read Task Authority and inspect existing Task Index task identities.
+- [x] Inspect Gemini provider, model registry, BrainModelGateway, key validation and Settings AI panel.
+- [x] Inspect account-store ledger, immediate-consume API and Gemini metering integration.
+- [x] Inspect Stripe checkout, portal, webhook signature and credit grant paths.
+- [x] Identify preserved Beta branch credit reservation donor and commit/test evidence.
+- [x] Record findings and non-claims in the Phase 0 reconciliation audit.
+
+### Existing Task Index identities to reconcile — do not duplicate
+
+- **VT-1502:** preserve existing billingEntitlement ledger and plan foundation.
+- **VT-1520–1522:** model access/priority, monthly grants/rollover and top-up pricing.
+- **VT-1523–1529:** navigation credit meter, usage detail and entitlement test matrix.
+- **VT-1537–1540:** Stripe scaffolding, checkout, portal lifecycle and server-authoritative entitlements.
+- **VT-1542:** secure BYOK/API-key storage policy.
+- **VT-1727:** connect usage metering to membership credits.
+- **VT-1851–1853:** test/live Stripe separation, environment validation and kill switches.
+- **VT-2190–2196:** BYOK tier policy, server enforcement, overrides and quota tables.
+- **VT-2653:** compare unified account/auth/billing donor with recovery branch.
+- **VT-2711:** Settings Gemini key save/Enter behavior.
+- **VT-2778:** Gemini resource harvest alignment.
+
+These are existing permanent IDs. The Task Index's embedded `initialStatus` values are not canonical lifecycle state. No lifecycle mutation was made; reconcile status through Task Authority.
+
+### Remaining Phase 0 evidence work
+
+- [ ] Run `npm run audit:ai-generation-callers` on a clean checkout of the audited SHA and retain the JSON artifact.
+- [ ] Inspect exact donor branch source and tests for the reserve/settle/release lifecycle; produce a path-by-path selective-port matrix.
+- [ ] Run focused Gemini/provider/key/gateway tests and inspect exact-head CI results.
+- [ ] Build a Stripe webhook event matrix and add/execute tests for timestamp tolerance, unknown SKU, duplicate grants, refunds, cancellation and event ordering.
+- [ ] Verify the current deployed environment, PostgreSQL persistence mode and route reachability.
+- [ ] Complete manual classification of all production generation callers and scanner results.
+
+**Phase 0 remains PARTIAL** until these evidence items are complete. The highest-priority next implementation design is selective recovery of the existing Beta reservation lifecycle, not a new ledger.
+
 ## 1. Provider and model governance
 
 - [ ] Verify canonical model registry and resolver are the only policy source.
