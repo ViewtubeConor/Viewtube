@@ -390,7 +390,7 @@
       "concern": "convergence-governance",
       "owner": "Documentation Governance + Product Architecture + Task Authority",
       "productionDate": "2026-09-27",
-      "lastEdited": "2026-09-27",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "4c18a8de6c97c4d172df6528ff483fa6a08c4e5c",
       "supersedes": [],
       "relatedAuthorities": [
@@ -1288,6 +1288,44 @@
         "docs/programs/INTEGRATED_APPLICATION.md",
         "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
         "governance/release-2026-08-22/RELEASE_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
+      "class": "PROGRAM",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-operating-authority",
+      "owner": "Sovereign Master System",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/registry.json"
+      ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+      "class": "PROGRAM",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-implementation-and-certification",
+      "owner": "Sovereign Master System",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+        "docs/registry.json",
+        "docs/governance/CONVERGENCE.md"
       ]
     }
   ],
