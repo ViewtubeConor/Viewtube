@@ -84,6 +84,7 @@ jobs:
       - run: npm ci
       - name: Verify split button perimeter and field surface contract
         run: |
+          node --test scripts/audit/studio-split-foundation.test.mjs
           node --test scripts/audit/studio-split-visual-contract.test.mjs
           npx vitest run src/studio-ui/primitives/StudioControls.test.tsx
       - run: npm run test:public-page-resolver
