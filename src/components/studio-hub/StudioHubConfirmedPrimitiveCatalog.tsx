@@ -314,7 +314,6 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioDoubleSplitTextInput · Five Sizes": "Double Split Input",
   "StudioLeftWordCounter · Four-State Cycle + Five Sizes": "Left Word Counter",
   "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle": "Double Word Counter",
-  "StudioLeftWordSlider · Slider + Numeric Right Rail": "Left Word Slider",
   "Button · V1–V7 · Proportional size grid": "Buttons",
   "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons",
   "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select": "Dropdowns",
@@ -532,7 +531,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         "The double-split face uses two square rails and one divider; module and accordion geometry is documented in the dedicated families.",
       ]}
       provenance={<Provenance
-        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioLeftWordSlider · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
+        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioSideCounter · StudioLeftCounter · StudioLeftWordCounter · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
         tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
         css="src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css"
         tokens="44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract"
@@ -999,34 +998,6 @@ const ConfirmedStudioDoubleSplitWordCounterFamily: React.FC = () => {
   )
 }
 
-const ConfirmedStudioLeftWordSliderFamily: React.FC = () => {
-  const [values, setValues] = React.useState([1, 2, 3, 4, 1])
-  const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
-  const updateAt = (index: number, value: number) => setValues(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
-  return (
-    <Family
-      title="StudioLeftWordSlider · Slider + Numeric Right Rail"
-      nonDefaultSettings={[
-        "Slider and counter share one integer value in the 1–4 range; counter buttons use the shared accelerated hold behavior.",
-        "The slider position and right-hand numeric readout always represent the same value.",
-        "One primary-palette specimen per size; inverse color variants are not part of the primitive contract.",
-        "Available in Supreme, Standard, Compact, Mini, and Micro; shared flat, focus, disabled, and reduced-motion rules remain unchanged.",
-      ]}
-      provenance={<Provenance primitive="StudioLeftWordSlider" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-word-counter.css" tokens="60px / 44px / 28px / 20px / 12px · integer range 1–4 · numeric output on right rail · two palette faces" imports={["src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-word-counter.css"]} />}
-    >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioLeftWordSlider">
-        <div className="vt-confirmed-counter-size-rows">
-          {sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{({ supreme: "60px SUPREME", standard: "44px STANDARD", compact: "28px COMPACT", mini: "20px MINI", micro: "12px MICRO" } as const)[size]}</small><div className="vt-confirmed-slider-pair">
-            <StudioLeftWordSlider size={size} value={values[index]} onValueChange={value => updateAt(index, value)} ariaLabel={`${size} word slider specimen`} />
-          </div></div>)}
-        </div>
-      </div>
-    </Family>
-  )
-}
-
-/** Certified production examples only. This catalog uses the real Studio Hub exports. */
-/** Certified StudioButton examples arranged by the reusable PR #756 specimen grid. */
 const buttonVariantNumbers = [1, 2, 3, 4, 5, 6, 7] as const
 type StudioButtonGridTier = "supreme" | "standard" | "compact" | "mini" | "micro"
 
@@ -2020,7 +1991,6 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <ConfirmedStudioSliderFamily />
     <ConfirmedStudioLeftWordCounterFamily />
     <ConfirmedStudioDoubleSplitWordCounterFamily />
-    <ConfirmedStudioLeftWordSliderFamily />
     <Family
       title="Split Accordion · Train Motion"
       primitive="StudioSplitAccordion"
@@ -2342,7 +2312,6 @@ ConfirmedStudioDoubleSplitTextInputFamily.displayName = "ConfirmedStudioDoubleSp
 ConfirmedStudioDoubleSplitWordCounterFamily.displayName = "ConfirmedStudioDoubleSplitWordCounterFamily"
 ConfirmedStudioDropdownFamily.displayName = "ConfirmedStudioDropdownFamily"
 ConfirmedStudioLeftWordCounterFamily.displayName = "ConfirmedStudioLeftWordCounterFamily"
-ConfirmedStudioLeftWordSliderFamily.displayName = "ConfirmedStudioLeftWordSliderFamily"
 ConfirmedStudioSideTextCounterFamily.displayName = "ConfirmedStudioSideTextCounterFamily"
 ConfirmedStudioSideTextCounterIconFamily.displayName = "ConfirmedStudioSideTextCounterIconFamily"
 ConfirmedStudioSplitButtonFamily.displayName = "ConfirmedStudioSplitButtonFamily"
