@@ -85,7 +85,7 @@ The same failing job categories were present on the starting baseline `00570fcb5
 
 ## Next execution order
 
-1. Reconcile the existing Task Index VNext Phase E prototype design and build a single Task Authority-backed repo-native writer/storage path; do not create a parallel ledger.
+1. Resolve Creator decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` on the recovered Section 9C design. Only then implement the single Task Authority-backed repo-native writer/storage path; do not create a parallel ledger or perform cutover without a separate approval.
 2. Add authenticated/manual browser validation for Task Index load, search/filter, status projection, save/import/export and mobile behavior.
 3. Complete no-loss donor harvesting and archive manifests; move nothing until inbound-reference safety is proven.
 4. Run the three continuity scenarios with an independent agent/second session and verify real handoff/resumption.
@@ -98,3 +98,8 @@ The same failing job categories were present on the starting baseline `00570fcb5
 ## Release-gate follow-up — completed run
 
 Run 48242435870 completed with FAILURE. Production build, local smoke, Brain quality, calendar contracts and handoff contract passed. The full suite failed on the same two assertions present on the starting baseline: an outdated Studio module-catalog specimen expectation and the VtSync empty-state `.trim()` failure. Typecheck, Gemini governance, confirmed-catalog audit and the Studio tooltip contract also failed; the confirmed-catalog and tooltip failures reproduce on baseline. A later release-gates run on the readiness-report commit is queued/in progress and is not yet evidence of a green release.
+
+
+## Approval gate
+
+The recovered Task Index VNext design is preserved in the source plan [Section 9C](https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md#9c-task-index-vnext-implementation-contract). Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` is in `needs-creator-decision` state. This mission has not implemented the structured writer/storage or performed canonical cutover. Continue READ / RECONCILE / PROPOSE until the Creator decision and subsequent verification gates are complete.

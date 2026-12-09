@@ -84,7 +84,8 @@
     "Pre-existing mission dossiers currently have zero taskRefs.",
     "Full agent onboarding, interrupted-work and writer-conflict simulations remain pending.",
     "No canonical task lifecycle or ID mutations were performed.",
-    "Release-gates run 48242435870 completed with failure; same full-suite, confirmed-catalog and Studio tooltip issues are present on baseline 00570."
+    "Release-gates run 48242435870 completed with failure; same full-suite, confirmed-catalog and Studio tooltip issues are present on baseline 00570.",
+    "Creator decision VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12 is pending before Task Index VNext writer/storage implementation and donor cutover."
   ],
   "relatedTaskIds": [
     "vt-2940",
@@ -118,6 +119,7 @@
     "018b6344626638f764ceff9b457841226d4bae8e",
     "5819d3d1dcbb8e0af5e69a1bab00a4368414e44d",
     "2c11a121a637d96dc47ce83d7a63d28c18d5386d",
-    "https://github.com/ViewtubeConor/Viewtube/actions/runs/48240195246"
+    "https://github.com/ViewtubeConor/Viewtube/actions/runs/48240195246",
+    "https://github.com/ViewtubeConor/Viewtube/blob/fix/studio-controls-regression-recovery-2026-10-31/.viewtube/exchange/decisions/VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12.json"
   ]
 }

@@ -80,5 +80,8 @@
     "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
     "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
     "https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md"
+  ],
+  "decisionRefs": [
+    "VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12"
   ]
 }

@@ -38,6 +38,7 @@
     "viewtube-verification-chancellor"
   ],
   "orderedSteps": [
+    "Resolve Crown decision VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12; do not implement canonical Task Index VNext writer/storage or cut over legacy HTML until Creator approval is recorded.",
     "Reconcile Task Index artifact, task ID corpus, status baseline and provenance against Task Authority.",
     "Clarify Task Index projection versus Task Authority lifecycle mutation; preserve all IDs and history.",
     "Standardize agent session metadata and handoff/resumption fields.",
