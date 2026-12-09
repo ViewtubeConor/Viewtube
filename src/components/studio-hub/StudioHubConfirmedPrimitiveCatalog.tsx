@@ -415,13 +415,13 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
             <StudioButton sizeVariant="standard" aria-label="Grid specimen button" onClick={() => setButtonPressed(value => !value)}>{buttonPressed ? "SELECTED" : "STUDIO BUTTON"}</StudioButton>
           </div>
         </StudioComponentGridCell>
-        <StudioComponentGridCell col={1} row={4}>
+        <StudioComponentGridCell col={1} row={2}>
           <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSplitLeftButton">
             <span>SPLIT BUTTON</span>
             <StudioSplitLeftButton sizeVariant="standard" icon={<Sparkles aria-hidden="true" />} aria-label="Grid specimen split button" onClick={() => setSplitButtonPressed(value => !value)}>{splitButtonPressed ? "SELECTED" : "SPLIT LEFT"}</StudioSplitLeftButton>
           </div>
         </StudioComponentGridCell>
-        <StudioComponentGridCell col={1} row={7}>
+        <StudioComponentGridCell col={1} row={3}>
           <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioDropdown">
             <span>DROPDOWN</span>
             <StudioDropdown sizeVariant="standard" ariaLabel="Grid specimen dropdown" defaultValue="balanced" options={[{ value: "balanced", label: "BALANCED" }, { value: "focused", label: "FOCUSED" }, { value: "expanded", label: "EXPANDED" }]} />
