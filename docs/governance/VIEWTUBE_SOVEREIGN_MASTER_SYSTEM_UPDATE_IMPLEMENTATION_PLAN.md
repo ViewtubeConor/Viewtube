@@ -1,12 +1,21 @@
 # ViewTube Sovereign Master System — Update Implementation Plan
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN`  
-**Status:** `ACTIVE / PHASE A DONE · PHASE B DATA RECONCILED, WRITER BIND PARTIAL · PHASE C IN PROGRESS · D–F NOT CERTIFIED`  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-09  
+**Class:** PROGRAM  
+**Status:** ACTIVE / PHASE A DONE · PHASE B DATA RECONCILED, WRITER BIND PARTIAL · PHASE C IN PROGRESS · PHASE D DOMAIN REGISTRATION IN PROGRESS · PHASE E STEWARDSHIP IN PROGRESS · PHASE F CERTIFICATION PENDING  
+**Concern:** sovereign-master-system-implementation-and-certification  
+**Owner:** Sovereign Master System  
+**Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN  
+**Last Audited Main SHA:** null  
 **Repository:** `ViewtubeConor/Viewtube`  
-**Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Integration baseline at last inspection:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Production target:** `main` (verify before each PR)  
+**Working branch:** short-lived branch recorded in each PR  
 **Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
-**Log email:** `Viewtubeconor@proton.me`
+**Log identity:** `UNKNOWN` by default; do not store account email unless explicitly authorized in the current conversation
 
 > Closes the gap between the handwritten / prompt design (single living junction document) and the federated authority model. The master is the day-to-day front door; Task Authority, Task Index, Conversation OS, Crown, Documentation, and Verification stay sole owners of their concerns.
 
@@ -21,10 +30,10 @@
 | Work log: date, time, AI app, account email, conversation title, branch, repo, PRs, files, tasks | Journal §5 + template v2 | **Live** |
 | Log narrative: notes, ideas, resources, suggested tasks | Template v2 required blocks | **Live** |
 | “Contains” related docs via index not dump | Authority map + resource index + links | **Live** |
-| Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (HTML land pending) |
+| Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (1,577-ID / 36-module recovery baseline landed; canonical writer pending) |
 | AI-efficient Index skill / process | TASK_INDEX_OPERATING_GUIDE + agent prompt | **Live** |
-| Agents ask for email if unknown | Default `Viewtubeconor@proton.me`; else ask | **Live** |
-| Logging agents / stewards keep system alive | Steward runbook (this plan §2 Phase E) | **Next** |
+| Agent identity fields | `UNKNOWN` unless explicitly authorized by the user in the current conversation | **Live** |
+| Logging agents / stewards keep system alive | Steward runbook + `.github/workflows/governance-steward.yml` | **In progress** (workflow is read-only; successful current-head run pending) |
 | Harvest donors; quarantine; no duplicate authorities | Phase D + provenance | **Partial** |
 | Align agents; team resume; no conflict/overlap | Mission + agent prompt + bind | **In progress** |
 
@@ -57,7 +66,20 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 | Contract test | New schema/template contract test; 8 handoff contract tests passed on commit `2c11a121a637d96dc47ce83d7a63d28c18d5386d` |
 | Long-term storage bind | Existing conversation-intake package remains the provenance store; Task Authority remains canonical task state |
 
-### Phase D — Consolidation — **NOT STARTED** (inventory next)
+### Phase D — Consolidation — **IN PROGRESS** (domain registration and source inventory)
+
+| Item | Status / evidence |
+|---|---|
+| Scalable domain model | Master and Convergence define independent sibling domains inheriting shared governance; no pairwise integration system by default |
+| Canonical domain directory | `docs/registry.json`; scalable registry, not a domain-to-domain graph |
+| Studio Controls domain | `docs/domains/STUDIO_CONTROLS.md` registered; authoring guide, defaults, catalog source, work receipts and skills remain subordinate |
+| Beta Branch Collection domain | `docs/domains/BETA_BRANCH_COLLECTION.md` registered; distinct from the Beta Launch Plan and release authority |
+| Studio source preservation | 563 broad candidate names discovered; 12 high-signal branches compared; branch/feature inventory remains incomplete |
+| Beta readiness source | 121 commits ahead / 827 behind current default branch; 40-initiative readiness reference preserved as NEEDS_REVIEW; runtime code not imported |
+| PR #1 | Open and non-mergeable; latest observed 1,677 changed files / 8,961 commits; no wholesale merge |
+| Cross-domain coordination | Only concrete file/interface overlaps are routed to existing owners; no permanent Studio×Beta integration system |
+
+Phase D remains open until branch-level provenance, unique-feature disposition, no-loss consolidation, and owner verification are complete.
 
 ### Phase E — Stewardship automation — **IN PROGRESS / GOVERNANCE CHECKS RUNNING**
 
@@ -93,25 +115,29 @@ One write path per concern · log at session boundaries · AI identity fields ·
 ## 5. Acceptance criteria (updated)
 
 - [x] Master alone suffices to log work and find next tasks  
-- [x] Closed logs have AI app, account email, conversation title  
+- [x] Closed logs record AI app and conversation title; account email is included only when explicitly supplied and otherwise marked UNKNOWN  
 - [x] Closed logs have notes / ideas / resources / suggested tasks  
 - [x] Major→micro view exists and is read-only for status  
-- [x] Canonical Task Index HTML present on default branch; ROADMAP integrity parsed (1,577 unique IDs / 36 modules)
-- [x] Current Task Index path and provenance recorded
+- [x] Task Index donors recovered and row-level reconciled; 1,577-ID / 36-module recovery baseline landed
+- [ ] Exact 1,598 source and latest live browser state recovered; canonical repository/writer certified
 - [ ] Task Authority receipt-backed status projection writer certified
 - [ ] Browser save/export, search/filter, status display and mobile behavior manually verified  
 - [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
-- [ ] ≥1 donor harvested or explicitly deferred with owner  
+- [ ] ≥1 donor harvested or explicitly deferred with owner
+- [x] Scalable sibling-domain rule documented in Master and Convergence governance
+- [x] Studio Controls and Beta Branch Collection registered as independent domain authorities
+- [ ] Beta branch and PR #1 feature-preservation inventories completed and independently verified
+- [ ] VT12/no-black field-state runtime migration and browser/mobile evidence completed  
 
 ## 6. Immediate next order
 
-1. Steward runbook discipline (this section) every session  
-2. vt-2940 source inventory table (governance sovereign set)  
-3. vt-2941 PR #1290 reconciliation when ready  
-4. Certify Task Authority proposal/receipt → Task Index status projection writer; keep lifecycle edits READ / RECONCILE / PROPOSE until then  
-5. Run existing document registry audit and register the seven missing sovereign governance/program sources  
-6. Phase D harvest matrix  
+1. Complete commit-level inventory and feature-preservation review for PR #1 and the Beta Branch Collection; do not merge either wholesale.  
+2. Refresh PR #4 against the now-advanced default branch and disposition every remaining changed file.  
+3. Certify Task Authority proposal/receipt-backed status projection writer and browser/runtime behavior; keep lifecycle/status edits READ / RECONCILE / PROPOSE until certified.  
+4. Implement the VT12/no-black field-state migration in a separate Studio-owned runtime workstream, then verify tests and desktop/mobile screenshots.  
+5. Run document-system, governance-steward, and release-gate checks on the resulting default-branch head; route failures to existing owners.  
+6. Complete steward runbook discipline and Phase C–F certification.  
 
 ## 7. Risks
 
