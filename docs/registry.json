@@ -1428,6 +1428,129 @@
         "docs/governance/CONVERSATION_HANDOFFS.md",
         "docs/governance/TASK_AUTHORITY.md"
       ]
+    },
+    {
+      "id": "DOC-DOMAIN-STUDIO-CONTROLS",
+      "path": "docs/domains/STUDIO_CONTROLS.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "studio-controls-primitives-tokens-catalog-and-visual-certification",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-BETA-BRANCH-COLLECTION",
+      "path": "docs/domains/BETA_BRANCH_COLLECTION.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "beta-branch-provenance-feature-preservation-and-selective-integration",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-STUDIO-BRANCH-MATRIX",
+      "path": "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+      "class": "AUDIT",
+      "status": "IN_PROGRESS",
+      "concern": "studio-controls-branch-feature-preservation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-STUDIO-DONOR-RESOURCE-INDEX",
+      "path": "docs/domains/studio-controls/DONOR_RESOURCE_INDEX.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "studio-master-reconciliation-donor-navigation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+        "docs/governance/DOCUMENTATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-STUDIO-PR1-PATHS",
+      "path": "docs/domains/studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md",
+      "class": "AUDIT",
+      "status": "INITIAL / PARTIAL",
+      "concern": "pr1-studio-controls-toolbox-source-path-disposition",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-BETA-FEATURE-MATRIX",
+      "path": "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
+      "class": "AUDIT",
+      "status": "IN_PROGRESS",
+      "concern": "beta-branch-commit-level-feature-preservation",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-AUDIT-BETA-PR1-PATHS",
+      "path": "docs/domains/beta-branch-collection/PR1_BETA_SOURCE_DISPOSITION.md",
+      "class": "AUDIT",
+      "status": "INITIAL / PARTIAL",
+      "concern": "pr1-beta-release-account-billing-path-disposition",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
