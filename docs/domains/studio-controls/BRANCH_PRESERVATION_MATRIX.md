@@ -145,3 +145,24 @@ A targeted comparison identified `studio/confirmed-value-toggle-five-tier-module
 - Those 7 additional commits change only `docs/programs/INTEGRATED_APPLICATION.md`, `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`, and `docs/registry.json`.
 
 **Disposition:** treat the 114-commit history as shared lineage already inventoried in the Beta feature matrix. Do not count it as a second independent set of Studio features, and do not route its Account/Billing or Brain work into Studio Controls merely because the branch name begins with `studio/`. Studio-owned UI patches remain Studio candidates; Account/Billing and Brain features retain their existing owners. This is a provenance/deduplication finding, not authorization to merge or port code.
+
+
+## Targeted branch checks beyond the initial 12 — 2026-12-09
+
+Four additional high-signal candidates were compared against recovery base `00570fcb5689ba9323de5d8ee8055fbb1753e170` and their final CSS or commit histories inspected:
+
+| Candidate | Ahead / behind | Changed paths | Evidence and disposition |
+|---|---:|---:|---|
+| `fix/studio-input-defaults-primary-strokes-2026-10-14` | 11 / 8,021 | 4 | Final `studio-control-system.css` contains multiple literal black borders, black text and black text fill. **REWORK / HISTORICAL** — do not port the final stylesheet as-is; only inspect isolated geometry/default assertions if they solve a still-open requirement. |
+| `codex/studio-controls-regression-recovery` | 8 / 3,211 | 21 | History includes black-stroke commits and a later primary-inline-stroke restoration; final CSS still contains literal black text/borders. **HISTORICAL / SELECTIVE REVIEW** — useful provenance for prior regressions, not a clean source snapshot. |
+| `fix/studio-controls-typecheck-and-followup-2026-10-15` | 9 / 7,566 | 7 | Mixed Studio typography/metadata changes plus unrelated publication transaction, schedule, and mobile slip-control changes. Final CSS retains black text/borders. **MIXED DONOR / REWORK** — separate Studio-owned patches from Publishing/Calendar work; no wholesale port. |
+| `fix/studio-controls-visual-audit-2026-10-15` | 1 / 7,728 | 1 | Its final shared control stylesheet retains black text and border rules. **SUPERSEDED / REWORK** — no clean current-base delta demonstrated. |
+
+Additional branch-family deduplication:
+- `fix/studio-bar-toggle-tooltip-anchor-75-10-31` is 0 / 309 (no unique commits).
+- `fix/studio-value-toggle-modules-tooltips-10-31` is 0 / 317 (no unique commits).
+- `fix/studio-confirmed-catalog-six-family-audit-20261030` is 0 / 1,496 (no unique commits).
+- `fix/studio-controls-library-ci-followup` is 0 / 4,186 (no unique commits).
+- These are historical ancestors of the current base, not missing donors. The current failing bar-toggle and confirmed-catalog checks therefore need current-base repair work, not branch resurrection.
+
+The comparisons are commit-graph and source-text checks only. They do not certify runtime behavior or screenshots. Keep each capability with its existing owner and do not create a cross-domain framework for these branch families.
