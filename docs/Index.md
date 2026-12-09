@@ -46,7 +46,8 @@ Recovery state lives at the repository root:
 
 Recovery-specific operating material lives in recovery/Index.md.
 
-Task Index recovery/provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
+Task Index recovery/provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).  
+- [Reconstructed Task Index HTML — 1,577 IDs / 36 modules](recovery/task-index/ViewTube-Task-Index.html) — read-only recovery baseline; not live Task Authority state.
 
 ## Navigation rule
 
