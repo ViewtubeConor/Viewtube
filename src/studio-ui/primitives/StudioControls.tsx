@@ -2359,7 +2359,7 @@ export type StudioLeftWordSliderProps = Omit<StudioDoubleSplitSliderProps, "min"
 
 import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
 export const STUDIO_LEFT_WORD_OPTIONS = STUDIO_WORD_COUNTER_OPTIONS;
-export { normalizeStudioWordCounterIndex as normalizeStudioLeftWordIndex } from "./StudioWordCounter";
+export const normalizeStudioLeftWordIndex = normalizeStudioWordCounterIndex;
 export type StudioLeftWord = typeof STUDIO_WORD_COUNTER_OPTIONS[number];
 export type StudioLeftWordVariant = StudioLeftWord;
 
