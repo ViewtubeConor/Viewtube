@@ -9,7 +9,7 @@
 **Registry ID:** DOC-DOMAIN-STUDIO-CONTROLS  
 **Last Audited Main SHA:** null  
 **Supersedes:** None  
-**Related Authorities:** docs/governance/DOCUMENTATION.md; docs/governance/CONVERGENCE.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/architecture/VIEWTUBE_TOOLBOX_UI_MASTER_RESOURCE.md; docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md; docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md; docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md
+**Related Authorities:** docs/governance/DOCUMENTATION.md; docs/governance/CONVERGENCE.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/architecture/VIEWTUBE_TOOLBOX_UI_MASTER_RESOURCE.md; docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md; docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md; docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md; docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md
 
 ## Purpose
 
@@ -43,6 +43,7 @@ Studio Controls does not own:
 | Control-owned CSS | `src/styles/studio-control-system.css` |
 | Authoring procedure | `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md` |
 | Historical authoring donor | `docs/Studio-Controls-Authoring-Guide.md` (preserved; non-authoritative) |
+| Values/token/style precedence | `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md` |
 | Global defaults and exceptions | `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md` |
 | Component Library source of truth | `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md` |
 | Domain work instructions and receipts | `docs/ui/studio-work/README.md`, `AGENT_PROMPT.md`, and `receipts/` |
