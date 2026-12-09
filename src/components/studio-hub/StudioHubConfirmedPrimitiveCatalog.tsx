@@ -1126,10 +1126,12 @@ const ConfirmedStudioSplitButtonFamily: React.FC = () => {
   return (
     <Family title="Split Button Family · All Sizes × Left / Right / Double / Two-Line" nonDefaultSettings={[
       "Every supported size is shown for split-left, split-right, double-split, two-line, and split two-line designs.",
+      "All three split-button layouts and all three split-badge layouts are composed through the same StudioSplitShell source; buttons use faceOnly while the native button owns the single outer perimeter.",
+      "The split button root owns exactly one black perimeter; its face is a borderless, box-contained layout wrapper. Rails own only their internal dividers.",
       "Split-left and split-right use one square rail; double-split uses two square rails; all keep a single black divider per boundary.",
       "Two-line variants keep both lines inside one face at the selected size; no second control or increased shell height is introduced.",
-      "Primary face and secondary rails remain the canonical palette; no catalog-only style overrides are applied.",
-    ]} provenance={<Provenance primitive="StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Supreme / Standard / Compact / Mini / Micro · secondary square rails · single black divider · clipped centered labels" imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+      "Primary face and secondary rails remain the canonical palette; editable split faces use the shared 50% white / 50% primary resting field fill.",
+    ]} provenance={<Provenance primitive="StudioSplitShell · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioSplitLeftBadge · StudioSplitRightBadge · StudioDoubleSplitBadge · StudioTwoLineButton · StudioSplitTwoLineButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-split-foundation.css + src/styles/studio-control-split.css + src/styles/studio-split-button-geometry.css" tokens="Supreme / Standard / Compact / Mini / Micro · shared shell anatomy · one button perimeter · secondary square rails · single black divider per boundary" imports={["src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-split-foundation.css", "src/styles/studio-split-button-geometry.css"]} />}>
       {sizes.map(size => <div className="vt-confirmed-variant is-full-row" data-vt-library-component={`StudioSplitButtonFamily-${size}`} key={size}>
         <span>{size.toUpperCase()} · SPLIT VARIANTS</span>
         <StudioSplitLeftButton sizeVariant={size} icon={<Check aria-hidden="true" />} aria-label={`${size} split-left button`}>LEFT</StudioSplitLeftButton>
