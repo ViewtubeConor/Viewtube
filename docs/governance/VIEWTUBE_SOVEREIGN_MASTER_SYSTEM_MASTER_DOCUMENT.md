@@ -7,7 +7,7 @@
 **Repository:** `ViewtubeConor/Viewtube`  
 **Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
-**Preferred program log email:** `Viewtubeconor@proton.me`  
+**Program log identity:** record `UNKNOWN` unless the user explicitly authorizes an identifier in the current conversation.  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
 **Task Index:** `docs/recovery/task-index/ViewTube-Task-Index.html` (shared human/agent workspace; see §4)  
 **Sovereign tasks export:** `docs/recovery/task-index/sovereign-module-tasks.json` (`vt-2940`–`vt-2974`)
@@ -53,6 +53,26 @@ SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE �
 | Status bind | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
 | Task policy | `TASK_AUTHORITY.md` |
 | Update plan | `VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` |
+| Domain directory | `docs/registry.json` entries with class `DOMAIN_AUTHORITY` |
+
+---
+
+## 2.1 Domain architecture and scale
+
+The Master Sovereign System is the single top-level governance authority. Registered domain authorities are independent sibling scopes beneath it, not a mesh of pairwise systems.
+
+- Each domain owns one bounded concern, one canonical authority, and its own relevant plans, specifications, skills, workflows, implementation references, and verification evidence.
+- Every domain inherits the same Master-level governance: Documentation Governance, Product Completion, Product Architecture, Integrated Application where genuine application-level dependencies exist, Task Authority, Task Index, Conversation OS, Crown, Convergence, and Verification.
+- `docs/registry.json` is the canonical domain directory. Register each domain there and link its authority. Do not copy a growing 100+ domain catalogue into this operating document.
+- Adding a domain does not require creating links, plans, or integration systems with every other domain.
+- Cross-domain coordination is exceptional. Record a demonstrated dependency at the relevant interface, task, or owning plan. Create a formal cross-domain integration section or plan only when an actual shared implementation, dependency, conflict, or operational requirement makes it necessary; scope it narrowly and retire it when the need ends.
+- Do not create pairwise integration matrices, permanent domain-to-domain governance layers, or combined systems merely because two domains are being reconciled.
+
+Current registrations:
+- [Studio Controls](../domains/STUDIO_CONTROLS.md) — independent UI primitive/token/catalog domain.
+- [Beta Branch Collection](../domains/BETA_BRANCH_COLLECTION.md) — independent branch provenance and selective-integration domain.
+
+They are sibling domains. Their specific shared-file overlaps are handled through the relevant owners and file/interface contracts. No combined Studio Controls + Beta subsystem is being created.
 
 ---
 
@@ -125,7 +145,7 @@ Map UI ↔ Authority: `TASK_INDEX_TASK_AUTHORITY_BIND.md`.
 |---|---|
 | date / time / occurred_at | Required |
 | ai_application | e.g. Grok |
-| ai_account_email | **`Viewtubeconor@proton.me`** unless another account — then **ask user** |
+| ai_account_email | `UNKNOWN` unless explicitly authorized by the user in the current conversation |
 | ai_conversation_title | Exact title or stable id |
 | repository / branch | `ViewtubeConor/Viewtube` + branch |
 | pull_requests | If any |
@@ -134,7 +154,7 @@ Map UI ↔ Authority: `TASK_INDEX_TASK_AUTHORITY_BIND.md`.
 
 **Required narrative:** Notes (3–5) · Ideas (3–5) · Resources · Suggested next tasks (3–5).
 
-**Incomplete** if app, email, or conversation title missing.  
+**Incomplete** if application or conversation title is missing; email remains `UNKNOWN` unless explicitly authorized.  
 **Privacy:** no emails in public release notes; never log secrets.  
 **Append only** in §8; corrections = new entry referencing prior id.
 
