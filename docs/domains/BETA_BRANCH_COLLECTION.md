@@ -79,6 +79,12 @@ The beta readiness branch comparison identifies shared file-level work in:
 
 These are concrete ownership/interface overlaps. Studio Controls remains authoritative for control primitives, tokens, control CSS, and catalog certification; the Beta Branch Collection preserves the branch's feature provenance and routes any proposed port to the relevant owner. No combined Studio Controls + Beta subsystem is required.
 
+## Commit-level feature-preservation matrix
+
+The first commit-level source inventory is now recorded at [`docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md`](beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-BETA-FEATURE-MATRIX`). GitHub compare returned 121 commits from the merge base to the source head: 10 merge/import commits and 111 non-merge commits. The commit subjects cluster into 35 account/billing/AI-credit commits, 30 Studio Controls commits, 25 Brain/AI-evidence commits, 15 documentation/governance commits, and 6 product-research/partnership commits, plus 10 merge commits. The compare response returned 50 changed-file records.
+
+This is an initial source-provenance and ownership-routing matrix, not a claim that all 121 commits contain unique work. It identifies substantive code families beyond the Beta reference, including account/auth persistence, shared subscription-plan billing, AI credit reservation/settlement, BYOK provider-usage telemetry, Brain evidence/learning, five-tier Studio value-toggle catalog work, and Studio accordion/tooltip styling. Representative commit diffs were inspected and linked in the matrix. Each family still requires comparison against current owning-domain implementation and patch-level verification before a final disposition or selective port.
+
 ## Required branch reconciliation procedure
 
 1. Enumerate source refs and PRs; record exact head/base SHAs, last commit, merge base, ahead/behind counts, and source links.
