@@ -1237,6 +1237,7 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const toggleImportTag = (tag: string) => {
+  if (!tag.trim()) return
   const key = normalizeVaultTag(tag)
   setImportTags((current) => current.some((value) => normalizeVaultTag(value) === key)
    ? current.filter((value) => normalizeVaultTag(value) !== key)
