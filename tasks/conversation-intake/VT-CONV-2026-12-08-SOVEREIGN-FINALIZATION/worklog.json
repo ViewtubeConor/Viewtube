@@ -2,7 +2,7 @@
   "schemaVersion": "viewtube.conversation-work-log.v1",
   "conversationId": "VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION",
   "created": "2026-12-08",
-  "lastEdited": "2026-12-08",
+  "lastEdited": "2026-12-09",
   "sourceHost": "ChatGPT",
   "reviewStatus": "PARTIALLY_RECONCILED",
   "instructions": [
@@ -23,7 +23,8 @@
         "VT-CWI-SOV-009",
         "VT-CWI-SOV-010",
         "VT-CWI-SOV-011",
-        "VT-CWI-SOV-012"
+        "VT-CWI-SOV-012",
+        "VT-CWI-SOV-013"
       ],
       "evidenceRefs": [
         "PR #4 open; isolated feature branch contains the current governance and domain tranche",
@@ -922,16 +923,19 @@
         "Studio Controls and Beta Branch are distinct sibling domain authorities",
         "No combined cross-domain subsystem created",
         "PR #4 contains documentation/governance tranche only; no runtime code imported",
-        "Beta branch current divergence: 121 ahead / 806 behind recovery branch"
+        "Beta branch current divergence: 121 ahead / 806 behind recovery branch",
+        "Fully paginated GitHub branch-name search query studio returned 563 unique candidate branches; broad discovery pool only, not verified domain membership.",
+        "PR #4 latest head 3aecc72cdebc5fd612428e3cbc72117c8c869420; 31 changed files; 59 commits in PR history; latest compare 59 ahead / 0 behind base.",
+        "Release-gates run 48223823755: production build, local smoke, calendar contracts, Brain quality loop, conversation/document tests passed; Studio/source governance, typecheck, Gemini contract and full suite failed."
       ],
       "dependencies": [
         "VT-CWI-SOV-001",
         "VT-CWI-SOV-004"
       ],
       "blockers": [
-        "Studio branch collection commit-level inventory remains incomplete",
-        "Beta branch feature-preservation matrix and PR #1 selective integration remain incomplete",
-        "Studio browser/mobile verification and full tests not run"
+        "Commit-level and feature-level inventory of Studio candidate branches remains incomplete.",
+        "Studio browser/mobile visual verification remains incomplete.",
+        "Release-gate failures need owner-specific triage and separate repair work."
       ],
       "similarityKeys": [
         "studio controls domain",
@@ -1002,15 +1006,18 @@
       "evidenceRefs": [
         "PR #1 latest snapshot: 1,661 files, 8,940 commits, mergeable=false",
         "Beta branch compare: 121 ahead / 806 behind",
-        "No runtime code imported; no branch deleted; no force-push"
+        "No runtime code imported; no branch deleted; no force-push",
+        "Beta readiness branch fresh compare: 121 commits ahead / 806 behind recovery branch; compare response returned 50 file records and is not a complete feature map.",
+        "PR #1 latest metadata: open, unmerged, mergeable=false; 1,661 changed files, 8,940 commits, +399550 / -7710.",
+        "Current PR #4 release-gate run confirms existing integration-base test/typecheck failures; no PR #1 or Beta runtime changes imported."
       ],
       "dependencies": [
         "VT-CWI-SOV-010"
       ],
       "blockers": [
-        "Commit-level PR #1 feature map not complete",
-        "Beta branch commit inventory and file-level feature provenance not complete",
-        "PR #1 conflict resolution and selective integration not authorized"
+        "Commit-level PR #1 feature map and conflict analysis incomplete.",
+        "Beta branch 121-commit source history and complete changed-path/patch inventory incomplete.",
+        "PR #1 conflict resolution and any selective runtime integration require separate owner review and explicit approval."
       ],
       "similarityKeys": [
         "PR1 feature preservation",
@@ -1085,14 +1092,16 @@
         "Current fix branch is 7 commits ahead of PR base",
         "Compare identifies docs/Index.md and worklog.json as overlapping changed paths",
         "docs/Index.md reconciled with latest base and new links",
-        "Current base-only audit/workflow files synchronized into feature branch"
+        "Current base-only audit/workflow files synchronized into feature branch",
+        "PR #4 head synchronized with recovery base: 59 ahead / 0 behind; GitHub reports mergeable=true.",
+        "PR #4 release-gates run 48223823755 failed on source governance, focused Studio regression, TypeScript, Gemini governance and full suite; successful build/smoke do not constitute overall certification."
       ],
       "dependencies": [
         "VT-CWI-SOV-009"
       ],
       "blockers": [
-        "Worklog reconciliation commit pending",
-        "Latest PR mergeability check false; recheck after worklog update"
+        "Release-gate failures are unresolved and block certification.",
+        "PR review remains open; no merge authorized."
       ],
       "similarityKeys": [
         "PR4 base drift",
@@ -1121,6 +1130,88 @@
         "Schema and template contract inspected; package conformance correction in progress."
       ],
       "reviewNotes": "Do not overwrite concurrent base changes; merge by starting from latest base content and preserving mission additions."
+    },
+    {
+      "itemId": "VT-CWI-SOV-013",
+      "title": "Triage current integration release-gate failures by owning domain",
+      "summary": "Inspect exact PR #4 GitHub Actions failures, distinguish the documentation-only delta from untouched application failures, and route repairs without expanding the governance PR into unrelated runtime work.",
+      "details": "Run 48223823755 on PR #4 head 3aecc72cdebc5fd612428e3cbc72117c8c869420 completed. Production build, local smoke, calendar contracts, Brain quality loop, conversation-handoff/document-system, public-page resolver and Vault operation-store checks passed. Failures include Studio bar-toggle tooltip regression; eight confirmed-catalog assertions; TypeScript errors across Studio/Brain/other test files; one GeminiKeyContext source-contract expectation; and multiple full-suite failures including a missing @testing-library/react dependency and stale source-shape/provider-boundary tests. The failing paths are outside the PR #4 documentation/governance changed-file scope. Do not perform broad runtime repairs in this PR; route each failure to its owner and use separate bounded repair work.",
+      "kind": "VERIFICATION",
+      "conversationState": "PARTIAL",
+      "domains": [
+        "governance",
+        "studio-controls",
+        "brain",
+        "testing"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [
+        "GitHub Actions release gates"
+      ],
+      "sourceRefs": [
+        ".github/workflows/release-gates.yml",
+        "https://github.com/ViewtubeConor/Viewtube/actions/runs/48223823755",
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/governance/VERIFICATION.md"
+      ],
+      "changedPaths": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md"
+      ],
+      "branchPrRefs": [
+        "agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09",
+        "PR #4",
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [
+        "PR #4 run 48223823755",
+        "Job logs 148030434990, 148030435525, 148030435500, 148030435336, 148030435312",
+        "Production build and local smoke passed; overall workflow failed"
+      ],
+      "dependencies": [
+        "VT-CWI-SOV-010",
+        "VT-CWI-SOV-011"
+      ],
+      "blockers": [
+        "Owner mapping and separate repair work not yet completed",
+        "Baseline comparison against recovery branch checks not yet completed"
+      ],
+      "similarityKeys": [
+        "release gates",
+        "CI failures",
+        "typecheck",
+        "studio regression",
+        "test triage"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "HIGH",
+        "reusePotential": "HIGH",
+        "confidence": "HIGH",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Prevents documentation governance work from being incorrectly certified while unrelated product/runtime regressions remain in the integration base."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Existing Verification authority + owning Studio/Brain/source workstreams",
+      "reviewStatus": "REVIEWING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/STUDIO_CONTROLS.md",
+        "VT-CWI-SOV-010"
+      ],
+      "harvestedMaterial": [
+        "exact workflow job results",
+        "failure families",
+        "passing verification scope",
+        "bounded repair routing"
+      ],
+      "reviewNotes": "No runtime code was changed. Full-suite failure details and test owners still require follow-up."
     }
   ],
   "branchPrReconciliation": [
