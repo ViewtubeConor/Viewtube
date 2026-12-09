@@ -2,6 +2,7 @@ import type { GenerationArtifact, SuperToolId, VaultAsset, VaultAssetKind } from
 import { nexusSyncService } from "./nexusSyncService"
 import { getVaultAttentionReasons } from "./vaultAttention"
 import { canMutateVaultAsset, isVaultAssetProtected } from "./vaultMutationPolicy"
+import { removeAssetFromVaultCollections } from "./vaultManualCollections"
 
 export type VaultAssetLifecycle =
  | "DRAFT"
@@ -60,6 +61,8 @@ export interface VaultAssetSearchInput {
  orientation?: "all" | "landscape" | "portrait" | "square" | null
  updatedAfter?: number | null
  updatedBefore?: number | null
+ /** Restrict results to this precomputed group-union allow-list before sorting and limiting. */
+ assetIds?: string[] | null
  limit?: number
 }
 
@@ -73,9 +76,11 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
  const tags = (input.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean)
  const tagMode = input.tagMode || "all"
  const limit = Math.max(1, Math.min(100, input.limit || 25))
+ const allowedAssetIds = input.assetIds == null ? null : new Set(input.assetIds)
 
  const filtered = listVaultAssets()
   .filter((asset) => {
+   if (allowedAssetIds && !allowedAssetIds.has(asset.id)) return false
    if (input.projectId != null && asset.projectId !== input.projectId) return false
    if (input.projectName != null && asset.projectName !== input.projectName) return false
    if (input.toolId != null && asset.toolId !== input.toolId) return false
@@ -173,19 +178,24 @@ export const findVaultDuplicateByHash = (contentHash: string): VaultAsset | null
  )) || null
 }
 
-export const addVaultAsset = (
- input: Omit<VaultAsset, "id" | "createdAt" | "updatedAt">,
-): VaultAsset => {
+export const createImportedVaultAssets = (
+ inputs: Array<Omit<VaultAsset, "id" | "createdAt" | "updatedAt">>,
+): VaultAsset[] => {
+ if (!inputs.length) return []
  const now = Date.now()
- const asset: VaultAsset = {
+ const assets = inputs.map((input) => ({
   ...input,
   id: crypto.randomUUID(),
   createdAt: now,
   updatedAt: now,
- }
- writeAssets([asset, ...readAssets()])
- return asset
+ }))
+ writeAssets([...assets, ...readAssets()])
+ return assets
 }
+
+export const addVaultAsset = (
+ input: Omit<VaultAsset, "id" | "createdAt" | "updatedAt">,
+): VaultAsset => createImportedVaultAssets([input])[0]
 
 
 const isProtectedContentMutation = (
@@ -313,6 +323,7 @@ export const deleteVaultAsset = (id: string): boolean => {
  if (!canMutateVaultAsset(existing, "permanent-delete")) return false
 
  writeAssets(assets.filter((asset) => asset.id !== id))
+ removeAssetFromVaultCollections(id)
  return true
 }
 
