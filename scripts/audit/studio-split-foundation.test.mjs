@@ -7,6 +7,7 @@ const read = (path) => readFileSync(path, "utf8");
 const entry = read("src/styles/studio-control-entry.css");
 const foundation = read("src/styles/studio-split-foundation.css");
 const splitFamily = read("src/styles/studio-control-split.css");
+const buttonGeometry = read("src/styles/studio-split-button-geometry.css");
 const iconSections = read("src/styles/studio-split-icon-section.css");
 const sideRails = read("src/styles/studio-side-rail-unify.css");
 
@@ -53,6 +54,7 @@ test("icon sizing and side-stepper interactions remain in their existing owners"
 test("foundation and split family stylesheets parse as valid CSS", () => {
   assert.doesNotThrow(() => postcss.parse(foundation));
   assert.doesNotThrow(() => postcss.parse(splitFamily));
+  assert.doesNotThrow(() => postcss.parse(buttonGeometry));
 });
 
 
@@ -94,3 +96,16 @@ test("editable split text fields never expose the counter shell's saturated prim
   );
 });
 
+
+test("split buttons use one root perimeter and a contained borderless face", () => {
+  assert.ok(entry.indexOf("studio-split-button-geometry.css") > entry.indexOf("studio-split-icon-section.css"));
+  assert.match(
+    buttonGeometry,
+    /button\[data-vt-studio-button="true"\]:is\(\[data-vt-studio-split\], \[data-split-left="true"\]\)\s*\{[^}]*border:\s*var\(--vt-studio-control-stroke, 3px\) solid #000/s,
+  );
+  assert.match(
+    buttonGeometry,
+    /button\[data-vt-studio-button="true"\]:is\(\[data-vt-studio-split\], \[data-split-left="true"\]\) > \[data-vt-studio-button-face\]\s*\{[^}]*box-sizing:\s*border-box[^}]*height:\s*100%[^}]*border:\s*0/s,
+  );
+  assert.match(buttonGeometry, /overflow:\s*hidden/);
+});
