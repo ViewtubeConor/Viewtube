@@ -48,7 +48,7 @@ export interface VaultAssetSearchInput {
  tags?: string[]
  tagMode?: "all" | "any"
  source?: VaultAsset["source"] | null
- sort?: "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
+ sort?: "updated-desc" | "updated-asc" | "name-asc" | "name-desc" | "created-desc" | "created-asc" | "kind-asc" | "kind-desc" | "size-desc" | "size-asc" | "tags-asc"
  special?: "active" | "recent" | "generated" | "inbox" | "favorites" | "archive" | "trash" | null
  mimeType?: string | null
  lifecycle?: string | null
@@ -165,6 +165,20 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
     return a.name.localeCompare(b.name)
    case "name-desc":
     return b.name.localeCompare(a.name)
+   case "created-asc":
+    return a.createdAt - b.createdAt
+   case "created-desc":
+    return b.createdAt - a.createdAt
+   case "kind-asc":
+    return a.kind.localeCompare(b.kind)
+   case "kind-desc":
+    return b.kind.localeCompare(a.kind)
+   case "size-asc":
+    return Number(a.metadata?.byteSize || 0) - Number(b.metadata?.byteSize || 0)
+   case "size-desc":
+    return Number(b.metadata?.byteSize || 0) - Number(a.metadata?.byteSize || 0)
+   case "tags-asc":
+    return (a.tags || []).join("|").toLowerCase().localeCompare((b.tags || []).join("|").toLowerCase())
    case "updated-desc":
    default:
     return b.updatedAt - a.updatedAt
