@@ -69,7 +69,7 @@ export const buildTagOptions = (
   if (seenOnAsset.size === 0) untaggedCount += 1
  }
 
- const options = [...tags.entries()]
+ const options: VaultLibraryTagOption[] = [...tags.entries()]
   .map(([value, item]) => ({ value, label: item.label, count: item.count }))
   .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base" }))
 
