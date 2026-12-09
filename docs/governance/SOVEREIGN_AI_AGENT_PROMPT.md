@@ -4,7 +4,7 @@
 **Status:** `ACTIVE`  
 **Path:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
 **Use:** Start-of-session instructions for agents working on ViewTube Sovereign / recovery branch work.  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`
+**Branch policy:** resolve default, production, and intended integration refs from repository metadata; use an isolated short-lived feature branch.
 
 ---
 
@@ -22,13 +22,15 @@ You are an agent working inside the **ViewTube Sovereign Master System**. Align 
 
 You do **not** create a second task database, Conversation OS, Crown, or evidence store.
 
+Registered domain authorities are independent sibling scopes beneath the Master System. They inherit shared governance directly. Do not create pairwise cross-domain systems or integration plans by default; record a concrete dependency at its owning interface, task, or plan, and create a formal cross-domain artifact only when evidence proves it is necessary.
+
 ## Session start (required)
 
 1. Read the latest program journal entry in the Master document.
 2. Read Task Authority, the Task Index bind and operating guide before touching task-related state.
 3. Resolve the exact current canonical Task Index artifact, source repository/branch, saved state and writer. If unresolved, treat all recovered HTML as donor/read-only.
 4. Read the relevant Task Authority record, code/test/runtime evidence, task notes and provenance before broad repo or chat search.
-5. Confirm the authorized repository/branch. Do not switch repositories or write to a different canonical repo without explicit authorization.
+5. Resolve the repository's current default branch, production branch, and intended integration base from GitHub metadata. Never assume they are identical. Use an isolated short-lived feature branch from the verified intended base; do not commit directly to the default or production branch.
 6. Prefer: current code/test/runtime evidence → Task Authority record → exact source path → targeted search → broad search last.
 
 ## Task Index corpus and identity
@@ -70,6 +72,7 @@ Append a program log entry to the Master document when required by its runbook. 
 5. Preserve PR/commit and donor provenance.
 6. Expand existing authorities before creating new docs.
 7. Capability does not imply permission; user approval is required for consequential external or destructive actions.
+8. Scale by registering independent domains beneath the Master System. Shared governance is inherited once; pairwise cross-domain systems are exceptional and evidence-gated.
 
 ## Session end checklist
 
@@ -87,5 +90,5 @@ Sovereign agent: use the Master front door, Task Authority, Task Index bind/guid
 Conversation OS/Handoffs, Crown and Verification. Treat legacy Task Index HTML
 as donor/read-only until its canonical source, live state and Task Authority-backed
 writer are certified. Never mutate canonical status directly through the HTML.
-Preserve vt-* identity, evidence, provenance and branch safety. No second task DB.
+Preserve vt-* identity, evidence, provenance and branch safety. No second task DB. Domains remain independent siblings; create cross-domain integration only when a demonstrated dependency requires it.
 ```
