@@ -85,6 +85,30 @@ export const addAssetsToVaultCollections = (
  return updated.filter((item) => ids.has(item.id))
 }
 
+export const assignVaultAssetsToGroups = (
+ assignments: Array<{ groupId: string; assetIds: string[] }>,
+): VaultManualCollection[] => {
+ const byGroup = new Map<string, Set<string>>()
+ for (const assignment of assignments) {
+  if (!assignment.groupId) continue
+  const ids = byGroup.get(assignment.groupId) || new Set<string>()
+  for (const id of assignment.assetIds) if (id) ids.add(id)
+  byGroup.set(assignment.groupId, ids)
+ }
+ if (!byGroup.size) return []
+ const items = listVaultCollections()
+ const now = Date.now()
+ let changed = false
+ const updated = items.map((item) => {
+  const additions = byGroup.get(item.id)
+  if (!additions?.size) return item
+  changed = true
+  return { ...item, assetIds: Array.from(new Set([...item.assetIds, ...additions])), updatedAt: now }
+ })
+ if (changed) writeCollections(updated)
+ return updated.filter((item) => byGroup.has(item.id))
+}
+
 export const removeAssetFromVaultCollections = (assetId: string): void => {
  if (!assetId) return
  const items = listVaultCollections()
