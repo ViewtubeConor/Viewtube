@@ -134,3 +134,24 @@ Release-gate follow-up: run 48242435870 completed with FAILURE. The production b
 ## 2026-12-09 Task Index VNext approval gate
 
 Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` is in `needs-creator-decision` state. The recovered Section 9C design is a donor, not an approved implementation. The user mission continues on independent documentation and read-only stewardship work; canonical writer/storage implementation and donor cutover are paused until the Creator decision is accepted.
+
+
+## PR #4 section reconciliation review — 2026-12-09
+
+**Result: PARTIAL — bounded documentation and governance sections have been reconciled to the repository default branch; PR #4 is not merged or certified.**
+
+Verified in this execution:
+- Repository metadata identifies `fix/studio-controls-regression-recovery-2026-10-31` as the default branch and confirms push permission.
+- Seven domain/preservation documents were created on the default branch and seven corresponding registry records were added.
+- The Convergence gate, Master domain architecture, resource index, agent prompt, docs index, and registry were updated without replacing the current Task Index baseline.
+- Studio authoring references, VT12 visual-contract documentation, Studio work instructions, and specialist skills were reconciled. Runtime source/CSS was intentionally not changed.
+- Nine historical audit documents, one historical handoff, and the Beta readiness reference were preserved and registered as NEEDS_REVIEW. The historical Calendar plan is explicitly marked non-authoritative.
+- Registry JSON was parsed successfully at 103 entries. No duplicate IDs/paths were introduced by the new entries.
+
+Not verified yet:
+- Full document-system/governance CI on the final default-branch head.
+- Current PR #4 compare counts and mergeability after these default-branch commits.
+- Full changed-file inventory reconciliation, especially the large worklog and handoff deltas.
+- Browser/mobile visual verification, runtime VT12 migration, and donor code/test harvest.
+
+No PR merge, deployment, production-main write, force-push, branch deletion, or runtime donor import occurred.
