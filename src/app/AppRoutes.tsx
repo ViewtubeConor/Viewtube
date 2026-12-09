@@ -17,6 +17,7 @@ const lazy = lazyRoute
 // WidgetRenderer (1292 lines), and all widget deps into the entry chunk.
 // Lazy-loading it keeps ~200KB+ out of the critical path on mobile.
 const Dashboard = lazy(() => import("../views/Dashboard"))
+const DevelopmentPage = lazy(() => import("../views/DevelopmentPage"))
 
 // Route-level code splitting: every top-level view is loaded on demand so the
 // initial bundle only contains the shell + the first route the user lands on.
@@ -93,6 +94,7 @@ export const AppRoutes: React.FC = () => {
     <Route path="/" element={<Dashboard />} />
     <Route path="/dashboard-legacy" element={<DashboardLegacy />} />
     <Route path="/studio" element={<StudioHub />} />
+    <Route path="/development" element={<DevelopmentPage />} />
     <Route path="/performance" element={<PerformanceHub />} />
     <Route path="/legacy/channelytics" element={<Channelytics />} />
     <Route path="/legacy/research-lab" element={<ResearchLab />} />
