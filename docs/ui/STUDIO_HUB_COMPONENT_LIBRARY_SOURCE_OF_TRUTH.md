@@ -1,6 +1,8 @@
 # Studio Hub Component Library source of truth
 
 **Status:** Canonical scoped Component Library / primitive-correction authority  
+**Last Edited:** 2026-12-08  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
 **Last audited main:** `988098840050f4b658a266e1a7d6fe1c4d939c81`  
 **Scope:** Studio Hub Component Library catalog wiring, catalog presentation, demonstrated primitive families, and named primitive-correction contracts.  
 **Studio Controls authoring guide:** [`STUDIO_CONTROLS_AUTHORING_GUIDE.md`](./STUDIO_CONTROLS_AUTHORING_GUIDE.md).  
