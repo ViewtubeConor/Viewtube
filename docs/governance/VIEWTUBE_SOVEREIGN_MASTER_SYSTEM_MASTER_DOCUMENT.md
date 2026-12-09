@@ -334,3 +334,8 @@ Recovered the existing Task Index VNext design contract from the referenced view
 Recovered the existing Task Index VNext design from the prior viewtube-dev plan. The design proposes one repo-native structured Task Index, deterministic Task Authority writer, append-only history, generated read-only HTML, provenance/alias/evidence support, deterministic import/export, backup/restore, and full no-loss verification. The historical prototype counts (35 shards / 228 aliases / ~230 backend references) remain unverified.
 
 The source plan requires schema review, donor recovery, migration/no-loss tests and Creator approval before canonical writer/storage changes or destructive donor migration. A Crown decision record was created to isolate this approval. No writer/storage implementation, task lifecycle mutation or donor cutover was performed. Continue independent read-only and documentation work; keep lifecycle/status operations READ / RECONCILE / PROPOSE until approval.
+
+
+### LOG-PROGRAM-0015 — Master resource index correction
+
+Updated the resource index to remove stale claims that the Task Index HTML still lives under `artifacts/task-index/`, correct the Task Index ↔ Authority bind from dual-write to receipt-gated projection, mark Conversation OS active, and distinguish the verified repository default branch from production `main`. The requirements plan is now identified as a reference donor; Task Index VNext Section 9C remains approval-gated by `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`. Current Task Index path and 1,577-row / 36-module corpus are linked.

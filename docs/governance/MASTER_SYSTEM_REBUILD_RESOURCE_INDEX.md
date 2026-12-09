@@ -14,18 +14,18 @@
 | Master operating document | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` | Front door, journal, grids | ACTIVE foundation |
 | AI agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` | Copy-ready agent instructions | ACTIVE |
 | Update implementation plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` | Phases A–F + design-wish checklist | ACTIVE |
-| Requirements / architecture plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | 10 systems, 47 decisions | PROPOSED |
+| Requirements / architecture plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | Reference pointer to viewtube-dev source plan; Task Index VNext Section 9C is approval-gated design input | REFERENCE / CREATOR DECISION PENDING |
 | Task Index operating guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` | Index process + skill summary | ACTIVE |
-| Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Status mapping + dual-write | ACTIVE interim |
-| Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed mutation policy | ACTIVE |
-| Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Donor/merge record | ACTIVE |
+| Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Display-state mapping and Task Authority receipt gate; no uncertified dual-write | ACTIVE interim |
+| Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed lifecycle/identity mutation contract; repo-native writer/storage not yet certified | ACTIVE / IMPLEMENTATION GAP
+| Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Current branch HTML corpus: 1,577 ROADMAP tasks / 36 modules; donor lineage and status limits | ACTIVE
 | Docs index | `docs/Index.md` | Navigation | ACTIVE |
 
 ## Other master systems
 
 | System | Canonical resource | Status |
 |---|---|---|
-| Conversation OS | `docs/governance/CONVERSATION_OS.md` | TO RECONCILE |
+| Conversation OS | `docs/governance/CONVERSATION_OS.md` | Session discovery, worklogs and handoffs; optional agentSession schema added | ACTIVE
 | Documentation Governance | `docs/governance/DOCUMENTATION.md` | ACTIVE |
 | Crown | `docs/governance/CROWN.md` | ACTIVE (read-only task status) |
 | Verification | `docs/governance/VERIFICATION.md` | ACTIVE |
@@ -37,17 +37,25 @@
 
 - `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)  
 - `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`  
-- Task Index HTML working copy: workspace `artifacts/task-index/ViewTube-Task-Index.html` (land under `docs/recovery/task-index/` when size allows)
+- Current versioned Task Index HTML: `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 ROADMAP rows / 36 modules; 44 supplemental source overlays are not additive). The prior `artifacts/task-index/` workspace path is not the current repository path.
+- Task Index VNext design donor: [Section 9C source plan](https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md#9c-task-index-vnext-implementation-contract); implementation and cutover await Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`.
 
 ## Program log
 
 Hosted in Master journal until WS-07 binds storage. Default email: `Viewtubeconor@proton.me`.
 
-## Source classes (priority order)
+## Source classes and branch roles
 
-1. current `main` · 2. verified implementation · 3. current project documents · 4. explicit user decisions · 5. recovery artifacts · 6. historical branches/PRs · 7. conversation plans · 8. external prior art  
+1. Verified current repository default branch for the active mission (currently `fix/studio-controls-regression-recovery-2026-10-31`).
+2. Verified production branch state (`main`) for production-only claims; do not assume it is the default branch.
+3. Verified implementation and passing tests.
+4. Explicit user/Creator decisions and accepted Crown decisions.
+5. Current project documents and registered authorities.
+6. Recovery artifacts and donor sources with provenance.
+7. Historical branches/PRs and conversation plans.
+8. External prior art.
 
-Lower-ranked material must not silently override higher-ranked evidence.
+Lower-ranked material must not silently override higher-ranked evidence. Branch role must be verified from repository metadata, not inferred from a branch name.
 
 ## Status rule
 
