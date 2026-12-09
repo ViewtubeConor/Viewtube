@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest"
 import {
  createPendingVaultImport,
  inferVaultAssetKind,
+ inferVaultAssetKindFromFile,
  updatePendingVaultImport,
+ addGroupsToPending,
+ addTagsToPending,
 } from "../vaultImport"
 
 describe("Vault import preparation", () => {
@@ -12,6 +15,14 @@ describe("Vault import preparation", () => {
   expect(inferVaultAssetKind(new File(["x"], "clip.mp4", { type: "video/mp4" }))).toBe("video")
   expect(inferVaultAssetKind(new File(["x"], "mix.wav", { type: "audio/wav" }))).toBe("audio")
   expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "text/markdown" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "archive.zip", { type: "" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "typeface.ttf", { type: "" }))).toBe("font")
+ })
+
+ it("uses file signatures when MIME and extension do not identify a file", async () => {
+  const zip = new File([new Uint8Array([0x50, 0x4b, 0x03, 0x04])], "unknown.bin", { type: "application/octet-stream" })
+  expect(await inferVaultAssetKindFromFile(zip)).toBe("document")
  })
 
  it("prepares a staged import without creating a canonical Vault identity", () => {
@@ -34,12 +45,27 @@ describe("Vault import preparation", () => {
   })
  })
 
+ it("applies tags to all or selected staged rows without duplicating case variants", () => {
+  const first = createPendingVaultImport(new File(["a"], "a.png", { type: "image/png" }), ["Brand"], "a")
+  const second = createPendingVaultImport(new File(["b"], "b.png", { type: "image/png" }), [], "b")
+  const allTagged = addTagsToPending([first, second], null, ["brand", " Sponsor "])
+  expect(allTagged.map((item) => item.tags)).toEqual([["Brand", "Sponsor"], ["brand", "Sponsor"]])
+  const selected = addTagsToPending([first, second], ["b"], ["logo"])
+  expect(selected.map((item) => item.tags)).toEqual([["Brand"], ["logo"]])
+ })
+
+ it("applies multiple groups to all or selected staged rows", () => {
+  const first = createPendingVaultImport(new File(["a"], "a.png", { type: "image/png" }), [], "a")
+  const second = createPendingVaultImport(new File(["b"], "b.png", { type: "image/png" }), [], "b")
+  expect(addGroupsToPending([first, second], ["b"], ["group-1", "group-2", "group-1"]).map((item) => item.groupIds))
+   .toEqual([[], ["group-1", "group-2"]])
+ })
+
  it("updates a staged draft without changing its temporary identity", () => {
   const file = new File(["x"], "clip.mp4", { type: "video/mp4" })
   const pending = createPendingVaultImport(file, ["imported"], "pending-9")
   const updated = updatePendingVaultImport(pending, {
    name: "Opening Charge.mp4",
-   kind: "video",
    tags: ["imported", "b-roll"],
   })
 
