@@ -2,12 +2,16 @@
 
 **Status:** Canonical requirements reference; implementation and rendered verification must be checked against the source files below.  
 **Reviewed:** 2026-11-13  
-**Repository:** `viewtube-dev/viewtube`  
-**Work branch:** `master/consolidated-feature-integration` (canonical integration target)  
+**Last Edited:** 2026-12-09  
+**Repository:** `ViewtubeConor/viewtube`  
+**Integration branch:** resolve from current repository metadata for each task; do not hard-code a branch.  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
 **Canonical sources:** `src/studio-ui/tokens.ts`, `src/studio-ui/primitives/StudioControls.tsx`, `src/studio-ui/primitives/StudioTextInput.tsx`, `src/studio-ui/primitives/StudioTextArea.tsx`, `src/studio-ui/primitives/StudioSplitAccordion.tsx`, `src/styles/studio-control-system.css`, `src/styles/studio-split-accordion.css`  
 **Rendered reference:** `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` and `src/components/studio-hub/studio-hub-primitive-catalogs.css`
 
 > This document is the normative reference for Studio primitives. Historical notes and old audit snapshots elsewhere in this file are superseded by this section. When implementation differs, treat it as drift to fix—not as a new default—unless an exception is explicitly registered below and represented in the Confirmed Primitive Library.
+
+> **User-confirmed visual override — 2026-12-09:** For widget surfaces and Studio Controls, use the VT12 semantic palette for text/glyphs, borders, strokes, and focus outlines. **No black widget text, strokes, or borders.** Resting inputs use a very light tint of the active pair with a more saturated colored border and colored caret. Focused inputs use white fill, a bright palette-colored outline, soft outer glow, and colored caret. This supersedes historical black widget text/stroke/border or 50%/50% field-fill rules. Existing source that still implements black is a migration gap, not approval.
 
 ## Confirmed catalog ownership and certification
 
@@ -51,10 +55,10 @@ These rules apply first. The selected size tier changes dimensions, not the mean
 | Baseline line-height | `1` for single-line controls; textarea multiline exception is `0.85` from the multiline token |
 | Primary color | `--pair-a` |
 | Secondary color | `--pair-b` |
-| Default fill | Fields use a 50% white / 50% primary blend at rest and an 85% white / 15% primary blend on focus. Solid button/badge/action faces may use 100% primary only where their family contract explicitly specifies a solid face; do not generalize that exception to fields or all controls. |
+| Default fill | Text inputs use a very light tint of the active VT12 primary/pair color at rest; focused inputs use white fill. Solid button/badge/action faces use their registered palette-pair face contract. |
 | Alternate / split-rail fill | Secondary color; split icon rails are secondary by default |
-| Default label color | Black (`#000`) unless a primitive/state contract explicitly specifies primary-colored text |
-| Default outer border | Black (`#000`) |
+| Default label color | Palette-driven foreground from the active VT12 semantic pair; black widget text/glyphs are not permitted |
+| Default outer border | Colored VT12 palette stroke from the active pair; black widget borders/strokes are not permitted |
 | Label alignment | Centered for buttons, badges, split labels, steppers' action controls, radio/checkbox marks, and icon buttons |
 | Icon alignment | Centered on both axes within its face/rail; use the selected size tier's icon size/stroke |
 | Default width | Fill the available row/module width (`width: 100%` / flex-fill) |
@@ -141,16 +145,16 @@ These are content-driven components, not fixed-width row controls. Their intrins
 ### Single-line input (default)
 
 - Typography ownership: the native input value/placeholder remains 38px standard / 24px compact. Floating-label presentation keeps the native input text unchanged; the shared raised label is 18px for every field type and size.
-- Floating-label shared metrics (identical for `StudioTextInput` and `StudioTextArea` at the same size tier): resting label typography follows the primitive: input 38px / 24px and textarea 18px / 14px, with matching primitive color and text-stroke; all raised labels share one 18px rule; the raised label sits 48% above the outer black border (prior 40% × the 1.2 offset ratio). Text inputs and text areas must read the same `floatingLabelHeight` / `floatingLabelOffsetRatio` tokens — no separate hard-coded values per field type.
+- Floating-label shared metrics (identical for `StudioTextInput` and `StudioTextArea` at the same size tier): resting label typography follows the primitive: input 38px / 24px and textarea 18px / 14px, with matching primitive color and text-stroke; all raised labels share one 18px rule; the raised label sits 48% above the outer colored border (prior 40% × the 1.2 offset ratio). Text inputs and text areas must read the same `floatingLabelHeight` / `floatingLabelOffsetRatio` tokens — no separate hard-coded values per field type.
 - Alignment: left; vertically centered.
 - Standard/compact type: 38px / 24px, weight 1000, uppercase, `-0.02em` tracking, default line-height (`1`).
 - Geometry: 44px / 28px high, 3px / 2px border, 6px / 4px radius.
-- Resting fill: 50% white / 50% primary blend.
+- Resting fill: very light tint of the active VT12 primary/pair color.
 - Resting value, placeholder, and caret: primary color.
-- Outer border: black, size-tier stroke.
+- Outer border: colored VT12 semantic-pair stroke at the size-tier width.
 - Resting inline text stroke: primary color, matching the resting text color and selected size-tier width.
-- Focus fill: 85% white / 15% primary blend.
-- Focus text and inline text stroke: black (`#000000`), matching one another.
+- Focus fill: white.
+- Focus text and inline text stroke: palette-driven foreground matching the active VT12 semantic pair; never black.
 - Focus caret: primary color (`--pair-a`), not black.
 - Focus outline: secondary color at 100% opacity, width 65% of the selected border (1.95px standard / 1.3px compact / 0.975px Mini and 0.65px Micro), outline offset 0.
 - Focus must not shift layout. Do not add a gap between the field and its focus outline.
