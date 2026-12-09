@@ -735,6 +735,8 @@ const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
   const [miniA, setMiniA] = React.useState(38)
   const [compactA, setCompactA] = React.useState(38)
   const [microA, setMicroA] = React.useState(7)
+  const [leftLayoutValue, setLeftLayoutValue] = React.useState(62)
+  const [rightLayoutValue, setRightLayoutValue] = React.useState(62)
   return (
     <Family
       title="Studio Slider · Split Left / Split Right / Double Split · Five Sizes"
@@ -753,8 +755,20 @@ const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
           <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={compactA} onValueChange={setCompactA} size="compact" ariaLabel="Compact slider" /></div></div>
           <div className="vt-confirmed-counter-size-row"><small>COUNTER-CONTROLLED · UP / DOWN</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={standardC} onValueChange={setStandardC} size="standard" leftControls="counter" ariaLabel="Counter-controlled slider" /></div></div>
           <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={miniA} onValueChange={setMiniA} size="mini" ariaLabel="Mini slider" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-slider-pair"><StudioDoubleSplitSlider value={microA} onValueChange={setMicroA} size="micro" ariaLabel="Micro slider" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-slider-pair"><StudioSlider layout="double" value={microA} onValueChange={setMicroA} size="micro" ariaLabel="Micro slider" data-vt-library-component="StudioSlider" /></div></div>
         </div>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-left">
+        <strong>STUDIO SLIDER · SPLIT LEFT</strong>
+        <StudioSlider layout="left" value={leftLayoutValue} onValueChange={setLeftLayoutValue} size="standard" ariaLabel="Split-left slider specimen" data-vt-library-component="StudioSlider" />
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-right">
+        <strong>STUDIO SLIDER · SPLIT RIGHT</strong>
+        <StudioSlider layout="right" value={rightLayoutValue} onValueChange={setRightLayoutValue} size="standard" ariaLabel="Split-right slider specimen" data-vt-library-component="StudioSlider" />
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="double-split">
+        <strong>STUDIO SLIDER · DOUBLE SPLIT</strong>
+        <StudioSlider layout="double" value={standardA} onValueChange={setStandardA} size="standard" ariaLabel="Double-split slider specimen" data-vt-library-component="StudioSlider" />
       </div>
     </Family>
   )
