@@ -299,3 +299,43 @@ test("split-left input and side text counter bind every size tier to distinct ve
   assert.ok(splitInputCss.includes("border: 0 !important;"));
   assert.ok(splitInputCss.includes("box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px) var(--vt-split-field-primary) !important;"));
 });
+
+
+test("canonical StudioCounter owns all three split layouts and compatibility counters delegate to it", () => {
+  const start = component.indexOf("export const StudioCounter:");
+  const end = component.indexOf("StudioCounter.displayName", start);
+  const canonical = component.slice(start, end);
+  assert.match(canonical, /layout\s*=\s*"double"/);
+  assert.match(canonical, /layout=\{layout\}/);
+  assert.match(canonical, /layout === "left"/);
+  assert.match(canonical, /layout === "right"/);
+  assert.match(canonical, /data-vt-studio-control-kind/);
+  for (const [name, layout] of [["StudioSideCounter", "right"], ["StudioLeftCounter", "left"]]) {
+    const from = component.indexOf(`export const ${name}:`);
+    const to = component.indexOf(`${name}.displayName`, from);
+    const wrapper = component.slice(from, to);
+    assert.ok(from >= 0 && to > from, `${name} wrapper exists`);
+    assert.match(wrapper, new RegExp(`<StudioCounter[\\s\\S]*?layout="${layout}"`));
+    assert.doesNotMatch(wrapper, /useStudioCounterHold/);
+  }
+});
+
+test("canonical StudioSlider exposes left, right, and double layouts through one public API", () => {
+  assert.match(component, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(component, /layout\?: "left" \| "right" \| "double"/);
+  assert.match(component, /"data-vt-studio-slider": layout/);
+  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="left"/);
+  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="right"/);
+  assert.match(catalog, /StudioSlider value=\{[^}]+\}[^>]*layout="double"/);
+});
+
+test("top representative grid displays all six counter and slider layouts as live production controls", () => {
+  const start = catalog.indexOf("const ConfirmedPrimitiveGridOverview:");
+  const end = catalog.indexOf("const ConfirmedDirectPrimitiveRows:", start);
+  const overview = catalog.slice(start, end);
+  for (const label of ["COUNTER · SPLIT LEFT", "COUNTER · SPLIT RIGHT", "COUNTER · DOUBLE SPLIT", "SLIDER · SPLIT LEFT", "SLIDER · SPLIT RIGHT", "SLIDER · DOUBLE SPLIT"]) {
+    assert.ok(overview.includes(label), `representative grid includes ${label}`);
+  }
+  assert.equal((overview.match(/<StudioCounter\b/g) || []).length >= 3, true);
+  assert.equal((overview.match(/<StudioSlider\b/g) || []).length >= 3, true);
+});
