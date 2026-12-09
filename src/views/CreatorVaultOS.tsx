@@ -374,6 +374,23 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
+ const groupLegendOptions = useMemo(() => {
+  const liveIds = new Set(allAssets.map((asset) => asset.id))
+  const groupedIds = new Set(manualCollections.flatMap((group) => group.assetIds.filter((id) => liveIds.has(id))))
+  return [
+   ...manualCollections.map((group) => ({
+    value: group.id,
+    label: `${group.name.toUpperCase()} · ${group.assetIds.filter((id) => liveIds.has(id)).length}`,
+   })),
+   { value: "ungrouped", label: `UNGROUPED · ${allAssets.filter((asset) => !groupedIds.has(asset.id)).length}` },
+  ]
+ }, [manualCollections, allAssets])
+ const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
+ const effectiveGroupIdsKey = effectiveGroupIds.join("|")
+ const groupAllowList = useMemo(
+  () => resolveGroupAllowList(manualCollections, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
+  [manualCollections, effectiveGroupIdsKey, allAssets],
+ )
  useEffect(() => {
   const liveGroupIds = new Set(manualCollections.map((group) => group.id))
   setSelectedGroupIds((current) => current.filter((id) => id === "ungrouped" || liveGroupIds.has(id)))
@@ -851,24 +868,6 @@ const CreatorVaultOS: React.FC = () => {
   ...tagOptions.map((option) => ({ value: option.value, label: `${option.label.toUpperCase()} · ${option.count}` })),
   { value: "__untagged__", label: `UNTAGGED · ${allAssets.filter((asset) => !(asset.tags || []).some((tag) => tag.trim())).length}` },
  ], [tagOptions, allAssets])
- const groupLegendOptions = useMemo(() => {
-  const liveIds = new Set(allAssets.map((asset) => asset.id))
-  const groupedIds = new Set(manualCollections.flatMap((group) => group.assetIds.filter((id) => liveIds.has(id))))
-  return [
-   ...manualCollections.map((group) => ({
-    value: group.id,
-    label: `${group.name.toUpperCase()} · ${group.assetIds.filter((id) => liveIds.has(id)).length}`,
-   })),
-   { value: "ungrouped", label: `UNGROUPED · ${allAssets.filter((asset) => !groupedIds.has(asset.id)).length}` },
-  ]
- }, [manualCollections, allAssets])
- const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
- const effectiveGroupIdsKey = effectiveGroupIds.join("|")
- const groupAllowList = useMemo(
-  () => resolveGroupAllowList(manualCollections, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
-  [manualCollections, effectiveGroupIdsKey, allAssets],
- )
-
  useEffect(() => {
   setAttentionNoteDraft(
    selectedAsset && typeof selectedAsset.metadata?.attentionNote === "string"
