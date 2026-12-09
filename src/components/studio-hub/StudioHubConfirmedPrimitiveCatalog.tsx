@@ -27,7 +27,6 @@ import {
   StudioCounter,
   StudioDoubleSplitSlider,
   StudioSlider,
-  StudioSideCounter,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
   StudioLeftCounter,
@@ -749,7 +748,7 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
 }
 
 
-const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
+const ConfirmedStudioSliderFamily: React.FC = () => {
   const [values, setValues] = React.useState({
     left: [62, 62, 38, 38, 7],
     right: [62, 62, 38, 38, 7],
@@ -781,31 +780,6 @@ const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
     </Family>
   )
 }
-
-const ConfirmedStudioSideCounterFamily: React.FC = () => {
-  const [values, setValues] = React.useState([5, 5, 3, 3, 8])
-  const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
-  const labels = ["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"]
-  return (
-    <Family
-      title="StudioSideCounter · Supreme + Standard + Compact + Mini + Micro"
-      nonDefaultSettings={[
-        "This is the right-rail numeric counter: increment/decrement actions sit on the right.",
-        "The value face and square action rail use the shared Studio split-shell geometry.",
-        "All five size specimens constrain the numeric value to 0–100.",
-      ]}
-      provenance={<Provenance primitive="StudioSideCounter" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="60px / 44px / 28px / 20px / 12px · right square action rail · 0–100 range." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
-    >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioSideCounter">
-        <div className="vt-confirmed-counter-size-rows">
-          {sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{labels[index]}</small><div className="vt-confirmed-counter-pair"><StudioSideCounter value={values[index]} onValueChange={next => setValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " side counter"} /></div></div>)}
-        </div>
-      </div>
-    </Family>
-  )
-
-}
-
 
 const ConfirmedStudioSideTextCounterFamily: React.FC = () => {
   const [values, setValues] = React.useState(["36", "36", "36", "36", "36"])
@@ -2048,14 +2022,13 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     </Family>
     <ConfirmedStudioValueToggleFamily />
     <ConfirmedStudioCounterFamily />
-    <ConfirmedStudioSideCounterFamily />
     <ConfirmedStudioSideTextCounterFamily />
     <ConfirmedStudioSideTextCounterIconFamily />
     <ConfirmedStudioSplitTextInputFamily />
     <ConfirmedStudioSplitLeftTextInputFamily />
     <ConfirmedStudioSplitRightTextInputFamily />
     <ConfirmedStudioDoubleSplitTextInputFamily />
-    <ConfirmedStudioDoubleSplitSliderFamily />
+    <ConfirmedStudioSliderFamily />
     <ConfirmedStudioLeftWordCounterFamily />
     <ConfirmedStudioDoubleSplitWordCounterFamily />
     <ConfirmedStudioLeftWordSliderFamily />
@@ -2375,7 +2348,7 @@ CanonicalSplitBadgeFamily.displayName = "CanonicalSplitBadgeFamily"
 CanonicalWordToggleFamily.displayName = "CanonicalWordToggleFamily"
 ConfirmedStudioButtonFamily.displayName = "ConfirmedStudioButtonFamily"
 ConfirmedStudioCounterFamily.displayName = "ConfirmedStudioCounterFamily"
-ConfirmedStudioDoubleSplitSliderFamily.displayName = "ConfirmedStudioDoubleSplitSliderFamily"
+ConfirmedStudioSliderFamily.displayName = "ConfirmedStudioSliderFamily"
 ConfirmedStudioDoubleSplitTextInputFamily.displayName = "ConfirmedStudioDoubleSplitTextInputFamily"
 ConfirmedStudioDoubleSplitWordCounterFamily.displayName = "ConfirmedStudioDoubleSplitWordCounterFamily"
 ConfirmedStudioDropdownFamily.displayName = "ConfirmedStudioDropdownFamily"
