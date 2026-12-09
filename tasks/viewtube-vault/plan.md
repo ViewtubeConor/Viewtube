@@ -647,3 +647,13 @@ Confirmed source findings:
 - **Regression coverage added:** default visibility, migration from the prior default layout and preservation of creator-customized visibility.
 - **Verification:** GitHub Actions release-gates workflow runs 414 (pull_request) and 415 (push) were queued/in progress at the time of this record. No test, typecheck, build or runtime result is claimed until those runs finish and the focused Vault behavior is inspected.
 - **Next implementation slice:** move Image/Video/Text editing behind selected-asset contextual actions; merge Compare/Versions and duplicate review into Inspector/import; compact Task Center into activity-only UI; remove standalone Health/Relationships/Notes panels only after caller, persistence and migration checks.
+
+
+### 2026-12-09 — Execution record: contextual workbench access
+
+- **Implemented:** Inspector's existing adaptive workbench actions for Compare, Image Edit and Video Process now reveal the relevant module if it is hidden, then navigate to it. This fixes the default-layout dead end where an Inspector action attempted to scroll to a module hidden by the simplified workspace.
+- **Behavior:** revealing a module appends it to the visible module list only if it is not already present; existing module order and visibility are otherwise preserved.
+- **Tests:** added idempotent visibility-helper tests and a dedicated `npm run test:vault-workspace` command; added that command to the focused-contracts release-gate workflow.
+- **No destructive changes:** editors and compare/version services remain intact; this slice only makes contextual actions reliably reachable.
+- **CI baseline:** the previous release-gates run 417 completed with failure. Production build and local smoke passed. Failures included repository-wide unrelated TypeScript errors, Studio controls/catalog contracts, Gemini key context contract, and existing full-suite failures. The Vault workspace tests were not separately included in the focused-contracts job at that time. This is why the new focused Vault test command is now wired into CI.
+- **Next:** route text editing through Inspector for text/document assets; fold duplicate review and version history into the selected-asset context; replace Task Center's permanent panel with an activity entry point; preserve/export Workspace Notes before retiring their standalone surface.
