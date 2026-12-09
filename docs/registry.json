@@ -1865,6 +1865,132 @@
         "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES",
+      "path": "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "partnerships-strategic-resources",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/domains/BRAIN.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-STRATEGIC-RESOURCES-SOURCE-MAP",
+      "path": "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+      "class": "REFERENCE",
+      "status": "IN_PROGRESS",
+      "concern": "partnerships-strategic-resources-source-provenance",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-PARTNERSHIPS-STRATEGIC-RESOURCES",
+      "path": "docs/domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md",
+      "class": "PLAN",
+      "status": "ACTIVE",
+      "concern": "partnerships-strategic-resources-consolidation-and-implementation",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-OPPORTUNITY-REGISTER",
+      "path": "docs/domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "verified-external-startup-credits-grants-and-funding-opportunities",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/Account.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-HISTORICAL-RECONCILIATION",
+      "path": "docs/domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "historical-partner-pitch-strategy-and-proposal-source-reconciliation",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-HISTORICAL-SOURCE-SNAPSHOTS",
+      "path": "docs/domains/partnerships-and-strategic-resources/historical/README.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "immutable-historical-partner-pitch-strategy-and-proposal-snapshots",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md"
+      ]
+    },
+    {
+      "id": "DOC-OPS-PARTNERSHIPS-PIPELINE-DATA-ROOM",
+      "path": "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md",
+      "class": "OPERATIONAL_REFERENCE",
+      "status": "ACTIVE",
+      "concern": "partner-program-application-pipeline-pitch-data-room-and-agreement-readiness",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+        "docs/domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md",
+        "docs/domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/Account.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
