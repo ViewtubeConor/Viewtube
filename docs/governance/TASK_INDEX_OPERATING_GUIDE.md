@@ -32,11 +32,11 @@ Until Task Index VNext structured storage and a Task Authority-backed writer are
 | `ViewTube-Task-Index(5).html` | 15 | 1,542 | 1,542 | 35 |
 | `sovereign-module-tasks.json` | n/a | 35 | 35 | sovereign-master-system |
 
-VT14 is a strict subset of the recovered VT15 donor: 1,297 shared IDs, 245 VT15-only IDs, zero duplicates in either parsed ROADMAP. VT15 maximum ID is `vt-2939`; the sovereign block runs `vt-2940`–`vt-2974`. The exact union of these two sources is **1,577 unique IDs**.
+VT14 is a strict subset of the recovered VT15 donor: 1,297 shared IDs, 245 VT15-only IDs, zero duplicates in either parsed ROADMAP. VT15 maximum ID is `vt-2939`; the sovereign block runs `vt-2940`–`vt-2974`. The exact union of these two sources is **1,577 unique IDs**. The recovered VT14 donor has three byte-identical copies; the 1,217-row Analytics and 1,297-row Recovery-UI lookalikes are not the canonical donor pair. Exact hashes and the row-level comparison are recorded in `docs/recovery/task-index/PROVENANCE.md`.
 
 A separate historical source claim references `ViewTube-Task-Index5.html` (without parentheses), schema 15, with 1,598 tasks across 35 modules. That exact file has not been recovered. Do not conflate it with the recovered `ViewTube-Task-Index(5).html` donor or collapse the 1,598 claim into the 1,577 arithmetic union.
 
-The historical Master document reports a merged workspace file at `artifacts/task-index/ViewTube-Task-Index.html`; that path is absent from the inspected branch tree and the exact merged file was not found in the searched Library results. Do not claim that the merged HTML has landed.
+The reconstructed 1,577-task recovery workspace now exists at `docs/recovery/task-index/ViewTube-Task-Index.html` (36 modules; 1,577 unique IDs). It is a read-only recovery baseline assembled from the verified 1,542-row VT15 donor plus the 35-row sovereign module. It is not a recovered latest browser save, not proof of current task status, and not the canonical mutation path.
 
 The recovered VT15 donor's embedded reference identifies the HTML itself as canonical and names `themotionvisual/ViewTubeBUILD` / `main`; this differs from the repository authorized for current writes. Its embedded snapshot is `{"v":15,"savedAt":null}`; the file uses browser localStorage for working state and an explicit save-file flow to export a self-contained HTML. This Library copy is not proof of the current live browser state.
 
