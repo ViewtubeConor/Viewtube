@@ -93,8 +93,8 @@ test("controlled counter and slider use the shared interaction-focus-aware hold 
   const counterStart = component.indexOf("export const StudioCounter:");
   const counterEnd = component.indexOf("StudioCounter.displayName", counterStart);
   const counter = component.slice(counterStart, counterEnd);
-  const sliderStart = component.indexOf("export const StudioDoubleSplitSlider:");
-  const sliderEnd = component.indexOf("StudioDoubleSplitSlider.displayName", sliderStart);
+  const sliderStart = component.indexOf("export const StudioSlider:");
+  const sliderEnd = component.indexOf("StudioSlider.displayName", sliderStart);
   const slider = component.slice(sliderStart, sliderEnd);
   assert.match(counter, /useStudioCounterHold\(-1,[\s\S]*?interactionFocus/);
   assert.match(counter, /useStudioCounterHold\(1,[\s\S]*?interactionFocus/);
@@ -107,8 +107,8 @@ test("controlled counter and slider use the shared interaction-focus-aware hold 
 
 test("Studio counter and counter-slider press-and-hold are wired for touch and mouse", () => {
   assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 6);
-  const sliderStart = component.indexOf("export const StudioDoubleSplitSlider:");
-  const sliderEnd = component.indexOf("StudioDoubleSplitSlider.displayName", sliderStart);
+  const sliderStart = component.indexOf("export const StudioSlider:");
+  const sliderEnd = component.indexOf("StudioSlider.displayName", sliderStart);
   const slider = component.slice(sliderStart, sliderEnd);
   assert.match(slider, /useStudioCounterHold\(-1,[\s\S]*?adjustCounter/);
   assert.match(slider, /useStudioCounterHold\(1,[\s\S]*?adjustCounter/);
@@ -322,7 +322,7 @@ test("canonical StudioCounter owns all three split layouts and compatibility cou
 });
 
 test("canonical StudioSlider exposes left, right, and double layouts through one public API", () => {
-  assert.match(component, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(component, /export const StudioSlider:/);
   assert.match(component, /layout\?: "left" \| "right" \| "double"/);
   assert.match(component, /"data-vt-studio-slider": layout === "double" \? "double-split" : layout/);
   assert.match(catalog, /<StudioSlider layout="left"/);
