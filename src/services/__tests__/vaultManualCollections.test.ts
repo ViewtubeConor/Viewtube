@@ -2,9 +2,11 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import {
  addAssetsToVaultCollection,
+ addAssetsToVaultCollections,
  createVaultCollection,
  listVaultCollections,
  removeAssetFromVaultCollection,
+ removeAssetFromVaultCollections,
 } from "../vaultManualCollections"
 
 describe("Vault manual collections", () => {
@@ -26,3 +28,18 @@ describe("Vault manual collections", () => {
   expect(updated?.assetIds).toEqual(["b"])
  })
 })
+
+ it("adds assets to several groups in one consistent membership operation", () => {
+  const first = createVaultCollection("First")
+  const second = createVaultCollection("Second")
+  const updated = addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2", "asset-1"])
+  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"], ["asset-1", "asset-2"]])
+ })
+
+ it("removes deleted asset IDs from every group", () => {
+  const first = createVaultCollection("First")
+  const second = createVaultCollection("Second")
+  addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2"])
+  removeAssetFromVaultCollections("asset-1")
+  expect(listVaultCollections().map((group) => group.assetIds)).toEqual([["asset-2"], ["asset-2"]])
+ })
