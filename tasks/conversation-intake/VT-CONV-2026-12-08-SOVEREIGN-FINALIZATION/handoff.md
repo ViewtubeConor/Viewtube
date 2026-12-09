@@ -1,106 +1,123 @@
-# Sovereign Master System Finalization Handoff
+# Sovereign Master System Finalization — Living Handoff
 
 **Conversation ID:** VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION  
-**Produced:** 2026-12-08  
-**Last Edited:** 2026-12-08  
+**Conversation name:** Sovereign Master System Finalization  
+**Conversation date:** 2026-12-08  
 **Application / product:** ViewTube  
 **Source application:** ChatGPT  
 **Source conversation link:** UNKNOWN  
-**Repository:** ViewtubeConor/Viewtube  
-**Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Branch HEAD at intake:** `11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1`  
-**Current branch HEAD at last update:** `426ea81e0778de8162312ba59d229b8eecfe8bc9`  
+**Repository:** `ViewtubeConor/Viewtube`  
+**Intended target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Base HEAD for this update:** `4ce84034c73842ee7445825b5565dd00ef19a7e2`  
 **Mission:** `VT-WORK-SOVEREIGN-FINALIZATION-2026-12`  
+**Last updated:** 2026-12-08  
 **Package status:** PARTIALLY_RECONCILED
 
-## Executive handoff
+## Executive handoff — no more than 10 sentences
 
-The mission is to finalize and operationalize the existing Sovereign Master System without creating a competing governance framework. The authorized recovery branch is writable and now contains the intake package (commit `426ea81e0778de8162312ba59d229b8eecfe8bc9`); production `main` remains untouched. Task Authority remains the sole governed interface for task identity and lifecycle mutation. The exact VT14 and VT15 donor HTML files have been recovered from the user's Library and parsed: VT14 is schema 14 with 1,297 unique tasks; `ViewTube-Task-Index(5).html` is schema 15 with 1,542 unique tasks across 35 modules. VT14 is a strict ID subset of VT15, with 245 additional VT15 IDs and no duplicates in either parsed ROADMAP. The 35-task sovereign JSON block (`vt-2940`–`vt-2974`) follows VT15's maximum ID 2939, so 1,577 is the arithmetic union for that exact donor plus that module. A separate historical commit cites a differently named `ViewTube-Task-Index5.html` (without parentheses) as schema 15 with 1,598 tasks; its exact bytes have not yet been recovered. The recovered schema-15 file's embedded AI_BACKEND_REFERENCE identifies that HTML itself as canonical and names `themotionvisual/ViewTubeBUILD` / `main` as its project repository/branch, not the repository currently being edited. Its embedded snapshot says `savedAt:null`; the implementation stores working state in browser localStorage and exports a new HTML through an explicit save-file flow. Current live browser state and the authorized canonical writer/repository relationship are therefore not yet proven. No canonical task identity or status mutation has been made.
+The user requested finalization of the existing Sovereign Master System, with reuse and reconciliation preferred over creating competing authorities. The user authorized direct writes to the repository default branch, which is the recovery branch; production `main` remains untouched. The intake package and index row were committed at `81b768de0b30efb1385f8b6d483ca743af4b56cb`, and a subsequent master journal commit is present at `426ea81e0778de8162312ba59d229b8eecfe8bc9`. VT14 and VT15 donor HTML were recovered from the Library and parsed as 1,297 and 1,542 unique task IDs respectively, across 35 modules. VT14 is a strict subset of the recovered VT15 donor; VT15 adds 245 IDs, with no duplicate IDs in either parsed ROADMAP. The 35 sovereign JSON IDs `vt-2940` through `vt-2974` follow VT15's maximum ID `vt-2939`, yielding 1,577 IDs for that exact source union. A separate historical commit cites `ViewTube-Task-Index5.html` (without parentheses) as a 1,598-task source; its exact bytes remain unavailable. The recovered VT15 hidden reference names `themotionvisual/ViewTubeBUILD/main` as the canonical project repository, while the embedded snapshot says `savedAt:null` and the implementation stores working state in browser localStorage. Current live browser state and the authorized canonical writer/repository relationship remain unresolved. No canonical task identity or lifecycle mutation has been made.
 
-## Read first
+## Unfinished work — single-line checklist
 
-- `AGENTS.md`, `CLAUDE.md`
-- `docs/governance/TASK_AUTHORITY.md`
-- `docs/governance/TASK_INDEX_OPERATING_GUIDE.md`
-- `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`
-- `docs/governance/CONVERSATION_OS.md`, `docs/governance/CONVERSATION_HANDOFFS.md`
-- `docs/governance/DOCUMENTATION.md`, `docs/governance/CONVERGENCE.md`, `docs/governance/VERIFICATION.md`
-- `docs/registry.json`
-- `docs/recovery/task-index/PROVENANCE.md`
-- `docs/recovery/task-index/sovereign-module-tasks.json`
-- `.claude/skills/viewtube-task-authority/SKILL.md`
-- `.claude/skills/viewtube-document-system/SKILL.md`
-- `.claude/skills/viewtube-conversation-os/SKILL.md`
+- [ ] `VT-CWI-SOV-002` — Recover the separate 1,598-task source and latest saved browser export; resolve canonical repository/writer — PARTIAL — N/A — Next: locate exact source and confirm with creator before cross-repository writes.
+- [ ] `VT-CWI-SOV-003` — Complete agent identity, logging and continuity audit — PLANNED — N/A — Next: inspect full Conversation OS, Handoffs, schemas, Royal Exchange records and host-specific skill pointers.
+- [ ] `VT-CWI-SOV-004` — Reconcile registry, resource index and provenance — PLANNED — N/A — Next: audit registry entries against active canonical docs and path existence.
+- [ ] `VT-CWI-SOV-005` — Complete stewardship script/workflow inventory — DISCOVERED — N/A — Next: map read/write effects, test coverage and CI wiring of existing audits.
+- [ ] `VT-CWI-SOV-006` — Certify agent onboarding, interrupted-work resumption and overlapping-writer conflict scenarios — PLANNED — N/A — Next: define repeatable scenarios and receipts.
+- [ ] `VT-CWI-SOV-007` — Align active agent contract index and status vocabulary — DISCOVERED — N/A — Next: correct stale Herald-era authority statements while preserving donor history.
+- [ ] `VT-CWI-SOV-008` — Audit existing governance and legacy projection scripts — DISCOVERED — N/A — Next: inspect full implementation/tests and decide reuse vs gap.
+- [ ] `VT-CWI-SOV-009` — Finish package conformance to canonical handoff schema — IN PROGRESS — N/A — Next: validate updated worklog against `conversation-work-log.schema.json` and handoff contract test.
 
-## Settled constraints
+## Complete user instruction register
 
-- Work only on the authorized default branch `fix/studio-controls-regression-recovery-2026-10-31`; do not switch to `main`.
-- `main` is production. No deployment or merge into production is authorized.
-- Preserve all VT task IDs and provenance. Never infer task status from conversation notes or donor HTML.
-- Task Authority is the only governed interface for canonical task identity/lifecycle mutation.
-- Task Index is a UI/projection and compact continuity cache, not a competing authority.
-- Crown remains read-only on task status.
-- No new master, task ledger, registry, prompt framework, or parallel handoff system.
-- No destructive edits, history rewrite, force push, or unrelated PR merge.
-- Mark claims only at the evidence level actually established.
+- [ ] `REQ-001` — Finalize the existing Sovereign Master System and execute its Task Index, continuity, documentation, stewardship, multi-agent and certification phases without creating a competing framework — Status: IN_PROGRESS — Work: `VT-CWI-SOV-001`–`VT-CWI-SOV-009` — Commit: `81b768de0b30efb1385f8b6d483ca743af4b56cb` — Delivery: COMMITTED — Evidence: this package and current branch.
+- [x] `REQ-002` — Write directly to the repository default branch rather than creating another feature branch — Status: VERIFIED_DELIVERED — Work: `VT-CWI-SOV-001` — Commit: `81b768de0b30efb1385f8b6d483ca743af4b56cb` — Delivery: PRESENT_ON_TARGET — Evidence: verified branch tree.
+- [x] `REQ-003` — Keep production `main` untouched; do not deploy, merge unrelated PRs or rewrite history — Status: VERIFIED_DELIVERED — Work: `VT-CWI-SOV-001` — Commit: N/A — Delivery: VERIFIED — Evidence: all mission writes are on the recovery branch.
+- [ ] `REQ-004` — Continue execution when instructed to Go — Status: IN_PROGRESS — Work: `VT-CWI-SOV-002`–`VT-CWI-SOV-009` — Commit: N/A — Delivery: UNKNOWN — Evidence: current execution record.
 
-## Phase B — recovered source evidence
+## Links to documents created or changed
 
-### Exact donor files parsed
+| Artifact | Type | Repository path / source | Status | Related work |
+|---|---|---|---|---|
+| This handoff | HANDOFF | `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md` | UPDATED | SOV-001..009 |
+| Worklog | STRUCTURED_RECORD | `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json` | UPDATED | SOV-001..009 |
+| Review | REVIEW | `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md` | UPDATED | SOV-001..009 |
+| Master operating document journal | DOCUMENT | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md` | COMMITTED in `426ea81e0778de8162312ba59d229b8eecfe8bc9` | SOV-001 |
+| VT15 donor | DONOR | ChatGPT Library: `ViewTube-Task-Index(5).html` | PARSED | SOV-002 |
+| VT14 donor | DONOR | ChatGPT Library: `ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html` | PARSED | SOV-002 |
 
-| Source | Schema | ROADMAP rows | Unique IDs | Modules | SHA-256 |
-|---|---:|---:|---:|---:|---|
-| `ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html` | 14 | 1,297 | 1,297 | 35 | `4424a52137edb2284a6f2d5965c576a61c62e0a08edd211b9235c8fb5cc58f33` |
-| `ViewTube-Task-Index(5).html` | 15 | 1,542 | 1,542 | 35 | `8f40d451973bea5679b68b314b6a4d4f9c69fa2bb960a5ea4d397b54c080c47b` |
+## Work and delivery register
 
-- Counts were computed by parsing the embedded `const ROADMAP=[...]` JSON, not by counting regex matches.
-- VT14 is a strict subset of VT15: 1,297 shared IDs, zero VT14-only IDs, 245 VT15-only IDs; no duplicate IDs in either donor.
-- VT15 default status counts: 0=947, 1=415, 2=52, 3=43, 4=85. These are donor defaults, not verified current statuses.
-- VT15 modules: recovery-source 51; reliability-qa 95; security-privacy 14; brand-design 64; navigation-shell 39; account-membership 60; data-foundation 87; audience-analytics 31; visual-analytics 212; analytics-command 66; recovery-integration-finalization 30; canonical-ui-system-consolidation 50; dashboard 34; projects-workflows 79; studio-tools 60; vault-resource 19; community 23; publishing 19; brain-intelligence 57; onboarding 19; video-editor 71; mobile 42; product-ux 100; youtube-companion 12; observability 20; growth-demo 54; final 17; task-index 47; conversation-discover 9; conversation-decide 8; conversation-create-produce 12; conversation-publish-network 9; conversation-priming 12; conversation-prototype-production 11; conversation-retention-experiments 9.
-- Sovereign JSON has 35 records, `vt-2940`–`vt-2974`; VT15's max ID is `vt-2939`. The exact union of these two sources is 1,577 unique IDs.
+| Work ID | Work | Kind | Conversation state | Canonical destination | Priority | Next action |
+|---|---|---|---|---|---|---|
+| SOV-001 | Branch orientation, governing authority inspection and intake package | AUDIT | VERIFIED_IN_CONVERSATION | Conversation Handoffs / Master journal | HIGH | Attach receipt evidence |
+| SOV-002 | Task Index donor, identity and writer reconciliation | MIGRATION | PARTIAL | Task Authority + existing Task Index guide/bind/provenance | CRITICAL | Recover 1,598 source and current state |
+| SOV-003 | Agent identity, logging and continuity | INTEGRATION | PLANNED | Conversation OS + Conversation Handoffs + Crown | HIGH | Audit full schemas and host pointers |
+| SOV-004 | Knowledge/registry consolidation | AUDIT | PLANNED | Documentation Governance + existing registry | HIGH | Audit active docs and stale entries |
+| SOV-005 | Stewardship automation | WORKFLOW | DISCOVERED | Existing scripts, workflows and Verification | HIGH | Complete side-effect/CI inventory |
+| SOV-006 | Multi-agent coordination certification | VERIFICATION | PLANNED | Crown + Conversation Handoffs + Verification | HIGH | Run three scenarios |
+| SOV-007 | Agent contract/status-vocabulary alignment | DOCUMENTATION | DISCOVERED | Existing agent contracts + Task Authority | HIGH | Correct active contract index |
+| SOV-008 | Existing audit and Herald projection review | AUDIT | DISCOVERED | Existing governance scripts | MEDIUM | Map safe read-only behavior |
+| SOV-009 | Handoff package schema conformance | DOCUMENTATION | PARTIAL | Existing worklog schema and templates | HIGH | Validate package |
 
-### Separate 1,598 source claim
+## Branch and PR reconciliation
 
-Commit `0c115971d1871b89bf5abc431f7b71ba2ad825cd` describes a different file named `ViewTube-Task-Index5.html` (no parentheses), schema 15, with 1,598 tasks across 35 modules. Its exact bytes were not found in the current repository tree or searched Library results. Do not conflate it with the recovered `ViewTube-Task-Index(5).html` (1,542 rows).
+| Branch | Target | PR | Opened SHA | Current SHA at base of this update | Post-PR work | Merge SHA | Target presence | Classification |
+|---|---|---|---|---|---|---|---|---|
+| `fix/studio-controls-regression-recovery-2026-10-31` | same branch | none | `11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1` | `4ce84034c73842ee7445825b5565dd00ef19a7e2` | `81b768d`, `426ea81`, `4ce8403` | N/A | YES | UNMERGED_BRANCH (direct default-branch work; no PR) |
 
-### Canonical path and persistence evidence
+## Feature and application integration gaps
 
-- The recovered VT15 file's hidden `AI_BACKEND_REFERENCE` identifies the file itself as canonical, with `projectRepo: "themotionvisual/ViewTubeBUILD"` and `canonicalBranch: "main"`.
-- Its `taskRefs` and `debugLog` are empty; embedded snapshot is `{"v":15,"savedAt":null}`.
-- The HTML writes working state to browser localStorage (including key `viewtube-master-tracker-v9`) and generates a self-contained saved HTML through an explicit save-file flow. This proves the designed persistence mechanism, not current browser contents.
-- GitHub metadata confirms `themotionvisual/ViewTubeBUILD` is a separate public repository; its inspected default-branch tree does not contain a Task Index HTML file. It is read-only prior art in this mission.
-- The authorized repository `ViewtubeConor/Viewtube` also has no Task Index HTML artifact in its inspected branch tree.
+| Feature | Architecture | Backend | Frontend | Integration | Tests | Runtime | Responsive | Documentation | Release | Concrete gap / acceptance evidence |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Sovereign Master System / Task Index / agent continuity | PARTIAL | PARTIAL | PARTIAL | PARTIAL | PARTIAL | NONE | PARTIAL | PARTIAL | NONE | Existing authorities and skills exist; Task Index writer/current state are unresolved; tests are present but not run here; no runtime certification. |
 
-### Existing branch evidence
+## Decisions, failures, blockers and risks
 
-1. Initial branch HEAD: `11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1`.
-2. Intake package and index row committed at `81b768de0b30efb1385f8b6d483ca743af4b56cb`.
-3. A subsequent master journal commit is now present at `426ea81e0778de8162312ba59d229b8eecfe8bc9`; it was not overwritten.
-4. `docs/registry.json` contains 72 entries; targeted search found Conversation OS and Conversation Handoffs but no Task Index/sovereign master entry.
-5. No task identity/lifecycle mutation has been made.
+| ID | Decision / failure / blocker / risk | Reason or impact | Evidence | Next action |
+|---|---|---|---|---|
+| R-001 | Task Authority is the sole governed task identity/lifecycle mutation authority; Task Index is a projection/UI | Prevents competing task-state writers | `TASK_AUTHORITY.md`, Task Index bind | Preserve boundary |
+| R-002 | Recovered VT15 donor is 1,542 rows, not 1,598 | Different filename/version is referenced by a historical commit | Parsed Library file and commit `0c115971...` | Recover separate file before choosing canonical count |
+| R-003 | Current browser state may be absent from Library donor | Embedded snapshot says `savedAt:null`; live state is in browser localStorage until explicit HTML export | Recovered VT15 HTML | Obtain latest saved export/current state |
+| R-004 | Canonical project reference points to another repository | No cross-repository write authorization in this mission | Embedded AI_BACKEND_REFERENCE | Confirm intended repository/writer with creator |
+| R-005 | Herald-era contract pointers conflict with current authority docs | Agents may misroute task status and response rules | `agent/contracts/README.md`, `status-vocabulary.md`, Task Authority | Update active contract docs; retain Herald donors |
+| R-006 | Existing stewardship audits may already cover significant requirements | Avoid duplicating scripts and ledgers | `scripts/audit/**`, `scripts/governance/**` | Complete script/test/CI audit |
 
-## Phase sequence
+## Five best finishing and improvement ideas
 
-- **B — Task Index + Task Authority:** recover donor sources, validate schemas/IDs/relationships, reconcile counts and status mapping, resolve canonical storage/writer, then propose any authority/document updates.
-- **C — agent identity, logging, continuity:** reconcile existing Conversation OS, Handoffs, Crown/Royal Exchange, agent contracts and session-context fields; extend existing owners only.
-- **D — knowledge consolidation:** reconcile registry, resource index, provenance, prompt/skill/workflow authority and archive lineage.
-- **E — supervised stewardship:** inventory existing scripts/automation first; propose detection/report-only checks with evidence, idempotency and rollback; no autonomous destructive or canonical lifecycle mutation.
-- **F — multi-agent coordination:** validate writer scopes, leases, conflict routing and resumability; certify onboarding, interrupted-work and overlapping-writer scenarios.
-- **Final certification:** structural, functional, agent simulation, privacy/security, recovery and evidence audit.
+1. **Canonical Task Index source resolver** — **Benefit:** prevents status mutation against a stale donor. **Existing owner:** Task Authority + existing Task Index bind. **Effort/risk:** large/high. **First step:** recover the 1,598 source and latest saved export. **Disposition:** PROPOSED.
+2. **Deterministic donor comparison report** — **Benefit:** preserves exact hashes, row counts, ID/module/status deltas and provenance. **Existing owner:** Task Authority / existing recovery provenance. **Effort/risk:** medium/low. **First step:** compare every recovered donor and saved export. **Disposition:** PROPOSED.
+3. **Registry drift check extension** — **Benefit:** flags missing paths, stale supersession links and unregistered active authorities. **Existing owner:** existing document-system audit. **Effort/risk:** medium/low. **First step:** extend only after documenting current coverage and test gaps. **Disposition:** PROPOSED.
+4. **Report-only governance steward** — **Benefit:** catches stale plans, broken references, missing evidence and unresolved handoffs without unsafe mutation. **Existing owner:** existing audit scripts + Verification. **Effort/risk:** large/medium. **First step:** map current scripts and side effects. **Disposition:** PROPOSED.
+5. **Agent handoff simulation suite** — **Benefit:** proves onboarding, interrupted-work recovery and conflict routing. **Existing owner:** Crown + Conversation Handoffs. **Effort/risk:** medium/medium. **First step:** define three repeatable scenarios with expected receipts. **Disposition:** PROPOSED.
 
-## Current blockers / unknowns
+## Exact next action
 
-- Exact bytes for the separate `ViewTube-Task-Index5.html` (1,598-task claim) have not been located.
-- Current live browser localStorage state is not available from the recovered donor; embedded snapshot says `savedAt:null`.
-- Canonical writer/repository mismatch remains: hidden reference names `themotionvisual/ViewTubeBUILD` / `main`; authorized writes in this mission are limited to `ViewtubeConor/Viewtube` / `fix/studio-controls-regression-recovery-2026-10-31`.
-- The older 1,567 count (25 sovereign tasks) is stale against the 35-record sovereign JSON; 1,577 is the union of the recovered 1,542 donor plus that 35-record module only.
-- Donor default statuses are not current verified statuses.
-- Registry entry gaps and stale migrationState need a full document-system audit before edits.
+**Action:** Finish the handoff package's schema conformance and align the active agent contract index/status vocabulary with Task Authority and Conversation OS.  
+**Reason:** The existing handoff schema is normative, and stale Herald-era pointers still misstate canonical ownership.  
+**Expected outcome:** A valid worklog and one consistent active contract map, with Herald preserved as historical/read-only projection material.  
+**Canonical task / mission:** `VT-WORK-SOVEREIGN-FINALIZATION-2026-12`  
+**Required branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Acceptance criteria:** Worklog validates against `docs/governance/conversation-work-log.schema.json`; active agent-contract README and status vocabulary match current authorities; no historical donor material is deleted.  
+**Verification evidence:** JSON parse/schema check and focused handoff/document-system tests where runnable.
 
-## Exact next actions
+## Package links
 
-Recover and inspect the exact VT14 and VT15 donor HTML bytes and the workspace merged HTML if available. Compute task-row counts, ID sets, duplicates, missing IDs, status distributions, module counts, and content hashes. Prove whether VT14 is a strict subset of VT15, then reconcile the 25-vs-35 sovereign module discrepancy. Do not edit Task Authority or mutate task state until the canonical current index and writer are positively resolved.
+- Handoff: `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md`
+- Worklog: `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json`
+- Review: `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md`
 
-## Delivery state
+## Closure checklist
 
-This package records inspection only. No canonical task status changed. No production files, production branch, PRs, deployments, or existing authority documents were modified by this handoff.
+- [x] Initial user instruction register captured.
+- [x] Initial work items and blockers recorded.
+- [x] Initial branch and commit evidence recorded.
+- [ ] All unfinished items have final dispositions and exact next actions.
+- [ ] All created/changed artifacts and branch/PR history reconciled.
+- [ ] Integration gaps use all nine Task Authority maturity axes.
+- [ ] Five proposals routed through existing Ideas Registry / improvement recommendations.
+- [ ] Required tests and runtime evidence recorded truthfully.
+- [x] No competing Task Index, backlog or idea registry created.
+- [ ] Review reconciled or remaining blockers explicitly retained.
+
+**Normative authority:** `docs/governance/CONVERSATION_HANDOFFS.md` and `docs/governance/conversation-work-log.schema.json`.

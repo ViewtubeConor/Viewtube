@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": "viewtube.conversation-work-log.v1",
   "conversationId": "VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION",
   "created": "2026-12-08",
   "lastEdited": "2026-12-08",
@@ -8,31 +8,96 @@
   "instructions": [
     {
       "instructionId": "REQ-001",
-      "text": "Proceed with the Sovereign Master System finalization mission.",
+      "text": "Finalize and operationalize the existing Sovereign Master System using existing authorities; reconcile Task Index, agent identity/logging/continuity, knowledge/docs, supervised stewardship, multi-agent coordination and final certification. Do not create a competing governance framework.",
       "status": "IN_PROGRESS",
-      "relatedWorkItemIds": [
+      "relatedItemIds": [
         "VT-CWI-SOV-001",
-        "VT-CWI-SOV-002"
+        "VT-CWI-SOV-002",
+        "VT-CWI-SOV-003",
+        "VT-CWI-SOV-004",
+        "VT-CWI-SOV-005",
+        "VT-CWI-SOV-006",
+        "VT-CWI-SOV-007",
+        "VT-CWI-SOV-008",
+        "VT-CWI-SOV-009"
+      ],
+      "branchRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "pullRequests": [],
+      "commits": [
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb",
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9"
       ],
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
-      "deliveryState": "HANDOFF_COMMITTED_AND_SOURCE_AUDIT_ADVANCED",
+      "deliveryState": "COMMITTED",
       "evidenceRefs": [
-        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
-        "VT14/VT15 donor parse and SHA-256 audit"
-      ]
+        "Current branch package and journal commits; phases C-F remain open"
+      ],
+      "supersedes": null
     },
     {
       "instructionId": "REQ-002",
-      "text": "Write directly to the repository default branch as previously authorized; do not switch to production main.",
-      "status": "COMPLETED",
-      "relatedWorkItemIds": [
+      "text": "Use direct writes to the repository default branch rather than creating a feature branch.",
+      "status": "VERIFIED_DELIVERED",
+      "relatedItemIds": [
         "VT-CWI-SOV-001"
       ],
-      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
-      "deliveryState": "COMMITTED_TO_AUTHORIZED_DEFAULT_BRANCH",
-      "evidenceRefs": [
+      "branchRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "pullRequests": [],
+      "commits": [
         "81b768de0b30efb1385f8b6d483ca743af4b56cb"
-      ]
+      ],
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "deliveryState": "PRESENT_ON_TARGET",
+      "evidenceRefs": [
+        "Verified branch HEAD and package files"
+      ],
+      "supersedes": null
+    },
+    {
+      "instructionId": "REQ-003",
+      "text": "Keep production main untouched; do not deploy, merge unrelated PRs or rewrite history.",
+      "status": "VERIFIED_DELIVERED",
+      "relatedItemIds": [
+        "VT-CWI-SOV-001"
+      ],
+      "branchRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "pullRequests": [],
+      "commits": [],
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "deliveryState": "VERIFIED",
+      "evidenceRefs": [
+        "All mission commits target the recovery default branch; no deployment or production merge performed"
+      ],
+      "supersedes": null
+    },
+    {
+      "instructionId": "REQ-004",
+      "text": "Continue execution when instructed to Go.",
+      "status": "IN_PROGRESS",
+      "relatedItemIds": [
+        "VT-CWI-SOV-002",
+        "VT-CWI-SOV-003",
+        "VT-CWI-SOV-004",
+        "VT-CWI-SOV-005",
+        "VT-CWI-SOV-006"
+      ],
+      "branchRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "pullRequests": [],
+      "commits": [],
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "deliveryState": "UNKNOWN",
+      "evidenceRefs": [
+        "Current execution and audit work"
+      ],
+      "supersedes": null
     }
   ],
   "items": [
@@ -160,7 +225,7 @@
       },
       "relationship": "CONTINUATION",
       "suggestedDestination": "Task Authority + Task Index Operating Guide + Task Index recovery provenance",
-      "reviewStatus": "PARTIALLY_RECONCILED",
+      "reviewStatus": "REVIEWING",
       "disposition": "UPDATE_EXISTING_PLAN",
       "targetRefs": [
         "docs/governance/TASK_AUTHORITY.md",
@@ -224,7 +289,7 @@
       },
       "relationship": "CONTINUATION",
       "suggestedDestination": "Existing Conversation OS and Conversation Handoffs",
-      "reviewStatus": "PENDING",
+      "reviewStatus": "UNREVIEWED",
       "disposition": "UPDATE_EXISTING_PLAN",
       "targetRefs": [
         "docs/governance/CONVERSATION_OS.md",
@@ -284,7 +349,7 @@
       },
       "relationship": "CONTINUATION",
       "suggestedDestination": "Documentation Governance + docs/registry.json + existing resource index",
-      "reviewStatus": "PENDING",
+      "reviewStatus": "UNREVIEWED",
       "disposition": "UPDATE_EXISTING_PLAN",
       "targetRefs": [
         "docs/governance/DOCUMENTATION.md",
@@ -343,7 +408,7 @@
       },
       "relationship": "CONTINUATION",
       "suggestedDestination": "Existing governance scripts, workflows and verification system",
-      "reviewStatus": "PENDING",
+      "reviewStatus": "UNREVIEWED",
       "disposition": "UPDATE_EXISTING_PLAN",
       "targetRefs": [
         "docs/governance/VERIFICATION.md",
@@ -357,7 +422,7 @@
       "title": "Multi-agent conflict and continuity certification",
       "summary": "Verify ownership scopes, leases, conflict routing and resumption through three simulations.",
       "details": "Required simulations: new agent onboarding; interrupted development resumption; overlapping/conflicting parallel work. Security/privacy and no-loss recovery also require evidence.",
-      "kind": "CERTIFICATION",
+      "kind": "VERIFICATION",
       "conversationState": "PLANNED",
       "domains": [
         "agents",
@@ -402,7 +467,7 @@
       },
       "relationship": "CONTINUATION",
       "suggestedDestination": "Crown + Conversation Handoffs + Verification receipts",
-      "reviewStatus": "PENDING",
+      "reviewStatus": "UNREVIEWED",
       "disposition": "UPDATE_EXISTING_PLAN",
       "targetRefs": [
         "docs/governance/CROWN.md",
@@ -411,6 +476,189 @@
       ],
       "harvestedMaterial": [],
       "reviewNotes": "Certification not yet performed."
+    },
+    {
+      "itemId": "VT-CWI-SOV-007",
+      "title": "Align active agent contracts and status vocabulary",
+      "summary": "Reconcile contract indexes and status vocabulary with Conversation OS, Crown and Task Authority.",
+      "details": "The Codex files are concise entrypoints to canonical Claude skills, which is a sound shared-skill pattern. However, agent/contracts/README.md still names Herald files as canonical, and status-vocabulary.md assigns task status authority to Task Index/Herald, conflicting with Task Authority. Herald source files carry migration notices and should remain preserved as donors.",
+      "kind": "DOCUMENTATION",
+      "conversationState": "DISCOVERED",
+      "domains": [
+        "agents",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "agent/contracts/README.md",
+        "agent/contracts/status-vocabulary.md",
+        "agent/contracts/herald-out.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md",
+        ".claude/skills/viewtube-conversation-os/SKILL.md",
+        ".codex/skills/viewtube-conversation-os/SKILL.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [],
+      "blockers": [
+        "Update current contract index and status vocabulary without rewriting historical Herald donor content."
+      ],
+      "similarityKeys": [
+        "align active agent contracts and status vocabulary",
+        "sovereign finalization"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "MEDIUM",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Contributes to the existing governed Sovereign Master System without creating a parallel authority."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "agent/contracts/README.md",
+      "reviewStatus": "UNREVIEWED",
+      "disposition": "UPDATE_SPECIFICATION",
+      "targetRefs": [
+        "agent/contracts/README.md",
+        "agent/contracts/status-vocabulary.md",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "harvestedMaterial": [
+        "Herald is superseded; Codex skills are thin pointers to the canonical Claude skills."
+      ],
+      "reviewNotes": "Preserve Herald history and its read-only projection; do not reintroduce Herald as authority."
+    },
+    {
+      "itemId": "VT-CWI-SOV-008",
+      "title": "Audit existing stewardship and legacy projection scripts",
+      "summary": "Inventory current document, AI-systems and convergence audits before proposing new automation.",
+      "details": "Existing scripts include document-system registry/path checks, AI-systems governance checks, read-only Herald thread/ledger projections, and convergence/idea/capability validators. Their exact output, test coverage, write behavior and CI wiring need a full audit.",
+      "kind": "AUDIT",
+      "conversationState": "DISCOVERED",
+      "domains": [
+        "automation",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "scripts/audit/document-system.mjs",
+        "scripts/audit/document-system.test.mjs",
+        "scripts/audit/ai-systems-governance.mjs",
+        "scripts/audit/ai-systems-herald-projection.mjs",
+        "scripts/audit/ai-systems-herald-projection.test.mjs",
+        "scripts/governance/audit-convergence.mjs",
+        "scripts/governance/convergence.mjs",
+        "package.json"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [],
+      "blockers": [
+        "Full script/test/CI behavior audit and execution not yet completed."
+      ],
+      "similarityKeys": [
+        "audit existing stewardship and legacy projection scripts",
+        "sovereign finalization"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "MEDIUM",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Contributes to the existing governed Sovereign Master System without creating a parallel authority."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "docs/governance/VERIFICATION.md",
+      "reviewStatus": "UNREVIEWED",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/VERIFICATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "existing scripts/audit/**",
+        "existing scripts/governance/**"
+      ],
+      "harvestedMaterial": [
+        "Existing audits already cover parts of registry/path validation, stale claims, writer collisions, receipts and convergence."
+      ],
+      "reviewNotes": "Do not create a new steward until existing checks and their side effects are mapped."
+    },
+    {
+      "itemId": "VT-CWI-SOV-009",
+      "title": "Conform finalization package to canonical handoff schema",
+      "summary": "Bring this handoff package into line with the existing conversation-work-log schema and complete template sections.",
+      "details": "The canonical schema is docs/governance/conversation-work-log.schema.json; template requires schemaVersion viewtube.conversation-work-log.v1, executiveSummary, documents, instructions, branchPrReconciliation and integrationGaps. The initial package omitted several fields and used an invalid numeric schemaVersion.",
+      "kind": "DOCUMENTATION",
+      "conversationState": "PARTIAL",
+      "domains": [
+        "documentation",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "docs/governance/conversation-work-log.schema.json",
+        ".claude/skills/viewtube-conversation-handoff/templates/worklog-template.json",
+        ".claude/skills/viewtube-conversation-handoff/templates/handoff-template.md",
+        "scripts/audit/conversation-handoff-contract.test.mjs"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [],
+      "blockers": [
+        "Need final JSON/schema validation after package update."
+      ],
+      "similarityKeys": [
+        "conform finalization package to canonical handoff schema",
+        "sovereign finalization"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "MEDIUM",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Contributes to the existing governed Sovereign Master System without creating a parallel authority."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
+      "reviewStatus": "REVIEWING",
+      "disposition": "ATTACH_RECEIPT_EVIDENCE",
+      "targetRefs": [
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json",
+        "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md"
+      ],
+      "harvestedMaterial": [
+        "Schema and template contract inspected; package conformance correction in progress."
+      ],
+      "reviewNotes": "Use existing schema and test; do not invent a new worklog schema."
     }
   ],
   "branchPrReconciliation": [
@@ -418,11 +666,12 @@
       "branch": "fix/studio-controls-regression-recovery-2026-10-31",
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "pullRequest": null,
-      "openedHeadSha": null,
-      "currentHeadSha": "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+      "openedHeadSha": "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
+      "currentHeadSha": "4ce84034c73842ee7445825b5565dd00ef19a7e2",
       "commitsAfterPrOpen": [
         "81b768de0b30efb1385f8b6d483ca743af4b56cb",
-        "426ea81e0778de8162312ba59d229b8eecfe8bc9"
+        "426ea81e0778de8162312ba59d229b8eecfe8bc9",
+        "4ce84034c73842ee7445825b5565dd00ef19a7e2"
       ],
       "postPrChangedPaths": [
         "tasks/conversation-intake/INDEX.md",
@@ -433,13 +682,153 @@
       ],
       "mergeCommitSha": null,
       "targetContainsChanges": "YES",
-      "classification": "CURRENT_WORK_BRANCH_NO_PR",
+      "classification": "UNMERGED_BRANCH",
       "recoveryDestination": null,
       "evidenceRefs": [
+        "4ce84034c73842ee7445825b5565dd00ef19a7e2",
+        "81b768de0b30efb1385f8b6d483ca743af4b56cb",
         "426ea81e0778de8162312ba59d229b8eecfe8bc9",
-        "81b768de0b30efb1385f8b6d483ca743af4b56cb"
+        "4ce84034c73842ee7445825b5565dd00ef19a7e2"
       ],
-      "notes": "User authorized direct commits to this default branch. Intake package/index and a subsequent master journal entry are present. No PR, deployment or production merge."
+      "notes": "The user authorized direct commits to this repository's default recovery branch. No PR was created; this branch is not production main. No deployment or production merge."
+    }
+  ],
+  "conversationName": "Sovereign Master System Finalization",
+  "application": "ViewTube",
+  "sourceApplication": "ChatGPT",
+  "sourceConversationUrl": null,
+  "repository": "ViewtubeConor/Viewtube",
+  "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+  "executiveSummary": [
+    "The user requested finalization of the existing Sovereign Master System, explicitly preferring reuse and reconciliation over a competing framework.",
+    "The user authorized direct writes to the repository default branch, which is the recovery branch; production main remains untouched.",
+    "The intake package and index row were committed at 81b768de0b30efb1385f8b6d483ca743af4b56cb, and a subsequent master journal commit is present at 426ea81e0778de8162312ba59d229b8eecfe8bc9.",
+    "VT14 and VT15 donor HTML files were recovered from the Library and parsed: 1,297 and 1,542 unique task IDs respectively, across 35 modules.",
+    "VT14 is a strict subset of the recovered VT15 donor; VT15 adds 245 IDs, and neither parsed donor has duplicate IDs.",
+    "The 35 sovereign JSON IDs vt-2940 through vt-2974 follow the recovered VT15 maximum vt-2939, producing 1,577 IDs for that exact union.",
+    "A different historical commit cites ViewTube-Task-Index5.html, without parentheses, as a 1,598-task source; its exact bytes remain unavailable.",
+    "The recovered VT15 hidden reference names themotionvisual/ViewTubeBUILD/main as the canonical project repository, while its embedded saved snapshot says savedAt:null and working state is stored in browser localStorage.",
+    "Conversation OS, Conversation Handoffs, Crown, Task Authority, Verification and existing skills are present; several agent-contract references still contain stale Herald-era authority language.",
+    "No canonical task identity or lifecycle mutation has been made; current next steps are worklog/template conformance, contract alignment and resolution of the Task Index source/writer boundary."
+  ],
+  "documents": [
+    {
+      "title": "Sovereign finalization handoff",
+      "path": "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
+      "url": null,
+      "kind": "HANDOFF",
+      "status": "UPDATED"
+    },
+    {
+      "title": "Sovereign finalization worklog",
+      "path": "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json",
+      "url": null,
+      "kind": "STRUCTURED_RECORD",
+      "status": "UPDATED"
+    },
+    {
+      "title": "Sovereign finalization review",
+      "path": "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md",
+      "url": null,
+      "kind": "REVIEW",
+      "status": "UPDATED"
+    },
+    {
+      "title": "Conversation OS",
+      "path": "docs/governance/CONVERSATION_OS.md",
+      "url": null,
+      "kind": "AUTHORITY",
+      "status": "CURRENT"
+    },
+    {
+      "title": "Conversation Handoffs",
+      "path": "docs/governance/CONVERSATION_HANDOFFS.md",
+      "url": null,
+      "kind": "SPECIFICATION",
+      "status": "CURRENT"
+    },
+    {
+      "title": "Task Authority",
+      "path": "docs/governance/TASK_AUTHORITY.md",
+      "url": null,
+      "kind": "AUTHORITY",
+      "status": "CURRENT"
+    },
+    {
+      "title": "Task Index Authority Bind",
+      "path": "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+      "url": null,
+      "kind": "SPECIFICATION",
+      "status": "CURRENT"
+    },
+    {
+      "title": "VT15 Library donor",
+      "path": "Library/ViewTube-Task-Index(5).html",
+      "url": null,
+      "kind": "DONOR",
+      "status": "PARSED"
+    },
+    {
+      "title": "VT14 Library donor",
+      "path": "Library/ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html",
+      "url": null,
+      "kind": "DONOR",
+      "status": "PARSED"
+    }
+  ],
+  "integrationGaps": [
+    {
+      "featureId": "CAP-DOCUMENT-GOVERNANCE",
+      "title": "Sovereign Master System, Task Index and agent continuity",
+      "maturity": {
+        "architecture": "PARTIAL",
+        "backend": "PARTIAL",
+        "frontend": "PARTIAL",
+        "integration": "PARTIAL",
+        "tests": "PARTIAL",
+        "runtime": "NONE",
+        "responsive": "PARTIAL",
+        "documentation": "PARTIAL",
+        "release": "NONE"
+      },
+      "gaps": [
+        {
+          "category": "IMPLEMENTED_BUT_UNCONNECTED",
+          "description": "The recovered schema-15 Task Index donor is in the user's Library and its hidden reference points to a different repository/branch; the authorized repository has no committed current HTML artifact.",
+          "userImpact": "Task identity and current task state cannot be safely mutated from this checkout.",
+          "dependency": "Recover exact 1,598 donor and latest saved export; confirm canonical repository/writer.",
+          "acceptanceEvidence": []
+        },
+        {
+          "category": "DATA_WITHOUT_PERSISTENCE",
+          "description": "The recovered donor embeds savedAt:null and uses browser localStorage plus an explicit HTML export flow; current live browser state is unavailable.",
+          "userImpact": "The Library donor does not prove the latest user task states or notes are recoverable.",
+          "dependency": "Obtain the latest saved HTML or a creator-authorized export of current browser state.",
+          "acceptanceEvidence": []
+        },
+        {
+          "category": "TESTS_WITHOUT_RUNTIME_PROOF",
+          "description": "Handoff/document-system audit tests exist, but they have not been run against this branch in a local checkout; no browser/runtime evidence is available for Task Index persistence.",
+          "userImpact": "Structural documentation and tests do not prove live continuity behavior.",
+          "dependency": "Run focused repository checks and verify the saved/exported Task Index in a browser after source resolution.",
+          "acceptanceEvidence": []
+        },
+        {
+          "category": "DOCUMENTATION_WITHOUT_IMPLEMENTATION",
+          "description": "Task Authority, Conversation OS, Crown and handoff specs exist, but Task Index VNext structured writer/storage remains explicitly deferred; stale Herald-era agent contract language conflicts with current authorities.",
+          "userImpact": "Different agents may follow inconsistent status ownership and continuity instructions.",
+          "dependency": "Align active contract index and status vocabulary with current Task Authority; preserve Herald as historical projection only.",
+          "acceptanceEvidence": []
+        }
+      ],
+      "sourceRefs": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md",
+        "docs/governance/VERIFICATION.md",
+        "Library/ViewTube-Task-Index(5).html",
+        "scripts/audit/conversation-handoff-contract.test.mjs"
+      ]
     }
   ]
 }
