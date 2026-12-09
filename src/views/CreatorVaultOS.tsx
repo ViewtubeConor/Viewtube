@@ -3143,11 +3143,12 @@ const CreatorVaultOS: React.FC = () => {
            iconName="database"
            tone="green"
            onClick={ingestAll}
-           disabled={!pending.length}
+           disabled={!pending.some((item) => !item.metadata.duplicateAssetId && !item.metadata.preflightError)}
           />
          </div>
         </div>
 
+        {importSummary ? <StudioTextBox size="standard" role="status" aria-live="polite">{importSummary}</StudioTextBox> : null}
         {pending.length ? (
          <section aria-label="Staged import bulk actions" className="flex flex-col gap-3 border-2 border-current p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -3215,7 +3216,7 @@ const CreatorVaultOS: React.FC = () => {
                poster={item.previewUrl}
                items={[
                 { label: "TYPE", value: item.kind.toUpperCase() },
-                { label: "STATUS", value: item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" },
+                { label: "STATUS", value: item.metadata.preflightError ? "FAILED" : item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" },
                ]}
               />
              ) : null}
@@ -3224,8 +3225,13 @@ const CreatorVaultOS: React.FC = () => {
               onChange={(event) => patchPending(item.id, { name: event.target.value })}
               aria-label={`Pending asset name ${item.name}`}
              />
-             <div className="inline-flex w-fit items-center gap-2 border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
-              DETECTED TYPE · {item.kind}
+             <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex w-fit items-center gap-2 border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
+               DETECTED TYPE · {item.kind}
+              </div>
+              <div className="inline-flex w-fit items-center border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
+               {item.metadata.preflightError ? "FAILED" : item.metadata.duplicateAssetId ? "DUPLICATE" : "READY"}
+              </div>
              </div>
              <div>
               <div className="mb-2 text-[10px] font-black uppercase opacity-60">Pending tags for {item.name}</div>
@@ -3252,6 +3258,12 @@ const CreatorVaultOS: React.FC = () => {
                {groupLabels.map((label, index) => <StudioSpectrumTag key={`${item.groupIds[index]}-${label}`} label={`GROUP · ${label}`} spectrumKey={label} />)}
               </div>
              ) : null}
+             {item.metadata.preflightError ? (
+              <>
+               <StudioTextBox size="standard" role="alert" aria-live="assertive">{String(item.metadata.preflightError)}</StudioTextBox>
+               <SubToolboxInnerActionButton label="Retry preflight" iconName="refresh-cw" tone="yellow" onClick={() => retryPendingPreflight(item)} disabled={!pendingSourceFilesRef.current.has(item.id)} />
+              </>
+             ) : null}
              {item.metadata.duplicateAssetId ? (
               <>
                <StudioTextBox size="standard" role="status" aria-live="polite">{`Exact duplicate of ${String(item.metadata.duplicateAssetName || "an existing Vault asset")}. Review before ingesting.`}</StudioTextBox>
@@ -3265,7 +3277,7 @@ const CreatorVaultOS: React.FC = () => {
              </div>
             </div>
             <div className="grid grid-cols-1 gap-2">
-             <SubToolboxInnerActionButton label="Ingest" iconName="plus" tone="cyan" onClick={() => ingestOne(item)} />
+             <SubToolboxInnerActionButton label="Ingest" iconName="plus" tone="cyan" onClick={() => ingestOne(item)} disabled={Boolean(item.metadata.duplicateAssetId || item.metadata.preflightError)} />
              <SubToolboxInnerActionButton label="Reject" iconName="x" tone="pink" onClick={() => rejectPending(item.id)} />
             </div>
            </div>
