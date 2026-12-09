@@ -28,6 +28,8 @@ import {
   StudioCounter,
   StudioSlider,
   StudioDoubleSplitSlider,
+  StudioDoubleSplitSideTextCounter,
+  StudioDoubleSplitSideCounter,
   StudioChoice,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
@@ -65,7 +67,7 @@ import {
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioPanelModule } from "../../studio-ui/primitives/StudioPanelModule"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
-import { StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
+import { StudioDoubleSplitBarToggle, StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
 import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
 import { StudioDropdown } from "../../studio-ui/primitives/StudioDropdown"
@@ -119,10 +121,10 @@ export {
 
 /** Representative catalog records for StudioVideoCatalogDropdown; null thumbnails render the built-in 16:9 stand-in graphic. */
 const CATALOG_DROPDOWN_VIDEOS = [
-  { id: "catalog-1", title: "Building a Better Creator Workflow", thumbnailUrl: null },
-  { id: "catalog-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: null },
-  { id: "catalog-3", title: "Studio Setup Tour", thumbnailUrl: null },
-  { id: "catalog-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: null },
+  { id: "catalog-1", title: "Building a Better Creator Workflow", thumbnailUrl: null, viewCount: "184K", format: "long", publishedAt: "12 FEB 2026" },
+  { id: "catalog-2", title: "The Complete Beginner's Guide to Growing a YouTube Channel From Zero to Ten Thousand Subscribers in Ninety Days", thumbnailUrl: null, viewCount: "1.2M", format: "long", publishedAt: "04 JAN 2026" },
+  { id: "catalog-3", title: "Studio Setup Tour", thumbnailUrl: null, viewCount: "96K", format: "short", publishedAt: "28 NOV 2025" },
+  { id: "catalog-4", title: "Editing Mistakes Everyone Makes", thumbnailUrl: null, viewCount: "412K", format: "long", publishedAt: "17 OCT 2025" },
 ] as const
 
 type Size = "44px" | "28px"
@@ -316,6 +318,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioDoubleSplitTextInput · Five Sizes": "Double Split Input",
   "StudioLeftWordCounter · Four-State Cycle + Five Sizes": "Left Word Counter",
   "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle": "Double Word Counter",
+  "Studio Double Split Side Counters · Split Action Rails + Circular Reset": "Double Split Counters",
   "Button · V1–V7 · Proportional size grid": "Buttons",
   "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons & Badges",
   "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select": "Dropdowns",
@@ -482,6 +485,8 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [sliderValue, setSliderValue] = React.useState(58)
   const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(12)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
+  const [doubleSplitSideTextValue, setDoubleSplitSideTextValue] = React.useState("42")
+  const [doubleSplitSideNumberValue, setDoubleSplitSideNumberValue] = React.useState(24)
   const [sideTextCounterIconValue, setSideTextCounterIconValue] = React.useState("36")
   const [repModalOpen, setRepModalOpen] = React.useState(false)
   const [repDrawerOpen, setRepDrawerOpen] = React.useState(false)
@@ -600,6 +605,9 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="double-split"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Studio counter double-split representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter"><span>Double Split Side Text Counter · STANDARD</span><StudioDoubleSplitSideTextCounter size="standard" actionSide="left" value={doubleSplitSideTextValue} onValueChange={setDoubleSplitSideTextValue} resetValue="42" ariaLabel="Double split side text counter standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideCounter"><span>Double Split Side Counter · STANDARD</span><StudioDoubleSplitSideCounter size="standard" actionSide="right" value={doubleSplitSideNumberValue} onValueChange={setDoubleSplitSideNumberValue} resetValue={24} ariaLabel="Double split side number counter standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitBarToggle" data-vt-counter-layout="double-split"><span>Double Split Bar Toggle · STANDARD</span><StudioDoubleSplitBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Double split bar toggle standard representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO SLIDERS · THREE LAYOUTS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="left"><span>Studio Slider · SPLIT LEFT · STANDARD</span><StudioSlider layout="left" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-left representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-right"><span>Studio Slider · SPLIT RIGHT · STANDARD</span><StudioSlider layout="right" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-right representative" /></div>
@@ -961,6 +969,77 @@ const ConfirmedStudioLeftWordCounterFamily: React.FC = () => {
   )
 }
 
+
+const STUDIO_DOUBLE_SPLIT_COUNTER_SIZES = ["supreme", "standard", "compact", "mini", "micro"] as const
+const STUDIO_DOUBLE_SPLIT_COUNTER_SIZE_LABELS: Record<typeof STUDIO_DOUBLE_SPLIT_COUNTER_SIZES[number], string> = {
+  supreme: "60px SUPREME", standard: "44px STANDARD", compact: "28px COMPACT", mini: "20px MINI", micro: "12px MICRO",
+}
+
+const ConfirmedStudioDoubleSplitSideCounterFamily: React.FC = () => {
+  const [textValues, setTextValues] = React.useState(["42", "42", "42", "42", "42"])
+  const [numberValues, setNumberValues] = React.useState([24, 24, 24, 24, 24])
+  const [barValues, setBarValues] = React.useState([40, 40, 40, 40, 40])
+  const updateTextAt = (index: number, value: string) => setTextValues(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
+  const updateNumberAt = (index: number, value: number) => setNumberValues(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
+  const updateBarAt = (index: number, value: number) => setBarValues(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
+  return (
+    <Family
+      title="Studio Double Split Side Counters · Split Action Rails + Circular Reset"
+      nonDefaultSettings={[
+        "Double split anatomy: the up/down action stack occupies one square rail and the circular reset button occupies the opposite rail.",
+        "Two representatives per size: ACTION SIDE LEFT and ACTION SIDE RIGHT, so both rail orders ship.",
+        "The circular reset button always restores the input's original setting (the mount value unless resetValue is supplied).",
+        "StudioDoubleSplitBarToggle keeps the up/down stack on one rail and the slider-style number readout on the other.",
+        "Available in Supreme, Standard, Compact, Mini, and Micro sizes.",
+      ]}
+      provenance={<Provenance primitive="StudioDoubleSplitSideTextCounter · StudioDoubleSplitSideCounter · StudioDoubleSplitBarToggle" tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx" css="src/styles/studio-control-requested-refinements-2026-12-09.css" tokens="Shared Studio tier height / stroke / radius / font · square action rails · circular reset rail · five sizes." imports={["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx", "src/styles/studio-control-requested-refinements-2026-12-09.css"]} />}
+    >
+      <h4 className="vt-confirmed-representative-heading">DOUBLE SPLIT SIDE TEXT COUNTER</h4>
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioDoubleSplitSideTextCounter">
+        <div className="vt-confirmed-counter-size-rows">
+          {STUDIO_DOUBLE_SPLIT_COUNTER_SIZES.map((size, index) => (
+            <div className="vt-confirmed-counter-size-row" key={`double-text-${size}`}>
+              <small>{STUDIO_DOUBLE_SPLIT_COUNTER_SIZE_LABELS[size]}</small>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitSideTextCounter size={size} actionSide="left" value={textValues[index]} onValueChange={value => updateTextAt(index, value)} resetValue={42} ariaLabel={`${size} double split side text counter, actions left`} />
+                <StudioDoubleSplitSideTextCounter size={size} actionSide="right" value={textValues[index]} onValueChange={value => updateTextAt(index, value)} resetValue={42} ariaLabel={`${size} double split side text counter, actions right`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <h4 className="vt-confirmed-representative-heading">DOUBLE SPLIT NUMBER COUNTER</h4>
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioDoubleSplitSideCounter">
+        <div className="vt-confirmed-counter-size-rows">
+          {STUDIO_DOUBLE_SPLIT_COUNTER_SIZES.map((size, index) => (
+            <div className="vt-confirmed-counter-size-row" key={`double-number-${size}`}>
+              <small>{STUDIO_DOUBLE_SPLIT_COUNTER_SIZE_LABELS[size]}</small>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitSideCounter size={size} actionSide="left" value={numberValues[index]} onValueChange={value => updateNumberAt(index, value)} resetValue={24} ariaLabel={`${size} double split number counter, actions left`} />
+                <StudioDoubleSplitSideCounter size={size} actionSide="right" value={numberValues[index]} onValueChange={value => updateNumberAt(index, value)} resetValue={24} ariaLabel={`${size} double split number counter, actions right`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <h4 className="vt-confirmed-representative-heading">DOUBLE SPLIT BAR TOGGLE</h4>
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioDoubleSplitBarToggle">
+        <div className="vt-confirmed-counter-size-rows">
+          {STUDIO_DOUBLE_SPLIT_COUNTER_SIZES.map((size, index) => (
+            <div className="vt-confirmed-counter-size-row" key={`double-bar-${size}`}>
+              <small>{STUDIO_DOUBLE_SPLIT_COUNTER_SIZE_LABELS[size]}</small>
+              <div className="vt-confirmed-counter-pair">
+                <StudioDoubleSplitBarToggle size={size} actionSide="left" value={barValues[index]} onValueChange={value => updateBarAt(index, value)} ariaLabel={`${size} double split bar toggle, actions left`} />
+                <StudioDoubleSplitBarToggle size={size} actionSide="right" value={barValues[index]} onValueChange={value => updateBarAt(index, value)} ariaLabel={`${size} double split bar toggle, actions right`} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </Family>
+  )
+}
+ConfirmedStudioDoubleSplitSideCounterFamily.displayName = "ConfirmedStudioDoubleSplitSideCounterFamily"
 
 const ConfirmedStudioDoubleSplitWordCounterFamily: React.FC = () => {
   const [values, setValues] = React.useState([1, 2, 3, 4, 1])
@@ -2126,6 +2205,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <ConfirmedStudioDoubleSplitTextInputFamily />
     <ConfirmedStudioSliderFamily />
     <ConfirmedStudioLeftWordCounterFamily />
+    <ConfirmedStudioDoubleSplitSideCounterFamily />
     <ConfirmedStudioDoubleSplitWordCounterFamily />
     <Family
       title="Split Accordion · Train Motion"

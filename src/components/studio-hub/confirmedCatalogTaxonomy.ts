@@ -81,6 +81,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Studio Counters · Split Left / Split Right / Double Split · Five Sizes", family: "counters" },
   { title: "StudioLeftWordCounter · Four-State Cycle + Five Sizes", family: "counters" },
   { title: "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle", family: "counters" },
+  { title: "Studio Double Split Side Counters · Split Action Rails + Circular Reset", family: "counters" },
   // 9 Steppers & Sliders
   { title: "Studio Slider · Split Left / Split Right / Double Split · Five Sizes", family: "steppers-sliders" },
   // 10 Dropdowns
@@ -124,7 +125,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioChoice",
   "StudioCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon",
   "StudioLeftWordCounter", "StudioDoubleSplitSlider", "StudioSlider",
-  "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter",
+  "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter", "StudioDoubleSplitSideTextCounter", "StudioDoubleSplitSideCounter", "StudioDoubleSplitBarToggle",
   "StudioTwoLineButton", "StudioSplitTwoLineButton", "StudioActionButton", "StudioSquareIconButton",
   "StudioSquareIconButtonGroup", "StudioCircleIconButton", "StudioPlayPauseButton", "StudioSplitLeftButton",
   "StudioDoubleSplitButton", "StudioSplitRightButton", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
@@ -195,7 +196,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "icon-buttons", title: /Square Icon Button|Circle Icon Button|Icon Button ·/ },
   { family: "badges", title: /Split-left Badge|Split-right Badge|Double-split Badge|StudioSplitLeftBadge|StudioSplitRightBadge|StudioDoubleSplitBadge|Closeable Badge|StudioCloseableBadge/, componentNames: ["CanonicalSplitBadgeFamily"] },
   { family: "tags-status", title: /SpectrumTag|TagEditor|Tag Editor|Tag Input Editor|Spectrum Tags|Ranked Metadata Tag|Brain Status|StudioBrainStatusBadge|StudioBrainStatusIndicator|StudioLedBadgeTab|Status \/ navigation|LED|StudioSpectrumIcon|StudioIconBadge|StudioMetricIcon|Spectrum \+ Metric Icons|Metric Icons|Semantic Icon/ },
-  { family: "counters", title: /Studio Counters|StudioCounter|StudioLeftWordCounter|StudioDoubleSplitWordCounter|DoubleSplitWordCounter|Double Split Word|Side Counter|Left Word Counter/, componentNames: ["ConfirmedStudioCounterFamily", "ConfirmedStudioLeftWordCounterFamily", "ConfirmedStudioDoubleSplitWordCounterFamily"] },
+  { family: "counters", title: /Studio Counters|StudioCounter|StudioLeftWordCounter|StudioDoubleSplitWordCounter|DoubleSplitWordCounter|Double Split Word|Double Split Side Counter|Double Split Bar Toggle|Side Counter|Left Word Counter/, componentNames: ["ConfirmedStudioCounterFamily", "ConfirmedStudioLeftWordCounterFamily", "ConfirmedStudioDoubleSplitSideCounterFamily", "ConfirmedStudioDoubleSplitWordCounterFamily"] },
   { family: "steppers-sliders", title: /StudioSlider|StudioDoubleSplitSlider|Double Split Slider|Slider/, componentNames: ["ConfirmedStudioSliderFamily", "ConfirmedStudioNumericStepperFamily"] },
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
