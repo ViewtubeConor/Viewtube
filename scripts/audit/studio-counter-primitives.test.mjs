@@ -35,7 +35,7 @@ test("StudioSideCounter is a new button-only split-right primitive with a divide
   const end = component.indexOf("StudioSideCounter.displayName", start)
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
-  assert.match(source, /layout="right"/)
+  assert.match(source, /<StudioCounter \\{\\.\\.\\.props\\} layout="right"/)
   assert.match(source, /data-vt-library-component="StudioCounter"/);
   assert.match(source, /<StudioCounter/);
   assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronUp/)
