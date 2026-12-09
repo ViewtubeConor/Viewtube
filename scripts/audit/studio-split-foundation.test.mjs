@@ -72,7 +72,7 @@ test("split buttons and badges share one shell perimeter owner", async () => {
   const badgeBaseStart = controls.indexOf("const StudioSplitBadgeBase");
   const badgeBaseEnd = controls.indexOf("export const StudioSplitLeftBadge", badgeBaseStart);
   assert.match(controls.slice(badgeBaseStart, badgeBaseEnd), /<StudioSplitShell layout=\{layout\}/);
-  assert.doesNotMatch(splitFamily, /\\.vt-studio-split-left-badge,\\s*\\.vt-studio-split-right-badge,\\s*\\.vt-studio-double-split-badge\\s*\\{[^}]*border:/s);
+  assert.doesNotMatch(splitFamily, /\.vt-studio-split-left-badge,\s*\.vt-studio-split-right-badge,\s*\.vt-studio-double-split-badge\s*\{[^}]*border:/s);
   assert.match(
     foundation,
     /\[data-vt-studio-control="true"\]\[data-vt-studio-split\]:not\(\.vt-studio-split-shell\):not\(\.vt-studio-split-face\):not\(\[data-vt-studio-button="true"\]\)/,
