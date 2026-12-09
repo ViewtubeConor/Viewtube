@@ -58,6 +58,38 @@ export const getAuthTransport = (): AuthTransport => {
 
 const isLegacyTransportActive = (): boolean => getAuthTransport() === "legacy_implicit"
 
+/**
+ * Task 7 follow-up — stop refusing to *read* a legacy token and start removing
+ * it. Refusing to expose `vt_auth.accessToken` outside the legacy transport only
+ * hides the credential; the string stays in localStorage where any script on the
+ * origin can read it, and a later opt-in to the escape hatch would resurrect it.
+ *
+ * This runs on load whenever the active transport is the account server, and is
+ * exported so sign-in and sign-out can call it explicitly.
+ */
+export const purgeLegacyCredentials = (): number => {
+  if (typeof window === 'undefined') return 0
+  let removed = 0
+  for (const key of [KEY_VT_AUTH, KEY_SESSION_LEGACY, 'yt_access_token', 'yt_oauth_code']) {
+    try {
+      if (localStorage.getItem(key) !== null) {
+        localStorage.removeItem(key)
+        removed += 1
+      }
+    } catch {
+      // Storage may be unavailable (private mode, quota); nothing to purge.
+    }
+  }
+  cachedAuthObj = null
+  if (removed > 0) window.dispatchEvent(new Event('vt_auth_changed'))
+  return removed
+}
+
+/** Only the account server is a permanent transport; the escape hatch keeps its own token. */
+const purgeLegacyCredentialsIfServerTransport = (): void => {
+  if (getAuthTransport() === 'server') purgeLegacyCredentials()
+}
+
 const writeCredentialState = (state: AuthCredentialState, reason?: string) => {
   try {
     localStorage.setItem(KEY_CREDENTIAL_STATE, JSON.stringify({ state, reason: reason ?? null, at: Date.now() }))
@@ -514,4 +546,7 @@ export const handleRedirectReturn = (): void => {
   }
 };
 
-if (typeof window !== 'undefined') handleRedirectReturn();
+if (typeof window !== 'undefined') {
+  purgeLegacyCredentialsIfServerTransport()
+  handleRedirectReturn();
+}

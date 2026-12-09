@@ -39,8 +39,12 @@ describe("single auth transport", () => {
 
   it("only the gated session module touches the legacy storage keys", () => {
     // localDataInspector only lists the key so it can be shown and cleared; it
-    // never reads or writes it.
-    expect(filesMatching(/['"]yt_oauth_code['"]/)).toEqual(["services/localDataInspector.ts"])
+    // never reads or writes it. authSession names it in the purge list, which is
+    // the one place allowed to delete legacy credentials.
+    expect(filesMatching(/['"]yt_oauth_code['"]/)).toEqual([
+      "services/auth/authSession.ts",
+      "services/localDataInspector.ts",
+    ])
     expect(filesMatching(/['"]vt_session['"]/)).toEqual([
       "services/auth/authSession.ts",
       "services/localDataInspector.ts",
