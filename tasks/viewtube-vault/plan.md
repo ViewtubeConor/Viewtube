@@ -35,13 +35,63 @@ A creator can import files, have their types detected automatically, assign tags
 
 ### Phase 0 — Exact-head reconciliation and baseline
 
-- [ ] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests.
-- [ ] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size.
-- [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. Preserve historical IDs and completed evidence; do not bulk-close or recreate tasks.
-- [ ] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices.
-- [ ] Capture baseline focused tests, typecheck, changed-file lint, build and desktop/mobile behavior. Record existing failures separately.
+- [x] Confirm the target branch/head and locate the active Vault implementation, route, adapters, import staging, collection model, workspace-state owner, search/filter implementation, action map and tests. (2026-12-09 static source audit; target head `1845cbeaa1d8e6562c932edccfa4dce93bf523ee`.)
+- [x] Reconcile the supplied November 29 findings with the exact target: first-100 result cap, filter order, tag normalization, hidden imported tag, type override, group-at-import support, batch writes and current page size. (Findings below.)
+- [ ] Reconcile all unfinished items in `tasks/viewtube-vault/todo.md` against current source and canonical Task Index state. The canonical Task Index location/state was not discoverable from the current repository search; preserve historical IDs and completed evidence and do not bulk-close or recreate tasks.
+- [x] Identify existing active PRs/branches and any concurrent edits to the large Vault view before choosing implementation slices. (2026-12-09: no open Vault-specific PR identified; the 10-31 target and separate `vault/phases-0-1-2-workbench` / `vault/phase-8-operation-store-current` branches are divergent donor lines, not merge-ready replacements.)
+- [ ] Capture a complete baseline focused test, typecheck, changed-file lint, build and desktop/mobile runtime matrix. Partial GitHub Actions evidence is recorded below; local checkout and browser certification remain unavailable in this pass.
 
 **Exit gate:** a source-backed current-state matrix distinguishes VERIFIED, PARTIAL, MISSING, BLOCKED and UNKNOWN. Every proposed change has an exact owner and no-loss migration path.
+
+
+### Phase 0 audit snapshot — 2026-12-09
+
+**Exact refs inspected**
+
+- Implementation target: `fix/studio-controls-regression-recovery-2026-10-31` at `1845cbeaa1d8e6562c932edccfa4dce93bf523ee`.
+- Current default branch: `main` at `524fbcefd37f34b12d34a57d2725b2280c6692ab`.
+- The target branch compares as 68 commits behind `main` and divergent. Its Vault view contains materially more Vault-specific work than the current main view (4,255 lines versus 3,486 at the inspected refs). Do not fast-forward, rebase, merge or replace either line without a path-level preservation audit. Continue this Vault work on an isolated branch based on the designated 10-31 target; treat eventual integration with main as a separate merge gate.
+- Related donor branches found: `vault/phases-0-1-2-workbench` at `a6f5d7f98f70cf6572ce54281e979d8133a4adcd` and `vault/phase-8-operation-store-current` at `460f1f6532c9ba877f32a41a96117d94f7703b5d`. Their existing work is evidence/donor material only until exact file-level comparison proves a needed, non-duplicative change.
+- The two open repository PRs found during this audit concern Partnerships and Studio Controls/Beta domains; neither is a Vault implementation PR.
+
+**Source-backed status matrix on the 10-31 target**
+
+| Concern | Status | Exact evidence / implication |
+|---|---|---|
+| Route and page | VERIFIED | `src/app/AppRoutes.tsx` mounts `/vault` to `src/views/CreatorVaultOS.tsx`. The page is an existing integrated workspace, not a blank slate. |
+| Asset identity and storage | VERIFIED | `src/services/vaultAdapter.ts` owns asset records; browser `localStorage` is the current persistence boundary. Do not describe it as server-durable storage. |
+| Import type detection | MISSING (target behavior) | `src/services/vaultImport.ts` classifies from MIME only. No extension map or byte sniffing exists. |
+| Import type override | PRESENT, SHOULD REMOVE | `PendingVaultImport.kind` remains patchable; the view renders a per-row Type dropdown with nine options. |
+| Import mode split | PRESENT, SHOULD REMOVE | The Import Station exposes DIRECT/STAGED; `importTagsMode` also remains in the view and persisted workspace model. |
+| Hidden default tag | PRESENT | The import default is `[\"imported\"]`; the visible import chips are generated from `CORE_TAGS`, which omits `imported`. |
+| Import groups | MISSING | `PendingVaultImport` has no `groupIds`; import UI has no group assignment in staging. |
+| Pending bulk actions | MISSING | Per-row tag editing exists; there is no shared Apply to all / Apply to N selected tag-and-group bar. |
+| Manual groups | VERIFIED, PARTIAL | Existing manual Collections and Brand Kit role are canonical starting points. Current service exposes single-collection membership writes only. |
+| Group cleanup on asset deletion | MISSING | `deleteVaultAsset` removes the asset record but does not clean manual-collection membership. |
+| Search result cap | PRESENT, DEFECT | `searchVaultAssets` clamps results to 100 before the caller can apply group membership. |
+| Group allow-list / Ungrouped filtering | MISSING | Search input has no group allow-list or ungrouped constraint. |
+| Tag search matching | PARTIAL | Search accepts `tags[]` and `tagMode`, but workspace state and view still store one `selectedTag`. |
+| Tag identity and option counts | NOT CONSOLIDATED | No shared normalization/option builder exists; case-insensitive identity is not enforced consistently across the view. |
+| Filter persistence | PARTIAL | Workspace state persists one selected tag, but group selections and multi-tag match mode do not exist. `activeCollectionId` is view-local state. |
+| Batch asset writes | MISSING | Import ingestion uses the per-asset adapter path; no batch import write API exists. |
+| Test quality | PARTIAL | Service tests cover current simple behavior. `CreatorVaultOS.pendingTags.test.ts` and `CreatorVaultOS.zoneTag.test.ts` assert source strings rather than user-visible outcomes. Replace these only when the corresponding behavior is moved or changed. |
+
+**CI baseline at the inspected target head**
+
+GitHub Actions run `48295477559` was triggered by the push at the audited head:
+
+- `production-build`: PASS.
+- `local-smoke`: PASS.
+- `test:vault-operation-store`: PASS (5 tests).
+- Existing focused Vault tests observed in the full-suite log, including `vaultImport`, `vaultWorkspaceState`, `vaultManualCollections`, `CreatorVaultOS.pendingTags` and `CreatorVaultOS.zoneTag`: PASS at this head.
+- `full-suite`: FAIL from unrelated current failures, including Brain UI assertions, evidence presentation assertions, a missing `@testing-library/react` package in a settings test, and other non-Vault contracts. The log did not show failures in the focused Vault tests listed above.
+- `static-quality`: FAIL in repository-wide TypeScript checks, with reported failures in Studio component catalogs, Brain services/tests, settings tests and other non-Vault areas.
+- `source-governance` and `focused-contracts`: FAIL in Studio catalog/dropdown contracts, not in the Vault import/group/tag tests.
+- No local command execution, changed-file lint, desktop/mobile browser walkthrough or screenshot certification was performed in this pass.
+
+**Phase 0 disposition**
+
+The static source reconciliation and branch inventory are complete. Phase 0 is **not closed**: canonical Task Index reconciliation and a complete executable/runtime baseline remain outstanding. Phase 1 must be performed as narrow service slices with behavior tests written first. No claim of test success may be based on GitHub source readback alone.
 
 ### Phase 1 — Data and service foundations
 
