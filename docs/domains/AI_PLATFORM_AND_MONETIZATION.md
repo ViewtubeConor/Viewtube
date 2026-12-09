@@ -261,8 +261,14 @@ The following is the initial consolidation set found on the current repository d
 - `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md` — supporting inventory and implementation prompts for account credits, ledger and billing.
 - `tasks/VIEWTUBEX_Top_25_Priorities.md` — historical source audit of metering and billing security/persistence risks; revalidate findings against current exact target before treating as open.
 - `archive/removed/plans/VIEWTUBE_BETA_LAUNCH_DONOR_2026-12-03.md` — preserved donor containing credit-ledger, Stripe webhook, reconciliation, support and certification requirements.
-- `docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md` — billing plan metadata and related branch/commit preservation evidence.
+- `docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md` — billing plan metadata, credit reservation/settlement commits and related branch/commit preservation evidence.
+- `docs/domains/BETA_BRANCH_COLLECTION.md` — bounded Account/Billing ↔ Brain credit-ledger handoff and feature-preservation ownership rules.
+- `tasks/p1-canonical-system-integration/workstreams/gemini-governance/audit-checklist.md` — caller, auth, metering, provenance and BYOK audit checklist.
+- `tasks/plan.md` — historical plan/credits migration tasks; reconcile status before reuse.
+- `tasks/SETTINGS-FRONTEND-BLUEPRINT.md` and `tasks/SPEC-settings-frontend-redesign.md` — account/settings presentation requirements, including plan, remaining credits, usage meter and billing management; verify current adoption.
 - `docs/plans/CONSOL-BETA-LAUNCH.json` — donor consolidation dispositions; reference, do not create a second task register.
+
+No separate active Stripe-only domain authority was identified in this initial search. Stripe work is currently distributed across the Beta Launch Plan, Beta readiness reference, preserved donor plan, account/billing implementation and branch-preservation evidence; reconcile these before promoting any narrower plan.
 
 ### Relevant implementation surfaces
 
