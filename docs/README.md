@@ -30,6 +30,7 @@ This directory contains ViewTube architecture, implementation plans, migration r
 | Crown mission coordination | [Crown](./governance/CROWN.md) |
 | Canonical task mutation | [Task Authority](./governance/TASK_AUTHORITY.md) |
 | Brain / creator AI | [Brain](./domains/BRAIN.md) |
+| Partnerships, funding, pitches and strategic resources | [Partnerships & Strategic Resources](./domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md) · [Source Inventory](./domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md) · [Implementation Plan](./domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md) |
 | Prompt architecture | [Prompts](./specifications/PROMPTS.md) + [Prompt Registry](./specifications/prompt-registry.json) |
 
 ### Existing scoped authorities
