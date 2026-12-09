@@ -1,0 +1,429 @@
+{
+  "schemaVersion": 1,
+  "conversationId": "VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION",
+  "created": "2026-12-08",
+  "lastEdited": "2026-12-08",
+  "sourceHost": "ChatGPT",
+  "reviewStatus": "PARTIALLY_RECONCILED",
+  "instructions": [
+    {
+      "instructionId": "REQ-001",
+      "text": "Proceed with the Sovereign Master System finalization mission.",
+      "status": "STARTED",
+      "relatedWorkItemIds": [
+        "VT-CWI-SOV-001",
+        "VT-CWI-SOV-002"
+      ],
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "deliveryState": "INSPECTED_NO_CANONICAL_MUTATION",
+      "evidenceRefs": [
+        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+      ]
+    },
+    {
+      "instructionId": "REQ-002",
+      "text": "Write directly to the repository default branch as previously authorized; do not switch to production main.",
+      "status": "IN_PROGRESS",
+      "relatedWorkItemIds": [
+        "VT-CWI-SOV-001"
+      ],
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "deliveryState": "HANDOFF_COMMIT_PENDING",
+      "evidenceRefs": [
+        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "itemId": "VT-CWI-SOV-001",
+      "title": "Orient on current branch and governing authorities",
+      "summary": "Re-read repository instructions, Task Authority, Task Index bind/guide, documentation governance, Conversation OS, Crown and verification.",
+      "details": "Branch HEAD and recursive tree were inspected. Main is production and remains untouched. The user authorized direct work on the repository default branch, which is the recovery branch.",
+      "kind": "AUDIT",
+      "conversationState": "VERIFIED_IN_CONVERSATION",
+      "domains": [
+        "governance",
+        "tasks"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "AGENTS.md",
+        "CLAUDE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [
+        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
+        "GitHub recursive tree at branch HEAD"
+      ],
+      "dependencies": [],
+      "blockers": [],
+      "similarityKeys": [
+        "sovereign finalization",
+        "task index authority",
+        "branch orientation"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "CRITICAL",
+        "urgency": "HIGH",
+        "reusePotential": "HIGH",
+        "confidence": "HIGH",
+        "estimatedEffort": "SMALL",
+        "implementationRisk": "LOW",
+        "rationale": "Establishes safe execution boundary and current authority before mutations."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Existing Sovereign Master System mission and Conversation Handoffs",
+      "reviewStatus": "RECONCILED",
+      "disposition": "ATTACH_RECEIPT_EVIDENCE",
+      "targetRefs": [
+        "VT-WORK-SOVEREIGN-FINALIZATION-2026-12",
+        "docs/governance/TASK_AUTHORITY.md"
+      ],
+      "harvestedMaterial": [
+        "confirmed branch head",
+        "current governance owners",
+        "production branch boundary"
+      ],
+      "reviewNotes": "Inspection completed; no task-state mutation."
+    },
+    {
+      "itemId": "VT-CWI-SOV-002",
+      "title": "Reconcile Task Index source corpus and canonical writer",
+      "summary": "Determine exact Task Index source records, row counts, ID lineage, status semantics and canonical storage/writer.",
+      "details": "Found concrete 1,567 vs 1,577 discrepancy; 35 sovereign JSON rows; Task Index HTML absent from inspected branch tree. Current canonical path/writer remains unresolved, so Task Authority prohibits mutations.",
+      "kind": "MIGRATION",
+      "conversationState": "PARTIAL",
+      "domains": [
+        "tasks",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [
+        "Task Index"
+      ],
+      "sourceRefs": [
+        "docs/recovery/task-index/PROVENANCE.md",
+        "docs/recovery/task-index/sovereign-module-tasks.json",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [
+        "recursive tree at 11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
+        "35 parsed sovereign JSON records",
+        "72-entry docs/registry.json"
+      ],
+      "dependencies": [],
+      "blockers": [
+        "VT14/VT15 donor bytes not recovered",
+        "merged HTML not present in branch tree",
+        "canonical writer/path unresolved",
+        "1,567 vs 1,577 mismatch unresolved"
+      ],
+      "similarityKeys": [
+        "task index",
+        "VT14",
+        "VT15",
+        "sovereign module",
+        "task authority"
+      ],
+      "value": {
+        "creatorImpact": "CRITICAL",
+        "systemLeverage": "CRITICAL",
+        "urgency": "HIGH",
+        "reusePotential": "HIGH",
+        "confidence": "HIGH",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "HIGH",
+        "rationale": "This is the prerequisite to safe task identity and lifecycle operations."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Task Authority + Task Index Operating Guide + Task Index recovery provenance",
+      "reviewStatus": "PARTIALLY_RECONCILED",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/recovery/task-index/PROVENANCE.md"
+      ],
+      "harvestedMaterial": [
+        "corpus discrepancy",
+        "missing committed artifact",
+        "module JSON count and range"
+      ],
+      "reviewNotes": "No Task Authority or task record changes until storage/writer resolution."
+    },
+    {
+      "itemId": "VT-CWI-SOV-003",
+      "title": "Agent identity, logging and continuity reconciliation",
+      "summary": "Align agent contracts, session context, conversation handoffs, logging and Crown coordination.",
+      "details": "Existing Conversation OS, Conversation Handoffs, Crown and agent contracts are present and registered. Need inspect templates, schemas, journals, identity/privacy requirements and current implementations.",
+      "kind": "INTEGRATION",
+      "conversationState": "PLANNED",
+      "domains": [
+        "agents",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md",
+        "docs/governance/CROWN.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [
+        "VT-CWI-SOV-001"
+      ],
+      "blockers": [
+        "Full contract/template/runtime reconciliation pending"
+      ],
+      "similarityKeys": [
+        "agent identity",
+        "session context",
+        "conversation handoff",
+        "Crown"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "CRITICAL",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Continuity and identity are prerequisites for reliable multi-agent stewardship."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Existing Conversation OS and Conversation Handoffs",
+      "reviewStatus": "PENDING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md"
+      ],
+      "harvestedMaterial": [],
+      "reviewNotes": "No parallel handoff system to be created."
+    },
+    {
+      "itemId": "VT-CWI-SOV-004",
+      "title": "Knowledge and registry consolidation",
+      "summary": "Reconcile master operating docs, resource index, registry, prompts, skills and archive lineage.",
+      "details": "Registry has 72 entries; target search found no Task Index/sovereign master entry. Full registry/schema/path/lineage audit remains pending.",
+      "kind": "AUDIT",
+      "conversationState": "PLANNED",
+      "domains": [
+        "documentation",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "docs/registry.json",
+        "docs/governance/DOCUMENTATION.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [
+        "72 parsed registry entries"
+      ],
+      "dependencies": [
+        "VT-CWI-SOV-001",
+        "VT-CWI-SOV-002"
+      ],
+      "blockers": [
+        "Full registry and resource index reconciliation pending"
+      ],
+      "similarityKeys": [
+        "documentation registry",
+        "sovereign master",
+        "resource index",
+        "prompt authority"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Prevents competing master documents and unregistered durable knowledge."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Documentation Governance + docs/registry.json + existing resource index",
+      "reviewStatus": "PENDING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/registry.json",
+        "docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md"
+      ],
+      "harvestedMaterial": [],
+      "reviewNotes": "No new registry or resource index."
+    },
+    {
+      "itemId": "VT-CWI-SOV-005",
+      "title": "Supervised stewardship automation",
+      "summary": "Inventory existing governance scripts and scheduled workflows; design report-only audits with safe escalation.",
+      "details": "No automation implementation has been inspected yet. Scope must be detection/report/propose only until creator authorization and Task Authority boundaries are explicit.",
+      "kind": "WORKFLOW",
+      "conversationState": "PLANNED",
+      "domains": [
+        "automation",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-VERIFICATION"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "docs/governance/VERIFICATION.md",
+        "docs/governance/CONVERGENCE.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [
+        "VT-CWI-SOV-002",
+        "VT-CWI-SOV-003",
+        "VT-CWI-SOV-004"
+      ],
+      "blockers": [
+        "Existing automation/script inventory pending"
+      ],
+      "similarityKeys": [
+        "steward automation",
+        "governance audits",
+        "safe automation"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "CRITICAL",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "MEDIUM",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "HIGH",
+        "rationale": "Automated detection can reduce drift while report-only boundaries avoid unsafe mutation."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Existing governance scripts, workflows and verification system",
+      "reviewStatus": "PENDING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/VERIFICATION.md",
+        "governance/convergence/workflows.json"
+      ],
+      "harvestedMaterial": [],
+      "reviewNotes": "No new automation framework before inventory."
+    },
+    {
+      "itemId": "VT-CWI-SOV-006",
+      "title": "Multi-agent conflict and continuity certification",
+      "summary": "Verify ownership scopes, leases, conflict routing and resumption through three simulations.",
+      "details": "Required simulations: new agent onboarding; interrupted development resumption; overlapping/conflicting parallel work. Security/privacy and no-loss recovery also require evidence.",
+      "kind": "CERTIFICATION",
+      "conversationState": "PLANNED",
+      "domains": [
+        "agents",
+        "governance"
+      ],
+      "capabilityIds": [
+        "CAP-DOCUMENT-GOVERNANCE",
+        "CAP-VERIFICATION"
+      ],
+      "surfaces": [],
+      "sourceRefs": [
+        "docs/governance/CROWN.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md"
+      ],
+      "changedPaths": [],
+      "branchPrRefs": [
+        "fix/studio-controls-regression-recovery-2026-10-31"
+      ],
+      "evidenceRefs": [],
+      "dependencies": [
+        "VT-CWI-SOV-003",
+        "VT-CWI-SOV-004",
+        "VT-CWI-SOV-005"
+      ],
+      "blockers": [
+        "Scenarios and test harness not yet run"
+      ],
+      "similarityKeys": [
+        "agent simulation",
+        "conflict management",
+        "handoff certification"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "HIGH",
+        "estimatedEffort": "MEDIUM",
+        "implementationRisk": "MEDIUM",
+        "rationale": "Proves the operating system can survive real handoffs and competing writers."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Crown + Conversation Handoffs + Verification receipts",
+      "reviewStatus": "PENDING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/governance/CROWN.md",
+        "docs/governance/CONVERSATION_HANDOFFS.md",
+        "docs/governance/VERIFICATION.md"
+      ],
+      "harvestedMaterial": [],
+      "reviewNotes": "Certification not yet performed."
+    }
+  ],
+  "branchPrReconciliation": [
+    {
+      "branch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
+      "pullRequest": null,
+      "openedHeadSha": null,
+      "currentHeadSha": "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1",
+      "commitsAfterPrOpen": [],
+      "postPrChangedPaths": [],
+      "mergeCommitSha": null,
+      "targetContainsChanges": "UNKNOWN",
+      "classification": "CURRENT_WORK_BRANCH_NO_PR",
+      "recoveryDestination": null,
+      "evidenceRefs": [
+        "11cc6fd6eb460ec1c09c7061ea5f9fddeecf14a1"
+      ],
+      "notes": "Current default branch used by explicit user authorization. No PR or new commit had been created at the time of initial inspection."
+    }
+  ]
+}

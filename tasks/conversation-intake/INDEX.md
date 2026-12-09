@@ -24,4 +24,6 @@ When packages are created, list:
 
 | VT-CONV-2026-10-30-BRAIN-COMPOSER-RELEASE-GATES | Brain composer crash repair and release-gate stabilization | [handoff](./VT-CONV-2026-10-30-BRAIN-COMPOSER-RELEASE-GATES/handoff.md) | [worklog](./VT-CONV-2026-10-30-BRAIN-COMPOSER-RELEASE-GATES/worklog.json) | [review](./VT-CONV-2026-10-30-BRAIN-COMPOSER-RELEASE-GATES/review.md) | PARTIALLY_RECONCILED | PR #1004; Studio Controls verification; Brain runtime acceptance |
 
+| VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION | Finalize existing Sovereign Master System; reconcile Task Index, agent continuity, documentation and supervised stewardship | [handoff](./VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md) | [worklog](./VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json) | [review](./VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md) | PARTIALLY_RECONCILED | Task Authority; Task Index Operating Guide/bind; Conversation OS; Conversation Handoffs; Crown; Documentation Governance; Verification |
+
 Do not infer Task Index lifecycle from this index.
