@@ -948,12 +948,12 @@ describe("confirmed individual module variant completeness", () => {
 
 
 describe("confirmed library cleanup and counter module visibility", () => {
-  it("keeps side counter in its own Controls module and expands counter galleries by default", () => {
+  it("keeps all counter layouts in one Controls module and expands the unified gallery by default", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
     const counter = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioSliderFamily"));
     expect(counter).not.toContain("<ConfirmedStudioSideCounterFamily />");
     expect(source).toContain("<ConfirmedStudioCounterFamily />");
-    expect(source).toContain("<ConfirmedStudioSideCounterFamily />");
+    expect(source).not.toContain("<ConfirmedStudioSideCounterFamily />");
     expect(source).toContain('defaultOpen={family === "Controls"}');
     expect(source).toContain('title="Switches / Toggles / Radio / Checkbox" className="vt-confirmed-family-group vt-confirmed-switch-toggle-family" defaultOpen');
     for (const title of [
@@ -1121,15 +1121,11 @@ describe("confirmed primitive catalog coverage corrections", () => {
     expect(source).not.toContain("1.5px / 1.5px borders");
   });
 
-  it("represents LeftCounter independently at all five canonical sizes", () => {
+  it("represents all counter layouts inside the unified Studio Counters family", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const start = source.indexOf('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"');
-    const end = source.indexOf("</Family>", start);
-    const family = source.slice(start, end);
-    expect(start).toBeGreaterThanOrEqual(0);
-    for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
-      expect(family).toContain(`size="${size}"`);
-    }
+    const family = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioSliderFamily"));
+    for (const layout of ["left", "right", "double"]) expect(family).toContain(`layout="${layout}"`);
+    expect(source).not.toContain('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"');
   });
 });
 
