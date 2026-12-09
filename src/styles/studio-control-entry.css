@@ -33,6 +33,7 @@
 /* Single sources for split icon sections and the text caret. Imported after
    every other studio sheet; no other sheet sizes split icons or carets. */
 @import "./studio-split-icon-section.css";
+@import "./studio-split-button-geometry.css";
 @import "./studio-text-caret.css";
 
 /* STUDIO-30: Data Visual module chrome composition (canvas geometry stays in
