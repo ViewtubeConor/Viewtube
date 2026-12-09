@@ -18,6 +18,7 @@
 | Account | Account.md |
 | AI / Brain | AI.md |
 | AI Platform & Monetization | domains/AI_PLATFORM_AND_MONETIZATION.md |
+| Features | domains/FEATURES.md |
 | Analytics | Analytics.md |
 | Context | Context.md |
 | Editor | Editor.md |
