@@ -60,10 +60,10 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Circle Icon Button · 44px + 28px", family: "icon-buttons" },
   // 5 Badges
   { title: "Split-left Badge · Standard + Compact + Micro", family: "badges", combined: true },
-  { title: "StudioCloseableBadge · Fixed 20px Exception", family: "badges" },
+  { title: "StudioCloseableBadge · Size System · 44 / 28 / 20 / 16 / 12", family: "badges" },
   // 6 Tags & Status
   { title: "Studio Spectrum + Metric Icons · Semantic Icon System", family: "tags-status" },
-  { title: "StudioSpectrumTag · Vault Metadata Exception", family: "tags-status" },
+  { title: "StudioSpectrumTag · 16px Default + 20px Bracket", family: "tags-status" },
   { title: "StudioTagEditor · Tokenized Actions", family: "tags-status" },
   { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
   { title: "Status / navigation · LED badge and tab system", family: "tags-status" },

@@ -338,8 +338,8 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Split-left Button · Standard + Compact": "Split Button",
   "Play/Pause Split-left Button · 44px + 28px": "Play / Pause",
   "Circle Icon Button · 44px + 28px": "Circle Icon Button",
-  "StudioSpectrumTag · Vault Metadata Exception": "Spectrum Tag",
-  "StudioCloseableBadge · Fixed 20px Exception": "Closeable Badge",
+  "StudioSpectrumTag · 16px Default + 20px Bracket": "Spectrum Tag",
+  "StudioCloseableBadge · Size System · 44 / 28 / 20 / 16 / 12": "Closeable Badge",
   "StudioTagEditor · Tokenized Actions": "Tag Editor",
   "Upload Frame · Standard + Compact": "Upload Frame",
   "Publishing Card · 5:7 Compound Composition": "Publishing Card",
@@ -518,9 +518,9 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <h4 className="vt-confirmed-representative-heading">TEXT FIELDS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioInput"><span>StudioInput · STANDARD ALIAS</span><StudioInput sizeVariant="standard" aria-label="StudioInput compatibility specimen" placeholder="STUDIO INPUT" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioNumberInput"><span>Number Input · STANDARD</span><StudioNumberInput aria-label="Number input specimen" defaultValue={42} sizeVariant="standard" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextInput"><span>Text Input · STANDARD</span><StudioTextInput sizeVariant="standard" aria-label="Text input standard specimen" placeholder="TYPE HERE" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextArea"><span>Text Area · STANDARD</span><StudioTextArea sizeVariant="standard" rows={3} aria-label="Text area standard specimen" placeholder="TYPE HERE" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="Studioarea"><span>Studioarea · STANDARD ALIAS</span><Studioarea sizeVariant="standard" rows={2} aria-label="Studioarea compatibility specimen" placeholder="STUDIOAREA" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextInput"><span>Text Input · EDGE-FLUSH + BLOCK CARET</span><StudioTextInput sizeVariant="standard" aria-label="Text input standard specimen" placeholder="TYPE HERE" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextArea"><span>Text Area · EDGE-FLUSH + BLOCK CARET</span><StudioTextArea sizeVariant="standard" rows={3} aria-label="Text area standard specimen" placeholder="TYPE HERE" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="Studioarea"><span>Studioarea · EDGE-FLUSH + BLOCK CARET</span><Studioarea sizeVariant="standard" rows={2} aria-label="Studioarea compatibility specimen" placeholder="STUDIOAREA" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextBox"><span>Text Box · STANDARD</span><StudioTextBox size="standard" aria-label="Text box standard specimen">Read-only text rendered by the production StudioTextBox primitive.</StudioTextBox></div>
         <h4 className="vt-confirmed-representative-heading">SPLIT & ICON-RAIL TEXT FIELDS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitTextInput"><span>Split Text Input · STANDARD</span><StudioSplitTextInput split="double" sizeVariant="standard" ariaLabel="Split text input standard representative" leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />} placeholder="TYPE HERE" /></div>
@@ -549,9 +549,10 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadge"><span>Split Left Badge · STANDARD</span><StudioSplitLeftBadge icon={<Check aria-hidden="true" />} sizeVariant="standard">READY</StudioSplitLeftBadge></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitRightBadge"><span>Split Right Badge · STANDARD</span><StudioSplitRightBadge icon={<Settings2 aria-hidden="true" />} sizeVariant="standard">READY</StudioSplitRightBadge></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitBadge"><span>Double Split Badge · STANDARD</span><StudioDoubleSplitBadge leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />} sizeVariant="standard">READY</StudioDoubleSplitBadge></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCloseableBadge"><span>Closeable Badge · STANDARD REPRESENTATIVE</span><StudioCloseableBadge label="CREATOR" entering={false} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCloseableBadge"><span>Closeable Badge · COMPACT 20PX</span><StudioCloseableBadge label="CREATOR" entering={false} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCloseableBadge" data-vt-badge-ladder="true"><span>Closeable Badge · 44 / 28 / 20 / 16 / 12</span><span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>{(["supreme", "standard", "compact", "mini", "micro"] as const).map(size => <StudioCloseableBadge key={size} label={size} sizeVariant={size} entering={false} />)}</span></div>
         <h4 className="vt-confirmed-representative-heading">TAGS & STATUS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumTag"><span>Spectrum Tag · STANDARD REPRESENTATIVE</span><StudioSpectrumTag label="CREATOR" spectrumKey="CREATOR" selected={false} ariaLabel="Spectrum tag standard specimen" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumTag"><span>Spectrum Tag · 16PX + 20PX</span><span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}><StudioSpectrumTag label="CREATOR" spectrumKey="CREATOR" selected={false} ariaLabel="Spectrum tag 16px specimen" /><StudioSpectrumTag label="CREATOR" spectrumKey="CREATOR" size="20px" selected={false} ariaLabel="Spectrum tag 20px specimen" /></span></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagEditor"><span>Tag Editor · STANDARD REPRESENTATIVE</span><StudioTagEditor defaultValue={["CREATOR", "VIDEO"]} ariaLabel="Tag editor standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumIcon"><span>Spectrum Icon · STANDARD</span><StudioSpectrumIcon icon={<Info aria-hidden="true" />} spectrum="purple" size="standard" label="purple spectrum icon" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioMetricIcon"><span>Metric Icon · STANDARD</span><StudioMetricIcon metric={(Object.keys(STUDIO_METRIC_ICON_SET) as (keyof typeof STUDIO_METRIC_ICON_SET)[])[0]} size="standard" /></div>
@@ -697,6 +698,7 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
         "Split Left places the vertically divided up/down action rail on the left; Split Right mirrors it on the right; Double Split uses left/right horizontal action cells at both ends.",
         "All layouts share the Studio split-shell geometry, five canonical size tiers, hold-repeat behavior, and 0–100 specimen range.",
         "Split Left, Split Right, and Double Split are layout variants of the single StudioCounter primitive; no separate counter design families are catalogued.",
+        "The stepper chevron action is imported from the double-split word counter: one shared chevron button at 82% of the control height with a 3.75 stroke, transparent faces, and no rail border.",
       ]}
       provenance={<Provenance primitive="StudioCounter (layout: left | right | double)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded numeric stepping." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
@@ -825,6 +827,7 @@ const ConfirmedStudioSplitTextInputFamily: React.FC = () => {
         "Generic split input API; each of the left, right, and double rail layouts is shown at all five canonical size tiers.",
         "The production StudioSplitShell owns the black outer perimeter and square 1×1 rails; StudioTextInput owns one persistent primary inset stroke.",
         "All examples remain editable and left-aligned; the catalog does not recreate shell, rail, or field styling.",
+        "Text and caret are edge-flush: the field carries no right inset, so the glyph run reaches the trailing rail instead of stopping short of it.",
       ]}
       provenance={<Provenance primitive="StudioSplitTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · left / right / double layouts · shared SideTextCounter rail geometry." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
     >
@@ -856,6 +859,7 @@ const ConfirmedStudioSplitLeftTextInputFamily: React.FC = () => {
       nonDefaultSettings={[
         "Single square leading icon rail with an editable, left-aligned field face.",
         "The leading rail and field use the same black perimeter, square rail geometry, and single primary inset as the SideTextCounter family.",
+        "Field text is edge-flush on the right and keeps the wide block caret; the field surface never paints past the shell.",
       ]}
       provenance={<Provenance primitive="StudioSplitLeftTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · one leading 1×1 rail." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
     >
@@ -879,6 +883,8 @@ const ConfirmedStudioSplitRightTextInputFamily: React.FC = () => {
       nonDefaultSettings={[
         "Single square trailing icon rail with an editable, left-aligned field face.",
         "The trailing rail and field use the same black perimeter, square rail geometry, and single primary inset as the SideTextCounter family.",
+        "The trailing rail is a fixed 1x1 square: the icon section is sized by the rail, so the primary fill cannot extend outside the right section.",
+        "Text is edge-flush and keeps the wide block caret inside the field, with no right inset reserving space for the rail.",
       ]}
       provenance={<Provenance primitive="StudioSplitRightTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · one trailing 1×1 rail." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
     >
@@ -904,6 +910,8 @@ const ConfirmedStudioDoubleSplitTextInputFamily: React.FC = () => {
         "Two square icon rails flank one editable, left-aligned field face; each rail remains a shared 1×1 side-counter rail.",
         "The trailing icon is an action button and increments the live action count; the leading icon is decorative.",
         "The field retains exactly one primary inset inside the black outer shell.",
+        "Both rails are fixed 1x1 squares, so neither the trailing icon section nor its primary fill can extend out of the right section.",
+        "Text is edge-flush against the trailing rail and keeps the wide block caret.",
       ]}
       provenance={<Provenance primitive="StudioDoubleSplitTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · two square 1×1 rails · single primary inset." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
     >
@@ -965,6 +973,7 @@ const ConfirmedStudioDoubleSplitWordCounterFamily: React.FC = () => {
         "Both square rails step the same four-state word sequence; the left rail moves backward and the right rail moves forward.",
         "One primary-palette specimen per size; inverse color variants are not part of the primitive contract.",
         "Both rails use the shared token-backed chevron button styling and focus behavior; no legacy stepper component is used.",
+        "This family is the chevron source of record: the 82%-height, 3.75-stroke, transparent-face chevron button defined here is what StudioCounter and the split-left word counter now import.",
         "Available in Supreme, Standard, Compact, Mini, and Micro sizes.",
       ]}
       provenance={<Provenance primitive="StudioDoubleSplitWordCounter" tsx="src/studio-ui/primitives/StudioValueToggles.tsx" css="src/styles/studio-control-value-toggles.css" tokens="Shared Studio chevron button tokens · double-split 1:2:1 geometry · four-state word cycle · five sizes." imports={["src/studio-ui/primitives/StudioValueToggles.tsx", "src/studio-ui/tokens.ts"]} />}
@@ -1281,7 +1290,7 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
         </div>)}
       </Family>
       
-      <Family title="StudioRadio · All Five Sizes" nonDefaultSettings={["The single canonical radio shown at all five size tiers; checkbox and X checkbox are square by default.", "All five size tiers are shown using the canonical radio choice face."]} provenance={<Provenance primitive="StudioRadio" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-distill-overrides.css" tokens="Supreme / Standard / Compact / Mini / Micro · secondary focus outline at 65% of the active border." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+      <Family title="StudioRadio · All Five Sizes" nonDefaultSettings={["The single canonical radio shown at all five size tiers; checkbox and X checkbox are square by default.", "All five size tiers are shown using the canonical radio choice face."]} provenance={<Provenance primitive="StudioRadio" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-distill-overrides.css" tokens="Supreme / Standard / Compact / Mini / Micro · secondary outline derived from size + stroke width (stroke × 0.65), not from focus state." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
         {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioRadio" key={size}><span>{size.toUpperCase()} · RADIO</span><StudioRadio skin="solid" checked={choiceChecks[index]} onClick={() => setChoiceChecks(current => current.map((value, itemIndex) => itemIndex === index ? !value : value))} sizeVariant={size} aria-label={size + " radio specimen"} /></div>)}
       </Family>
             <Family title="Compatibility Field Exports · Standard" nonDefaultSettings={[
@@ -1436,7 +1445,7 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
       <Family title="Studio Tag Input Editor · Closeable + Spectrum" nonDefaultSettings={[
         "Composition of StudioTextInput + StudioSquareIconButton over a wrapping tag list; Enter, comma or the add button commits, Backspace on an empty input removes the last tag, duplicates are ignored.",
         "Closeable variant: StudioCloseableBadge is sized to the selected size bracket, so input, add button and tags all share the tier height (60 / 44 / 28 / 20 / 12).",
-        "Spectrum variant: StudioSpectrumTag keeps its registered 20px or 15px height and the input + add button are sized to match it (20px = Mini tier; 15px drives the row to 15px). Clicking a tag removes it.",
+        "Spectrum variant: StudioSpectrumTag keeps its registered bracket — 16px height with 10px type, or 20px height with 16px type via tagSize — and the input + add button are sized to match it (20px = Mini tier; 16px drives the row to 16px). Clicking a tag removes it.",
         "Controlled or uncontrolled via value / defaultValue + onChange; maxTags and maxTagLength cap input.",
       ]} provenance={<Provenance primitive="StudioTagInputEditor" tsx="src/studio-ui/primitives/StudioTagInputEditor.tsx" css="src/styles/studio-extended-primitives.css" tokens="Five-size Studio tiers · StudioTextInput · StudioSquareIconButton · StudioCloseableBadge · StudioSpectrumTag" imports={["src/studio-ui/primitives/StudioTagInputEditor.tsx"]} />}>
         {(["supreme", "standard", "compact", "mini", "micro"] as const).map((tier) => (
@@ -1450,7 +1459,7 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
           <StudioTagInputEditor variant="spectrum" tagSize="20px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
         </div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
-          <span>SPECTRUM · 15PX TAGS · 15PX INPUT + BUTTON</span>
+          <span>SPECTRUM · 16PX TAGS · 16PX INPUT + BUTTON</span>
           <StudioTagInputEditor variant="spectrum" tagSize="16px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
         </div>
       </Family>
@@ -1571,8 +1580,8 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         <div className="vt-confirmed-global-grid">{Object.entries(STUDIO_COMPONENT_GLOBAL_DEFAULTS).map(([key, value]) => <div key={key}><strong>{key.replace(/([A-Z])/g, " $1")}</strong><span>{formatDefaultValue(value)}</span></div>)}</div>
         <div className="vt-confirmed-defaults-explainer">
           <strong>HOW TO READ THE CURRENT CONTRACT</strong>
-          <p><b>Geometry:</b> standard is 44px high / 3px border / 6px radius; compact is 28px / 2px / 4px; Mini is 20px / 1.5px / 3px; Micro is 12px / 1.5px / 3px; Supreme is 60px / 3px / 6px. Default type is Inter, weight 1000, uppercase, -0.02em tracking, and default line-height (1) unless a family exception is documented.</p>
-          <p><b>Field colors:</b> At rest, value, placeholder, caret, and inline text stroke use primary (--pair-a); fill uses primary at 50% opacity and the outer border is black. Focus uses primary fill at 15%, black text fill with primary inline stroke, plus a secondary-color outline at 65% of border width with 0px offset.</p>
+          <p><b>Geometry:</b> standard is 44px high / 3px border / 6px radius; compact is 28px / 2px / 4px; Mini is 20px / 1.5px / 3px; Micro is 12px / 1.5px / 3px; Supreme is 60px / 3px / 6px. Default type is Inter, weight 1000, uppercase, 0 tracking, and default line-height (1) unless a family exception is documented.</p>
+          <p><b>Field colors:</b> At rest, value, placeholder, caret, and inline text stroke use primary (--pair-a); fill uses primary at 50% opacity and the outer border is black. Focus uses primary fill at 15%, black text fill with primary inline stroke, plus a secondary-color outline derived from size and stroke width (stroke × 0.65) with 0px offset. Field text carries no right inset, so value and caret reach the field edge.</p>
           <p><b>Global interaction defaults:</b> primitive shells are flat and stationary. No shell shadow, hover/press movement, or transition is part of the default contract; explicitly registered inner-icon effects must remain isolated and honor reduced motion.</p>
           <p><b>Icon presets:</b> the default production preset is 38px / 1.9 stroke standard and 24px / 2.0 compact. Current (28px / 18px) and moderate (34px / 22px) presets are opt-in. Circle icon buttons scale the large preset to 80%.</p>
           <p><b>Certification boundary:</b> This section describes the intended canonical contract. Focus, responsive layout, accessibility, and any explicitly registered inner-icon effect require browser verification before certification; primitive shells remain flat and stationary.</p>
@@ -1587,12 +1596,12 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         <li><strong>PROMINENT WORKFLOW ACTION:</strong> StudioActionButton is a Supreme 60px default with standard/compact variants and token-driven geometry, and no shell shadow, transition, or hover/press translation.</li>
         <li><strong>GLOBAL SHADOW + MOTION POLICY:</strong> canonical primitive shells and faces are flat and stationary; obsolete shadow/movement declarations must be removed, not masked by override layers. Browser computed-style verification remains a release gate.</li>
         <li><strong>DROPDOWN:</strong> the trigger uses standard/compact sizing; menu rows and options are not button-press surfaces. A floating panel may have its own stationary shadow. Panel typography and stacking use dropdown-specific CSS.</li>
-        <li><strong>SQUARE / CIRCLE ICON BUTTONS:</strong> share the standard/compact size lattice and default flat, stationary shell behavior. Large icon preset is default; circle buttons scale it to 80%. V1–V4 skins and documented inner-icon effects are explicit variants, not global shell behavior.</li>
-        <li><strong>VAULT SPECTRUM TAG:</strong> registered 15px dense metadata chip with 2px border, 4px radius, 8px / weight-900 type, 35% white-mixed spectrum fill, and flat selected-state color treatment with no shadow, glow, or geometry offset.</li>
-        <li><strong>CLOSEABLE BADGE:</strong> registered family exception: 20px pill height, no outer border, 16px Inter 1000 uppercase label, primary fill, and 16px circular secondary close control with primary glyph. This fixed removable-chip geometry does not redefine the five-tier lattice.</li>
+        <li><strong>SQUARE / CIRCLE ICON BUTTONS:</strong> share the standard/compact size lattice and default flat, stationary shell behavior. Large icon preset is default; circle buttons scale it to 80%. Both shapes take their icon svg box from the split icon source (<code>studio-split-icon-section.css</code>) so rail, square, and circle icons stay in one sizing system. V1–V4 skins and documented inner-icon effects are explicit variants, not global shell behavior.</li>
+        <li><strong>VAULT SPECTRUM TAG:</strong> two brackets only — 16px height / 10px type / 4px radius (default) and 20px height / 16px type / 5px radius; 2px border in both, mixed 50% from the tag text colour and 50% from the tag fill, 35% white-mixed spectrum fill, weight 900, 0 tracking, and a flat selected-state colour swap with no shadow, glow, or geometry offset. The 15px donor height is retired.</li>
+        <li><strong>CLOSEABLE BADGE:</strong> follows the dense badge ladder rather than a fixed height — supreme 44 / standard 28 / compact 20 / mini 16 / micro 12, with the current 20px render being the compact tier (the default sizeVariant). No outer border, label type at 90% of the tier height with 0 tracking, and an 80%-height circular secondary close control with a primary glyph.</li>
         <li><strong>TAG EDITOR ACTION:</strong> registered compact 28px square plus/check action, 2px stroke and 4px radius with a no shadow under the global flat-control contract.</li>
         <li><strong>SPLIT-LEFT BADGE MICRO DENSITY:</strong> the informational badge uses the global Micro tier: 12px height / 1.5px stroke / 3px radius / 10px type and icons, matching the shared token contract.</li>
-        <li><strong>FIELD CARET + FOCUS:</strong> native insertion caret is retained; <code>caret-shape: block</code> is requested where supported and must not be simulated with a fake overlay. Focus uses the secondary outline at 65% of the selected border width and 0px offset; verify computed styles in a rendered browser.</li>
+        <li><strong>FIELD CARET + FOCUS:</strong> the wide native insertion caret is retained on every text input and textarea; <code>caret-shape: block</code> is requested where supported and must not be simulated with a fake overlay. Fields carry zero right inset so text and caret reach the edge. The secondary outline is derived from size and stroke width (stroke × 0.65) with 0px offset; verify computed styles in a rendered browser.</li>
         <li><strong>REDUCED MOTION:</strong> primitive shells have no default transitions or movement. Explicitly registered inner-icon effects must honor reduced-motion preferences.</li>
         <li><strong>VERIFICATION BOUNDARY:</strong> source text and source tests do not certify the live deployment. Verify standard/compact dimensions, effective shadows/transforms, selected/disabled/loading states, keyboard focus, dropdown stacking, narrow layouts, and reduced motion in a browser.</li>
       </ul>
@@ -1602,6 +1611,8 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <Family title="Studio Text Input · Standalone + Simple + Floating + Fixed Label" nonDefaultSettings={[
         "Typography is intentionally 38px Standard, 24px Compact, and 10px Micro; label variants do not change those sizes.",
         "Floating labels use 80% of the input font size; fixed-label mode reserves a separate label box matching the multi-select dropdown.",
+        "The field carries no right inset: value and placeholder flow to the field edge, and the wide block caret is retained across every variant and tier.",
+        "Tracking is 0 on every field tier; size is expressed through height, stroke, and radius only.",
       ]} provenance={<Provenance primitive="StudioTextInput" tsx="src/studio-ui/primitives/StudioTextInput.tsx" css="src/styles/studio-control-system.css + src/styles/studio-text-input.css" tokens="One native input family with simple, floating-label, and fixed-label variants; standard 44px / 38px, compact 28px / 24px, micro 12px / 10px." imports={["src/studio-ui/primitives/StudioTextInput.tsx", "src/styles/studio-control-entry.css", "src/styles/studio-text-input.css"]} />}>
       <div className="vt-confirmed-variant is-full-row"><span>60px supreme · simple input</span><StudioTextInput sizeVariant="supreme" aria-label="Studio plain text input supreme" placeholder="TYPE HERE" data-vt-library-component="StudioTextInput" /></div>
       <div className="vt-confirmed-variant is-full-row"><span>44px standard · simple input</span><StudioTextInput sizeVariant="standard" aria-label="Studio plain text input standard" placeholder="TYPE HERE" data-vt-library-component="StudioTextInput" /></div>
@@ -1622,6 +1633,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     </Family>
     <Family title="Studio Text Area · Standalone + Simple + Floating + Fixed Label" nonDefaultSettings={[
         "Textarea exception: 18px Standard / 14px Compact text, multiline line-height/padding, and 92px minimum writing height.",
+        "Textareas share the field trait contract: zero right inset so wrapped lines reach the edge, wide block caret, and 0 tracking.",
       ]} provenance={<Provenance primitive="StudioTextArea" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="One native textarea family with simple and floating-label variants; 92px minimum surface and standard 18px / compact 14px multiline typography." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
       <div className="vt-confirmed-variant is-full-row"><span>60px supreme · StudioTextArea</span><StudioTextArea sizeVariant="supreme" rows={4} aria-label="Studio text area supreme" placeholder="TYPE HERE" data-vt-library-component="StudioTextArea" /></div>
       <div className="vt-confirmed-variant is-full-row"><span>44px standard · StudioTextArea</span><StudioTextArea sizeVariant="standard" rows={4} aria-label="Studio text area 44px" placeholder="TYPE HERE" data-vt-library-component="StudioTextArea" /></div>
@@ -1643,6 +1655,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         "Read-only display exception: selectable text, preserved newlines, wrapping long words, and no caret, editing behavior, or tab stop.",
         "Display text stays black with black glyph stroke; primary inset and secondary 65%-stroke outline remain visible, with 0.85 line-height.",
         "Height is content-driven; newlines are preserved and long words wrap rather than overflow.",
+        "The read-only surface is also edge-flush on the right and uses 0 tracking; its secondary outline is derived from size and stroke width rather than focus.",
       ]} provenance={<Provenance primitive="StudioTextBox" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Shared field geometry across Supreme / Standard / Compact / Mini / Micro; black text and black glyph stroke; primary inset and secondary outline at 65% of the selected border; 0.85 line-height." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
       <div className="vt-confirmed-variant is-full-row"><span>SUPREME · 24.55PX</span><StudioTextBox size="supreme" aria-label="Studio text box supreme" data-vt-library-component="StudioTextBox">Supreme read-only text uses the shared field border and focus contract.</StudioTextBox></div>
       <div className="vt-confirmed-variant is-full-row"><span>STANDARD · 18PX</span><StudioTextBox aria-label="Studio text box standard" data-vt-library-component="StudioTextBox">A read-only description that can contain as little or as much text as needed.</StudioTextBox></div>
@@ -1672,6 +1685,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         "All skins and interaction effects are arranged by size, not split into separate effect modules.",
         "Bell ring and download/check variants are interactive toggles; success feedback is shown only for a confirmed outcome.",
         "Badges, tooltips, and effect ripples are allowed to extend beyond the square button face.",
+        "Icon box sizing is imported from the split icon source (studio-split-icon-section.css), so square, circle, and rail icons resolve to one shared svg box instead of per-family sizes.",
       ]} provenance={<Provenance primitive="StudioSquareIconButton · V1–V4 + activation, badge, heart, bell, refresh, like, download/check effects" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="44px standard / 28px compact; token-owned control geometry; optional effects and state feedback." imports={["src/studio-ui/index.ts", "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"]} />}>
       <div className="vt-confirmed-variant is-full-row vt-confirmed-square-variant-row">
         <span>44px STANDARD · ALL SKINS + EFFECTS</span>
@@ -1880,6 +1894,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       title="Circle Icon Button · 44px + 28px"
       nonDefaultSettings={[
         "Circular shape uses 80% of the canonical large icon preset: 30.4px / 1.9 stroke standard and 19.2px / 2.0 compact.",
+        "The circle shares the split icon source box with the square icon button, so icon sizing changes in one place and both shapes follow.",
       ]}
       provenance={<Provenance primitive="StudioCircleIconButton" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Circular shape wrapper over StudioSquareIconButton; shared V1–V4, sizing, effects, and accessibility contracts." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
@@ -1906,21 +1921,23 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     </Family>
 
     <Family
-      title="StudioSpectrumTag · Vault Metadata Exception"
+      title="StudioSpectrumTag · 16px Default + 20px Bracket"
       nonDefaultSettings={[
-        "Dense metadata exception: 15px height, spectrum-derived border/text, 35% color fill, and opt-in selected glow.",
+        "Two brackets only: 16px height with 10px type (default), and 20px height with 16px type via size=\"20px\". The 15px donor height is retired and renders as 16px.",
+        "The perimeter is 2px in both brackets and derives from the tag itself: 50% text colour mixed with 50% background fill, so the border reads as part of the tint rather than a separate outline.",
+        "Fill is 35% of the alphabetical spectrum colour mixed with white; text is the resolved spectrum colour; tracking is 0. Selected state inverts the fill and stays flat with no shadow, glow, or geometry offset.",
       ]}
       provenance={<Provenance
         primitive="StudioSpectrumTag"
         tsx="src/studio-ui/primitives/StudioControls.tsx"
         css="src/styles/studio-control-system.css"
-        tokens={`H ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.height}px · border ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.borderWidth}px · radius ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.radius}px · ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.fontSize}px / weight ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.fontWeight} · fill 35% white mix`}
+        tokens={`H ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.height} · border ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.borderWidth} · radius ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.radius} · ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.fontSize} · weight ${STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS.vaultSpectrumTag.fontWeight} · fill 35% white mix · tracking 0`}
         imports={["src/components/subtoolbox/VaultAssetModule.tsx", "src/studio-ui/primitives/StudioControls.tsx"]}
       />}
     >
-      <p className="vt-confirmed-defaults-summary">Intentional exception to global control geometry · exact Vault asset-module chip styling</p>
+      <p className="vt-confirmed-defaults-summary">Intentional exception to global control geometry · 50 continuous alphabetical spectrum samples · exact Vault asset-module chip styling</p>
       <div className="vt-confirmed-variant is-full-row vt-confirmed-spectrum-tag-variant" data-vt-library-component="StudioSpectrumTag">
-        <span>50 continuous alphabetical spectrum samples</span>
+        <span>16PX · 50 SPECTRUM SAMPLES</span>
         <div className="vt-confirmed-spectrum-tag-grid">
           <StudioSpectrumTag label="AARDVARK" />
           <StudioSpectrumTag label="AZURE" />
@@ -1974,25 +1991,43 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
           <StudioSpectrumTag label="ZUCCHINI" />
         </div>
         <div className="vt-confirmed-spectrum-tag-selected">
-          <span>Selected-state treatment</span>
+          <span>Selected-state treatment · both brackets</span>
           <StudioSpectrumTag label="DESIGN" selected />
+          <StudioSpectrumTag label="DESIGN" size="20px" selected />
+        </div>
+      </div>
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-spectrum-tag-variant" data-vt-library-component="StudioSpectrumTag" data-vt-spectrum-tag-size="20px">
+        <span>20PX · 16PX TYPE</span>
+        <div className="vt-confirmed-spectrum-tag-grid">
+          {["AARDVARK", "AZURE", "BANANA", "BLUEBELL", "CANDY", "CITRUS", "DAFFODIL", "DENIM", "EBONY", "EMERALD", "FERN", "FROST", "GOLD", "GREEN", "HAZEL", "HONEY", "INDIGO", "IVORY", "JADE", "JASMINE", "KIWI", "KUMQUAT", "LAVENDER", "LEMON", "MAGENTA", "MINT", "NAVY", "NEON", "OPAL", "ORANGE"].map(label => <StudioSpectrumTag key={label} label={label} size="20px" />)}
         </div>
       </div>
     </Family>
     <Family
-      title="StudioCloseableBadge · Fixed 20px Exception"
+      title="StudioCloseableBadge · Size System · 44 / 28 / 20 / 16 / 12"
       nonDefaultSettings={[
-        "Fixed 20px metadata pill with a secondary-pair close affordance and explicit close feedback.",
-        "This metadata badge is an intentional family exception, not an ordinary size-tier control.",
+        "Aligned to the dense badge ladder rather than a fixed height: supreme 44, standard 28, compact 20, mini 16, micro 12.",
+        "The 20px version people see by default is the compact tier: sizeVariant defaults to compact, so the default render stays 20px tall.",
+        "Label type is 90% of the tier height with 0 tracking, the close affordance is 80% of the tier height, and the badge stays content-width with no outer border.",
       ]}
-      provenance={<Provenance primitive="StudioCloseableBadge" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="20px pill · no border · 16px heavy type · content width · secondary close affordance." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      provenance={<Provenance primitive="StudioCloseableBadge" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="44 / 28 / 20 / 16 / 12 ladder · default compact 20px · no border · type at 90% of tier height · close control at 80% · content width · secondary close affordance." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
       <div className="vt-confirmed-variant is-full-row vt-confirmed-tag-editor-variant" data-vt-library-component="StudioCloseableBadge">
-        <span>20PX FIXED · CLOSE / REMOVE</span>
+        <span>SIZE LADDER · 44 / 28 / 20 / 16 / 12</span>
         <div className="vt-confirmed-tag-editor-badge-row">
-          <StudioCloseableBadge label="Tag One" />
-          <StudioCloseableBadge label="Featured" />
-          <StudioCloseableBadge label="Live" />
+          <StudioCloseableBadge label="Supreme" sizeVariant="supreme" entering={false} />
+          <StudioCloseableBadge label="Standard" sizeVariant="standard" entering={false} />
+          <StudioCloseableBadge label="Compact" sizeVariant="compact" entering={false} />
+          <StudioCloseableBadge label="Mini" sizeVariant="mini" entering={false} />
+          <StudioCloseableBadge label="Micro" sizeVariant="micro" entering={false} />
+        </div>
+      </div>
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-tag-editor-variant" data-vt-library-component="StudioCloseableBadge" data-vt-badge-variant="default">
+        <span>DEFAULT · COMPACT 20PX</span>
+        <div className="vt-confirmed-tag-editor-badge-row">
+          <StudioCloseableBadge label="Tag One" entering={false} />
+          <StudioCloseableBadge label="Featured" entering={false} />
+          <StudioCloseableBadge label="Live" entering={false} />
         </div>
       </div>
     </Family>
