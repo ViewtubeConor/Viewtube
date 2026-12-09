@@ -1009,15 +1009,19 @@
         "No runtime code imported; no branch deleted; no force-push",
         "Beta readiness branch fresh compare: 121 commits ahead / 806 behind recovery branch; compare response returned 50 file records and is not a complete feature map.",
         "PR #1 latest metadata: open, unmerged, mergeable=false; 1,661 changed files, 8,940 commits, +399550 / -7710.",
-        "Current PR #4 release-gate run confirms existing integration-base test/typecheck failures; no PR #1 or Beta runtime changes imported."
+        "Current PR #4 release-gate run confirms existing integration-base test/typecheck failures; no PR #1 or Beta runtime changes imported.",
+        "Beta feature-preservation matrix created at docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md and registered as DOC-AUDIT-BETA-FEATURE-MATRIX.",
+        "Full compare commit inventory: 121 commits = 10 merge/import commits + 111 non-merge; subject clusters: 35 account/billing/AI-credit, 30 Studio Controls, 25 Brain/AI-evidence, 15 docs/governance, 6 product research/partnerships.",
+        "50 changed-path records captured; representative diffs inspected for AI credit reservation lifecycle, provider usage telemetry, shared subscription-plan matrix, five-tier Studio value toggles and Studio accordion/tooltip styling."
       ],
       "dependencies": [
         "VT-CWI-SOV-010"
       ],
       "blockers": [
-        "Commit-level PR #1 feature map and conflict analysis incomplete.",
-        "Beta branch 121-commit source history and complete changed-path/patch inventory incomplete.",
-        "PR #1 conflict resolution and any selective runtime integration require separate owner review and explicit approval."
+        "Patch-by-patch review and final disposition of Beta source feature families remain incomplete.",
+        "Account/auth/billing/credit reservation and provider-usage work requires owning-domain review before selective port.",
+        "Studio and Brain feature groups must be compared against their current canonical implementations before marking integrated or unique.",
+        "PR #1 conflict and feature-preservation review remains incomplete; no wholesale merge authorized."
       ],
       "similarityKeys": [
         "PR1 feature preservation",
@@ -1169,7 +1173,8 @@
       "evidenceRefs": [
         "PR #4 run 48223823755",
         "Job logs 148030434990, 148030435525, 148030435500, 148030435336, 148030435312",
-        "Production build and local smoke passed; overall workflow failed"
+        "Production build and local smoke passed; overall workflow failed",
+        "Latest Beta compare source head 9447dcec06900940f2721c18f13c8c810868440d; merge base 9fda11d2bf49f25158fa9bdb6652f7690d7dca51."
       ],
       "dependencies": [
         "VT-CWI-SOV-010",
