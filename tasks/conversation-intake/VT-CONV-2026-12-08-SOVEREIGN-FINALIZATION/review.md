@@ -116,3 +116,12 @@ Resolve the canonical Task Index writer/repository with the creator; reconcile t
 ## Recovery-base reconciliation — 2026-12-09
 
 Recovery base advanced one commit to `018b6344626638f764ceff9b457841226d4bae8e` after the PR's recorded base `00570fcb5689ba9323de5d8ee8055fbb1753e170`. The seven-file base update was reconciled selectively into this branch: the Task Index operating guide now requires Task Authority receipts before status projection changes; the Sovereign agent prompt names the canonical repository Task Index path and 1,577-row corpus; the update plan treats the 1,598-row historical claim as non-blocking and keeps writer/browser certification open; and the registry includes the two missing sovereign source entries. The branch's later Master journal entries LOG-PROGRAM-0011 and LOG-PROGRAM-0012 already supersede the base's LOG-PROGRAM-0010 Task Index correction, so that colliding log ID was not copied. Studio Controls and Beta Branch Collection remain independent sibling domains. No task status, runtime code, production branch, deployment or PR merge was changed.
+
+
+## Studio/Beta lineage and base-reconciliation receipt — 2026-12-09
+
+- Beta source: 121 commits ahead / 807 behind the current recovery base; no wholesale merge. Unique donor candidates are shared billing-plan metadata, idempotent credit reservation/settlement/release, separate BYOK provider-usage telemetry, and Brain evidence-completeness gating. Reservation tests cover idempotency, insufficient balance, release, unlimited accounts, over-estimate settlement, concurrency and BYOK no-credit-debit.
+- Studio search: 563 candidate names. Four additional high-signal branches were compared; several stale branches retain literal black text/borders and are classified REWORK/HISTORICAL. The 114-commit Studio-named branch is an ancestor of the Beta source, which adds seven documentation-only commits; shared lineage is counted once.
+- The recovery-base Task Index policy and steward workflow were reconciled. Two-parent merge commit: `fd8971feb855ed95bee2c01788a1be9252add499`, with recovery base `5819d3d1dcbb8e0af5e69a1bab00a4368414e44d` as second parent. No force-push.
+- Registry: 100 entries, zero duplicate IDs/paths. PR #4 remains open/unmerged; latest reconciled-head release-gate run `48240616593` was pending at the last check.
+- No runtime donor code, task lifecycle state, production `main`, deployment, branch deletion or PR merge was changed.
