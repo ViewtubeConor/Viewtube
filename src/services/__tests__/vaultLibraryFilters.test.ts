@@ -86,7 +86,8 @@ describe("Vault library filter helpers", () => {
  })
 
  it("keeps an Untagged option available even when its live count is zero", () => {
-  expect(buildTagOptions([{ id: "a", tags: ["Brand"] }]).at(-1)).toEqual({
+  const options = buildTagOptions([{ id: "a", tags: ["Brand"] }])
+  expect(options[options.length - 1]).toEqual({
    value: "__untagged__",
    label: "Untagged",
    count: 0,
