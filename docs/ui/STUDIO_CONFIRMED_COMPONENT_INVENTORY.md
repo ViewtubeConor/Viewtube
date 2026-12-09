@@ -38,7 +38,7 @@ Counters, sliders, switches, radios, checkboxes, word toggles, and value toggles
 ## Buttons & Badges
 
 - Buttons: `StudioButton`, `StudioTwoLineButton`, `StudioSplitTwoLineButton`, `StudioActionButton`, `StudioIconButton`, `StudioSplitLeftButton`, `StudioSplitRightButton`, `StudioDoubleSplitButton`, `StudioSquareIconButton`, `StudioSquareIconButtonGroup`, `StudioCircleIconButton`, `StudioPlayPauseButton`
-- Badges/status tabs: `StudioSplitLeftBadge`, `StudioSplitRightBadge`, `StudioDoubleSplitBadge`, `StudioBrainStatusBadge`, `StudioBrainStatusIndicator`, `StudioLedBadgeTab`
+- Badges/status tabs: `StudioSplitLeftBadge`, `StudioSplitRightBadge`, `StudioDoubleSplitBadge`, `StudioBrainStatusBadge`, `StudioBrainStatusIndicator`, `StudioLedBadgeTab`\n\nSplit buttons and split badges are separate semantic primitives but share `StudioSplitShell` as their sole geometry source. The Confirmed Library demonstrates left, right, and double layouts for both forms together; do not fork their shell, rail, divider, or size-tier rules.
 
 ## Modules & Frames
 
