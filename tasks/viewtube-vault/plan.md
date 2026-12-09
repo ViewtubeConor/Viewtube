@@ -13,7 +13,7 @@
 
 ### Why this update exists
 
-The Vault has accumulated overlapping panels, controls, filters and proposed features. The current objective is to simplify the creator-facing product around one useful asset library and one coherent import/organization flow. The supplied Vault wireframes, 60 improvement ideas, November 29 source analysis and earlier Vault plans are consolidated here.
+The Vault has accumulated overlapping panels, controls, filters and proposed features. The current objective is to simplify the creator-facing product around one useful asset library and one coherent import/organization flow. The new SubToolbox utility audit is a required gate: no panel or feature is preserved solely because it exists. The supplied Vault wireframes, 60 improvement ideas, November 29 source analysis and earlier Vault plans are consolidated here.
 
 This section is the **current execution order**. Earlier Lane A–G and Workbench continuation material below is retained as provenance and technical planning history. Do not resume an older phase solely because it remains in this file or has unchecked items in the historical task ledger. Reconcile every candidate against current code, current Task Index state and this plan before implementation.
 
@@ -42,6 +42,42 @@ A creator can import files, have their types detected automatically, assign tags
 - [ ] Capture baseline focused tests, typecheck, changed-file lint, build and desktop/mobile behavior. Record existing failures separately.
 
 **Exit gate:** a source-backed current-state matrix distinguishes VERIFIED, PARTIAL, MISSING, BLOCKED and UNKNOWN. Every proposed change has an exact owner and no-loss migration path.
+
+### Phase 0.5 — SubToolbox usefulness audit and product simplification
+
+**Authority:** `tasks/viewtube-vault/SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`
+
+The next product decision is not "what else can we add?" It is "which of these features does an average YouTube creator actually need, and which need their own SubToolbox?" Audit both the visible panels and every meaningful control/action inside them. A useful feature does not automatically justify a standalone panel.
+
+**Current disposition based on source review:**
+
+| Panel | Decision |
+|---|---|
+| Workspace Layout | Move to a compact popover/sheet; remove from normal page flow. |
+| Asset Library | Keep as primary/default surface. |
+| Image Workbench | Contextual, only for selected images. |
+| Video Workbench | Contextual, only for selected videos; verify each operation. |
+| Compare & Versions | Merge into Inspector/asset history and contextual Compare. |
+| Import & Tags | Keep Import; move ongoing tag management to Library and selection actions. |
+| Text Editor | Contextual, only for selected/new text assets. |
+| Workspace Notes | Retire from core Vault unless creator testing proves recurring value; preserve/export existing notes and migrate useful notes to asset/project context. |
+| Task Center | Compact activity/status indicator with an on-demand drawer. |
+| Asset Health | Remove as a standalone browser; retain actionable Library filters. |
+| Relationships & Duplicates | Merge duplicate review into import and Inspector; keep lineage in asset history. |
+| Inspector | Keep as the contextual selected-asset details/Quick Look surface. |
+
+- [x] Create a source-backed disposition for every currently rendered SubToolbox.
+- [ ] Inventory every control/action/setting within each panel and classify KEEP-CORE, KEEP-CONTEXTUAL, MERGE, REMOVE or VERIFY.
+- [ ] Trace each candidate removal through source callers, routes, keyboard shortcuts, workspace persistence IDs, tests, feature flags, task history, canonical services and data ownership.
+- [ ] Identify which existing panels are already contextual and verify that no empty/irrelevant toolbox consumes page space when no compatible asset is selected.
+- [ ] Prototype the target hierarchy: Library, Import, selected-asset Inspector/Edit, compact Activity and explicit Send to ViewTube handoffs.
+- [ ] Run creator task walkthroughs: mixed-file import; find asset; bulk tag/group; preview common media types; edit thumbnail/script; resolve duplicate; inspect version; retry failed job; send asset to Project/ContentBuild.
+- [ ] Remove duplicate entry points only after the replacement owner and migration are verified. Preserve useful services and all user data.
+- [ ] Update workspace-state migrations, behavior tests, capability map, task authority, documentation and desktop/mobile screenshots.
+
+**Acceptance:** a creator can complete the core asset tasks without navigating a maze of toolboxes; each capability has one clear owner; low-frequency actions are contextual; no asset, group, tag, note, version, lineage or task data is lost; every retained feature has an observable creator outcome.
+
+**Implementation rule:** do not mass-delete services or persistence when removing a SubToolbox. First simplify presentation and ownership, then remove genuinely unused code only after a caller/dependency audit and passing tests.
 
 ### Phase 1 — Data and service foundations
 
@@ -154,7 +190,7 @@ Do not automatically create sixty implementation tasks from the sixty ideas. Ide
 - **Tests added/updated:** Vault import, library-filter helper, adapter, manual-collection and workspace migration coverage; updated the manual-collection view contract test for centralized group filtering.
 - **CI evidence (run 48305422156, head `4c33c4775edb4ac5e101d05de63854fb4e0c1d16`):** `production-build` PASS; `local-smoke` PASS; `calendar-contracts`, `brain-quality-loop`, and `conversation-handoff-contract` PASS. `full-suite` FAIL with numerous pre-existing Studio/Brain failures and one new Vault adapter fixture expectation error (the assigned test asset was also untagged); that fixture was corrected in commit `2fa1107379b042101be58da8ea3a03b25f064952`. `static-quality` FAIL included one Vault view declaration-order error (`groupAllowList` used before declaration) plus unrelated repository-wide TypeScript failures; the Vault error was corrected in commit `8ce4d1e800b3994f7ffe5fa55896f297e7d078d8`. `focused-contracts` and `source-governance` fail in existing Studio control/catalog contracts. `gemini-governance` fails in the unrelated Gemini key-context contract. No CI rerun has yet certified the two Vault corrections.
 - **Not yet certified:** Full test suite, typecheck, lint, production build at the latest head, desktop/mobile runtime flows and screenshot acceptance remain open. Phase 1/2/3 code slices are implemented, but acceptance gates remain open until the corrected head passes focused Vault tests and the runtime matrix.
-- **Next:** rerun CI on the corrected head; resolve any Vault-specific failures; inspect focused Vault tests separately from inherited failures; then verify desktop/mobile and update the action capability map from tested behavior. Reconcile outstanding Task Index items before closing Phase 0.
+- **Next:** complete Phase 0.5's control-by-control inventory and creator-utility decisions before further UI expansion; then rerun CI on the corrected head; resolve any Vault-specific failures; inspect focused Vault tests separately from inherited failures; then verify desktop/mobile and update the action capability map from tested behavior. Reconcile outstanding Task Index items before closing Phase 0.
 
 ### Key risks
 
