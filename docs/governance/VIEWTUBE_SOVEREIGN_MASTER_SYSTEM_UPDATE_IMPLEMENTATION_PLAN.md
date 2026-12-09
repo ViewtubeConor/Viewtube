@@ -46,23 +46,25 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 | Writer certification | PARTIAL — browser save/export and Git path are documented; Task Authority receipt-backed lifecycle writer and live browser state are not certified |
 | Functional validation | Source/data parsed; full browser interaction/runtime and responsive UI validation remain unverified |
 
-### Phase C — Log system — **IN PROGRESS**
+### Phase C — Agent continuity and log system — **IN PROGRESS / SCHEMA AND SESSION RECORD LANDED**
 
 | Item | Status |
 |---|---|
-| session_context fields | Required in Master + agent prompt |
-| Default email | `Viewtubeconor@proton.me` |
-| Privacy / incomplete rules | Documented |
-| Long-term storage bind | Still hosted in Master journal (acceptable interim) |
+| Conversation OS / handoff authority | Existing `CONVERSATION_OS.md` + `CONVERSATION_HANDOFFS.md` retained as canonical |
+| Agent session identity | Optional `agentSession` object added to `conversation-work-log.schema.json` and worklog template |
+| Session fields | Agent/session ID, platform/model, integration label, repo, branch, starting commit, mission/tasks, files, decisions, blockers, tests, verification, resulting commit/PR, next action |
+| Current session record | Added to this mission worklog; no credentials or account secrets stored |
+| Contract test | New schema/template contract test; 8 handoff contract tests passed on commit `2c11a121a637d96dc47ce83d7a63d28c18d5386d` |
+| Long-term storage bind | Existing conversation-intake package remains the provenance store; Task Authority remains canonical task state |
 
 ### Phase D — Consolidation — **NOT STARTED** (inventory next)
 
-### Phase E — Steward — **READY TO LAND RUNBOOK**
+### Phase E — Stewardship automation — **IN PROGRESS / GOVERNANCE CHECKS RUNNING**
 
 Steward **may:** append program logs; refresh major→micro; flag broken links; propose MS/WS updates; open handoff drafts.  
 Steward **may not:** mutate Task Authority outside protocol; create parallel task DBs; force-push/reset/delete without approval; claim verified without evidence.
 
-### Phase F — Communication / resume — **NOT STARTED**
+### Phase F — Communication / resume — **MISSION + WORK ORDER + PARTIAL RECEIPT LANDED; SIMULATIONS PENDING**
 
 ## 3. Steward runbook (Phase E — use now)
 
@@ -80,8 +82,9 @@ Steward **may not:** mutate Task Authority outside protocol; create parallel tas
 
 **Weekly**
 1. Link check: Master → guide → bind → Index → plans.  
-2. One consolidation item (donor label or registry entry).  
-3. Flag stale UNKNOWN items.
+2. Validate Crown Exchange and cross-link mission task IDs against the canonical Task Index.  
+3. One consolidation item (donor label or registry entry).  
+4. Flag stale UNKNOWN items.
 
 ## 4. Best practices (unchanged)
 

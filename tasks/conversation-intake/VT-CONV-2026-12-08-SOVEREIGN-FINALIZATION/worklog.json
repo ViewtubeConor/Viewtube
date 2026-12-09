@@ -1057,6 +1057,12 @@
       "docs/governance/WORK_OBJECTS.md",
       "docs/governance/VERIFICATION.md",
       "docs/registry.json",
+      ".github/workflows/governance-steward.yml",
+      ".viewtube/exchange/README.md",
+      ".viewtube/exchange/missions/VT-MISSION-current-main-backlog-reconciliation.json",
+      ".viewtube/exchange/work-orders/VT-MISSION-current-main-backlog-reconciliation__archivist.json",
+      ".viewtube/exchange/conflicts/VT-MISSION-OBSERVATORY-dashboard-evidence__main-drift.json",
+      "scripts/validate-crown-exchange.mjs",
       ".github/workflows/governance-steward.yml"
     ],
     "filesModified": [
@@ -1067,6 +1073,12 @@
       "docs/registry.json",
       "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/handoff.md",
       "tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/review.md",
+      ".github/workflows/governance-steward.yml",
+      ".viewtube/exchange/missions/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12.json",
+      ".viewtube/exchange/work-orders/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12__emperor.json",
+      ".viewtube/exchange/receipts/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12__partial-01.json",
+      "scripts/validate-crown-exchange.mjs",
+      "scripts/validate-crown-exchange.test.mjs",
       ".github/workflows/governance-steward.yml"
     ],
     "decisions": [
@@ -1081,16 +1093,21 @@
     ],
     "testsRun": [
       "Parsed embedded ROADMAP JSON: 36 modules, 1,577 rows, 1,577 unique valid IDs, zero duplicates.",
-      "No local npm commands executed in this session; GitHub Actions governance/release workflows triggered and pending at time of this record."
+      "No local npm commands executed in this session; GitHub Actions governance/release workflows triggered and pending at time of this record.",
+      "GitHub Actions Governance Steward on 018b634: document-system 5/5; handoff contract 7/7; AI systems 12/12; Herald projection 8/8; convergence 11/11; document audit 80 docs/13 capabilities/0 issues; convergence audit 0 issues.",
+      "GitHub Actions handoff contract on 2c11a12: 8/8 passed, including agentSession schema/template test.",
+      "GitHub Actions release gates on 2c11a12: production build and local smoke passed; typecheck, full suite, confirmed catalog, Studio regression and Gemini governance failed, with same failure categories on starting baseline 00570.",
+      "Crown validator regression tests added in eca2469; pending CI execution."
     ],
     "verification": [
       "Confirmed repository default branch and push permission.",
       "Confirmed canonical Task Index path exists and is tracked.",
       "Confirmed docs registry contains unique IDs and all seven newly registered source paths.",
-      "Confirmed governance workflow path corrected to canonical Task Index."
+      "Confirmed governance workflow path corrected to canonical Task Index.",
+      "Crown exchange validation on a5729 exposed legacy mission state, conflict question field and anchored local artifact path; compatibility fixes and tests committed at eca2469; re-run pending."
     ],
     "resultingCommit": null,
     "pullRequest": null,
-    "nextAction": "Inspect GitHub Actions results for commit 5819d3d; run/fix governance checks, then verify Task Authority writer and complete agent continuity simulations."
+    "nextAction": "Verify Governance Steward on the eca2469 commit; inspect Crown validation and task cross-links; then complete agent onboarding/resumption/conflict scenarios and Task Authority writer certification."
   }
 }

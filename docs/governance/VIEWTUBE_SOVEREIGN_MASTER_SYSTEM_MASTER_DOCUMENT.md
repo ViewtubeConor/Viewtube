@@ -287,3 +287,25 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 1. Run `npm run audit:documents`, `npm run test:document-system` and `npm run test:conversation-handoff-contract` in a checkout/CI environment.
 2. Verify the exact Task Authority mutation implementation/receipt storage and add a receipt-backed projection writer only if an existing governed implementation is not already available.
 3. Complete Phase C continuity tests, then Phase D consolidation, Phase E report-only stewardship and Phase F multi-agent conflict simulations.
+
+
+### LOG-PROGRAM-0011 — Agent continuity schema, Crown mission and steward validation
+
+- **occurred_at:** `2026-12-09` · **ai_application:** ChatGPT · **ai_account_email:** `UNKNOWN`
+- **conversation:** `VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION`
+- **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`
+- **starting_commit:** `eca2469c3c2c15cb6340b3b07c43203c8453e664`
+- **Crown mission:** `VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12`
+- **Crown work order:** `VT-EXEC-SOVEREIGN-MASTER-FINALIZATION-2026-12-01`
+- **Crown receipt:** `VT-RECEIPT-SOVEREIGN-MASTER-FINALIZATION-2026-12-01` (PARTIAL)
+- **edited_files:** `conversation-work-log.schema.json`, handoff worklog template/skill/spec, Crown mission/work-order/receipt, `validate-crown-exchange.mjs`, its new test, and Governance Steward workflow.
+
+**Outcome / evidence:**
+1. Added an optional, backward-compatible `agentSession` schema/template record for identity, platform/model, integration label, repo/branch/base SHA, task refs, inspected/modified files, decisions, blockers, tests, verification, resulting commit/PR and next action. The current session is recorded without credentials or account identifiers.
+2. The handoff contract test suite passed 8/8 on commit `2c11a121a637d96dc47ce83d7a63d28c18d5386d`.
+3. Created a Crown mission and work order tied to existing sovereign tasks (26 VT IDs) and a partial evidence receipt; no new Task Index IDs or statuses were created.
+4. Corrected the Governance Steward workflow to validate Royal Exchange records as well as report Task Index task-ID links. The first validation run exposed three compatibility issues in existing data: legacy `in_progress` mission state, legacy conflict `question` field, and Markdown-anchor artifact path resolution.
+5. Updated the Crown validator to preserve these existing record forms and added three regression tests. Commit `eca2469c3c2c15cb6340b3b07c43203c8453e664` contains these corrections; verification is pending a new Governance Steward run.
+6. Release gates on commit `2c11a121a637d96dc47ce83d7a63d28c18d5386d` failed in typecheck, full suite, confirmed catalog, Studio regression contract and Gemini governance. The same five job categories failed on starting baseline `00570fcb5689ba9323de5d8ee8055fbb1753e170`; they are pre-existing baseline blockers, not introduced by the documentation/schema changes. Production build and local smoke passed on the 2c11 run.
+
+**Next:** verify the new Crown validator tests and Steward workflow on the next path-triggered run; continue the three agent scenarios and final certification. No production main changes or deployment occurred.
