@@ -43,7 +43,7 @@ const checks = [
   ["catalog uses canonical StudioSquareIconButtonGroup", catalog.includes("StudioSquareIconButtonGroup") && controls.includes("StudioSquareIconButtonGroup")],
   ["Brain Status Badge has its own production representative row", catalog.includes('data-vt-library-component="StudioBrainStatusBadge"') && catalog.includes('<StudioBrainStatusBadge label="READY" tone="green" appearance="tinted" />')],
   ["Brain feedback uses canonical icon-button group", brain.includes("BrainFeedbackControls") && brain.includes("<StudioSquareIconButtonGroup")],
-  ["primitive specimen sections use collapsed disclosures by default and keep counter specimens expanded", catalog.includes('data-vt-confirmed-primitive="true"') && catalog.includes('className="vt-confirmed-primitive-summary"') && catalog.includes("defaultOpen = false") && !/const Family:[\s\S]*?<details[^>]*\bopen\s*=\s*\{true\}/.test(catalog) && ["StudioCounter", "StudioSideCounter", "StudioDoubleSplitSlider", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter", "StudioLeftWordSlider"].every((name) => new RegExp(`<Family\\s+title="${name}[^"]*"\\s+defaultOpen`).test(catalog))],
+  ["primitive specimen sections use collapsed disclosures by default and keep counter specimens expanded", catalog.includes('data-vt-confirmed-primitive="true"') && catalog.includes('className="vt-confirmed-primitive-summary"') && catalog.includes("defaultOpen = false") && !/const Family:[\s\S]*?<details[^>]*\bopen\s*=\s*\{true\}/.test(catalog) && ["Studio Counters", "Studio Slider", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter"].every((name) => new RegExp(`<Family\\s+title="${name}[^"]*"\\s+defaultOpen`).test(catalog))],
   ["global defaults is collapsed by default", catalog.includes('data-vt-confirmed-family="defaults"') && !/data-vt-confirmed-family="defaults"[^>]*\bopen=/.test(catalog)],
   ["catalog imports disclosure styles", catalog.includes('import "../../styles/studio-confirmed-catalog-modules.css"') && catalogStyles.includes(".vt-confirmed-primitive-summary")],
   ["module components are exported", moduleFile.includes("ConfirmedFamilyModule") && moduleFile.includes("ConfirmedPrimitiveModule") && index.includes("ConfirmedDefaultsModule")],
@@ -53,7 +53,7 @@ const checks = [
   ].every((family) => catalog.includes(`"${family}"`)) && !catalog.includes('"Counters & Sliders"') && catalog.includes("CONFIRMED_CATALOG_FAMILIES")],
   ["global defaults render before the six family groups", catalog.indexOf("{defaults}") >= 0 && catalog.indexOf("{defaults}") < catalog.indexOf("vt-confirmed-family-grid")],
   ["unknown catalog families fail closed instead of falling back to Compositions", catalog.includes("Unclassified family") && catalog.includes("Add an explicit category rule")],
-  ["dropdown menus and value controls are classified by their owning family", /Dropdown/.test(catalog) && /StudioCounter[\s\S]*return "Controls"/.test(catalog) && /StudioDoubleSplitSlider[\s\S]*return "Controls"/.test(catalog)],
+  ["dropdown menus and value controls are classified by their owning family", /Dropdown/.test(catalog) && /StudioCounter[\s\S]*return "Controls"/.test(catalog) && /StudioSlider[\s\S]*return "Controls"/.test(catalog)],
 
   ["retired CLEAN COMPOSITION specimen is absent from confirmed catalog", !/CLEAN COMPOSITION|Confirmed Specimen Grid\s*[·-]\s*Layout Contract/i.test(catalog)],
   ["side text counter has exactly one standard representative", (catalog.match(/data-vt-library-component="StudioSideTextCounter"/g) ?? []).length === 1],
@@ -69,7 +69,7 @@ const requiredP0 = [
   "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioSplitRightButton",
   "StudioWordToggle", "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle",
   "StudioBarToggle", "StudioSplitAccordion", "StudioPublishingCard", "StudioBrainStatusBadge",
-  "StudioCounter", "StudioSideCounter", "StudioLeftCounter", "StudioDoubleSplitSlider", "StudioSpectrumTag", "StudioCloseableBadge", "StudioTagEditor", "StudioCalendarEventChip", "StudioCalendarMediaRail",
+  "StudioCounter", "StudioSlider", "StudioSpectrumTag", "StudioCloseableBadge", "StudioTagEditor", "StudioCalendarEventChip", "StudioCalendarMediaRail",
 ]
 const missingP0 = requiredP0.filter((name) => !catalog.includes(name))
 checks.push(["P0 canonical specimen coverage", missingP0.length === 0])
