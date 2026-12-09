@@ -2402,15 +2402,6 @@ export const StudioCounter: React.FC<StudioCounterProps> = ({
 };
 StudioCounter.displayName = "StudioCounter";
 
-/** Compatibility entry point; the canonical implementation is StudioCounter(layout="right"). */
-export const StudioSideCounter: React.FC<StudioCounterProps> = props => <StudioCounter {...props} layout="right" className={studioClasses("vt-studio-side-counter", props.className)} data-vt-library-component="StudioCounter" />;
-StudioSideCounter.displayName = "StudioSideCounter";
-
-/** Compatibility entry point; the canonical implementation is StudioCounter(layout="left"). */
-export const StudioLeftCounter: React.FC<StudioLeftCounterProps> = ({ displayValue, ...props }) => <StudioCounter {...props} layout="left" displayValue={displayValue} className={studioClasses("vt-studio-left-counter", props.className)} data-vt-library-component="StudioCounter" />;
-StudioLeftCounter.displayName = "StudioLeftCounter";
-
-
 /** Editable text field with the canonical side-counter's stacked right action rail. */
 export interface StudioSideTextCounterProps extends Omit<
   React.InputHTMLAttributes<HTMLInputElement>,
@@ -2731,7 +2722,8 @@ export const StudioLeftWordCounter: React.FC<StudioLeftWordCounterProps> = ({
     onValueChange(normalizeStudioWordCounterIndex(nextValue));
   }, [onValueChange]);
   return (
-    <StudioLeftCounter
+    <StudioCounter
+      layout="left"
       {...props}
       value={wordIndex}
       onValueChange={handleValueChange}
