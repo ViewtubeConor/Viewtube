@@ -280,3 +280,15 @@ The latest inspected release-gates run for commit `779e9d477841433eac1f3656faae4
 - Do not mark a work item DONE from a commit or build alone. Apply Task Authority and Verification evidence rules.
 - The execution sequence is a prioritization aid, not an authorization to invite users or deploy to production.
 
+## Vercel account inspection — 2026-12-09
+
+Read-only account inspection found a deployment/repository mismatch that blocks a beta preview:
+
+- The Vercel team currently lists `viewtubebuild` linked to `themotionvisual/ViewTubeBUILD` and `viewtubevercel` linked to `themotionvisual/viewtubevercel`.
+- No Vercel project is linked to `ViewtubeConor/viewtube`; requesting a preview for the default branch returned `notLinked` and no deployment.
+- The `viewtubebuild` project reports Vite, `live: false`, SSO protection enabled for non-custom domains, and the domains `viewtubebuild-cbrewsterart-1584s-projects.vercel.app` and `viewtubebuild-git-main-cbrewsterart-1584s-projects.vercel.app`. The returned domain list did not include `viewtube.live`.
+- Its latest listed production deployment was `ERROR` for main commit `df4e13fcc6c706f88cc8cd340707d6cba1beace2`. The newest listed `READY` rollback candidate was older, commit `36c16918283e1239d460f95e07478f6547412430`.
+- These observations conflict with older repository notes that describe `viewtubebuild` as the live-domain owner. Treat the current account response as a point-in-time observation; verify actual custom-domain ownership and live routing before changing DNS, aliases or production settings.
+
+**Decision / stop condition:** Do not create, relink, or alter a Vercel project as an implicit side effect of beta code work. The next deployment step requires an explicit choice to create a separate beta project for `ViewtubeConor/viewtube` or to designate another existing non-production project. Do not connect the working repository to the production project merely to obtain a preview.
+
