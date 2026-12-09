@@ -427,12 +427,16 @@
     {
       "id": "STUDIO-38",
       "title": "Align viewtube-studio-design plugin (Command Center, steward, specialists) under Sovereign Master System + studio-work ledger/receipt discipline",
-      "status": "in-progress",
+      "status": "needs-verification",
       "lane": "workflow",
       "source": "user 2026-12-08/09 align under sovereign",
-      "commits": [],
+      "commits": [
+        "7ab2268",
+        "e7828c9",
+        "36bed97"
+      ],
       "receipt": "receipts/2026-12-09-STUDIO-38-align-plugin-under-sovereign.md",
-      "notes": "Step 0 wired into Command Center. Steward + mirrored skill copies and Nov 24 plan phases 1+ still open. Part of STUDIO-02 consolidation spine."
+      "notes": "Step 0 in Command Center + OS section in steward. Mirrored .claude/.codex copies still pending Phase 1 sync. Part of STUDIO-02."
     }
   ]
 }
