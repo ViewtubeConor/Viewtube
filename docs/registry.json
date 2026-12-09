@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-06",
-  "migrationState": "phase-d-brain-prompt-authority-consolidation",
+  "lastEdited": "2026-12-08",
+  "migrationState": "phase-d-domain-and-branch-source-registration",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
     {
@@ -13,7 +13,7 @@
       "concern": "invite-beta-launch-security-release-and-first-run",
       "owner": "Integrated Application Program + Release",
       "productionDate": "2026-12-04",
-      "lastEdited": "2026-12-04",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "c7d0d44c5ac71653f27d1e827acad3ef5843ce89",
       "supersedes": [],
       "relatedAuthorities": [
@@ -21,7 +21,8 @@
         "docs/governance/TASK_AUTHORITY.md",
         "governance/release-2026-08-22/RELEASE_RUNBOOK.md",
         "docs/Account.md",
-        "docs/programs/INTEGRATED_APPLICATION.md"
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md"
       ]
     },
     {
@@ -390,7 +391,7 @@
       "concern": "convergence-governance",
       "owner": "Documentation Governance + Product Architecture + Task Authority",
       "productionDate": "2026-09-27",
-      "lastEdited": "2026-09-27",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "4c18a8de6c97c4d172df6528ff483fa6a08c4e5c",
       "supersedes": [],
       "relatedAuthorities": [
@@ -727,13 +728,15 @@
       "concern": "p1-studio-controls",
       "owner": "Toolbox UI + Studio Controls",
       "productionDate": "2026-10-29",
-      "lastEdited": "2026-10-29",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "0135fa33bf5cd59503c9feecce4977072ef60fec",
       "supersedes": [],
       "relatedAuthorities": [
         "docs/governance/DOCUMENTATION.md",
         "docs/governance/CONVERGENCE.md",
-        "docs/programs/INTEGRATED_APPLICATION.md"
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md"
       ]
     },
     {
@@ -1221,13 +1224,15 @@
       "concern": "studio-controls-work-system-operating-guide",
       "owner": "Studio Controls",
       "productionDate": "2026-12-06",
-      "lastEdited": "2026-12-06",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
-        "docs/governance/TASK_AUTHORITY.md"
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
       ]
     },
     {
@@ -1238,13 +1243,154 @@
       "concern": "studio-controls-agent-work-protocol",
       "owner": "Studio Controls",
       "productionDate": "2026-12-06",
-      "lastEdited": "2026-12-06",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
-        "docs/governance/TASK_AUTHORITY.md"
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-STUDIO-CONTROLS",
+      "path": "docs/domains/STUDIO_CONTROLS.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "studio-controls-primitives-tokens-catalog-and-visual-certification",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/Studio-Controls-Authoring-Guide.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-BETA-BRANCH-COLLECTION",
+      "path": "docs/domains/BETA_BRANCH_COLLECTION.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "beta-branch-provenance-feature-preservation-and-selective-integration",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "governance/release-2026-08-22/RELEASE_RUNBOOK.md",
+        "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md"
+      ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
+      "class": "PROGRAM",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-operating-authority",
+      "owner": "Sovereign Master System",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/registry.json"
+      ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+      "class": "PROGRAM",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-implementation-and-certification",
+      "owner": "Sovereign Master System",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
+        "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+        "docs/registry.json",
+        "docs/governance/CONVERGENCE.md"
+      ]
+    },
+    {
+      "id": "DOC-SPEC-STUDIO-CONTROLS-AUTHORING-GUIDE",
+      "path": "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "studio-controls-authoring-procedure",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [
+        "docs/Studio-Controls-Authoring-Guide.md"
+      ],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-DONOR-STUDIO-CONTROLS-AUTHORING-GUIDE",
+      "path": "docs/Studio-Controls-Authoring-Guide.md",
+      "class": "DONOR",
+      "status": "NEEDS_REVIEW",
+      "concern": "historical-studio-controls-authoring-guidance",
+      "owner": "Studio Controls",
+      "productionDate": "2026-10-13",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-BETA-LAUNCH-READINESS",
+      "path": "docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md",
+      "class": "REFERENCE",
+      "status": "NEEDS_REVIEW",
+      "concern": "beta-launch-readiness-40-initiative-source-reference",
+      "owner": "Integrated Application Program",
+      "productionDate": "2026-11-16",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/BETA_BRANCH_COLLECTION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
       ]
     }
   ],
