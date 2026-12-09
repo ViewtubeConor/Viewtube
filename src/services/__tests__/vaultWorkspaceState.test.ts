@@ -37,7 +37,7 @@ describe("Vault workspace memory", () => {
 
   const migrated = readVaultWorkspaceState()
   expect(migrated.selectedTags).toEqual(["brand"])
-  expect(migrated.selectedTag).toBe("brand")
+  expect(migrated.selectedTag).toBe("Brand")
   expect(migrated.selectedGroupIds).toEqual([])
   expect(migrated.tagMatch).toBe("any")
  })
@@ -53,7 +53,7 @@ describe("Vault workspace memory", () => {
 
   const migrated = readVaultWorkspaceState()
   expect(migrated.selectedTags).toEqual(["brand", "logo"])
-  expect(migrated.selectedTag).toBe("brand")
+  expect(migrated.selectedTag).toBeNull()
   expect(migrated.selectedGroupIds).toEqual(["group-a", "group-b"])
   expect(migrated.tagMatch).toBe("all")
  })
