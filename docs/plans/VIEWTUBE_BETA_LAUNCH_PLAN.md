@@ -1,5 +1,5 @@
 **Production Date:** 2026-12-04
-**Last Edited:** 2026-12-04
+**Last Edited:** 2026-12-08
 **Class:** PLAN
 **Status:** NEEDS_REVIEW
 **Concern:** invite-beta launch, security, release gates and creator first-run
@@ -43,7 +43,8 @@ This plan is an existing-work reconciliation, not a new launch authority:
 - Projects: `docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md`
 - Brain: `docs/domains/BRAIN.md`
 - Verification: `docs/governance/VERIFICATION.md`
-- Missing referenced beta-master/backlog names are recorded as historical references, not active authorities; no matching files exist at current main.
+- 40-initiative beta readiness reference: `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md` (supporting source; not a release status ledger)
+- The 40-initiative Beta Launch Readiness resource is preserved at `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md` as a supporting `REFERENCE / NEEDS_REVIEW`; it does not replace this launch plan or the Task Index. Other missing beta-master/backlog names remain historical references and must not be recreated without prior-art review.
 
 Convergence decision: **MERGE** the donor material into this active plan and **EXTEND** the existing release runbook, account target and Top 25 blocker list. Do not create a second beta status ledger or private task register.
 
