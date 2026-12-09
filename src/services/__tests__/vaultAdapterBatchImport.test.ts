@@ -35,7 +35,7 @@ describe("Vault batch asset storage", () => {
 
   expect(created).toHaveLength(3)
   expect(new Set(created.map((asset) => asset.id)).size).toBe(3)
-  expect(listVaultAssets().map((asset) => asset.name)).toEqual(["three.png", "two.png", "one.png"])
+  expect(listVaultAssets().map((asset) => asset.name)).toEqual(["one.png", "two.png", "three.png"])
   expect(setItem.mock.calls.filter(([key]) => key === "vt_creator_vault_assets_v1")).toHaveLength(1)
   setItem.mockRestore()
  })
