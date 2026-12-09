@@ -51,7 +51,7 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 | Provenance | `docs/recovery/task-index/PROVENANCE.md` — hashes, row-level comparison, duplicate analysis, and source caveats |
 | Authority bind map | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
 | Wire major→micro to `vt-*` | Sovereign block mirrored; verified union 1,577 unique IDs / 36 modules |
-| Land full HTML on branch | `docs/recovery/task-index/ViewTube-Task-Index.html`; 568,220 bytes; 36 modules / 1,577 unique IDs; reconstructed baseline only |
+| Land full HTML on branch | `docs/recovery/task-index/ViewTube-Task-Index.html`; 568,615 bytes; 36 modules / 1,577 unique IDs; visibly labelled local recovery baseline; reconstructed baseline only |
 | Remaining source-of-truth gap | `ViewTube-Task-Index5.html` (1,598 claim) not found; VT15 `savedAt:null`; canonical repo/writer unresolved |
 
 ### Phase C — Log system — **IN PROGRESS**
