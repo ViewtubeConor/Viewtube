@@ -253,6 +253,7 @@ The following is the initial consolidation set found on the current repository d
 - `docs/plans/VIEWTUBE_BRAIN_MODEL_GATEWAY_CONVERGENCE_PLAN_2026-10-29.md` — BrainModelGateway convergence plan.
 - `tasks/p1-canonical-system-integration/workstreams/gemini-governance/plan.md` — P1 Gemini governance implementation phases and PR reconciliation.
 - `docs/audits/VIEWTUBE_SOURCE_CODE_AI_GENERATION_AUDIT_2026-10-29.md` and `docs/audits/VIEWTUBE_UI_COVERAGE_AND_LEGACY_SURFACE_AUDIT_2026-10-30.md` — generation caller and UI coverage audits.
+- `docs/audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md` — current-default-branch source reconciliation, existing task references, credit/Stripe findings and Phase 0 evidence gaps.
 - `docs/brain/UNIFIED_AI_SYSTEM_CANONICAL_CONSOLIDATION_CONTRACT_2026-09-17.md` — historical donor; Brain authority now supersedes it for Brain ownership.
 
 ### Billing, credits and Stripe prior art
@@ -284,6 +285,21 @@ No separate active Stripe-only domain authority was identified in this initial s
 - `server/account-auth.mjs` — authenticated account endpoints including AI-credit operations.
 - `scripts/check-billing-env.mjs` and `.env.billing.example` — environment contract and preflight.
 - `src/services/brain/BrainRuntimeSnapshot.ts` — read-side trace/provenance projection; reuse, do not duplicate.
+
+## Phase 0 source reconciliation record
+
+The first source reconciliation is recorded in `docs/audits/AI_PLATFORM_MONETIZATION_PHASE_0_RECONCILIATION_2026-12-09.md`.
+
+- Audited default branch: `fix/studio-controls-regression-recovery-2026-10-31`.
+- Audited HEAD at inspection time: `103fccd2561cf19db3deab1f52ad9b6b75d13235`.
+- Core Gemini, account ledger, account-auth, Stripe billing, account settings and Task Index sources were inspected.
+- The current account credit endpoint performs immediate consumption using a client-supplied credit quantity; the current account-store path does not expose the donor reserve/settle/release lifecycle.
+- Stripe billing writes JSON entitlement/referral/project files separately from the account-store PostgreSQL-or-development-file ledger/subscription store.
+- The inspected Stripe verifier has HMAC comparison but no timestamp-tolerance check; unknown top-up SKUs fall through to a 50,000-credit grant; subscription credit grant handling covers both checkout completion and invoice-paid events.
+- Gemini pricing remains explicitly unverified; the provider service still resolves browser keys and Vite-prefixed environment keys; generation caller migration and live certification remain incomplete.
+- Existing Task Index candidates include VT-1502, VT-1520–1529, VT-1537–1542, VT-1727, VT-1851–1853, VT-2190–2196, VT-2653, VT-2711 and VT-2778. Task lifecycle was not changed.
+
+**Phase 0 is PARTIAL.** A fresh scanner artifact at the audited SHA, donor source/test comparison, Stripe test-mode verification and deployment/runtime certification are still required. See the linked audit for evidence and explicit non-claims.
 
 ## 6. Reconciled decisions and known risks
 
