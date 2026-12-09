@@ -1798,6 +1798,25 @@
         "docs/governance/TASK_AUTHORITY.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-STUDIO-PR1-PATHS",
+      "path": "docs/domains/studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md",
+      "class": "AUDIT",
+      "status": "INITIAL / PARTIAL",
+      "concern": "pr1-studio-controls-toolbox-source-path-disposition",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
