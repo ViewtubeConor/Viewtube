@@ -71,6 +71,16 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 
+## Registered domain authorities
+
+The canonical domain directory is `registry.json` (entries with class `DOMAIN_AUTHORITY`). Current domain authorities relevant to the Sovereign System mission:
+
+- [Studio Controls](domains/STUDIO_CONTROLS.md) — primitives, tokens, control CSS, catalog, and visual certification.
+- [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — beta branch provenance, feature preservation, and selective integration.
+- [Beta Launch Readiness 40-Initiative Reference](references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md) — preserved branch reference; initial baseline only, not a release authority.
+
+Domains are independent siblings under shared governance. No pairwise cross-domain system is created by default.
+
 ## Documentation operations
 
 | Subject | Canonical document |
@@ -82,8 +92,9 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## UI implementation guide
 
-- [Studio Controls Authoring Guide](Studio-Controls-Authoring-Guide.md)
+- [Studio Controls Authoring Guide](ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md)
 - [Studio Controls Global Defaults & Exception Index](ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md)
+- [Legacy Studio Controls Authoring Guide donor](Studio-Controls-Authoring-Guide.md) — preserved prior art; not the active authoring guide.
 
 ## Current implementation / conversation records
 
