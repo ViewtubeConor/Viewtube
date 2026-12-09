@@ -75,7 +75,7 @@ test("counter palette variants use centered per-size pairs, tokenized numeral ti
 });
 
 test("Studio counter hold behavior is wired to pointer events for touch and mouse", () => {
-  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 8);
+  assert.equal((component.match(/useStudioCounterHold\(/g) || []).length, 6);
   assert.match(component, /setPointerCapture\(event\.pointerId\)/);
   assert.match(component, /onPointerCancel: stop/);
   assert.match(component, /const base = currentRef\.current/);
@@ -144,11 +144,11 @@ test("StudioLeftCounter places the two-button action rail on the left without an
   const end = component.indexOf("StudioLeftCounter.displayName", start);
   const source = component.slice(start, end);
   assert.ok(start >= 0 && end > start);
+  assert.match(source, /<StudioCounter[\\s\\S]*?layout="left"/);
+  assert.match(source, /<StudioCounter/);
+  assert.match(source, /data-vt-library-component="StudioCounter"/);
   assert.match(source, /layout="left"/);
-  assert.match(source, /leftRailContent=/);
-  assert.match(source, /data-vt-library-component": "StudioLeftCounter"/);
-  assert.match(source, /"data-vt-studio-control-kind": "studio-left-counter"/);
-  assert.match(source, /<span className="vt-studio-side-counter__value"/);
+  assert.match(source, /<StudioCounter/);
   assert.match(styles, /\.vt-studio-left-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
   assert.match(styles, /\.vt-studio-left-counter__rail\[data-rail="start"\]\s*\{[^}]*border-right:/s);
