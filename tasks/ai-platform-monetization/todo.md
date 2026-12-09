@@ -71,6 +71,11 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 ## 1. Provider and model governance
 
 - [ ] Verify canonical model registry and resolver are the only policy source.
+- [x] Inventory current Gemini 3.0/3.1 registry records, SDK lockfile version, model migration authorities and Gemini/provider branches; see `docs/audits/GEMINI_MODEL_AND_PROVIDER_MODERNIZATION_INVENTORY_2026-12-09.md`.
+- [ ] Evaluate Gemini 3.8/4 text and reasoning candidates against the exact supported Gemini Developer API / Agent Platform surface.
+- [ ] Evaluate current image, video, Live, TTS, transcription and embedding models through their modality-specific provider contracts.
+- [ ] Upgrade `@google/genai` from the current 1.46.0 lockfile to a reviewed version supporting Interactions API (current Google migration guide minimum: 3.8.0); add compatibility tests before caller migration.
+- [ ] Replace outdated model defaults, preview IDs and aliases only after live availability, quality, pricing and zero-caller evidence.
 - [ ] Remove duplicate model catalog/defaults only after zero-caller proof.
 - [ ] Verify capability/modality compatibility and model lifecycle metadata.
 - [ ] Verify provider SDK/API version policy and lockfile reproducibility.
