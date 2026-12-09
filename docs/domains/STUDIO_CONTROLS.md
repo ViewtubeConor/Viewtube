@@ -85,9 +85,9 @@ Use the repository's current Verification authority and the existing Studio work
 
 This authority is being registered from the current integration branch, not certified against production `main`.
 
-- PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub's latest PR metadata reports 1,661 changed files, 8,940 commits, 399,550 additions, 7,710 deletions, and `mergeable=false`.
+- PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub metadata observed 2026-12-09 reports 1,677 changed files, 8,961 commits, 402,134 additions, 7,890 deletions, and `mergeable=false`. The changed-file listing contains 1,677 paths; 528 match Studio, control, toolbox, beta, or Sovereign governance search terms. This is a search-filter count, not 528 verified unique features.
 - The PR description reports a passing build and two focused checks, but also five remaining full-focus-audit failures and no browser/screenshot verification. These are PR-reported results, not tests rerun by this domain-registration change.
-- A fully paginated branch-name search for `studio` returned 563 unique candidate branches. This intentionally broad search includes Brain, Vault, calendar, test, audit, and other branches that mention Studio; it is a discovery pool, not a validated count of Studio Controls source branches. This is a source pool, not proof that all 562 are Studio Controls branches or contain unique, unmerged work.
+- A branch-name search for `studio` returned a broad candidate pool (the prior inventory recorded 563 names). The query intentionally includes Brain, Vault, calendar, test, audit, and other branches that mention Studio; it is not a validated count of Studio Controls source branches or proof that candidates contain unique, unmerged work.
 - The Beta Branch Collection currently has file-level overlap with this domain in the Studio defaults index, component-library source of truth, token hierarchy, confirmed primitive catalog and tests, StudioPanelAccordion, and Studio control CSS. Route each overlapping file to its owning domain and preserve its branch/commit provenance. This is a specific coordination need, not justification for a permanent cross-domain system.
 
 No Studio branch has been merged or deleted by this registration.
@@ -130,3 +130,8 @@ The calendar/global-primitive donor includes some explicit black text/stroke/foc
 ## Preserved Master–Studio donor resources
 
 The historical Master–Studio audit package is preserved and routed through [`docs/domains/studio-controls/DONOR_RESOURCE_INDEX.md`](studio-controls/DONOR_RESOURCE_INDEX.md). It includes the 113-path ledger, capability-home and source audits, calendar/resource-library/analytics/Brain consumer audits, backend/Vault/Brain branch audits, a historical Calendar plan, and the archived Master–Studio handoff. All are registered as `NEEDS_REVIEW` references; none supersedes this domain authority or the owning domain for cross-domain capabilities.
+
+
+## Current PR #4 lineage check — 2026-12-09
+
+The active domain-registration PR is [#4](https://github.com/ViewtubeConor/viewtube/pull/4), head `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`, based on `fix/studio-controls-regression-recovery-2026-10-31`. The current comparison is 89 commits ahead / 18 behind, status `diverged`; GitHub reports `mergeable=false`. This is branch drift, not evidence that the domain documentation is wrong. Refresh from the latest base before merge; preserve the existing domain inventory and re-check conflicts. No merge is authorized by this record.
