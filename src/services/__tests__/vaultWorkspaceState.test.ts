@@ -29,6 +29,14 @@ describe("Vault workspace memory", () => {
    viewMode: "list",
   })
  })
+
+ it("drops group selections whose manual group no longer exists", () => {
+  localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
+   selectedGroupIds: ["deleted-group", "ungrouped"],
+  }))
+  expect(readVaultWorkspaceState().selectedGroupIds).toEqual(["ungrouped"])
+ })
+
 })
 
  it("migrates legacy full-page navigation and operations modules out of the compact workspace", () => {
