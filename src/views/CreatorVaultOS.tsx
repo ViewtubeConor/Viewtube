@@ -372,6 +372,10 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
+ useEffect(() => {
+  const liveGroupIds = new Set(manualCollections.map((group) => group.id))
+  setSelectedGroupIds((current) => current.filter((id) => id === "ungrouped" || liveGroupIds.has(id)))
+ }, [manualCollections])
  const brandKit = useMemo(
   () => manualCollections.find((collection) => collection.role === "brand-kit") || null,
   [manualCollections],
@@ -958,6 +962,7 @@ const CreatorVaultOS: React.FC = () => {
  const removeManualCollection = (id: string) => {
   deleteVaultCollection(id)
   if (activeCollectionId === id) setActiveCollectionId(null)
+  setSelectedGroupIds((current) => current.filter((groupId) => groupId !== id))
   if (targetCollectionId === id) setTargetCollectionId("")
   setManualCollectionRefresh((value) => value + 1)
  }
