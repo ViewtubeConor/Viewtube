@@ -32,6 +32,12 @@
 | `docs/domains/BETA_BRANCH_COLLECTION.md` | Branch provenance, feature preservation and donor routing; identifies partner research and billing/AI-credit work | Cross-reference; does not own partnerships or billing |
 | `docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md` | 121-commit source inventory; six product-research/partnership commits; 35 account/billing/AI-credit commits | Preserve provenance; route implementation to existing owners |
 | `docs/brain/VIEWTUBE_AI_SYSTEMS_MASTER_RESOURCE.md` | Historical AI systems management/agent orientation donor with supersession notice | Reference only; Brain domain remains current AI authority |
+| `docs/references/DEEP_RESEARCH_CONSTRUCTION_SOURCE.md` | Master research source with Revenue & Partnership Hub concept: RPM modeling, sponsor tracker, BrandConnect concepts, affiliate/storefront logic and media kit; also provider/resource/economics planning | Preserve as research source; route runtime truth to owning domains |
+| `docs/product/VIEWTUBE_STUDIO_HUB_TEN_TOOL_ARCHITECTURE.md` | Studio Hub tool concepts including sponsorship/affiliate/licensing opportunities and sponsor packages/media kits | Historical product specification; header names an older repository, so verify before treating as current |
+| `docs/architecture/VIEWTUBE_WIDGET_DASHBOARD_MASTER_RESOURCE.md` | Dashboard/widget planning and creator operations catalog context | Preserve widget donor provenance; widget architecture remains separate |
+| `docs/architecture/widget-dashboard-master-resource/artifacts/DASHBOARD_WIDGET_AND_40_SIGNATURE_SYSTEMS_CATALOG.html` | Identifies Sponsorship Pipeline II, Sponsor Fit Calculator and Sponsor Inventory with donor dispositions | Reconcile into one commercial pipeline; catalog presence is not production implementation |
+| `docs/plans/CONSOL-BETA-LAUNCH.json` | Structured Beta Launch donor/source disposition, including provider/resource recommendations | Preserve as beta consolidation evidence; not a grant registry |
+| `ideas/registry.json`; `ideas/MASTER_IDEAS.md` | Existing governed idea intake, consolidation and generated master ideas | Route uncommitted product/business ideas through existing Ideas Library; do not create a parallel ideas registry |
 | `docs/plans/studio-hub-tool-prompts/11-revenue-architect.md` | Revenue opportunity mapping, scenario planning and existing capability reuse instructions | Retain as implementation prompt donor; update stale repository/branch metadata when next edited |
 | `docs/plans/VIEWTUBE_PROVIDER_CREDENTIAL_SECURITY_AND_BYOK_PLAN_2026-10-29.md` | BYOK, provider credential boundaries and credit/security approval questions | Historical plan donor; it names an older repo/branch and requires current-baseline review |
 | `tasks/VIEWTUBEX_Top_25_Priorities.md` | Billing/credit integrity, server-side metering, Postgres persistence and branch divergence risks | High-priority source for Billing/Account owner reconciliation; do not treat as partnership plan |
@@ -81,6 +87,14 @@ The playbook treats all 12 as prospects/program leads, not accepted relationship
 - Betaworks — media/consumer product thesis and creator workflow feedback.
 
 All four are draft recipient hypotheses. Founder evidence, recipient fit and official application/contact routes must be verified before sending.
+
+### 3.4 Named provider and credit-program references
+
+The historical partner playbook's program-credit section explicitly names Google Cloud, Microsoft, AWS, Vercel and Pinecone as sources of historical program-benefit figures. Those amounts, eligibility rules, dates, referral routes, expiry and stackability were not freshly verified in that source and must not be reused as current offers. The 12-partner list also includes NVIDIA Inception, Hugging Face and IBM/watsonx as technology ecosystem prospects. These are prospect/program research targets, not awarded credits or confirmed partnerships.
+
+### 3.5 Grant/funding source gap
+
+The inspected current-branch tree and targeted repository searches did not identify a dedicated grant opportunity register, grant application tracker, or named government/foundation grant pipeline. Grants and non-dilutive funding are therefore new research/operational scope in this domain, not an inherited active application system. The source map should be extended only when specific official programs and eligibility evidence are found.
 
 ### 3.3 Additional partner segments
 
@@ -139,6 +153,7 @@ Only the commercial/partner/funding aspects are owned by this domain. Product ca
 1. The four historical partner/research documents are absent at their original paths on the inspected branch; source content remains recoverable at the immutable commit URLs above.
 2. The old Master Knowledge Base navigation file is not present at its historical path in the inspected branch; do not recreate it as a second index.
 3. Current official program eligibility, credit amounts, application windows, geography, terms, contacts and referral paths have not been freshly verified.
+3a. No named grant/foundation application pipeline was located in this initial repository search; a grant-discovery source audit remains open.
 4. No applications, meetings, accepted partners, pilots, awards, investments, credits or endorsements are evidenced by these documents.
 5. No complete external award/grant ledger or deployed partnership CRM was identified in this scan.
 6. The historical 75-proposal resource includes provider and product ideas beyond this domain; all need owner routing and current feasibility checks.
