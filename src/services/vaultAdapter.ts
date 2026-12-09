@@ -60,6 +60,7 @@ export interface VaultAssetSearchInput {
  orientation?: "all" | "landscape" | "portrait" | "square" | null
  updatedAfter?: number | null
  updatedBefore?: number | null
+ assetIdAllowList?: readonly string[] | null
  limit?: number
 }
 
@@ -73,9 +74,13 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
  const tags = (input.tags || []).map((tag) => tag.trim().toLowerCase()).filter(Boolean)
  const tagMode = input.tagMode || "all"
  const limit = Math.max(1, Math.min(100, input.limit || 25))
+ const assetIdAllowList = input.assetIdAllowList == null
+  ? null
+  : new Set(input.assetIdAllowList)
 
  const filtered = listVaultAssets()
   .filter((asset) => {
+   if (assetIdAllowList && !assetIdAllowList.has(asset.id)) return false
    if (input.projectId != null && asset.projectId !== input.projectId) return false
    if (input.projectName != null && asset.projectName !== input.projectName) return false
    if (input.toolId != null && asset.toolId !== input.toolId) return false
