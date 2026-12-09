@@ -87,9 +87,9 @@ A creator can import files, have their types detected automatically, assign tags
 - [x] Add row selection and Apply to N selected controls for tags and groups.
 - [ ] Keep per-row tag/group editing and make the imported default tag visible and removable.
 - [ ] Apply import defaults at staging time; changing defaults later must not rewrite existing staged rows.
-- [ ] Add group multi-select and optional canonical Project assignment during import.
+- [x] Add group multi-select and canonical Project-ID assignment during import; free-text project names are not accepted.
 - [ ] Replace the two-mode choice with Skip review when no duplicates, preserving safe duplicate-preflight behavior.
-- [ ] Add actionable preflight failures, retry, per-file progress and batch summary.
+- [x] Add actionable preflight failures, retry, per-file task progress, and batch import summary; failed rows remain staged and cannot be ingested until retried or rejected.
 - [ ] Preserve exact-duplicate resolution to the existing canonical asset.
 - [x] Retain Zone Tag as a drop-to-import tag action, not a second library filter.
 
@@ -152,7 +152,7 @@ Do not automatically create sixty implementation tasks from the sixty ideas. Ide
 - **Isolated implementation branch:** `codex/vault-service-foundations-2026-12-09`, based on that exact branch head. No production/default branch was modified.
 - **Implemented:** MIME/extension/magic-byte detection; immutable detected type; pending tag/group helpers; batch asset creation; batch group membership; stale membership cleanup; group allow-list filtering before limit; unassigned/untagged search; persistent multi-group/multi-tag state; Groups/Tags toolbar legends; ANY/ALL; counts; progressive loading; requested sort dimensions; simplified import staging with default groups/tags, bulk apply and selected-row apply; skip-review checkbox.
 - **Tests added/updated:** Vault import, library-filter helper, adapter, manual-collection and workspace migration coverage; updated the manual-collection view contract test for centralized group filtering.
-- **Not yet certified:** Tests, TypeScript, lint, production build and desktop/mobile runtime flows have not been executed in this environment. Phase 1/2/3 acceptance gates remain open until those results are recorded. The import flow still needs canonical Project-ID assignment, per-row group editing, failed-preflight retry/error display and final progress/summary verification.
+- **Not yet certified:** Tests, TypeScript, lint, production build and desktop/mobile runtime flows have not been executed in this environment. Phase 1/2/3 acceptance gates remain open until those results are recorded. The implementation now includes canonical Project-ID assignment, per-row group editing, failed-preflight error display/retry, safe duplicate holdback and batch summaries. Runtime and CI verification remain open.
 - **Next:** run focused CI and resolve failures; complete remaining import recovery/project assignment; then verify desktop/mobile and update the action capability map from tested behavior.
 
 ### Key risks
