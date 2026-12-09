@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-06",
+  "lastEdited": "2026-12-09",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -1245,6 +1245,25 @@
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
         "docs/governance/TASK_AUTHORITY.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-HTML",
+      "path": "docs/recovery/task-index/ViewTube-Task-Index.html",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "shared-human-agent-task-index-workspace",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/VERIFICATION.md"
       ]
     }
   ],

@@ -1,29 +1,31 @@
-# Task Index provenance (recovered 2026-12-08)
+# Task Index provenance — established operational workspace
 
-## Donors
+**Last Edited:** 2026-12-09
 
-| File | Schema | Tasks | Notes |
-|------|--------|-------|-------|
-| ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html | VT14 | 1,297 | Subset of VT15 IDs |
-| ViewTube-Task-Index(5).html | VT15 | 1,542 | Merge base |
+## Canonical artifact
 
-## On branch
+- **Path:** `docs/recovery/task-index/ViewTube-Task-Index.html`
+- **Baseline:** recovered VT15 `ViewTube-Task-Index(5).html`
+- **Established corpus:** 1,577 unique task IDs across 36 modules.
+- **Composition:** 1,542 VT15 tasks (`vt-0193`–`vt-2939`) plus 35 Sovereign Master tasks (`vt-2940`–`vt-2974`).
+- **Embedded operating skill:** `ViewTube Task Index — Shared Manager Skill`, accessible through the HTML's **Edit AI Skill** control.
+- **Shared persistence:** Git version history. Browser localStorage is per-device working state, not shared synchronization.
 
-| Artifact | Path |
-|----------|------|
-| Sovereign module tasks (JSON) | `docs/recovery/task-index/sovereign-module-tasks.json` |
-| This provenance | `docs/recovery/task-index/PROVENANCE.md` |
+## Operational model
 
-## Merged HTML working copy
+The HTML is the shared task workspace and human-facing UI. Human maintainers edit through the browser controls and Save Changes; AI agents and developers update the same file through Git. Every shared update lands at the canonical path. Task Authority remains the governing contract for stable IDs, lifecycle, acceptance, evidence and DONE.
 
-- **Workspace:** `artifacts/task-index/ViewTube-Task-Index.html` (1,577 tasks; VT15 + sovereign module through **vt-2974**)
-- **Gitignore:** repo rule `docs/*` ignores normal add — use `git add -f docs/recovery/task-index/ViewTube-Task-Index.html` in Codespaces to land full HTML
-- **Module:** `sovereign-master-system` — 35 tasks (`vt-2940`–`vt-2974`)
+The historical 1,598-task count is not a blocker for this operational baseline. Continue with the established 1,577 tasks; do not pause implementation to recover alternate historical source bytes.
 
-## New task block (2026-12-08 evening)
+## Validation record
 
-`vt-2965` task-creation rules · `vt-2966` finishing skill · `vt-2967` logging instructions on Master · `vt-2968` land HTML · `vt-2969`–`vt-2974` handoff/steward/registry/verify
+- ROADMAP parsed: 36 modules / 1,577 tasks.
+- Unique task IDs: 1,577 / 1,577.
+- Sovereign module: 35 records, `vt-2940`–`vt-2974`.
+- Embedded manager skill present and editable in the UI.
+- HTML inline JavaScript syntax checked with Node.
+- Browser runtime rendering was attempted in headless Chromium but did not complete in the available execution window; do not treat visual/runtime behavior as certified from this check alone.
 
-## Policy
+## Source preservation
 
-Preserve IDs. Evidence before Finished. Log email: `Viewtubeconor@proton.me`.
+The original VT15 donor is preserved in the ChatGPT Library. The canonical repository copy is the maintained operational artifact. Historical donors remain recovery material, not competing active workspaces.

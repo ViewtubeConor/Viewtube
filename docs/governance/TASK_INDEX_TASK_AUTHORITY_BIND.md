@@ -1,9 +1,9 @@
 # Task Index ↔ Task Authority Bind
 
 **Production Date:** 2026-09-26  
-**Last Edited:** 2026-12-08  
+**Last Edited:** 2026-12-09  
 **Class:** SPECIFICATION  
-**Status:** ACTIVE / INTERIM — READ, RECONCILE, PROPOSE UNTIL WRITER CERTIFIED  
+**Status:** ACTIVE / SHARED HTML WORKSPACE  
 **Concern:** Task Index display-state mapping and canonical Task Authority mutation boundary  
 **Owner:** Task Authority  
 **Registry ID:** DOC-GOV-TASK-INDEX-AUTHORITY-BIND  
@@ -15,7 +15,7 @@
 | Layer | Role |
 |---|---|
 | **Task Authority** | Sole governed interface for canonical task identity and lifecycle mutation; validates proposals, owners, transitions, acceptance, evidence and history |
-| **Task Index HTML** | Human-facing roadmap/UI projection and continuity cache; `vt-*` IDs; eight display states; notes/badges/debug presentation |
+| **Task Index HTML** | Shared, source-controlled task workspace and human/agent/developer control surface; `vt-*` IDs; eight display states; notes/badges/debug presentation |
 | **Crown** | Mission/work-order coordination; read-only with respect to canonical task status |
 | **Sovereign Master** | Program front door, journal and major→micro mirror; read-only projection of task status |
 | **Conversation Handoffs** | Resumability and work provenance; not a task ledger |
@@ -50,20 +50,20 @@ Rules:
 - Donor `initialStatus` values and prior UI badges do not establish current canonical status.
 - Task Authority's DONE criteria and evidence assessments govern completion.
 
-## 4. Interim storage and mutation policy — no dual writer
+## 4. Shared HTML workspace and controlled mutation
 
-Until Task Index VNext structured storage and a Task Authority-backed writer are fully established and certified:
+The canonical operational file is `docs/recovery/task-index/ViewTube-Task-Index.html`. It is the shared, source-controlled task workspace used by human maintainers, developers and AI agents.
 
-1. Treat recovered/legacy Task Index HTML files as donor/import sources and read-only projections.
-2. Agents, conversations, Crown, CI and reviewers may inspect, reconcile and propose task changes; they must not directly cycle HTML status, create canonical IDs, or edit canonical task state through a legacy HTML copy.
-3. Resolve the exact current canonical Task Index artifact, source repository/branch, live saved state and writer before any mutation.
-4. Submit identity/lifecycle changes through Task Authority with proposal ID, task ID or candidate, requested fields, rationale, acceptance criteria, evidence refs, source mission/conversation and creator-review requirement.
-5. Task Authority validates identity, owner, lifecycle transition, acceptance/evidence, consequential decision boundary and history append.
-6. The Task Index is updated/generated as a projection only through the certified writer/export path after the canonical mutation is accepted.
-7. Program-level progress in the Sovereign Master remains a read-only mirror; do not create a third ledger.
-8. Never infer current status from conversation memory, donor defaults, branch-only code or unverified screenshots.
+1. Human contributors may edit task text, display status, notes, tags, code/resource badges and the embedded skill in the HTML UI. Use **Save Changes** to export a self-contained snapshot, then commit that complete file to the canonical path.
+2. AI agents and developers may update the same canonical HTML directly in Git, provided they follow this Task Authority contract, preserve stable IDs, record rationale/evidence, validate the file and commit the complete result.
+3. The Task Index file in Git is the shared version. Browser localStorage is only a per-browser working copy and must never be treated as synchronized or newer than the latest repository version.
+4. Before editing, fetch the latest default-branch file. For parallel work, use separate branches/PRs or serialize commits; reconcile overlapping edits by stable task ID and preserve unique notes, code, resources and evidence.
+5. Task Authority remains the governing contract for task identity, lifecycle, acceptance, evidence and DONE. The HTML UI display state is the human-readable projection of those rules.
+6. Agents may update the HTML task workspace when authorized; they must not silently invent task IDs, renumber/reuse IDs, overwrite another contributor's newer work, or mark Finished/DONE without acceptance criteria and supporting verification evidence.
+7. Crown and the Sovereign Master remain read-only mirrors of canonical task status. Conversation handoffs and work logs are provenance, not competing task ledgers.
+8. Automation may validate and prepare reviewable changes; destructive edits, task deletion, mass status rewrites and consequential governance changes require explicit review.
 
-This supersedes the earlier interim dual-write instruction that allowed agents to update legacy Task Index HTML status directly. The earlier rule conflicts with the current Task Authority constitution and is no longer active.
+This establishes one shared task workspace for human and non-human contributors while retaining Task Authority as the governing lifecycle/evidence contract. Git commit history is the shared change record; the HTML's embedded session/debug logs provide task-level context.
 
 ## 5. Mutation proposal protocol
 
@@ -90,12 +90,8 @@ DONE requires:
 
 Code existence, a passing build, a merged PR, or discussion alone is insufficient.
 
-## 7. Next bind steps
+## 7. Operating rule
 
-1. Recover the exact `ViewTube-Task-Index5.html` source cited as 1,598 tasks and compare it with the recovered 1,542-row VT15 donor.
-2. Recover the latest saved HTML export or current browser state; the recovered Library donor has `savedAt:null`.
-3. Resolve the intended canonical repository and writer with the creator; do not write to another repository without authorization.
-4. Reconcile the 35 sovereign module records and their provenance against the selected canonical corpus.
-5. Certify a single Task Authority-backed writer and projection/export path before any task mutation.
-6. Keep Crown read-only on canonical status.
+Continue from the established 1,577-task, 36-module HTML workspace. Do not hold implementation work for the unresolved historical 1,598 count. Keep the file, its embedded manager skill, and its Git history current. Verify the HTML's interactive behavior when practical; distinguish source/syntax validation from browser runtime verification.
 
+Crown remains read-only on canonical task status.

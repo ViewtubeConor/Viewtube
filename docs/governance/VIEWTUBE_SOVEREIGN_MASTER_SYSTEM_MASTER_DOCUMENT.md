@@ -3,13 +3,13 @@
 ## Master Operating Document, Work Register, Logs, Indexes, and Agent Instructions
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER`  
-**Status:** `FOUNDATION / TASK INDEX LANDED (JSON) · MANAGEMENT SKILLS ACTIVE`  
+**Status:** `FOUNDATION / SHARED TASK INDEX HTML ESTABLISHED · MANAGEMENT SKILL EMBEDDED`  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Preferred program log email:** `Viewtubeconor@proton.me`  
 **AI agent prompt:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
-**Task Index:** `docs/recovery/task-index/` (see §4)  
+**Task Index:** `docs/recovery/task-index/ViewTube-Task-Index.html` (shared human/agent workspace; see §4)  
 **Sovereign tasks export:** `docs/recovery/task-index/sovereign-module-tasks.json` (`vt-2940`–`vt-2974`)
 
 > Single day-to-day front door: navigate → tasks → create/finish correctly → log → continue.
@@ -60,7 +60,7 @@ SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE �
 
 **Major:** Phase A done · B/C active · steward runbook ready.  
 **Micro:** `vt-2940`–`vt-2974` in module `sovereign-master-system`.  
-**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577** tasks in merged HTML working copy.
+**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577** tasks in the canonical source-controlled HTML workspace.
 
 ---
 
@@ -70,9 +70,9 @@ SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE �
 |---|---|
 | Sovereign tasks JSON (on branch) | `docs/recovery/task-index/sovereign-module-tasks.json` |
 | Provenance | `docs/recovery/task-index/PROVENANCE.md` |
-| Full merged HTML (workspace; `docs/*` gitignored) | `artifacts/task-index/ViewTube-Task-Index.html` — land with `git add -f docs/recovery/task-index/ViewTube-Task-Index.html` in Codespaces |
+| Canonical shared HTML workspace | `docs/recovery/task-index/ViewTube-Task-Index.html` — 1,577 unique tasks across 36 modules; human/agent/developer editable; manager skill embedded |
 
-**Integration:** UI status in Index · DONE policy via Task Authority · bind map for 8-status ↔ lifecycle.
+**Integration:** Task Index HTML is the shared source-controlled task UI · Task Authority governs identity/lifecycle/evidence/DONE · bind map defines the 8-status ↔ lifecycle relationship. Git commits share updates; browser localStorage remains device-local.
 
 ---
 
@@ -88,7 +88,7 @@ SEARCH → VERIFY → REUSE → UPDATE → EXTEND → COMBINE → CONSOLIDATE �
 6. Set acceptance criteria before moving past Started / into READY (Authority).  
 7. Tag Quick Win only for genuinely small, high-value items.
 
-**Where to create:** Task Index HTML (+ button on module) or controlled import into `sovereign-master-system` for program work.  
+**Where to create:** Task Index HTML (+ button on module) after searching existing IDs; commit the updated self-contained file to the canonical path.  
 **Do not** create parallel markdown/spreadsheet task ledgers.
 
 **Program IDs:** Sovereign block `vt-2940`–`vt-2974` (see JSON export).
