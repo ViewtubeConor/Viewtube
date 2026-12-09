@@ -39,6 +39,17 @@ A governed intake review answering:
 
 A handoff may be created immediately. Its work log must later be reconciled before the intake package is considered closed.
 
+
+## Agent session identity and resumption
+
+Every substantial work session records an optional `agentSession` object in the existing `worklog.json`, using the `agentSession` definition in `conversation-work-log.schema.json`. It captures the agent/session ID, platform and model, non-secret integration label, repository, branch and starting commit, mission/task references, inspected and modified paths, decisions, blockers, tests, verification, resulting commit, PR and exact next action.
+
+- Use stable session IDs that identify the work session without exposing personal account identifiers.
+- Record the integration/provider label, never credentials, tokens, private keys or secrets.
+- Preserve unknown values as null or an explicit UNKNOWN value only where the schema permits it; do not fabricate model, commit, PR or test evidence.
+- Update the same session record when resuming the same work; create a new session record only for a distinct agent session, retaining prior session records in the conversation package history when needed.
+- This metadata supports continuity and provenance; it does not create task ownership or authorize Task Authority mutations.
+
 ## Storage
 
 Each substantial conversation uses:

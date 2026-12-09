@@ -125,3 +125,16 @@ test("originating worklog records truthful statuses, document links and all nine
   assert.ok(worklog.branchPrReconciliation.every((entry) => branchClassifications.includes(entry.classification)));
   assert.ok(worklog.integrationGaps.every((entry) => axes.every((axis) => entry.maturity[axis])));
 });
+
+
+test("work-log schema and template support resumable agent-session identity and evidence", () => {
+  const session = schema.$defs.agentSession;
+  assert.ok(session, "schema is missing agentSession");
+  for (const key of ["agentId", "platform", "model", "integration", "repository", "branch", "startingCommit", "missionId", "taskIds", "filesInspected", "filesModified", "decisions", "blockers", "testsRun", "verification", "resultingCommit", "pullRequest", "nextAction"]) {
+    assert.ok(session.properties[key], `agentSession is missing ${key}`);
+  }
+  assert.ok(schema.properties.agentSession);
+  assert.ok(Object.hasOwn(worklogTemplate, "agentSession"));
+  assert.ok(Array.isArray(worklogTemplate.agentSession.filesInspected));
+  assert.ok(Array.isArray(worklogTemplate.agentSession.testsRun));
+});

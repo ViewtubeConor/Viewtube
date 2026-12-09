@@ -52,5 +52,25 @@
   "repository": null,
   "targetBranch": null,
   "executiveSummary": [],
-  "documents": []
+  "documents": [],
+  "agentSession": {
+    "agentId": "",
+    "platform": "",
+    "model": null,
+    "integration": null,
+    "repository": "",
+    "branch": "",
+    "startingCommit": "",
+    "missionId": null,
+    "taskIds": [],
+    "filesInspected": [],
+    "filesModified": [],
+    "decisions": [],
+    "blockers": [],
+    "testsRun": [],
+    "verification": [],
+    "resultingCommit": null,
+    "pullRequest": null,
+    "nextAction": ""
+  }
 }

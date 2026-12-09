@@ -61,6 +61,7 @@ Do not wait until context is already lost.
    Use the template in this skill. Include the readable checkbox instruction register, completed/unfinished work, branch/PR reconciliation, integration gaps, artifacts, blockers and exact next action.
 
 7. WRITE `worklog.json`
+   - record the current agent session using the optional `agentSession` schema object (identity, platform/model, integration label, repo/branch/base SHA, task refs, inspected/modified files, decisions, blockers, tests, verification, resulting commit/PR and next action); never store credentials or unnecessary personal identifiers;
    - one record per meaningful unit of work;
    - use the top-level `instructions`, `branchPrReconciliation` and `integrationGaps` collections where applicable;
    - preserve completed and unfinished work;

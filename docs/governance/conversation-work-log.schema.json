@@ -359,6 +359,9 @@
       "items": {
         "$ref": "#/$defs/document"
       }
+    },
+    "agentSession": {
+      "$ref": "#/$defs/agentSession"
     }
   },
   "additionalProperties": true,
@@ -759,6 +762,116 @@
         }
       },
       "additionalProperties": true
+    },
+    "agentSession": {
+      "type": "object",
+      "required": [
+        "agentId",
+        "platform",
+        "repository",
+        "branch",
+        "startingCommit",
+        "nextAction"
+      ],
+      "properties": {
+        "agentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "integration": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startingCommit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "missionId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "taskIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filesInspected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filesModified": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "testsRun": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resultingCommit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pullRequest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "nextAction": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
     }
   }
 }
