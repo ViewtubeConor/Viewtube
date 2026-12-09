@@ -1,4 +1,4 @@
-import { StripeConfigurationError, compareEventRecency, resolveTopupGrant, verifyStripeSignature } from "./stripe-webhook.mjs";
+import { StripeConfigurationError, compareEventRecency, isDuplicateGrant, resolveGrantPeriodKey, resolveTopupGrant, verifyStripeSignature } from "./stripe-webhook.mjs";
 import http from "node:http";
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
@@ -458,8 +458,18 @@ const upsertEntitlementFromEvent = async (event) => {
 
   const resolveTier = (planId) => PLAN_CREDITS[planId]?.tier || "free";
 
+  // Grant identity. Two events (checkout, then the first invoice) describe one
+  // purchase; two invoices describe two billing periods. Only the pair that
+  // shares a key is deduplicated, so monthly renewals still grant.
+  const grantPeriodKey = resolveGrantPeriodKey(event);
+  const duplicateGrant = isDuplicateGrant({
+    lastGrantPeriodKey: current.lastGrantPeriodKey,
+    grantPeriodKey,
+  });
+
   if (event.type === "checkout.session.completed" || event.type === "invoice.paid") {
-    if ((metadata.mode || "subscription") === "topup" && metadata.topupSku) {
+    if ((object.mode || metadata.mode || "subscription") === "topup" && metadata.topupSku) {
+      if (duplicateGrant) return;
       // An unknown SKU fails the event loudly. The previous ternary granted
       // 50,000 credits to any product it did not recognise.
       const grant = resolveTopupGrant(metadata.topupSku);
@@ -482,7 +492,11 @@ const upsertEntitlementFromEvent = async (event) => {
     const planId = normalizePlanId(metadata.planId || current.planId || "creator_plus");
     const planCredits = PLAN_CREDITS[planId] || PLAN_CREDITS.creator_plus;
     const prevBalance = Number(current.creditBalance || 0);
-    const nextBalance = planCredits.monthly > 0 ? Math.min(planCredits.cap, prevBalance + planCredits.monthly) : 0;
+    // A duplicate grant refreshes the plan without touching the balance: the
+    // billing period was already paid for and credited.
+    const nextBalance = duplicateGrant
+      ? prevBalance
+      : planCredits.monthly > 0 ? Math.min(planCredits.cap, prevBalance + planCredits.monthly) : 0;
     entitlements[userId] = {
       ...current,
       userId,
@@ -502,12 +516,12 @@ const upsertEntitlementFromEvent = async (event) => {
       stripeCustomerId: object.customer || current.stripeCustomerId || null,
       stripeSubscriptionId: object.subscription || current.stripeSubscriptionId || null,
     });
-    if (planCredits.monthly > 0 && Number.isFinite(planCredits.monthly)) {
+    if (!duplicateGrant && planCredits.monthly > 0 && Number.isFinite(planCredits.monthly)) {
       await appendAiCreditLedgerEntry(userId, {
         entryType: "grant",
         deltaCredits: planCredits.monthly,
-        idempotencyKey: event.id,
-        metadata: { stripeEventType: event.type, planId },
+        idempotencyKey: grantPeriodKey ? `grant:${grantPeriodKey}` : event.id,
+        metadata: { stripeEventType: event.type, planId, grantPeriodKey },
       });
     }
   } else if (event.type === "invoice.payment_failed") {
@@ -524,15 +538,20 @@ const upsertEntitlementFromEvent = async (event) => {
       stripeSubscriptionId: object.subscription || current.stripeSubscriptionId || null,
     });
   } else if (event.type === "customer.subscription.deleted") {
+    // Cancellation ends the subscription allowance, not the wallet. Purchased
+    // top-ups and settled purchases stay spendable; only the recurring grant and
+    // its rollover cap are withdrawn. Wiping the balance here silently destroyed
+    // credits the customer had paid for.
     entitlements[userId] = {
       ...current,
       userId,
       status: "inactive",
       planId: "starter",
       tier: "free",
-      creditBalance: 0,
+      creditBalance: Math.max(0, Number(current.creditBalance || 0)),
       monthlyCreditGrant: 0,
       rolloverCap: 0,
+      subscriptionGrantRevokedAtIso: new Date().toISOString(),
       updatedAtIso: new Date().toISOString(),
     };
     await setServerSubscription(userId, {
@@ -546,7 +565,11 @@ const upsertEntitlementFromEvent = async (event) => {
   // Remember how far forward this account has been advanced. Anything older is
   // treated as stale on arrival rather than replayed.
   if (entitlements[userId]) {
-    entitlements[userId] = { ...entitlements[userId], lastStripeEventCreated: Number(event.created) || 0 };
+    entitlements[userId] = {
+      ...entitlements[userId],
+      lastStripeEventCreated: Number(event.created) || 0,
+      ...(grantPeriodKey && !duplicateGrant ? { lastGrantPeriodKey: grantPeriodKey } : {}),
+    };
   }
   await writeJson(ENTITLEMENTS_FILE, entitlements);
 

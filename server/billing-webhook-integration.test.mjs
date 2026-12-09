@@ -42,3 +42,24 @@ test("stale events are dropped before entitlement mutation", () => {
   assert.ok(upsertIndex > recencyIndex, "recency must be checked before the entitlement is mutated");
   assert.match(source, /lastStripeEventCreated/);
 });
+
+test("subscription grants are deduplicated by billing period, not event id", () => {
+  assert.match(source, /resolveGrantPeriodKey\(event\)/);
+  assert.match(source, /isDuplicateGrant\(/);
+  assert.match(source, /if \(duplicateGrant\) return;/);
+  assert.match(source, /!duplicateGrant && planCredits\.monthly > 0/);
+  assert.match(source, /idempotencyKey: grantPeriodKey \? `grant:\$\{grantPeriodKey\}` : event\.id/);
+});
+
+test("cancellation withdraws the allowance without erasing the wallet", () => {
+  const cancelBlock = source.slice(
+    source.indexOf('event.type === "customer.subscription.deleted"'),
+    source.indexOf('event.type === "customer.subscription.deleted"') + 900,
+  );
+  assert.ok(cancelBlock.length > 100, "cancellation branch not found");
+  assert.doesNotMatch(cancelBlock, /creditBalance: 0/, "cancellation must not wipe purchased credits");
+  assert.match(cancelBlock, /creditBalance: Math\.max\(0, Number\(current\.creditBalance \|\| 0\)\)/);
+  assert.match(cancelBlock, /monthlyCreditGrant: 0/);
+  assert.match(cancelBlock, /rolloverCap: 0/);
+  assert.match(cancelBlock, /subscriptionGrantRevokedAtIso/);
+});

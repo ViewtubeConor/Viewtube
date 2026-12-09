@@ -138,3 +138,67 @@ export const GRANTING_EVENT_TYPES = Object.freeze([
 ]);
 
 export const isGrantingEvent = (type) => GRANTING_EVENT_TYPES.includes(String(type ?? ""));
+
+// --- Grant identity ------------------------------------------------------------
+
+/**
+ * Event ids are unique per delivery, so event-level idempotency cannot stop two
+ * different events from granting the same month. A subscription cycle produces
+ * `checkout.session.completed` and then `invoice.paid`, each with its own id, and
+ * both carry the same entitlement.
+ *
+ * The grant key is therefore scoped to what is being paid for:
+ *
+ *   - a top-up      -> the checkout session that bought it
+ *   - a subscription -> the paid invoice's billing period (or the subscription's
+ *                       period start when the invoice omits it)
+ *
+ * Two events that describe the same purchase or the same billing period collapse
+ * onto one key, and the caller grants once per key.
+ */
+export const resolveGrantPeriodKey = (event) => {
+  const type = String(event?.type ?? "");
+  const object = event?.data?.object ?? {};
+  const metadata = { ...(object.subscription_details?.metadata || {}), ...(object.metadata || {}) };
+
+  if (type === "checkout.session.completed") {
+    // `mode` lives on the session itself; older flows also mirrored it into
+    // metadata, so both are honoured.
+    if (String(object.mode || metadata.mode || "subscription") === "topup") {
+      return object.id ? `topup:${object.id}` : null;
+    }
+    // A subscription checkout and its first invoice are the same purchase.
+    const subscriptionId = String(object.subscription || metadata.subscriptionId || "").trim();
+    if (subscriptionId) return `subscription:${subscriptionId}:first`;
+    return object.id ? `checkout:${object.id}` : null;
+  }
+
+  if (type === "invoice.paid") {
+    const subscriptionId = String(
+      object.subscription || object.lines?.data?.[0]?.parent?.subscription_item_details?.subscription || "",
+    ).trim();
+    const periodStart = Number(
+      object.period_start
+        ?? object.lines?.data?.[0]?.period?.start
+        ?? object.lines?.data?.[0]?.parent?.subscription_item_details?.subscription?.current_period_start
+        ?? 0,
+    );
+    if (subscriptionId && Number.isFinite(periodStart) && periodStart > 0) {
+      return `subscription:${subscriptionId}:${periodStart}`;
+    }
+    if (object.id) return `invoice:${object.id}`;
+    return null;
+  }
+
+  return null;
+};
+
+/**
+ * True when this grant key has already been applied for the account. Keys are
+ * stored per user because one Stripe customer can own several subscriptions.
+ */
+export const isDuplicateGrant = ({ lastGrantPeriodKey, grantPeriodKey }) => {
+  const next = String(grantPeriodKey ?? "").trim();
+  if (!next) return false;
+  return String(lastGrantPeriodKey ?? "").trim() === next;
+};

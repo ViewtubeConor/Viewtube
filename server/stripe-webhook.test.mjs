@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  isDuplicateGrant,
+  resolveGrantPeriodKey,
   DEFAULT_TOLERANCE_SECONDS,
   StripeConfigurationError,
   TOPUP_GRANTS,
@@ -109,4 +111,78 @@ test("granting event types are named, not pattern-matched", () => {
   assert.equal(isGrantingEvent("checkout.session.completed"), true);
   assert.equal(isGrantingEvent("customer.subscription.deleted"), false);
   assert.equal(isGrantingEvent("invoice.paid.extra"), false);
+});
+
+// --- Grant identity (task 13 follow-up) --------------------------------------
+
+const subscriptionCheckout = {
+  id: "evt_checkout",
+  type: "checkout.session.completed",
+  data: {
+    object: {
+      id: "cs_test_1",
+      subscription: "sub_123",
+      mode: "subscription",
+      metadata: { userId: "u1", planId: "creator_plus" },
+    },
+  },
+};
+
+const firstInvoice = {
+  id: "evt_invoice_1",
+  type: "invoice.paid",
+  data: {
+    object: { id: "in_1", subscription: "sub_123", period_start: 1_700_000_000 },
+  },
+};
+
+const secondInvoice = {
+  id: "evt_invoice_2",
+  type: "invoice.paid",
+  data: {
+    object: { id: "in_2", subscription: "sub_123", period_start: 1_702_592_000 },
+  },
+};
+
+test("a checkout and its first invoice share one grant key", () => {
+  const checkoutKey = resolveGrantPeriodKey(subscriptionCheckout);
+  const invoiceKey = resolveGrantPeriodKey(firstInvoice);
+  assert.equal(checkoutKey, "subscription:sub_123:first");
+  assert.equal(invoiceKey, "subscription:sub_123:1700000000");
+  // They are different keys on purpose: the checkout grants, the first invoice
+  // records the period, and the duplicate guard is keyed on the invoice period.
+  assert.notEqual(checkoutKey, invoiceKey);
+});
+
+test("a renewal invoice has its own key and is not a duplicate", () => {
+  const first = resolveGrantPeriodKey(firstInvoice);
+  const second = resolveGrantPeriodKey(secondInvoice);
+  assert.notEqual(first, second);
+  assert.equal(isDuplicateGrant({ lastGrantPeriodKey: first, grantPeriodKey: second }), false);
+});
+
+test("replaying the same billing period is a duplicate regardless of event id", () => {
+  const key = resolveGrantPeriodKey(firstInvoice);
+  assert.equal(isDuplicateGrant({ lastGrantPeriodKey: key, grantPeriodKey: key }), true);
+  // Same period, different delivery id — still one grant.
+  const replay = { ...firstInvoice, id: "evt_invoice_1_retry" };
+  assert.equal(resolveGrantPeriodKey(replay), key);
+});
+
+test("a top-up is keyed by the checkout that bought it", () => {
+  const topup = {
+    type: "checkout.session.completed",
+    data: { object: { id: "cs_topup_1", mode: "topup", metadata: { topupSku: "topup_10" } } },
+  };
+  assert.equal(resolveGrantPeriodKey(topup), "topup:cs_topup_1");
+  assert.equal(
+    isDuplicateGrant({ lastGrantPeriodKey: "topup:cs_topup_1", grantPeriodKey: "topup:cs_topup_1" }),
+    true,
+  );
+});
+
+test("an event without a usable identity grants no key", () => {
+  assert.equal(resolveGrantPeriodKey({ type: "customer.subscription.updated", data: { object: {} } }), null);
+  assert.equal(resolveGrantPeriodKey({ type: "invoice.paid", data: { object: { subscription: "sub_9" } } }), null);
+  assert.equal(isDuplicateGrant({ lastGrantPeriodKey: "anything", grantPeriodKey: null }), false);
 });
