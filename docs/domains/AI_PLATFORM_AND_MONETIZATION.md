@@ -470,3 +470,12 @@ No live billing or hosted AI release is authorized by this document alone. Follo
 - Preserve historical donor files and record dispositions; do not delete useful prior art.
 - Do not mark tasks complete from code presence or PR merge alone. Require exact-target tests and runtime evidence where applicable.
 - Review rate cards and provider model lifecycle on a defined cadence; historical prices/model availability are never silently treated as current.
+
+
+## 11. Gemini model and provider modernization inventory
+
+The current model catalogue, SDK/API modernization gap, Gemini/provider branch inventory, linked plans and capability-specific model candidates are consolidated in [Gemini Model and Provider Modernization Inventory](../audits/GEMINI_MODEL_AND_PROVIDER_MODERNIZATION_INVENTORY_2026-12-09.md).
+
+Key finding: the current registry remains limited to Gemini 3.0/3.1 while Google's current model families include Gemini 3.8/4 and dedicated image, video, live audio, TTS, transcription and embedding models. The installed `@google/genai` dependency is still 1.46.0, below the current Interactions API migration guide's stated JavaScript SDK minimum of 3.8.0. These are migration candidates, not automatic defaults: validate against the exact Gemini Developer API / Agent Platform contract, supported project/key/region, quality, latency and current pricing before enabling.
+
+The existing Gemini governance, Brain gateway, prompt-quality, BYOK security and context-grounding authorities remain canonical. Do not create parallel registries, runtimes, gateways or migration plans.
