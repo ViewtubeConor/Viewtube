@@ -23,10 +23,10 @@ The current established corpus contains **1,577 unique tasks across 36 modules**
 
 | Contributor | How to work |
 |---|---|
-| Human maintainer | Open the HTML, edit task text/status/notes/badges, use Task Review and Edit AI Skill, then choose Save Changes. |
-| AI agent | Read the embedded skill and backend reference, fetch the latest canonical HTML, edit by stable VT ID, validate, and commit the complete file. |
+| Human maintainer | Edit task content, notes, tags and badges. Propose lifecycle/status changes through Task Authority; update the HTML projection only after the authorized decision/receipt, then save. |
+| AI agent | Read the embedded skill and backend reference, fetch the latest canonical HTML, edit non-lifecycle task content by stable VT ID, and prepare lifecycle proposals for Task Authority. Commit the complete file only after validating the change and its authority receipt. |
 | Developer | Treat the HTML as the shared task workspace; preserve its schema, task identity, controls, save/import behavior and responsive UI. |
-| Automation | May inspect, validate and prepare reviewable updates. It must not silently delete tasks, renumber IDs or mark work DONE without evidence. |
+| Automation | Read-only by default: inspect, validate and prepare reviewable proposals. It must not directly mutate canonical lifecycle/status, silently delete tasks, renumber IDs or mark work DONE. |
 
 **Git is the shared persistence and history layer.** Browser localStorage is a per-browser working copy; it is not a shared database and does not synchronize between devices or agents. A human shares browser edits by saving the self-contained HTML and committing it to the canonical path. Agents and developers share updates by committing that same file.
 
@@ -34,13 +34,13 @@ For concurrent work, fetch the latest file before editing and serialize commits 
 
 ## 3. Task Authority and status rules
 
-Task Authority (`docs/governance/TASK_AUTHORITY.md`) governs canonical identity, lifecycle, acceptance, evidence and DONE decisions. The Task Index is the shared operational UI and versioned workspace through which contributors manage the roadmap.
+Task Authority (`docs/governance/TASK_AUTHORITY.md`) governs canonical identity, lifecycle, acceptance, evidence and DONE decisions. The Task Index is the shared operational UI and versioned workspace. Its eight status controls are a display/projection surface; they do not independently authorize lifecycle changes. Record an accepted Task Authority mutation proposal/history receipt before changing the corresponding status projection. Until that receipt-backed writer path is implemented and certified, use READ / RECONCILE / PROPOSE for lifecycle/status fields.
 
 The eight UI states remain:
 
 Not Started · Started · Nearly Finished · Finished · Urgent · Needs Clarification · Deferred · Needs Debugging.
 
-Their mapping is defined in `TASK_INDEX_TASK_AUTHORITY_BIND.md`. Finished/DONE requires observable acceptance criteria, required verification, supporting evidence and no mandatory blocker. A plan, code commit or conversation claim alone is insufficient.
+Their mapping is defined in `TASK_INDEX_TASK_AUTHORITY_BIND.md`. UI display states are not interchangeable with Task Authority lifecycle or health flags. Finished/DONE requires observable acceptance criteria, required verification, supporting evidence and no mandatory blocker. A plan, code commit or conversation claim alone is insufficient.
 
 Preserve existing `vt-*` IDs. Search before creating tasks. Do not reuse IDs. Merge tasks only when intended outcome and completion criteria materially overlap; preserve unique information and history.
 
@@ -55,11 +55,12 @@ The visible help panel at the top of the HTML also provides the quick-start inst
 1. Read the in-file skill and hidden `AI_BACKEND_REFERENCE`.
 2. Fetch the latest canonical HTML from the default branch.
 3. Locate the exact task by stable ID; inspect its notes, badges, debug history and related evidence.
-4. Make a focused task or module update. Search for duplicates before adding a task.
-5. Record meaningful rationale, acceptance criteria, evidence pointers and debug outcomes.
-6. Validate unique IDs, module integrity, eight-state behavior, search/filter, task editing, notes/badges, skill editing, import/export and self-contained save.
-7. Save/commit the complete HTML to `docs/recovery/task-index/ViewTube-Task-Index.html`.
-8. Record the commit, affected IDs, tests and remaining work in the relevant work log/handoff.
+4. Make a focused task or module content update. Search for duplicates before proposing a task.
+5. For identity/lifecycle/status changes, submit a Task Authority proposal with rationale, acceptance criteria, evidence and source refs; do not change the HTML status field before the proposal is accepted and receipted.
+6. Record meaningful rationale, acceptance criteria, evidence pointers and debug outcomes.
+7. Validate unique IDs, module integrity, eight-state display mapping, search/filter, task editing, notes/badges, skill editing, import/export and self-contained save.
+8. Save/commit the complete HTML to `docs/recovery/task-index/ViewTube-Task-Index.html` only for approved content/projection changes.
+9. Record the commit, affected IDs, Task Authority receipt, tests and remaining work in the relevant work log/handoff.
 
 ## 6. Scope and maintenance
 

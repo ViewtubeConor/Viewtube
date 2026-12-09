@@ -132,3 +132,8 @@ The user requested finalization of the existing Sovereign Master System, with re
 - Existing mission `VT-MISSION-current-main-backlog-reconciliation` is already in progress and blocks Task Index mutation until the VNext writer is resolved. External PR #529 is open/non-mergeable and overlaps registry, plan-family, archive and Integrated Application changes; treat it as read-only prior art.
 - Commit `ce04ef1cf662be3947641eb78e6b79db6e149f28` corrected the active agent-contract index/status vocabulary and preserved Herald donor history.
 - Master journal/account-email policy remains a creator decision; do not copy the account identifier into new handoffs.
+
+
+## 2026-12-09 continuation correction
+
+The current repository default branch was re-fetched and verified at execution start. Contrary to the initial LOG-PROGRAM-0009 inspection note, the canonical Task Index HTML is present at `docs/recovery/task-index/ViewTube-Task-Index.html` (blob `8df7feca3e716d5ec4ad17f8b1b3efa3fc8f96b8`). Its embedded ROADMAP parses to 1,577 rows, 1,577 unique valid VT IDs, zero duplicate IDs and 36 modules. The 44 `SOURCE_TASK_ADDITIONS` entries overlap existing ROADMAP IDs and are not additive task rows. The current branch is the repository default branch; production `main` was not modified by this continuation. Status/lifecycle projection edits remain READ / RECONCILE / PROPOSE until a Task Authority proposal/receipt-backed writer is certified. See Master journal LOG-PROGRAM-0010 and the revised Task Index guide.

@@ -1,7 +1,7 @@
 # ViewTube Sovereign Master System — Update Implementation Plan
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN`  
-**Status:** `ACTIVE / PHASE A DONE · B–C IN PROGRESS`  
+**Status:** `ACTIVE / PHASE A DONE · PHASE B DATA RECONCILED, WRITER BIND PARTIAL · PHASE C IN PROGRESS · D–F NOT CERTIFIED`  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
@@ -34,15 +34,17 @@
 
 TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 
-### Phase B — Task foundation — **IN PROGRESS**
+### Phase B — Task foundation — **DATA RECONCILED; AUTHORITY-WRITER BIND PARTIAL**
 
 | Item | Status |
 |---|---|
-| Recover Task Index donors | VT14/VT15 recovered; VT15 base + sovereign module |
-| Provenance | `docs/recovery/task-index/PROVENANCE.md` |
-| Authority bind map | `TASK_INDEX_TASK_AUTHORITY_BIND.md` |
-| Wire major→micro to `vt-*` | Sovereign block mirrored; full Index land pending |
-| Land full HTML on branch | Workspace artifact; Codespaces/git for ~568KB |
+| Canonical HTML artifact | Present at `docs/recovery/task-index/ViewTube-Task-Index.html` on default branch |
+| ROADMAP integrity | Parsed 36 modules / 1,577 rows / 1,577 unique valid IDs / zero duplicate IDs |
+| Corpus composition | VT15 baseline plus 35 sovereign tasks (`vt-2940`–`vt-2974`); 44 supplemental source rows are overlays, not extra tasks |
+| Provenance | `docs/recovery/task-index/PROVENANCE.md`; current artifact/path established |
+| Authority bind map | `TASK_INDEX_TASK_AUTHORITY_BIND.md`; lifecycle/status proposal boundary clarified in guide and agent prompt |
+| Writer certification | PARTIAL — browser save/export and Git path are documented; Task Authority receipt-backed lifecycle writer and live browser state are not certified |
+| Functional validation | Source/data parsed; full browser interaction/runtime and responsive UI validation remain unverified |
 
 ### Phase C — Log system — **IN PROGRESS**
 
@@ -91,7 +93,10 @@ One write path per concern · log at session boundaries · AI identity fields ·
 - [x] Closed logs have AI app, account email, conversation title  
 - [x] Closed logs have notes / ideas / resources / suggested tasks  
 - [x] Major→micro view exists and is read-only for status  
-- [x] Task Index recovered (donors + merge; full HTML path pending)  
+- [x] Canonical Task Index HTML present on default branch; ROADMAP integrity parsed (1,577 unique IDs / 36 modules)
+- [x] Current Task Index path and provenance recorded
+- [ ] Task Authority receipt-backed status projection writer certified
+- [ ] Browser save/export, search/filter, status display and mobile behavior manually verified  
 - [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
 - [ ] ≥1 donor harvested or explicitly deferred with owner  
@@ -101,8 +106,8 @@ One write path per concern · log at session boundaries · AI identity fields ·
 1. Steward runbook discipline (this section) every session  
 2. vt-2940 source inventory table (governance sovereign set)  
 3. vt-2941 PR #1290 reconciliation when ready  
-4. Land Task Index HTML under `docs/recovery/task-index/`  
-5. registry.json for new DOC-GOV / DOC-PROGRAM entries  
+4. Certify Task Authority proposal/receipt → Task Index status projection writer; keep lifecycle edits READ / RECONCILE / PROPOSE until then  
+5. Run existing document registry audit and register the seven missing sovereign governance/program sources  
 6. Phase D harvest matrix  
 
 ## 7. Risks

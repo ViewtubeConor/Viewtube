@@ -1265,6 +1265,135 @@
         "docs/governance/CONVERSATION_OS.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md",
+      "class": "PROGRAM",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-program-journal-and-operating-front-door",
+      "owner": "ViewTube Sovereign System Program",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CROWN.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md",
+      "class": "ACTIVE_PLAN",
+      "status": "ACTIVE",
+      "concern": "sovereign-master-system-phase-roadmap-and-acceptance",
+      "owner": "ViewTube Sovereign System Program",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/CROWN.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-SOVEREIGN-SYSTEM-INITIAL",
+      "path": "docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md",
+      "class": "PLAN",
+      "status": "REFERENCE",
+      "concern": "sovereign-system-initial-requirements-baseline",
+      "owner": "ViewTube Sovereign System Program",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERSATION_OS.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-SOVEREIGN-AI-AGENT-PROMPT",
+      "path": "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "sovereign-agent-session-and-task-index-operation-instructions",
+      "owner": "Conversation & Improvement OS + Task Authority",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CROWN.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-OPERATING-GUIDE",
+      "path": "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "task-index-workspace-operation-and-authority-boundary",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/recovery/task-index/PROVENANCE.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-AUTHORITY-BIND",
+      "path": "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "task-index-display-state-to-task-authority-mapping",
+      "owner": "Task Authority",
+      "productionDate": "2026-09-26",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/CONVERSATION_OS.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-TASK-INDEX-PROVENANCE",
+      "path": "docs/recovery/task-index/PROVENANCE.md",
+      "class": "REFERENCE",
+      "status": "ACTIVE",
+      "concern": "task-index-canonical-artifact-and-source-lineage",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [

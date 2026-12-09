@@ -111,3 +111,8 @@ Resolve the canonical Task Index writer/repository with the creator; reconcile t
 - Document-system logic: six competing ACTIVE concern groups. IDs, paths and supersession targets otherwise resolve.
 - `package.json` exposes `audit:documents`, `audit:ai-systems`, `audit:convergence` and focused tests. Ten GitHub Actions workflows were inspected; no dedicated scheduled governance-steward workflow was found.
 - These checks were reproduced against fetched repository data; no local checkout was available, so the actual npm commands/tests were not run.
+
+
+## 2026-12-09 default-branch reinspection correction
+
+The canonical Task Index HTML is present on the repository default branch at `docs/recovery/task-index/ViewTube-Task-Index.html`; the prior review statement that the current branch tree lacked it is superseded by this inspection. The embedded ROADMAP was parsed directly: 36 modules, 1,577 rows, 1,577 unique valid VT IDs, zero duplicate IDs. The 44 supplemental `SOURCE_TASK_ADDITIONS` rows repeat IDs already in ROADMAP and are overlays, not additional tasks. ROADMAP `initialStatus` values are baseline defaults, not current Task Authority state. The registry's six repeated concern groups are composed of REFERENCE/SPECIFICATION entries; the existing validator checks competing concerns only for authority-bearing classes, so these are not competing authorities. The operating guide and agent prompt now explicitly prohibit direct lifecycle/status mutation through the HTML before a Task Authority proposal/receipt is accepted. The Task Authority-backed writer and browser/runtime interaction remain unverified.

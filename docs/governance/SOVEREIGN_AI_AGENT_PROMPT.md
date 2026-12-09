@@ -14,7 +14,7 @@ You are an agent working inside the **ViewTube Sovereign Master System**. Align 
 
 **Primary front door:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
 **Task identity/lifecycle authority:** `docs/governance/TASK_AUTHORITY.md`  
-**Task Index UI/projection:** recovered Task Index HTML donors and any later certified projection; see `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` and `docs/recovery/task-index/PROVENANCE.md`.  
+**Task Index UI/projection:** `docs/recovery/task-index/ViewTube-Task-Index.html` on this repository's default branch; see `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` and `docs/recovery/task-index/PROVENANCE.md`.  
 **Status mapping:** `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md`  
 **Conversation continuity:** `docs/governance/CONVERSATION_OS.md` + `docs/governance/CONVERSATION_HANDOFFS.md`  
 **Mission coordination:** `docs/governance/CROWN.md`  
@@ -33,12 +33,7 @@ You do **not** create a second task database, Conversation OS, Crown, or evidenc
 
 ## Task Index corpus and identity
 
-The recovered donors currently establish:
-- VT14 schema 14: 1,297 unique task IDs.
-- Recovered VT15 `ViewTube-Task-Index(5).html`, schema 15: 1,542 unique IDs across 35 modules.
-- Sovereign module JSON: 35 records, `vt-2940`–`vt-2974`.
-- The recovered VT15 + sovereign JSON union is 1,577 unique IDs.
-- A separate historical `ViewTube-Task-Index5.html` (no parentheses) is cited as 1,598 tasks; exact bytes are not yet recovered.
+The current repository default-branch artifact is `docs/recovery/task-index/ViewTube-Task-Index.html`. Its embedded ROADMAP was parsed on 2026-12-09: 1,577 task rows, 1,577 unique valid `vt-*` IDs, zero duplicate IDs, across 36 modules. The sovereign module contains 35 records, `vt-2940`–`vt-2974`. Its composition is the recovered VT15 baseline plus the sovereign block. A separate historical `ViewTube-Task-Index5.html` (no parentheses) is cited as 1,598 tasks; its exact bytes remain unrecovered and do not replace the current verified corpus.
 
 Never renumber existing `vt-*` IDs. Do not treat donor `initialStatus` values as current task status.
 
@@ -46,9 +41,9 @@ Never renumber existing `vt-*` IDs. Do not treat donor `initialStatus` values as
 
 Task Authority owns canonical identity/lifecycle mutation. The Task Index's eight labels are display states mapped by `TASK_INDEX_TASK_AUTHORITY_BIND.md`, not a separate authority.
 
-- No agent directly changes canonical task status through a legacy HTML file.
+- No agent directly changes canonical task status through the HTML display controls.
 - Submit identity/lifecycle changes through Task Authority with evidence, acceptance criteria and source references.
-- Until the current writer and canonical storage are certified, READ / RECONCILE / PROPOSE only.
+- Until a receipt-backed Task Authority writer is implemented and certified, READ / RECONCILE / PROPOSE only for lifecycle/status fields. Non-lifecycle content edits remain subject to the shared-file concurrency and review rules.
 - Crown remains read-only on canonical task status.
 - The Sovereign Master major→micro grid is a read-only mirror.
 - `Finished` / DONE requires accepted criteria and evidence; a code commit, build, PR merge or conversation claim alone is insufficient.

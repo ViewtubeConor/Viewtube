@@ -256,3 +256,34 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 4. Resolve and document the canonical Task Index artifact path and writer before any task mutation.
 5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B evidence is stable.
 
+
+### LOG-PROGRAM-0010 — Default-branch Task Index source verification and governance correction
+
+- **occurred_at:** `2026-12-09` · **date/time:** `2026-12-09 (UTC; exact execution time not recorded)`
+- **ai_application:** ChatGPT
+- **ai_account_email:** `UNKNOWN`
+- **ai_conversation_title:** `VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION`
+- **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31` (verified repository default branch)
+- **starting_commit:** `00570fcb5689ba9323de5d8ee8055fbb1753e170`
+- **pull_requests:** none created or merged by this update
+- **edited_files:** Task Index guide; Sovereign AI Agent Prompt; Master journal; update plan; registry; mission handoff and review.
+- **tasks_completed:** default-branch Task Index path and embedded ROADMAP re-inspected; 1,577 unique task IDs and 36 modules independently parsed; documentation/registry gaps and status-authority boundary reconciled.
+- **tasks_in_progress:** Phase B Task Authority receipt-backed status writer certification; Phase C–F operational verification and agent simulations.
+- **tasks_not_changed:** no canonical task IDs/statuses; no Task Index HTML content; no production `main`; no deployment.
+
+**Outcome / evidence:**
+1. Verified the repository default branch is `fix/studio-controls-regression-recovery-2026-10-31` and the connected GitHub account has push permission.
+2. Verified `docs/recovery/task-index/ViewTube-Task-Index.html` exists on that branch (563,288 characters at inspection; blob SHA `8df7feca3e716d5ec4ad17f8b1b3efa3fc8f96b8`).
+3. Parsed the embedded `const ROADMAP` JSON: 36 modules, 1,577 task rows, 1,577 unique valid `vt-*` IDs, zero duplicate IDs. The Sovereign module has 35 tasks, `vt-2940`–`vt-2974`.
+4. The `SOURCE_TASK_ADDITIONS` object contains 44 supplemental rows whose IDs already occur in ROADMAP. They are overlays, not additional canonical tasks; counting them would double-count.
+5. ROADMAP `initialStatus` distribution is 0=969, 1=426, 2=52, 3=45, 4=85. These are embedded baseline values, not proof of current user browser state or Task Authority lifecycle state.
+6. Registry review found six groups of repeated ACTIVE `concern` values among supporting P1 workstream READMEs, audit checklists, test plans and agent briefs. Their classes are REFERENCE/SPECIFICATION, not authority-bearing classes. The existing validator correctly limits competing-authority checks to CONSTITUTION, PRODUCT_ARCHITECTURE, PROGRAM and DOMAIN_AUTHORITY; these repeats are not competing canonical authorities.
+7. The operating guide was inconsistent with Task Authority by allowing direct status editing in the HTML. The guide and agent prompt now require a Task Authority proposal/receipt before changing lifecycle/status projections. Non-lifecycle content editing remains allowed under shared-file concurrency rules.
+8. This audit establishes the canonical repository artifact and branch path. It does not certify browser-local saved state, every UI interaction, external repository references embedded in the donor, or a Task Authority-backed automated writer.
+
+**Notes:** Historical 1,598 remains a distinct unresolved source claim; the verified current branch corpus is 1,577. No direct status mutation was made. Prior LOG-PROGRAM-0009 statements are preserved as historical execution notes; this entry supersedes their claims about the current branch tree.
+
+**Suggested next tasks:**
+1. Run `npm run audit:documents`, `npm run test:document-system` and `npm run test:conversation-handoff-contract` in a checkout/CI environment.
+2. Verify the exact Task Authority mutation implementation/receipt storage and add a receipt-backed projection writer only if an existing governed implementation is not already available.
+3. Complete Phase C continuity tests, then Phase D consolidation, Phase E report-only stewardship and Phase F multi-agent conflict simulations.
