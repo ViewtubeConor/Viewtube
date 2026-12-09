@@ -85,6 +85,7 @@ jobs:
           run_check prompt-registry-test node --test scripts/audit/prompt-registry-governance.test.mjs
           run_check crown-exchange-report node scripts/report-crown-links.mjs
           run_check crown-exchange-validation-test node --test scripts/validate-crown-exchange.test.mjs
+          run_check sovereign-agent-simulations node --test scripts/audit/sovereign-agent-simulations.test.mjs
           run_check crown-exchange-validation node scripts/validate-crown-exchange.mjs
 
           if [ -f docs/recovery/task-index/ViewTube-Task-Index.html ]; then

@@ -84,3 +84,43 @@ test("Crown validator resolves local artifact paths with Markdown anchors", () =
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.doesNotMatch(result.stderr, /local artifact source does not currently exist/);
 });
+
+
+test("Crown validator flags overlapping writer claims and accepts reconciled non-overlapping scopes", () => {
+  const mission = {
+    schemaVersion: "viewtube.mission.v2",
+    missionId: "VT-MISSION-WRITER-CONFLICT",
+    objective: "Exercise parallel writer conflict detection.",
+    acceptance: ["Overlapping writer paths are rejected until reconciled."],
+    authorization: { externalWrites: false },
+    state: "executing"
+  };
+  const workOrder = {
+    schemaVersion: "viewtube.work-order.v1",
+    missionId: mission.missionId,
+    executionId: "VT-EXEC-WRITER-CONFLICT",
+    checkout: "ViewtubeConor/Viewtube",
+    baseRef: "fix/studio-controls-regression-recovery-2026-10-31",
+    baseSha: "00570fcb5689ba9323de5d8ee8055fbb1753e170",
+    headRef: "fix/studio-controls-regression-recovery-2026-10-31",
+    writers: [
+      { role: "agent-a", paths: ["docs/Index.md"] },
+      { role: "agent-b", paths: ["docs/Index.md"] }
+    ],
+    orderedSteps: ["Detect collision", "Split writer scopes", "Re-run validation"],
+    testsRequired: ["Crown Exchange validation"]
+  };
+  const conflictResult = runExchange([
+    ["missions", "mission.json", mission],
+    ["work-orders", "work-order.json", workOrder]
+  ]);
+  assert.notEqual(conflictResult.status, 0);
+  assert.match(conflictResult.stderr, /conflicting writer ownership for docs\/Index\.md/);
+
+  workOrder.writers[1].paths = ["docs/governance/VERIFICATION.md"];
+  const reconciledResult = runExchange([
+    ["missions", "mission.json", mission],
+    ["work-orders", "work-order.json", workOrder]
+  ]);
+  assert.equal(reconciledResult.status, 0, reconciledResult.stdout + reconciledResult.stderr);
+});
