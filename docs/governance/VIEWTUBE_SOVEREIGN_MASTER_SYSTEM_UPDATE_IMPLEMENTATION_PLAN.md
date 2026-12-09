@@ -15,7 +15,7 @@
 **Working branch:** short-lived branch recorded in each PR  
 **Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
-**Log email:** `Viewtubeconor@proton.me`
+**Log identity:** UNKNOWN by default; do not store account email unless explicitly authorized in the current conversation
 
 > Closes the gap between the handwritten / prompt design (single living junction document) and the federated authority model. The master is the day-to-day front door; Task Authority, Task Index, Conversation OS, Crown, Documentation, and Verification stay sole owners of their concerns.
 
@@ -33,7 +33,7 @@
 | Task Index as foundational counter | VT15∪sovereign module; operating guide | **Live** (1,577-row recovery baseline landed; canonical writer pending) |
 | AI-efficient Index skill / process | TASK_INDEX_OPERATING_GUIDE + agent prompt | **Live** |
 | Agents ask for email if unknown | Default `Viewtubeconor@proton.me`; else ask | **Live** |
-| Logging agents / stewards keep system alive | Steward runbook (this plan §2 Phase E) | **Next** |
+| Logging agents / stewards keep system alive | Steward runbook (this plan §3) + `.github/workflows/governance-steward.yml` | **In progress** (workflow is read-only; first successful run pending) |
 | Harvest donors; quarantine; no duplicate authorities | Phase D + provenance | **Partial** |
 | Align agents; team resume; no conflict/overlap | Mission + agent prompt + bind | **In progress** |
 
@@ -54,7 +54,7 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 | Land full HTML on branch | `docs/recovery/task-index/ViewTube-Task-Index.html`; 568,615 bytes; 36 modules / 1,577 unique IDs; visibly labelled local recovery baseline; reconstructed baseline only |
 | Remaining source-of-truth gap | `ViewTube-Task-Index5.html` (1,598 claim) not found; VT15 `savedAt:null`; canonical repo/writer unresolved |
 
-### Phase C — Log system — **IN PROGRESS**
+### Phase C — Log system — **IN PROGRESS** (existing Conversation OS, handoff schema, status vocabulary and worklog are the sole continuity system)
 
 | Item | Status |
 |---|---|
@@ -78,12 +78,12 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 
 Phase D remains open until branch-level provenance, unique-feature disposition, no-loss consolidation, and registry/navigation reconciliation are complete.
 
-### Phase E — Steward — **READY TO LAND RUNBOOK**
+### Phase E — Steward — **IN PROGRESS** (runbook exists in §3; read-only weekly workflow added; operational proof pending)
 
 Steward **may:** append program logs; refresh major→micro; flag broken links; propose MS/WS updates; open handoff drafts.  
 Steward **may not:** mutate Task Authority outside protocol; create parallel task DBs; force-push/reset/delete without approval; claim verified without evidence.
 
-### Phase F — Communication / resume — **NOT STARTED**
+### Phase F — Communication / resume — **IN PROGRESS** (current handoff package being reconciled; multi-agent simulation pending)
 
 ## 3. Steward runbook (Phase E — use now)
 
@@ -106,7 +106,7 @@ Steward **may not:** mutate Task Authority outside protocol; create parallel tas
 
 ## 4. Best practices (unchanged)
 
-One write path per concern · log at session boundaries · AI identity fields · micro names major · digest+link · UNKNOWN legal · steward before automation · evidence before status · quarantine ≠ delete · human owns email policy.
+One write path per concern · log at session boundaries · AI identity fields only when authorized · micro names major · digest+link · UNKNOWN legal · steward before automation · evidence before status · quarantine ≠ delete · human owns email policy.
 
 ## 5. Acceptance criteria (updated)
 
@@ -118,6 +118,7 @@ One write path per concern · log at session boundaries · AI identity fields ·
 - [ ] Exact 1,598 source and latest live browser state recovered; canonical repository/writer certified  
 - [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
+- [ ] Read-only weekly governance-steward workflow completes successfully on the current recovery branch  
 - [ ] ≥1 donor harvested or explicitly deferred with owner  
 - [x] Scalable sibling-domain rule documented in Master and Convergence governance  
 - [x] Studio Controls and Beta Branch Collection registered as independent domain authorities  
