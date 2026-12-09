@@ -80,6 +80,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Studio PR #1 source disposition](domains/studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md) — lexical path triage routed to existing owners; not an import list or feature count.
 - [Beta feature-preservation matrix](domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) — initial commit/path inventory and owning-domain routing; patch review remains open.
 - [Beta PR #1 source disposition](domains/beta-branch-collection/PR1_BETA_SOURCE_DISPOSITION.md) — bounded Beta/release/account/billing path triage; no runtime import authorization.
+- [PR #4 sectioned default-branch reconciliation](handoffs/PR4_SECTIONED_DEFAULT_RECONCILIATION_2026-12-09.md) — file-family dispositions, registry comparison, and stale-source exclusions.
 
 ## Documentation operations
 
