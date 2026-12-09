@@ -42,10 +42,15 @@ Studio Controls does not own:
 | Public exports | `src/studio-ui/index.ts` |
 | Control-owned CSS | `src/styles/studio-control-system.css` |
 | Authoring procedure | `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md` |
+| Historical authoring donor | `docs/Studio-Controls-Authoring-Guide.md` (preserved; non-authoritative) |
 | Global defaults and exceptions | `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md` |
 | Component Library source of truth | `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md` |
 | Domain work instructions and receipts | `docs/ui/studio-work/README.md`, `AGENT_PROMPT.md`, and `receipts/` |
-| Existing specialist procedure | `.claude/skills/viewtube-studio-design/SKILL.md` and host mirrors |
+| Canonical steward skill | `.claude/skills/viewtube-studio-design/SKILL.md` |
+| Codex skill entry | `.codex/skills/viewtube-studio-design/SKILL.md` (pointer only; edit the canonical Claude skill) |
+| Specialist plugin procedures | `docs/plugins/viewtube-studio-design/` (versioned skill snapshot; subordinate to this authority) |
+| CSS-focused Grok helper | `.grok/skills/css-ui-system-organizer/SKILL.md` (specialist helper; subordinate to this authority) |
+| Work protocol | `docs/ui/studio-work/README.md` and `AGENT_PROMPT.md` |
 
 The authoring guide and global defaults index are subordinate specifications. This domain authority defines ownership and routing; it does not copy their detailed component contracts.
 
