@@ -60,6 +60,10 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 - [Conversation Handoffs](governance/CONVERSATION_HANDOFFS.md) — living unfinished-work log, complete user-instruction register, branch/PR reconciliation, feature integration gaps and cross-agent continuity. Update an existing log by opening its link and saying **“Update the unfinished work log.”**
 
+## Sovereign system program
+
+- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — approved requirements baseline, existing-authority crosswalk, ten foundational systems, 50 capability proposals, Constitution principles, phased implementation, audit findings, and reference map. Current state: proposed; Phase 0 audit remains first.
+
 ## Documentation operations
 
 | Subject | Canonical document |
