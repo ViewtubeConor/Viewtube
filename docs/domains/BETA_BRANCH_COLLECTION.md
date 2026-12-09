@@ -85,6 +85,10 @@ The first commit-level source inventory is now recorded at [`docs/domains/beta-b
 
 This is an initial source-provenance and ownership-routing matrix, not a claim that all 121 commits contain unique work. It identifies substantive code families beyond the Beta reference, including account/auth persistence, shared subscription-plan billing, AI credit reservation/settlement, BYOK provider-usage telemetry, Brain evidence/learning, five-tier Studio value-toggle catalog work, and Studio accordion/tooltip styling. Representative commit diffs were inspected and linked in the matrix. Each family still requires comparison against current owning-domain implementation and patch-level verification before a final disposition or selective port.
 
+
+
+The PR #1 Beta/release/account/billing path triage is recorded in [`PR1_BETA_SOURCE_DISPOSITION.md`](beta-branch-collection/PR1_BETA_SOURCE_DISPOSITION.md) (registry ID `DOC-AUDIT-BETA-PR1-PATHS`). It records 19 candidate paths and routes them to existing owners; it is preliminary path triage, not runtime certification or a new product authority.
+
 ## Required branch reconciliation procedure
 
 1. Enumerate source refs and PRs; record exact head/base SHAs, last commit, merge base, ahead/behind counts, and source links.
