@@ -1936,6 +1936,26 @@
         "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
         "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md"
       ]
+    },
+    {
+      "id": "DOC-OPS-PARTNERSHIPS-PIPELINE-DATA-ROOM",
+      "path": "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md",
+      "class": "OPERATIONAL_REFERENCE",
+      "status": "ACTIVE",
+      "concern": "partner-program-application-pipeline-pitch-data-room-and-agreement-readiness",
+      "owner": "Partnerships & Strategic Resources",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-09",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md",
+        "docs/domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md",
+        "docs/domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/Account.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
