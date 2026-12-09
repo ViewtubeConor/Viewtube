@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "statuses": [
     "open",
     "in-progress",
@@ -29,7 +29,7 @@
       "source": "notebook: STUDIO CONTROLS",
       "commits": [],
       "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
-      "notes": "Skill copies collapsed to one canonical; broader docs/plans consolidation still open."
+      "notes": "Skill copies collapsed to one canonical; broader docs/plans consolidation still open. Align plugin under Sovereign (STUDIO-38) is part of this spine."
     },
     {
       "id": "STUDIO-03",
@@ -423,6 +423,16 @@
       "commits": [],
       "receipt": "receipts/2026-12-08-STUDIO-37-cpl-missing-primitives.md",
       "notes": "Catalog rows + dropdown row geometry verified in Chrome desktop; Publishing Card clipping open."
+    },
+    {
+      "id": "STUDIO-38",
+      "title": "Align viewtube-studio-design plugin (Command Center, steward, specialists) under Sovereign Master System + studio-work ledger/receipt discipline",
+      "status": "in-progress",
+      "lane": "workflow",
+      "source": "user 2026-12-08/09 align under sovereign",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-STUDIO-38-align-plugin-under-sovereign.md",
+      "notes": "Step 0 wired into Command Center. Steward + mirrored skill copies and Nov 24 plan phases 1+ still open. Part of STUDIO-02 consolidation spine."
     }
   ]
 }

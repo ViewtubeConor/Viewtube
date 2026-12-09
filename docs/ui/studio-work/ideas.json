@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-06",
+  "updated": "2026-12-09",
   "note": "Two separate lanes. Append only; promote an idea by adding a tasks.json row and setting promotedTo.",
   "lanes": {
     "code": {
@@ -111,9 +111,11 @@
           "id": "skill-consolidation",
           "title": "Skill/plugin consolidation",
           "micro": [
-            "One living skill; .codex entry is a pointer only"
+            "One living skill; .codex entry is a pointer only",
+            "Align plugin under Sovereign Master + studio-work (Step 0 in Command Center)"
           ],
-          "owner": "viewtube-studio-design skill"
+          "owner": "viewtube-studio-design skill",
+          "promotedTo": "STUDIO-38"
         },
         {
           "id": "receipt-gate",
