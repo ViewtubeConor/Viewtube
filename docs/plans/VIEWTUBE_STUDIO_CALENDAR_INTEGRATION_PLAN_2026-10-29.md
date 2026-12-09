@@ -1,3 +1,7 @@
+> **Historical plan reference — 2026-12-09:** This plan is retained for historical context. Its branch names, phase status, and implementation assumptions are not current. Revalidate against the current Studio Controls and Projects/Calendar authorities before use. The current VT12/no-black field-state contract supersedes conflicting historical black styling rules. This is not an active task authority.
+
+---
+
 # ViewTube Studio Calendar — Primitive Integration & Copy Contract
 
 **Date:** 2026-10-29  
