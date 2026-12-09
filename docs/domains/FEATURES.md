@@ -3,7 +3,7 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-09  
 **Class:** DOMAIN_AUTHORITY  
-**Status:** ACTIVE — initial feature inventory established; implementation planning pending  
+**Status:** ACTIVE — 49-feature inventory established; implementation plan published; feature-by-feature reconciliation pending  
 **Concern:** product-feature inventory, boundaries, completeness, dependencies, and implementation readiness  
 **Owner:** Features Domain  
 **Registry ID:** DOC-DOMAIN-FEATURES  
@@ -209,7 +209,9 @@ This was a targeted source-family audit, not a full file-by-file certification o
 
 ## 9. Next phase: feature-by-feature reconciliation
 
-The implementation plan has intentionally **not** been created in this initial inventory pass. Before it is written, each of the 49 entries should be reconciled using the same feature record:
+The implementation plan is now published at `docs/domains/FEATURES_IMPLEMENTATION_PLAN.md`. It defines dependency-aware implementation waves, canonical ownership boundaries, readiness gates, acceptance criteria and end-to-end verification. It does not claim that individual features have been fully audited or that their implementation is complete.
+
+Each of the 49 entries must now be reconciled using the same feature record:
 
 - creator problem and intended outcome;
 - canonical feature owner and any existing owner overlap;
@@ -223,7 +225,7 @@ The implementation plan has intentionally **not** been created in this initial i
 - current state: existing, partial, planned, blocked, deferred or unverified;
 - remaining gaps, priority, sequencing and measurable acceptance criteria.
 
-Only after this reconciliation should the domain implementation plan be created. It should promote work through the existing Task Authority and canonical Task Index, preserving existing task identities and evidence-gated completion.
+The reconciliation should populate the feature matrix and promote only verified gaps through the existing Task Authority and canonical Task Index, preserving existing task identities and evidence-gated completion.
 
 ## 10. Completion criteria for this domain
 
@@ -233,7 +235,8 @@ Only after this reconciliation should the domain implementation plan be created.
 - [ ] Feature states are verified; no documentation-only completion claims.
 - [ ] Duplicate proposals are merged by reference to existing survivors, not copied into a parallel registry.
 - [ ] Missing sub-features and concrete dependencies are identified.
-- [ ] A prioritized implementation plan is produced after the inventory reconciliation.
+- [x] A prioritized implementation plan is published at `docs/domains/FEATURES_IMPLEMENTATION_PLAN.md`.
+- [ ] The implementation plan's Wave 0 reconciliation is completed for all 49 features.
 - [ ] Task Index and Task Authority records are updated only through their existing authorized process.
 
 ## Master System relationship
