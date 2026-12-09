@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { addVaultAsset, createImportedVaultAssets, deleteVaultAsset, listVaultAssets } from "../vaultAdapter"
+import { addVaultAsset, createImportedVaultAssets, deleteVaultAsset, listVaultAssets, setVaultAssetState } from "../vaultAdapter"
 import { addAssetsToVaultCollection, createVaultCollection, listVaultCollections } from "../vaultManualCollections"
 
 const assetInput = (name: string) => ({
@@ -46,6 +46,7 @@ describe("Vault batch asset storage", () => {
   const group = createVaultCollection("References")
   addAssetsToVaultCollection(group.id, [asset.id, removed.id])
 
+  expect(setVaultAssetState(removed.id, { trashed: true })).not.toBeNull()
   expect(deleteVaultAsset(removed.id)).toBe(true)
   expect(listVaultCollections()[0].assetIds).toEqual([asset.id])
   expect(listVaultAssets().map((item) => item.id)).toEqual([asset.id])
