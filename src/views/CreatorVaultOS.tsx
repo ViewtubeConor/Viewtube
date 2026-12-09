@@ -1247,12 +1247,13 @@ const CreatorVaultOS: React.FC = () => {
   prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
   if (skipReview) {
    const duplicates = prepared.filter((item) => item.metadata.duplicateAssetId)
-   const unique = prepared.filter((item) => !item.metadata.duplicateAssetId)
+   const failed = prepared.filter((item) => item.metadata.preflightError)
+   const unique = prepared.filter((item) => !item.metadata.duplicateAssetId && !item.metadata.preflightError)
    createImportedRecords(unique, "direct")
    unique.forEach((item) => pendingSourceFilesRef.current.delete(item.id))
-   if (duplicates.length) {
-    setPending((current) => [...current, ...duplicates])
-   }
+   const held = [...duplicates, ...failed]
+   if (held.length) setPending((current) => [...current, ...held])
+   setImportSummary(`${unique.length} imported · ${duplicates.length} duplicates to review · ${failed.length} failed`)
    setRefreshTick((value) => value + 1)
    return
   }
