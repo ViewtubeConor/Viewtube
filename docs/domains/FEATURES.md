@@ -7,7 +7,7 @@
 **Concern:** product-feature inventory, boundaries, completeness, dependencies, and implementation readiness  
 **Owner:** Features Domain  
 **Registry ID:** DOC-DOMAIN-FEATURES  
-**Related Authorities:** docs/architecture/PRODUCT_ARCHITECTURE.md; docs/governance/DOCUMENTATION.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/domains/BRAIN.md; docs/domains/AI_PLATFORM_AND_MONETIZATION.md; docs/Analytics.md; docs/Projects.md; docs/YouTube.md; docs/Vault.md
+**Related Authorities:** docs/architecture/PRODUCT_ARCHITECTURE.md; docs/governance/DOCUMENTATION.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/domains/BRAIN.md; docs/domains/AI_PLATFORM_AND_MONETIZATION.md; docs/Analytics.md; docs/Projects.md; docs/YouTube.md; docs/domains/VAULT.md; docs/Vault.md
 
 ## 1. Purpose
 
@@ -39,7 +39,7 @@ The Features Domain owns the **catalog and product-level reconciliation** of fea
 | Analytics acquisition, normalization and metric truth | VT-SYNC / analytics-canon | Track analytics features; never create parallel metric truth |
 | Projects and durable content identity | Projects / ContentBuild | Track planning and lifecycle capabilities |
 | Asset generation, variants and publishing preparation | Asset Engine | Track generation and asset-production capabilities |
-| Durable media, files, metadata and asset organization | Vault | Track storage, import, search, lineage and reuse capabilities |
+| Durable media, files, metadata and asset organization | Vault Domain (`docs/domains/VAULT.md`) | Track storage, import, search, lineage and reuse capabilities |
 | Google identity, OAuth and account session | Account/auth canonical owner | Track account and authorization readiness |
 | YouTube reads/writes and external publication | YouTube API and Publishing owners | Track API coverage, permission boundaries and verified external state |
 | Editor and deterministic rendering | Editor / Remotion authorities | Track editing, render, export and parity capabilities |
@@ -86,7 +86,7 @@ These nine systems are the initial anchors of the Features Domain.
 | FTR-006 | Google Account OAuth, Session & Connection Completion | Authorization flow; server-owned credentials; refresh lifecycle; session restoration; account/channel binding; scope and capability grants; reconnect/revocation; mobile persistence; disconnect and recovery | `docs/architecture/YOUTUBE_AUTH_API_SIMPLIFICATION_PLAN.md`; `server/account-auth.mjs`; auth-canon |
 | FTR-007 | Asset Engine & ContentBuild Systems | Durable content identity; asset slots; generation requests; variants; versions; final selection; lineage; publishing package; generation receipts; editor handoff; YouTube binding; outcome linkage | `docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md`; `docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md` |
 | FTR-008 | Channel Profile & Creator Onboarding | First-run setup; account/channel discovery; channel identity; creator goals; content formats; niche and audience context; profile completeness; confirmed knowledge; onboarding recovery and refresh | `docs/brain/CHANNEL_CONTEXT_SYSTEM.md`; `src/services/brain/OnboardingBootstrap.ts`; Channel Profile adapters |
-| FTR-009 | Vault Assets, Content & File Storage | Import Station; durable asset identity; library; collections; tags; metadata; search; previews; versions; derivatives; deduplication; storage durability; rights; lineage; cross-tool retrieval and export | `docs/architecture/VIEWTUBE_CREATOR_VAULT_IMPLEMENTATION_PLAN_2026-09-24.md`; `docs/Vault.md`; `tasks/viewtube-vault/` |
+| FTR-009 | Vault Assets, Content & File Storage | Import Station; durable asset identity; library; collections; tags; metadata; search; previews; versions; derivatives; deduplication; storage durability; rights; lineage; cross-tool retrieval and export | `docs/domains/VAULT.md`; `docs/architecture/VIEWTUBE_CREATOR_VAULT_IMPLEMENTATION_PLAN_2026-09-24.md`; `docs/Vault.md`; `tasks/viewtube-vault/` |
 
 ## 6. Forty additional repository-evidenced feature systems
 
