@@ -51,7 +51,7 @@ describe("Studio value toggle primitives", () => {
     );
     const shell = container.querySelector(".vt-studio-word-counter");
     expect(shell?.textContent).toContain("DRAFT");
-    expect(shell?.getAttribute("data-vt-interaction-focus")).toBe("false");
+    expect(shell?.getAttribute("data-vt-interaction-focus")).toBeNull();
     expect((shell as HTMLElement | null)?.style.getPropertyValue("--vt-toggle-focus-text")).not.toBe("");
     click(container.querySelector('button[aria-label="Previous Status"]'));
     expect(onValueChange).toHaveBeenLastCalledWith(2);
