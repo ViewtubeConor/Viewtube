@@ -58,6 +58,32 @@ test("validateDocumentRegistry rejects duplicate IDs and competing active author
   assert.ok(issues.some((issue) => issue.code === "competing_active_authority"));
 });
 
+
+test("validateDocumentRegistry allows active references and specifications to share an authority concern", () => {
+  const issues = validateDocumentRegistry({
+    schemaVersion: 1,
+    entries: [
+      activeEntry({
+        id: "DOC-AUTHORITY",
+        path: "docs/authority.md",
+        class: "DOMAIN_AUTHORITY",
+      }),
+      activeEntry({
+        id: "DOC-REFERENCE",
+        path: "docs/reference.md",
+        class: "REFERENCE",
+      }),
+      activeEntry({
+        id: "DOC-SPECIFICATION",
+        path: "docs/specification.md",
+        class: "SPECIFICATION",
+      }),
+    ],
+  });
+
+  assert.deepEqual(issues, []);
+});
+
 test("validateCapabilityRegistry requires unique IDs, owners, and authority paths", () => {
   const issues = validateCapabilityRegistry({
     schemaVersion: 1,
