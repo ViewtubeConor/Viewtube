@@ -77,10 +77,8 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Bar Toggle · Five Sizes", family: "choice-toggles", combined: true },
   // Counters
   { title: "Studio Counters · Split Left / Split Right / Double Split · Five Sizes", family: "counters" },
-  { title: "StudioSideCounter · Supreme + Standard + Compact + Mini + Micro", family: "counters" },
   { title: "StudioLeftWordCounter · Four-State Cycle + Five Sizes", family: "counters" },
   { title: "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle", family: "counters" },
-  { title: "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro", family: "counters" },
   // Steppers & Sliders
   { title: "StudioSlider · Split Left / Split Right / Double Split · Five Sizes", family: "steppers-sliders" },
   { title: "StudioLeftWordSlider · Slider + Numeric Right Rail", family: "steppers-sliders" },
@@ -150,8 +148,8 @@ const CLASSIFIERS: Matcher[] = [
   { family: "icon-buttons", title: /Square Icon Button|Circle Icon Button|Icon Button ·/ },
   { family: "badges", title: /Split-left Badge|Split-right Badge|Double-split Badge|StudioSplitLeftBadge|StudioSplitRightBadge|StudioDoubleSplitBadge|Closeable Badge|StudioCloseableBadge/, componentNames: ["CanonicalSplitBadgeFamily"] },
   { family: "tags-status", title: /SpectrumTag|TagEditor|Tag Editor|Tag Input Editor|Spectrum Tags|Ranked Metadata Tag|Brain Status|StudioBrainStatusBadge|StudioBrainStatusIndicator|StudioLedBadgeTab|Status \/ navigation|LED|StudioSpectrumIcon|StudioIconBadge|StudioMetricIcon|Spectrum \+ Metric Icons|Metric Icons|Semantic Icon/ },
-  { family: "counters", title: /Studio Counters|StudioCounter|StudioSideCounter|StudioLeftCounter|StudioLeftWordCounter|StudioDoubleSplitWordCounter|DoubleSplitWordCounter|Double Split Word|Side Counter|Left Word Counter/, componentNames: ["ConfirmedStudioCounterFamily", "ConfirmedStudioSideCounterFamily", "ConfirmedStudioLeftWordCounterFamily", "ConfirmedStudioDoubleSplitWordCounterFamily"] },
-  { family: "steppers-sliders", title: /StudioSlider|StudioDoubleSplitSlider|Double Split Slider|LeftWordSlider|StudioLeftWordSlider|Slider/, componentNames: ["ConfirmedStudioDoubleSplitSliderFamily", "ConfirmedStudioNumericStepperFamily", "ConfirmedStudioLeftWordSliderFamily"] },
+  { family: "counters", title: /Studio Counters|StudioCounter|StudioSideCounter|StudioLeftCounter|StudioLeftWordCounter|StudioDoubleSplitWordCounter|DoubleSplitWordCounter|Double Split Word|Side Counter|Left Word Counter/, componentNames: ["ConfirmedStudioCounterFamily", "ConfirmedStudioLeftWordCounterFamily", "ConfirmedStudioDoubleSplitWordCounterFamily"] },
+  { family: "steppers-sliders", title: /StudioSlider|StudioSlider|StudioDoubleSplitSlider|Double Split Slider|LeftWordSlider|StudioLeftWordSlider|Slider/, componentNames: ["ConfirmedStudioSliderFamily", "ConfirmedStudioNumericStepperFamily", "ConfirmedStudioLeftWordSliderFamily"] },
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
   { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|StudioVideoModule|Video Module|Multi Section Module|StudioMultiSectionModule/ },
