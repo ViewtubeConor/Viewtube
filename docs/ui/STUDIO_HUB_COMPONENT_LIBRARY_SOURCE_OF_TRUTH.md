@@ -1,6 +1,8 @@
 # Studio Hub Component Library source of truth
 
 **Status:** Canonical scoped Component Library / primitive-correction authority  
+**Last Edited:** 2026-12-08  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
 **Last audited main:** `988098840050f4b658a266e1a7d6fe1c4d939c81`  
 **Scope:** Studio Hub Component Library catalog wiring, catalog presentation, demonstrated primitive families, and named primitive-correction contracts.  
 **Studio Controls authoring guide:** [`STUDIO_CONTROLS_AUTHORING_GUIDE.md`](./STUDIO_CONTROLS_AUTHORING_GUIDE.md).  
@@ -14,7 +16,7 @@ This document is the master implementation/workflow workbook for Studio Controls
 
 - Source hierarchy: `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
 - Global defaults and exceptions: `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
-- Authoring workflow: `docs/Studio-Controls-Authoring-Guide.md`
+- Authoring workflow: `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`
 - Production catalog: `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
 - Production primitives: `src/studio-ui/primitives/`
 - Production styles: `src/styles/studio-control-*.css`
