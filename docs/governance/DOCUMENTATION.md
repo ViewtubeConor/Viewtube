@@ -39,6 +39,8 @@ This contract governs ViewTube's durable knowledge system. It prevents plans, au
 - PRODUCT_ARCHITECTURE — product model, capabilities, tool topology, lifecycle, and ownership boundaries.
 - PROGRAM — cross-system convergence, dependency and execution-program structure.
 - DOMAIN_AUTHORITY — bounded current system truth.
+- PLAN — bounded execution plan subordinate to its surviving authority or program.
+- ACTIVE_PLAN — current active execution plan subordinate to its surviving authority or program.
 - SPECIFICATION — detailed subordinate contract, schema, workflow, interface, or design rule.
 - DECISION — durable ADR-like decision and rationale.
 - REFERENCE — curated supporting resource.
@@ -50,6 +52,8 @@ This contract governs ViewTube's durable knowledge system. It prevents plans, au
 - HISTORICAL — time-bounded provenance.
 - SUPERSEDED — replaced source awaiting or residing in Removed Archive.
 - GENERATED — deterministic projection of canonical structured data.
+
+**Authority-class rule:** The one-active-primary-authority-per-concern invariant applies to `CONSTITUTION`, `PRODUCT_ARCHITECTURE`, `PROGRAM`, and `DOMAIN_AUTHORITY`. Supporting classes—including `PLAN`, `ACTIVE_PLAN`, `SPECIFICATION`, `DECISION`, `REFERENCE`, `AUDIT`, `EVIDENCE`, `RECEIPT`, `DONOR`, `PROTOTYPE`, `HISTORICAL`, `SUPERSEDED`, and `GENERATED`—may share a concern with the governing authority; they must reference that authority and must not claim primary authority themselves. The document-system validator enforces uniqueness only across the four authority-bearing classes.
 
 ## Standard metadata
 
