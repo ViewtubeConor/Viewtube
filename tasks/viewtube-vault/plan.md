@@ -54,6 +54,16 @@ A creator can import files, have their types detected automatically, assign tags
 - Related donor branches found: `vault/phases-0-1-2-workbench` at `a6f5d7f98f70cf6572ce54281e979d8133a4adcd` and `vault/phase-8-operation-store-current` at `460f1f6532c9ba877f32a41a96117d94f7703b5d`. Their existing work is evidence/donor material only until exact file-level comparison proves a needed, non-duplicative change.
 - The two open repository PRs found during this audit concern Partnerships and Studio Controls/Beta domains; neither is a Vault implementation PR.
 
+
+**Task Authority / Task Index reconciliation — read-only**
+
+- Canonical governance: `docs/governance/TASK_AUTHORITY.md` (inspected SHA `7f19660277d105728c6618ba21c1bcaa525bd381`). Task Authority is the only governed interface allowed to commit canonical task identity and lifecycle state.
+- Versioned Task Index projection: `docs/recovery/task-index/ViewTube-Task-Index.html` (inspected SHA `9fdb062c3a1a9db9ca0d905344b25cbe6260d913`). It is a 1,577-task / 36-module recovery projection, not a separate live lifecycle database. Embedded `initialStatus` values are donor defaults, not proof of current canonical status.
+- Existing Vault/resource module identities include `vt-1681`–`vt-1692` and `vt-2384`–`vt-2390`. The current simplification work is a continuation of the existing `vt-1684` search/sort/filter/preview/notes/tag capability and `vt-1687` tag-system capability; it also touches the existing persistence concern `vt-1683`. Related page/route/registry identities include `vt-2603`, `vt-2804`, `vt-2805`, `vt-2807`, `vt-2808` and `vt-2810`.
+- Related visual/component tasks include `vt-2671` and `vt-2673`–`vt-2676`. Cross-tool integration identities such as `vt-1689` remain separate and are not expanded by this page-only work.
+- `tasks/viewtube-vault/todo.md` remains the detailed historical RH work ledger. Its checked RH-A/RH-B/RH-C/RH-D/RH-UX entries are historical completion evidence; open RH-E/RH-F/RH-G work remains outside this import/library simplification slice.
+- No canonical VT task IDs were created, deleted, merged, or status-mutated in this work. Until a certified Task Authority writer accepts a mutation proposal and records its receipt, Task Index lifecycle is READ / RECONCILE / PROPOSE only.
+
 **Source-backed status matrix on the 10-31 target**
 
 | Concern | Status | Exact evidence / implication |
@@ -93,18 +103,28 @@ GitHub Actions run `48295477559` was triggered by the push at the audited head:
 
 The static source reconciliation and branch inventory are complete. Phase 0 is **not closed**: canonical Task Index reconciliation and a complete executable/runtime baseline remain outstanding. Phase 1 must be performed as narrow service slices with behavior tests written first. No claim of test success may be based on GitHub source readback alone.
 
-### Phase 1 progress — first service slice (2026-12-09)
+### Phase 1 progress — service foundations (2026-12-09)
 
 **Execution branch:** `vault/library-import-foundations-2026-12-09`  
-**Draft review:** [PR #11](https://github.com/ViewtubeConor/Viewtube/pull/11), targeting the designated 10-31 Vault work line.
+**Draft review:** [PR #11](https://github.com/ViewtubeConor/Viewtube/pull/11), targeting `fix/studio-controls-regression-recovery-2026-10-31`.
 
-Implemented as an initial, unverified service slice:
+Implemented and covered by behavior tests:
 
-- Added `src/services/vaultLibraryFilters.ts` with pure helpers for tag normalization, legacy single-tag migration, case-insensitive tag options/counts, and group-union / Ungrouped allow-list resolution.
-- Added `assetIdAllowList` to `VaultAssetSearchInput`; `searchVaultAssets` now applies that allow-list before sorting and the existing result limit.
-- Added behavior tests first in `src/services/__tests__/vaultLibraryFilters.test.ts` and `src/services/__tests__/vaultAdapterGroupFilter.test.ts`.
+- `src/services/vaultLibraryFilters.ts`: normalized tag identity, legacy selected-tag migration, case-insensitive tag options with first-seen display labels and per-asset counts, group-union and Ungrouped allow-list resolution.
+- `src/services/vaultAdapter.ts`: `assetIdAllowList` support applied before sorting and the existing result limit; one-write `createImportedVaultAssets` batch path; stale manual-group membership cleanup when a trashed asset is permanently deleted.
+- `src/services/vaultManualCollections.ts`: one-write multi-group membership addition and cross-group asset-membership cleanup.
+- `src/services/vaultImport.ts`: asynchronous MIME → extension → short signature detection. The current Vault kind taxonomy maps ZIP/archive containers to the existing `document` kind; no new asset kind was introduced.
+- Added behavior tests before implementation for tag/group helpers, pre-limit group filtering, batch group writes, batch asset writes, deletion cleanup and MIME/extension/signature detection.
 
-**Not yet complete:** the new tests have not been executed in this connector-only workflow; the draft PR has no reported CI runs. The new helpers are not yet wired into `CreatorVaultOS`, and the workspace migration, import staging, batch writes, deletion cleanup and type detection remain pending. Do not mark Phase 1 acceptance complete until focused tests and exact-branch CI run.
+**Exact PR CI evidence:** run `48301533781` at head `94580a303f47ad3c7e2e968530a72b3de9ace022`.
+
+- New Vault tests passed: `vaultImport` (6), `vaultLibraryFilters` (6), `vaultManualCollections` (4), `vaultAdapterBatchImport` (2), and `vaultAdapterGroupFilter` (2). Existing `CreatorVaultOS.pendingTags` and `CreatorVaultOS.zoneTag` tests also passed.
+- `production-build` and `local-smoke`: PASS.
+- `full-suite`: FAIL, with 64/681 test files failing and 284/3,807 tests failing elsewhere in the repository; the 20 new Vault tests listed above passed. Failures are concentrated in existing Studio Controls/catalog, Brain/evidence, and other unrelated contracts.
+- `static-quality`: FAIL on repository-wide TypeScript errors in Studio, Brain, settings and other non-Vault files; no new Vault-file type errors were reported in that run.
+- `source-governance`, `focused-contracts` and `gemini-governance`: existing non-Vault failures remain. Do not claim repository-wide CI is green.
+
+**Still pending in Phase 1:** group-option counts (including live Ungrouped count), pending-import `groupIds` and bulk tag/group helpers, wiring the new helper APIs into the page, workspace migration to `selectedGroupIds` / `selectedTags[]` / ANY-ALL, stable tag-hotkey ordering, and exact-branch focused rerun after the next service slice. The current Type dropdown and DIRECT/STAGED controls are intentionally not removed yet; that remains a later import UI phase.
 
 ### Phase 1 — Data and service foundations
 
