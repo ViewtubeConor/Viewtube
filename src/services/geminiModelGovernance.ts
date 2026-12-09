@@ -17,7 +17,7 @@ export type GeminiModelPricing = {
   verified: false
 }
 
-export type GeminiModelFamily = "3.0" | "3.1" | "3.8" | "4.0" | "media"
+export type GeminiModelFamily = "3.0" | "3.1" | "3.5" | "3.8" | "4.0" | "media"
 export type GeminiModelTier = "flash" | "pro" | "lite" | "image" | "video" | "audio" | "embedding"
 
 /**
@@ -137,7 +137,7 @@ export const GEMINI_CANDIDATE_MODELS: Readonly<Record<string, GeminiModelMetadat
   "gemini-4-neon": candidate("gemini-4-neon", "Gemini 4 Neon", "4.0", "flash", ["text", "thinking", "analysis"]),
   "gemini-4-carbon": candidate("gemini-4-carbon", "Gemini 4 Carbon", "4.0", "pro", ["text", "thinking", "analysis"]),
   "gemini-4-argon": candidate("gemini-4-argon", "Gemini 4 Argon", "4.0", "pro", ["text", "thinking", "analysis"]),
-  "gemini-3.5-flash-lite": candidate("gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite", "3.8", "lite", ["text", "fast-text"]),
+  "gemini-3.5-flash-lite": candidate("gemini-3.5-flash-lite", "Gemini 3.5 Flash Lite", "3.5", "lite", ["text", "fast-text"]),
   "gemini-nano-banana-3": candidate("gemini-nano-banana-3", "Nano Banana 3", "media", "image", ["image", "text"]),
   "gemini-nano-banana-2.1": candidate("gemini-nano-banana-2.1", "Nano Banana 2.1", "media", "image", ["image", "text"]),
   "gemini-3-pro-image": candidate("gemini-3-pro-image", "Gemini 3 Pro Image", "media", "image", ["image", "text"]),
@@ -145,7 +145,7 @@ export const GEMINI_CANDIDATE_MODELS: Readonly<Record<string, GeminiModelMetadat
   "gemini-3.8-live": candidate("gemini-3.8-live", "Gemini 3.8 Live", "3.8", "audio", ["live", "audio"]),
   "gemini-3.8-flash-tts": candidate("gemini-3.8-flash-tts", "Gemini 3.8 Flash TTS", "3.8", "audio", ["tts"]),
   "gemini-3.8-flash-lite-tts": candidate("gemini-3.8-flash-lite-tts", "Gemini 3.8 Flash Lite TTS", "3.8", "audio", ["tts"]),
-  "gemini-3.5-transcribe": candidate("gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "3.8", "audio", ["audio"]),
+  "gemini-3.5-transcribe": candidate("gemini-3.5-transcribe", "Gemini 3.5 Transcribe", "3.5", "audio", ["audio"]),
   "gemini-embedding-2": candidate("gemini-embedding-2", "Gemini Embedding 2", "media", "embedding", ["embedding"]),
 })
 

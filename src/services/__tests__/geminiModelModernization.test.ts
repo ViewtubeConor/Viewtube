@@ -89,4 +89,30 @@ describe("Gemini model modernization", () => {
       expect(GEMINI_MODELS.map((model) => model.id)).not.toContain(id)
     }
   })
+
+  // Family is a description of the model id, not a grouping convenience. The
+  // first pass filed the 3.5 models under 3.8, which made "family" useless for
+  // any expiry or deprecation rule keyed on it.
+  it("candidate family matches the version in the model id", () => {
+    const mediaFamilies = new Set([
+      "gemini-nano-banana-3",
+      "gemini-nano-banana-2.1",
+      "gemini-3-pro-image",
+      "gemini-omni-1.2-flash",
+      "gemini-embedding-2",
+      "gemini-3.1-flash-image-preview",
+    ])
+    const mismatched: string[] = []
+    for (const model of Object.values(GEMINI_CANDIDATE_MODELS)) {
+      if (mediaFamilies.has(model.id)) continue
+      const match = /^gemini-(\d+)(?:\.(\d+))?-/.exec(model.id)
+      if (!match) {
+        mismatched.push(`${model.id}: unparseable id`)
+        continue
+      }
+      const expected = `${match[1]}.${match[2] ?? "0"}`
+      if (model.family !== expected) mismatched.push(`${model.id}: family ${model.family} != ${expected}`)
+    }
+    expect(mismatched).toEqual([])
+  })
 })
