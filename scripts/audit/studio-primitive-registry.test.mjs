@@ -57,7 +57,7 @@ test("target branch controls already in the barrel are classified as public expo
   const root = process.cwd();
   const report = buildRegistry(root);
   const names = report.publicExports.map((row) => row.name);
-  for (const name of ["StudioNumberInput", "StudioVerticalWordToggle", "StudioBrainStatusIndicator", "StudioSplitLeftDropdown", "StudioDoubleSplitSlider"]) {
+  for (const name of ["StudioNumberInput", "StudioVerticalWordToggle", "StudioBrainStatusIndicator", "StudioSplitLeftDropdown", "StudioSlider"]) {
     assert.ok(names.includes(name), `${name} should be recognized as a public barrel export`);
   }
   assert.equal(report.catalogOnlyUnexportedSymbols.every((row) => row.status === "not-exported-from-public-barrel-owner-disposition-required"), true);
