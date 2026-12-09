@@ -44,7 +44,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .vt-studio-left-word-counter,
-  .vt-studio-left-word-counter *,
+  .vt-studio-left-word-counter * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
