@@ -4,7 +4,7 @@
 **Production Date:** 2026-12-08  
 **Last Edited:** 2026-12-08  
 **Class:** PROGRAM  
-**Status:** ACTIVE / PHASE A DONE · B–C IN PROGRESS · D DOMAIN REGISTRATION STARTED  
+**Status:** ACTIVE / PHASE A DONE · PHASE B DATA RECONCILED, WRITER BIND PARTIAL · PHASE C IN PROGRESS · D DOMAIN REGISTRATION IN PROGRESS · E–F NOT CERTIFIED  
 **Concern:** sovereign-master-system-implementation-and-certification  
 **Owner:** Sovereign Master System  
 **Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN  
@@ -43,7 +43,7 @@
 
 TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 
-### Phase B — Task foundation — **IN PROGRESS**
+### Phase B — Task foundation — **DATA RECONCILED; AUTHORITY-WRITER BIND PARTIAL**
 
 | Item | Status |
 |---|---|
@@ -127,7 +127,7 @@ One write path per concern · log at session boundaries · AI identity fields on
 ## 6. Immediate next order
 
 1. Complete commit-level inventory and feature-preservation matrix for the Beta Branch Collection and PR #1; do not merge either wholesale  
-2. Recover the exact 1,598 source and latest saved browser state; resolve the canonical Task Index repository and writer  
+2. Certify the Task Authority proposal/receipt-backed status projection writer and browser/runtime behavior; keep lifecycle/status edits READ / RECONCILE / PROPOSE until certified. The historical 1,598-row source remains an unresolved, non-blocking donor claim.  
 3. Verify the reconstructed HTML in a browser and record screenshot/interaction evidence  
 4. vt-2940 source inventory table (governance sovereign set)  
 5. vt-2941 PR #1290 reconciliation when ready  
