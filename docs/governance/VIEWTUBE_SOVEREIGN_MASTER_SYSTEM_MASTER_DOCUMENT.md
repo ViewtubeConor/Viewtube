@@ -271,6 +271,80 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 4. Resolve and document the canonical Task Index artifact path and writer before any task mutation.
 5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B evidence is stable.
 
+### LOG-PROGRAM-0010 — Register independent Studio Controls and Beta Branch domains
+
+- **occurred_at:** `2026-12-09T03:16:02Z` · **date/time:** 2026-12-08 22:16 EST
+- **ai_application:** ChatGPT
+- **ai_account_email:** UNKNOWN — not supplied again in this session; this entry is incomplete pending user confirmation
+- **ai_conversation_title:** Repo access confirmed
+- **repository / branch:** `ViewtubeConor/Viewtube` · `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`
+- **pull_requests:** [PR #4](https://github.com/ViewtubeConor/viewtube/pull/4) open, not merged, GitHub currently reports non-mergeable; [PR #3](https://github.com/ViewtubeConor/viewtube/pull/3) closed as superseded, not merged
+- **edited_files:**
+  - `.claude/skills/viewtube-studio-design/SKILL.md`
+  - `.grok/skills/css-ui-system-organizer/SKILL.md`
+  - `docs/Index.md`
+  - `docs/Studio-Controls-Authoring-Guide.md`
+  - `docs/domains/STUDIO_CONTROLS.md`
+  - `docs/domains/BETA_BRANCH_COLLECTION.md`
+  - `docs/governance/CONVERGENCE.md`
+  - `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md`
+  - `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`
+  - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`
+  - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`
+  - `docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md`
+  - `docs/plugins/viewtube-studio-design/README.md`
+  - `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`
+  - `docs/registry.json`
+  - `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`
+  - `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
+  - `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md`
+  - `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
+  - `docs/ui/studio-work/AGENT_PROMPT.md`
+  - `docs/ui/studio-work/README.md`
+  - `governance/convergence/plan-families.json`
+  - `tasks/p1-canonical-system-integration/workstreams/studio-controls/plan.md`
+- **tasks_completed:** independent Studio Controls and Beta Branch domain authorities registered; domain autonomy rule added to Master and Convergence; Studio authoring guide/skills/work system aligned; Beta 40-initiative reference selectively preserved as NEEDS_REVIEW; PR #4 opened for review
+- **tasks_in_progress:** commit-level branch provenance and feature-preservation matrices; PR #1 conflict resolution; Studio focus-audit and browser/screenshot verification; remaining Master System phases B–F
+- **tasks_not_changed:** no canonical Task Authority IDs or lifecycle statuses; no runtime code from the Beta branch; no production/main edits; no branch deletion or force-push
+
+**Outcome / evidence:**
+1. The Master now defines domains as independent siblings under one governance authority; the domain directory is registry-driven and does not scale through pairwise connections.
+2. Studio Controls and Beta Branch Collection are separate registered authorities. No combined Studio + Beta integration subsystem was created.
+3. The Beta branch is 121 commits ahead / 792 behind the current integration branch. Only its 3,253-line, 40-initiative reference was selectively preserved; its runtime changes remain unmerged.
+4. PR #1 remains open and non-mergeable (1,652 files / 8,925 commits); five PR-reported focus-audit failures and browser/screenshot verification remain unresolved.
+5. A branch-name search for `studio` returned 562 candidates; this is not yet a commit-level feature inventory.
+6. Registry and plan-family JSON parsed successfully with no duplicate registry IDs or paths. Application build/runtime tests were not run because this tranche changes documentation and governance only.
+
+**Notes:**
+1. The first PR attempt was superseded after the integration branch advanced; the refreshed branch preserves the intervening Master and prompt updates.
+2. The current PR is stacked against the integration head because a PR directly to production main would replay PR #1's large ancestry/diff.
+3. PR #4 is not mergeable according to GitHub; do not merge until the reason is resolved and the user approves.
+4. Cross-domain overlap is handled at specific file/interface ownership boundaries only.
+
+**Ideas:**
+1. Build a commit-level branch inventory from the 562 Studio candidates and group aliases/duplicates by merge base and unique feature.
+2. Build a Beta feature-preservation matrix for auth, account persistence, billing, tests, migrations, and Studio-overlap paths.
+3. Add a repeatable report-only registry/branch provenance audit to the existing governance process.
+4. Resolve the PR #1 conflict set in small, evidence-backed changes rather than a wholesale merge.
+
+**Resources:**
+- `docs/domains/STUDIO_CONTROLS.md`
+- `docs/domains/BETA_BRANCH_COLLECTION.md`
+- `docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md`
+- `docs/registry.json`
+- `docs/governance/CONVERGENCE.md`
+- [PR #4](https://github.com/ViewtubeConor/viewtube/pull/4)
+- [PR #1](https://github.com/ViewtubeConor/viewtube/pull/1)
+
+**Suggested next tasks:**
+1. Inspect PR #4's mergeability/conflict state and resolve only the bounded documentation conflicts.
+2. Complete the Beta branch's commit-level feature inventory and owner review before any code port.
+3. Complete the Studio Controls branch/PR inventory and resolve the five reported focus-audit failures.
+4. Reconcile Task Index donors and canonical writer under Phase B before mutating task state.
+5. Continue Phase C–F and final Sovereign certification with explicit evidence.
+
+---
+
 # 9. Related documents
 
 | Doc | Path |
