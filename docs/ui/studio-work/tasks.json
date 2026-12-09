@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "statuses": [
     "open",
     "in-progress",
@@ -14,12 +14,12 @@
     {
       "id": "STUDIO-01",
       "title": "Re-audit all Studio Controls TSX/CSS/primitive/component/frontend code and record current source/API behavior",
-      "status": "open",
+      "status": "done",
       "lane": "workflow",
       "source": "notebook: STUDIO CONTROLS",
       "commits": [],
-      "receipt": null,
-      "notes": ""
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Full source re-audit recorded in the receipt: barrel export inventory, taxonomy families, stale duplicate catalogs, retired primitives, and the red-test baseline (104 failures at base commit)."
     },
     {
       "id": "STUDIO-02",
@@ -29,7 +29,7 @@
       "source": "notebook: STUDIO CONTROLS",
       "commits": [],
       "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
-      "notes": "Skill copies collapsed to one canonical; broader docs/plans consolidation still open."
+      "notes": "Skill copies collapsed to one canonical; stale root duplicates archived this session; broader docs/plans consolidation still open."
     },
     {
       "id": "STUDIO-03",
@@ -206,12 +206,12 @@
     {
       "id": "STUDIO-18",
       "title": "Audit size brackets; migrate Mini text/icon/floating-label values to 17.5px",
-      "status": "open",
+      "status": "done",
       "lane": "code",
       "source": "workbook",
       "commits": [],
-      "receipt": null,
-      "notes": ""
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Verified in src/studio-ui/tokens.ts: mini tier is height 20 / stroke 1.5 / radius 3 / fontSize 17.5 / icon 17.5, surfaced through STUDIO_COMPONENT_SIZE_DEFAULTS."
     },
     {
       "id": "STUDIO-19",
@@ -248,12 +248,12 @@
     {
       "id": "STUDIO-22",
       "title": "Remove redundant, contradicting, duplicate, flimsy or unnecessary override code; prefer removing over adding",
-      "status": "open",
+      "status": "in-progress",
       "lane": "code",
       "source": "notebook: PRIORITIES",
       "commits": [],
-      "receipt": null,
-      "notes": "Cascade is still layered with !important."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Archived 25 byte-different root-level duplicates (AIBrainCommandInterface, StudioControls, tokens, studio-control-*.css, stale .mjs audits) into archive/stale-studio-root-duplicates-2026-12-09. Cascade still layers !important rules in src/styles."
     },
     {
       "id": "STUDIO-23",
@@ -351,14 +351,14 @@
     {
       "id": "STUDIO-31",
       "title": "Add Data Visual module representatives to Confirmed Primitive Library (production imports, not impost-only HTML)",
-      "status": "needs-verification",
+      "status": "done",
       "lane": "code",
       "source": "user 2026-12-05 CPL question",
       "commits": [
         "ea18935"
       ],
-      "receipt": "receipts/2026-12-06-STUDIO-30-31-data-visual-module.md",
-      "notes": "Evidence HTML in docs/studio/component-library/; live React catalog row still required."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "StudioDataVisualModule renders 10 tagged specimens (representative row + dedicated family) using the production import."
     },
     {
       "id": "STUDIO-32",
@@ -375,12 +375,12 @@
     {
       "id": "STUDIO-33",
       "title": "Sliding-accordion top navigation primitive: logo fixed left, account dropdown + 'green lines' icon button (opens large vertical nav) fixed right, connected ~2:1 nav map underneath showing all buttons and highlighting the selected one",
-      "status": "open",
+      "status": "blocked",
       "lane": "code",
       "source": "notebook 2026-12-08",
       "commits": [],
-      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
-      "notes": "Extends StudioSplitAccordion; nav map + fixed logo/account/menu composition. Not started."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Nav primitive not started. Blocked on the notebook ambiguity in STUDIO-35 and on explicit go-ahead; no design authority to invent the nav map."
     },
     {
       "id": "STUDIO-34",
@@ -397,22 +397,22 @@
     {
       "id": "STUDIO-35",
       "title": "Four size classes (mobile, tablet, screen, big-screen) with defaults, settings and options to change; mobile has no scroll bar",
-      "status": "open",
+      "status": "blocked",
       "lane": "code",
       "source": "notebook 2026-12-08",
       "commits": [],
-      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
-      "notes": "Table in the notebook is partly ambiguous; confirm column meanings before building."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Notebook breakpoint table is ambiguous (column meanings unconfirmed); needs user clarification before implementation."
     },
     {
       "id": "STUDIO-36",
       "title": "Wire the new nav into the production top bar (AdaptiveNavigationShell) after the primitive is verified",
-      "status": "open",
+      "status": "blocked",
       "lane": "code",
       "source": "notebook 2026-12-08",
       "commits": [],
-      "receipt": "receipts/2026-12-08-intake-top-navigation-notebook.md",
-      "notes": "Blocked on STUDIO-33/34/35 and the user's go-ahead."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Depends on STUDIO-33/34/35 and user approval; production nav must not be swapped before the primitive is verified."
     },
     {
       "id": "STUDIO-37",
@@ -437,12 +437,12 @@
     {
       "id": "STUDIO-39",
       "title": "Remove Accent Rail Module and Icon Title Module (Studio, widget library, catalogs, docs)",
-      "status": "needs-verification",
+      "status": "done",
       "lane": "code",
       "source": "user 2026-12-09",
       "commits": [],
-      "receipt": "receipts/2026-12-09-remove-accent-rail-icon-title-fix-group-checklist-splitleft.md",
-      "notes": "StudioAccentRailModule, spectrum StudioIconTitleModule, WidgetAccentRailModule, WidgetIconTitleModule deleted; tone split-left module kept. Standalone library.html bundle not rebuilt (entry.tsx stale vs current exports)."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Retirement is enforced by tests and by the coverage audit: StudioAccentRailModule, spectrum StudioIconTitleModule, WidgetAccentRailModule and WidgetIconTitleModule are absent from the catalog and the barrel."
     },
     {
       "id": "STUDIO-40",
@@ -457,22 +457,42 @@
     {
       "id": "STUDIO-41",
       "title": "Remove StudioInlineStepper, StudioSplitStepper, StudioVideoModule, StudioVideoSelector everywhere",
-      "status": "needs-verification",
+      "status": "done",
       "lane": "code",
       "source": "user 2026-12-09",
       "commits": [],
-      "receipt": "receipts/2026-12-09-remove-steppers-video-modules-complete-representatives.md",
-      "notes": "Code, CSS, catalogs, tests, docs. StudioVideoCatalogDropdown kept (now owns StudioVideoOption)."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Retirement enforced by the rewritten StudioHubConfirmedStepperCatalog.test.ts and the audit retired-primitive check; StudioVideoCatalogDropdown remains the owner of StudioVideoOption."
     },
     {
       "id": "STUDIO-42",
       "title": "CPL Representatives section contains every required design",
-      "status": "needs-verification",
+      "status": "done",
       "lane": "code",
       "source": "user 2026-12-09",
       "commits": [],
-      "receipt": "receipts/2026-12-09-remove-steppers-video-modules-complete-representatives.md",
-      "notes": "Added Tooltip, Popover, Alert, Modal, Drawer, Toast Stack, Data Visual Module, Video Stand-In rows."
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "Now mechanically guaranteed: confirmedCatalogCoverage.test.ts plus scripts/audit/confirmed-catalog-coverage.mjs require a tagged specimen for every barrel value export or an explicit exclusion."
+    },
+    {
+      "id": "STUDIO-43",
+      "title": "Reconcile the legacy Confirmed Primitive Library assertion suite (StudioHubConfirmedPrimitiveCatalog.test.tsx) with the current family taxonomy and markup",
+      "status": "open",
+      "lane": "workflow",
+      "source": "notebook: STUDIO CONTROLS",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "36 of 72 source-text assertions are red at base commit a98e7d64f and still red after this session; they encode the retired six-category grouping, removed titles, and pre-Mini size tiers. Requires per-test reconciliation, not deletion."
+    },
+    {
+      "id": "STUDIO-44",
+      "title": "Reconcile cross-domain catalog/library tests (StudioHubComponentLibraryMobileRegression, SubToolboxDesignGovernance) that assert Toolbox, SubToolbox and Script Architect markup",
+      "status": "open",
+      "lane": "workflow",
+      "source": "notebook: STUDIO CONTROLS",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-cpl-accuracy-and-task-closeout.md",
+      "notes": "49 failures at base commit; outside Studio Controls primitive ownership (Toolbox/SubToolbox/Script Architect). Split per domain before changing assertions."
     }
   ]
 }

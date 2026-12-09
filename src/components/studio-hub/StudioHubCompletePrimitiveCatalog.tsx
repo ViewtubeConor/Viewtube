@@ -95,6 +95,9 @@ export const HardcodedGenericControl: React.FC<{ name: string; level: Level; ind
     <section className="vt-catalog-square-icon-group" aria-label="Confirmed interaction effects">
       <h4>INTERACTION EFFECTS · OPT-IN</h4>
       <div className="vt-catalog-square-icon-effects" role="group" aria-label="Square icon button interaction effects">
+        <StudioSquareIconButton icon={icon} label="Standard press with pop" effect="standard" animate sizeVariant={level === "l2" ? "compact" : "standard"} />
+        <StudioSquareIconButton iconPreset="bell" label="Notification count" effect="notification" badge={3} sizeVariant={level === "l2" ? "compact" : "standard"} />
+        <StudioSquareIconButton icon={icon} activeIcon={<Check aria-hidden="true" />} label="Rotated icon toggle" effect="rotated-toggle" defaultSelected sizeVariant={level === "l2" ? "compact" : "standard"} />
         <StudioSquareIconButton iconPreset="heart" label="Temporary heart fill + pop ripple" effect="heart-pop" sizeVariant={level === "l2" ? "compact" : "standard"} />
         <StudioSquareIconButton iconPreset="bell" label="Bell ring + notification count" effect="bell-ring" sizeVariant={level === "l2" ? "compact" : "standard"} />
         <StudioSquareIconButton iconPreset="like" label="Like counter + icon pop" effect="like" sizeVariant={level === "l2" ? "compact" : "standard"} />

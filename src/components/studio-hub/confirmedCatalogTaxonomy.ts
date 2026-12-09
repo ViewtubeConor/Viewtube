@@ -33,88 +33,94 @@ export const CONFIRMED_CATALOG_FAMILY_ORDER: Array<Exclude<ConfirmedCatalogFamil
 ).sort((a, b) => a[1].order - b[1].order).map(([id]) => id)
 
 export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; family: ConfirmedCatalogFamilyId; combined?: boolean }> = [
-  // Representatives
+  // Representatives (rendered once, above the family grid)
   { title: "Direct Imported Primitive Representatives · Standard", family: "representatives" },
-  // Text Fields
+  // 1 Text Fields
   { title: "Compatibility Field Exports · Standard", family: "text-fields" },
   { title: "Studio Text Input · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
   { title: "Studio Text Area · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
   { title: "Studio Text Box · Supreme + Standard + Compact + Mini + Micro", family: "text-fields" },
-  // Split & Icon-Rail Text Fields
+  // 2 Split & Icon-Rail Text Fields
   { title: "StudioSideTextCounter · Editable Text + Numeric Stepper · Five Sizes", family: "split-text-fields" },
   { title: "StudioSideTextCounterIcon · Editable Text + Single Icon Rail · Five Sizes", family: "split-text-fields" },
   { title: "StudioSplitTextInput · Left / Right / Double · Five Sizes", family: "split-text-fields" },
   { title: "StudioSplitLeftTextInput · Five Sizes", family: "split-text-fields" },
   { title: "StudioSplitRightTextInput · Five Sizes", family: "split-text-fields" },
   { title: "StudioDoubleSplitTextInput · Five Sizes", family: "split-text-fields" },
-  // Buttons
+  // 3 Buttons
   { title: "Button · V1–V7 · Proportional size grid", family: "buttons" },
   { title: "Split Button Family · All Sizes × Left / Right / Double / Two-Line", family: "buttons", combined: true },
   { title: "Prominent Action · 60px Supreme", family: "buttons" },
   { title: "Split-left Button · Standard + Compact", family: "buttons" },
   { title: "Play/Pause Split-left Button · 44px + 28px", family: "buttons" },
   { title: "Resource Button", family: "buttons" },
-  // Icon Buttons
+  // 4 Icon Buttons
   { title: "Square Icon Button · Standard + Compact", family: "icon-buttons" },
   { title: "Square Icon Button Groups · Five Joined Squares · Standard + Compact", family: "icon-buttons" },
   { title: "Circle Icon Button · 44px + 28px", family: "icon-buttons" },
-  // Badges
+  // 5 Badges
   { title: "Split-left Badge · Standard + Compact + Micro", family: "badges", combined: true },
   { title: "StudioCloseableBadge · Fixed 20px Exception", family: "badges" },
-  // Tags & Status
+  // 6 Tags & Status
   { title: "Studio Spectrum + Metric Icons · Semantic Icon System", family: "tags-status" },
   { title: "StudioSpectrumTag · Vault Metadata Exception", family: "tags-status" },
   { title: "StudioTagEditor · Tokenized Actions", family: "tags-status" },
+  { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
   { title: "Status / navigation · LED badge and tab system", family: "tags-status" },
-  // Switches / Toggles / Radio / Checkbox
+  // 7 Switches / Toggles / Radio / Checkbox
   { title: "Word Toggle · Five Sizes × Four Skins", family: "choice-toggles", combined: true },
   { title: "Vertical Word Toggle · Five Sizes × Four Variants", family: "choice-toggles", combined: true },
   { title: "StudioRadio · All Five Sizes", family: "choice-toggles", combined: true },
+  { title: "StudioChoice · Canonical Choice Face · Radio / Check / X", family: "choice-toggles" },
   { title: "Compatibility Control Exports · Standard", family: "choice-toggles" },
   { title: "Arrow Toggle · Five Sizes × Left / Right / Double Rails", family: "choice-toggles", combined: true },
   { title: "Side Toggle · Five Sizes × Left / Right Arrow Orientation", family: "choice-toggles", combined: true },
   { title: "Double Side Toggle · Five Sizes × V1 / V2 × Three Right Faces", family: "choice-toggles", combined: true },
   { title: "Bar Toggle · Five Sizes", family: "choice-toggles", combined: true },
-  // Counters
+  // 8 Counters
   { title: "Studio Counters · Split Left / Split Right / Double Split · Five Sizes", family: "counters" },
   { title: "StudioLeftWordCounter · Four-State Cycle + Five Sizes", family: "counters" },
   { title: "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle", family: "counters" },
-  // Steppers & Sliders
+  // 9 Steppers & Sliders
   { title: "Studio Slider · Split Left / Split Right / Double Split · Five Sizes", family: "steppers-sliders" },
-  // Dropdowns
+  // 10 Dropdowns
   { title: "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select", family: "dropdowns" },
-  { title: "Studio Tag Input Editor · Closeable + Spectrum", family: "tags-status" },
-  { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
   { title: "Studio Video Stand-In · 16:9 Placeholder Graphic", family: "dropdowns" },
-  { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
   { title: "Studio Video Catalog Dropdown · Search + 16:9 Thumbnail Rows", family: "dropdowns" },
-  // Modules & Frames
-  { title: "Accent Rail + Icon Title Information Modules", family: "modules-frames" },
+  // 11 Modules & Frames
+  { title: "Tone Icon Title Information Module · Four Tones", family: "modules-frames" },
+  { title: "Studio Daily Oracle Module · Accent Rail Information", family: "modules-frames" },
+  { title: "Studio Interactive Checklist · Progress Bar", family: "modules-frames" },
+  { title: "Studio Spectrum Surface · Full-Bleed Gradient", family: "modules-frames" },
   { title: "Top Split Module · Left / Right / Double / None", family: "modules-frames" },
   { title: "Upload Frame · Standard + Compact", family: "modules-frames" },
   { title: "InterModule · Standard", family: "modules-frames" },
   { title: "Collapsing Split Module · Standard + Compact", family: "modules-frames" },
   { title: "Multi Section Module", family: "modules-frames" },
   { title: "Collapsing Two-Line Module · Standard", family: "modules-frames" },
-  // Accordions & Layout
+  // 12 Accordions & Layout
   { title: "Component Grid · Grid / Cell / Row", family: "accordions-layout" },
   { title: "Split Accordion · Train Motion", family: "accordions-layout" },
   { title: "Panel Accordion", family: "accordions-layout" },
-  // Chat & Meta
+  // 13 Chat & Meta
   { title: "StudioChatComposerDock · Message Composer Layout", family: "chat-meta" },
   { title: "Chat Response Shell + Response Metadata Row", family: "chat-meta" },
-  // Calendar
+  // 14 Calendar
   { title: "Calendar Event Chips & Multi-day Bars · Mini Representatives", family: "calendar" },
-  // Compositions
+  // 15 Compositions
   { title: "Module Layout Builder · Compose with Confirmed Components", family: "compositions" },
   { title: "Layout Builder · Module + Tool", family: "compositions" },
   { title: "Publishing Card · 5:7 Compound Composition", family: "compositions" },
+  { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
+  { title: "Studio Recipes · Video Selector / Metadata Editor / Search Results", family: "compositions" },
+  // 16 Overlays & Feedback
+  { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
 ]
 
 export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioButton", "StudioNumberInput", "StudioInput", "StudioTextInput", "StudioTextArea", "StudioTextBox",
   "Studioarea", "Studiotoggle", "Studioswitch",
-  "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
+  "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioChoice",
   "StudioCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon",
   "StudioLeftWordCounter", "StudioDoubleSplitSlider", "StudioSlider",
   "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter",
@@ -131,9 +137,50 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
   "StudioVideoCatalogDropdown", "StudioTagInputEditor",
-  "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock",
+  "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock", "VideoSelectorRecipe", "MetadataEditorRecipe", "SearchResultsRecipe",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
+
+/**
+ * Public runtime exports that intentionally do not get a catalog specimen.
+ * Every other value export from `src/studio-ui/index.ts` must be rendered by the
+ * Confirmed Primitive Library (directly or through a composition it composes).
+ * `confirmedCatalogCoverage.test.ts` enforces this list against the real barrel.
+ */
+export const CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS: Readonly<Record<string, string>> = {
+  // Token + palette vocabulary (documented by the Global Defaults module, not a control)
+  STUDIO_TOKENS: "token contract, documented in Global Defaults",
+  STUDIO_PALETTE: "token contract, documented in Global Defaults",
+  STUDIO_COMPONENT_GLOBAL_DEFAULTS: "token contract, documented in Global Defaults",
+  STUDIO_COMPONENT_SIZE_DEFAULTS: "token contract, documented in Global Defaults",
+  STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS: "exception registry, documented in Global Defaults",
+  STUDIO_SPECTRUM_COLORS: "palette data used by StudioSpectrumIcon",
+  STUDIO_METRIC_ICON_SET: "palette data used by StudioMetricIcon",
+  STUDIO_DASHBOARD_MIGRATION_PRIMITIVES: "migration map, not a control",
+  STUDIO_LAYOUT_BUILDER_ENTRIES: "registry data used by StudioLayoutBuilder",
+  STUDIO_RECIPE_IDS: "registry data used by the Studio Recipes module",
+  getStudioPaletteColor: "palette helper",
+  getStudioToolboxPaletteColors: "palette helper",
+  isStudioCapabilityAvailable: "capability predicate",
+  useStudioInteractionFocus: "interaction hook consumed by primitives",
+  useStudioToasts: "state hook consumed by StudioToastStack",
+  // Catalog chrome
+  ConfirmedFamilyModule: "catalog chrome",
+  ConfirmedPrimitiveModule: "catalog chrome",
+  ConfirmedDefaultsModule: "catalog chrome",
+  // Toolbox-owned shell wrappers (domain boundary: Toolbox, not Studio Controls)
+  PrimaryButton: "Toolbox shell primitive",
+  SubToolboxButton: "Toolbox shell primitive",
+  SubToolboxActions: "Toolbox shell layout",
+  SubToolboxGrid: "Toolbox shell layout",
+  SubToolboxMetrics: "Toolbox shell layout",
+  SubToolboxScroll: "Toolbox shell layout",
+  SubToolboxSection: "Toolbox shell layout",
+  SubToolboxSplit: "Toolbox shell layout",
+  SubToolboxStack: "Toolbox shell layout",
+  SubToolboxKpiCard: "Toolbox shell composition",
+  SubToolboxSplitDropdown: "Toolbox shell composition",
+}
 
 export const isAllowedCombinedModuleTitle = (title: string): boolean =>
   /^(?:Switches, Radios & Checkboxes|Word Toggles ·|Arrow \/ Side \/ Double Side \/ Bar Toggles|Arrow Toggle ·|Side Toggle ·|Double Side Toggle ·|Bar Toggle ·|StudioRadio ·|Split Button Family ·|Split-left Badge ·)/.test(title)
@@ -151,13 +198,13 @@ const CLASSIFIERS: Matcher[] = [
   { family: "steppers-sliders", title: /StudioSlider|StudioDoubleSplitSlider|Double Split Slider|Slider/, componentNames: ["ConfirmedStudioSliderFamily", "ConfirmedStudioNumericStepperFamily"] },
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
-  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|StudioVideoModule|Video Module|Multi Section Module|StudioMultiSectionModule/ },
+  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule/ },
   { family: "accordions-layout", title: /Split Accordion|Panel Accordion|StudioPanelAccordion|Component Grid/ },
   { family: "chat-meta", title: /StudioChatComposerDock|StudioChatResponseShell|Chat Response Shell|Response Meta Row|Response Metadata Row|StudioResponseMetaRow/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
   { family: "dropdowns", title: /Video Stand-In/ },
-  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module/ },
+  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module|Recipes/ },
 ]
 
 export const classifyConfirmedCatalogTitle = (title: string, componentName = ""): ConfirmedCatalogFamilyId => {

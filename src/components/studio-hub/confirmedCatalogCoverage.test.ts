@@ -1,0 +1,94 @@
+import { describe, expect, it } from "vitest"
+import { readFileSync } from "node:fs"
+import { resolve } from "node:path"
+import {
+  CONFIRMED_CATALOG_MODULE_INVENTORY,
+  CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS,
+  CONFIRMED_CATALOG_REQUIRED_EXPORTS,
+  classifyConfirmedCatalogTitle,
+} from "./confirmedCatalogTaxonomy"
+
+const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8")
+
+const catalog = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx")
+const specimenSources = [
+  catalog,
+  read("src/components/studio-hub/StudioSplitAccordionCatalogSpecimens.tsx"),
+  read("src/components/studio-hub/StudioMultiSectionModuleCatalogSpecimen.tsx"),
+  read("src/components/studio-hub/ConfirmedSpecimenGrid.tsx"),
+].join("\n")
+
+/** Value exports from the public Studio barrel — the real primitive imports. */
+const publicValueExports = (() => {
+  const index = read("src/studio-ui/index.ts")
+  const names = new Set<string>()
+  for (const match of index.matchAll(/export\s+(type\s+)?\{([^}]*)\}/g)) {
+    if (match[1]) continue
+    for (const raw of match[2].split(",")) {
+      const name = raw.trim().split(/\s+as\s+/).pop()?.trim()
+      if (name && /^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) names.add(name)
+    }
+  }
+  return [...names].sort()
+})()
+
+const taggedComponents = new Set(
+  [...specimenSources.matchAll(/data-vt-library-(?:component|module)="([A-Za-z0-9_]+)"/g)].map((match) => match[1]),
+)
+
+describe("Confirmed Primitive Library coverage of the real Studio barrel", () => {
+  it("reads a non-trivial public export barrel", () => {
+    expect(publicValueExports.length).toBeGreaterThan(100)
+  })
+
+  it("renders a catalog specimen for every public export that is not explicitly excluded", () => {
+    const covered = new Set(Object.keys(CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS))
+    const missing = publicValueExports.filter((name) => !covered.has(name) && !taggedComponents.has(name))
+    expect(missing, `Public exports with no catalog specimen: ${missing.join(", ")}`).toEqual([])
+  })
+
+  it("does not tag specimens for exports that no longer exist", () => {
+    const known = new Set(publicValueExports)
+    // Catalog-only composition ids are local chrome, not barrel exports.
+    const localCompositionIds = new Set(["StudioConfirmedModuleLayoutBuilder", "ResourceLibrarySplitButton"])
+    const orphans = [...taggedComponents].filter((name) => !known.has(name) && !localCompositionIds.has(name))
+    expect(orphans, `Specimens referencing removed exports: ${orphans.join(", ")}`).toEqual([])
+  })
+
+  it("keeps every exclusion reason explicit and non-empty", () => {
+    for (const [name, reason] of Object.entries(CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS)) {
+      expect(name.length, name).toBeGreaterThan(0)
+      expect(reason.trim().length, name).toBeGreaterThan(4)
+    }
+  })
+
+  it("declares an inventory module for every rendered family title", () => {
+    const titles = [...catalog.matchAll(/<Family\s+(?:[^>]*?\s)?title="([^"]+)"/g)].map((match) => match[1])
+    const inventory = CONFIRMED_CATALOG_MODULE_INVENTORY.map((item) => item.title)
+    expect(inventory.slice().sort()).toEqual([...new Set(titles)].sort())
+  })
+
+  it("places every inventory module in the family its title classifies to", () => {
+    for (const item of CONFIRMED_CATALOG_MODULE_INVENTORY) {
+      expect(classifyConfirmedCatalogTitle(item.title), item.title).toBe(item.family)
+    }
+  })
+
+  it("keeps the required representatives complete and inside the representatives module", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    for (const name of CONFIRMED_CATALOG_REQUIRED_EXPORTS) {
+      expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
+    }
+  })
+
+  it("does not repeat an identical representative row", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    // Each representative is one row-div. Repeated primitives are allowed only when the
+    // row differs by a documented state/layout attribute (e.g. slider left/right/double).
+    const rows = [...representatives.matchAll(/<div className="vt-confirmed-variant[^"]*"[^>]*>/g)].map((match) => match[0])
+    const duplicated = rows.filter((row, index) => rows.indexOf(row) !== index)
+    expect(duplicated, `Identical representative rows: ${duplicated.length}`).toEqual([])
+  })
+})
