@@ -2357,8 +2357,9 @@ export interface StudioLeftCounterProps extends StudioCounterProps {
 export type StudioLeftWordCounterProps = Omit<StudioCounterProps, "min" | "max" | "step">;
 export type StudioLeftWordSliderProps = Omit<StudioDoubleSplitSliderProps, "min" | "max" | "step" | "leftControls">;
 
-export { STUDIO_WORD_COUNTER_OPTIONS as STUDIO_LEFT_WORD_OPTIONS, normalizeStudioWordCounterIndex as normalizeStudioLeftWordIndex } from "./StudioWordCounter";
 import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
+export const STUDIO_LEFT_WORD_OPTIONS = STUDIO_WORD_COUNTER_OPTIONS;
+export { normalizeStudioWordCounterIndex as normalizeStudioLeftWordIndex } from "./StudioWordCounter";
 export type StudioLeftWord = typeof STUDIO_WORD_COUNTER_OPTIONS[number];
 export type StudioLeftWordVariant = StudioLeftWord;
 
