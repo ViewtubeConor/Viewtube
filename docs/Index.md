@@ -60,14 +60,16 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## Conversation continuity and work reconciliation
 
-- [Conversation Handoffs](governance/CONVERSATION_HANDOFFS.md) — living unfinished-work log, complete user-instruction register, branch/PR reconciliation, feature integration gaps and cross-agent continuity. Update an existing log by opening its link and saying **“Update the unfinished work log.”**
+- [Conversation Handoffs](governance/CONVERSATION_HANDOFFS.md) — living unfinished-work log, complete user-instruction register, branch/PR reconciliation, feature integration gaps and cross-agent continuity.
 
 ## Sovereign system program
 
-- [ViewTube Sovereign Master System — Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — **operational front door**: work register, major→micro task view, agent instructions (including ask-for-email), program work log.
-- [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — Task Index process, 8 statuses, AI-efficient manager skill, sovereign module `vt-2940+`, logging email rule.
-- [Sovereign Master System — Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
-- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline (`DOC-PROGRAM-SOVEREIGN-SYSTEM-PLAN`).
+- [Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — front door, **logging journal**, major→micro + Task Index **grids**, program log (`Viewtubeconor@proton.me`).
+- [Sovereign AI Agent Prompt](governance/SOVEREIGN_AI_AGENT_PROMPT.md) — **copy-ready agent prompt**: session start/end, journal fields, module grid, status rules, email default.
+- [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — Task Index process, 8 statuses, AI-efficient manager skill, `vt-2940+`.
+- [Task Index ↔ Task Authority Bind](governance/TASK_INDEX_TASK_AUTHORITY_BIND.md) — UI status ↔ lifecycle mapping.
+- [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
+- [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 
 ## Documentation operations
 
@@ -77,8 +79,6 @@ Do not create a new document for an existing subject. Update or consolidate its 
 | Document Health / Migration | Document-Health.md |
 | Conversation synchronization | recovery/Sync.md |
 | Repository document history | recovery/History.md |
-
-**Rule:** substantive knowledge belongs in its canonical subject document; operation history belongs in docs/recovery/History.md.
 
 ## UI implementation guide
 
