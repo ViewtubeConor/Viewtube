@@ -92,3 +92,14 @@ test("StudioSlider supports all three rail positions from one implementation", (
   assert.match(catalog, /StudioSlider layout="right"/);
   assert.match(catalog, /StudioSlider layout="double"/);
 });
+
+
+test("canonical StudioSlider is represented in all three layouts and all five size tiers", () => {
+  assert.match(controls, /export const StudioSlider = StudioDoubleSplitSlider/);
+  assert.match(catalog, /<StudioSlider layout="left"/);
+  assert.match(catalog, /<StudioSlider layout="right"/);
+  assert.match(catalog, /<StudioSlider layout={layout}/);
+  for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
+    assert.match(catalog, new RegExp(`size={size}`));
+  }
+});
