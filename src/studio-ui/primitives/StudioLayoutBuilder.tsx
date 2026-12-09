@@ -43,7 +43,7 @@ import {
 } from "./StudioControls"
 import { StudioArrowToggle, StudioBarToggle, StudioDoubleSideToggle, StudioDoubleSplitWordCounter, StudioSideToggle } from "./StudioValueToggles"
 import { StudioComponentGrid, StudioComponentGridCell } from "./StudioComponentGrid"
-import { StudioPanelAccordion } from "./StudioPanelAccordion"
+import { StudioPanelModule } from "./StudioPanelModule"
 import { StudioSplitAccordion } from "./StudioSplitAccordion"
 import { StudioTextInput } from "./StudioTextInput"
 import { StudioTextArea } from "./StudioTextArea"
@@ -173,7 +173,7 @@ export const STUDIO_LAYOUT_BUILDER_ENTRIES: readonly StudioLayoutBuilderEntry[] 
   entry("collapsing-two-line-module", "Collapsing Two Line Module", size => <StudioCollapsingTwoLineModule sizeVariant={size} title="TWO LINE MODULE" description="SECOND LINE" defaultOpen><span>MODULE CONTENT</span></StudioCollapsingTwoLineModule>),
   entry("inter-module", "InterModule", size => <StudioInterModule sizeVariant={size} title="INTERMODULE"><span>MODULE CONTENT</span></StudioInterModule>),
   entry("upload-frame", "Upload Frame", size => <StudioUploadFrame sizeVariant={size} prompt="UPLOAD FRAME PREVIEW" aria-label="Upload frame preview" />),
-  entry("panel-accordion", "Panel Accordion", size => <StudioPanelAccordion size={clamp(size, TWO_SIZES)} items={[{ icon: <Plus aria-hidden="true" />, label: "PANEL ONE", content: "PANEL CONTENT" }, { icon: <Rows3 aria-hidden="true" />, label: "PANEL TWO", content: "SECOND PANEL" }]} />),
+  entry("panel-module", "Panel Module", size => <StudioPanelModule size={clamp(size, TWO_SIZES)} items={[{ icon: <Plus aria-hidden="true" />, label: "PANEL ONE", content: "PANEL CONTENT" }, { icon: <Rows3 aria-hidden="true" />, label: "PANEL TWO", content: "SECOND PANEL" }]} />),
   entry("split-accordion", "Split Accordion", size => <StudioSplitAccordion sizeVariant={size} items={[{ id: "one", accessibleLabel: "Panel one", icon: <Plus aria-hidden="true" />, content: "PANEL ONE" }, { id: "two", accessibleLabel: "Panel two", icon: <Rows3 aria-hidden="true" />, content: "PANEL TWO" }]} />),
   entry("component-grid", "Component Grid", size => <StudioComponentGrid cols={2} rows={1} size={size}><StudioComponentGridCell><span>GRID CELL 1</span></StudioComponentGridCell><StudioComponentGridCell><span>GRID CELL 2</span></StudioComponentGridCell></StudioComponentGrid>),
 ]

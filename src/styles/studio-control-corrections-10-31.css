@@ -68,7 +68,7 @@ html body textarea[data-vt-studio-control="true"]:is(:focus, :focus-visible) {
 }
 
 /* ── 4. Panel accordion text section ───────────────────────────────────────── */
-.vt-studio-panel-accordion__panel {
+.vt-studio-panel-module__panel {
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: 600;
   font-size: 13px;
@@ -80,7 +80,7 @@ html body textarea[data-vt-studio-control="true"]:is(:focus, :focus-visible) {
   padding: 10px 12px;
 }
 
-.vt-studio-panel-accordion__rails {
+.vt-studio-panel-module__rails {
   border-right: var(--vt-studio-panel-stroke, 3px) solid #000 !important;
 }
 

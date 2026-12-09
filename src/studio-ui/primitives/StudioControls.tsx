@@ -1676,7 +1676,9 @@ export const StudioTopSplitModule: React.FC<StudioTopSplitModuleProps> = ({
           <span className="vt-studio-top-split-module__rail" data-rail="end" aria-hidden="true">{endIcon}</span>
         ) : null}
       </div>
-      {children != null ? <div className="vt-studio-top-split-module__body">{children}</div> : null}
+      {children != null ? (
+        <StudioTextBox className="vt-studio-top-split-module__body vt-studio-module-body" size={sizeVariant}>{children}</StudioTextBox>
+      ) : null}
     </Comp>
   )
 }
@@ -1732,7 +1734,9 @@ export const StudioCollapsingSplitModule: React.FC<StudioCollapsingSplitModulePr
           <span className="vt-studio-collapsing-split-module__disclosure" aria-hidden="true"><ChevronDown /></span>
         )}
       </summary>
-      {children != null ? <div className="vt-studio-top-split-module__body">{children}</div> : null}
+      {children != null ? (
+        <StudioTextBox className="vt-studio-top-split-module__body vt-studio-module-body" size={sizeVariant}>{children}</StudioTextBox>
+      ) : null}
     </details>
   )
 }

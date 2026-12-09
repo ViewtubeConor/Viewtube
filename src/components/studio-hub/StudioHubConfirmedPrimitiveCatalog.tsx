@@ -63,7 +63,7 @@ import {
   StudioDoubleSideToggle,
   StudioBarToggle,
 } from "../../studio-ui/primitives/StudioControls"
-import { StudioPanelAccordion } from "../../studio-ui/primitives/StudioPanelAccordion"
+import { StudioPanelModule } from "../../studio-ui/primitives/StudioPanelModule"
 import { StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
 import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
@@ -506,11 +506,11 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         "The double-split face uses two square rails and one divider; module and accordion geometry is documented in the dedicated families.",
       ]}
       provenance={<Provenance
-        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioLeftWordCounter · StudioDoubleSplitSlider · StudioPanelAccordion · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
-        tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
+        primitive="StudioButton · StudioSplitLeftButton · StudioSplitRightButton · StudioDoubleSplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioActionButton · StudioSquareIconButton · StudioSquareIconButtonGroup · StudioCircleIconButton · StudioPlayPauseButton · StudioDropdown · StudioLegendMultiDropdown · StudioSplitLeftDropdown · StudioArrowToggle · StudioBarToggle · StudioWordToggle · StudioVerticalWordToggle · StudioTextInput · StudioInput · StudioTextArea · Studioarea · StudioTextBox · Studioswitch · Studiotoggle · StudioRadio · StudioCheckbox · StudioXCheckbox · StudioSideToggle · StudioDoubleSideToggle · StudioCounter · StudioLeftWordCounter · StudioDoubleSplitSlider · StudioPanelModule · StudioComponentGrid · StudioComponentGridCell · StudioComponentGridRow"
+        tsx="src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelModule.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx"
         css="src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css"
         tokens="44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract"
-        imports={["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx", "src/studio-ui/primitives/StudioPanelAccordion.tsx", "src/studio-ui/primitives/StudioComponentGrid.tsx", "src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css", "src/styles/studio-control-word-counter.css"]}
+        imports={["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx", "src/studio-ui/primitives/StudioPanelModule.tsx", "src/studio-ui/primitives/StudioComponentGrid.tsx", "src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css", "src/styles/studio-control-word-counter.css"]}
       />}
     >
       <div className="vt-confirmed-direct-primitive-rows" data-vt-confirmed-representatives="true" aria-label="Canonical primitive representatives">
@@ -624,7 +624,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioUploadFrame"><span>Upload Frame · STANDARD REPRESENTATIVE</span><StudioUploadFrame prompt="UPLOAD IMAGE OR VIDEO" aria-label="Upload frame standard specimen" /></div>
         <h4 className="vt-confirmed-representative-heading">ACCORDIONS & LAYOUT</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitAccordion"><span>Split Accordion · STANDARD</span><StudioSplitAccordion sizeVariant="standard" accessibleLabel="Confirmed split accordion" items={[{accessibleLabel:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview section content.</p>},{accessibleLabel:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings section content.</p>},{accessibleLabel:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status section content.</p>}]} /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelAccordion"><span>Panel Accordion · STANDARD</span><StudioPanelAccordion size="standard" items={[{label:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview panel content rendered by StudioPanelAccordion.</p>},{label:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings panel content rendered by StudioPanelAccordion.</p>},{label:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status panel content rendered by StudioPanelAccordion.</p>}]}/></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelModule"><span>Panel Module · STANDARD</span><StudioPanelModule size="standard" items={[{label:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview panel content rendered by StudioPanelModule.</p>},{label:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings panel content rendered by StudioPanelModule.</p>},{label:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status panel content rendered by StudioPanelModule.</p>}]}/></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioComponentGrid"><span>StudioComponentGrid · STANDARD</span><StudioComponentGrid cols={2} rows={2} size="standard" aria-label="Studio component grid specimen"><div data-vt-library-component="StudioComponentGridCell"><StudioComponentGridCell col={1} row={1}>GRID CELL · 1×1</StudioComponentGridCell></div><div data-vt-library-component="StudioComponentGridRow"><StudioComponentGridRow row={2}>GRID ROW · FULL WIDTH</StudioComponentGridRow></div></StudioComponentGrid></div>
         <h4 className="vt-confirmed-representative-heading">CHAT & META</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioChatComposerDock"><span>Chat Composer Dock · STANDARD</span><StudioChatComposerDock status={<span>READY TO SEND</span>} chips={<StudioSpectrumTag label="PUBLIC CONTEXT" spectrumKey="public-context" />} field={<StudioTextInput sizeVariant="standard" value={composerValue} onChange={event => setComposerValue(event.target.value)} aria-label="Composer representative input" />} action={<StudioButton sizeVariant="standard">SEND</StudioButton>} layout="inline-actions" /></div>
@@ -2155,7 +2155,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         "Vertical multi-section module: every section header remains visible when collapsed.",
         "Independent multi-open panels (catalog HTML Overview / Schedule / Metadata behavior).",
         "Secondary icon rail + primary header face; open header keeps bottom stroke on the color edge.",
-        "Distinct from StudioSplitAccordion (horizontal train) and StudioPanelAccordion (rail switcher).",
+        "Distinct from StudioSplitAccordion (horizontal train) and StudioPanelModule (rail switcher).",
       ]}
       provenance={
         <Provenance
@@ -2173,25 +2173,25 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       <StudioMultiSectionModuleCatalogSpecimen />
     </Family>
     <Family
-      title="Panel Accordion"
-      primitive="StudioPanelAccordion"
+      title="Panel Module"
+      primitive="StudioPanelModule"
       nonDefaultSettings={[
         "One icon-selected panel at a time; the content surface is the canonical StudioTextBox.",
         "Standard and Compact inherit their global size, border, inset, and typography tokens.",
       ]}
-      provenance={<Provenance primitive="StudioPanelAccordion" tsx="src/studio-ui/primitives/StudioPanelAccordion.tsx" css="src/styles/studio-panel-accordion.css + src/styles/studio-text-input.css" tokens="44px Standard / 28px Compact · secondary icon rail · canonical black-text StudioTextBox surface" imports={["src/studio-ui/primitives/StudioPanelAccordion.tsx", "src/styles/studio-panel-accordion.css", "src/styles/studio-text-input.css"]} />}
+      provenance={<Provenance primitive="StudioPanelModule" tsx="src/studio-ui/primitives/StudioPanelModule.tsx" css="src/styles/studio-panel-module.css + src/styles/studio-text-input.css" tokens="44px Standard / 28px Compact · secondary icon rail · canonical black-text StudioTextBox surface" imports={["src/studio-ui/primitives/StudioPanelModule.tsx", "src/styles/studio-panel-module.css", "src/styles/studio-text-input.css"]} />}
     >
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelAccordion">
-        <span>STANDARD · PANEL ACCORDION</span>
-        <StudioPanelAccordion size="standard" items={[
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelModule">
+        <span>STANDARD · PANEL MODULE</span>
+        <StudioPanelModule size="standard" items={[
           { label: "OVERVIEW", icon: <Home aria-hidden="true" />, content: <p>Overview content uses the shared read-only text-box surface.</p> },
           { label: "DETAILS", icon: <Info aria-hidden="true" />, content: <p>Details remain in the same canonical text-box surface.</p> },
           { label: "SETTINGS", icon: <Settings2 aria-hidden="true" />, content: <p>Settings use the same global field defaults.</p> },
         ]} />
       </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelAccordion">
-        <span>COMPACT · PANEL ACCORDION</span>
-        <StudioPanelAccordion size="compact" items={[
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelModule">
+        <span>COMPACT · PANEL MODULE</span>
+        <StudioPanelModule size="compact" items={[
           { label: "OVERVIEW", icon: <Home aria-hidden="true" />, content: <p>Compact overview content.</p> },
           { label: "DETAILS", icon: <Info aria-hidden="true" />, content: <p>Compact details content.</p> },
         ]} />

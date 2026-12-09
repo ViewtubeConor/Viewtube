@@ -59,7 +59,7 @@ test("layout builder dropdown lists every confirmed component family from one sh
     "StudioCounter", "StudioLeftWordCounter", "StudioDoubleSplitWordCounter", "StudioSlider",
     "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioSpectrumTag", "StudioTagEditor",
     "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule", "StudioInterModule", "StudioUploadFrame",
-    "StudioPanelAccordion", "StudioSplitAccordion", "StudioComponentGrid",
+    "StudioPanelModule", "StudioSplitAccordion", "StudioComponentGrid",
   ]) assert.match(registry, new RegExp(`<${name}[\\s>]`), `layout builder registry is missing ${name}`);
   assert.match(builder, /STUDIO_LAYOUT_BUILDER_ENTRIES/);
   assert.doesNotMatch(builder, /case "button"|function Preview/);

@@ -11734,20 +11734,20 @@ button[data-vt-studio-play-pause=true][aria-pressed=true] [data-vt-studio-split-
 .vt-studio-two-line-module .vt-studio-top-split-module__rail[data-rail=end] {
   border-left: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px)) solid #000 !important;
 }
-.vt-studio-panel-accordion__rails {
+.vt-studio-panel-module__rails {
   border-right: var(--vt-studio-control-stroke, 3px) solid #000 !important;
 }
-.vt-studio-panel-accordion__rail {
+.vt-studio-panel-module__rail {
   display: grid !important;
   place-items: center !important;
   background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) !important;
   color: #000 !important;
 }
-.vt-studio-panel-accordion__rail[data-active=true] {
+.vt-studio-panel-module__rail[data-active=true] {
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) !important;
 }
-.vt-studio-panel-accordion__icon,
-.vt-studio-panel-accordion__icon svg {
+.vt-studio-panel-module__icon,
+.vt-studio-panel-module__icon svg {
   width: var(--vt-studio-control-icon-size) !important;
   height: var(--vt-studio-control-icon-size) !important;
   display: block !important;
@@ -12608,7 +12608,7 @@ html body textarea[data-vt-studio-control=true]:is(:focus, :focus-visible) {
   max-width: none !important;
   flex: 1 1 auto;
 }
-.vt-studio-panel-accordion__panel {
+.vt-studio-panel-module__panel {
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: 600;
   font-size: 13px;
@@ -12619,7 +12619,7 @@ html body textarea[data-vt-studio-control=true]:is(:focus, :focus-visible) {
   text-transform: none;
   padding: 10px 12px;
 }
-.vt-studio-panel-accordion__rails {
+.vt-studio-panel-module__rails {
   border-right: var(--vt-studio-panel-stroke, 3px) solid #000 !important;
 }
 .vt-studio-fixed-field-label,
@@ -22104,8 +22104,8 @@ input[type=radio][data-vt-studio-control=true],
   }
 }
 
-/* ../../../../../../home/claude/viewtube-dev/viewtube/src/styles/studio-panel-accordion.css */
-.vt-studio-panel-accordion {
+/* ../../../../../../home/claude/viewtube-dev/viewtube/src/styles/studio-panel-module.css */
+.vt-studio-panel-module {
   --vt-studio-panel-size: var(--vt-studio-control-height, 44px);
   --vt-studio-panel-stroke: var(--vt-studio-control-stroke, 3px);
   --vt-studio-panel-radius: var(--vt-studio-control-radius, 6px);
@@ -22123,13 +22123,13 @@ input[type=radio][data-vt-studio-control=true],
   isolation: isolate;
   background: color-mix(in srgb, white 50%, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) 50%);
 }
-.vt-studio-panel-accordion[data-size=compact] {
+.vt-studio-panel-module[data-size=compact] {
   --vt-studio-panel-size: var(--vt-studio-compact-height, 28px);
   --vt-studio-panel-stroke: var(--vt-studio-compact-stroke, 2px);
   --vt-studio-panel-radius: var(--vt-studio-compact-radius, 4px);
   --vt-studio-panel-rail: var(--vt-studio-panel-size);
 }
-.vt-studio-panel-accordion__rails {
+.vt-studio-panel-module__rails {
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -22139,7 +22139,7 @@ input[type=radio][data-vt-studio-control=true],
   border-top-left-radius: var(--vt-studio-panel-radius);
   border-bottom-left-radius: var(--vt-studio-panel-radius);
 }
-.vt-studio-panel-accordion__rail {
+.vt-studio-panel-module__rail {
   position: relative;
   display: grid;
   place-items: center;
@@ -22158,29 +22158,29 @@ input[type=radio][data-vt-studio-control=true],
   cursor: pointer;
   overflow: visible;
 }
-.vt-studio-panel-accordion__rail:first-child {
+.vt-studio-panel-module__rail:first-child {
   border-top-left-radius: var(--vt-studio-panel-radius);
 }
-.vt-studio-panel-accordion__rail:last-child {
+.vt-studio-panel-module__rail:last-child {
   border-bottom: 0;
   border-bottom-left-radius: var(--vt-studio-panel-radius);
 }
-.vt-studio-panel-accordion__rail[data-active=true] {
+.vt-studio-panel-module__rail[data-active=true] {
   background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
 }
-.vt-studio-panel-accordion__rail:focus-visible {
+.vt-studio-panel-module__rail:focus-visible {
   position: relative;
   z-index: 1;
   outline: calc(var(--vt-studio-panel-stroke) * .65) solid var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   outline-offset: calc(var(--vt-studio-panel-stroke) * -1);
 }
-.vt-studio-panel-accordion__icon,
-.vt-studio-panel-accordion__icon svg {
+.vt-studio-panel-module__icon,
+.vt-studio-panel-module__icon svg {
   display: block;
   width: min(62%, var(--vt-studio-control-icon-size, 28px));
   height: min(62%, var(--vt-studio-control-icon-size, 28px));
 }
-.vt-studio-panel-accordion__tooltip {
+.vt-studio-panel-module__tooltip {
   position: absolute;
   z-index: 60;
   left: 50%;
@@ -22208,7 +22208,7 @@ input[type=radio][data-vt-studio-control=true],
   transition: opacity 120ms ease-out;
   pointer-events: none;
 }
-.vt-studio-panel-accordion__tooltip::before {
+.vt-studio-panel-module__tooltip::before {
   content: "";
   position: absolute;
   top: 100%;
@@ -22223,12 +22223,12 @@ input[type=radio][data-vt-studio-control=true],
   transform: translate(-50%, calc(var(--vt-tooltip-spout, 7px) * -0.5 - 1px)) rotate(45deg);
   pointer-events: none;
 }
-.vt-studio-panel-accordion__rail:hover .vt-studio-panel-accordion__tooltip,
-.vt-studio-panel-accordion__rail:focus-visible .vt-studio-panel-accordion__tooltip {
+.vt-studio-panel-module__rail:hover .vt-studio-panel-module__tooltip,
+.vt-studio-panel-module__rail:focus-visible .vt-studio-panel-module__tooltip {
   visibility: visible;
   opacity: 1;
 }
-.vt-studio-panel-accordion__panel {
+.vt-studio-panel-module__panel {
   box-sizing: border-box;
   display: flex;
   min-width: 0;
@@ -22239,7 +22239,7 @@ input[type=radio][data-vt-studio-control=true],
   border-top-right-radius: var(--vt-studio-panel-radius);
   border-bottom-right-radius: var(--vt-studio-panel-radius);
 }
-.vt-studio-panel-accordion__textbox {
+.vt-studio-panel-module__textbox {
   box-sizing: border-box;
   flex: 1 1 auto;
   align-self: stretch;
@@ -48690,11 +48690,11 @@ html body .vt-confirmed-catalog .vt-studio-square-icon-button-group > * { flex: 
   var LegendMultiDropdown = ({ className, ...props }) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(SubToolboxTopTitleDropdown, { ...props, className: classes("vt-legend-multi-dropdown", className) });
   LegendMultiDropdown.displayName = "LegendMultiDropdown";
 
-  // ../../../../../../home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioPanelAccordion.tsx
+  // ../../../../../../home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioPanelModule.tsx
   init_define_import_meta_env();
   var import_react10 = __toESM(require_react(), 1);
   var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
-  var StudioPanelAccordion = ({
+  var StudioPanelModule = ({
     items,
     defaultActiveIndex = 0,
     activeIndex,
@@ -48717,20 +48717,20 @@ html body .vt-confirmed-catalog .vt-studio-square-icon-button-group > * { flex: 
       "section",
       {
         ...props,
-        className: ["vt-studio-panel-accordion", className].filter(Boolean).join(" "),
+        className: ["vt-studio-panel-module", className].filter(Boolean).join(" "),
         "data-vt-studio-control": "true",
-        "data-vt-studio-control-kind": "panel-accordion",
+        "data-vt-studio-control-kind": "panel-module",
         "data-size": size,
         "data-active-index": safeIndex,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "vt-studio-panel-accordion__rails", role: "group", "aria-label": "Choose panel", children: items.map((item, index) => {
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "vt-studio-panel-module__rails", role: "group", "aria-label": "Choose panel", children: items.map((item, index) => {
             const selected = index === safeIndex;
             const panelId = `${id}-panel-${index}`;
             return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(
               "button",
               {
                 type: "button",
-                className: "vt-studio-panel-accordion__rail",
+                className: "vt-studio-panel-module__rail",
                 "aria-label": item.label,
                 "aria-expanded": selected,
                 "aria-controls": panelId,
@@ -48739,19 +48739,19 @@ html body .vt-confirmed-catalog .vt-studio-square-icon-button-group > * { flex: 
                 "data-active": selected ? "true" : "false",
                 onClick: () => select(index),
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "vt-studio-panel-accordion__icon", "aria-hidden": "true", children: item.icon }),
-                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "vt-studio-panel-accordion__tooltip", "aria-hidden": "true", children: item.label })
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "vt-studio-panel-module__icon", "aria-hidden": "true", children: item.icon }),
+                  /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "vt-studio-panel-module__tooltip", "aria-hidden": "true", children: item.label })
                 ]
               },
               `${item.label}-${index}`
             );
           }) }),
-          activeItem ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { id: `${id}-panel-${safeIndex}`, className: "vt-studio-panel-accordion__panel", role: "region", "aria-label": activeItem.label, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StudioTextBox, { className: "vt-studio-panel-accordion__textbox", size, children: activeItem.content }) }) : null
+          activeItem ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { id: `${id}-panel-${safeIndex}`, className: "vt-studio-panel-module__panel", role: "region", "aria-label": activeItem.label, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(StudioTextBox, { className: "vt-studio-panel-module__textbox", size, children: activeItem.content }) }) : null
         ]
       }
     );
   };
-  StudioPanelAccordion.displayName = "StudioPanelAccordion";
+  StudioPanelModule.displayName = "StudioPanelModule";
 
   // ../../../../../../home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioComponentGrid.tsx
   init_define_import_meta_env();
@@ -50172,11 +50172,11 @@ html body .vt-confirmed-catalog .vt-studio-square-icon-button-group > * { flex: 
         provenance: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
           Provenance,
           {
-            primitive: "StudioButton \xB7 StudioSplitLeftButton \xB7 StudioSplitRightButton \xB7 StudioDoubleSplitButton \xB7 StudioTwoLineButton \xB7 StudioSplitTwoLineButton \xB7 StudioActionButton \xB7 StudioIconButton \xB7 StudioSquareIconButton \xB7 StudioSquareIconButtonGroup \xB7 StudioCircleIconButton \xB7 StudioPlayPauseButton \xB7 StudioDropdown \xB7 StudioLegendMultiDropdown \xB7 StudioSplitLeftDropdown \xB7 StudioArrowToggle \xB7 StudioBarToggle \xB7 StudioWordToggle \xB7 StudioVerticalWordToggle \xB7 StudioTextInput \xB7 StudioInput \xB7 StudioTextArea \xB7 Studioarea \xB7 StudioTextBox \xB7 Studioswitch \xB7 Studiotoggle \xB7 Studioradio \xB7 Studiocheck \xB7 Studioxbox \xB7 StudioSideToggle \xB7 StudioDoubleSideToggle \xB7 StudioCounter \xB7 StudioSideCounter \xB7 StudioLeftCounter \xB7 StudioLeftWordCounter \xB7 StudioLeftWordSlider \xB7 StudioDoubleSplitSlider \xB7 StudioInlineStepper \xB7 StudioSplitStepper \xB7 StudioPanelAccordion \xB7 StudioComponentGrid \xB7 StudioComponentGridCell \xB7 StudioComponentGridRow",
-            tsx: "src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelAccordion.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx",
+            primitive: "StudioButton \xB7 StudioSplitLeftButton \xB7 StudioSplitRightButton \xB7 StudioDoubleSplitButton \xB7 StudioTwoLineButton \xB7 StudioSplitTwoLineButton \xB7 StudioActionButton \xB7 StudioIconButton \xB7 StudioSquareIconButton \xB7 StudioSquareIconButtonGroup \xB7 StudioCircleIconButton \xB7 StudioPlayPauseButton \xB7 StudioDropdown \xB7 StudioLegendMultiDropdown \xB7 StudioSplitLeftDropdown \xB7 StudioArrowToggle \xB7 StudioBarToggle \xB7 StudioWordToggle \xB7 StudioVerticalWordToggle \xB7 StudioTextInput \xB7 StudioInput \xB7 StudioTextArea \xB7 Studioarea \xB7 StudioTextBox \xB7 Studioswitch \xB7 Studiotoggle \xB7 Studioradio \xB7 Studiocheck \xB7 Studioxbox \xB7 StudioSideToggle \xB7 StudioDoubleSideToggle \xB7 StudioCounter \xB7 StudioSideCounter \xB7 StudioLeftCounter \xB7 StudioLeftWordCounter \xB7 StudioLeftWordSlider \xB7 StudioDoubleSplitSlider \xB7 StudioInlineStepper \xB7 StudioSplitStepper \xB7 StudioPanelModule \xB7 StudioComponentGrid \xB7 StudioComponentGridCell \xB7 StudioComponentGridRow",
+            tsx: "src/studio-ui/primitives/StudioControls.tsx + src/studio-ui/primitives/StudioValueToggles.tsx + src/studio-ui/primitives/StudioPanelModule.tsx + src/studio-ui/primitives/StudioComponentGrid.tsx",
             css: "src/styles/studio-control-system.css + src/styles/studio-control-value-toggles.css + src/styles/studio-control-word-counter.css + src/styles/studio-control-entry.css",
             tokens: "44px standard geometry; component-specific native input/textarea exceptions retained; word counter and slider share the five-tier Studio size contract",
-            imports: ["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx", "src/studio-ui/primitives/StudioPanelAccordion.tsx", "src/studio-ui/primitives/StudioComponentGrid.tsx", "src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css", "src/styles/studio-control-word-counter.css"]
+            imports: ["src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx", "src/studio-ui/primitives/StudioPanelModule.tsx", "src/studio-ui/primitives/StudioComponentGrid.tsx", "src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css", "src/styles/studio-control-word-counter.css"]
           }
         ),
         children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "vt-confirmed-direct-primitive-rows", "data-vt-confirmed-representatives": "true", "aria-label": "Canonical primitive representatives", children: [
@@ -50469,9 +50469,9 @@ html body .vt-confirmed-catalog .vt-studio-square-icon-button-group > * { flex: 
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "Split Accordion \xB7 STANDARD" }),
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StudioSplitAccordion, { sizeVariant: "standard", accessibleLabel: "Confirmed split accordion", items: [{ accessibleLabel: "OVERVIEW", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Home, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Overview section content." }) }, { accessibleLabel: "SETTINGS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Settings2, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Settings section content." }) }, { accessibleLabel: "STATUS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Info, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Status section content." }) }] })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "vt-confirmed-variant is-full-row", "data-vt-library-component": "StudioPanelAccordion", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "Panel Accordion \xB7 STANDARD" }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StudioPanelAccordion, { size: "standard", items: [{ label: "OVERVIEW", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Home, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Overview panel content rendered by StudioPanelAccordion." }) }, { label: "SETTINGS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Settings2, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Settings panel content rendered by StudioPanelAccordion." }) }, { label: "STATUS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Info, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Status panel content rendered by StudioPanelAccordion." }) }] })
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "vt-confirmed-variant is-full-row", "data-vt-library-component": "StudioPanelModule", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "Panel Module \xB7 STANDARD" }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(StudioPanelModule, { size: "standard", items: [{ label: "OVERVIEW", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Home, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Overview panel content rendered by StudioPanelModule." }) }, { label: "SETTINGS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Settings2, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Settings panel content rendered by StudioPanelModule." }) }, { label: "STATUS", icon: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Info, { "aria-hidden": "true" }), content: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { children: "Status panel content rendered by StudioPanelModule." }) }] })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "vt-confirmed-variant is-full-row", "data-vt-library-component": "StudioCalendarEventChip", children: [
             /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: "Calendar Event Chip \xB7 STANDARD" }),

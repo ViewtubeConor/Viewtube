@@ -125,8 +125,8 @@ export type {
   StudioTagEditorProps,
 } from "./primitives/StudioControls"
 export { StudioArrowToggle, StudioSideToggle, StudioDoubleSideToggle, StudioBarToggle, StudioDoubleSplitWordCounter } from "./primitives/StudioValueToggles";
-export { StudioPanelAccordion } from "./primitives/StudioPanelAccordion";
-export type { StudioPanelAccordionProps, StudioPanelAccordionItem } from "./primitives/StudioPanelAccordion";
+export { StudioPanelModule } from "./primitives/StudioPanelModule";
+export type { StudioPanelModuleProps, StudioPanelModuleItem } from "./primitives/StudioPanelModule";
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
 export { StudioVideoCatalogDropdown, StudioVideoStandIn } from "./primitives/StudioVideoCatalogDropdown"
