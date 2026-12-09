@@ -176,3 +176,15 @@ The user directed reconciliation of PR #4 into the repository's actual default b
 - The source PR #4 remains open/unmerged and must be refreshed against the now-advanced default branch before any further comparison. No PR-wide merge was performed.
 - Studio runtime visual migration, browser/mobile screenshots, source donor feature imports, and final Task Authority certification remain outstanding.
 - No production `main` write, deployment, branch deletion, force-push, or runtime code import occurred.
+
+
+## Final PR #4 comparison and CI refresh — 2026-12-09
+
+- Latest default-branch head at this checkpoint: `f4a8afd0b58035ae1972eed9f3c990308e265d7f`.
+- PR #4 source head remains `2d168c69a9ddebf2491b34a2c35d5028a150941f`; compare is **97 ahead / 75 behind**, `diverged`; GitHub reports `mergeable=false`.
+- The registry contains 103 entries, with zero duplicate IDs or paths. The Task Index recovery baseline still parses as 1,577 unique IDs across 36 modules, with zero duplicate task IDs; no task status was changed.
+- Latest release-gates run: [48257334609](https://github.com/ViewtubeConor/Viewtube/actions/runs/48257334609) — pending at checkpoint.
+- Latest read-only Governance Steward run: [48257334610](https://github.com/ViewtubeConor/Viewtube/actions/runs/48257334610) — pending at checkpoint.
+- Earlier run 48256770005 showed production build, calendar contracts, Brain quality loop, and handoff/document checks passing; source-governance and focused-contracts failed on the same eight catalog assertions and the same bar-toggle tooltip visibility assertion as the recovery-base run 48236864991. The failures are in unchanged runtime source, not the documentation-only PR #4 delta. The newest run must still be checked before reporting final CI status.
+
+PR #4 remains open and unmerged. Do not merge the stale feature branch or force-update it; retain it as provenance while the default-branch reconciliation and current checks are reviewed.
