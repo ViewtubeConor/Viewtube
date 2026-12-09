@@ -962,7 +962,7 @@ const CreatorVaultOS: React.FC = () => {
   createVaultSmartCollection({
    name,
    query,
-   tags: selectedTag ? [selectedTag] : [],
+   tags: selectedTags.filter((tag) => tag !== "__untagged__"),
    kind: filterKind,
    source,
    lifecycle: filterLifecycle,
@@ -2081,6 +2081,44 @@ const CreatorVaultOS: React.FC = () => {
          Filters
         </button>
         </div>
+        <div data-vault-group-tag-filters className="grid min-w-0 grid-cols-1 gap-2">
+         <StudioLegendMultiDropdown
+          className="vault-sort-state-view-dropdown"
+          sizeVariant="compact"
+          label="Groups"
+          accessibleLabel="Filter assets by groups"
+          selectionMode="multiple"
+          value={selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []}
+          onChange={(values) => { setActiveCollectionId(null); setSelectedGroupIds(values) }}
+          placeholder="ALL GROUPS"
+          clearLabel="SHOW ALL"
+          options={groupLegendOptions}
+         />
+         <div className="flex min-w-0 items-end gap-2">
+          <div className="min-w-0 flex-1">
+           <StudioLegendMultiDropdown
+            className="vault-sort-state-view-dropdown"
+            sizeVariant="compact"
+            label="Tags"
+            accessibleLabel="Filter assets by tags"
+            selectionMode="multiple"
+            value={selectedTags}
+            onChange={setSelectedTags}
+            placeholder="ALL TAGS"
+            clearLabel="SHOW ALL"
+            options={tagLegendOptions}
+           />
+          </div>
+          <SubToolboxSegmentedToggle
+           className="shrink-0"
+           level="l1"
+           ariaLabel="Tag filter matching mode"
+           value={tagMatch}
+           onValueChange={(value) => setTagMatch(value as "any" | "all")}
+           options={[{ value: "any", label: "ANY" }, { value: "all", label: "ALL" }]}
+          />
+         </div>
+        </div>
         <div data-vault-sort-state-view-stack className="grid min-w-0 grid-cols-1 gap-2">
         <StudioLegendMultiDropdown
          className="vault-sort-state-view-dropdown"
@@ -2168,6 +2206,15 @@ const CreatorVaultOS: React.FC = () => {
           <StudioSpectrumTag label={`TAG · ${tag === "__untagged__" ? "UNTAGGED" : tag} ×`} spectrumKey={tag} />
          </button>
         ))}
+        {effectiveGroupIds.map((groupId) => {
+         const group = manualCollections.find((item) => item.id === groupId)
+         const label = group?.name || (groupId === "ungrouped" ? "Ungrouped" : groupId)
+         return (
+          <button key={groupId} type="button" onClick={() => { setSelectedGroupIds((current) => current.filter((id) => id !== groupId)); if (activeCollectionId === groupId) setActiveCollectionId(null) }} aria-label={`Clear group filter ${label}`}>
+           <StudioSpectrumTag label={`GROUP · ${label} ×`} spectrumKey={groupId} />
+          </button>
+         )
+        })}
         {source !== "all" ? (
          <button type="button" onClick={() => setSource("all")} aria-label={`Clear source filter ${source}`}>
           <StudioSpectrumTag label={`SOURCE · ${source} ×`} spectrumKey={source} />
@@ -2209,6 +2256,33 @@ const CreatorVaultOS: React.FC = () => {
           />
          </button>
         ) : null}
+        <button
+         type="button"
+         aria-label="Clear all Vault library filters"
+         onClick={() => {
+          setSelectedTags([])
+          setSelectedGroupIds([])
+          setActiveCollectionId(null)
+          setSource("all")
+          setFilterKind("all")
+          setSpecial("active")
+          setFilterLifecycle("all")
+          setFilterOrientation("all")
+          setFilterUpdatedFrom("")
+          setFilterUpdatedTo("")
+          setFilterMimeType("")
+          setFilterMinWidth("")
+          setFilterMinHeight("")
+          setFilterMinDuration("")
+          setFilterMaxDuration("")
+          setFilterMinBytesMb("")
+          setFilterMaxBytesMb("")
+          setExplorerProject("all")
+         }}
+         className="min-h-7 rounded-md border border-current px-2 text-[10px] font-black uppercase"
+        >
+         Clear all
+        </button>
        </section>
       ) : null}
 
@@ -2312,26 +2386,6 @@ const CreatorVaultOS: React.FC = () => {
           options={["all", "landscape", "portrait", "square"]}
          />
         </div>
-        <div aria-label="Vault tag filter" className="mt-2">
-         <div className="mb-1 text-[10px] font-black uppercase opacity-60">Spectrum Tags</div>
-         <div className="flex max-h-28 flex-wrap gap-1 overflow-y-auto">
-          {availableTags.map((tag) => (
-           <button
-            key={tag}
-            type="button"
-            aria-pressed={selectedTags.includes(normalizeVaultTag(tag))}
-            onClick={() => toggleTagFilter(tag)}
-            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-           >
-            <StudioSpectrumTag
-             label={tag}
-             spectrumKey={tag}
-             className={selectedTag === tag ? "is-selected" : ""}
-            />
-           </button>
-          ))}
-         </div>
-        </div>
         <section aria-label="Advanced Metadata Filters" className="mt-2">
          <div className="mb-1 text-[10px] font-black uppercase opacity-60">Advanced Metadata Filters</div>
          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
@@ -2378,7 +2432,7 @@ const CreatorVaultOS: React.FC = () => {
           label={selectedTags.length ? `Clear Tags (${selectedTags.length})` : "All Spectrum Tags"}
           iconName="tag"
           tone="cyan"
-          onClick={() => setSelectedTag(null)}
+          onClick={() => setSelectedTags([])}
          />
          <SubToolboxInnerActionButton
           label="Clear Metadata Filters"
@@ -2961,7 +3015,7 @@ const CreatorVaultOS: React.FC = () => {
             <button
              key={tag}
              type="button"
-             aria-pressed={selectedTag === tag}
+             aria-pressed={selectedTags.includes(normalizeVaultTag(tag))}
              aria-label={`Zone Tag ${tag}. Drop files here to import with this tag.`}
              title={`Zone Tag · drop files to import with ${tag}`}
              onDragOver={(event) => {
@@ -2973,13 +3027,12 @@ const CreatorVaultOS: React.FC = () => {
               event.stopPropagation()
               void stageFiles(event.dataTransfer.files, [tag])
              }}
-             onClick={() => setSelectedTag((current) => current === tag ? null : tag)}
              className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
             >
              <StudioSpectrumTag
               label={tag}
               spectrumKey={tag}
-              className={selectedTag === tag ? "is-selected" : ""}
+
              />
             </button>
            ))}
