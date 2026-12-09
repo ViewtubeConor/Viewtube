@@ -5,7 +5,7 @@
 **Reviewer:** ChatGPT  
 **Status:** PARTIALLY_RECONCILED  
 **Repository / branch:** `ViewtubeConor/Viewtube` / `fix/studio-controls-regression-recovery-2026-10-31`  
-**Base HEAD:** `4ce84034c73842ee7445825b5565dd00ef19a7e2`
+**Base HEAD:** `fb753b1c27aa61c2dd4879a1fb6f9e2b1838449a`
 
 ## Sources reviewed
 
@@ -51,10 +51,9 @@ The recovered VT15 file's hidden `AI_BACKEND_REFERENCE` identifies the file itse
 
 - `docs/governance/CONVERSATION_OS.md`, `CONVERSATION_HANDOFFS.md`, the conversation schemas, and the three canonical Claude skills exist.
 - The three Codex skill files are intentionally short entrypoints that point to the canonical Claude skills; this is not a content duplication defect.
-- `agent/contracts/README.md` is stale: it says Herald files are canonical, while Conversation OS and migration notices explicitly supersede them.
-- `agent/contracts/status-vocabulary.md` is stale and conflicts with Task Authority: it calls Task Index the sole status authority and assigns status proposals to Herald. Current rule is Task Authority owns canonical identity/lifecycle mutation; Task Index is a UI/projection mapped through the existing bind.
+- The previous `agent/contracts/README.md` and `agent/contracts/status-vocabulary.md` contained stale Herald-era ownership statements. Commit `ce04ef1cf662be3947641eb78e6b79db6e149f28` corrects both to match Conversation OS and Task Authority; `AGENTS.md`, `CLAUDE.md` and the Herald migration notice were updated in the same commit.
 - Herald files themselves have migration notices and should be preserved as historical donor/provenance. `scripts/audit/ai-systems-governance.mjs` still reads legacy Herald threads/ledger through a projection module; the projection is read-only and does not write Task Index status. Preserve it until its consumer and migration purpose are fully reconciled.
-- The current handoff package initially used an invalid numeric worklog schemaVersion and omitted required collections. This update corrects it to the existing v1 schema and adds instruction, document, branch and integration-gap registers.
+- The current handoff worklog now uses `viewtube.conversation-work-log.v1` with the required instruction, document, branch and integration-gap collections. A custom required-field/enum preflight returned zero issues; the full JSON Schema validator and focused contract test have not been executed.
 
 ## Stewardship automation inventory — first pass
 
@@ -76,7 +75,7 @@ Existing candidates already cover meaningful pieces:
 | VT-CWI-SOV-004 | PLANNED | CONTINUATION | HIGH | UPDATE_EXISTING_PLAN | Documentation Governance + registry | Full registry/path reconciliation pending |
 | VT-CWI-SOV-005 | DISCOVERED | CONTINUATION | HIGH | UPDATE_EXISTING_PLAN | Existing audit scripts + Verification | First-pass inventory done; full side-effect/CI audit pending |
 | VT-CWI-SOV-006 | PLANNED | CONTINUATION | HIGH | UPDATE_EXISTING_PLAN | Crown + Conversation Handoffs + Verification | Three simulations not run |
-| VT-CWI-SOV-007 | DISCOVERED | CONTINUATION | HIGH | UPDATE_SPECIFICATION | Agent contract README/status vocabulary | Active files contain stale Herald-era ownership |
+| VT-CWI-SOV-007 | VERIFIED_IN_CONVERSATION | COMPLETED_ALREADY | HIGH | ATTACH_RECEIPT_EVIDENCE | Agent contract README/status vocabulary | Corrected in commit `ce04ef1cf662be3947641eb78e6b79db6e149f28`; Herald donors preserved |
 | VT-CWI-SOV-008 | DISCOVERED | CONTINUATION | MEDIUM | UPDATE_EXISTING_PLAN | Existing governance audits | Reuse candidates identified; full test/CI inventory pending |
 | VT-CWI-SOV-009 | PARTIAL | CONTINUATION | HIGH | ATTACH_RECEIPT_EVIDENCE | Existing handoff schema/templates | Schema conformance correction in progress |
 
@@ -94,4 +93,21 @@ No new canonical task IDs were allocated. No Task Index status was changed. Thes
 
 ## Final next action
 
-Correct the active agent contract index and status vocabulary to match Conversation OS and Task Authority, preserving Herald source files and read-only projection. Finish package validation against the existing work-log schema. Then continue Phase D registry reconciliation and Phase E automation coverage audit without creating parallel authorities.
+Resolve the canonical Task Index writer/repository with the creator; reconcile the six registry active-concern collisions and unregistered Sovereign/Task Index documents against Documentation Governance; then continue the report-only stewardship audit. Agent contract/status vocabulary alignment is already committed at `ce04ef1cf662be3947641eb78e6b79db6e149f28`.
+
+
+## Additional donor, VNext and registry findings
+
+- A third Library file, `ViewTube-Task-Index-Canonical-VT15-Recovery-UI-Tasks-Added.html`, has 1,297 unique IDs across 35 modules and the same ID set as VT14. SHA-256: `754d81e4f75e7066af8774d123ef5f019316876f3b2b6a6851b764c0c39b4619`. It is not the separate 1,598-row source.
+- The read-only branch `themotionvisual/ViewTubeBUILD@task-index-vnext-phase-e-2026-09-27` contains a structured VNext store with 1,542 tasks, 35 shards, `nextTaskId=vt-2940`, `migrationState=legacy-import-unreconciled`, null imported lifecycles, empty evidence JSONL and no sovereign task shard. This is a migration candidate, not the current writer.
+- The 72-entry document registry and 13-capability registry have unique IDs/paths and no missing registered/superseded paths. The existing document-system validator logic reports six competing ACTIVE concern groups, each comprising the four packet documents for one P1 workstream. This is the only issue class found by the reproduced registry checks.
+- The Task Index operating guide, Task Index bind, Sovereign Master front door and Sovereign agent prompt are not registered in `docs/registry.json`. The docs/agents plan-family survivor is `docs/programs/INTEGRATED_APPLICATION.md`. The resource index still labels Conversation OS “TO RECONCILE” despite its active registry entry.
+- The existing `VT-MISSION-current-main-backlog-reconciliation` is already in progress and explicitly blocks Task Index mutation until the VNext writer is resolved. External PR #529 in `themotionvisual/ViewTubeBUILD` is open and non-mergeable, with overlapping archive, registry, plan-family, Integrated Application and intake changes. It is read-only prior art for this mission.
+
+## Reproduced audit results (not local test execution)
+
+- AI-systems governance logic: 41 authority records; zero record/schema issues, zero owner conflicts and zero missing source references. Twelve Herald thread files yielded nine active claims; 12 ledger entries yielded five receipts. Zero stale claims, claim collisions or missing completion receipts were reported.
+- Convergence governance logic: zero issues across 12 plan families, 13 code-ownership records, six open questions, 10 workflows, 17 improvements, 13 capabilities, 228 idea records (190 master / 38 merged), seven source lists, 254 source items and 25 merge records.
+- Document-system logic: six competing ACTIVE concern groups. IDs, paths and supersession targets otherwise resolve.
+- `package.json` exposes `audit:documents`, `audit:ai-systems`, `audit:convergence` and focused tests. Ten GitHub Actions workflows were inspected; no dedicated scheduled governance-steward workflow was found.
+- These checks were reproduced against fetched repository data; no local checkout was available, so the actual npm commands/tests were not run.
