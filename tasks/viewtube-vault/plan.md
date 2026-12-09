@@ -49,7 +49,7 @@ A creator can import files, have their types detected automatically, assign tags
 
 The next product decision is not "what else can we add?" It is "which of these features does an average YouTube creator actually need, and which need their own SubToolbox?" Audit both the visible panels and every meaningful control/action inside them. A useful feature does not automatically justify a standalone panel.
 
-**Current disposition based on source review:**
+**Current disposition based on source review and control-level audit:**
 
 | Panel | Decision |
 |---|---|
@@ -67,7 +67,7 @@ The next product decision is not "what else can we add?" It is "which of these f
 | Inspector | Keep as the contextual selected-asset details/Quick Look surface. |
 
 - [x] Create a source-backed disposition for every currently rendered SubToolbox.
-- [ ] Inventory every control/action/setting within each panel and classify KEEP-CORE, KEEP-CONTEXTUAL, MERGE, REMOVE or VERIFY.
+- [x] Inventory every visible control/action/setting within each panel and classify KEEP-CORE, KEEP-CONTEXTUAL, MERGE, REMOVE or VERIFY in `SUBTOOLBOX-UTILITY-AUDIT-2026-12-09.md`.
 - [ ] Trace each candidate removal through source callers, routes, keyboard shortcuts, workspace persistence IDs, tests, feature flags, task history, canonical services and data ownership.
 - [ ] Identify which existing panels are already contextual and verify that no empty/irrelevant toolbox consumes page space when no compatible asset is selected.
 - [ ] Prototype the target hierarchy: Library, Import, selected-asset Inspector/Edit, compact Activity and explicit Send to ViewTube handoffs.
@@ -75,7 +75,7 @@ The next product decision is not "what else can we add?" It is "which of these f
 - [ ] Remove duplicate entry points only after the replacement owner and migration are verified. Preserve useful services and all user data.
 - [ ] Update workspace-state migrations, behavior tests, capability map, task authority, documentation and desktop/mobile screenshots.
 
-**Acceptance:** a creator can complete the core asset tasks without navigating a maze of toolboxes; each capability has one clear owner; low-frequency actions are contextual; no asset, group, tag, note, version, lineage or task data is lost; every retained feature has an observable creator outcome.
+**Acceptance:** a creator can complete the core asset tasks without navigating a maze of toolboxes; each capability has one clear owner; low-frequency actions are contextual; no asset, group, tag, note, version, lineage or task data is lost; every retained feature has an observable creator outcome. The source-backed panel and control decisions are recorded; dependency tracing, migrations, UI changes and runtime validation are still open.
 
 **Implementation rule:** do not mass-delete services or persistence when removing a SubToolbox. First simplify presentation and ownership, then remove genuinely unused code only after a caller/dependency audit and passing tests.
 
