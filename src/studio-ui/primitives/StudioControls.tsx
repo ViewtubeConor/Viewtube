@@ -3278,10 +3278,10 @@ export const StudioDoubleSplitSlider: React.FC<StudioDoubleSplitSliderProps> = (
         </span>
       ) : layout === "double" ? <output className="vt-studio-double-split-slider__value" aria-live="off">{current}</output> : undefined}
       shellProps={{ ...props, "data-vt-interaction-focus": interactionFocus.active ? "true" : undefined,
-        "data-vt-studio-slider": layout,
+        "data-vt-studio-slider": layout === "double" ? "double-split" : layout,
         "data-vt-studio-slider-layout": layout,
         "data-vt-studio-slider-left-controls": leftControls,
-        "data-vt-library-component": "StudioSlider",
+        "data-vt-library-component": props["data-vt-library-component"] ?? (layout === "double" ? "StudioDoubleSplitSlider" : "StudioSlider"),
         "data-size": size,
         "aria-disabled": disabled || !validBounds ? "true" : undefined,
       }}
