@@ -1,9 +1,18 @@
 # ViewTube Sovereign Master System — Update Implementation Plan
 
 **Document ID:** `DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN`  
-**Status:** `ACTIVE / PHASE A DONE · B–C IN PROGRESS`  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** PROGRAM  
+**Status:** ACTIVE / PHASE A DONE · B–C IN PROGRESS · D DOMAIN REGISTRATION STARTED  
+**Concern:** sovereign-master-system-implementation-and-certification  
+**Owner:** Sovereign Master System  
+**Registry ID:** DOC-PROGRAM-SOVEREIGN-SYSTEM-UPDATE-PLAN  
+**Last Audited Main SHA:** null  
 **Repository:** `ViewtubeConor/Viewtube`  
-**Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Integration baseline at last inspection:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Production target:** `main` (verify before each PR)  
+**Working branch:** short-lived branch recorded in each PR  
 **Prepared:** 2026-12-08 · **Last progress:** 2026-12-08  
 **Canonical path:** `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md`  
 **Log email:** `Viewtubeconor@proton.me`
@@ -53,7 +62,20 @@ TOC · how-to-update · log template v2 · major→micro · LOG-0003+
 | Privacy / incomplete rules | Documented |
 | Long-term storage bind | Still hosted in Master journal (acceptable interim) |
 
-### Phase D — Consolidation — **NOT STARTED** (inventory next)
+### Phase D — Consolidation — **IN PROGRESS** (domain registration and source inventory)
+
+| Item | Status / evidence |
+|---|---|
+| Scalable domain model | Registered in the Master document: independent sibling domains inherit shared governance; no pairwise integration system by default |
+| Canonical domain directory | `docs/registry.json`; the registry is the scalable directory, not a domain-to-domain graph |
+| Studio Controls domain | `docs/domains/STUDIO_CONTROLS.md` registered as `DOC-DOMAIN-STUDIO-CONTROLS`; existing authoring guide, global defaults, catalog source, work receipts, and skills remain subordinate |
+| Beta Branch Collection domain | `docs/domains/BETA_BRANCH_COLLECTION.md` registered as `DOC-DOMAIN-BETA-BRANCH-COLLECTION`; distinct from the Beta Launch Plan and release authority |
+| Beta readiness branch | `docs/beta-launch-readiness-master-resource-2026-11-16` is 121 commits ahead / 792 behind the current default integration branch; includes auth, account, persistence, billing, tests, and Studio file changes |
+| PR #1 | Open; 1,652 files / 8,925 commits; GitHub reports `mergeable=false`; PR body reports five remaining full-focus-audit failures and no browser/screenshot verification |
+| Studio branch candidate pool | Branch-name search for `studio` returned 562 candidates; not yet a commit-level feature inventory |
+| Cross-domain integration | No permanent Studio Controls + Beta system created; only concrete overlapping files are routed to their respective owners |
+
+Phase D remains open until branch-level provenance, unique-feature disposition, no-loss consolidation, and registry/navigation reconciliation are complete.
 
 ### Phase E — Steward — **READY TO LAND RUNBOOK**
 
@@ -95,15 +117,19 @@ One write path per concern · log at session boundaries · AI identity fields ·
 - [x] No competing task/doc/evidence system introduced  
 - [ ] Steward runbook used for two sessions  
 - [ ] ≥1 donor harvested or explicitly deferred with owner  
+- [x] Scalable sibling-domain rule documented in Master and Convergence governance  
+- [x] Studio Controls and Beta Branch Collection registered as independent domain authorities  
+- [ ] Beta branch and PR #1 feature-preservation inventories completed and independently verified
 
 ## 6. Immediate next order
 
 1. Steward runbook discipline (this section) every session  
-2. vt-2940 source inventory table (governance sovereign set)  
-3. vt-2941 PR #1290 reconciliation when ready  
-4. Land Task Index HTML under `docs/recovery/task-index/`  
-5. registry.json for new DOC-GOV / DOC-PROGRAM entries  
-6. Phase D harvest matrix  
+2. Complete commit-level inventory and feature-preservation matrix for the Beta Branch Collection and PR #1; do not merge either wholesale  
+3. vt-2940 source inventory table (governance sovereign set)  
+4. vt-2941 PR #1290 reconciliation when ready  
+5. Land Task Index HTML under `docs/recovery/task-index/`  
+6. registry.json for any remaining verified DOC-GOV / DOC-PROGRAM entries  
+7. Phase D no-loss harvest matrix and branch dispositions  
 
 ## 7. Risks
 
