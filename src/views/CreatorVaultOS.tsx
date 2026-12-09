@@ -3625,40 +3625,14 @@ const CreatorVaultOS: React.FC = () => {
       </SubToolbox>
       <SubToolbox
        style={moduleStyle("relationship-review" as VaultWorkspaceModuleId)}
-       title="Relationships & Duplicates"
-       subtitle="Review exact duplicates, visually similar images, and assets with no recorded Content Build usage"
+       title="Similarity & Usage Review"
+       subtitle="Review visual similarity and unreferenced asset signals"
        icon={<Database />}
        paletteIndex={9}
        isOpenInitial={false}
        persistenceId="vault-relationship-review"
       >
        <div className="flex flex-col gap-4" data-vault-relationship-review>
-        <section data-vault-exact-duplicates>
-         <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="text-xs font-black uppercase">Exact Duplicate Groups</div>
-          <span className="text-xs font-black">{relationshipReview.exactDuplicateGroups.length}</span>
-         </div>
-         {relationshipReview.exactDuplicateGroups.length ? (
-          <div className="flex flex-col gap-2">
-           {relationshipReview.exactDuplicateGroups.slice(0, 8).map((group) => (
-            <div key={group.hash} className="border border-current/25 p-3">
-             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-black">{group.assets.length} assets share one SHA-256 hash</span>
-              <SubToolboxInnerActionButton label="Compare Group" iconName="layers" tone="purple" onClick={() => setSelectedAssetIds(group.assets.slice(0, 2).map((asset) => asset.id))} />
-             </div>
-             <div className="flex flex-col gap-1">
-              {group.assets.slice(0, 4).map((asset) => (
-               <button key={asset.id} type="button" className="flex min-w-0 items-center gap-2 text-left text-xs font-bold underline underline-offset-2" onClick={() => { setSelectedAssetIds([asset.id]); inspectorRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }) }}>
-                <span className="truncate">{asset.name}</span><span className="shrink-0 opacity-55">{asset.kind}</span>
-               </button>
-              ))}
-              {group.assets.length > 4 ? <div className="text-[10px] font-bold opacity-60">+{group.assets.length - 4} more in this group</div> : null}
-             </div>
-            </div>
-           ))}
-          </div>
-         ) : <StudioTextBox size="standard" role="status" aria-live="polite">{"No exact duplicate hashes are recorded in the current Vault."}</StudioTextBox>}
-        </section>
         <section data-vault-similar-pairs>
          <div className="mb-2 flex items-center justify-between gap-2"><div className="text-xs font-black uppercase">Visually Similar Images</div><span className="text-xs font-black">{relationshipReview.similarPairs.length}{relationshipReview.similarPairs.length === 50 ? "+" : ""}</span></div>
          {relationshipReview.similarPairs.length ? (
@@ -3847,6 +3821,31 @@ const CreatorVaultOS: React.FC = () => {
            ) : <div className="mt-2 text-xs font-black uppercase">No inspection findings.</div>}
           </section>
          ) : null}
+         <section aria-label="Exact duplicates" data-vault-inspector-duplicates className="border-t-[3px] border-current pt-3">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+           <div className="text-xs font-black uppercase opacity-60">Exact Duplicates</div>
+           <span className="text-xs font-black">{relationshipReview.exactDuplicateGroups.filter((group) => group.assets.some((asset) => asset.id === selectedAsset.id)).length} groups</span>
+          </div>
+          {relationshipReview.exactDuplicateGroups.filter((group) => group.assets.some((asset) => asset.id === selectedAsset.id)).length ? (
+           <div className="flex flex-col gap-2">
+            {relationshipReview.exactDuplicateGroups.filter((group) => group.assets.some((asset) => asset.id === selectedAsset.id)).map((group) => (
+             <div key={group.hash} className="border border-current/25 p-3">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+               <span className="text-xs font-black">{group.assets.length} assets share one SHA-256 hash</span>
+               <SubToolboxInnerActionButton label="Compare Group" iconName="layers" tone="purple" onClick={() => setSelectedAssetIds(group.assets.slice(0, 2).map((asset) => asset.id))} />
+              </div>
+              <div className="flex flex-col gap-1">
+               {group.assets.map((asset) => (
+                <button key={asset.id} type="button" className="flex min-w-0 items-center gap-2 text-left text-xs font-bold underline underline-offset-2" onClick={() => setSelectedAssetIds([asset.id])}>
+                 <span className="truncate">{asset.name}</span><span className="shrink-0 opacity-55">{asset.kind}</span>
+                </button>
+               ))}
+              </div>
+             </div>
+            ))}
+           </div>
+          ) : <StudioTextBox size="standard" role="status" aria-live="polite">No exact duplicates are recorded for this asset.</StudioTextBox>}
+         </section>
          <section aria-label="Version history" data-vault-inspector-version-history className="border-t-[3px] border-current pt-3">
           <div className="mb-2 text-xs font-black uppercase opacity-60">Version History</div>
           {selectedVersionStack.length ? (
