@@ -2346,11 +2346,6 @@ export interface StudioCounterProps extends Omit<React.HTMLAttributes<HTMLSpanEl
   displayValue?: React.ReactNode;
 }
 
-export interface StudioLeftCounterProps extends StudioCounterProps {
-  /** Optional display override used by semantic variants that retain numeric counter mechanics. */
-  displayValue?: React.ReactNode;
-}
-
 export type StudioLeftWordCounterProps = Omit<StudioCounterProps, "min" | "max" | "step">;
 
 import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex } from "./StudioWordCounter";
@@ -2712,7 +2707,7 @@ export const StudioDoubleSplitTextInput = React.forwardRef<HTMLInputElement, Omi
 StudioDoubleSplitTextInput.displayName = "StudioDoubleSplitTextInput"
 
 
-/** Four-state word cycle built on the canonical StudioLeftCounter interaction mechanics. */
+/** Four-state word cycle built on the canonical StudioCounter left layout. */
 export const StudioLeftWordCounter: React.FC<StudioLeftWordCounterProps> = ({
   value, onValueChange, size = "standard", className, disabled = false, ariaLabel = "Word",
   ...props
