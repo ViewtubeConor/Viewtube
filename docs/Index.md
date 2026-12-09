@@ -116,3 +116,5 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Source Inventory](domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md) — active and historical source reconciliation with provenance.
 - [Verified Opportunity Register](domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md) — dated official-source review of startup credits and New York funding leads; eligibility remains unassessed.
 - [Implementation Plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md) — staged operationalization and ownership boundaries.
+
+- [Partner Pipeline & Pitch Data Room](domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md) — partner stages, application gates, founder readiness facts, pitch materials and agreement safeguards.
