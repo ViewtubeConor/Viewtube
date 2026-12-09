@@ -199,8 +199,8 @@ The following discrepancies were visible when comparing the target branch's `src
 | Mini type/icon size | 17.5px | Token source and generated CSS declare 17.5px; system selector consumes generated variables | Source aligned; runtime verification outstanding |
 | Micro stroke/radius | 1px / 2px explicit Micro geometry | Tokens, generated CSS, and system selector align; duplicate tier declarations removed from core/recovery | Source aligned; runtime verification outstanding |
 | Micro focus outline | 0.975px (65% of the 1.5px Mini-system stroke), offset 0 | Token and generated CSS values are consumed by the system selector | Source aligned; runtime verification outstanding |
-| Focused text fields | Black outer border and black text/glyph stroke; primary inset remains; secondary outline | Verify all field selectors and textarea variants; any primary outer/focus stroke is a regression |
-| TextBox | Black text and glyph stroke; primary inset; secondary outline | Verify no inherited generic primary glyph rule overrides the TextBox contract |
+| Focused text fields | Colored VT12 border and palette text/glyph; primary inset remains; white fill; bright secondary outline + soft glow | Verify all field selectors and textarea variants; any primary outer/focus stroke is a regression |
+| TextBox | Palette-colored text/glyph; colored border; primary inset; white focused fill; bright secondary outline + soft glow | Verify no inherited generic primary glyph rule overrides the TextBox contract |
 | Catalog authority | Real production exports; catalog CSS only arranges specimens | Audit every specimen for direct production imports and prevent lookalike implementations |
 | Recovery overrides | Temporary, scoped, documented | Check whether a recovery stylesheet exists and is loaded last; do not assume a path merely because it is named in an earlier plan |
 
@@ -296,8 +296,8 @@ A catalog row is evidence of registration and wiring, not by itself evidence of 
 - `src/studio-ui/tokens.ts` defines Mini as 20px / 1.5px stroke / 3px radius / 17.5px type and icon. Generated CSS now reflects 17.5px; core/recovery no longer redeclare the tier.
 - Micro is 12px / 1px stroke / 2px radius / 10px type and icon, with a 0.65px outline and global `-0.02em` letter-spacing.
 - Micro uses the global `-0.02em` letter-spacing token; no Micro-specific exception is registered.
-- The restored split text-input family does not import `studio-split-text-input.css`; that badge-based stylesheet is deleted. `StudioSplitShell` owns the black perimeter and square rails, while `StudioTextInput` owns the single primary inset. Shared geometry and field states remain in `studio-control-fields.css`.
-- Editable fields use primary text/stroke and a primary inset at rest; focused fields switch text/stroke to black while retaining the primary inset and using a secondary outline at 65% of border width. TextBox remains black text/stroke with primary inset and secondary outline. The border, inset, and outline are independent layers.
+- The restored split text-input family does not import `studio-split-text-input.css`; that badge-based stylesheet is deleted. `StudioSplitShell` owns the colored VT12 perimeter and square rails, while `StudioTextInput` owns the single primary inset. Shared geometry and field states remain in `studio-control-fields.css`.
+- Editable fields use primary text/stroke and a primary inset at rest; focused fields retain palette-colored text/stroke and use white fill with a bright secondary outline and soft outer glow while retaining the primary inset. TextBox follows the same palette-driven contract. The border, inset, and outline are independent layers.
 
 ### Verification boundary
 
@@ -320,7 +320,7 @@ The permanent source regression suite is `scripts/audit/studio-controls-system-a
 
 1. Five-tier token/generated-CSS parity and actual component consumption.
 2. Default/focus field colors, matching glyph stroke, persistent primary inset, caret, secondary outline, and synchronized transitions.
-3. TextBox black text/glyph with primary inset and secondary outline.
+3. TextBox palette-colored text/glyph with primary inset and secondary outline.
 4. Outer-edge split badge centering, square rails, flush seams, and split-input editability.
 5. Counter 2:1 number areas and 1:1 rails; synchronized arrow-button metrics; outer-only double-side focus outline.
 6. Bar-toggle empty/full colors, 2.5:1 ratio, tier-matched height, radius, tooltip visibility.
