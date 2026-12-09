@@ -3,7 +3,7 @@ import { listVaultCollections } from "./vaultManualCollections"
 import { migrateSelectedTags } from "./vaultLibraryFilters"
 
 export type VaultWorkspaceViewMode = "grid" | "masonry" | "filmstrip" | "lineage" | "list" | "timeline"
-export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
+export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc" | "created-desc" | "created-asc" | "kind-asc" | "kind-desc" | "size-desc" | "size-asc" | "tags-asc"
 export type VaultWorkspaceDensity = "comfortable" | "compact"
 export type VaultAssetOperationsMode = "search" | "batch" | "groups" | "tools"
 export type VaultImportTagsMode = "tags" | "import"
