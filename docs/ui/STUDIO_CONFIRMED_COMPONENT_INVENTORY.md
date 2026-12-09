@@ -40,7 +40,7 @@ Counters, sliders, switches, radios, checkboxes, word toggles, and value toggles
 - Buttons: `StudioButton`, `StudioTwoLineButton`, `StudioSplitTwoLineButton`, `StudioActionButton`, `StudioIconButton`, `StudioSplitLeftButton`, `StudioSplitRightButton`, `StudioDoubleSplitButton`, `StudioSquareIconButton`, `StudioSquareIconButtonGroup`, `StudioCircleIconButton`, `StudioPlayPauseButton`
 - Badges/status tabs: `StudioSplitLeftBadge`, `StudioSplitRightBadge`, `StudioDoubleSplitBadge`, `StudioBrainStatusBadge`, `StudioBrainStatusIndicator`, `StudioLedBadgeTab`
 
-Split buttons and split badges are separate semantic primitives but share `StudioSplitShell` as their sole geometry source. The Confirmed Library demonstrates left, right, and double layouts for both forms together; do not fork their shell, rail, divider, or size-tier rules.
+Split buttons and split badges are separate semantic primitives but share `StudioSplitShell` as their sole rail, divider, and size-tier geometry source. The Confirmed Library demonstrates left, right, and double layouts for both forms together; do not fork their shell, rail, divider, or size-tier rules. The native button owns the button's single outside perimeter and its nested `faceOnly` shell is borderless; a badge uses `StudioSplitShell` itself as the outside-perimeter owner.
 
 ## Modules & Frames
 
