@@ -48,15 +48,15 @@ A path-level review of the 46-file PR delta shows that the domain authorities, p
 ## Verification and safety
 
 - Repository metadata confirms `fix/studio-controls-regression-recovery-2026-10-31` is the actual default branch; `main` is a separate production branch.
-- PR #4 remains open/unmerged at the inspected head and is non-mergeable due to branch divergence.
+- PR #4 is closed as superseded (not merged); its source branch remains retained for provenance.
 - Existing CI evidence includes inherited failures in Studio source-governance/focused contracts and other release-gate families. No fresh green CI result is claimed for this reconciliation.
 - No task lifecycle state was changed.
 - No runtime code was imported.
-- No production `main` write, deployment, branch deletion, force-push, or PR merge was performed.
+- No production `main` write, deployment, branch deletion, or force-push was performed. PR #5 merged the navigation and reconciliation receipt into the default branch; PR #4 was closed unmerged.
 - Studio Controls and Beta Branch Collection remain independent sibling domains. Cross-domain coordination stays limited to demonstrated interface dependencies.
 
-## Next actions
+## Closeout
 
-1. Review and merge the small navigation/reconciliation PR targeting the default branch after its checks complete.
-2. Once that PR is merged, close PR #4 as superseded by the already-landed default-branch content and this sectioned reconciliation record; retain its branch for provenance.
+1. PR #5 was merged into the default branch as `020a2e6aaf610a77ad30b3662c80d91416495930`.
+2. PR #4 was closed as superseded, not merged; its source branch remains retained for provenance.
 3. Continue Studio and Beta runtime/source preservation work as bounded owner-specific changes, not as a wholesale PR #1 or PR #4 merge.
