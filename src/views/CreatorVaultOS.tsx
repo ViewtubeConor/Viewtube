@@ -3013,197 +3013,225 @@ const CreatorVaultOS: React.FC = () => {
       <SubToolbox
        style={moduleStyle("import-tags" as VaultWorkspaceModuleId)}
        title="Import & Tags"
-       subtitle="Spectrum tagging and canonical file intake in one tool"
+       subtitle="Stage files, apply tags and groups, then add them to the asset library"
        icon={<UploadCloud />}
        paletteIndex={11}
        isOpenInitial={false}
        persistenceId="vault-import-tags"
       >
-       <div className="flex flex-col gap-3">
-        <SubToolboxSegmentedToggle
-         level="l1"
-         ariaLabel="Import and Tags tool"
-         value={importTagsMode}
-         onValueChange={(value) => setImportTagsMode(value as VaultImportTagsMode)}
-         options={[
-          { value: "tags", label: "TAGS" },
-          { value: "import", label: "IMPORT" },
-         ]}
-        />
-        {importTagsMode === "tags" ? (
-         <div>
-          <div className="mb-2 text-xs font-black uppercase opacity-60">Spectrum Tags</div>
-          <div className="mb-2 text-[10px] font-bold uppercase opacity-55">
-           1–9 applies visible tags to selection · drop files on a tag to add it during import
-          </div>
-          <div className="flex flex-wrap gap-2">
-           {availableTags.map((tag) => (
-            <button
-             key={tag}
-             type="button"
-             aria-pressed={selectedTags.includes(normalizeVaultTag(tag))}
-             aria-label={`Zone Tag ${tag}. Drop files here to import with this tag.`}
-             title={`Zone Tag · drop files to import with ${tag}`}
-             onDragOver={(event) => {
-              if (event.dataTransfer?.types?.includes("Files")) event.preventDefault()
-             }}
-             onDrop={(event) => {
-              if (!event.dataTransfer?.files?.length) return
-              event.preventDefault()
-              event.stopPropagation()
-              void stageFiles(event.dataTransfer.files, [tag])
-             }}
-             className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-            >
-             <StudioSpectrumTag
-              label={tag}
-              spectrumKey={tag}
-
-             />
-            </button>
-           ))}
-          </div>
-         </div>
-        ) : null}
-
-        {importTagsMode === "import" ? (
-         <div className="flex flex-col gap-4">
-          <div className="text-xs font-black uppercase opacity-60">Import Station</div>
-          <SubToolboxSegmentedToggle
-           level="l1"
-           ariaLabel="Import mode"
-           value={importMode}
-           onValueChange={(value) => setImportMode(value as "direct" | "staged")}
-           options={[
-            { value: "direct", label: "DIRECT" },
-            { value: "staged", label: "STAGED" },
-           ]}
+       <div className="flex flex-col gap-4">
+        <div className="text-xs font-black uppercase opacity-60">Import Station</div>
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)]">
+         <StudioUploadFrame
+          sizeVariant="standard"
+          multiple
+          aria-label="Vault asset import"
+          prompt="Drop or choose files · file types are detected automatically"
+          onFilesChange={(files) => { void stageFiles(files) }}
+         />
+         <div className="flex min-w-0 flex-col gap-3">
+          <StandardInput
+           value={importProject}
+           onChange={(event) => setImportProject(event.target.value)}
+           placeholder="Optional project name"
+           aria-label="Import project name"
           />
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)]">
-           <StudioUploadFrame
-            sizeVariant="standard"
-            multiple
-            accept="image/*,video/*,audio/*,.pdf,.txt,.md,.json,.csv,.zip"
-            aria-label="Vault asset import"
-            prompt={skipReview ? "Drop or choose · skip review for unique files" : "Drop or choose · review staged assets"}
-            onFilesChange={(files) => { void stageFiles(files) }}
-           />
-           <div className="flex min-w-0 flex-col gap-3">
+          <StudioLegendMultiDropdown
+           className="vault-sort-state-view-dropdown"
+           sizeVariant="compact"
+           label="Default groups"
+           accessibleLabel="Groups assigned to newly staged assets"
+           selectionMode="multiple"
+           value={importGroupIds}
+           onChange={setImportGroupIds}
+           placeholder="NO GROUPS"
+           clearLabel="CLEAR GROUPS"
+           options={manualCollections.map((group) => ({
+            value: group.id,
+            label: group.name.toUpperCase(),
+           }))}
+          />
+          <label className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
+           <input type="checkbox" checked={skipReview} onChange={(event) => setSkipReview(event.target.checked)} />
+           Skip review for unique files
+          </label>
+          <div>
+           <div className="mb-2 text-xs font-black uppercase tracking-wide">Default import tags</div>
+           <div className="flex flex-wrap gap-2">
+            {CORE_TAGS.map((tag) => {
+             const selected = importTags.some((value) => normalizeVaultTag(value) === normalizeVaultTag(tag))
+             return (
+              <button
+               key={tag}
+               type="button"
+               aria-pressed={selected}
+               aria-label={`Default import tag ${tag}. Drop files here to stage with this tag.`}
+               onClick={() => toggleImportTag(tag)}
+               onDragOver={(event) => { if (event.dataTransfer?.types?.includes("Files")) event.preventDefault() }}
+               onDrop={(event) => {
+                if (!event.dataTransfer?.files?.length) return
+                event.preventDefault()
+                event.stopPropagation()
+                void stageFiles(event.dataTransfer.files, [tag])
+               }}
+               className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              >
+               <StudioSpectrumTag label={selected ? `× ${tag}` : `+ ${tag}`} spectrumKey={tag} />
+              </button>
+             )
+            })}
+           </div>
+           <div className="mt-2 flex gap-2">
             <StandardInput
-             value={importProject}
-             onChange={(event) => setImportProject(event.target.value)}
-             placeholder="Optional project name"
-             aria-label="Import project name"
-            />
-            <div>
-             <div className="mb-2 text-xs font-black uppercase tracking-wide">Import Spectrum Tags</div>
-             <div className="flex flex-wrap gap-2">
-              {CORE_TAGS.map((tag) => (
-               <button
-                key={tag}
-                type="button"
-                aria-pressed={importTags.includes(tag)}
-                onClick={() => toggleImportTag(tag)}
-                className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-               >
-                <StudioSpectrumTag
-                 label={importTags.includes(tag) ? `× ${tag}` : `+ ${tag}`}
-                 spectrumKey={tag}
-                />
-               </button>
-              ))}
-             </div>
-            </div>
-            <SubToolboxInnerActionButton
-             label={pending.length ? `Ingest All (${pending.length})` : "Ingest All"}
-             iconName="database"
-             tone="green"
-             onClick={ingestAll}
-             disabled={!pending.length}
+             value={importTagDraft}
+             onChange={(event) => setImportTagDraft(event.target.value)}
+             onKeyDown={(event) => {
+              if (event.key !== "Enter") return
+              event.preventDefault()
+              toggleImportTag(importTagDraft.trim())
+              setImportTagDraft("")
+             }}
+             placeholder="Add custom default tag · Enter"
+             aria-label="Custom default import tag"
             />
            </div>
           </div>
-          <div className="flex flex-col gap-2">
-           {pending.length ? pending.map((item) => (
-            <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-             <div className="min-w-0 flex flex-col gap-2">
-              {item.previewUrl ? (
-               <SubToolboxMediaInspector
-                level="l1"
-                title="Staged Preview"
-                poster={item.previewUrl}
-                items={[
-                 { label: "TYPE", value: item.kind.toUpperCase() },
-                 { label: "STATUS", value: item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" },
-                ]}
-               />
-              ) : null}
-              <StandardInput
-               value={item.name}
-               onChange={(event) => patchPending(item.id, { name: event.target.value })}
-               aria-label={`Pending asset name ${item.name}`}
-              />
-              <div className="inline-flex w-fit items-center gap-2 border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
-               DETECTED TYPE · {item.kind}
-              </div>
-              <div>
-               <div className="mb-2 text-[10px] font-black uppercase opacity-60">Pending tags for {item.name}</div>
-               <div className="mb-2 flex flex-wrap gap-1">
-                {item.tags.map((tag) => (
-                 <button
-                  key={tag}
-                  type="button"
-                  aria-label={`Remove pending tag ${tag}`}
-                  onClick={() => togglePendingTag(item.id, tag)}
-                 >
-                  <StudioSpectrumTag label={`× ${tag}`} spectrumKey={tag} />
-                 </button>
-                ))}
-               </div>
-               <SubToolboxInput
-                placeholder="+ TAG"
-                aria-label={`Pending tags for ${item.name}`}
-                onKeyDown={(event) => {
-                 if (event.key !== "Enter") return
-                 event.preventDefault()
-                 addPendingTag(item.id, event.currentTarget.value)
-                 event.currentTarget.value = ""
-                }}
-               />
-              </div>
-              {item.metadata.duplicateAssetId ? (
-               <>
-                <StudioTextBox size="standard" role="status" aria-live="polite">{`Exact duplicate of ${String(item.metadata.duplicateAssetName || "an existing Vault asset")}. Review before ingesting.`}</StudioTextBox>
-                <SubToolboxInnerActionButton
-                 label="Use Existing Duplicate"
-                 iconName="link"
-                 tone="purple"
-                 onClick={() => resolvePendingDuplicate(item)}
-                />
-               </>
-              ) : null}
-              <div className="text-xs font-bold opacity-60">
-               {(item.size / 1024 / 1024).toFixed(2)} MB
-               {typeof item.metadata.width === "number" && typeof item.metadata.height === "number"
-                ? ` · ${item.metadata.width}×${item.metadata.height}`
-                : ""}
-               {typeof item.metadata.durationSeconds === "number"
-                ? ` · ${Number(item.metadata.durationSeconds).toFixed(1)}s`
-                : ""}
-              </div>
-             </div>
-             <div className="grid grid-cols-2 gap-2">
-              <SubToolboxInnerActionButton label="Ingest" iconName="plus" tone="cyan" onClick={() => ingestOne(item)} />
-              <SubToolboxInnerActionButton label="Reject" iconName="x" tone="pink" onClick={() => rejectPending(item.id)} />
-             </div>
-            </div>
-           )) : (
-            <StudioTextBox size="standard" role="status" aria-live="polite">{"Import Station is ready for a batch."}</StudioTextBox>
-           )}
-          </div>
+          <SubToolboxInnerActionButton
+           label={pending.length ? `Ingest All (${pending.length})` : "Ingest All"}
+           iconName="database"
+           tone="green"
+           onClick={ingestAll}
+           disabled={!pending.length}
+          />
          </div>
+        </div>
+
+        {pending.length ? (
+         <section aria-label="Staged import bulk actions" className="flex flex-col gap-3 border-2 border-current p-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+           <div className="text-xs font-black uppercase">Staging tray · {pending.length} files</div>
+           <div className="text-[10px] font-bold uppercase opacity-65">{pendingSelectedIds.length} selected</div>
+          </div>
+          <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.8fr)_auto_auto]">
+           <StandardInput
+            value={bulkTagDraft}
+            onChange={(event) => setBulkTagDraft(event.target.value)}
+            placeholder="Tag to apply"
+            aria-label="Bulk staged asset tag"
+           />
+           <StudioLegendMultiDropdown
+            className="vault-sort-state-view-dropdown"
+            sizeVariant="compact"
+            label="Groups to apply"
+            accessibleLabel="Groups to apply to staged assets"
+            selectionMode="multiple"
+            value={bulkGroupIds}
+            onChange={setBulkGroupIds}
+            placeholder="NO GROUPS"
+            clearLabel="CLEAR GROUPS"
+            options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+           />
+           <SubToolboxInnerActionButton
+            label="Apply to all"
+            iconName="checklist"
+            tone="cyan"
+            onClick={() => applyPendingTagsAndGroups(null)}
+            disabled={!bulkTagDraft.trim() && !bulkGroupIds.length}
+           />
+           <SubToolboxInnerActionButton
+            label={`Apply to ${pendingSelectedIds.length} selected`}
+            iconName="checklist"
+            tone="green"
+            onClick={() => applyPendingTagsAndGroups(pendingSelectedIds)}
+            disabled={!pendingSelectedIds.length || (!bulkTagDraft.trim() && !bulkGroupIds.length)}
+           />
+          </div>
+         </section>
         ) : null}
 
+        <div className="flex flex-col gap-2">
+         {pending.length ? pending.map((item) => {
+          const selected = pendingSelectedIds.includes(item.id)
+          const groupLabels = item.groupIds.map((id) => manualCollections.find((group) => group.id === id)?.name || "Deleted group")
+          return (
+           <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border border-current/30 p-3">
+            <div className="min-w-0 flex flex-col gap-2">
+             <label className="flex items-center gap-2 text-[10px] font-black uppercase">
+              <input
+               type="checkbox"
+               checked={selected}
+               onChange={(event) => setPendingSelectedIds((current) => event.target.checked
+                ? [...current, item.id]
+                : current.filter((id) => id !== item.id))}
+              />
+              Select this asset
+             </label>
+             {item.previewUrl ? (
+              <SubToolboxMediaInspector
+               level="l1"
+               title="Staged Preview"
+               poster={item.previewUrl}
+               items={[
+                { label: "TYPE", value: item.kind.toUpperCase() },
+                { label: "STATUS", value: item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" },
+               ]}
+              />
+             ) : null}
+             <StandardInput
+              value={item.name}
+              onChange={(event) => patchPending(item.id, { name: event.target.value })}
+              aria-label={`Pending asset name ${item.name}`}
+             />
+             <div className="inline-flex w-fit items-center gap-2 border border-current/30 px-2 py-1 text-[10px] font-black uppercase tracking-wide">
+              DETECTED TYPE · {item.kind}
+             </div>
+             <div>
+              <div className="mb-2 text-[10px] font-black uppercase opacity-60">Pending tags for {item.name}</div>
+              <div className="mb-2 flex flex-wrap gap-1">
+               {item.tags.map((tag) => (
+                <button key={tag} type="button" aria-label={`Remove pending tag ${tag}`} onClick={() => togglePendingTag(item.id, tag)}>
+                 <StudioSpectrumTag label={`× ${tag}`} spectrumKey={tag} />
+                </button>
+               ))}
+              </div>
+              <SubToolboxInput
+               placeholder="+ TAG"
+               aria-label={`Pending tags for ${item.name}`}
+               onKeyDown={(event) => {
+                if (event.key !== "Enter") return
+                event.preventDefault()
+                addPendingTag(item.id, event.currentTarget.value)
+                event.currentTarget.value = ""
+               }}
+              />
+             </div>
+             {groupLabels.length ? (
+              <div className="flex flex-wrap gap-1" aria-label={`Groups assigned to ${item.name}`}>
+               {groupLabels.map((label, index) => <StudioSpectrumTag key={`${item.groupIds[index]}-${label}`} label={`GROUP · ${label}`} spectrumKey={label} />)}
+              </div>
+             ) : null}
+             {item.metadata.duplicateAssetId ? (
+              <>
+               <StudioTextBox size="standard" role="status" aria-live="polite">{`Exact duplicate of ${String(item.metadata.duplicateAssetName || "an existing Vault asset")}. Review before ingesting.`}</StudioTextBox>
+               <SubToolboxInnerActionButton label="Use Existing Duplicate" iconName="link" tone="purple" onClick={() => resolvePendingDuplicate(item)} />
+              </>
+             ) : null}
+             <div className="text-xs font-bold opacity-60">
+              {(item.size / 1024 / 1024).toFixed(2)} MB
+              {typeof item.metadata.width === "number" && typeof item.metadata.height === "number" ? ` · ${item.metadata.width}×${item.metadata.height}` : ""}
+              {typeof item.metadata.durationSeconds === "number" ? ` · ${Number(item.metadata.durationSeconds).toFixed(1)}s` : ""}
+             </div>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+             <SubToolboxInnerActionButton label="Ingest" iconName="plus" tone="cyan" onClick={() => ingestOne(item)} />
+             <SubToolboxInnerActionButton label="Reject" iconName="x" tone="pink" onClick={() => rejectPending(item.id)} />
+            </div>
+           </div>
+          )
+         }) : (
+          <StudioTextBox size="standard" role="status" aria-live="polite">{"Import Station is ready for a batch."}</StudioTextBox>
+         )}
+        </div>
        </div>
       </SubToolbox>
 
