@@ -3,7 +3,7 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-09  
 **Class:** REFERENCE  
-**Status:** INITIAL INVENTORY — repository scan complete for identified current-branch sources; historical donor contents and external facts still require full reconciliation  
+**Status:** RECONCILED INVENTORY — four historical donor documents recovered verbatim, consolidated, and preserved in the domain's historical folder; external program facts require periodic refresh  
 **Concern:** source provenance and disposition for DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES  
 **Owner:** Partnerships & Strategic Resources  
 **Registry ID:** DOC-REF-PARTNERSHIPS-STRATEGIC-RESOURCES-SOURCE-MAP  
@@ -12,9 +12,10 @@
 ## 1. Audit baseline and method
 
 - Repository: `ViewtubeConor/Viewtube`.
-- Working base branch: `fix/studio-controls-regression-recovery-2026-10-31`.
-- Base tree SHA inspected: `779e9d477841433eac1f3656faae4cbdc88b2b73`.
-- Inventory distinguishes current files from historical source documents recoverable by immutable commit URL.
+- Working base branch at PR creation: `fix/studio-controls-regression-recovery-2026-10-31`.
+- Current target-branch SHA at PR #8 creation: `651d88359debb3d4ee3ee941da530d64ba0193da`.
+- Earlier baseline SHA `779e9d477841433eac1f3656faae4cbdc88b2b73` is retained as provenance only.
+- Four historical donor documents have now been fetched from immutable commits, preserved verbatim under `docs/domains/partnerships-and-strategic-resources/historical/`, and synthesized in `HISTORICAL_RECONCILIATION.md`.
 - GitHub code search, recursive tree inspection, targeted file reads and commit-level donor inspection were used.
 - Search results are discovery leads, not proof of completeness. Historical branches, Library originals and external official sources require further review.
 
@@ -183,3 +184,15 @@ Boundary:
 - This domain may reference the AI Platform domain for cost, eligibility, and technical-fit evidence; it must not duplicate its implementation plans, ledgers, settings, or provider runtime.
 
 The AI Platform domain is now an explicit related authority and source of truth for the internal-credit distinction. The original baseline SHA remains historical provenance only; this refresh branch is based on the current working base branch.
+
+
+## 10. Recovered historical snapshots
+
+The four principal donors have been restored as immutable-content snapshots under `docs/domains/partnerships-and-strategic-resources/historical/`. The canonical synthesis is `HISTORICAL_RECONCILIATION.md`.
+
+- `historical/MASTER_PARTNER_INTELLIGENCE_AND_PITCH_PLANNING.md`
+- `historical/PRIORITY_PARTNER_PITCH_PACK_2026-11.md`
+- `historical/PRODUCT_STRATEGY_COMPETITIVE_PARTNERSHIP_AND_TECHNICAL_DOSSIER.md`
+- `historical/75_PRODUCT_COMPETITIVE_AND_INTEGRATION_PROPOSALS.md`
+
+The source inventory now covers both the historical provenance and the actual recovered files in the PR branch. It does not claim every historical Library artifact, branch or conversation has been exhausted.
