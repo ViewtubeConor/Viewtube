@@ -3,7 +3,7 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-09  
 **Class:** AUDIT  
-**Status:** COMPLETE — source disposition recorded; follow-up navigation change is isolated on a new branch  
+**Status:** COMPLETE — sectioned disposition and navigation update merged through PR #5  
 **Concern:** pr4-sectioned-reconciliation-to-default-branch  
 **Owner:** Documentation Governance  
 **Source PR:** https://github.com/ViewtubeConor/viewtube/pull/4  
@@ -18,7 +18,7 @@ PR #4 is not safe to merge as a branch. It compares **97 commits ahead / 75 behi
 
 A path-level review of the 46-file PR delta shows that the domain authorities, preservation records, historical donor resources, and most supporting references are already present on the default branch. Several remaining PR versions are older than the default-branch versions and would regress current governance, Task Index, privacy, or VT12 requirements if copied over.
 
-**Decision:** retain the current default-branch versions wherever they are newer; do not merge PR #4 wholesale, do not force-update its branch, and do not import stale snapshots. The only additive change from this reconciliation pass is improved navigation to the existing preservation records in `docs/Index.md`, isolated on branch `reconcile/pr4-sectioned-default-2026-12-09`.
+**Decision:** retain the current default-branch versions wherever they are newer; do not merge PR #4 wholesale, do not force-update its branch, and do not import stale snapshots. The only additive change from this reconciliation pass is improved navigation to the existing preservation records in `docs/Index.md`; it was merged through PR #5 as commit `020a2e6aaf610a77ad30b3662c80d91416495930`.
 
 ## Section-by-section disposition
 
