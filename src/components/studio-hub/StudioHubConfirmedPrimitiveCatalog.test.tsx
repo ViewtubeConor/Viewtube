@@ -1313,4 +1313,21 @@ describe("Studio icon and expanded split-module geometry regressions", () => {
     expect(css).toContain("> .vt-studio-top-split-module__rail");
     expect(css).toContain("border-bottom: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px)) solid #000;");
   });
+  it("demonstrates split buttons and badges from the same shared split-shell source", () => {
+    const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
+    const familyStart = catalog.indexOf("const ConfirmedStudioSplitButtonFamily");
+    const familyEnd = catalog.indexOf("const ConfirmedStudioDropdownFamily", familyStart);
+    const family = catalog.slice(familyStart, familyEnd);
+    for (const primitive of [
+      "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
+      "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
+    ]) expect(family).toContain(primitive);
+    const controls = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8");
+    for (const primitive of ["StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton"]) {
+      const start = controls.indexOf(`export const ${primitive} =`);
+      const end = controls.indexOf(`${primitive}.displayName`, start);
+      expect(controls.slice(start, end)).toContain("<StudioSplitShell");
+    }
+  });
+
 });
