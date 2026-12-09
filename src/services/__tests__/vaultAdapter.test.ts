@@ -56,4 +56,29 @@ describe("Vault asset adapter", () => {
    .toEqual(["tagged", "untagged"])
  })
 
+ it("matches multiple tags using the selected ANY or ALL rule", () => {
+  localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify([
+   { id: "both", name: "Both", kind: "image", source: "local", tags: ["Brand", "Logo"], metadata: {}, updatedAt: 3 },
+   { id: "brand", name: "Brand", kind: "image", source: "local", tags: ["brand"], metadata: {}, updatedAt: 2 },
+   { id: "logo", name: "Logo", kind: "image", source: "local", tags: ["logo"], metadata: {}, updatedAt: 1 },
+  ]))
+  expect(searchVaultAssets({ tags: ["brand", "logo"], tagMode: "any" }).map((asset) => asset.id))
+   .toEqual(["both", "brand", "logo"])
+  expect(searchVaultAssets({ tags: ["brand", "logo"], tagMode: "all" }).map((asset) => asset.id))
+   .toEqual(["both"])
+ })
+
+ it("supports title, date, type, size, last-edited and tag sorting", () => {
+  localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify([
+   { id: "older", name: "Zulu", kind: "video", source: "local", tags: ["Z"], metadata: { byteSize: 20 }, createdAt: 1, updatedAt: 1 },
+   { id: "newer", name: "Alpha", kind: "image", source: "local", tags: ["A"], metadata: { byteSize: 10 }, createdAt: 3, updatedAt: 3 },
+  ]))
+  expect(searchVaultAssets({ sort: "name-asc" }).map((asset) => asset.id)).toEqual(["newer", "older"])
+  expect(searchVaultAssets({ sort: "created-desc" }).map((asset) => asset.id)).toEqual(["newer", "older"])
+  expect(searchVaultAssets({ sort: "kind-asc" }).map((asset) => asset.id)).toEqual(["newer", "older"])
+  expect(searchVaultAssets({ sort: "size-desc" }).map((asset) => asset.id)).toEqual(["older", "newer"])
+  expect(searchVaultAssets({ sort: "updated-asc" }).map((asset) => asset.id)).toEqual(["older", "newer"])
+  expect(searchVaultAssets({ sort: "tags-asc" }).map((asset) => asset.id)).toEqual(["newer", "older"])
+ })
+
 })
