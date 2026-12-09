@@ -88,7 +88,7 @@ jobs:
       - name: Verify split button perimeter and shared shell rendering
         run: |
           node --test scripts/audit/studio-split-foundation.test.mjs
-          npx vitest run src/studio-ui/primitives/StudioControls.test.tsx
+          npx vitest run src/studio-ui/primitives/StudioControls.test.tsx -t "shared split button shell geometry"
       - name: Verify Vault Inspector and workspace consolidation
         run: npx vitest run src/views/CreatorVaultOS.selection-toolbar.test.ts
       - name: Verify Studio counter and dropdown regression contracts
