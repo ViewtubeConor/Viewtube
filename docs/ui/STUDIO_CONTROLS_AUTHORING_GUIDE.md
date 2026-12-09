@@ -1,6 +1,16 @@
 # Studio Controls Authoring Guide
 
-**Status:** Canonical implementation guide  
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** SPECIFICATION  
+**Status:** ACTIVE  
+**Concern:** studio-controls-authoring-procedure  
+**Owner:** Studio Controls  
+**Registry ID:** DOC-SPEC-STUDIO-CONTROLS-AUTHORING-GUIDE  
+**Last Audited Main SHA:** null  
+**Supersedes:** docs/Studio-Controls-Authoring-Guide.md (retained as a donor; no source deletion)  
+**Related Authorities:** docs/domains/STUDIO_CONTROLS.md; docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md; docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md; docs/governance/VERIFICATION.md
+
 **Scope:** Studio Hub controls, primitives, shared CSS tokens, and the Component Library.
 
 ## Canonical authoring locations
@@ -42,6 +52,12 @@ The Component Library must render production exports, not reimplement their mark
 ## Legend Multi dropdown
 
 `StudioLegendMultiDropdown` belongs to the canonical Studio Controls family. Keep its trigger, option rows, and clear action aligned to the same size token. The standard specimen is full-width at 44px; compact 28px specimens appear two-across on wide layouts and stack on narrow screens. Avoid duplicate selectors that silently override its type scale.
+
+## Prior-art donor and supersession
+
+The earlier `docs/Studio-Controls-Authoring-Guide.md` remains preserved and registry-addressable as a donor. Its system-layer guidance, find-before-build decision rules, reuse/default discipline, non-height-system component notes, CSS/layout safety, catalog workflow, red flags, and change history remain useful prior art.
+
+This current guide is the active concise authoring procedure. When the donor conflicts with current tokens, production code, the Global Defaults & Exception Index, or this guide, the current executable sources and registered current contracts win. Do not delete or archive the donor until its unique contributions and inbound references have been reconciled and a no-loss disposition is recorded.
 
 ## Completion checklist
 
