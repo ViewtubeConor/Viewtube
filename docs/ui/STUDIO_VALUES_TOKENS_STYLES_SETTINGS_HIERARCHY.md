@@ -2,8 +2,10 @@
 
 **Status:** Normative architecture and reconciliation contract  
 **Scope:** ViewTube Studio UI, including Studio Controls, Studio Hub/Component Library, Brain surfaces that consume Studio primitives, and their shared styling layers.  
-**Target branch:** `master/consolidated-feature-integration`  
-**Last reviewed:** 2026-10-30
+**Integration branch:** resolve from current repository metadata for each task; do not hard-code a branch.  
+**Last reviewed:** 2026-10-30  
+**Last Edited:** 2026-12-08  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`
 
 This document defines **where decisions belong, which source wins, how exceptions are registered, and how changes are verified**. It does not claim that every existing implementation already conforms. Existing drift is a defect to reconcile, not an alternative source of truth.
 
