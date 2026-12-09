@@ -1,0 +1,102 @@
+# Studio Controls Domain Authority
+
+**Production Date:** 2026-12-08  
+**Last Edited:** 2026-12-08  
+**Class:** DOMAIN_AUTHORITY  
+**Status:** ACTIVE — implementation certification remains evidence-gated  
+**Concern:** studio-controls-primitives-tokens-catalog-and-visual-certification  
+**Owner:** Studio Controls  
+**Registry ID:** DOC-DOMAIN-STUDIO-CONTROLS  
+**Last Audited Main SHA:** null  
+**Supersedes:** None  
+**Related Authorities:** docs/governance/DOCUMENTATION.md; docs/governance/CONVERGENCE.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/architecture/VIEWTUBE_TOOLBOX_UI_MASTER_RESOURCE.md; docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md; docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md; docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md
+
+## Purpose
+
+This is the bounded domain authority for ViewTube Studio Controls: the reusable control primitives, public APIs, tokens, control-owned CSS, catalog specimens, interaction-state contracts, and their source-level and rendered verification.
+
+Studio Controls is an independent sibling domain under the ViewTube Sovereign Master System. It inherits the Master System's governance; it does not create a second governance, task, evidence, or agent-coordination system.
+
+## Ownership boundary
+
+Studio Controls owns:
+
+- The semantic primitive family, public props/exports, variants, sizes, and interaction states.
+- The Studio token contract and control-owned styling, including focus, selected, disabled, hover, motion, and reduced-motion behavior.
+- The production-backed Confirmed Primitive Library and its provenance/coverage evidence.
+- Studio-specific authoring procedures, audits, tests, and bounded work receipts.
+
+Studio Controls does not own:
+
+- The general Toolbox/SubToolbox shell or Toolbox-wide layout/token authority.
+- Studio Hub tool workflows, Brain behavior, Project workflows, Vault behavior, or beta-release readiness.
+- Canonical application-wide task lifecycle or status; those remain with Task Authority and the Task Index.
+- A separate cross-domain governance or integration framework.
+
+## Canonical implementation and references
+
+| Concern | Canonical source |
+|---|---|
+| Token definitions | `src/studio-ui/tokens.ts` |
+| Core primitives and public props | `src/studio-ui/primitives/StudioControls.tsx` |
+| Public exports | `src/studio-ui/index.ts` |
+| Control-owned CSS | `src/styles/studio-control-system.css` |
+| Authoring procedure | `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md` |
+| Global defaults and exceptions | `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md` |
+| Component Library source of truth | `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md` |
+| Domain work instructions and receipts | `docs/ui/studio-work/README.md`, `AGENT_PROMPT.md`, and `receipts/` |
+| Existing specialist procedure | `.claude/skills/viewtube-studio-design/SKILL.md` and host mirrors |
+
+The authoring guide and global defaults index are subordinate specifications. This domain authority defines ownership and routing; it does not copy their detailed component contracts.
+
+The Studio work workbook is a bounded execution aid. It does not replace canonical Task Index IDs or Task Authority lifecycle state.
+
+## Authoring invariants
+
+1. Extend the existing canonical primitive or variant when semantics match; do not create a look-alike implementation.
+2. Production primitives and control styling remain in the canonical Studio source paths above.
+3. The Component Library demonstrates production exports; it is not a parallel runtime implementation.
+4. Toolbox/SubToolbox compatibility wrappers may remain, but must delegate rather than fork Studio behavior or duplicate control CSS.
+5. New and changed controls must preserve documented API, size, accessibility, state, keyboard, and reduced-motion contracts.
+6. Do not remove, rename, or archive source material until consumers, provenance, unique contributions, and regression coverage have been reconciled.
+
+## Verification contract
+
+A control change is not complete merely because source code or a specimen exists.
+
+Required evidence is appropriate to the change and includes:
+
+- Focused primitive and governance tests.
+- Relevant Studio audit scripts and regression tests.
+- Typecheck and production build.
+- Browser verification of default, focus, selected, disabled, responsive, and reduced-motion states when visually relevant.
+- An analyzed screenshot or equivalent rendered evidence for visual changes.
+- A work receipt that records exact branch/commit, paths, checks, observed result, and remaining gaps.
+
+Use the repository's current Verification authority and the existing Studio work procedure. Do not mark a Task Index item complete without its acceptance evidence.
+
+## Current reconciliation evidence
+
+This authority is being registered from the current integration branch, not certified against production `main`.
+
+- PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub reports 1,652 changed files, 8,925 commits, 398,421 additions, 7,647 deletions, and `mergeable=false`.
+- The PR description reports a passing build and two focused checks, but also five remaining full-focus-audit failures and no browser/screenshot verification. These are PR-reported results, not tests rerun by this domain-registration change.
+- A branch-name search for `studio` returned 562 candidate branches. This is a source pool, not proof that all 562 are Studio Controls branches or contain unique, unmerged work.
+- The Beta Branch Collection currently has file-level overlap with this domain in the Studio defaults index, component-library source of truth, token hierarchy, confirmed primitive catalog and tests, StudioPanelAccordion, and Studio control CSS. Route each overlapping file to its owning domain and preserve its branch/commit provenance. This is a specific coordination need, not justification for a permanent cross-domain system.
+
+No Studio branch has been merged or deleted by this registration.
+
+## Completion gates
+
+- [ ] Current canonical source paths and all production consumers reconciled.
+- [ ] Studio-related branch and PR sources inventoried with commit-level provenance.
+- [ ] Unique features classified and preserved; duplicates and superseded work mapped without silent deletion.
+- [ ] PR #1 conflicts and all Studio Controls changes reviewed against the intended base.
+- [ ] Five PR-reported focus-audit failures resolved or explicitly dispositioned with evidence.
+- [ ] Browser/screenshot verification completed for relevant visual contracts.
+- [ ] Authoring guide, global defaults, catalog, skills, and work receipts point to this authority without duplicating it.
+- [ ] Task Index and Task Authority records reconciled through their authorized process.
+
+## Master System relationship
+
+This domain is a sibling of every other registered domain. It inherits shared governance directly from the Master Sovereign System. Domain-to-domain integration is not presumed; record only concrete dependencies at the relevant interface, task, or plan when they actually exist.
