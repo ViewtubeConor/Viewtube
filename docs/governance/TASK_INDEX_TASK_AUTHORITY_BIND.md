@@ -56,7 +56,7 @@ Until Task Index VNext structured storage and a Task Authority-backed writer are
 
 1. Treat recovered/legacy Task Index HTML files as donor/import sources and read-only projections.
 2. Agents, conversations, Crown, CI and reviewers may inspect, reconcile and propose task changes; they must not directly cycle HTML status, create canonical IDs, or edit canonical task state through a legacy HTML copy.
-3. Resolve the exact current canonical Task Index artifact, source repository/branch, live saved state and writer before any mutation.
+3. Resolve the exact current canonical Task Index artifact, source repository/branch, live saved state and Task Authority-backed writer before any mutation. The reconstructed `docs/recovery/task-index/ViewTube-Task-Index.html` is read-only and does not satisfy this gate.
 4. Submit identity/lifecycle changes through Task Authority with proposal ID, task ID or candidate, requested fields, rationale, acceptance criteria, evidence refs, source mission/conversation and creator-review requirement.
 5. Task Authority validates identity, owner, lifecycle transition, acceptance/evidence, consequential decision boundary and history append.
 6. The Task Index is updated/generated as a projection only through the certified writer/export path after the canonical mutation is accepted.
@@ -92,8 +92,8 @@ Code existence, a passing build, a merged PR, or discussion alone is insufficien
 
 ## 7. Next bind steps
 
-1. Recover the exact `ViewTube-Task-Index5.html` source cited as 1,598 tasks and compare it with the recovered 1,542-row VT15 donor.
-2. Recover the latest saved HTML export or current browser state; the recovered Library donor has `savedAt:null`.
+1. Recover the exact `ViewTube-Task-Index5.html` source cited as 1,598 tasks and compare it with the verified 1,542-row VT15 donor; that exact source remains missing.
+2. Recover the latest saved HTML export or current browser state; the reconstructed 1,577-row workspace is a baseline and the Library donor has `savedAt:null`.
 3. Resolve the intended canonical repository and writer with the creator; do not write to another repository without authorization.
 4. Reconcile the 35 sovereign module records and their provenance against the selected canonical corpus.
 5. Certify a single Task Authority-backed writer and projection/export path before any task mutation.
