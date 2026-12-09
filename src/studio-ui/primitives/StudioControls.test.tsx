@@ -495,15 +495,15 @@ describe("canonical Studio field, selection, and action contracts", () => {
     expect(css).toContain('--vt-studio-fixed-label-font-size: 14px;')
     expect(css).toContain('--vt-studio-fixed-label-height: 14px;')
     expect(css).toContain('--vt-studio-fixed-label-font-size: 9px;')
-    expect(css).toContain('letter-spacing: .055em;')
+    expect(css).toContain('letter-spacing: 0;')
     expect(css).not.toContain('--vt-studio-control-shadow-x:1.5px;')
     expect(css).not.toContain('--vt-studio-control-shadow-y:1.5px;')
     expect(css).not.toContain('button[data-vt-studio-button="true"][data-selected="true"], button[data-vt-studio-button="true"][aria-pressed="true"] { --vt-studio-control-shadow-color:')
     expect(css).toContain("box-shadow: none !important;")
     expect(css).toContain("width: 100%;")
     expect(css).toContain("height: 100%;")
-    expect(css).toContain("letter-spacing: -.02em;")
-    expect(controls).toContain('letterSpacing: "-0.02em"')
+    expect(css).toContain("letter-spacing: 0;")
+    expect(controls).toContain('letterSpacing: "0"')
   })
 
 

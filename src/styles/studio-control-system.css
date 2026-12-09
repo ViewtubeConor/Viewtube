@@ -34,7 +34,7 @@
   --vt-studio-control-line-height: var(--vt-studio-standard-line-height, 1);
   --vt-studio-control-font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --vt-studio-control-text-transform: uppercase;
-  --vt-studio-control-letter-spacing: -.02em;
+  --vt-studio-control-letter-spacing: 0;
   --vt-studio-control-line-height: var(--vt-studio-standard-line-height, 1);
   --vt-studio-textarea-line-height: .85;
   
@@ -162,7 +162,7 @@ button[data-vt-studio-control]:not(.vt-studio-legend-trigger):not(.vt-studio-44-
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   -webkit-text-stroke: 1px currentColor;
   padding: 0 1em;
   text-transform: uppercase;
@@ -280,7 +280,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: 1000;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   line-height: 1;
   padding: 2px 8px;
   text-align: left;
@@ -482,7 +482,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   font-size: var(--vt-studio-floating-label-size);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   text-overflow: clip;
@@ -600,7 +600,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   font-size: var(--vt-studio-fixed-label-font-size);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: .055em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -682,14 +682,14 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   width: max-content; max-width: calc(100% - 24px); min-width: 0; height: var(--vt-legend-label-height); min-height: var(--vt-legend-label-height); max-height: var(--vt-legend-label-height);
   padding: 0 10px; margin: 0; border: var(--vt-legend-stroke) solid #000; border-radius: var(--vt-legend-radius);
   background: var(--vt-legend-b); color: #000;
-  font-size: var(--vt-legend-label-font-size); font-weight: 1000; line-height: 1; letter-spacing: .055em;
+  font-size: var(--vt-legend-label-font-size); font-weight: 1000; line-height: 1; letter-spacing: 0;
 }
 .vt-studio-legend-trigger {
   position: relative; display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; min-width: 0;
   height: var(--vt-legend-height); min-height: var(--vt-legend-height);
   padding: 0 8px 0 12px; border: var(--vt-legend-stroke) solid #000;
   border-radius: var(--vt-legend-radius); background: var(--vt-legend-a); color: #000;
-  cursor: pointer; font-size: var(--vt-studio-control-font-size, 38px); font-weight: var(--vt-studio-control-font-weight, 1000); line-height: 1; letter-spacing: -.02em; text-transform: uppercase; transform: none;
+  cursor: pointer; font-size: var(--vt-studio-control-font-size, 38px); font-weight: var(--vt-studio-control-font-weight, 1000); line-height: 1; letter-spacing: 0; text-transform: uppercase; transform: none;
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
 }
 .vt-studio-legend-multi[data-size="compact"] .vt-studio-legend-trigger { font-size: 24px; }
@@ -715,7 +715,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   margin-bottom: 3px; padding: 2px 8px; border: var(--vt-legend-stroke) solid #000; border-radius: var(--vt-legend-radius);
   /* Open panel is primary-filled; option rows are white until selected. */
   background: white; color: #000; cursor: pointer; text-align: left;
-  font-size: 38px; font-weight: 1000; line-height: 1; letter-spacing: -.02em; text-transform: uppercase;
+  font-size: 38px; font-weight: 1000; line-height: 1; letter-spacing: 0; text-transform: uppercase;
 }
 .vt-studio-legend-multi[data-size="compact"] .vt-studio-legend-option { font-size: 24px; margin-bottom: 2px; padding-inline: 6px; }
 .vt-studio-legend-option:last-child { border-bottom: 0; }
@@ -740,7 +740,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
 .vt-studio-legend-clear {
   display: block; box-sizing: border-box; width: 100%; min-width: 0; min-height: var(--vt-legend-height); margin-top: 3px; padding: 2px 8px;
   border: var(--vt-legend-stroke) solid #000; border-radius: var(--vt-legend-radius); background: var(--vt-legend-b); color: #000; cursor: pointer;
-  font-size: 38px; font-weight: 1000; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; text-align: center;
+  font-size: 38px; font-weight: 1000; line-height: 1; letter-spacing: 0; text-transform: uppercase; text-align: center;
 }
 .vt-studio-legend-multi[data-size="compact"] .vt-studio-legend-clear { font-size: 24px; margin-top: 2px; padding-inline: 6px; }
 .vt-studio-legend-clear:disabled { cursor: not-allowed; opacity: .45; }
@@ -756,7 +756,7 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
    
   --vt-studio-control-font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --vt-studio-control-font-weight: 1000; --vt-studio-control-text-transform: uppercase;
-  --vt-studio-control-letter-spacing: -.02em; --vt-studio-control-line-height: 1;
+  --vt-studio-control-letter-spacing: 0; --vt-studio-control-line-height: 1;
   --vt-studio-control-height: var(--vt-studio-44-height);
   --vt-studio-control-stroke: var(--vt-studio-44-stroke);
   --vt-studio-control-radius: var(--vt-studio-44-radius);
@@ -793,7 +793,7 @@ select[data-vt-studio-control="true"] {
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   padding-left: 14px;
   
@@ -816,7 +816,7 @@ select[data-vt-studio-control="true"]:disabled { cursor: not-allowed; opacity: .
 }
 
 /* Canonical switch and choice geometry is defined in the token-owned section below. */
-.vt-studio-44-word-toggle{--vt-word-height:44px;--vt-word-font-size:38px;--vt-word-radius:7.333px;position:relative;display:inline-flex;align-items:center;height:var(--vt-word-height);border-radius:var(--vt-word-radius);border:3px solid #000;background:color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a)) 50%, white);overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;letter-spacing:-.02em;line-height:1}
+.vt-studio-44-word-toggle{--vt-word-height:44px;--vt-word-font-size:38px;--vt-word-radius:7.333px;position:relative;display:inline-flex;align-items:center;height:var(--vt-word-height);border-radius:var(--vt-word-radius);border:3px solid #000;background:color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a)) 50%, white);overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-weight:1000;letter-spacing: 0;line-height:1}
 .vt-studio-44-word-toggle.is-size-28{--vt-word-height:28px;--vt-word-font-size:24px;--vt-word-radius:4px;border-width:2px}
 .vt-studio-44-word-handle{position:absolute;top:2.75px;bottom:2.75px;left:var(--vt-word-toggle-handle-left, 2.75px);width:var(--vt-word-toggle-handle-width, calc(50% - 5.5px));border-radius:calc(var(--vt-word-radius)*.5);background:var(--vt-studio-control-secondary, var(--pair-b));pointer-events:none;overflow:hidden;z-index:0}
 .vt-studio-44-word-handle-color{position:absolute;inset:0;display:none;border-radius:inherit;pointer-events:none;clip-path:inset(0 0 0 100%)}
@@ -828,7 +828,7 @@ select[data-vt-studio-control="true"]:disabled { cursor: not-allowed; opacity: .
 .vt-studio-44-word-toggle.is-solid:has(.vt-studio-44-word-handle[data-active="true"]),.vt-studio-44-word-toggle.is-white-indicator:has(.vt-studio-44-word-handle[data-active="true"]),.vt-studio-44-word-toggle.is-black-indicator:has(.vt-studio-44-word-handle[data-active="true"]){background:var(--vt-studio-control-accent, var(--pair-a))}
 .vt-studio-44-word-toggle.is-black-indicator .vt-studio-44-word-handle{background:#000}
 .vt-studio-44-word-toggle.is-white-indicator .vt-studio-44-word-handle{background:white}
-.vt-studio-44-word-toggle button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;padding:0 20px;border:0;background:transparent;color:#000;font:1000 var(--vt-word-font-size)/.86 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;-webkit-text-stroke:.5px currentColor}
+.vt-studio-44-word-toggle button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:100%;padding:0 20px;border:0;background:transparent;color:#000;font:1000 var(--vt-word-font-size)/.86 Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing: 0;text-transform:uppercase;white-space:nowrap;-webkit-text-stroke:.5px currentColor}
 .vt-studio-44-word-toggle.is-size-28 button{padding:0 6px}
 .vt-studio-44-word-toggle.is-color-swap button.is-active{color:var(--vt-studio-control-accent, var(--pair-a))}
 .vt-studio-44-word-toggle.is-black-indicator button.is-active{color:white}
@@ -987,7 +987,7 @@ button[data-vt-studio-control="true"].vt-studio-44-choice {
   font-size: var(--vt-studio-standard-font-size, 38px) !important;
   font-weight: 1000 !important;
   line-height: 1 !important;
-  letter-spacing: -.02em !important;
+  letter-spacing: 0 !important;
   text-transform: uppercase !important;
   margin-top: 3px !important;
 }
@@ -995,7 +995,7 @@ button[data-vt-studio-control="true"].vt-studio-44-choice {
   font-size: var(--vt-studio-compact-font-size, 24px) !important;
   font-weight: 1000 !important;
   line-height: 1 !important;
-  letter-spacing: -.02em !important;
+  letter-spacing: 0 !important;
 }
 
 /* Keep the library's switch, choice, and word-toggle examples from being
@@ -1303,7 +1303,7 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [da
   border: var(--vt-studio-control-stroke, 3px) solid #000; border-radius: var(--vt-studio-control-radius, 6px);
   background: var(--vt-studio-control-accent, var(--pair-a));  color: #000;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: var(--vt-studio-control-font-size, 52px); font-weight: 1000; line-height: 1; letter-spacing: -.02em;
+  font-size: var(--vt-studio-control-font-size, 52px); font-weight: 1000; line-height: 1; letter-spacing: 0;
   text-transform: uppercase; -webkit-text-stroke: var(--vt-studio-supreme-text-stroke, 1px) currentColor;
   
 }
@@ -1316,7 +1316,7 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:disab
   button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {  }
 }
 
-button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] { position:relative; z-index:1; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:var(--vt-studio-space-unit, 4px); width:100%; min-width:0; max-width:100%; height:100%; min-height:100%; flex:1 1 auto; padding:0 10px; border:var(--vt-studio-control-stroke) solid #000; border-radius:var(--vt-studio-control-radius); background:var(--vt-studio-control-accent,var(--pair-a));  color:#000; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:var(--vt-studio-control-font-size,38px); font-weight:var(--vt-studio-control-font-weight,1000); line-height:var(--vt-studio-control-line-height,1); letter-spacing:var(--vt-studio-control-letter-spacing,-.02em); text-transform:var(--vt-studio-control-text-transform,uppercase); -webkit-text-stroke:var(--vt-studio-control-text-stroke,1px) currentColor; transform:none;  }
+button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] { position:relative; z-index:1; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:var(--vt-studio-space-unit, 4px); width:100%; min-width:0; max-width:100%; height:100%; min-height:100%; flex:1 1 auto; padding:0 10px; border:var(--vt-studio-control-stroke) solid #000; border-radius:var(--vt-studio-control-radius); background:var(--vt-studio-control-accent,var(--pair-a));  color:#000; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:var(--vt-studio-control-font-size,38px); font-weight:var(--vt-studio-control-font-weight,1000); line-height:var(--vt-studio-control-line-height,1); letter-spacing:var(--vt-studio-control-letter-spacing, 0); text-transform:var(--vt-studio-control-text-transform,uppercase); -webkit-text-stroke:var(--vt-studio-control-text-stroke,1px) currentColor; transform:none;  }
 /* Compact text buttons follow the global row-fill default; square icon buttons retain their fixed geometry. */
 button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not(.vt-studio-square-icon-button) {
   box-sizing: border-box;
@@ -1363,7 +1363,7 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"] [data-vt
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: #000;
 }
@@ -1765,7 +1765,7 @@ button[data-vt-studio-square-icon-button="true"] [data-vt-square-success-label] 
   font-size: var(--vt-studio-fixed-label-font-size);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: .055em;
+  letter-spacing: 0;
   text-transform: uppercase;
   -webkit-text-stroke: 0;
   white-space: nowrap;
@@ -1784,7 +1784,7 @@ button[data-vt-studio-square-icon-button="true"][data-control-size="compact"] [d
   --vt-studio-fixed-label-stroke: 2px;
   --vt-studio-control-radius: 4px;
   padding: 0 7px;
-  letter-spacing: .04em;
+  letter-spacing: 0;
 }
 button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:hover:not(:disabled) [data-vt-square-tooltip],
 button[data-vt-studio-square-icon-button="true"].is-effect-tooltip:focus-visible [data-vt-square-tooltip] {
@@ -1832,40 +1832,44 @@ button[data-vt-studio-square-icon-button="true"][data-success="true"] [data-vt-s
 /* Documented global-rule exception: donor-exact Vault Spectrum Tags.
    Keep this separate from the 44px / 28px control lattice. */
 .vt-studio-spectrum-tag {
+  --vt-spectrum-tag-text: var(--vt-spectrum-tag-color);
+  --vt-spectrum-tag-fill: color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white);
+  /* The perimeter is half the tag's own text colour and half its own fill, so a
+     tag reads as one tinted object instead of a hard outline drawn on a pill. */
+  --vt-spectrum-tag-border: color-mix(in srgb, var(--vt-spectrum-tag-text) 50%, var(--vt-spectrum-tag-fill) 50%);
   box-sizing: border-box;
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  height: 15px;
-  min-height: 15px;
-  padding: 1px 3px;
-  border: 2px solid var(--vt-spectrum-tag-color);
+  height: 16px;
+  min-height: 16px;
+  padding: 0 3px;
+  border: 2px solid var(--vt-spectrum-tag-border);
   border-radius: 4px;
-  --vt-spectrum-tag-fill: color-mix(in srgb, var(--vt-spectrum-tag-color) 35%, white);
   background: var(--vt-spectrum-tag-fill);
-  color: var(--vt-spectrum-tag-color);
+  color: var(--vt-spectrum-tag-text);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 900;
-  line-height: 1.3;
-  letter-spacing: .3px;
+  line-height: 1;
+  letter-spacing: 0;
   text-transform: uppercase;
   -webkit-text-stroke: 0;
   white-space: nowrap;
   cursor: pointer;
   user-select: none;
-  
 }
-/* 20px bracket scales every 15px donor dimension by 4/3. */
+/* 20px bracket: one step up, 16px type in the same 2px perimeter. */
 .vt-studio-spectrum-tag.is-20px {
   height: 20px;
   min-height: 20px;
-  padding: 1.3333px 4px;
-  border-width: 2.6667px;
-  border-radius: 5.3333px;
-  font-size: 10.6667px;
-  letter-spacing: .4px;
+  padding: 0 4px;
+  border-width: 2px;
+  border-radius: 5px;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0;
 }
 .vt-studio-spectrum-tag.is-selected {
   background: var(--vt-spectrum-tag-color);
@@ -1951,8 +1955,16 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   --vt-badge-primary: var(--pair-a, var(--vt-c-0, #fa618a));
   --vt-badge-secondary: var(--pair-b, var(--vt-c-6, #4ee4be));
   --vt-badge-text: color-mix(in srgb, var(--vt-badge-primary) 50%, white);
-  /* Size ladder: the badge height is the tier height; every inner dimension scales from it. */
-  --vt-badge-h: var(--vt-studio-mini-height, 20px);
+  /* Dense badge ladder (px): one proportional step per tier. */
+  --vt-badge-supreme: 44px;
+  --vt-badge-standard: 28px;
+  --vt-badge-compact: 20px;
+  --vt-badge-mini: 16px;
+  --vt-badge-micro: 12px;
+  /* Size ladder: the badge height is the tier height; every inner dimension scales
+     from it. The dense badge ladder steps 44 / 28 / 20 / 16 / 12, so the 20px pill
+     the catalog used to call a fixed exception is the Compact tier. */
+  --vt-badge-h: var(--vt-badge-compact, 20px);
   box-sizing: border-box;
   position: relative;
   display: inline-flex;
@@ -1968,18 +1980,18 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   background: var(--vt-badge-primary);
   color: var(--vt-badge-text);
   font: 1000 calc(var(--vt-badge-h) * .9)/var(--vt-badge-h) Inter, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: .02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   user-select: none;
   vertical-align: middle;
   transition: opacity 1s ease-out;
 }
-.vt-studio-closeable-badge[data-size="supreme"] { --vt-badge-h: var(--vt-studio-supreme-height, 60px); }
-.vt-studio-closeable-badge[data-size="standard"] { --vt-badge-h: var(--vt-studio-standard-height, 44px); }
-.vt-studio-closeable-badge[data-size="compact"] { --vt-badge-h: var(--vt-studio-compact-height, 28px); }
-.vt-studio-closeable-badge[data-size="mini"] { --vt-badge-h: var(--vt-studio-mini-height, 20px); }
-.vt-studio-closeable-badge[data-size="micro"] { --vt-badge-h: var(--vt-studio-micro-height, 12px); }
+.vt-studio-closeable-badge[data-size="supreme"] { --vt-badge-h: var(--vt-badge-supreme, 44px); }
+.vt-studio-closeable-badge[data-size="standard"] { --vt-badge-h: var(--vt-badge-standard, 28px); }
+.vt-studio-closeable-badge[data-size="compact"] { --vt-badge-h: var(--vt-badge-compact, 20px); }
+.vt-studio-closeable-badge[data-size="mini"] { --vt-badge-h: var(--vt-badge-mini, 16px); }
+.vt-studio-closeable-badge[data-size="micro"] { --vt-badge-h: var(--vt-badge-micro, 12px); }
 .vt-studio-closeable-badge[data-entering="true"] {
   animation: vt-studio-badge-enter 450ms cubic-bezier(.22,1,.36,1) both;
 }
@@ -1992,7 +2004,7 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   transform: translateY(.5px);
   color: var(--vt-badge-text);
   font: 1000 calc(var(--vt-badge-h) * .9)/var(--vt-badge-h) Inter, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: .02em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .vt-studio-closeable-badge__close {
@@ -2122,7 +2134,7 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   pointer-events: none;
   color: color-mix(in srgb, var(--pair-a, #fa618a) 50%, white);
   font: 1000 16px/20px Inter, ui-sans-serif, system-ui, sans-serif;
-  letter-spacing: .02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   
@@ -2308,7 +2320,7 @@ button[data-vt-studio-square-icon-button="true"].is-effect-tooltip [data-vt-squa
   font-size: 14px;
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: var(--vt-studio-control-letter-spacing, -.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -2509,7 +2521,7 @@ button[data-vt-studio-square-icon-button="true"].is-effect-tooltip [data-vt-squa
 button[data-vt-studio-square-icon-button="true"] [data-vt-square-success-label] {
   min-height: 20px; padding: 0 10px; border: 3px solid #000; border-radius: 6px;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 14px; font-weight: 1000; line-height: 1; letter-spacing: .055em; text-transform: uppercase; -webkit-text-stroke: 0; white-space: nowrap; overflow: hidden; text-overflow: clip;
+  font-size: 14px; font-weight: 1000; line-height: 1; letter-spacing: 0; text-transform: uppercase; -webkit-text-stroke: 0; white-space: nowrap; overflow: hidden; text-overflow: clip;
 }
 button[data-vt-studio-square-icon-button="true"][data-size="compact"].is-effect-tooltip [data-vt-square-tooltip],
 button[data-vt-studio-square-icon-button="true"][data-size="compact"] [data-vt-square-success-label] {
@@ -2613,7 +2625,7 @@ not button faces.
   --vt-studio-control-radius: 2px;
   --vt-studio-control-font-size: 10px;
   --vt-studio-control-font-weight: 1000;
-  --vt-studio-control-letter-spacing: -.01em;
+  --vt-studio-control-letter-spacing: 0;
   --vt-studio-control-line-height: 1;
   --vt-studio-control-icon-size: 10px;
   --vt-studio-control-icon-stroke: 1.5;
@@ -2870,7 +2882,7 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: var(--vt-studio-control-font-weight, 1000);
   line-height: var(--vt-studio-control-line-height, 1);
-  letter-spacing: var(--vt-studio-control-letter-spacing, -.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
   text-transform: var(--vt-studio-control-text-transform, uppercase);
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
 }
@@ -2930,7 +2942,7 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: var(--vt-studio-control-font-weight, 1000);
   line-height: var(--vt-studio-control-line-height, 1);
-  letter-spacing: var(--vt-studio-control-letter-spacing, -.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
   text-transform: var(--vt-studio-control-text-transform, uppercase);
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
   text-align: center;
@@ -3144,7 +3156,7 @@ input[data-vt-studio-control="true"][data-vt-studio-field-kind="text-input"] {
   /* Native single-line inputs center their text from the control box. A tight
      1em line box pushes glyphs low in Standard/Compact/Micro and clips metrics. */
   line-height: normal;
-  letter-spacing: var(--vt-studio-control-letter-spacing, -.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
 }
 input[data-vt-studio-control="true"][data-vt-studio-field-kind="text-input"][data-size="compact"] {
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, .5px) var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a)));
@@ -3285,8 +3297,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   align-items: stretch;
   justify-content: stretch;
 }
-.vt-studio-counter__rail[data-rail="start"] { border-right: var(--vt-studio-control-stroke, 3px) solid #000; }
-.vt-studio-counter__rail[data-rail="end"] { border-left: var(--vt-studio-control-stroke, 3px) solid #000; }
+/* Both counter joins are painted by the value panel (see studio-control-value-toggles.css). */
 .vt-studio-left-counter__rail[data-rail="start"] { border-right: var(--vt-studio-control-stroke, 3px) solid #000; }
 .vt-studio-counter__button,
 .vt-studio-side-counter__actions button {
@@ -3300,20 +3311,13 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   justify-content: center;
   border: 0;
   border-radius: 0;
-  background: var(--pair-b);
+  background: transparent;
   color: #000;
   cursor: pointer;
   font: inherit;
 }
-.vt-studio-counter__button svg {
-  display: block;
-  flex: 0 0 auto;
-  width: 24px;
-  height: 24px;
-  max-width: 100%;
-  max-height: 100%;
-  stroke-width: 2.5;
-}
+/* Chevron box and stroke are owned once by the double-split word counter design
+   in studio-control-value-toggles.css; this family paints no other face. */
 .vt-studio-counter__value,
 .vt-studio-side-counter__value {
   display: flex;
@@ -3328,7 +3332,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -3389,31 +3393,20 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
 .vt-studio-counter[data-size="micro"] .vt-studio-counter__value,
 .vt-studio-side-counter[data-size="micro"] .vt-studio-side-counter__value,
 .vt-studio-left-counter[data-size="micro"] .vt-studio-side-counter__value { font-size: var(--vt-studio-micro-font-size, 10px); }
-.vt-studio-counter[data-size="compact"] .vt-studio-counter__button svg { width: 16px; height: 16px; }
-.vt-studio-side-counter__actions[data-size="compact"] button svg { width: 30px; height: 30px; }
-.vt-studio-counter[data-size="micro"] .vt-studio-counter__button svg { width: 8px; height: 8px; stroke-width: 1.5; }
-.vt-studio-side-counter__actions[data-size="micro"] button svg { width: 15px; height: 15px; stroke-width: 1.5; }
 .vt-studio-counter button:focus-visible,
 .vt-studio-side-counter__actions button:focus-visible,
 .vt-studio-left-counter button:focus-visible {
   outline: none;
 }
-/* Counter affordance polish: +/− and chevrons are 150% larger with heavier strokes. */
-.vt-studio-counter__button svg {
-  width: 36px;
-  height: 36px;
-  stroke-width: 3.75;
-  transform-origin: center;
-}
+/* Counter affordance polish: the side counter's stacked +/- keeps its own
+   heavier chevrons; the double-split rails take the word-counter design. */
 .vt-studio-side-counter__actions button svg {
   width: 42px;
   height: 42px;
   stroke-width: 3.75;
   transform-origin: center;
 }
-.vt-studio-counter[data-size="compact"] .vt-studio-counter__button svg { width: 24px; height: 24px; stroke-width: 3; }
 .vt-studio-side-counter__actions[data-size="compact"] button svg { width: 30px; height: 30px; stroke-width: 3; }
-.vt-studio-counter[data-size="micro"] .vt-studio-counter__button svg { width: 12px; height: 12px; stroke-width: 2.25; }
 .vt-studio-side-counter__actions[data-size="micro"] button svg { width: 15px; height: 15px; stroke-width: 2.25; }
 .vt-studio-counter__button:active svg,
 .vt-studio-side-counter__actions button:active svg { animation: vt-studio-counter-pop 180ms cubic-bezier(.2,.8,.2,1); }
@@ -3489,7 +3482,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   display: block;
   text-align: center;
   font-weight: 800;
-  letter-spacing: .06em;
+  letter-spacing: 0;
 }
 .vt-confirmed-counter-pair {
   display: flex;
@@ -3866,7 +3859,7 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   font-size: var(--vt-studio-28-font-size, 24px);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -4300,7 +4293,7 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"],
   font-weight: 1000;
   font-variation-settings: "wght" 1000;
   font-synthesis: none;
-  letter-spacing: -0.055em;
+  letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
@@ -4365,7 +4358,7 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"],
   height: var(--vt-studio-vertical-word-font-size); padding: 0 var(--vt-studio-vertical-word-horizontal-padding);
   color: #000; font-family: inherit; font-size: var(--vt-studio-vertical-word-font-size);
   font-weight: 1000; font-variation-settings: "wght" 1000; font-synthesis: none; line-height: 1;
-  letter-spacing: -0.055em; text-transform: uppercase; white-space: nowrap; user-select: none;
+  letter-spacing: 0; text-transform: uppercase; white-space: nowrap; user-select: none;
   -webkit-text-stroke: var(--vt-studio-vertical-word-text-stroke) currentColor;
   transition: color 120ms ease-out;
 }
@@ -4424,7 +4417,7 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"],
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)));
   text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)));
   line-height: var(--vt-studio-textarea-line-height, .85);
-  letter-spacing: var(--vt-studio-control-letter-spacing, -.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
   text-transform: uppercase;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -4527,7 +4520,7 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   font-size: 18px;
   font-weight: 1000;
   line-height: 20px;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
   box-shadow: none !important;
@@ -4638,7 +4631,7 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   font-family: Inter, sans-serif;
   font-size: 18px;
   font-weight: 1000;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
@@ -5276,7 +5269,7 @@ button[data-vt-studio-action-button="true"] {
   font-size: var(--vt-studio-control-font-size, 38px);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
 }
@@ -5468,7 +5461,7 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-vt-
   font-size: 12px;
   font-weight: 1000;
   line-height: 1.05;
-  letter-spacing: -.015em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 .vt-studio-two-line-module__description {
@@ -5827,7 +5820,7 @@ summary .vt-studio-top-split-module__title {
   font-weight: 1000;
   font-size: var(--vt-studio-control-font-size, 38px);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: #000;
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
@@ -5935,7 +5928,7 @@ details.vt-studio-two-line-module > :not(summary) {
   font-size: var(--vt-studio-control-font-size, 38px) !important;
   font-weight: var(--vt-studio-control-font-weight, 1000) !important;
   line-height: 1 !important;
-  letter-spacing: -.02em !important;
+  letter-spacing: 0 !important;
   text-align: center;
   text-transform: uppercase !important;
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) currentColor;
@@ -6660,7 +6653,7 @@ button.vt-studio-resource-split-button[data-vt-studio-button="true"] [data-vt-st
   line-height: 1;
   font-weight: var(--vt-studio-control-font-weight, 1000);
   -webkit-text-stroke: 0;
-  letter-spacing: .04em;
+  letter-spacing: 0;
   text-transform: uppercase;
   white-space: nowrap;
 }

@@ -90,7 +90,13 @@
 [data-vt-studio-split-rail] > [data-vt-split-icon] > svg,
 .vt-studio-dropdown-split-rail > svg,
 .vt-studio-dropdown-chevron > svg,
-.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] [data-vt-square-icon-stage] svg {
+.vt-studio-square-icon-button-group[data-vt-studio-icon-button-group] [data-vt-square-icon-stage] svg,
+/* Standalone square and circle icon buttons are 1:1 sections too: they take the
+   same icon box and stroke as a split rail instead of the generic control icon. */
+button[data-vt-studio-square-icon-button="true"] [data-vt-square-icon-stage] svg,
+button[data-vt-studio-circle-icon-button="true"] [data-vt-square-icon-stage] svg,
+button[data-vt-studio-square-icon-button="true"] [data-vt-studio-button-icon] svg,
+button[data-vt-studio-circle-icon-button="true"] [data-vt-studio-button-icon] svg {
   display: block;
   flex: 0 0 auto;
   width: calc(var(--vt-split-icon-size) * var(--vt-split-icon-scale, 1));

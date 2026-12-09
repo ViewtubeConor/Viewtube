@@ -30,6 +30,10 @@
    MUST remain last so it wins over recovery / distill sheets. */
 @import "./studio-control-corrections-10-31.css";
 
+/* Beta button design: opt-in shadows and hover/press travel, scoped to
+   .vt-studio-beta-button-design so canonical buttons stay flat. */
+@import "./studio-beta-button-design.css";
+
 /* Final shared geometry owners: split icon sections, split button perimeters,
    and the text caret. Keep these after family/correction layers. */
 @import "./studio-split-icon-section.css";

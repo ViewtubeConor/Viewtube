@@ -162,7 +162,7 @@
   font-size: var(--vt-im-font);
   font-weight: 1000;
   line-height: 1;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
   -webkit-text-stroke: var(--vt-im-text-stroke) currentColor;
 }
@@ -202,7 +202,7 @@
   font-size: calc(var(--vt-im-font) * 0.42);
   font-weight: 1000;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: #000;
 }

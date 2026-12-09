@@ -64,6 +64,7 @@ import {
   StudioBarToggle,
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioPanelModule } from "../../studio-ui/primitives/StudioPanelModule"
+import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
 import { StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
 import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
@@ -625,6 +626,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <h4 className="vt-confirmed-representative-heading">ACCORDIONS & LAYOUT</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitAccordion"><span>Split Accordion · STANDARD</span><StudioSplitAccordion sizeVariant="standard" accessibleLabel="Confirmed split accordion" items={[{accessibleLabel:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview section content.</p>},{accessibleLabel:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings section content.</p>},{accessibleLabel:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status section content.</p>}]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPanelModule"><span>Panel Module · STANDARD</span><StudioPanelModule size="standard" items={[{label:"OVERVIEW",icon:<Home aria-hidden="true" />,content:<p>Overview panel content rendered by StudioPanelModule.</p>},{label:"SETTINGS",icon:<Settings2 aria-hidden="true" />,content:<p>Settings panel content rendered by StudioPanelModule.</p>},{label:"STATUS",icon:<Info aria-hidden="true" />,content:<p>Status panel content rendered by StudioPanelModule.</p>}]}/></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBetaButtonDesignModule"><span>Beta Button Design Module · STANDARD</span><StudioBetaButtonDesignModule note="Scoped shadow and hover/press travel; canonical buttons stay flat." /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioComponentGrid"><span>StudioComponentGrid · STANDARD</span><StudioComponentGrid cols={2} rows={2} size="standard" aria-label="Studio component grid specimen"><div data-vt-library-component="StudioComponentGridCell"><StudioComponentGridCell col={1} row={1}>GRID CELL · 1×1</StudioComponentGridCell></div><div data-vt-library-component="StudioComponentGridRow"><StudioComponentGridRow row={2}>GRID ROW · FULL WIDTH</StudioComponentGridRow></div></StudioComponentGrid></div>
         <h4 className="vt-confirmed-representative-heading">CHAT & META</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioChatComposerDock"><span>Chat Composer Dock · STANDARD</span><StudioChatComposerDock status={<span>READY TO SEND</span>} chips={<StudioSpectrumTag label="PUBLIC CONTEXT" spectrumKey="public-context" />} field={<StudioTextInput sizeVariant="standard" value={composerValue} onChange={event => setComposerValue(event.target.value)} aria-label="Composer representative input" />} action={<StudioButton sizeVariant="standard">SEND</StudioButton>} layout="inline-actions" /></div>
@@ -1446,7 +1448,7 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
         </div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagInputEditor">
           <span>SPECTRUM · 15PX TAGS · 15PX INPUT + BUTTON</span>
-          <StudioTagInputEditor variant="spectrum" tagSize="15px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
+          <StudioTagInputEditor variant="spectrum" tagSize="16px" defaultValue={["EDITING", "YOUTUBE SEO", "THUMBNAILS", "RETENTION"]} />
         </div>
       </Family>
     </>
@@ -2192,6 +2194,33 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
           { label: "OVERVIEW", icon: <Home aria-hidden="true" />, content: <p>Compact overview content.</p> },
           { label: "DETAILS", icon: <Info aria-hidden="true" />, content: <p>Compact details content.</p> },
         ]} />
+      </div>
+    </Family>
+    <Family
+      title="Beta Button Design Module"
+      primitive="StudioBetaButtonDesignModule"
+      nonDefaultSettings={[
+        "Scoped exception: only buttons inside .vt-studio-beta-button-design carry a shadow or travel. Canonical Studio buttons stay flat.",
+        "Rest sits 3px up and left with a 3px 50% secondary cast in the standard location; hover spends half the lift; press seats at 0 with no cast.",
+        "Applies to Button, Split Button, Square Icon Button and Circle Icon Button at the 44px standard tier only.",
+      ]}
+      provenance={
+        <Provenance
+          primitive="StudioBetaButtonDesignModule"
+          tsx="src/studio-ui/primitives/StudioBetaButtonDesignModule.tsx"
+          css="src/styles/studio-beta-button-design-module.css + src/styles/studio-beta-button-design.css"
+          tokens="Standard 44px tier · 120ms translate/box-shadow transition · 50% secondary shadow"
+          imports={[
+            "src/studio-ui/primitives/StudioBetaButtonDesignModule.tsx",
+            "src/styles/studio-beta-button-design-module.css",
+            "src/styles/studio-beta-button-design.css",
+          ]}
+        />
+      }
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBetaButtonDesignModule">
+        <span>STANDARD · BETA BUTTON DESIGN</span>
+        <StudioBetaButtonDesignModule />
       </div>
     </Family>
     <Family

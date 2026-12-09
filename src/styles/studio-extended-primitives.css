@@ -29,7 +29,7 @@
 /* :where() keeps these at zero specificity so registered primitives (spectrum tag, badges) keep their own geometry. */
 :where(.vt-x) button { font: inherit; color: inherit; cursor: pointer; }
 :where(.vt-x) button:disabled { opacity: .5; cursor: not-allowed; }
-.vt-x-label { font-size: var(--x-small); letter-spacing: .06em; text-transform: uppercase; }
+.vt-x-label { font-size: var(--x-small); letter-spacing: 0; text-transform: uppercase; }
 .vt-x-text { font-size: var(--x-body); text-transform: none; font-weight: 800; }
 /* Split rail: square icon section, tone fill, one black divider. */
 .vt-x-rail { flex: 0 0 var(--x-h); width: var(--x-h); height: var(--x-h); display: grid; place-items: center; background: var(--x-tone); border-right: var(--x-s) solid #000; }
@@ -38,7 +38,7 @@
 
 /* ── Tooltip ── */
 .vt-x-tooltip { position: relative; display: inline-flex; }
-.vt-x-tooltip__bubble { position: absolute; z-index: 700; left: 50%; bottom: calc(100% + var(--x-s) * 2); transform: translateX(-50%); visibility: hidden; opacity: 0; pointer-events: none; white-space: nowrap; padding: calc(var(--x-s) * .5) calc(var(--x-s) * 2); background: var(--x-b); border: var(--x-s) solid #000; border-radius: var(--x-r); font-size: var(--x-small); text-transform: uppercase; letter-spacing: .04em; transition: opacity 150ms ease; }
+.vt-x-tooltip__bubble { position: absolute; z-index: 700; left: 50%; bottom: calc(100% + var(--x-s) * 2); transform: translateX(-50%); visibility: hidden; opacity: 0; pointer-events: none; white-space: nowrap; padding: calc(var(--x-s) * .5) calc(var(--x-s) * 2); background: var(--x-b); border: var(--x-s) solid #000; border-radius: var(--x-r); font-size: var(--x-small); text-transform: uppercase; letter-spacing: 0; transition: opacity 150ms ease; }
 .vt-x-tooltip[data-side="bottom"] .vt-x-tooltip__bubble { bottom: auto; top: calc(100% + var(--x-s) * 2); }
 .vt-x-tooltip:hover .vt-x-tooltip__bubble, .vt-x-tooltip:focus-within .vt-x-tooltip__bubble { visibility: visible; opacity: 1; }
 
@@ -69,7 +69,7 @@
 .vt-x-banner__rail { flex: 0 0 var(--x-h); display: grid; place-items: center; background: var(--x-tone); border-right: var(--x-s) solid #000; }
 .vt-x-banner__rail svg { width: 52%; height: 52%; }
 .vt-x-banner__copy { flex: 1 1 auto; min-width: 0; display: grid; align-content: center; gap: 2px; padding: calc(var(--x-s) * 1.5) calc(var(--x-s) * 3); background: color-mix(in srgb, white 80%, var(--x-tone) 20%); }
-.vt-x-banner__title { font-size: var(--x-small); letter-spacing: .06em; text-transform: uppercase; }
+.vt-x-banner__title { font-size: var(--x-small); letter-spacing: 0; text-transform: uppercase; }
 .vt-x-banner__text { font-size: var(--x-body); font-weight: 700; text-transform: none; }
 .vt-x-banner__actions { display: flex; align-items: center; gap: 6px; padding: 0 calc(var(--x-s) * 2); background: color-mix(in srgb, white 80%, var(--x-tone) 20%); }
 .vt-x-banner__x { flex: 0 0 calc(var(--x-h) * .8); border: 0; border-left: var(--x-s) solid #000; background: var(--x-b); display: grid; place-items: center; }
@@ -83,10 +83,10 @@
 .vt-x-tag-editor__composer > button { flex: 0 0 auto; }
 .vt-x-tag-editor__list { display: flex; flex-wrap: wrap; align-items: center; gap: var(--x-s); margin: 0; padding: 0; list-style: none; }
 .vt-x-tag-editor__list > li { display: inline-flex; }
-/* Spectrum variant: the tag height is the row height; the 15px bracket drives the controls to 15px too. */
-.vt-x-tag-editor[data-tag-size="15px"] .vt-x-tag-editor__composer { --vt-studio-control-height: 15px; }
-.vt-x-tag-editor[data-tag-size="15px"] .vt-x-tag-editor__composer > * { height: 15px; min-height: 15px; max-height: 15px; }
-.vt-x-tag-editor[data-tag-size="15px"] .vt-x-tag-editor__composer > button { width: 15px; min-width: 15px; }
+/* Spectrum variant: the tag height is the row height; the 16px bracket drives the controls to 16px too. */
+.vt-x-tag-editor[data-tag-size="16px"] .vt-x-tag-editor__composer { --vt-studio-control-height: 16px; }
+.vt-x-tag-editor[data-tag-size="16px"] .vt-x-tag-editor__composer > * { height: 16px; min-height: 16px; max-height: 16px; }
+.vt-x-tag-editor[data-tag-size="16px"] .vt-x-tag-editor__composer > button { width: 16px; min-width: 16px; }
 .vt-x-tag-editor[data-variant="spectrum"] .vt-studio-spectrum-tag { cursor: pointer; }
 
 /* The global `[data-vt-studio-control] button { height: 100% }` rule collapses buttons inside auto-height rows;

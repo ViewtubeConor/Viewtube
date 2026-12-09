@@ -1,7 +1,7 @@
 import React from "react"
 import { Plus } from "lucide-react"
 import type { StudioControlSize } from "../tokens"
-import { StudioCloseableBadge, StudioSpectrumTag, StudioSquareIconButton, StudioTextInput } from "./StudioControls"
+import { StudioCloseableBadge, StudioSpectrumTag, StudioSquareIconButton, StudioTextInput, type SpectrumTagSize } from "./StudioControls"
 import "../../styles/studio-extended-primitives.css"
 
 export type StudioTagInputEditorVariant = "closeable" | "spectrum"
@@ -14,8 +14,8 @@ export interface StudioTagInputEditorProps {
   variant?: StudioTagInputEditorVariant
   /** Size bracket for variant="closeable" (tags, input and button all share this height). */
   sizeVariant?: StudioControlSize
-  /** Spectrum tag height for variant="spectrum": 20px pairs with the Mini (20px) tier; 15px drives the controls to 15px. */
-  tagSize?: "15px" | "20px"
+  /** Spectrum tag height for variant="spectrum": 20px pairs with the Mini (20px) tier; 16px drives the controls to 16px. */
+  tagSize?: SpectrumTagSize
   value?: readonly string[]
   defaultValue?: readonly string[]
   onChange?: (tags: string[]) => void
@@ -36,7 +36,7 @@ const normalize = (raw: string, max: number) => raw.trim().replace(/\s+/g, " ").
 export const StudioTagInputEditor: React.FC<StudioTagInputEditorProps> = ({
   variant = "closeable",
   sizeVariant = "standard",
-  tagSize = "20px",
+  tagSize = "16px",
   value,
   defaultValue = [],
   onChange,

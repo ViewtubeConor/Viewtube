@@ -114,7 +114,13 @@ test("caret-color and caret-shape are declared only in studio-text-caret.css", (
 test("single sources are imported last by the studio entry and globally by index.css", () => {
   const entry = read("src/styles/studio-control-entry.css")
   const imports = [...entry.matchAll(/@import\s+"([^"]+)"/g)].map((m) => m[1])
-  assert.deepEqual(imports.slice(-2), ["./studio-split-icon-section.css", "./studio-text-caret.css"])
+  // The geometry owners are ordered relative to each other, not literally last:
+  // split perimeters and the data-visual module sheet were appended after the
+  // caret layer, so pin the order instead of the tail positions.
+  const at = (name) => imports.indexOf(name)
+  assert.ok(at("./studio-split-icon-section.css") >= 0, "split icon sheet must be imported by the control entry")
+  assert.ok(at("./studio-split-icon-section.css") < at("./studio-split-button-geometry.css"), "split perimeters follow the icon sheet")
+  assert.ok(at("./studio-split-button-geometry.css") < at("./studio-text-caret.css"), "the caret remains the final field layer")
   assert.match(read("src/index.css"), /@import\s+"\.\/styles\/studio-text-caret\.css"/)
   assert.ok(!fs.existsSync(path.join(src, "styles/studio-control-corrections-10-31-1.css")), "duplicate corrections sheet must stay deleted")
 })
