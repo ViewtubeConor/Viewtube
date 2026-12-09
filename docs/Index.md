@@ -64,7 +64,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 
 ## Sovereign system program
 
-- [Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — front door, **logging journal**, major→micro + Task Index **grids**, program log (`Viewtubeconor@proton.me`).
+- [Master Operating Document](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md) — front door, **logging journal**, major→micro + Task Index **grids**.
 - [Sovereign AI Agent Prompt](governance/SOVEREIGN_AI_AGENT_PROMPT.md) — **copy-ready agent prompt**: session start/end, journal fields, module grid, status rules, email default.
 - [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — Task Index process, 8 statuses, AI-efficient manager skill, `vt-2940+`.
 - [Task Index ↔ Task Authority Bind](governance/TASK_INDEX_TASK_AUTHORITY_BIND.md) — UI status ↔ lifecycle mapping.
