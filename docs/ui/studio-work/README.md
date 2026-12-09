@@ -1,5 +1,8 @@
 # Studio Controls work system
 
+**Last Edited:** 2026-12-08  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  
+
 Single operating system for all Studio Controls work (primitives, studio CSS, tokens, catalog, Layout Builder, standalone library, skills, docs). It is a **projection of, and subordinate to,** the existing authorities. It creates no new design authority. The bounded owner and scope are defined by [Studio Controls Domain Authority](../../domains/STUDIO_CONTROLS.md); this work system owns only its task workbook, idea lanes, and pass receipts.
 
 ## Sovereign order (highest wins; same-level conflicts go to the human)
