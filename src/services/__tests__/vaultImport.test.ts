@@ -12,6 +12,9 @@ describe("Vault import preparation", () => {
   expect(inferVaultAssetKind(new File(["x"], "clip.mp4", { type: "video/mp4" }))).toBe("video")
   expect(inferVaultAssetKind(new File(["x"], "mix.wav", { type: "audio/wav" }))).toBe("audio")
   expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "text/markdown" }))).toBe("document")
+  expect(inferVaultAssetKind(new File(["x"], "archive.zip", { type: "" }))).toBe("other")
+  expect(inferVaultAssetKind(new File(["x"], "notes.md", { type: "" }))).toBe("other")
+  expect(inferVaultAssetKind(new File(["x"], "typeface.ttf", { type: "" }))).toBe("other")
  })
 
  it("prepares a staged import without creating a canonical Vault identity", () => {
@@ -39,7 +42,6 @@ describe("Vault import preparation", () => {
   const pending = createPendingVaultImport(file, ["imported"], "pending-9")
   const updated = updatePendingVaultImport(pending, {
    name: "Opening Charge.mp4",
-   kind: "video",
    tags: ["imported", "b-roll"],
   })
 
