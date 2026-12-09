@@ -4,7 +4,7 @@
 **Status:** `ACTIVE`  
 **Path:** `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md`  
 **Use:** Paste or load at the start of agent sessions working on ViewTube Sovereign / recovery branch work.  
-**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Branch policy:** resolve the current default, production, and intended integration refs from repository metadata; use an isolated short-lived feature branch.  
 **Program log email (default):** `Viewtubeconor@proton.me`
 
 ---
@@ -25,11 +25,11 @@ You do **not** create a second task database, Conversation OS, Crown, or evidenc
 
 ## Session start (required)
 
-1. Read the **latest program log** entry in the Master document (§5).  
+1. Read the **latest program log** entry in the Master document (§8).  
 2. Open Task Index → module **`sovereign-master-system`** plus any product module you will touch.  
 3. Read task notes, DEBUG LOG badges, and `AI_BACKEND_REFERENCE` before broad repo or chat search.  
 4. Prefer: current task evidence → exact path → targeted search → broad search last.  
-5. Confirm branch: `fix/studio-controls-regression-recovery-2026-10-31` unless the user directs otherwise.
+5. Confirm the repository's default branch, production branch, and intended integration base from GitHub metadata. Never assume they are identical. Do not commit directly to the default or production branch; create a short-lived isolated branch from the verified intended base and open a reviewable PR.
 
 ---
 
@@ -70,7 +70,7 @@ Work is organized in the Task Index **module grid** (roadmap phases). Key module
 
 `recovery-source` · `reliability-qa` · `security-privacy` · `brand-design` · `navigation-shell` · `account-membership` · `data-foundation` · `audience-analytics` · `visual-analytics` · `analytics-command` · `studio-tools` · `vault-resource` · `brain-intelligence` · `task-index` · **`sovereign-master-system`** · conversation-* modules · etc.
 
-**Sovereign program tasks:** `vt-2940`–`vt-2964` in module `sovereign-master-system`.
+**Sovereign program tasks:** `vt-2940`–`vt-2974` in module `sovereign-master-system`.
 
 **Numbering:** Never renumber existing `vt-*` IDs. New tasks continue the sequence after the current max.
 
@@ -98,7 +98,8 @@ The Master document §3 mirrors major phases/workstreams and micro `vt-*` / MS k
 3. One authority per concern.  
 4. No silent destructive git ops.  
 5. Preserve PR/commit provenance (e.g. PR #1290).  
-6. Expand existing authorities before creating new docs.
+6. Expand existing authorities before creating new docs.  
+7. Treat registered domains as independent siblings under the Master System. They inherit shared governance directly; do not create pairwise cross-domain systems or integration plans by default. Record a concrete dependency at its owning interface/task/plan, and create a formal cross-domain integration artifact only when evidence proves it is necessary.
 
 ---
 
