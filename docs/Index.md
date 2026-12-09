@@ -11,6 +11,10 @@
 5. Toolbox — Toolbox/SubToolbox/widget capability surface.
 6. UI — UI Reference Library, style, tokens, primitives and size system.
 
+## Sovereign System
+
+- [ViewTube Sovereign System — Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — integrated documentation, task, agent, logging, communication, evidence, and system-quality program (2026-12-08). Subordinate to Integrated Application; reuses existing authorities. Task Index recovery deferred.
+
 ## Product systems
 
 | System | Canonical document |
