@@ -24,7 +24,8 @@
         "VT-CWI-SOV-010",
         "VT-CWI-SOV-011",
         "VT-CWI-SOV-012",
-        "VT-CWI-SOV-013"
+        "VT-CWI-SOV-013",
+        "VT-CWI-SOV-014"
       ],
       "evidenceRefs": [
         "PR #4 open; isolated feature branch contains the current governance and domain tranche",
@@ -1069,7 +1070,7 @@
       "itemId": "VT-CWI-SOV-012",
       "title": "Reconcile branch and PR history after concurrent base updates",
       "summary": "Preserve the current integration branch's new commits while resolving the feature PR's overlapping documentation changes.",
-      "details": "PR #4 was created against fix at base SHA 0d294572; fix has since advanced 7 commits and changed 9 paths. The two overlapping paths are docs/Index.md and the conversation worklog. docs/Index.md has been manually reconciled from latest base plus new recovery/domain links; the worklog is being rebuilt from the latest base version plus this mission's updates. Other base-only audit/workflow files have been synchronized.",
+      "details": "PR #4's recovery base advanced after the PR snapshot. The Task Index agent prompt and operating guide, update plan, registry, handoff/review, and read-only governance-steward Task Index check were reconciled. A two-parent merge commit fd8971feb855ed95bee2c01788a1be9252add499 was created with feature head 41b741fa3dfc503d51310db65babf368b02a8d0e as first parent and recovery base 5819d3d1dcbb8e0af5e69a1bab00a4368414e44d as second parent. The branch ref advanced by fast-forward, preserving the manually reconciled tree.",
       "kind": "AUDIT",
       "conversationState": "PARTIAL",
       "domains": [
@@ -1112,13 +1113,14 @@
         "docs/Index.md reconciled with latest base and new links",
         "Current base-only audit/workflow files synchronized into feature branch",
         "PR #4 head synchronized with recovery base: 59 ahead / 0 behind; GitHub reports mergeable=true.",
-        "PR #4 release-gates run 48223823755 failed on source governance, focused Studio regression, TypeScript, Gemini governance and full suite; successful build/smoke do not constitute overall certification."
+        "PR #4 release-gates run 48223823755 failed on source governance, focused Studio regression, TypeScript, Gemini governance and full suite; successful build/smoke do not constitute overall certification.",
+        "Two-parent merge commit fd8971feb855ed95bee2c01788a1be9252add499; feature head first parent; recovery base second parent; fast-forward ref update; no force-push."
       ],
       "dependencies": [
         "VT-CWI-SOV-009"
       ],
       "blockers": [
-        "Release-gate failures are unresolved and block certification.",
+        "Latest release-gate run pending; inherited release-gate failures remain owner-routed.",
         "PR review remains open; no merge authorized."
       ],
       "similarityKeys": [
@@ -1153,7 +1155,7 @@
       "itemId": "VT-CWI-SOV-013",
       "title": "Triage current integration release-gate failures by owning domain",
       "summary": "Inspect exact PR #4 GitHub Actions failures, distinguish the documentation-only delta from untouched application failures, and route repairs without expanding the governance PR into unrelated runtime work.",
-      "details": "Run 48223823755 on PR #4 head 3aecc72cdebc5fd612428e3cbc72117c8c869420 completed. Production build, local smoke, calendar contracts, Brain quality loop, conversation-handoff/document-system, public-page resolver and Vault operation-store checks passed. Failures include Studio bar-toggle tooltip regression; eight confirmed-catalog assertions; TypeScript errors across Studio/Brain/other test files; one GeminiKeyContext source-contract expectation; and multiple full-suite failures including a missing @testing-library/react dependency and stale source-shape/provider-boundary tests. The failing paths are outside the PR #4 documentation/governance changed-file scope. Do not perform broad runtime repairs in this PR; route each failure to its owner and use separate bounded repair work.",
+      "details": "Inspected individual Actions job logs for the earlier PR-head run. Focused Studio failure is a missing bar-toggle tooltip CSS contract; source-governance fails eight catalog assertions; typecheck contains widespread existing Studio/Brain/test issues including missing @testing-library/react; Gemini governance has one source-shape expectation failure; full-suite has broad failures. The recovery-base release-gate run reports the same five failing job families and same failed step names, establishing inherited integration debt. The PR delta is documentation/governance only; no unrelated runtime repairs were added. Newer run 48240616593 is pending on the reconciled head.",
       "kind": "VERIFICATION",
       "conversationState": "PARTIAL",
       "domains": [
@@ -1191,7 +1193,9 @@
         "Latest Beta compare source head 9447dcec06900940f2721c18f13c8c810868440d; merge base 9fda11d2bf49f25158fa9bdb6652f7690d7dca51.",
         "Baseline run 48236864991 on recovery-base commit 00570fcb5689ba9323de5d8ee8055fbb1753e170 has the same five failing jobs and same failing step names as PR-head run 48238006052: source-governance confirmed-catalog audit, Gemini governance test suite, typecheck, full suite, and focused Studio counter/dropdown regression.",
         "PR-head run 48238006052 passes production-build, local-smoke, calendar-contracts, Brain-quality-loop and conversation-handoff/document checks; failure set matches baseline run, so these are inherited integration-base failures, not introduced by the documentation-only PR delta.",
-        "Read-only governance steward run 48237999624 succeeded on PR head e5dcfc34c3dcaf2a347860644decb9047e0b23e4."
+        "Read-only governance steward run 48237999624 succeeded on PR head e5dcfc34c3dcaf2a347860644decb9047e0b23e4.",
+        "Run 48240604234 on head 4395ab89a858b64f2c4639eca75c9e8d44e305f1 reproduced the same five inherited failure families.",
+        "Run 48240616593 on reconciled head fd8971feb855ed95bee2c01788a1be9252add499 was pending at the latest check."
       ],
       "dependencies": [
         "VT-CWI-SOV-010",
@@ -1234,6 +1238,93 @@
         "bounded repair routing"
       ],
       "reviewNotes": "No runtime code was changed. Full-suite failure details and test owners still require follow-up."
+    },
+    {
+      "itemId": "VT-CWI-SOV-014",
+      "title": "Deduplicate Studio and Beta donor lineage and classify additional Studio branches",
+      "summary": "Expand the initial branch sample with concrete lineage and patch-level checks while preserving independent domain ownership.",
+      "details": "Revalidated the Beta source against recovery base: 121 ahead / 807 behind, 10 merge commits and 111 non-merge commits. Inspected concrete patches for the shared subscription plan matrix, credit reserve/settle/release lifecycle, BYOK usage telemetry and Brain evidence completeness. Inspected reservation tests covering idempotency, balance, release, concurrency and BYOK no-credit-debit. Studio discovery returned 563 candidate names; four additional targeted branches were compared and final CSS checked. Several stale donor lines contain literal black text/borders and are unsuitable as direct imports. The Studio-named 114-commit branch is an ancestor of the Beta source; the Beta source adds seven documentation-only commits, so the shared history is counted once and capabilities remain routed to their owning domains.",
+      "kind": "AUDIT",
+      "conversationState": "PARTIAL",
+      "domains": [
+        "studio-controls",
+        "beta-branch-collection",
+        "account-billing",
+        "brain"
+      ],
+      "capabilityIds": [
+        "DOMAIN-STUDIO-CONTROLS",
+        "DOMAIN-BETA-BRANCH-COLLECTION"
+      ],
+      "surfaces": [
+        "PR #4",
+        "Studio branch collection",
+        "Beta launch-readiness source"
+      ],
+      "sourceRefs": [
+        "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+        "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md",
+        "commit b3b2281accc1275d9e1e8a32dc97dd53c61cf71c",
+        "commit 7fff69040d48998420edd6f01fe083233f339f54",
+        "commit 5abed38e045bb76a61f8dac84cbd13f3b77b52fc",
+        "commit cb5d73c47032e24e99ae376b8eb3500c7a9605fb"
+      ],
+      "changedPaths": [
+        "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+        "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md"
+      ],
+      "branchPrRefs": [
+        "studio/confirmed-value-toggle-five-tier-modules-2026-11-15",
+        "docs/beta-launch-readiness-master-resource-2026-11-16",
+        "fix/studio-input-defaults-primary-strokes-2026-10-14",
+        "codex/studio-controls-regression-recovery",
+        "fix/studio-controls-typecheck-and-followup-2026-10-15",
+        "fix/studio-controls-visual-audit-2026-10-15",
+        "PR #4"
+      ],
+      "evidenceRefs": [
+        "Beta source 121 ahead / 807 behind current recovery base; 10 merge + 111 non-merge commits.",
+        "Studio-named 114-commit branch is an ancestor of Beta source; Beta source is seven documentation-only commits ahead.",
+        "Four additional Studio donor branches compared; black-style conflicts and stale ancestry recorded.",
+        "No runtime code imported; no pairwise cross-domain architecture created."
+      ],
+      "dependencies": [
+        "VT-CWI-SOV-010",
+        "VT-CWI-SOV-011"
+      ],
+      "blockers": [
+        "Account/Billing and Brain owner review is still required before any runtime port.",
+        "Studio candidate pool remains partially reviewed; 563 names are discovery, not 563 verified unique feature branches."
+      ],
+      "similarityKeys": [
+        "studio beta branch lineage",
+        "feature preservation",
+        "branch deduplication",
+        "VT12 style conflicts"
+      ],
+      "value": {
+        "creatorImpact": "HIGH",
+        "systemLeverage": "HIGH",
+        "urgency": "MEDIUM",
+        "reusePotential": "HIGH",
+        "confidence": "HIGH",
+        "estimatedEffort": "LARGE",
+        "implementationRisk": "HIGH",
+        "rationale": "Prevents duplicate donor work and protects feature ownership while retaining useful unique contributions."
+      },
+      "relationship": "CONTINUATION",
+      "suggestedDestination": "Existing Studio Controls, Beta Branch Collection, Account/Billing and Brain domain authorities",
+      "reviewStatus": "REVIEWING",
+      "disposition": "UPDATE_EXISTING_PLAN",
+      "targetRefs": [
+        "docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md",
+        "docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md"
+      ],
+      "harvestedMaterial": [
+        "source-level diffs for billing plan metadata, credit reservations, provider usage and evidence completeness",
+        "Studio branch lineage and stale black-style donor classifications"
+      ],
+      "reviewNotes": "No runtime code was imported. Cross-domain ownership remains limited to real feature interfaces; no domain-pair integration system."
     }
   ],
   "branchPrReconciliation": [
@@ -1288,7 +1379,7 @@
       "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
       "pullRequest": 4,
       "openedHeadSha": null,
-      "currentHeadSha": "afd84886c242393c22f51fb554e21608d98db9be",
+      "currentHeadSha": "fd8971feb855ed95bee2c01788a1be9252add499",
       "commitsAfterPrOpen": [
         "2e1ac44de5c77b20426aae539fdabe8248912773",
         "e722fb94832d32ae2d61c093315340456572ddd1",
@@ -1323,7 +1414,8 @@
         "b46624fe99cbb4f8859d860de9433392fc39c17a",
         "89a2679b2d9e36b5d3f65e02119837f462d95d9b",
         "28e5eed058900f790eacb469abed279578115b52",
-        "afd84886c242393c22f51fb554e21608d98db9be"
+        "afd84886c242393c22f51fb554e21608d98db9be",
+        "fd8971feb855ed95bee2c01788a1be9252add499"
       ],
       "postPrChangedPaths": [],
       "mergeCommitSha": null,
@@ -1333,9 +1425,12 @@
       "evidenceRefs": [
         "PR #4 open and unmerged",
         "PR #4 current head snapshot recorded before this worklog update",
-        "Base advanced 7 commits after PR #4 base SHA 0d294572; docs/Index.md reconciled and worklog is being reconciled"
+        "Base advanced 7 commits after PR #4 base SHA 0d294572; docs/Index.md reconciled and worklog is being reconciled",
+        "Recovery-base commit 5819d3d1dcbb8e0af5e69a1bab00a4368414e44d was reconciled as the second parent of merge commit fd8971feb855ed95bee2c01788a1be9252add499.",
+        "PR #4 snapshot after reconciliation: 84 commits, 44 changed files, mergeable=true, merged=false.",
+        "Current recovery branch advanced again after the recorded base; recheck the live PR base/head before any merge."
       ],
-      "notes": "PR #4 has 35 changed files, 57 commits, 5865 additions and 146 deletions. Latest GitHub mergeability check: false. Base branch advanced 7 commits after the PR base snapshot; the two overlapping paths are docs/Index.md and this worklog. No merge was performed."
+      "notes": "PR #4 remains open and unmerged. Feature head fd8971feb855ed95bee2c01788a1be9252add499 contains a two-parent reconciliation merge with recovery-base 5819d3d1dcbb8e0af5e69a1bab00a4368414e44d. The live recovery branch may continue advancing; GitHub reported mergeable=true at the latest PR snapshot. No PR merge or deployment was performed."
     },
     {
       "branch": "permissions/write-access-check-2026-12-08",
@@ -1363,16 +1458,16 @@
   "repository": "ViewtubeConor/Viewtube",
   "targetBranch": "fix/studio-controls-regression-recovery-2026-10-31",
   "executiveSummary": [
-    "This continuation extends the existing Master Sovereign System; no competing governance framework is being created.",
-    "Studio Controls and Beta Branch are independent sibling domains under the Master, with cross-domain integration only when an actual dependency requires it.",
-    "GitHub write access was verified; mission changes are isolated on a feature branch and PR #4, with no production merge or deployment.",
-    "PR #4 is open and unmerged; its base advanced seven commits and the latest mergeability check is false while branch overlap is reconciled.",
-    "PR #3 was closed as superseded; PR #1 remains open to main and non-mergeable.",
-    "PR #1 currently spans 1,661 files and 8,940 commits; no wholesale merge is authorized or attempted.",
-    "The correct VT14/VT15 donors reconcile to 1,577 unique IDs after adding the 35-task Sovereign module; the reconstructed HTML has 36 modules.",
-    "The HTML is visibly labelled a local recovery baseline, not live Task Authority status; the separate 1,598 source and latest browser save remain missing.",
-    "The Beta branch is 121 commits ahead and 806 behind the recovery branch; no runtime code was imported and its feature matrix remains unfinished.",
-    "Phase C–F certification, browser verification, branch inventories and the canonical Task Index writer remain open."
+    "This continuation extends the existing Sovereign Master System; no competing governance framework is being created.",
+    "Studio Controls and Beta Branch Collection are independent sibling domains; cross-domain coordination is only created for a demonstrated dependency.",
+    "PR #4 remains open and unmerged on an isolated feature branch; no production/default branch write or deployment occurred.",
+    "The recovery-base Task Index governance update was reconciled in a two-parent merge commit; the branch tree preserves both feature work and base authority changes.",
+    "The domain registry validates at 100 entries with zero duplicate IDs or paths.",
+    "The Beta source contains 121 unique commits ahead and is 807 behind the current recovery base; unique Account/Billing and Brain feature families remain owner-review candidates, not runtime imports.",
+    "The Studio search returned 563 candidate names; targeted reviews found stale black-style donors and a mixed Studio-named branch that is an ancestor of the Beta source, avoiding double counting.",
+    "PR #4's earlier CI failures match the recovery-base failure families; the newest reconciled-head run remains pending.",
+    "PR #1 remains open and non-mergeable; no wholesale merge is attempted.",
+    "Task Index browser/mobile verification and Master System Phase C–F certification remain open."
   ],
   "documents": [
     {
