@@ -112,6 +112,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 ## Partnerships & Strategic Resources
 
 - [Partnerships & Strategic Resources Domain](domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md) — external partnerships, strategic plans, pitches, grants, funding, provider credits, sponsorships, agreements and outcomes.
+- [Historical Reconciliation](domains/partnerships-and-strategic-resources/HISTORICAL_RECONCILIATION.md) — recovered historical partner playbook, pitch pack, strategy dossier and 75-item proposal resource.
 - [Source Inventory](domains/partnerships-and-strategic-resources/SOURCE_INVENTORY.md) — active and historical source reconciliation with provenance.
 - [Verified Opportunity Register](domains/partnerships-and-strategic-resources/OPPORTUNITY_REGISTER.md) — dated official-source review of startup credits and New York funding leads; eligibility remains unassessed.
 - [Implementation Plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md) — staged operationalization and ownership boundaries.
