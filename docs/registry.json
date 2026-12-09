@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
   "lastEdited": "2026-12-08",
-  "migrationState": "phase-d-domain-authority-registration",
+  "migrationState": "phase-d-domain-and-studio-procedure-registration",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
     {
@@ -727,13 +727,15 @@
       "concern": "p1-studio-controls",
       "owner": "Toolbox UI + Studio Controls",
       "productionDate": "2026-10-29",
-      "lastEdited": "2026-10-29",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": "0135fa33bf5cd59503c9feecce4977072ef60fec",
       "supersedes": [],
       "relatedAuthorities": [
         "docs/governance/DOCUMENTATION.md",
         "docs/governance/CONVERGENCE.md",
-        "docs/programs/INTEGRATED_APPLICATION.md"
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md"
       ]
     },
     {
@@ -1221,13 +1223,15 @@
       "concern": "studio-controls-work-system-operating-guide",
       "owner": "Studio Controls",
       "productionDate": "2026-12-06",
-      "lastEdited": "2026-12-06",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
-        "docs/governance/TASK_AUTHORITY.md"
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
       ]
     },
     {
@@ -1238,13 +1242,15 @@
       "concern": "studio-controls-agent-work-protocol",
       "owner": "Studio Controls",
       "productionDate": "2026-12-06",
-      "lastEdited": "2026-12-06",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
-        "docs/governance/TASK_AUTHORITY.md"
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
       ]
     },
     {
@@ -1265,7 +1271,8 @@
         "docs/governance/VERIFICATION.md",
         "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
         "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
-        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md"
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/Studio-Controls-Authoring-Guide.md"
       ]
     },
     {
@@ -1326,6 +1333,42 @@
         "docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md",
         "docs/registry.json",
         "docs/governance/CONVERGENCE.md"
+      ]
+    },
+    {
+      "id": "DOC-SPEC-STUDIO-CONTROLS-AUTHORING-GUIDE",
+      "path": "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+      "class": "SPECIFICATION",
+      "status": "ACTIVE",
+      "concern": "studio-controls-authoring-procedure",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [
+        "docs/Studio-Controls-Authoring-Guide.md"
+      ],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-DONOR-STUDIO-CONTROLS-AUTHORING-GUIDE",
+      "path": "docs/Studio-Controls-Authoring-Guide.md",
+      "class": "DONOR",
+      "status": "NEEDS_REVIEW",
+      "concern": "historical-studio-controls-authoring-guidance",
+      "owner": "Studio Controls",
+      "productionDate": "2026-10-13",
+      "lastEdited": "2026-12-05",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/domains/STUDIO_CONTROLS.md"
       ]
     }
   ],
