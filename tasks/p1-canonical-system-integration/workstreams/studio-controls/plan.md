@@ -8,7 +8,8 @@
 **Owner:** Toolbox UI authority + Studio Controls token/primitive owners  
 **Registry ID:** DOC-PLAN-P1-STUDIOCONTROLS  
 **Last Audited Main SHA:** 61cfb726db9b32de53b9c89a5a339db696782a11  
-**Capabilities:** CAP-WIDGET-SURFACES, CAP-VERIFICATION
+**Capabilities:** CAP-WIDGET-SURFACES, CAP-VERIFICATION  
+**Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`
 **Status:** PLANNED / DISCOVERY REQUIRED | **Owner:** Toolbox UI authority + Studio Controls token/primitive owners
 **Capabilities:** CAP-WIDGET-SURFACES, CAP-VERIFICATION
 
@@ -16,9 +17,9 @@
 Certify one ownership chain from semantic token source through generated CSS, primitive styles, catalog presentation and production export. Remove duplicate owners only after parity and consumer proof.
 
 ## Chain to verify
-src/components/subtoolbox/tokens.ts → scripts/emit-studio-control-vars.mjs → src/styles/studio-control-vars.generated.css → studio-control-core.css + studio-control-fields.css + studio-control-system.css → src/studio-ui/** → Studio Hub Component Library source-of-truth/catalog and certification.
+src/studio-ui/tokens.ts → scripts/emit-studio-control-vars.mjs → src/styles/studio-control-vars.generated.css → src/styles/studio-control-system.css + explicitly owned family styles → src/studio-ui/** → Studio Hub Component Library source-of-truth/catalog and certification.
 
-Latest simplified contract is a discovery lead, not authority until current code is checked: semantic standard tokens, flat defaults, one token system, field native border + primary inset behavior, current size ladder, split rail geometry, no stale pixel aliases. Current executable token source wins over stale prose until reconciled.
+The Studio Controls Domain Authority defines the bounded owner. Latest simplified contract is a discovery lead, not authority until current code is checked: semantic standard tokens, flat defaults, one token system, field native border + primary inset behavior, current size ladder, split rail geometry, no stale pixel aliases. Current executable token source wins over stale prose until reconciled.
 
 ## Phases
 0. Reconcile PRs/branches #935, #988, #992 and newer Studio work.
