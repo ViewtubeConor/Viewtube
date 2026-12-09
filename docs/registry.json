@@ -1273,7 +1273,8 @@
         "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
         "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
-        "docs/Studio-Controls-Authoring-Guide.md"
+        "docs/Studio-Controls-Authoring-Guide.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md"
       ]
     },
     {
@@ -1365,7 +1366,7 @@
       "concern": "historical-studio-controls-authoring-guidance",
       "owner": "Studio Controls",
       "productionDate": "2026-10-13",
-      "lastEdited": "2026-12-05",
+      "lastEdited": "2026-12-08",
       "lastAuditedMainSha": null,
       "supersedes": [],
       "relatedAuthorities": [
