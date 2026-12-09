@@ -116,7 +116,7 @@ Google's current Gemini API migration reference documents the Interactions API a
 
 ## 5. Gemini-named branch inventory
 
-GitHub branch search returned 28 Gemini-named branches; the search cursor was exhausted. These are the branch names discovered:
+GitHub branch search returned 29 Gemini-named branches; the search cursor was exhausted. These are the branch names discovered:
 
 - `docs/gemini-governance-phase-0-1`
 - `feat/gemini-canonical-registry-phase-1-2-3`
