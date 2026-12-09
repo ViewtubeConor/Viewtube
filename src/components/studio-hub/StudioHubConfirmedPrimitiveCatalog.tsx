@@ -26,6 +26,7 @@ import {
   StudioLegendMultiDropdown,
   StudioCounter,
   StudioDoubleSplitSlider,
+  StudioSlider,
   StudioSideCounter,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
@@ -605,9 +606,10 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="double-split"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Studio counter double-split representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
-        <h4 className="vt-confirmed-representative-heading">STEPPERS & SLIDERS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSlider"><span>Double Split Slider · STANDARD</span><StudioDoubleSplitSlider size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Double split slider standard specimen" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordSlider"><span>Left Word Slider · STANDARD</span><StudioLeftWordSlider size="standard" value={leftWordSliderValue} onValueChange={setLeftWordSliderValue} ariaLabel="Left word slider standard representative" /></div>
+        <h4 className="vt-confirmed-representative-heading">STUDIO SLIDERS · THREE LAYOUTS</h4>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="left"><span>Studio Slider · SPLIT LEFT · STANDARD</span><StudioSlider layout="left" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-left representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-right"><span>Studio Slider · SPLIT RIGHT · STANDARD</span><StudioSlider layout="right" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-right representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="double-split"><span>Studio Slider · DOUBLE SPLIT · STANDARD</span><StudioSlider layout="double" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider double-split representative" /></div>
         <h4 className="vt-confirmed-representative-heading">DROPDOWNS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDropdown"><span>Studio Dropdown · STANDARD</span><StudioDropdown sizeVariant="standard" ariaLabel="Studio dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftDropdown"><span>Split Left Dropdown · STANDARD</span><StudioSplitLeftDropdown sizeVariant="standard" ariaLabel="Split left dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
@@ -735,14 +737,14 @@ const ConfirmedStudioDoubleSplitSliderFamily: React.FC = () => {
   const [microA, setMicroA] = React.useState(7)
   return (
     <Family
-      title="StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro"
+      title="Studio Slider · Split Left / Split Right / Double Split · Five Sizes"
       nonDefaultSettings={[
         "Uses an L1 range track inside the double-split shell; the numeric readout is bound to the same slider value.",
         "Handle is white with a rounded corner radius and black structural stroke; the track has no black bar or inset stroke.",
         "Both split rails use secondary; the center track stays primary, and the active progress fill is a 50% white/secondary blend.",
         "The counter-controlled specimen shares its value with the slider.",
       ]}
-      provenance={<Provenance primitive="StudioDoubleSplitSlider" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="60px / 44px / 28px / 20px / 12px · square double-split rails · rectangular v2 handle · 0–100 range." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      provenance={<Provenance primitive="StudioSlider (layout: left | right | double) · StudioDoubleSplitSlider (compatibility alias) tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="60px / 44px / 28px / 20px / 12px · square double-split rails · rectangular v2 handle · 0–100 range." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
     >
       <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioDoubleSplitSlider">
         <div className="vt-confirmed-counter-size-rows">
