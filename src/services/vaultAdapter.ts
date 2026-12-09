@@ -166,9 +166,9 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    case "name-desc":
     return b.name.localeCompare(a.name)
    case "created-asc":
-    return a.createdAt - b.createdAt
+    return Number(a.createdAt || 0) - Number(b.createdAt || 0)
    case "created-desc":
-    return b.createdAt - a.createdAt
+    return Number(b.createdAt || 0) - Number(a.createdAt || 0)
    case "kind-asc":
     return a.kind.localeCompare(b.kind)
    case "kind-desc":
@@ -178,7 +178,7 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    case "size-desc":
     return Number(b.metadata?.byteSize || 0) - Number(a.metadata?.byteSize || 0)
    case "tags-asc":
-    return (a.tags || []).join("|").toLowerCase().localeCompare((b.tags || []).join("|").toLowerCase())
+    return (a.tags || []).map((tag) => tag.trim().toLowerCase()).sort().join("|").localeCompare((b.tags || []).map((tag) => tag.trim().toLowerCase()).sort().join("|"))
    case "updated-desc":
    default:
     return b.updatedAt - a.updatedAt
