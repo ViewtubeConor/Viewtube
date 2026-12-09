@@ -7,7 +7,7 @@
 **Concern:** partnerships, strategic relationships, business development, plans, pitches, grants, funding, AI/provider credits, external resources, commercial opportunities and related governance  
 **Owner:** Partnerships & Strategic Resources  
 **Registry ID:** DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES  
-**Last Audited Main SHA:** 779e9d477841433eac1f3656faae4cbdc88b2b73  
+**Last Audited Main SHA:** NOT_AUDITED — inspected working-branch baseline `fix/studio-controls-regression-recovery-2026-10-31` at `779e9d477841433eac1f3656faae4cbdc88b2b73`  
 **Supersedes:** None  
 **Related Authorities:** docs/architecture/PRODUCT_ARCHITECTURE.md; docs/programs/INTEGRATED_APPLICATION.md; docs/governance/DOCUMENTATION.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md; docs/domains/BRAIN.md; docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md; docs/references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md; docs/domains/BETA_BRANCH_COLLECTION.md; docs/Account.md
 
