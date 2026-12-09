@@ -1079,7 +1079,9 @@
       ".viewtube/exchange/receipts/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12__partial-01.json",
       "scripts/validate-crown-exchange.mjs",
       "scripts/validate-crown-exchange.test.mjs",
-      ".github/workflows/governance-steward.yml"
+      ".github/workflows/governance-steward.yml",
+      "docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md",
+      ".viewtube/exchange/decisions/VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12.json"
     ],
     "decisions": [
       "Preserve default-branch direct-write authorization while leaving production main untouched.",
@@ -1089,7 +1091,8 @@
     "blockers": [
       "Task Authority receipt-backed status writer not certified.",
       "Browser local saved state and interactive Task Index runtime not verified.",
-      "Full agent simulation and final certification remain incomplete."
+      "Full agent simulation and final certification remain incomplete.",
+      "Creator decision pending: VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12 must be resolved before Task Index VNext canonical writer/storage implementation or donor cutover."
     ],
     "testsRun": [
       "Parsed embedded ROADMAP JSON: 36 modules, 1,577 rows, 1,577 unique valid IDs, zero duplicates.",
@@ -1109,6 +1112,6 @@
     ],
     "resultingCommit": null,
     "pullRequest": null,
-    "nextAction": "Continue with the existing Task Index VNext Phase E design and implement a single Task Authority-backed structured writer/storage path; then browser-verify the projection and close no-loss archive work. Keep inherited release failures visible."
+    "nextAction": "Await Creator decision VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12 on Task Index VNext design/implementation scope. Continue independent read-only documentation, provenance and stewardship work; do not implement canonical writer/storage or cut over the HTML donor before approval."
   }
 }

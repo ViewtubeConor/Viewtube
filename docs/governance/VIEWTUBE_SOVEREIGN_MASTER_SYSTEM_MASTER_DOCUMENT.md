@@ -323,3 +323,14 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 Recovered the existing Task Index VNext design contract from the referenced viewtube-dev branch rather than inventing a new architecture. Section 9C specifies one logical Task Index; repo-native structured records as canonical state; generated read-only HTML; a deterministic Task Authority writer; append-only history; alias/evidence/provenance references; candidate manifest/shards; idempotent import/export; backup/restore; no-loss migration and full verification. The reported 35 shards / 228 aliases / ~230 backend references are unverified prototype evidence only. The same source plan explicitly requires schema review and Creator approval before canonical writer/storage changes or destructive donor migration.
 
 **Decision:** preserve this as the next approval-gated implementation workstream. No new task ledger, DB, storage schema or canonical cutover was created. Continue READ / RECONCILE / PROPOSE for task lifecycle/status until the existing design is reviewed and approved. The current Task Index HTML remains the versioned legacy corpus/projection source, not a certified Task Authority system of record.
+
+
+### LOG-PROGRAM-0014 — Creator approval gate for Task Index VNext
+
+- **occurred_at:** `2026-12-09` · **repository / branch:** `ViewtubeConor/Viewtube` · `fix/studio-controls-regression-recovery-2026-10-31`
+- **decision:** `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` · state `needs-creator-decision`
+- **source design:** [Section 9C](https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md#9c-task-index-vnext-implementation-contract) · blob `1982a88b744d1bc92e2da30313148a240e834ddb`
+
+Recovered the existing Task Index VNext design from the prior viewtube-dev plan. The design proposes one repo-native structured Task Index, deterministic Task Authority writer, append-only history, generated read-only HTML, provenance/alias/evidence support, deterministic import/export, backup/restore, and full no-loss verification. The historical prototype counts (35 shards / 228 aliases / ~230 backend references) remain unverified.
+
+The source plan requires schema review, donor recovery, migration/no-loss tests and Creator approval before canonical writer/storage changes or destructive donor migration. A Crown decision record was created to isolate this approval. No writer/storage implementation, task lifecycle mutation or donor cutover was performed. Continue independent read-only and documentation work; keep lifecycle/status operations READ / RECONCILE / PROPOSE until approval.

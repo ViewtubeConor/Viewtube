@@ -129,3 +129,8 @@ The canonical Task Index HTML is present on the repository default branch at `do
 
 
 Release-gate follow-up: run 48242435870 completed with FAILURE. The production build/local smoke/Brain quality/calendar/handoff checks passed; typecheck, Gemini governance, confirmed-catalog, Studio tooltip contract and full suite failed. Baseline comparison confirmed the same full-suite errors, eight confirmed-catalog failures and Studio tooltip failure on starting commit 00570. No production deployment occurred.
+
+
+## 2026-12-09 Task Index VNext approval gate
+
+Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` is in `needs-creator-decision` state. The recovered Section 9C design is a donor, not an approved implementation. The user mission continues on independent documentation and read-only stewardship work; canonical writer/storage implementation and donor cutover are paused until the Creator decision is accepted.

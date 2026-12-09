@@ -151,3 +151,8 @@ The current repository default branch was re-fetched and verified at execution s
 
 
 Release-gate follow-up: run 48242435870 completed with FAILURE. Production build/local smoke/Brain quality/calendar/handoff passed; typecheck, Gemini, confirmed-catalog, Studio tooltip contract and full-suite failed. Full-suite and Studio/catalog failures reproduce on the starting baseline; the governance checks remain green. A newer release run is pending.
+
+
+## 2026-12-09 Task Index VNext approval gate
+
+Recovered the prior Section 9C design source from viewtube-dev and linked it from this repository's reference plan. Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12` is pending Creator decision. The design requires one repo-native structured Task Index, deterministic Task Authority writer, append-only history, generated read-only HTML and no-loss migration/backup/restore. The reported prototype counts are unverified. No writer/storage cutover or destructive donor migration was implemented. Continue READ / RECONCILE / PROPOSE for lifecycle/status fields.
