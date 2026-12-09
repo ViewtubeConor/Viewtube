@@ -75,6 +75,12 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 - [Studio Controls Domain](domains/STUDIO_CONTROLS.md) — control primitives, tokens, catalog and visual certification.
 - [Beta Branch Collection Domain](domains/BETA_BRANCH_COLLECTION.md) — branch provenance, feature preservation and selective integration.
+- [Studio branch-preservation matrix](domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md) — candidate branch inventory, feature families, design conflicts and selective-review order.
+- [Studio donor resource index](domains/studio-controls/DONOR_RESOURCE_INDEX.md) — preserved Master–Studio audits, plans and handoffs, explicitly historical/non-authoritative.
+- [Studio PR #1 source disposition](domains/studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md) — lexical path triage routed to existing owners; not an import list or feature count.
+- [Beta feature-preservation matrix](domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md) — initial commit/path inventory and owning-domain routing; patch review remains open.
+- [Beta PR #1 source disposition](domains/beta-branch-collection/PR1_BETA_SOURCE_DISPOSITION.md) — bounded Beta/release/account/billing path triage; no runtime import authorization.
+- [PR #4 sectioned default-branch reconciliation](handoffs/PR4_SECTIONED_DEFAULT_RECONCILIATION_2026-12-09.md) — file-family dispositions, registry comparison, and stale-source exclusions.
 
 ## Documentation operations
 
