@@ -74,6 +74,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('persistenceId="vault-compare-versions"')
   expect(source).toContain('moduleStyle("compare-versions" as VaultWorkspaceModuleId)')
   expect(source).toContain('data-vault-compare-versions')
+  expect(source).toContain('isOpenInitial={Boolean(comparePair)}')
   expect(source).toContain('data-vault-inspector-version-history')
   expect(source).toContain('aria-label="Version history"')
   expect(source).not.toMatch(/title="Compare Assets"[\s\S]{0,900}Version History/)
