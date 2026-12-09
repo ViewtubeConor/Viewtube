@@ -21,6 +21,17 @@
 | Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Donor/merge record | ACTIVE |
 | Docs index | `docs/Index.md` | Navigation | ACTIVE |
 
+## Registered domain authorities
+
+The scalable domain directory is `docs/registry.json` (filter entries where `class` is `DOMAIN_AUTHORITY`). The Master document links only the domains relevant to the current mission; it does not duplicate the full registry.
+
+| Domain | Canonical authority | Boundary |
+|---|---|---|
+| Studio Controls | `docs/domains/STUDIO_CONTROLS.md` | Control primitives, tokens, control CSS, catalog, and visual certification |
+| Beta Branch Collection | `docs/domains/BETA_BRANCH_COLLECTION.md` | Beta-related branch provenance, feature preservation, and selective integration |
+
+These are independent sibling domains under the Master System. They inherit shared governance directly. Do not create a pairwise integration framework unless a concrete dependency requires one.
+
 ## Other master systems
 
 | System | Canonical resource | Status |
