@@ -224,3 +224,59 @@ Preserved source: `archive/removed/plans/VIEWTUBE_BETA_LAUNCH_DONOR_2026-12-03.m
 Consolidation manifest: `docs/plans/CONSOL-BETA-LAUNCH.json`
 
 Merge record: the donor's static estimates, 20 ideas, 8-click journey and billing work plan are retained as candidate/decision material. Their readiness and provider-price claims are downgraded to `NEEDS_REVIEW` until the exact candidate SHA and live account evidence replace them.
+
+## Quick-win execution sequence
+
+This section extends the existing Beta Launch Plan; it is not a second task ledger. The labels below are temporary planning references only. Task Authority must resolve each accepted item to an existing canonical VT task ID or create a governed candidate before lifecycle/status mutation. Do not write canonical task state from this table.
+
+### Quick-win qualification
+
+A beta quick win should be independently deliverable in roughly one focused work session, have a narrow change surface, avoid schema/data migrations and external approval dependencies, and have objective verification. Security, account isolation, deployment topology and persistence requirements remain mandatory P0 release gates, but are not relabeled as quick wins merely because they are important.
+
+### First execution batch
+
+| Planning ref | Work | Priority | Size | Acceptance evidence |
+|---|---|---:|---:|---|
+| BQ-01 | Verify and surface the existing release/build identity in a compact beta-visible location; reuse the current release metadata contract rather than inventing a second version source. | P1 | S | UI shows deployed version/commit from the authoritative release response; a test covers missing/unavailable metadata. |
+| BQ-02 | Add or confirm an environment-gated beta notice that links to known issues and feedback; never show it on production unless explicitly configured. | P1 | S | Preview/beta shows notice; production default remains unchanged; route/component test covers both modes. |
+| BQ-03 | Wire one feedback entry point to the existing supported feedback destination or existing feedback capability. | P1 | S | Link/action works in beta, has a clear label, and does not expose private diagnostics or credentials. |
+| BQ-04 | Publish a concise known-issues/limitations view using the existing documentation/page conventions. | P1 | S | Beta users can reach it; statements are evidence-backed and distinguish known defects from unsupported features. |
+| BQ-05 | Add direct-route smoke coverage for the approved wave-1 surfaces and their refresh behavior, reusing the current Playwright smoke harness. | P0 | S | Dashboard, Analytics, Brain, Projects and Studio Hub load directly and on refresh in the beta preview. |
+| BQ-06 | Verify honest loading, empty, disconnected, permission and error states for the first-run journey; fix only isolated defects. | P0 | M | Each required state has a reproducible test or authenticated runtime receipt. |
+| BQ-07 | Verify the existing sample/public-channel and CSV fallback entry points; correct copy or wiring only where a focused regression is demonstrated. | P0 | M | A new beta user can reach the supported fallback without live OAuth or sync approval. |
+| BQ-08 | Verify BYO Gemini key onboarding and invalid/missing-key states; keep hosted platform keys out of the wave-1 path. | P0 | M | Key remains user-supplied, validation errors are actionable, and no platform key is present in the client bundle. |
+| BQ-09 | Verify Project create/save/reload behavior against the declared persistence contract. | P0 | M | Project ownership and persistence behavior are demonstrated across reload; browser-only state is disclosed if still present. |
+| BQ-10 | Verify one approved Studio Hub tool can save a result and that the result survives the documented reload/session boundary. | P0 | M | One complete tool workflow has focused test plus desktop/mobile runtime evidence. |
+
+### Mandatory release blockers (not quick wins)
+
+These remain P0 gates and must be resolved before invites, regardless of estimated effort:
+
+1. Confirm the actual beta hosting topology, preview project, custom domain/callback URLs and API routing. The repository's canonical production notes identify Vercel project `viewtubebuild` as owner of `viewtube.live`; beta must be a separate preview/staging target. Do not infer a Render production deployment from historical recovery notes.
+2. Confirm beta environment variables and secret separation; no preview may inherit production credentials unintentionally.
+3. Confirm a fixed non-production Postgres/Neon target and prove no production data writes.
+4. Close or disable unauthenticated acquisition/upload paths and verify authorization/tenant boundaries.
+5. Keep live Stripe checkout, paid entitlements and hosted AI billing disabled for wave 1 unless separately certified.
+6. Verify the exact candidate SHA with install, typecheck, focused tests, build, smoke and release preflight; classify inherited baseline failures separately from regressions.
+7. Exercise rollback and preserve deployment/SHA/evidence details.
+
+### Execution order and stop conditions
+
+1. Start with BQ-01 and BQ-02 only after confirming the existing release metadata and beta-mode owners in code; extend those owners instead of adding parallel providers or flags.
+2. Do BQ-03 and BQ-04 using existing feedback and documentation destinations.
+3. Add BQ-05 to the existing smoke harness, then execute it against the beta preview.
+4. Run BQ-06 through BQ-10 only against the exact preview candidate and test account.
+5. Stop and route to the owning domain when a task requires a schema migration, broad architecture change, external provider approval, destructive feature removal or a consequential product decision.
+
+### Current CI evidence to use as the starting baseline
+
+The latest inspected release-gates run for commit `779e9d477841433eac1f3656faae4cbdc88b2b73` is [run 48258008127](https://github.com/ViewtubeConor/Viewtube/actions/runs/48258008127). Production build, local smoke, Brain quality loop, calendar contracts and conversation-handoff contracts passed. Source governance, focused Studio regression contracts, Gemini governance, full suite and static typecheck failed. The failure ledger must be refreshed on the exact candidate before assigning current status; historical failures must not be attributed to later changes without comparison.
+
+### Working rules
+
+- Keep Studio Controls and Beta as separate bounded domains; Beta may depend on Studio verification but must not create a combined subsystem.
+- Preserve all deferred code and routes; use allowlisting/hiding rather than deletion.
+- Do not weaken or skip failing tests to make CI green.
+- Do not mark a work item DONE from a commit or build alone. Apply Task Authority and Verification evidence rules.
+- The execution sequence is a prioritization aid, not an authorization to invite users or deploy to production.
+
