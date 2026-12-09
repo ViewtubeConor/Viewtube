@@ -32,7 +32,7 @@ test("canonical size tokens preserve the five-tier geometry contract", () => {
       assert.match(generated, new RegExp("--vt-studio-" + tier + "-" + key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase()) + ":\\s*" + value + "(?:px)?;"), tier + "." + key + " generated variable");
     }
   }
-  assert.match(tokens, /letterSpacing:\s*-0\.02/);
+  assert.match(tokens, /letterSpacing:\s*0,/);
 });
 
 test("side-toggle stack uses a centered overlay divider, not a half-cell border", () => {

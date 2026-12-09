@@ -22,7 +22,7 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"] [data-vt
 button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-size="standard"] { font-size: 16px; }
 button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-size="compact"] { font-size: 11px; }
 [data-vt-studio-square-icon-button="true"], .vt-studio-square-icon-button { display: grid !important; place-items: center !important; width: var(--vt-studio-control-height); height: var(--vt-studio-control-height); padding: 0 !important; }
-[data-vt-studio-square-icon-button="true"] svg, .vt-studio-square-icon-button svg { display: block; width: var(--vt-studio-control-icon-size); height: var(--vt-studio-control-icon-size); margin: 0; }
+[data-vt-studio-square-icon-button="true"] svg, .vt-studio-square-icon-button svg { display: block; margin: 0; } /* Icon size and stroke come from studio-split-icon-section.css. */
 
 /* Bar toggle's center track owns the flexible middle cell; overflow is visible only for its value tooltip. */
 .vt-studio-split-shell.vt-studio-value-toggle--bar {

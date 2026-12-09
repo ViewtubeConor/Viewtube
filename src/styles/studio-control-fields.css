@@ -34,7 +34,7 @@ textarea[data-vt-studio-control="true"]:focus-visible,
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: var(--vt-studio-control-font-weight, 1000);
   text-transform: var(--vt-studio-control-text-transform, uppercase);
-  letter-spacing: var(--vt-studio-control-letter-spacing, -0.02em);
+  letter-spacing: var(--vt-studio-control-letter-spacing, 0);
   outline: none;
 
 }

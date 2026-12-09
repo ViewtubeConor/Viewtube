@@ -29,15 +29,16 @@ export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
   vaultSpectrumTag: {
     owner: "VaultAssetModule / StudioSpectrumTag",
     globalRuleException: true,
-    height: "15px default / 20px expanded",
-    borderWidth: "2px default / 8px÷3 expanded",
-    radius: "4px default / 16px÷3 expanded",
-    fontSize: "8px default / 32px÷3 expanded",
-    sizeVariants: { "15px": "donor-exact default geometry", "20px": "all geometry and typography scaled by 4/3" },
+    height: "16px default / 20px expanded",
+    borderWidth: "2px in both brackets",
+    radius: "4px default / 5px expanded",
+    fontSize: "10px default / 16px expanded",
+    sizeVariants: { "16px": "10px type in a 16px pill", "20px": "16px type in a 20px pill, same 2px perimeter" },
     fontWeight: 900,
-    letterSpacing: "0.3px",
+    letterSpacing: "0",
     fill: "alphabetical spectrum color mixed at 35% with white",
-    textAndBorder: "resolved alphabetical spectrum color",
+    text: "resolved alphabetical spectrum color",
+    border: "50% of the tag text colour mixed with 50% of the tag fill",
     colorResolver: "getAlphabeticalSpectrumColor",
     selectedTreatment: "flat selected color treatment; no shadow, glow, or geometry offset",
     rationale: "Asset-module tags are donor-specified dense metadata chips, not ordinary 44px/28px controls.",
@@ -55,7 +56,7 @@ export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
     fill: "primary color pair",
     closeControl: "circular secondary-pair control at 80% of the tier height with a primary-pair glyph",
     motion: "Close glyph swaps colors, then the badge fades out over 1000ms; reduced-motion disables visual animation",
-    rationale: "Closeable pill: height follows the five-tier size ladder via sizeVariant (default mini, 20px), no border, heavy type scaled to the tier, content width, and explicit close feedback.",
+    rationale: "Closeable pill: height follows the dense five-tier badge ladder via sizeVariant (44 / 28 / Compact 20 / 16 / 12, default compact), no border, heavy type scaled to the tier, content width, and explicit close feedback.",
   },
   tagEditorAction: {
     owner: "StudioTagEditor",
@@ -134,7 +135,7 @@ export const STUDIO_COMPONENT_GLOBAL_DEFAULTS = {
   backgroundFill: "buttons and badges use the global primary/secondary color pair; text inputs and text areas use a 50% white + 50% primary fill by default and an 85% white + 15% primary fill on focus",
   textColor: "editable text fields use primary text and primary glyph stroke at rest, black text and black glyph stroke on focus, with a persistent primary inset; display text boxes always use black text/stroke, primary inset, and secondary outline",
   textTransform: "uppercase",
-  letterSpacing: "-0.02em",
+  letterSpacing: "0",
   lineHeight: 1,
   shadowPolicy: "Global Studio primitive/component rule: no box-shadow, text-shadow, fake-shadow pseudo-layers, or shadow-based geometry compensation. No CSS transitions or press/hover transforms on primitive/component shells. Text-field borders and focus outlines remain explicit non-shadow strokes. Any future exception requires an approved token-backed contract and an accurate Reference Library entry.",
   squareIconButtonDefaults: {
@@ -1984,6 +1985,9 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
 StudioLegendMultiDropdown.displayName = "StudioLegendMultiDropdown"
 
 
+/** Spectrum tag brackets. `15px` is the retired donor height and renders as `16px`. */
+export type SpectrumTagSize = "16px" | "20px"
+
 export interface StudioSpectrumTagProps {
   label: string
   /** Preserve spectrum identity when the visible label includes an action prefix/suffix. */
@@ -1992,8 +1996,8 @@ export interface StudioSpectrumTagProps {
   className?: string
   onClick?: React.MouseEventHandler<HTMLButtonElement>
   ariaLabel?: string
-  /** 20px is a proportional 4/3 expansion of the donor-exact 15px tag. */
-  size?: "15px" | "20px"
+  /** 16px is the default pill; 20px keeps the same 2px perimeter with larger type. */
+  size?: SpectrumTagSize
 }
 
 /**
@@ -2008,19 +2012,20 @@ export const StudioSpectrumTag: React.FC<StudioSpectrumTagProps> = ({
   className,
   onClick,
   ariaLabel,
-  size = "15px",
+  size = "16px",
 }) => {
   const normalized = label.trim().toUpperCase()
   const identity = (spectrumKey ?? label).trim().toUpperCase()
   const color = getAlphabeticalSpectrumColor(identity)
-  const classes = ["vt-studio-spectrum-tag", size === "20px" && "is-20px", selected && "is-selected", className].filter(Boolean).join(" ")
+  const resolvedSize: SpectrumTagSize = size === "20px" ? "20px" : "16px"
+  const classes = ["vt-studio-spectrum-tag", resolvedSize === "20px" && "is-20px", selected && "is-selected", className].filter(Boolean).join(" ")
   const style = { ["--vt-spectrum-tag-color" as string]: color } as React.CSSProperties
   if (!onClick) {
     return (
       <span
         className={classes}
         data-vt-studio-exception="vault-spectrum-tag"
-        data-size={size}
+        data-size={resolvedSize}
         data-tag={identity}
         style={style}
       >
@@ -2033,7 +2038,7 @@ export const StudioSpectrumTag: React.FC<StudioSpectrumTagProps> = ({
       type="button"
       className={classes}
       data-vt-studio-exception="vault-spectrum-tag"
-      data-size={size}
+      data-size={resolvedSize}
       data-tag={identity}
       aria-label={ariaLabel ?? normalized}
       aria-pressed={selected}
@@ -2755,7 +2760,7 @@ export const StudioCloseableBadge: React.FC<StudioCloseableBadgeProps> = ({
   onClose,
   className,
   entering = true,
-  sizeVariant = "mini",
+  sizeVariant = "compact",
 }) => {
   const [swapping, setSwapping] = React.useState(false);
   const [fading, setFading] = React.useState(false);

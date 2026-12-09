@@ -66,6 +66,19 @@ The Studio work workbook is a bounded execution aid. It does not replace canonic
 5. New and changed controls must preserve documented API, size, accessibility, state, keyboard, and reduced-motion contracts.
 6. Do not remove, rename, or archive source material until consumers, provenance, unique contributions, and regression coverage have been reconciled.
 
+## Beta button design exception
+
+`StudioBetaButtonDesignModule` (`src/studio-ui/primitives/StudioBetaButtonDesignModule.tsx`, `src/styles/studio-beta-button-design-module.css`) is a presentation module, not a new control. It renders the canonical Button, Split Button, Square Icon Button and Circle Icon Button at the 44px standard tier inside one opt-in scope, `.vt-studio-beta-button-design`.
+
+Inside that scope only, `src/styles/studio-beta-button-design.css` re-enables shadow and travel:
+
+- Rest: `translate(-3px, -3px)` with a `3px 3px` hard cast of `color-mix(secondary 50%, transparent)` in the button's standard location.
+- Hover: `translate(-1.5px, -1.5px)` with a `1.5px 1.5px` cast.
+- Press: seated at `0 0` with no cast.
+- Transition: `120ms cubic-bezier(.2,.8,.2,1)` on `translate` and `box-shadow`, removed for `prefers-reduced-motion`.
+
+Canonical Studio buttons stay flat: the global flat-shell policy is untouched, and `scripts/audit/studio-beta-button-scope.test.mjs` fails if any other Studio sheet gives a button a shadow or travel, or if a beta rule is not scoped to the beta class. Promoting this design to canonical defaults requires a new user confirmation and a status change on STUDIO-14.
+
 ## Verification contract
 
 A control change is not complete merely because source code or a specimen exists.

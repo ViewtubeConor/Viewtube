@@ -25,7 +25,12 @@ test("StudioCounter is the shared button-only primitive for all three split layo
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
-  assert.match(styles, /\.vt-studio-counter__button svg\s*\{[^}]*width:\s*24px;[^}]*height:\s*24px;/s)
+  // Counter action buttons import the double-split word-counter chevron design
+  // from studio-control-value-toggles.css; the numeric counter keeps no
+  // private 24px / 36px icon box of its own.
+  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button,\s*\n?\.vt-studio-counter__button\s*\{[^}]*background:\s*transparent;/s)
+  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button svg,\s*\n?\.vt-studio-counter__button svg\s*\{[^}]*width:\s*var\(--vt-studio-stepper-icon-size\);[^}]*height:\s*var\(--vt-studio-stepper-icon-size\);/s)
+  assert.doesNotMatch(styles, /\.vt-studio-counter__button svg\s*\{[^}]*width:\s*(?:24|36)px;/s)
   assert.doesNotMatch(styles, /\.vt-studio-counter\[data-vt-studio-split="double"\][^}]*2fr/)
   for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
 })
@@ -34,7 +39,9 @@ test("counter affordances have hold-repeat, enlarged icons, activation motion, a
   assert.match(component, /useStudioCounterHold/);
   assert.match(component, /onPointerDown/);
   assert.match(component, /data-press-holding/);
-  assert.match(styles, /width:\s*36px;\s*height:\s*36px;\s*stroke-width:\s*3\.75;/);
+  // One chevron box: 82% of the control height with the 3.75 stroke, owned by
+  // the word-counter design and imported by the counter.
+  assert.match(valueToggleStyles, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
   assert.match(styles, /vt-studio-counter-pop/);
   assert.match(styles, /vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);

@@ -121,11 +121,14 @@ export type {
   StudioBrainStatusAppearance,
   StudioBrainStatusBadgeSize,
   StudioSpectrumTagProps,
+  SpectrumTagSize,
   StudioCloseableBadgeProps,
   StudioTagEditorProps,
 } from "./primitives/StudioControls"
 export { StudioArrowToggle, StudioSideToggle, StudioDoubleSideToggle, StudioBarToggle, StudioDoubleSplitWordCounter } from "./primitives/StudioValueToggles";
 export { StudioPanelModule } from "./primitives/StudioPanelModule";
+export { StudioBetaButtonDesignModule } from "./primitives/StudioBetaButtonDesignModule";
+export type { StudioBetaButtonDesignModuleProps } from "./primitives/StudioBetaButtonDesignModule";
 export type { StudioPanelModuleProps, StudioPanelModuleItem } from "./primitives/StudioPanelModule";
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"

@@ -23,7 +23,7 @@
   overflow-wrap: anywhere;
   font-weight: 1000;
   line-height: .85;
-  letter-spacing: -.02em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
