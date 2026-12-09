@@ -101,7 +101,7 @@ button[data-vt-studio-button="true"]:is([data-vt-studio-split], [data-split-left
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
+  background: transparent;
   color: #000;
   text-align: center;
   white-space: nowrap;
