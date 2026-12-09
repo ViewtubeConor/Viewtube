@@ -1192,7 +1192,7 @@ const CreatorVaultOS: React.FC = () => {
       : "Metadata, content hash and preview are ready.",
     })
     setTaskRefresh((value) => value + 1)
-    return createPendingVaultImport(
+    const pendingItem = createPendingVaultImport(
      file,
      initialTags,
      crypto.randomUUID(),
@@ -1212,6 +1212,7 @@ const CreatorVaultOS: React.FC = () => {
      previewUrl,
      detectedKind,
     )
+    return { ...pendingItem, groupIds: [...importGroupIds] }
    } catch (error) {
     updateVaultTask(task.id, {
      status: "failed",
@@ -1219,7 +1220,7 @@ const CreatorVaultOS: React.FC = () => {
      detail: error instanceof Error ? error.message : "Preflight failed.",
     })
     setTaskRefresh((value) => value + 1)
-    return createPendingVaultImport(file, initialTags, crypto.randomUUID(), {}, null, detectedKind)
+    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), {}, null, detectedKind), groupIds: [...importGroupIds] }
    }
   }))
   if (skipReview) {
@@ -1236,14 +1237,16 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const toggleImportTag = (tag: string) => {
-  setImportTags((current) => (
-   current.includes(tag) ? current.filter((value) => value !== tag) : [...current, tag]
-  ))
+  const key = normalizeVaultTag(tag)
+  setImportTags((current) => current.some((value) => normalizeVaultTag(value) === key)
+   ? current.filter((value) => normalizeVaultTag(value) !== key)
+   : [...current, tag])
  }
 
  const ingestOne = (item: PendingVaultImport) => {
   createImportedRecord(item, "staged")
   setPending((current) => current.filter((candidate) => candidate.id !== item.id))
+  setPendingSelectedIds((current) => current.filter((value) => value !== item.id))
   setRefreshTick((value) => value + 1)
  }
 
@@ -1255,6 +1258,7 @@ const CreatorVaultOS: React.FC = () => {
   const existing = allAssets.find((asset) => asset.id === duplicateId)
   if (!existing) return
   setPending((current) => current.filter((candidate) => candidate.id !== item.id))
+  setPendingSelectedIds((current) => current.filter((value) => value !== item.id))
   setSelectedAssetIds([duplicateId])
   setSelectionAnchorId(duplicateId)
   setRefreshTick((value) => value + 1)
@@ -1890,27 +1894,30 @@ const CreatorVaultOS: React.FC = () => {
  const togglePendingTag = (id: string, tag: string) => {
   const item = pending.find((candidate) => candidate.id === id)
   if (!item) return
-  const nextTags = item.tags.includes(tag)
-   ? item.tags.filter((value) => value !== tag)
+  const key = normalizeVaultTag(tag)
+  const nextTags = item.tags.some((value) => normalizeVaultTag(value) === key)
+   ? item.tags.filter((value) => normalizeVaultTag(value) !== key)
    : [...item.tags, tag]
   patchPending(id, { tags: Array.from(new Set(nextTags)) })
  }
 
  const addPendingTag = (id: string, rawTag: string) => {
   const tag = rawTag.trim()
-  if (!tag) return
+  if (!tag || itemHasTag(tag)) return
   const item = pending.find((candidate) => candidate.id === id)
   if (!item) return
-  patchPending(id, { tags: Array.from(new Set([...item.tags, tag])) })
+  patchPending(id, { tags: [...item.tags, tag] })
  }
 
  const rejectPending = (id: string) => {
   setPending((current) => current.filter((item) => item.id !== id))
+  setPendingSelectedIds((current) => current.filter((value) => value !== id))
  }
 
  const ingestAll = () => {
   createImportedRecords(pending, "staged")
   setPending([])
+  setPendingSelectedIds([])
   setRefreshTick((value) => value + 1)
  }
 
