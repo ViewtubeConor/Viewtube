@@ -53,10 +53,10 @@ These rules apply first. The selected size tier changes dimensions, not the mean
 | Baseline line-height | `1` for single-line controls; textarea multiline exception is `0.85` from the multiline token |
 | Primary color | `--pair-a` |
 | Secondary color | `--pair-b` |
-| Default fill | Fields use a 50% white / 50% primary blend at rest and an 85% white / 15% primary blend on focus. Solid button/badge/action faces may use 100% primary only where their family contract explicitly specifies a solid face; do not generalize that exception to fields or all controls. |
+| Default fill | Text inputs use a very light tint of the active VT12 primary/pair color at rest; focused inputs use white fill. Solid button/badge/action faces use their registered palette-pair face contract. |
 | Alternate / split-rail fill | Secondary color; split icon rails are secondary by default |
-| Default label color | Black (`#000`) unless a primitive/state contract explicitly specifies primary-colored text |
-| Default outer border | Black (`#000`) |
+| Default label color | Palette-driven foreground from the active VT12 semantic pair; black widget text/glyphs are not permitted |
+| Default outer border | Colored VT12 palette stroke from the active pair; black widget borders/strokes are not permitted |
 | Label alignment | Centered for buttons, badges, split labels, steppers' action controls, radio/checkbox marks, and icon buttons |
 | Icon alignment | Centered on both axes within its face/rail; use the selected size tier's icon size/stroke |
 | Default width | Fill the available row/module width (`width: 100%` / flex-fill) |

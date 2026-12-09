@@ -250,3 +250,28 @@ These representative diffs prove that the Beta branch contains meaningful implem
 - Compare response: `ahead=121`, `behind=0`, `status=ahead`, `total_commits=121`.
 - Merge base: `9fda11d2bf49f25158fa9bdb6652f7690d7dca51`; source head: `9447dcec06900940f2721c18f13c8c810868440d`.
 - This report is a first-pass commit and path inventory. It is not a complete patch review, a passing-test claim, a final feature disposition, or authorization to merge.
+
+
+## Current-base feature-gap comparison — 2026-12-09
+
+Compared source head `9447dcec06900940f2721c18f13c8c810868440d` with recovery-base `00570fcb5689ba9323de5d8ee8055fbb1753e170`. These are concrete differences, not just commit-message inferences:
+
+| Feature | Beta source evidence | Current base evidence | Initial disposition / owner |
+|---|---|---|---|
+| Shared subscription plan billing contract | Adds `shared/subscriptionPlanBilling.mjs` and declaration file; six-plan price/credit/rollover/billing-tier matrix. Key commit `b3b2281accc1`. | Both shared-contract files are absent; plan values are still embedded separately in account auth, billing server and client plan service. | **HIGH-PRIORITY SELECTIVE DONOR** — Account/Billing owner; centralize only after validating current six-plan prices, Stripe environment mapping, credit allowances and public plan API. |
+| Idempotent credit reservation lifecycle | `server/account-store.mjs` adds reservation/usage persistence; authenticated reserve/settle/release endpoints; client `reserveUnifiedAiCredits` API. Key commits `7fff69040d48`, `7a016e3210d2`, `37f98374b114`, `f5c0b264a9a5`. | Current account coordinator exposes `consumeUnifiedAiCredits`, not the reservation/settlement lifecycle; reservation test file is absent. | **UNIQUE HIGH-PRIORITY DONOR** — Account/Billing owner; review transaction semantics, idempotency, concurrency, database/file-store parity, deletion and refunds before port. |
+| BYOK provider-usage telemetry | Separate idempotent usage events with provider/model/key-source/token/cost/source metadata; authenticated API and client recorder. Key commits `5abed38e045b`, `84f9f47f8c54`, `32f73ea41a14`, `13b2e4e0b9ba`. | Current account store/auth paths lack the separate `aiUsageEvents`/recording contract. | **UNIQUE HIGH-PRIORITY DONOR** — Account/Billing + provider boundary; keep BYOK telemetry separate from ViewTube credit debit. |
+| Brain learning evidence coverage | Every decisive learning sample must have evidence IDs; invalid lineage/channel scope fails closed during promotion. Key commits `cb5d73c47032`, `2a41ad603621`, with trace-resolution tests `2cc91c28533e`, `74e83655119d`. | Current `AlgorithmLearningCandidates.ts` gates on sample count and positive rate but does not require evidence on every decisive row. Existing promotion safeguards remain authoritative and must not be weakened. | **UNIQUE ADDITIVE DONOR** — Brain owner; add candidate-readiness evidence coverage only after comparing canonical trace and promotion contracts. |
+
+Representative current/source blob comparisons:
+
+- `server/account-auth.mjs`: Beta `d1272663c7da`, current `d439ac6b53c5` (Beta imports reserve/settle/release and provider usage; current has consume-only API).
+- `server/account-store.mjs`: Beta `445fa29b3959`, current `a3ac36282290` (Beta adds `aiReservations` and `aiUsageEvents` persistence).
+- `server/billing-server.mjs`: Beta `8f6bdb57a563`, current `152dbd64a9be` (Beta imports shared billing contract).
+- `src/services/account/accountCoordinator.ts`: Beta `32f1c24b446e`, current `e7e8854e478d` (Beta exposes reserve/settle/release; current exposes consume).
+- `src/services/brain/AlgorithmLearningCandidates.ts`: Beta `3ca0d717f956`, current `6bedf088852c` (Beta adds evidence completeness gate).
+- `shared/subscriptionPlanBilling.mjs` and `server/account-credit-reservations.test.mjs` exist on Beta source and are absent from current base.
+
+**Cross-domain boundary:** the concrete Brain→Account/Billing dependency is credit reservation and provider usage at the generation boundary. Keep the credit ledger and usage persistence owned by Account/Billing; keep evidence completeness, canonical traces and promotion owned by Brain. This does not justify a new pairwise integration system.
+
+No runtime code from these feature families has been imported. These are owner-review candidates, not merge approvals.

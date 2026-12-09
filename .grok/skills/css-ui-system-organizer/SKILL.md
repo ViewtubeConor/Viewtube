@@ -30,6 +30,9 @@ Inspect the repository before assuming every path exists or every file is still 
 
 ## Non-negotiable Studio Controls rules
 
+- Widget text, strokes, borders, and focus outlines use the VT12 semantic palette; **no black widget text/strokes/borders**. Never use black as a fallback for a missing palette token.
+- Resting text inputs use a very light active-pair tint, a more saturated colored border, and a palette-colored caret. Focused inputs use white fill, a bright colored outline, soft outer glow, and a palette-colored caret; no layout shift.
+- Mobile widget/control rows fill the available width and preserve established title typography; do not shrink titles to hide geometry defects.
 - Geometry is independent of Toolbox/SubToolbox hierarchy.
 - Flat interaction defaults: `box-shadow: none`, `transition: none`, and `transform: none` on shells and faces unless a named exception is registered.
 - Size tier changes only dimensions (height, stroke, radius, font, icon); it must not change color ownership, text weight, label centering, or row-fill behavior.

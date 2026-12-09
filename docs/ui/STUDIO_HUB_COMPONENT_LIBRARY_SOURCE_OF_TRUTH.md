@@ -1,5 +1,7 @@
 # Studio Hub Component Library source of truth
 
+> **Visual-contract supersession — 2026-12-09:** For widget surfaces and Studio Controls, the user's current rule is VT12 palette-driven colored text/strokes/borders with no black widget text/strokes/borders. Resting inputs use a very light pair tint; focus uses white fill, a bright colored outline, soft outer glow, and colored caret. Older black-border/black-track/black-glyph statements below are historical donor decisions and must not be treated as current defaults. Reconcile each remaining black use against the named primitive and current user-approved contract before changing source. This note does not claim the runtime CSS is already compliant.
+
 **Status:** Canonical scoped Component Library / primitive-correction authority  
 **Last Edited:** 2026-12-08  
 **Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`  

@@ -110,3 +110,8 @@ This is an initial source-provenance and ownership-routing matrix, not a claim t
 ## Master System relationship
 
 This domain is a sibling of Studio Controls and all other registered domains. Both inherit shared governance directly from the Master Sovereign System. Cross-domain coordination is exceptional and limited to demonstrated dependencies; the current Studio file overlaps are handled at file/interface level, not by a new cross-domain system.
+
+
+## Cross-domain dependency boundaries
+
+The Beta source inventory identifies concrete, bounded dependencies: Brain generation may reserve/settle Account/Billing credits and record provider usage; Account/Billing owns the credit ledger, subscription plan contract, and provider usage records; Brain owns evidence completeness, trace lineage, and promotion. These are interface-level handoffs between existing owners, not a new Beta×Brain×Billing integration domain or a pairwise integration framework. Keep source provenance in this domain and route implementation to the existing owning authorities.

@@ -84,13 +84,13 @@ These are the intended shared defaults. A named family contract may narrow suppo
 | Letter spacing | `-0.02em`; only registered family exceptions differ |
 | Line height | `1` for control text; multiline reading roles may declare a separate explicit role |
 | Primary / secondary | `--pair-a` / `--pair-b` |
-| Outer border | Black (`#000`) unless a family contract explicitly says otherwise |
-| Ordinary field fill | 50% white / 50% primary blend |
-| Focused field fill | 85% white / 15% primary blend |
+| Outer border | Colored VT12 semantic-pair stroke; black widget borders are not permitted |
+| Ordinary field fill | Very light tint of the active VT12 primary/pair color |
+| Focused field fill | White |
 | Ordinary field text/glyph stroke | Primary |
-| Focused field text/glyph stroke | Black |
+| Focused field text/glyph stroke | VT12 palette foreground; no black text/glyph stroke |
 | Field inline inset stroke | Primary, always present, same width as the outer border |
-| Field focus outline | Secondary, 65% of border width, offset `0` |
+| Field focus outline | Bright secondary VT12 palette color, token-sized, offset `0`, with soft outer glow |
 | Caret | Primary, including focus |
 | Width | Fill available row/module width by default |
 | Split internal seam/gap | `0`; sections are flush |
@@ -101,11 +101,11 @@ These are the intended shared defaults. A named family contract may narrow suppo
 
 ### Field state contract
 
-**Resting text input / textarea:** black outer border, primary inline inset stroke at all times, primary text and glyph stroke, 50% white / 50% primary fill blend, primary caret.
+**Resting text input / textarea:** colored VT12 outer border and inline inset stroke, palette-colored text/glyph and caret, very light tint of the active pair.
 
-**Focused text input / textarea:** black outer border, primary inline inset stroke retained, black text and glyph stroke, 85% white / 15% primary fill blend, secondary outline at 65% of border width with zero offset, primary caret. The outer border must not become primary on focus.
+**Focused text input / textarea:** white fill, colored VT12 outer border and retained inline inset stroke, palette-colored text/glyph and caret, bright secondary outline with soft outer glow and zero offset. Focus must not shift layout.
 
-**TextBox:** black outer border, primary inline inset stroke, primary text and glyph stroke at rest, and a 50% white / 50% primary fill blend. When a caller makes the read-only box focusable, focus changes text and glyph stroke to black, uses an 85% white / 15% primary fill blend, and adds the secondary outline at 65% of the border width with zero offset.
+**TextBox:** colored VT12 outer border and inline inset stroke, palette-colored text/glyph at rest, and a very light pair tint. When focusable, use white fill, palette-colored text/glyph, bright secondary outline, soft outer glow, and zero offset.
 
 These are distinct visual layers: outer border, inline inset stroke, and focus outline. One must not be omitted or substituted for another. Text-input caret width/shape behavior is a separate runtime behavior to test; it must not be inferred from color tokens alone.
 

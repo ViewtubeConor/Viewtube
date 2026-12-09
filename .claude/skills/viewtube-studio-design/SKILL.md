@@ -148,10 +148,10 @@ The supplied source documents currently describe these intended rules; verify th
 - Supreme uses the Standard stroke/radius system; Micro uses the Mini stroke/radius system.
 - Inter font stack, heavy Studio labels, uppercase control text, and tight tracking according to canonical tokens.
 - Primary/secondary semantic roles are sourced from palette pair variables, not page-local hex literals.
-- Black outer border by default; field inset stroke and focus outline are distinct layers.
-- Resting fields: primary text/glyph treatment, primary 50% fill, black border, persistent primary inset stroke, primary caret.
-- Focused fields: black text/glyph treatment, primary 15% fill, black outer border, persistent primary inset stroke, secondary focus outline at the documented ratio/offset, primary caret.
-- TextBox has its own explicit black text/glyph rule while retaining the primary inset and secondary outline.
+- Widget text, strokes, borders, and focus outlines use VT12 semantic palette colors; no black widget text/strokes/borders.
+- Resting fields: very light active-pair tint, more saturated palette-colored border, palette-colored text/glyph and caret.
+- Focused fields: white fill, bright secondary-pair outline, soft outer glow, palette-colored text/glyph and caret; focus never shifts layout.
+- TextBox follows the same palette-driven field contract; any exception must be explicitly approved and registered.
 - Flush split seams, correct rails/dividers, zero unintended internal gaps, clipping rather than unintended ellipses, and flat default interactions.
 - Generated CSS variables must come from the canonical emitter when that generation path is active.
 

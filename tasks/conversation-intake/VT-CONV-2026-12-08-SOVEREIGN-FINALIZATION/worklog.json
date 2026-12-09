@@ -931,7 +931,10 @@
         "Fully paginated studio search returned 563 unique candidate names; 12 high-signal candidates compared against current recovery base.",
         "Ten-commit full-row selection/toggle catalog repair donor; 96-commit calendar/global primitive donor; 53-commit stroke/consumer migration donor; five-commit Vault migration donor inspected at commit-message and changed-path level.",
         "Calendar/global primitive donor includes black TextBox/textarea focus/stroke changes that conflict with current palette-driven no-black widget rule; exclude or rework those changes.",
-        "Current base already contains canonical StudioResourceSplitButton and StudioPanelAccordion files; do not reintroduce old donor copies."
+        "Current base already contains canonical StudioResourceSplitButton and StudioPanelAccordion files; do not reintroduce old donor copies.",
+        "Current-base source review confirms full-width toggle row contract already exists in current Studio catalog test; Vault migration import and CreatorVaultOS.studioControlsMigration.test.ts also exist.",
+        "Calendar donor MiniCalendarWidget.tsx is byte-identical to current base; current base already owns StudioResourceSplitButton and StudioPanelAccordion; donor ProjectPlannerCalendar is an older implementation.",
+        "User-confirmed no-black VT12 visual contract is not yet satisfied by current source: studio-control-fields.css and related styles still contain black border/text/glyph rules. P1 palette/field-state reconciliation workstream added."
       ],
       "dependencies": [
         "VT-CWI-SOV-001",
@@ -940,7 +943,8 @@
       "blockers": [
         "Only 12 of 563 broad candidate names have been compared; remaining candidates require duplicate-head/ancestry clustering and targeted review.",
         "Patch-level comparison against current canonical primitives and CI remains incomplete for the four unique donor branches.",
-        "Master Studio audit/handoff donor documents and the 113-path preservation ledger need reconciliation with current owners."
+        "Master Studio audit/handoff donor documents and the 113-path preservation ledger need reconciliation with current owners.",
+        "Current source implementation still contains black widget/field styling contrary to user-confirmed VT12 palette contract; bounded source/CSS migration and browser proof remain open."
       ],
       "similarityKeys": [
         "studio controls domain",
@@ -1017,7 +1021,9 @@
         "Current PR #4 release-gate run confirms existing integration-base test/typecheck failures; no PR #1 or Beta runtime changes imported.",
         "Beta feature-preservation matrix created at docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md and registered as DOC-AUDIT-BETA-FEATURE-MATRIX.",
         "Full compare commit inventory: 121 commits = 10 merge/import commits + 111 non-merge; subject clusters: 35 account/billing/AI-credit, 30 Studio Controls, 25 Brain/AI-evidence, 15 docs/governance, 6 product research/partnerships.",
-        "50 changed-path records captured; representative diffs inspected for AI credit reservation lifecycle, provider usage telemetry, shared subscription-plan matrix, five-tier Studio value toggles and Studio accordion/tooltip styling."
+        "50 changed-path records captured; representative diffs inspected for AI credit reservation lifecycle, provider usage telemetry, shared subscription-plan matrix, five-tier Studio value toggles and Studio accordion/tooltip styling.",
+        "Current-base blob comparison confirms shared subscriptionPlanBilling files are absent; current account coordinator is consume-only while Beta exposes reservation/settlement; Beta store adds aiReservations/aiUsageEvents; Brain candidate evidence-completeness gate is absent from current base.",
+        "Representative source/base blob SHAs and feature commit IDs recorded in docs/domains/beta-branch-collection/FEATURE_PRESERVATION_MATRIX.md."
       ],
       "dependencies": [
         "VT-CWI-SOV-010"
@@ -1026,7 +1032,8 @@
         "Patch-by-patch review and final disposition of Beta source feature families remain incomplete.",
         "Account/auth/billing/credit reservation and provider-usage work requires owning-domain review before selective port.",
         "Studio and Brain feature groups must be compared against their current canonical implementations before marking integrated or unique.",
-        "PR #1 conflict and feature-preservation review remains incomplete; no wholesale merge authorized."
+        "PR #1 conflict and feature-preservation review remains incomplete; no wholesale merge authorized.",
+        "Unique billing-plan, credit reservation, BYOK telemetry and Brain evidence features require owner review and bounded selective integration; no runtime port yet."
       ],
       "similarityKeys": [
         "PR1 feature preservation",
@@ -1179,15 +1186,18 @@
         "PR #4 run 48223823755",
         "Job logs 148030434990, 148030435525, 148030435500, 148030435336, 148030435312",
         "Production build and local smoke passed; overall workflow failed",
-        "Latest Beta compare source head 9447dcec06900940f2721c18f13c8c810868440d; merge base 9fda11d2bf49f25158fa9bdb6652f7690d7dca51."
+        "Latest Beta compare source head 9447dcec06900940f2721c18f13c8c810868440d; merge base 9fda11d2bf49f25158fa9bdb6652f7690d7dca51.",
+        "Baseline run 48236864991 on recovery-base commit 00570fcb5689ba9323de5d8ee8055fbb1753e170 has the same five failing jobs and same failing step names as PR-head run 48238006052: source-governance confirmed-catalog audit, Gemini governance test suite, typecheck, full suite, and focused Studio counter/dropdown regression.",
+        "PR-head run 48238006052 passes production-build, local-smoke, calendar-contracts, Brain-quality-loop and conversation-handoff/document checks; failure set matches baseline run, so these are inherited integration-base failures, not introduced by the documentation-only PR delta.",
+        "Read-only governance steward run 48237999624 succeeded on PR head e5dcfc34c3dcaf2a347860644decb9047e0b23e4."
       ],
       "dependencies": [
         "VT-CWI-SOV-010",
         "VT-CWI-SOV-011"
       ],
       "blockers": [
-        "Owner mapping and separate repair work not yet completed",
-        "Baseline comparison against recovery branch checks not yet completed"
+        "Five release-gate jobs fail on both the recovery base and PR head; owner-specific fixes and separate repair PRs remain open.",
+        "Current PR does not change the failing runtime paths; do not expand this governance PR into unrelated runtime repairs."
       ],
       "similarityKeys": [
         "release gates",

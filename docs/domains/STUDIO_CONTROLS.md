@@ -108,6 +108,18 @@ No Studio branch has been merged or deleted by this registration.
 This domain is a sibling of every other registered domain. It inherits shared governance directly from the Master Sovereign System. Domain-to-domain integration is not presumed; record only concrete dependencies at the relevant interface, task, or plan when they actually exist.
 
 
+## User-confirmed visual contract and implementation gap
+
+The current visual contract is the colorful neo-brutalist ViewTube system using the existing VT12 palette and semantic color pairs. For widget surfaces and Studio Controls used within them:
+
+- **No black widget text, strokes, or borders.** Use the active VT12 semantic palette pair for foreground, border, inline stroke, and focus outline. Do not introduce raw black as a default or fallback.
+- Resting text inputs use a very light tint of the active widget/pair color with a slightly more saturated palette-colored border and caret.
+- Focused text inputs use a white fill, a bright palette-colored outline, a soft outer glow beyond the edge, and a palette-colored cursor/caret. Focus must not shift layout.
+- Mobile widget/control surfaces fill the available width; do not shrink established title typography to solve layout problems.
+- Any deliberate black treatment requires a separately named, explicitly user-approved exception; legacy documentation or current code is not approval.
+
+**Known implementation gap:** current source snapshots still contain black field borders/text/glyph rules in `src/styles/studio-control-fields.css` and related primitive styles. The documentation and skill updates establish the target contract; they do not claim the runtime migration is complete. Track the source changes, generated token output, catalog specimens, regression tests, and browser screenshots as a separate bounded Studio Controls implementation workstream.
+
 ## Branch-level feature preservation
 
 The initial 12-candidate branch inventory is recorded in [`docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md`](studio-controls/BRANCH_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-STUDIO-BRANCH-MATRIX`). A fully paginated `studio` search returned 563 unique names; 12 high-signal branches have been compared against the current recovery base. Three historical candidates are ancestors with no unique commits; four focused/divergent branches contain unique implementation work requiring selective review; broader integration branches contain audit/handoff documents that need owner reconciliation.

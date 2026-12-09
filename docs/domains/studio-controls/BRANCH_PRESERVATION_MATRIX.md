@@ -18,10 +18,10 @@ A fully paginated search for `studio` returned **563 unique candidate branch nam
 
 | Candidate branch | Ahead / behind | Compare changed files | Initial disposition | Main feature family / reason |
 |---|---:|---:|---|---|
-| `fix/studio-controls-unified-repair-from-1031-2026-11-15` | 10 / 259 | 5 | `SELECTIVE_REVIEW` | Focused full-row selection/toggle catalog modules, row-fill ownership, family-title and specimen tests. Small, coherent donor, but 259 commits behind. |
-| `fix/studio-calendar-global-primitive-alignment-2026-11-15` | 96 / 194 | 23 | `SELECTIVE_REVIEW_WITH_REWORK` | Calendar global tokens, Project Planner/MiniCalendar alignment, Resource Split Button, Panel Accordion, field/word-counter shared styles, thumbnails and Studio catalog. Contains style decisions that conflict with current ViewTube design constraints (see below). |
+| `fix/studio-controls-unified-repair-from-1031-2026-11-15` | 10 / 259 | 5 | `SUPERSEDED_BY_CURRENT_BASE_CONTRACT` | Focused full-row selection/toggle catalog modules, row-fill ownership, family-title and specimen tests. Small, coherent donor, but 259 commits behind. |
+| `fix/studio-calendar-global-primitive-alignment-2026-11-15` | 96 / 194 | 23 | `PARTIALLY_SUPERSEDED / DESIGN_CONFLICT` | Calendar global tokens, Project Planner/MiniCalendar alignment, Resource Split Button, Panel Accordion, field/word-counter shared styles, thumbnails and Studio catalog. Contains style decisions that conflict with current ViewTube design constraints (see below). |
 | `codex/studio-controls-recovery-complete-2026-10-24` | 53 / 3,191 | 16 | `HISTORICAL_DONOR_SELECTIVE_REVIEW` | Five-tier stroke/token work, split text input, dropdown/number-input consumer migration, full-width catalog specimens, focus glyph contract, generated CSS token script. Extremely stale relative to base. |
-| `feat/vault-studio-controls-consolidation` | 5 / 4,739 | 5 | `OWNER_REVIEW` | Vault/Studio Hub migration onto Studio Controls; migration regression tests and CreatorVaultOS consumer changes. Very stale; preserve as a focused donor only. |
+| `feat/vault-studio-controls-consolidation` | 5 / 4,739 | 5 | `EQUIVALENT_BASE_MIGRATION_EXISTS` | Vault/Studio Hub migration onto Studio Controls; migration regression tests and CreatorVaultOS consumer changes. Very stale; preserve as a focused donor only. |
 | `codex/vault-studio-control-source-migration` | 1 / 4,752 | 1 | `HISTORICAL_DONOR` | Single stylesheet source migration; very stale, no direct merge. |
 | `fix/studio-controls-unified-repair-2026-11-15` | 52 / 807 | 29 | `SELECTIVE_REVIEW` | Broader Studio repair line; overlaps with Studio, Brain, docs, and test work. |
 | `integration/reconciled-master-studio-2026-11-15` | 69 / 807 | 39 | `AUDIT_AND_DOCUMENTATION_DONOR` | Master Studio integration audits, 113-path preservation ledger, capability-home audit, analytics/calendar/Brain/Vault reconciliation and handoff evidence. |
@@ -121,3 +121,16 @@ Five commits consolidate Vault and Studio Hub onto Studio Controls and add `Stud
 6. Expand the remaining 551 candidate branches by grouping duplicate heads, merged PR ancestry and shared merge bases before opening more code reviews.
 
 This matrix is an initial triage artifact, not a final feature disposition or authorization to port code.
+
+
+## Current-base equivalence and conflict check — 2026-12-09
+
+A source comparison against recovery-base commit `00570fcb5689ba9323de5d8ee8055fbb1753e170` narrows the earlier candidate dispositions:
+
+- The full-row toggle donor's central behavior is already covered by current-base test `renders exactly five full-width, single-specimen rows in each value-toggle module`; the current catalog also declares separate Word Toggle and Vertical Word Toggle families. Do not port the old branch wholesale. Retain its 10-commit history as provenance and port only a demonstrably missing assertion.
+- The Vault donor's migration goal is already represented in the current base: `CreatorVaultOS.tsx` imports canonical Studio Controls and `CreatorVaultOS.studioControlsMigration.test.ts` exists. No whole-branch port is justified; compare only missing safety assertions.
+- The current base already has canonical `StudioResourceSplitButton` and `StudioPanelAccordion`; `ResourceLibrary.tsx` imports the split button. The calendar donor's older inline implementation should not replace these modules. `MiniCalendarWidget.tsx` is byte-identical across the calendar donor and current base; the donor's `ProjectPlannerCalendar.tsx` snapshot is older and differs from the current implementation.
+- The calendar donor includes explicit black TextBox/textarea focus/text/stroke changes. Exclude those. The current base itself still has black field styles, which is a separate user-contract violation to fix through the P1 palette/field-state workstream, not a reason to adopt another black-style donor.
+- The 53-commit recovery donor overlaps current base's split-input, token, CSS and catalog architecture. Treat it as historical source for tests/lineage; require file-by-file evidence before any selective port.
+
+This is source-level equivalence inspection, not a runtime or visual certification pass.
