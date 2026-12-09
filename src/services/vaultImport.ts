@@ -54,7 +54,7 @@ export const inferVaultAssetKindFromFile = async (file: File): Promise<VaultAsse
  if (ascii(0, 2) === "BM") return "image"
  if (ascii(0, 4) === "RIFF" && ascii(8, 4) === "WEBP") return "image"
  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return "image"
- if (ascii(0, 4) === "PK\\u0003\\u0004") return "document"
+ if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) return "document"
  if (ascii(0, 4) === "%PDF") return "document"
  if (ascii(0, 4) === "wOFF" || ascii(0, 4) === "wOF2") return "font"
  if (ascii(0, 4) === "OTTO" || ascii(0, 4) === "true" || ascii(0, 4) === "typ1") return "font"
