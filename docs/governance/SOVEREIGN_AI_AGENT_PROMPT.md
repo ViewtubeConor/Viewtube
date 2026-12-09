@@ -78,7 +78,7 @@ Append a program log entry to the Master document when required by its runbook. 
 
 - [ ] Task Authority proposals prepared for any requested canonical task changes; no direct legacy HTML status writes.
 - [ ] Evidence and receipts recorded in the owning authority / Mission.
-- [ ] Program journal updated if required; incomplete identity fields remain UNKNOWN until supplied.
+- [ ] Program journal updated if required; incomplete identity fields remain UNKNOWN until supplied. Never infer or persist an account email; record one only with explicit authorization in the current conversation.
 - [ ] Master major→micro mirror remains read-only and evidence-backed.
 - [ ] Task Index export saved only through a certified canonical writer after approved state changes.
 - [ ] Conversation Handoff updated when substantial unfinished work or a phase/owner change exists.
