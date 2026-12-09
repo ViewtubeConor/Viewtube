@@ -119,4 +119,9 @@ describe("Vault contextual module access", () => {
   expect(revealVaultWorkspaceModule(["asset-library", "video-workbench", "inspector"], "video-workbench"))
    .toEqual(["asset-library", "video-workbench", "inspector"])
  })
+
+ it("reveals the text editor from a selected text document without changing core tools", () => {
+  expect(revealVaultWorkspaceModule(["asset-library", "import-tags", "inspector"], "text-editor"))
+   .toEqual(["asset-library", "import-tags", "inspector", "text-editor"])
+ })
 })
