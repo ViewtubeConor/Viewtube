@@ -10,6 +10,10 @@
 **Last Audited Main SHA:** 779e9d477841433eac1f3656faae4cbdc88b2b73  
 **Related Authorities:** docs/domains/BRAIN.md; docs/specifications/PROMPTS.md; docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md; docs/Account.md; docs/governance/TASK_AUTHORITY.md; docs/governance/VERIFICATION.md
 
+## Current work tracker
+
+The consolidated work backlog is maintained at [tasks/ai-platform-monetization/todo.md](../../tasks/ai-platform-monetization/todo.md). Existing task authorities remain canonical; use Task Authority to assign IDs and update the Task Index rather than creating a parallel task ledger.
+
 ## 1. Purpose
 
 This domain is the single documentation and planning authority for ViewTube's AI provider platform and its commercial/usage control plane.
