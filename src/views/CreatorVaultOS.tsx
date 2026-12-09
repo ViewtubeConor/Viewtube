@@ -28,7 +28,7 @@ import {
  SubToolboxTagEditor,
 } from "../components/subtoolbox/SubToolboxPrimitives"
 import {
- createImportedVaultAsset,
+ createImportedVaultAssets,
  deleteVaultAsset,
  findVaultDuplicateByHash,
  listVaultAssets,
@@ -89,6 +89,7 @@ import {
 } from "../services/vaultCollections"
 import {
  addAssetsToVaultCollection,
+ assignVaultAssetsToGroups,
  createVaultBrandKit,
  createVaultCollection,
  deleteVaultCollection,
@@ -1065,14 +1066,22 @@ const CreatorVaultOS: React.FC = () => {
   return () => window.removeEventListener("keydown", handleKeyDown)
  }, [selectedAsset, selectedAssetIds, availableTags, allAssets, workspaceSettingsOpen, libraryFiltersOpen, libraryNavigationOpen])
 
- const createImportedRecord = (item: PendingVaultImport, mode: "direct" | "staged") => {
-  return createImportedVaultAsset({
+ const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
+  if (!items.length) return []
+  const projectName = importProject.trim() || null
+  const created = createImportedVaultAssets(items.map((item) => ({
    name: item.name,
    kind: item.kind,
-   projectName: importProject.trim() || null,
+   source: "imported" as const,
+   projectId: null,
+   projectName,
    toolId: "creator-vault-os",
-   mimeType: item.mimeType,
+   generationId: null,
+   driveFileId: null,
+   folderId: null,
+   url: null,
    previewUrl: item.previewUrl,
+   mimeType: item.mimeType,
    tags: item.tags,
    metadata: {
     ...item.metadata,
@@ -1080,8 +1089,21 @@ const CreatorVaultOS: React.FC = () => {
     ingestSource: "vault-import-station",
     importMode: mode,
    },
+  })))
+  const groupAssignments = new Map<string, string[]>()
+  items.forEach((item, index) => {
+   for (const groupId of item.groupIds || []) {
+    const ids = groupAssignments.get(groupId) || []
+    ids.push(created[index].id)
+    groupAssignments.set(groupId, ids)
+   }
   })
+  assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
+  return created
  }
+
+ const createImportedRecord = (item: PendingVaultImport, mode: "direct" | "staged") =>
+  createImportedRecords([item], mode)[0]
 
  const stageFiles = async (files: FileList | null, forcedTags: string[] = []) => {
   if (!files?.length) return
@@ -1181,7 +1203,7 @@ const CreatorVaultOS: React.FC = () => {
   if (importMode === "direct") {
    const duplicates = prepared.filter((item) => item.metadata.duplicateAssetId)
    const unique = prepared.filter((item) => !item.metadata.duplicateAssetId)
-   unique.forEach((item) => createImportedRecord(item, "direct"))
+   createImportedRecords(unique, "direct")
    if (duplicates.length) {
     setPending((current) => [...current, ...duplicates])
    }
@@ -1865,9 +1887,7 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const ingestAll = () => {
-  pending.forEach((item) => {
-   createImportedRecord(item, "staged")
-  })
+  createImportedRecords(pending, "staged")
   setPending([])
   setRefreshTick((value) => value + 1)
  }
