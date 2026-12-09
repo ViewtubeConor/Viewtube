@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-06",
-  "migrationState": "phase-d-brain-prompt-authority-consolidation",
+  "lastEdited": "2026-12-08",
+  "migrationState": "phase-d-domain-authority-registration",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
     {
@@ -1245,6 +1245,49 @@
         "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
         "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
         "docs/governance/TASK_AUTHORITY.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-STUDIO-CONTROLS",
+      "path": "docs/domains/STUDIO_CONTROLS.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "studio-controls-primitives-tokens-catalog-and-visual-certification",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-BETA-BRANCH-COLLECTION",
+      "path": "docs/domains/BETA_BRANCH_COLLECTION.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "beta-branch-provenance-feature-preservation-and-selective-integration",
+      "owner": "Beta Branch Collection",
+      "productionDate": "2026-12-08",
+      "lastEdited": "2026-12-08",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/DOCUMENTATION.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/architecture/PRODUCT_ARCHITECTURE.md",
+        "docs/programs/INTEGRATED_APPLICATION.md",
+        "docs/plans/VIEWTUBE_BETA_LAUNCH_PLAN.md",
+        "governance/release-2026-08-22/RELEASE_RUNBOOK.md"
       ]
     }
   ],
