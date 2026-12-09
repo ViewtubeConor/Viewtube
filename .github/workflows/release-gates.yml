@@ -82,6 +82,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Verify split button perimeter and field surface contract
+        run: |
+          node --test scripts/audit/studio-split-visual-contract.test.mjs
+          npx vitest run src/studio-ui/primitives/StudioControls.test.tsx
       - run: npm run test:public-page-resolver
       - run: npm run test:vault-operation-store
       - run: npm run test:vault-workspace
