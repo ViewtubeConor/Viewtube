@@ -68,8 +68,8 @@ describe("confirmed composite primitive catalog", () => {
       "StudioTextArea", "StudioTextBox",
       "StudioDropdown", "StudioLegendMultiDropdown", "StudioSplitLeftDropdown",
       "StudioArrowToggle", "StudioBarToggle", "StudioWordToggle", "StudioVerticalWordToggle",
-      "StudioSideToggle", "StudioDoubleSideToggle", "StudioCounter", "StudioSideCounter", "StudioLeftCounter",
-      "StudioDoubleSplitSlider", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
+      "StudioSideToggle", "StudioDoubleSideToggle", "StudioCounter",
+      "StudioSlider", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
       "StudioSpectrumTag", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioBrainStatusIndicator", "StudioTagEditor", "StudioUploadFrame",
       "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule", "StudioInterModule", "StudioTwoLineInterModule", "StudioSplitAccordion", "StudioResponseMetaRow", "StudioChatResponseShell",
     ]) {
@@ -102,8 +102,8 @@ describe("confirmed composite primitive catalog", () => {
       "Bar Toggle · Five Sizes",
       "Word Toggle · Five Sizes × Four Skins",
       "Vertical Word Toggle · Five Sizes × Four Variants",
-      "StudioCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro",
+      "Studio Counters · Split Left / Split Right / Double Split · Five Sizes",
+      "Studio Slider · Split Left / Split Right / Double Split · Five Sizes",
     ]) {
       expect(source).toContain(`title="${title}"`)
     }
@@ -187,7 +187,7 @@ describe("confirmed composite primitive catalog", () => {
     expect(classifier).toContain('"Dropdowns"')
     expect(classifier).toContain('"Controls"')
     expect(classifier).not.toContain('"Counters & Sliders"')
-    expect(classifier).toMatch(/StudioCounter[\s\S]*return "Controls"/)
+    expect(classifier).toMatch(/StudioCounter\|StudioLeftWordCounter/)
     expect(classifier).toContain('"Modules & Frames"')
     expect(classifier).toContain('"Compositions"')
     expect(classifier).toMatch(/StudioCounter\|StudioSideCounter\|StudioLeftCounter\|StudioLeftWordCounter/)
@@ -523,34 +523,23 @@ describe("confirmed primitive edge and open-state regression coverage", () => {
   })
 })
 
-describe("confirmed double-split slider specimen isolation", () => {
-  it("gives each standard, compact, and micro slider specimen an independent value state", () => {
-    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
-    const family = source.slice(source.indexOf("const ConfirmedStudioDoubleSplitSliderFamily"), source.indexOf("const ConfirmedStudioSideCounterFamily"))
-
-    expect(family).toContain("const [standardA, setStandardA] = React.useState(62)")
-    expect(family).toContain("const [standardB, setStandardB] = React.useState(62)")
-    expect(family).toContain("const [standardC, setStandardC] = React.useState(62)")
-    expect(family).toContain("value={standardA} onValueChange={setStandardA} size=\"standard\" ariaLabel=\"Standard slider\"")
-    expect(family).toContain("value={standardB} onValueChange={setStandardB} size=\"standard\" ariaLabel=\"Standard slider secondary palette\"")
-    expect(family).toContain("value={standardC} onValueChange={setStandardC} size=\"standard\" leftControls=\"counter\" ariaLabel=\"Counter-controlled slider\"")
-
-    expect(family).toContain("const [compactA, setCompactA] = React.useState(38)")
-    expect(family).toContain("const [compactB, setCompactB] = React.useState(38)")
-    expect(family).toContain("const [microA, setMicroA] = React.useState(7)")
-    expect(family).toContain("const [microB, setMicroB] = React.useState(7)")
-    expect(family).not.toContain("value={standardValue} onValueChange={setStandardValue}")
-    expect(family).not.toContain("value={compactValue} onValueChange={setCompactValue}")
-    expect(family).not.toContain("value={microValue} onValueChange={setMicroValue}")
-  })
-})
-
+describe("confirmed StudioSlider specimen isolation", () => {
+  it("shows left, right, and double layouts with independent value arrays across all five size tiers", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
+    const family = source.slice(source.indexOf("const ConfirmedStudioSliderFamily"), source.indexOf("const ConfirmedStudioSideTextCounterFamily"));
+    for (const layout of ["left", "right", "double"]) {
+      expect(family).toContain(layout + ": [62, 62, 38, 38, 7]");
+      expect(family).toContain('data-vt-slider-layout={layout}');
+    }
+    for (const tier of ['"supreme"', '"standard"', '"compact"', '"mini"', '"micro"']) expect(family).toContain(tier);
+  });
+});
 
 describe("confirmed counter specimen isolation", () => {
   it("gives every counter palette specimen independent state", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
-    const counters = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioDoubleSplitSliderFamily"))
-    const sideCounters = source.slice(source.indexOf("const ConfirmedStudioSideCounterFamily"), source.indexOf("export default StudioHubConfirmedPrimitiveCatalog"))
+    const counters = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioSliderFamily"))
+    const sideCounters = source.slice(source.indexOf("const ConfirmedStudioSideTextCounterFamily"), source.indexOf("export default StudioHubConfirmedPrimitiveCatalog"))
 
     for (const state of ["standardPrimary", "standardReversed", "compactPrimary", "compactReversed", "microPrimary", "microReversed"]) {
       expect(counters).toContain(`const [${state}, set${state[0].toUpperCase() + state.slice(1)}] = React.useState(`)
@@ -714,7 +703,7 @@ describe("confirmed primitive family taxonomy", () => {
     expect(classifyConfirmedCatalogItem(specimen("Dropdown Menu Rows · Standard"))).toBe("Dropdowns")
     expect(classifyConfirmedCatalogItem(specimen("Dropdown Family · Standard / Split-Left / Multi-Select"))).toBe("Dropdowns")
     expect(classifyConfirmedCatalogItem(specimen("StudioCounter · Standard"))).toBe("Controls")
-    expect(classifyConfirmedCatalogItem(specimen("StudioDoubleSplitSlider · Standard"))).toBe("Controls")
+    expect(classifyConfirmedCatalogItem(specimen("Studio Slider · Standard"))).toBe("Controls")
     expect(classifyConfirmedCatalogItem(specimen("Arrow / Side / Double Side / Bar Toggles"))).toBe("Controls")
     expect(classifyConfirmedCatalogItem(specimen("Studio Text Input · Standard"))).toBe("Text Fields")
     expect(classifyConfirmedCatalogItem(specimen("Studio Icon Rail Text Inputs · Non-Interactive"))).toBe("Text Fields")
@@ -749,7 +738,7 @@ describe("confirmed primitive family taxonomy", () => {
     expect(source).toContain('title="Studio Text Input · Standalone + Simple + Floating + Fixed Label"')
     expect(source).toContain('title="Studio Text Area · Standalone + Simple + Floating + Fixed Label"')
     expect(source).toContain('title="Studio Text Box · Supreme + Standard + Compact + Mini + Micro"')
-    expect(source).toContain('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"')
+    expect(source).not.toContain('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"')
     expect(source).toContain('title="Arrow / Side / Double Side / Bar Toggles"')
   })
 })
@@ -766,7 +755,7 @@ describe("confirmed live primitive grid inventory", () => {
     expect(grid).toContain("<StudioComponentGrid cols={3} rows={6}");
     for (const primitive of [
       "StudioButton", "StudioSplitLeftButton", "StudioDropdown", "StudioTextInput", "StudioTextArea",
-      "StudioCounter", "StudioSideCounter", "StudioDoubleSplitSlider", "StudioArrowToggle",
+      "StudioCounter", "StudioSlider", "StudioArrowToggle",
       "StudioDoubleSplitButton", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown",
       "StudioDoubleSplitBadge", "StudioWordToggle", "StudioSwitch", "StudioUploadFrame",
       "StudioSplitAccordion", "StudioInterModule",
@@ -783,8 +772,8 @@ describe("confirmed primitive representative coverage", () => {
       "StudioButton", "StudioSplitLeftButton", "StudioDoubleSplitButton", "StudioTwoLineButton",
       "StudioSplitTwoLineButton", "StudioDropdown", "StudioLegendMultiDropdown", "StudioSplitLeftDropdown",
       "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioNumberInput",
-      "StudioCounter", "StudioSideCounter", "StudioLeftCounter",
-      "StudioLeftWordCounter", "StudioDoubleSplitSlider", "StudioLeftWordSlider", "StudioSplitLeftBadge",
+      "StudioCounter",
+      "StudioLeftWordCounter", "StudioSlider", "StudioSplitLeftBadge",
       "StudioSplitRightBadge", "StudioDoubleSplitBadge", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
       "StudioWordToggle", "StudioVerticalWordToggle", "StudioArrowToggle", "StudioSideToggle",
       "StudioDoubleSideToggle", "StudioBarToggle", "StudioSpectrumTag", "StudioCloseableBadge",
@@ -872,27 +861,26 @@ describe("confirmed representatives counter and slider design coverage", () => {
 
     for (const primitive of [
       "StudioCounter",
-      "StudioSideCounter",
-      "StudioLeftCounter",
       "StudioLeftWordCounter",
       "StudioDoubleSplitWordCounter",
-      "StudioDoubleSplitSlider",
-      "StudioLeftWordSlider",
+      "StudioSlider",
     ]) {
       expect(representatives, `${primitive} has a direct representative`).toContain(`data-vt-library-component="${primitive}"`);
     }
     expect(representatives).toContain("DOUBLE-SPLIT WORD COUNTER");
-    expect(representatives).toContain("LEFT WORD SLIDER");
+    expect(representatives).toContain("STUDIO SLIDER · SPLIT LEFT");
+    expect(representatives).toContain("STUDIO SLIDER · SPLIT RIGHT");
+    expect(representatives).toContain("STUDIO SLIDER · DOUBLE SPLIT");
   });
 
   it("keeps the full five-tier size matrix visible for both slider designs and word counters", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const slider = source.slice(source.indexOf("const ConfirmedStudioDoubleSplitSliderFamily"), source.indexOf("const ConfirmedStudioSideCounterFamily"));
-    const wordSlider = source.slice(source.indexOf("const ConfirmedStudioLeftWordSliderFamily"), source.indexOf("const ConfirmedStudioButtonFamily"));
+    const slider = source.slice(source.indexOf("const ConfirmedStudioSliderFamily"), source.indexOf("const ConfirmedStudioSideTextCounterFamily"));
+    const wordSlider = source.slice(source.indexOf("const ConfirmedStudioSliderFamily"), source.indexOf("const ConfirmedStudioButtonFamily"));
     const wordCounter = source.slice(source.indexOf("const ConfirmedStudioLeftWordCounterFamily"), source.indexOf("const ConfirmedStudioDoubleSplitWordCounterFamily"));
     for (const tier of ['"supreme"', '"standard"', '"compact"', '"mini"', '"micro"']) {
       expect(slider, `double-split slider includes ${tier}`).toContain(tier);
-      expect(wordSlider, `left word slider includes ${tier}`).toContain(tier);
+      expect(slider, `all slider layouts include ${tier}`).toContain(tier);
       expect(wordCounter, `left word counter includes ${tier}`).toContain(tier);
     }
   });
@@ -908,7 +896,6 @@ describe("confirmed counter and slider palette contract", () => {
     expect(source).not.toContain('StudioLeftCounter className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitSlider className="is-reversed"');
     expect(source).not.toContain('StudioDoubleSplitWordCounter className="is-reversed"');
-    expect(source).not.toContain('StudioLeftWordSlider className="is-reversed"');
   });
 });
 
@@ -949,22 +936,19 @@ describe("confirmed individual module variant completeness", () => {
 
 
 describe("confirmed library cleanup and counter module visibility", () => {
-  it("keeps side counter in its own Controls module and expands counter galleries by default", () => {
+  it("keeps all counter layouts in one Controls module and expands the unified gallery by default", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const counter = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioDoubleSplitSliderFamily"));
+    const counter = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioSliderFamily"));
     expect(counter).not.toContain("<ConfirmedStudioSideCounterFamily />");
     expect(source).toContain("<ConfirmedStudioCounterFamily />");
-    expect(source).toContain("<ConfirmedStudioSideCounterFamily />");
+    expect(source).not.toContain("<ConfirmedStudioSideCounterFamily />");
     expect(source).toContain('defaultOpen={family === "Controls"}');
     expect(source).toContain('title="Switches / Toggles / Radio / Checkbox" className="vt-confirmed-family-group vt-confirmed-switch-toggle-family" defaultOpen');
     for (const title of [
-      "StudioCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioSideCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioDoubleSplitSlider · Supreme + Standard + Compact + Mini + Micro",
+      "Studio Counters · Split Left / Split Right / Double Split · Five Sizes",
+      "Studio Slider · Split Left / Split Right / Double Split · Five Sizes",
       "StudioLeftWordCounter · Four-State Cycle + Five Sizes",
       "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle",
-      "StudioLeftWordSlider · Slider + Numeric Right Rail",
     ]) {
       const familyStart = source.indexOf(`title="${title}"`);
       const familyEnd = source.indexOf("</Family>", familyStart);
@@ -1078,7 +1062,7 @@ describe("Studio Calendar primitives", () => {
 describe("confirmed primitive catalog coverage corrections", () => {
   it("represents SideCounter with the right-side production primitive at all five sizes", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const start = source.indexOf("const ConfirmedStudioSideCounterFamily");
+    const start = source.indexOf("const ConfirmedStudioSideTextCounterFamily");
     const end = source.indexOf("const ConfirmedStudioSideTextCounterFamily", start);
     const family = source.slice(start, end);
     expect(start).toBeGreaterThanOrEqual(0);
@@ -1125,15 +1109,11 @@ describe("confirmed primitive catalog coverage corrections", () => {
     expect(source).not.toContain("1.5px / 1.5px borders");
   });
 
-  it("represents LeftCounter independently at all five canonical sizes", () => {
+  it("represents all counter layouts inside the unified Studio Counters family", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    const start = source.indexOf('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"');
-    const end = source.indexOf("</Family>", start);
-    const family = source.slice(start, end);
-    expect(start).toBeGreaterThanOrEqual(0);
-    for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
-      expect(family).toContain(`size="${size}"`);
-    }
+    const family = source.slice(source.indexOf("const ConfirmedStudioCounterFamily"), source.indexOf("const ConfirmedStudioSliderFamily"));
+    for (const layout of ["left", "right", "double"]) expect(family).toContain(`layout="${layout}"`);
+    expect(source).not.toContain('title="StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro"');
   });
 });
 
