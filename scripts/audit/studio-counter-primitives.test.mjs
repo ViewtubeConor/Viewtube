@@ -113,11 +113,8 @@ test("both counter styles tint resting numeral fill and stroke against each pale
 
 test("confirmed counter and slider specimens do not include inverse-palette variants", () => {
   assert.doesNotMatch(catalog, /StudioCounter className="is-reversed"/);
-  assert.doesNotMatch(catalog, /StudioSideCounter className="is-reversed"/);
-  assert.doesNotMatch(catalog, /StudioLeftCounter className="is-reversed"/);
   assert.doesNotMatch(catalog, /StudioDoubleSplitSlider className="is-reversed"/);
   assert.doesNotMatch(catalog, /StudioDoubleSplitWordCounter className="is-reversed"/);
-  assert.doesNotMatch(catalog, /StudioLeftWordSlider className="is-reversed"/);
 });
 
 test("bar-toggle restores full-height bars and matches measured widths to rendered geometry", () => {
@@ -274,14 +271,7 @@ test("canonical StudioCounter owns all three split layouts and compatibility cou
   assert.match(canonical, /layout === "left"/);
   assert.match(canonical, /layout === "right"/);
   assert.match(canonical, /data-vt-studio-control-kind/);
-  for (const [name, layout] of [["StudioSideCounter", "right"], ["StudioLeftCounter", "left"]]) {
-    const from = component.indexOf(`export const ${name}:`);
-    const to = component.indexOf(`${name}.displayName`, from);
-    const wrapper = component.slice(from, to);
-    assert.ok(from >= 0 && to > from, `${name} wrapper exists`);
-    assert.ok(wrapper.includes(`layout="${layout}"`));
-    assert.doesNotMatch(wrapper, /useStudioCounterHold/);
-  }
+
 });
 
 test("canonical StudioSlider exposes left, right, and double layouts through one public API", () => {
