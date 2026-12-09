@@ -20,6 +20,8 @@ on:
       - "scripts/audit/**"
       - "scripts/governance/**"
       - "scripts/report-crown-links.mjs"
+      - "scripts/validate-crown-exchange.mjs"
+      - "scripts/validate-crown-exchange.test.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/governance-steward.yml"
