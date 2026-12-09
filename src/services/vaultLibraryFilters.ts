@@ -74,16 +74,42 @@ export const buildTagOptions = (
   .map(([value, item]) => ({ value, label: item.label, count: item.count }))
   .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base" }))
 
- if (untaggedCount > 0) {
-  options.push({
-   value: "__untagged__",
-   label: "Untagged",
-   count: untaggedCount,
-   special: "untagged",
-  })
- }
+ options.push({
+  value: "__untagged__",
+  label: "Untagged",
+  count: untaggedCount,
+  special: "untagged",
+ })
 
  return options
+}
+
+export const buildStableTagHotkeys = (
+ tags: readonly string[],
+ pinnedTags: readonly string[] = [],
+): string[] => {
+ const labels = new Map<string, string>()
+ for (const rawTag of tags) {
+  const value = normalizeTag(rawTag)
+  if (value && !labels.has(value)) labels.set(value, rawTag.trim())
+ }
+
+ const ordered: string[] = []
+ const pinned = new Set<string>()
+ for (const rawTag of pinnedTags) {
+  const value = normalizeTag(rawTag)
+  const label = labels.get(value)
+  if (!value || !label || pinned.has(value)) continue
+  pinned.add(value)
+  ordered.push(label)
+ }
+
+ const remaining = [...labels.entries()]
+  .filter(([value]) => !pinned.has(value))
+  .map(([, label]) => label)
+  .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+
+ return [...ordered, ...remaining]
 }
 
 export type VaultLibraryGroupOption = {
