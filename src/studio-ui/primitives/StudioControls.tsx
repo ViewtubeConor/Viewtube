@@ -2722,17 +2722,6 @@ export const StudioDoubleSplitTextInput = React.forwardRef<HTMLInputElement, Omi
 StudioDoubleSplitTextInput.displayName = "StudioDoubleSplitTextInput"
 
 
-export const StudioLeftCounter: React.FC<StudioLeftCounterProps> = ({ displayValue, ...props }) => (
-  <StudioCounter
-    {...props}
-    layout="left"
-    displayValue={displayValue}
-    data-vt-studio-control-kind="studio-left-counter"
-    data-vt-library-component="StudioLeftCounter"
-  />
-);
-StudioLeftCounter.displayName = "StudioLeftCounter";
-
 /** Four-state word cycle built on the canonical StudioLeftCounter interaction mechanics. */
 export const StudioLeftWordCounter: React.FC<StudioLeftWordCounterProps> = ({
   value, onValueChange, size = "standard", className, disabled = false, ariaLabel = "Word",
