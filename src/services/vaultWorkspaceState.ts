@@ -1,7 +1,9 @@
 import type { VaultAssetKind } from "@/types"
+import { listVaultCollections } from "./vaultManualCollections"
+import { migrateSelectedTags } from "./vaultLibraryFilters"
 
 export type VaultWorkspaceViewMode = "grid" | "masonry" | "filmstrip" | "lineage" | "list" | "timeline"
-export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc"
+export type VaultWorkspaceSort = "updated-desc" | "updated-asc" | "name-asc" | "name-desc" | "created-desc" | "created-asc" | "kind-asc" | "kind-desc" | "size-desc" | "size-asc" | "tags-asc"
 export type VaultWorkspaceDensity = "comfortable" | "compact"
 export type VaultAssetOperationsMode = "search" | "batch" | "groups" | "tools"
 export type VaultImportTagsMode = "tags" | "import"
@@ -39,6 +41,29 @@ export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
  "inspector",
 ]
 
+// The default workspace exposes only the recurring creator workflow.
+// Advanced editors, history, activity and review tools remain available in
+// Workspace Layout and can be enabled without losing their data or services.
+export const DEFAULT_VAULT_VISIBLE_MODULES: VaultWorkspaceModuleId[] = [
+ "asset-library",
+ "import-tags",
+ "inspector",
+]
+
+const PREVIOUS_DEFAULT_VAULT_VISIBLE_MODULES = [
+ "asset-library",
+ "image-workbench",
+ "video-workbench",
+ "compare-versions",
+ "import-tags",
+ "text-editor",
+ "workspace-notes",
+ "task-center",
+ "health-center",
+ "relationship-review",
+ "inspector",
+].join("|")
+
 // Pre-2026-11-24 default order. Saved workspaces that still carry it were never
 // rearranged by the creator, so they adopt the Library-first default.
 const PREVIOUS_DEFAULT_VAULT_MODULE_ORDER = [
@@ -54,7 +79,11 @@ const LEGACY_FULL_PAGE_MODULES = new Set<VaultWorkspaceModuleId>([
 
 export interface VaultWorkspaceState {
  query: string
+ /** @deprecated Read-only migration field; use selectedTags. */
  selectedTag: string | null
+ selectedTags: string[]
+ selectedGroupIds: string[]
+ tagMatch: "any" | "all"
  filterKind: "all" | VaultAssetKind
  source: "all" | "local" | "drive" | "generated" | "project" | "imported"
  sort: VaultWorkspaceSort
@@ -84,6 +113,9 @@ const STORAGE_KEY = "vt_creator_vault_workspace_v1"
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
  selectedTag: null,
+ selectedTags: [],
+ selectedGroupIds: [],
+ tagMatch: "any",
  filterKind: "all",
  source: "all",
  sort: "updated-desc",
@@ -104,7 +136,7 @@ export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  viewMode: "grid",
  density: "comfortable",
  arrangeMode: false,
- visibleModules: [...DEFAULT_VAULT_MODULE_ORDER],
+ visibleModules: [...DEFAULT_VAULT_VISIBLE_MODULES],
  moduleOrder: [...DEFAULT_VAULT_MODULE_ORDER],
 }
 
@@ -132,7 +164,7 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
    return next
   }
 
-  const rawVisible = Array.isArray(parsed.visibleModules) ? parsed.visibleModules : [...DEFAULT_VAULT_MODULE_ORDER]
+  const rawVisible = Array.isArray(parsed.visibleModules) ? parsed.visibleModules : [...DEFAULT_VAULT_VISIBLE_MODULES]
   const rawOrder = Array.isArray(parsed.moduleOrder) ? parsed.moduleOrder : []
   // A workspace is legacy when it predates the Import & Tags split OR still
   // references a retired full-page module id. Saved states that already carry
@@ -148,7 +180,9 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
   const orderSeed = legacyWorkspace
    ? [...rawOrder, "import-tags", "text-editor"]
    : rawOrder
-  const visibleModules = normalizeModules(visibleSeed)
+  const visibleModules = rawVisible.join("|") === PREVIOUS_DEFAULT_VAULT_VISIBLE_MODULES
+   ? [...DEFAULT_VAULT_VISIBLE_MODULES]
+   : normalizeModules(visibleSeed)
   const storedOrder = normalizeModules(orderSeed)
   const moduleOrder = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
    ? storedOrder
@@ -166,9 +200,21 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
    ? "import"
    : "tags"
 
+  const selectedTags = migrateSelectedTags(parsed.selectedTag, parsed.selectedTags)
+  const availableGroupIds = new Set(listVaultCollections().map((group) => group.id))
+  const selectedGroupIds = Array.from(new Set(
+   (Array.isArray(parsed.selectedGroupIds) ? parsed.selectedGroupIds : [])
+    .map((id) => String(id))
+    .filter((id) => id === "ungrouped" || availableGroupIds.has(id)),
+  ))
+  const tagMatch = parsed.tagMatch === "all" ? "all" : "any"
+
   return {
    ...DEFAULT_VAULT_WORKSPACE_STATE,
    ...parsed,
+   selectedTags,
+   selectedGroupIds,
+   tagMatch,
    assetOperationsMode,
    importTagsMode,
    visibleModules,
@@ -183,3 +229,11 @@ export const writeVaultWorkspaceState = (state: VaultWorkspaceState): void => {
  if (!canUseStorage()) return
  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
 }
+
+/** Add a contextual module to the current visible set without reordering or duplicating existing entries. */
+export const revealVaultWorkspaceModule = (
+ visibleModules: VaultWorkspaceModuleId[],
+ moduleId: VaultWorkspaceModuleId,
+): VaultWorkspaceModuleId[] => (
+ visibleModules.includes(moduleId) ? visibleModules : [...visibleModules, moduleId]
+)

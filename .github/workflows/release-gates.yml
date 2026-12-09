@@ -84,6 +84,9 @@ jobs:
       - run: npm ci
       - run: npm run test:public-page-resolver
       - run: npm run test:vault-operation-store
+      - run: npm run test:vault-workspace
+      - name: Verify Vault Inspector and workspace consolidation
+        run: npx vitest run src/views/CreatorVaultOS.selection-toolbar.test.ts
       - name: Verify Studio counter and dropdown regression contracts
         run: |
           npm run studio:tokens
