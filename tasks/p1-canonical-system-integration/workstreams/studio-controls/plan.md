@@ -1,7 +1,7 @@
 # P1-06 Studio Controls Ownership Convergence
 
 **Production Date:** 2026-10-29  
-**Last Edited:** 2026-10-29  
+**Last Edited:** 2026-12-08  
 **Class:** PROGRAM  
 **Status:** ACTIVE — PLANNED / DISCOVERY REQUIRED  
 **Concern:** studio controls ownership convergence  
