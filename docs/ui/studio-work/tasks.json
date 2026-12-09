@@ -423,6 +423,16 @@
       "commits": [],
       "receipt": "receipts/2026-12-08-STUDIO-37-cpl-missing-primitives.md",
       "notes": "Catalog rows + dropdown row geometry verified in Chrome desktop; Publishing Card clipping open."
+    },
+    {
+      "id": "STUDIO-38",
+      "title": "Toggles in focus mode: drop light 85%-white fill, import counter-identical shared focus",
+      "status": "needs-verification",
+      "lane": "code",
+      "source": "user 2026-12-08 toggle focus too light",
+      "commits": [],
+      "receipt": "receipts/2026-12-09-toggle-focus-no-light-fill.md",
+      "notes": "Removed toggle-only interaction-focus fill; rest-colour override excludes interaction focus."
     }
   ]
 }

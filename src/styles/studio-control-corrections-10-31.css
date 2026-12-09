@@ -44,8 +44,8 @@ html body textarea[data-vt-studio-control="true"]:is(:focus, :focus-visible) {
 }
 
 /* ── 2. Side / double-side toggles ─────────────────────────────────────────── */
-.vt-studio-value-toggle:not(:focus-within) .vt-studio-value-toggle__face,
-.vt-studio-value-toggle:not(:focus-within) .vt-studio-word-counter__value {
+.vt-studio-value-toggle:not(:focus-within):not([data-vt-interaction-focus="true"]) .vt-studio-value-toggle__face,
+.vt-studio-value-toggle:not(:focus-within):not([data-vt-interaction-focus="true"]) .vt-studio-word-counter__value {
   color: var(--vt-studio-number-rest-color, color-mix(in srgb, #fff 50%, var(--vt-toggle-fill, var(--pair-a)))) !important;
   -webkit-text-fill-color: currentColor !important;
   -webkit-text-stroke-color: currentColor !important;
@@ -53,6 +53,8 @@ html body textarea[data-vt-studio-control="true"]:is(:focus, :focus-visible) {
 
 .vt-studio-value-toggle:focus-within .vt-studio-value-toggle__face,
 .vt-studio-value-toggle:focus-within .vt-studio-word-counter__value,
+.vt-studio-value-toggle[data-vt-interaction-focus="true"] .vt-studio-value-toggle__face,
+.vt-studio-value-toggle[data-vt-interaction-focus="true"] .vt-studio-word-counter__value,
 .vt-studio-value-toggle--double .vt-studio-value-toggle__double-side:focus-within .vt-studio-value-toggle__face {
   color: #000 !important;
   -webkit-text-fill-color: #000 !important;

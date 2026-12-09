@@ -547,10 +547,7 @@
   -webkit-text-fill-color: var(--vt-studio-number-active-color, #000);
   -webkit-text-stroke-color: var(--vt-studio-number-active-stroke, #000);
 }
-.vt-studio-split-shell.vt-studio-value-toggle[data-vt-interaction-focus="true"] > [data-vt-studio-split-label],
-.vt-studio-value-toggle--double[data-vt-interaction-focus="true"] .vt-studio-value-toggle__face {
-  background: color-mix(in srgb, white 85%, var(--vt-studio-control-accent, var(--pair-a)) 15%);
-}
+/* Focus fill: none. Toggles keep their resting fill in focus, exactly like counters. */
 .vt-studio-value-toggle--double > .vt-studio-value-toggle__double-side .vt-studio-value-toggle--nested[data-vt-interaction-focus="true"] {
   outline: none;
 }
