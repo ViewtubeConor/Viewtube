@@ -687,6 +687,8 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
   const [miniPrimary, setMiniPrimary] = React.useState(3)
   const [compactPrimary, setCompactPrimary] = React.useState(3)
   const [microPrimary, setMicroPrimary] = React.useState(7)
+  const [leftValues, setLeftValues] = React.useState([22, 22, 3, 3, 7])
+  const [rightValues, setRightValues] = React.useState([22, 22, 3, 3, 7])
   return (
     <Family
       title="Studio Counters · Split Left / Split Right / Double Split · Five Sizes"
@@ -705,6 +707,18 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
           <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-counter-pair"><StudioCounter value={compactPrimary} onValueChange={setCompactPrimary} size="compact" min={0} max={100} ariaLabel="Compact counter" /></div></div>
           <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-counter-pair"><StudioCounter value={miniPrimary} onValueChange={setMiniPrimary} size="mini" min={0} max={100} ariaLabel="Mini counter" /></div></div>
           <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-counter-pair"><StudioCounter value={microPrimary} onValueChange={setMicroPrimary} size="micro" min={0} max={100} ariaLabel="Micro counter" /></div></div>
+        </div>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left">
+        <strong>STUDIO COUNTERS · SPLIT LEFT</strong>
+        <div className="vt-confirmed-counter-size-rows">
+          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioLeftCounter value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-left counter"} /></div>)}
+        </div>
+      </div>
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right">
+        <strong>STUDIO COUNTERS · SPLIT RIGHT</strong>
+        <div className="vt-confirmed-counter-size-rows">
+          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioSideCounter value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-right counter"} /></div>)}
         </div>
       </div>
     </Family>
