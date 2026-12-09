@@ -14,14 +14,14 @@ const tokenEmitter = readFileSync("scripts/emit-studio-control-vars.mjs", "utf8"
 const catalog = readFileSync("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx", "utf8")
 const catalogStyles = readFileSync("src/components/studio-hub/studio-hub-primitive-catalogs.css", "utf8")
 
-test("StudioCounter is a new button-only double-split primitive across all three sizes", () => {
+test("StudioCounter is the shared button-only primitive for all three split layouts and five sizes", () => {
   const start = component.indexOf("export const StudioCounter:")
   const end = component.indexOf("StudioCounter.displayName", start)
   const source = component.slice(start, end)
   assert.ok(start >= 0 && end > start)
   assert.match(source, /layout\s*=\s*"double"/)
   assert.match(source, /data-vt-library-component": props\["data-vt-library-component"\] \?\? "StudioCounter"/);
-  assert.match(source, /<span className="vt-studio-counter__value"/)
+  assert.match(source, /layout === "double" \? "vt-studio-counter__value" : "vt-studio-side-counter__value"/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
@@ -38,15 +38,15 @@ test("StudioSideCounter is a new button-only split-right primitive with a divide
   assert.match(source, /layout="right"/)
   assert.match(source, /data-vt-library-component="StudioCounter"/);
   assert.match(source, /<StudioCounter/);
-  assert.match(source, /<ChevronUp/)
-  assert.match(source, /<ChevronDown/)
+  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronUp/)
+  assert.match(component.slice(component.indexOf("export const StudioCounter:"), component.indexOf("StudioCounter.displayName")), /<ChevronDown/)
   assert.doesNotMatch(source, /<input|StudioInlineStepper|StudioSplitStepper|normalizeStudioInlineStepperValue/)
   assert.match(styles, /\.vt-studio-side-counter,[\s\S]*?width:\s*100%/)
   assert.doesNotMatch(styles, /vt-studio-counter-width/)
   assert.match(styles, /\.vt-studio-side-counter__actions button svg\s*\{[^}]*width:\s*14px;[^}]*height:\s*14px;/s)
   assert.doesNotMatch(styles, /\.vt-studio-side-counter\[data-vt-studio-split="right"\][^}]*2fr/)
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
-  for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioSideCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
+  for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioCounter layout="right" value={[^}]+} onValueChange={[^}]+} size={size}'))
 })
 
 test("counter affordances have hold-repeat, enlarged icons, activation motion, and aligned right divider", () => {
@@ -250,11 +250,11 @@ test("dropdown menus share separated primary-filled menu defaults across standar
 
 test("counter families are independent modules and solid-fill word counter faces stay solid", () => {
   const counterFamilyStart = catalog.indexOf("const ConfirmedStudioCounterFamily");
-  const counterFamilyEnd = catalog.indexOf("const ConfirmedStudioDoubleSplitSliderFamily", counterFamilyStart);
+  const counterFamilyEnd = catalog.indexOf("const ConfirmedStudioSliderFamily", counterFamilyStart);
   const counterFamily = catalog.slice(counterFamilyStart, counterFamilyEnd);
   assert.ok(counterFamilyStart >= 0 && counterFamilyEnd > counterFamilyStart);
-  assert.doesNotMatch(counterFamily, /<ConfirmedStudioSideCounterFamily\s*\/>/);
-  assert.match(catalog, /<ConfirmedStudioSideCounterFamily\s*\/>/);
+  assert.match(counterFamily, /data-vt-counter-layout="split-left"/);\n  assert.match(counterFamily, /data-vt-counter-layout="split-right"/);
+  assert.doesNotMatch(catalog, /<ConfirmedStudioSideCounterFamily\s*\/>/);
   assert.match(catalog, /title="StudioDoubleSplitWordCounter[\s\S]*?defaultOpen/);
   assert.match(valueToggleStyles, /\.vt-studio-word-counter\s*>\s*\[data-vt-studio-split-label\]\s*\{[^}]*background:\s*var\(--vt-studio-control-accent/s);
   assert.doesNotMatch(valueToggleStyles, /\.vt-studio-word-counter\s*>\s*\[data-vt-studio-split-label\][^{]*\{[^}]*50%/s);
