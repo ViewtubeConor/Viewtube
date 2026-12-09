@@ -83,10 +83,11 @@ jobs:
           run_check prompt-registry-test node --test scripts/audit/prompt-registry-governance.test.mjs
           run_check crown-exchange-report node scripts/report-crown-links.mjs
 
-          if [ -f artifacts/task-index/ViewTube-Task-Index.html ]; then
-            run_check crown-task-index-links node scripts/report-crown-links.mjs --task-index=artifacts/task-index/ViewTube-Task-Index.html
+          if [ -f docs/recovery/task-index/ViewTube-Task-Index.html ]; then
+            run_check crown-task-index-links node scripts/report-crown-links.mjs --task-index=docs/recovery/task-index/ViewTube-Task-Index.html
           else
-            printf '### Task Index cross-link coverage\nSKIPPED: canonical HTML artifact is not tracked in this repository.\n\n' >> "$GITHUB_STEP_SUMMARY"
+            printf '### Task Index cross-link coverage\nFAIL: canonical Task Index HTML is missing from docs/recovery/task-index/.\n\n' >> "$GITHUB_STEP_SUMMARY"
+            failures=1
           fi
 
           exit "$failures"
