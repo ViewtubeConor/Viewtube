@@ -1,5 +1,5 @@
 
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { login, unifiedAuth } from './authSession';
 
 describe('authSession', () => {
@@ -37,15 +37,21 @@ describe('authSession', () => {
     expect(unifiedAuth.login).toBeDefined();
   });
 
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('login accepts mode parameter', async () => {
-    // We cannot easily test redirect here because it changes window.location,
-    // but we can check if it calls the popup flow as default.
-    // The previous test was 'login is not a function', now 'login' exists.
+    // Task 7: the implicit grant is opt-in. This test exercises the popup flow,
+    // so it must first opt in; without the flag `login` refuses to start a
+    // second auth transport at all (covered in authPolicy.test.ts).
+    vi.stubEnv('VITE_ALLOW_LEGACY_IMPLICIT_AUTH', 'true');
     await expect(login('popup')).rejects.toThrow('Popup was blocked');
   });
 
   it('caches auth storage reads across repeated token lookups', async () => {
     vi.resetModules();
+    vi.stubEnv('VITE_ALLOW_LEGACY_IMPLICIT_AUTH', 'true');
 
     const getItem = vi.fn().mockReturnValue(
       JSON.stringify({
