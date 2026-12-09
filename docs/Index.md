@@ -91,8 +91,9 @@ Domains are independent siblings under shared governance. No pairwise cross-doma
 
 ## UI implementation guide
 
-- [Studio Controls Authoring Guide](Studio-Controls-Authoring-Guide.md)
+- [Studio Controls Authoring Guide](ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md)
 - [Studio Controls Global Defaults & Exception Index](ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md)
+- [Legacy Studio Controls Authoring Guide donor](Studio-Controls-Authoring-Guide.md) — preserved prior art; not the active authoring guide.
 
 ## Current implementation / conversation records
 
