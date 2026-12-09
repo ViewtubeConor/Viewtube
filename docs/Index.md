@@ -77,6 +77,7 @@ The canonical domain directory is `registry.json` (entries with class `DOMAIN_AU
 
 - [Studio Controls](domains/STUDIO_CONTROLS.md) — primitives, tokens, control CSS, catalog, and visual certification.
 - [Beta Branch Collection](domains/BETA_BRANCH_COLLECTION.md) — beta branch provenance, feature preservation, and selective integration.
+- [Beta Launch Readiness 40-Initiative Reference](references/VIEWTUBE_BETA_LAUNCH_READINESS_MASTER_RESOURCE.md) — preserved branch reference; initial baseline only, not a release authority.
 
 Domains are independent siblings under shared governance. No pairwise cross-domain system is created by default.
 
