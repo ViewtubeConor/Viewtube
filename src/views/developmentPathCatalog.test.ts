@@ -6,6 +6,7 @@ describe("development path directory", () => {
     const entries = getDevelopmentPathEntries()
     const paths = new Set(entries.filter((entry) => entry.kind === "page").map((entry) => entry.path))
     expect(paths.has("/studio")).toBe(true)
+    expect(paths.has("/capabilities")).toBe(true)
     expect(paths.has("/simple-analytics")).toBe(true)
     expect(paths.has("/capabilities/feature-discovery-registry")).toBe(true)
     expect(paths.has("/tools/:toolId")).toBe(true)
