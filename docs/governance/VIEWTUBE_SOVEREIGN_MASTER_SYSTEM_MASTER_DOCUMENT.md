@@ -87,7 +87,7 @@ They are sibling domains. Their specific shared-file overlaps are handled throug
 
 **Major:** Phase A done · B/C active · steward runbook ready.  
 **Micro:** `vt-2940`–`vt-2974` in module `sovereign-master-system`.  
-**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577** tasks in merged HTML working copy.
+**Modules:** product roadmap modules + **`sovereign-master-system`**. Corpus **1,577 unique task IDs across 36 modules** in the reconstructed recovery workspace at `docs/recovery/task-index/ViewTube-Task-Index.html` (baseline only; not live status).
 
 ---
 
@@ -97,7 +97,7 @@ They are sibling domains. Their specific shared-file overlaps are handled throug
 |---|---|
 | Sovereign tasks JSON (on branch) | `docs/recovery/task-index/sovereign-module-tasks.json` |
 | Provenance | `docs/recovery/task-index/PROVENANCE.md` |
-| Full merged HTML (workspace; `docs/*` gitignored) | `artifacts/task-index/ViewTube-Task-Index.html` — land with `git add -f docs/recovery/task-index/ViewTube-Task-Index.html` in Codespaces |
+| Reconstructed HTML workspace (read-only baseline) | `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 unique IDs; 36 modules; see provenance) |
 
 **Integration:** UI status in Index · DONE policy via Task Authority · bind map for 8-status ↔ lifecycle.
 
@@ -184,7 +184,7 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 - **edited_files:**  
   - `docs/recovery/task-index/sovereign-module-tasks.json`  
   - `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md`  
-  - workspace `artifacts/task-index/ViewTube-Task-Index.html` (1,577 tasks; `docs/*` gitignore blocks normal add)  
+  - workspace `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 unique IDs; 36 modules; reconstructed baseline, not live status)  
 - **tasks_completed:** vt-2965–2967 skills text on Master; vt-2965–2974 added to Index working copy; JSON landed on branch  
 - **tasks_in_progress:** vt-2968 full HTML force-add; vt-2974 verify after land  
 - **outcome:** success for skills + JSON; HTML requires `git add -f`  
@@ -235,8 +235,8 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 1. Confirmed the authorized working branch is `fix/studio-controls-regression-recovery-2026-10-31`, with `main` remaining the production branch and untouched.
 2. Created and indexed the Sovereign Finalization intake package in commit `81b768de0b30efb1385f8b6d483ca743af4b56cb`.
 3. Inspected the master document, update plan, initial implementation plan, Task Authority, Task Index guide/bind, provenance, sovereign module JSON, Conversation OS/Handoffs, Crown, Verification and documentation registry.
-4. Confirmed a documented conflict between the 1,567-task figure in the operating guide and the 1,577-task figure in the master/provenance; the sovereign JSON has 35 records, `vt-2940`–`vt-2974`. These figures remain unreconciled at row level.
-5. The current branch tree does not contain the referenced merged Task Index HTML at the expected paths. A VT15 donor HTML was located in the user's Library and materialized for inspection, but the VT14 donor and merged workspace artifact have not yet been fully recovered or compared.
+4. Reconciled the current donor rows: VT14 has 1,297 unique IDs; VT15 has 1,542 unique IDs; all VT14 IDs are in VT15 and VT15 adds 245 unique IDs. The sovereign JSON adds 35 non-overlapping IDs (`vt-2940`–`vt-2974`), yielding 1,577 unique IDs across 36 modules. The earlier 1,567 figure is superseded; the separate 1,598 source claim remains unverified.
+5. Recovered the correct VT14 and VT15 Library donors, verified their SHA-256 hashes and row-level ID sets, and created `docs/recovery/task-index/ViewTube-Task-Index.html` from VT15 plus the 35-task sovereign JSON. The reconstructed workspace validates at 36 modules / 1,577 unique IDs. The exact 1,598 source file and latest live browser save remain unrecovered.
 6. Searched two other ViewTube repositories to locate the missing artifact; neither current default-branch tree exposed the expected Task Index HTML. Those repositories were inspected only and were not modified.
 7. Repository writes are now succeeding through the connected GitHub integration. The branch's current master document is being updated through this journal entry; commit identity is controlled by the connected GitHub integration, while the account email recorded above is the user-supplied ChatGPT account email.
 
@@ -262,14 +262,14 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 - `docs/recovery/task-index/PROVENANCE.md`
 - `docs/recovery/task-index/sovereign-module-tasks.json`
 - `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/`
-- Library donor: `ViewTube-Task-Index-Canonical-VT15-Recovery-UI-Tasks-Added.html`
+- Library donor: `ViewTube-Task-Index(5).html` (VT15, 1,542 tasks); VT14: `ViewTube-Task-Index-Canonical-AI-Efficient-Debug-VT14-2026-08-28(1)(1).html` (1,297 tasks)
 
 **Suggested next tasks:**
-1. Inspect the recovered VT15 donor HTML structure and calculate exact task IDs, duplicates, status values and hash.
-2. Recover VT14 donor bytes and compare its ID set against VT15.
-3. Locate the merged 1,577-task working copy or prove it is unavailable; reconcile the 25-vs-35 module difference.
-4. Resolve and document the canonical Task Index artifact path and writer before any task mutation.
-5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B evidence is stable.
+1. Recover and compare the exact `ViewTube-Task-Index5.html` source claimed at 1,598 tasks; it remains missing.
+2. Recover the latest saved HTML export or current browser state; the VT15 Library donor has `savedAt:null`.
+3. Resolve and document the canonical Task Index repository, artifact path, and Task Authority-backed writer before any task mutation.
+4. Certify the reconstructed 1,577-row HTML projection against the current UI and preserve its read-only baseline role.
+5. Continue Phase C agent identity, session logging, Conversation OS/Handoffs and Crown reconciliation after Phase B source-of-truth gates are stable.
 
 ### LOG-PROGRAM-0010 — Register independent Studio Controls and Beta Branch domains
 
@@ -343,6 +343,46 @@ Full agent paste prompt: `SOVEREIGN_AI_AGENT_PROMPT.md`.
 3. Complete the Studio Controls branch/PR inventory and resolve the five reported focus-audit failures.
 4. Reconcile Task Index donors and canonical writer under Phase B before mutating task state.
 5. Continue Phase C–F and final Sovereign certification with explicit evidence.
+
+---
+
+### LOG-PROGRAM-0011 — Recover and reconcile the 1,577-task Task Index baseline
+
+- **occurred_at:** `2026-12-09T03:29:37.003Z` · **date/time:** Dec 8, 2026, 10:29 PM (America/New_York)
+- **ai_application:** ChatGPT
+- **ai_account_email:** UNKNOWN — not re-supplied in this session; this entry is incomplete pending user confirmation
+- **ai_conversation_title:** Repo access confirmed
+- **repository / branch:** `ViewtubeConor/Viewtube` · `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`
+- **pull_requests:** [PR #4](https://github.com/ViewtubeConor/viewtube/pull/4) open and unmerged; PR #3 closed as superseded
+- **artifacts created/updated:**
+  - `docs/recovery/task-index/ViewTube-Task-Index.html` — reconstructed 36-module / 1,577-ID baseline
+  - `docs/recovery/task-index/PROVENANCE.md` — exact donor hashes, row counts, ID reconciliation, and caveats
+  - `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` — recovery path and baseline boundary
+  - `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` — read-only boundary and unresolved writer gates
+- **tasks_completed:** correct VT14/VT15 donors recovered and compared; 1,577-ID union verified; merged HTML recovery baseline reconstructed and parsed; provenance and Task Authority boundaries updated
+- **tasks_in_progress:** exact 1,598 source recovery; latest browser-save recovery; canonical repository and writer resolution; Phase C–F and final Master certification
+- **tasks_not_changed:** no canonical task lifecycle state or ID allocation changed; no production branch changes; no runtime code changed
+
+**Evidence / reconciliation:**
+1. Correct VT14 donor: 1,297 tasks / 35 modules; three copies are byte-identical; SHA-256 `4424a52137edb2284a6f2d5965c576a61c62e0a08edd211b9235c8fb5cc58f33`.
+2. Correct VT15 donor: 1,542 tasks / 35 modules; SHA-256 `8f40d451973bea5679b68b314b6a4d4f9c69fa2bb960a5ea4d397b54c080c47b`.
+3. VT14 is a strict subset of VT15: 1,297 shared IDs, 245 VT15-only IDs, zero VT14-only IDs, and no duplicates in either donor.
+4. Sovereign module JSON adds 35 non-overlapping task IDs, `vt-2940`–`vt-2974`; the verified union is 1,577 unique IDs across 36 modules.
+5. The reconstructed HTML is 568,220 bytes, Git blob `be3fb5ab7ac1697d5a516e618d832c1fce65653f`, creation commit `53c4034d87c63b93d1fed682b7868d27415d0935`. Validation passed: 36 modules, 1,577 rows, 1,577 unique IDs, max `vt-2974`.
+6. The historical `ViewTube-Task-Index5.html` (without parentheses) claimed at 1,598 tasks was not found. The VT15 donor has `savedAt:null`; no live browser state was recovered.
+7. The donor embeds a legacy reference to `themotionvisual/ViewTubeBUILD/main`; this does not prove the current canonical repository or writer.
+
+**Notes:**
+1. The earlier 1,567 figure is superseded by the row-level 1,577 union; the 1,598 claim remains unresolved.
+2. The new HTML is a reconstructed read-only baseline/projection; donor `initialStatus` values are defaults, not current verified status.
+3. Task Authority remains the only canonical task identity/lifecycle mutation authority.
+4. No task status was changed during this recovery.
+
+**Suggested next tasks:**
+1. Recover the exact 1,598 source and compare its IDs against VT15 + sovereign module.
+2. Recover the latest saved browser export and resolve the current canonical repo/writer.
+3. Verify the reconstructed HTML in a browser and record screenshot/interaction evidence.
+4. Complete Phase C agent identity/continuity, then Phase D–F and final certification.
 
 ---
 
