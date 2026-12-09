@@ -36,7 +36,7 @@ test("slider styling keeps the L1 track and rectangular v2 handle at all Studio 
 
 test("confirmed primitive catalog includes standard, compact, and micro slider specimens", () => {
   assert.match(catalog, /StudioDoubleSplitSlider/);
-  assert.match(catalog, /Studio Slider · Split Left \/ Split Right \/ Double Split · Five Sizes/);
+  assert.match(catalog, /StudioSlider · Split Left \/ Split Right \/ Double Split · Five Sizes/);
 });
 
 
