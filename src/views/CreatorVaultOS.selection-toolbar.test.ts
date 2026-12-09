@@ -32,9 +32,10 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
  })
 
  it("provides duplicate, similarity, and unreferenced-asset review tools", () => {
-  expect(source).toContain('title="Relationships & Duplicates"')
+  expect(source).toContain('title="Similarity & Usage Review"')
   expect(source).toContain('data-vault-relationship-review')
-  expect(source).toContain('data-vault-exact-duplicates')
+  expect(source).toContain('data-vault-inspector-duplicates')
+  expect(source).not.toContain('data-vault-exact-duplicates')
   expect(source).toContain('data-vault-similar-pairs')
   expect(source).toContain('data-vault-unreferenced-assets')
   expect(source).toContain('hammingDistanceHex(')
@@ -58,7 +59,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('label="Set Active"')
  })
 
- it("keeps recent completed jobs visible in Task Center history", () => {
+ it("keeps completed jobs collapsed behind Activity history", () => {
   expect(source).toContain('const completedVaultTasks = tasks.filter((task) => task.status === "completed")')
   /* Completed history is collapsed behind an explicit toggle instead of a hard slice. */
   expect(source).toContain('...(showVaultTaskHistory ? completedVaultTasks : [])')
@@ -75,7 +76,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('data-vault-compare-versions')
   expect(source).toContain('data-vault-inspector-version-history')
   expect(source).toContain('aria-label="Version history"')
-  expect(source).not.toMatch(/title="Compare Assets"[\\s\\S]{0,900}Version History/)
+  expect(source).not.toMatch(/title="Compare Assets"[\s\S]{0,900}Version History/)
  })
 
  it("preserves the contextual action set and keeps Compare gated to exactly two assets", () => {
@@ -102,7 +103,7 @@ describe("CreatorVaultOS selection toolbar and Inspector layout", () => {
   expect(source).toContain('Retry attempts:')
  })
 
- it("exposes task progress as an accessible progress bar in Task Center", () => {
+ it("exposes task progress as an accessible progress bar in Activity", () => {
   expect(source).toContain('role="progressbar"')
   expect(source).toContain('aria-valuemin={0}')
   expect(source).toContain('aria-valuemax={100}')
