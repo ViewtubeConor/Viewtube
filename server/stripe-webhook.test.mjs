@@ -1,0 +1,112 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  DEFAULT_TOLERANCE_SECONDS,
+  StripeConfigurationError,
+  TOPUP_GRANTS,
+  compareEventRecency,
+  computeStripeSignature,
+  isGrantingEvent,
+  parseStripeSignature,
+  resolveTopupGrant,
+  verifyStripeSignature,
+} from "./stripe-webhook.mjs";
+
+const SECRET = "whsec_test_secret";
+const BODY = JSON.stringify({ id: "evt_1", type: "invoice.paid", created: 1_700_000_000 });
+const NOW = 1_700_000_000_000;
+
+const sign = (body, timestamp, secret = SECRET) => computeStripeSignature({ rawBody: body, timestamp, secret });
+const header = (timestamp, ...signatures) => [`t=${timestamp}`, ...signatures.map((s) => `v1=${s}`)].join(",");
+
+test("accepts a fresh correctly signed payload", () => {
+  const t = Math.floor(NOW / 1000);
+  assert.deepEqual(
+    verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, sign(BODY, t)), secret: SECRET, now: NOW }),
+    { ok: true },
+  );
+});
+
+test("rejects a replay outside the tolerance window", () => {
+  const t = Math.floor(NOW / 1000) - DEFAULT_TOLERANCE_SECONDS - 1;
+  assert.equal(
+    verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, sign(BODY, t)), secret: SECRET, now: NOW }).reason,
+    "timestamp_out_of_tolerance",
+  );
+});
+
+test("rejects a timestamp far in the future", () => {
+  const t = Math.floor(NOW / 1000) + DEFAULT_TOLERANCE_SECONDS + 60;
+  assert.equal(
+    verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, sign(BODY, t)), secret: SECRET, now: NOW }).reason,
+    "timestamp_out_of_tolerance",
+  );
+});
+
+test("honours any valid signature during secret rotation", () => {
+  const t = Math.floor(NOW / 1000);
+  const oldSecret = sign(BODY, t, "whsec_previous");
+  const newSecret = sign(BODY, t);
+  assert.equal(
+    verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, oldSecret, newSecret), secret: SECRET, now: NOW }).ok,
+    true,
+  );
+  assert.equal(
+    verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, oldSecret), secret: SECRET, now: NOW }).reason,
+    "bad_signature",
+  );
+});
+
+test("rejects a body that was changed after signing", () => {
+  const t = Math.floor(NOW / 1000);
+  const tampered = BODY.replace("evt_1", "evt_2");
+  assert.equal(
+    verifyStripeSignature({ rawBody: tampered, signatureHeader: header(t, sign(BODY, t)), secret: SECRET, now: NOW }).reason,
+    "bad_signature",
+  );
+});
+
+test("rejects malformed headers by reason instead of throwing", () => {
+  const base = { rawBody: BODY, secret: SECRET, now: NOW };
+  assert.equal(verifyStripeSignature({ ...base, signatureHeader: "garbage" }).reason, "missing_timestamp");
+  assert.equal(verifyStripeSignature({ ...base, signatureHeader: "t=1700000000" }).reason, "missing_signature");
+  assert.equal(verifyStripeSignature({ ...base, signatureHeader: "t=abc,v1=deadbeef" }).reason, "invalid_timestamp");
+  assert.equal(verifyStripeSignature({ ...base, signatureHeader: undefined }).reason, "missing_timestamp");
+});
+
+test("a missing secret is a configuration error, never a pass", () => {
+  const t = Math.floor(NOW / 1000);
+  assert.throws(
+    () => verifyStripeSignature({ rawBody: BODY, signatureHeader: header(t, sign(BODY, t)), secret: "", now: NOW }),
+    StripeConfigurationError,
+  );
+});
+
+test("parses every signature scheme present", () => {
+  const parsed = parseStripeSignature("t=123,v1=aa,v1=bb,v0=cc");
+  assert.deepEqual(parsed, { timestamp: "123", signatures: ["aa", "bb"], schemes: ["v1", "v1", "v0"] });
+});
+
+test("an unknown top-up SKU is refused rather than granted the largest bundle", () => {
+  assert.deepEqual(resolveTopupGrant("topup_10"), { ok: true, sku: "topup_10", credits: 18000 });
+  assert.equal(resolveTopupGrant("topup_25").credits, TOPUP_GRANTS.topup_25);
+  for (const sku of ["topup_50", "topup_", "", null, undefined, 5, "TOPUP_5"]) {
+    assert.equal(resolveTopupGrant(sku).ok, false, `expected ${String(sku)} to be refused`);
+    assert.equal(resolveTopupGrant(sku).credits, undefined);
+  }
+});
+
+test("older events are recognised as stale, newer ones as current", () => {
+  assert.equal(compareEventRecency({ eventCreated: 100, lastAppliedCreated: 200 }), "stale");
+  assert.equal(compareEventRecency({ eventCreated: 300, lastAppliedCreated: 200 }), "current");
+  assert.equal(compareEventRecency({ eventCreated: 200, lastAppliedCreated: 200 }), "equal");
+  assert.equal(compareEventRecency({ eventCreated: 200, lastAppliedCreated: null }), "current");
+  assert.equal(compareEventRecency({ eventCreated: "nope", lastAppliedCreated: 200 }), "unknown");
+});
+
+test("granting event types are named, not pattern-matched", () => {
+  assert.equal(isGrantingEvent("invoice.paid"), true);
+  assert.equal(isGrantingEvent("checkout.session.completed"), true);
+  assert.equal(isGrantingEvent("customer.subscription.deleted"), false);
+  assert.equal(isGrantingEvent("invoice.paid.extra"), false);
+});
