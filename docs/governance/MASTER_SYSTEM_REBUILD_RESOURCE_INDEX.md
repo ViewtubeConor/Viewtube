@@ -2,6 +2,8 @@
 
 **Purpose:** Single navigation index for the master resources used to reconstruct and continue ViewTube.
 
+**Current execution plan:** [ViewTube Sovereign System — Initial Implementation Plan](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)
+
 ## Master systems
 
 | System | Canonical resource | Status | Notes |
@@ -14,7 +16,8 @@
 
 ## Shared resources
 
-- `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md`
+- `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` (current survivor)
+- `docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_PLAN.md` (historical donor)
 - `docs/governance/MASTER_SYSTEM_REBUILD_DEPENDENCY_MAP.md`
 
 ## Required supporting artifacts
