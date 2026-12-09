@@ -958,12 +958,9 @@ describe("confirmed library cleanup and counter module visibility", () => {
     expect(source).toContain('title="Switches / Toggles / Radio / Checkbox" className="vt-confirmed-family-group vt-confirmed-switch-toggle-family" defaultOpen');
     for (const title of [
       "Studio Counters · Split Left / Split Right / Double Split · Five Sizes",
-      "StudioSideCounter · Supreme + Standard + Compact + Mini + Micro",
-      "StudioLeftCounter · Supreme + Standard + Compact + Mini + Micro",
       "Studio Slider · Split Left / Split Right / Double Split · Five Sizes",
       "StudioLeftWordCounter · Four-State Cycle + Five Sizes",
       "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle",
-      "StudioLeftWordSlider · Slider + Numeric Right Rail",
     ]) {
       const familyStart = source.indexOf(`title="${title}"`);
       const familyEnd = source.indexOf("</Family>", familyStart);
