@@ -131,13 +131,45 @@ A partner lead, application, accepted program, award, pilot, signed agreement an
 
 ## 12. Ninety-day execution plan
 
-The sequence should be gated by evidence, not calendar alone:
-1. Readiness and claim audit.
-2. Founder/company evidence packet and focused product demo.
-3. Customer discovery and partner eligibility checks.
-4. A small number of high-fit applications/outreach attempts.
-5. One measurable technical or customer pilot.
-6. Written terms and operational ownership before any ongoing commitment.
+### Days 1–15 — establish pitch readiness
+- Confirm founder-approved company/product description.
+- Select one initial buyer segment and one narrow workflow to demonstrate.
+- Conduct creator/agency discovery interviews; preserve interview notes and consent.
+- Build a dated working demo and capability evidence matrix.
+- Prepare the 12-slide master deck, one-pager and partner-specific templates.
+- Assemble the secure data-room skeleton.
+- Verify the official application route and eligibility for the first three targets.
+- Build a measured workload/cost profile before approaching cloud programs.
+
+**Exit criteria:** focused wedge; truthful demo; evidence-labeled deck; three qualified targets; no unverified numerical claims.
+
+### Days 16–30 — first applications and discovery outreach
+- Prioritize ERA, Forum and Google Cloud only after confirming fit and current routes.
+- Approach Betaworks with a media-specific brief if a legitimate contact route is available.
+- Contact five potential design partners (agency, production team or publisher profiles).
+- Request one cloud architecture/eligibility review.
+- Record every response, objection and next action.
+
+**Exit criteria:** applications submitted only where eligible; at least five qualified discovery conversations attempted; one concrete pilot candidate or a documented reason none emerged.
+
+### Days 31–60 — validate workflow and partner value
+- Run a bounded design-partner pilot if a suitable partner agrees.
+- Define baseline and outcome measures before the pilot.
+- Measure task completion, time, retrieval success, error rate, cost and user feedback as relevant.
+- Conduct a technical review with one infrastructure/model partner.
+- Update the pitch with measured evidence and explicit limitations.
+- Reassess partner priorities using actual response/access data.
+
+**Exit criteria:** one completed or active pilot with documented scope, consent, baseline and results; or a clear no-go finding and revised segment hypothesis.
+
+### Days 61–90 — convert interest into durable relationships
+- Convert successful pilots into written case studies only with approval and supportable results.
+- Negotiate a narrowly scoped integration, research, referral or commercial agreement where justified.
+- Review program benefits in writing before accepting or forecasting them.
+- Prepare a partner-specific roadmap and next-quarter pipeline.
+- Archive rejected/expired opportunities with reasons and dates.
+
+**Exit criteria:** at least one evidence-backed partner outcome (pilot, technical validation, application progression, qualified investor follow-up or signed agreement), or a documented decision to change target segment/strategy.
 
 ## 8. Commercial, legal and data safeguards
 
