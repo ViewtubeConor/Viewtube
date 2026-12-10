@@ -85,6 +85,7 @@ import { StudioVideoCatalogDropdown } from "/home/claude/viewtube-dev/viewtube/s
 import { StudioSplitAccordion } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioCalendarPrimitives"
 import { StudioDropdown } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioDropdown"
+import { StudioGridCage, StudioGridCageCell } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioGridCage"
 import { StudioInterModule, StudioTwoLineInterModule } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioInterModule"
 import { StudioLedBadgeTab } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioLedBadgeTab"
 import { StudioChatComposerDock } from "/home/claude/viewtube-dev/viewtube/src/studio-ui/primitives/StudioChatComposerDock"
@@ -92,6 +93,7 @@ import "/home/claude/viewtube-dev/viewtube/src/components/studio-hub/studio-hub-
 import "/home/claude/viewtube-dev/viewtube/src/styles/studio-confirmed-catalog-modules.css"
 import "/home/claude/viewtube-dev/viewtube/src/styles/studio-video-catalog-dropdown.css"
 import "/home/claude/viewtube-dev/viewtube/src/styles/studio-control-requested-refinements-2026-12-09.css"
+import "/home/claude/viewtube-dev/viewtube/src/styles/studio-control-grid-cage.css"
 
 const conciseFamilyHeaders: Record<string,string> = {"Direct Imported Primitive Representatives · Standard":"Direct Primitives"}
 const Provenance: React.FC<{ primitive: string; tsx: string; css: string; tokens: string; imports: string[] }> = ({ primitive, tsx, css, tokens, imports }) => (
@@ -154,6 +156,11 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [leftWordValue, setLeftWordValue] = React.useState(1)
   const [leftWordSliderValue, setLeftWordSliderValue] = React.useState(3)
   const [sliderValue, setSliderValue] = React.useState(58)
+  const [cageSide, setCageSide] = React.useState("MID")
+  const [cageMixBarA, setCageMixBarA] = React.useState(35)
+  const [cageMixBarB, setCageMixBarB] = React.useState(70)
+  const [cageMixSlider, setCageMixSlider] = React.useState(45)
+  const [cageMixSort, setCageMixSort] = React.useState("VIEWS")
   const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(12)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
   const [sideTextCounterIconValue, setSideTextCounterIconValue] = React.useState("36")
@@ -222,6 +229,27 @@ const catalogVideos = [
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioFloatingTextInputCompact"><span>Floating Text Input · COMPACT · B · REVERSE</span><StudioTextInput className="is-reverse-colors" variant="floating-label" floatingLabelVariant="b" label="TITLE" sizeVariant="compact" aria-label="Floating-label input compact B reverse colors" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioFloatingTextArea"><span>Floating Text Area · STANDARD · A</span><StudioTextArea variant="floating-label" floatingLabelVariant="a" label="DESCRIPTION" sizeVariant="standard" rows={4} aria-label="Floating-label textarea standard A" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioFloatingTextAreaCompact"><span>Floating Text Area · COMPACT · B · REVERSE</span><StudioTextArea className="is-reverse-colors" variant="floating-label" floatingLabelVariant="b" label="DESCRIPTION" sizeVariant="compact" rows={4} aria-label="Floating-label textarea compact B reverse colors" /></div>
+        <h4 className="vt-confirmed-representative-heading">LAYOUT STACK · SKELETON GRID CAGE</h4>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioGridCage"><span>Cage A · STANDARD 3 × 3 · SHARED SEAMS + SPANS</span>
+          <StudioGridCage size="standard" rows={3} columns={3} ariaLabel="Standard 3 by 3 control cage">
+            <StudioGridCageCell row={1} column={1} columnSpan={2}><StudioSplitTextInput split="double" sizeVariant="standard" defaultValue="CREATOR" leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />} ariaLabel="Cage split text input" /></StudioGridCageCell>
+            <StudioGridCageCell row={1} column={3}><StudioButton sizeVariant="standard" aria-label="Cage button">APPLY</StudioButton></StudioGridCageCell>
+            <StudioGridCageCell row={2} column={1}><StudioDoubleSplitSideCounter size="standard" actionSide="left" value={counterValue} onValueChange={setCounterValue} resetValue={24} ariaLabel="Cage double split counter" /></StudioGridCageCell>
+            <StudioGridCageCell row={2} column={2} columnSpan={2}><StudioDropdown sizeVariant="standard" defaultValue="balanced" ariaLabel="Cage dropdown" options={dropdownOptions} /></StudioGridCageCell>
+            <StudioGridCageCell row={3} column={1}><StudioBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Cage bar toggle" /></StudioGridCageCell>
+            <StudioGridCageCell row={3} column={2}><StudioSlider size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Cage slider" /></StudioGridCageCell>
+            <StudioGridCageCell row={3} column={3}><StudioActionButton sizeVariant="standard" aria-label="Cage action button">ACTION</StudioActionButton></StudioGridCageCell>
+          </StudioGridCage>
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioGridCage"><span>Cage B · MIXED TIERS · SUPREME BLOCK + STRETCHED COMPACT ROWS</span>
+          <StudioGridCage size="supreme" rows={2} columns={3} rowHeights={[31.5, 31.5]} stretchRows ariaLabel="Mixed tier control cage">
+            <StudioGridCageCell row={1} column={1} rowSpan={2}><StudioSideToggle size="supreme" arrowSide="left" options={["LOW", "MID", "HIGH"]} value={cageSide} onValueChange={setCageSide} ariaLabel="Cage supreme side toggle" /></StudioGridCageCell>
+            <StudioGridCageCell row={1} column={2}><StudioBarToggle size="compact" value={cageMixBarA} onValueChange={setCageMixBarA} ariaLabel="Cage compact bar toggle first row" /></StudioGridCageCell>
+            <StudioGridCageCell row={2} column={2}><StudioBarToggle size="compact" value={cageMixBarB} onValueChange={setCageMixBarB} ariaLabel="Cage compact bar toggle second row" /></StudioGridCageCell>
+            <StudioGridCageCell row={1} column={3}><StudioSlider size="compact" value={cageMixSlider} onValueChange={setCageMixSlider} min={0} max={100} ariaLabel="Cage compact slider" /></StudioGridCageCell>
+            <StudioGridCageCell row={2} column={3}><StudioDropdown sizeVariant="compact" value={cageMixSort} onValueChange={setCageMixSort} ariaLabel="Cage compact dropdown" options={[{ value: "DATE", label: "DATE" }, { value: "VIEWS", label: "VIEWS" }]} /></StudioGridCageCell>
+          </StudioGridCage>
+        </div>
         <h4 className="vt-confirmed-representative-heading">DROPDOWNS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDropdown"><span>Studio Dropdown · STANDARD</span><StudioDropdown sizeVariant="standard" ariaLabel="Studio dropdown standard specimen" defaultValue="balanced" options={dropdownOptions} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLegendMultiDropdown"><span>Legend Multi Dropdown · STANDARD</span><StudioLegendMultiDropdown label="VIDEOS" sizeVariant="standard" ariaLabel="Legend multi dropdown standard specimen" defaultValue={["videos"]} options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }, { value: "long", label: "LONG FORM" }, { value: "live", label: "LIVE" }]} /></div>

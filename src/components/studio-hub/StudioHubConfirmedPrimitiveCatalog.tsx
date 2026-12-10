@@ -65,6 +65,7 @@ import {
   StudioDoubleSideToggle,
   StudioBarToggle,
 } from "../../studio-ui/primitives/StudioControls"
+import { StudioGridCage, StudioGridCageCell } from "../../studio-ui/primitives/StudioGridCage"
 import { StudioPanelModule } from "../../studio-ui/primitives/StudioPanelModule"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
 import { StudioDoubleSplitBarToggle, StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
@@ -1032,6 +1033,80 @@ const ConfirmedStudioDoubleSplitSideCounterFamily: React.FC = () => {
   )
 }
 ConfirmedStudioDoubleSplitSideCounterFamily.displayName = "ConfirmedStudioDoubleSplitSideCounterFamily"
+
+const ConfirmedStudioGridCageFamily: React.FC = () => {
+  const [cageText, setCageText] = React.useState("CREATOR")
+  const [cageCount, setCageCount] = React.useState(24)
+  const [cageBar, setCageBar] = React.useState(40)
+  const [cageSlider, setCageSlider] = React.useState(62)
+  const [cageSort, setCageSort] = React.useState("DATE")
+  const [mixSide, setMixSide] = React.useState("MID")
+  const [mixBarA, setMixBarA] = React.useState(35)
+  const [mixBarB, setMixBarB] = React.useState(70)
+  const [mixSlider, setMixSlider] = React.useState(45)
+  const [mixSort, setMixSort] = React.useState("VIEWS")
+  return (
+    <Family
+      title="Layout Stack · Skeleton Grid Cage"
+      nonDefaultSettings={[
+        "The cage is an invisible substrate: no fill, border, radius, padding or shadow of its own.",
+        "Shared strokes: each non-leading cell is offset by exactly one tier stroke so adjacent borders occupy the same pixels. A seam is one stroke thick, never two.",
+        "The perimeter is the outer members' own borders; the cage paints no frame.",
+        "Members lose corner radius and the secondary focus outline stroke inside a cage; focus reads through fill and text state.",
+        "Cage B mixes tiers: a Supreme side toggle sets a 60px block beside two 30px Compact rows, which stretch to fill it.",
+      ]}
+      provenance={<Provenance primitive="StudioGridCage · StudioGridCageCell" tsx="src/studio-ui/primitives/StudioGridCage.tsx" css="src/styles/studio-control-grid-cage.css" tokens="Cage stroke and radius derive from STUDIO_CONTROL_SIZE_CONTRACT · up to 4 x 4 tracks · member-owned perimeter · coincident interior borders." imports={["src/studio-ui/primitives/StudioGridCage.tsx", "src/styles/studio-control-grid-cage.css"]} />}
+    >
+      <h4 className="vt-confirmed-representative-heading">CAGE A · STANDARD 3 × 3 · SHARED SEAMS, SPANS, MEMBER PERIMETER</h4>
+      <div className="vt-confirmed-grid-cage-demo" data-vt-library-component="StudioGridCage">
+      <StudioGridCage size="standard" rows={3} columns={3} ariaLabel="Standard 3 by 3 control cage">
+        <StudioGridCageCell row={1} column={1} columnSpan={2}>
+          <StudioSplitTextInput split="double" sizeVariant="standard" value={cageText} onValueChange={setCageText} leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />} ariaLabel="Cage split text input" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={1} column={3}>
+          <StudioButton sizeVariant="standard" aria-label="Cage button">APPLY</StudioButton>
+        </StudioGridCageCell>
+        <StudioGridCageCell row={2} column={1}>
+          <StudioDoubleSplitSideCounter size="standard" actionSide="left" value={cageCount} onValueChange={setCageCount} resetValue={24} ariaLabel="Cage double split counter" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={2} column={2} columnSpan={2}>
+          <StudioDropdown sizeVariant="standard" value={cageSort} onValueChange={setCageSort} ariaLabel="Cage dropdown" options={[{ value: "DATE", label: "DATE" }, { value: "VIEWS", label: "VIEWS" }, { value: "LENGTH", label: "LENGTH" }]} />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={3} column={1}>
+          <StudioBarToggle size="standard" value={cageBar} onValueChange={setCageBar} ariaLabel="Cage bar toggle" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={3} column={2}>
+          <StudioSlider size="standard" value={cageSlider} onValueChange={setCageSlider} min={0} max={100} ariaLabel="Cage slider" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={3} column={3}>
+          <StudioActionButton sizeVariant="standard" aria-label="Cage action button">ACTION</StudioActionButton>
+        </StudioGridCageCell>
+      </StudioGridCage>
+      </div>
+      <p className="vt-confirmed-grid-cage-note" data-vt-library-component="StudioGridCageCell">Cells carry row, column, rowSpan and columnSpan; spans delete the seams they cross and a spanning member keeps one stroke on every edge it exposes.</p>
+
+      <h4 className="vt-confirmed-representative-heading">CAGE B · MIXED TIERS · SUPREME BLOCK BESIDE STRETCHED COMPACT ROWS</h4>
+      <StudioGridCage size="supreme" rows={2} columns={3} rowHeights={[31.5, 31.5]} stretchRows ariaLabel="Mixed tier control cage">
+        <StudioGridCageCell row={1} column={1} rowSpan={2}>
+          <StudioSideToggle size="supreme" arrowSide="left" options={["LOW", "MID", "HIGH"]} value={mixSide} onValueChange={setMixSide} ariaLabel="Cage supreme side toggle" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={1} column={2}>
+          <StudioBarToggle size="compact" value={mixBarA} onValueChange={setMixBarA} ariaLabel="Cage compact bar toggle first row" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={2} column={2}>
+          <StudioBarToggle size="compact" value={mixBarB} onValueChange={setMixBarB} ariaLabel="Cage compact bar toggle second row" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={1} column={3}>
+          <StudioSlider size="compact" value={mixSlider} onValueChange={setMixSlider} min={0} max={100} ariaLabel="Cage compact slider" />
+        </StudioGridCageCell>
+        <StudioGridCageCell row={2} column={3}>
+          <StudioDropdown sizeVariant="compact" value={mixSort} onValueChange={setMixSort} ariaLabel="Cage compact dropdown" options={[{ value: "DATE", label: "DATE" }, { value: "VIEWS", label: "VIEWS" }]} />
+        </StudioGridCageCell>
+      </StudioGridCage>
+    </Family>
+  )
+}
+ConfirmedStudioGridCageFamily.displayName = "ConfirmedStudioGridCageFamily"
 
 const ConfirmedStudioDoubleSplitWordCounterFamily: React.FC = () => {
   const [values, setValues] = React.useState([1, 2, 3, 4, 1])
@@ -2172,6 +2247,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <ConfirmedStudioLeftWordCounterFamily />
     <ConfirmedStudioDoubleSplitSideCounterFamily />
     <ConfirmedStudioDoubleSplitWordCounterFamily />
+    <ConfirmedStudioGridCageFamily />
     <Family
       title="Split Accordion · Train Motion"
       primitive="StudioSplitAccordion"

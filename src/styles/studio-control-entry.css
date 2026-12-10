@@ -51,3 +51,8 @@
    icon-group geometry, two-line spacing, badge/checkbox parity and the new
    double split counter + bar toggle families. MUST stay last. */
 @import "./studio-control-requested-refinements-2026-12-09.css";
+
+/* Layout Stack · Skeleton Grid Cage (2026-12-09): invisible membership
+   substrate. Must load after every control sheet, including the requested
+   refinements, so shared-stroke geometry wins. */
+@import "./studio-control-grid-cage.css";

@@ -1,0 +1,107 @@
+/* Layout Stack · Skeleton Grid Cage (2026-12-09)
+   The cage paints nothing. It divides space and lets adjacent member borders
+   coincide so a seam is exactly one tier stroke wide. */
+
+.vt-studio-grid-cage {
+  --vt-cage-stroke: 3px;
+  --vt-cage-columns: 1;
+  --vt-cage-rows: 1;
+  --vt-cage-overhang: 0px;
+  /* Cage members are rectilinear and carry focus through fill and text. */
+  --vt-studio-control-radius: 0px;
+  --vt-studio-focus-outline-stroke: 0px;
+  --vt-studio-control-secondary-outline-width: 0px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--vt-cage-columns), minmax(0, 1fr));
+  grid-auto-rows: min-content;
+  gap: 0;
+  align-items: stretch;
+  justify-items: stretch;
+  width: calc(100% + var(--vt-cage-overhang));
+  margin-right: calc(-1 * var(--vt-cage-overhang));
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.vt-studio-grid-cage__cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* Shared stroke: pull each non-leading cell onto its neighbour by one stroke so
+   the two borders occupy the same pixels instead of stacking to 2x. */
+.vt-studio-grid-cage__cell[data-vt-cage-column-start="false"] {
+  margin-left: calc(-1 * var(--vt-cage-stroke));
+}
+
+.vt-studio-grid-cage__cell[data-vt-cage-row-start="false"] {
+  margin-top: calc(-1 * var(--vt-cage-stroke));
+}
+
+.vt-studio-grid-cage__member {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.vt-studio-grid-cage__member > * {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+}
+
+/* Stretched rows: a single-row member fills its row, so a Compact pair grows to
+   match the Supreme block beside it. A row-spanning member keeps its own tier
+   height and aligns to the top of the block it spans. */
+.vt-studio-grid-cage__cell[data-vt-cage-stretch="true"][data-vt-cage-row-span="1"] > .vt-studio-grid-cage__member > * {
+  height: var(--vt-cage-row-h) !important;
+  min-height: var(--vt-cage-row-h) !important;
+}
+
+.vt-studio-grid-cage__cell[data-vt-cage-row-span="1"] {
+  align-items: stretch;
+}
+
+.vt-studio-grid-cage__cell:not([data-vt-cage-row-span="1"]) {
+  align-items: flex-start;
+}
+
+/* Radius: the tier variable covers most primitives; this covers faces that
+   still declare a literal radius. Circles and other deliberate shapes are
+   excluded so a circle icon button stays a circle. */
+.vt-studio-grid-cage [data-vt-cage-member] > *,
+.vt-studio-grid-cage [data-vt-cage-member] [data-vt-studio-button-face] {
+  border-radius: 0 !important;
+}
+
+/* Focus: no secondary outline stroke inside a cage. The shared focus contract
+   draws it as an outline, so zeroing the outline leaves the focus fill and
+   focus text state intact. */
+.vt-studio-grid-cage [data-vt-cage-member],
+.vt-studio-grid-cage [data-vt-cage-member] * {
+  outline-width: 0 !important;
+  outline-style: none !important;
+}
+
+/* Menus opened from inside a cage must escape the seam geometry. */
+.vt-studio-grid-cage [data-vt-studio-menu],
+.vt-studio-grid-cage [role="listbox"],
+.vt-studio-grid-cage [data-vt-studio-dropdown-menu] {
+  z-index: 40;
+}
