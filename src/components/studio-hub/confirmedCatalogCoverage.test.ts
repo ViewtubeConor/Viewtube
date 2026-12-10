@@ -55,6 +55,12 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     expect(orphans, `Specimens referencing removed exports: ${orphans.join(", ")}`).toEqual([])
   })
 
+  it("omits the retired VideoSelectorRecipe from the catalog and taxonomy", () => {
+    expect(catalog).not.toContain("VideoSelectorRecipe")
+    expect(CONFIRMED_CATALOG_REQUIRED_EXPORTS).not.toContain("VideoSelectorRecipe")
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some(({ title }) => title.includes("Video Selector"))).toBe(false)
+  })
+
   it("keeps every exclusion reason explicit and non-empty", () => {
     for (const [name, reason] of Object.entries(CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS)) {
       expect(name.length, name).toBeGreaterThan(0)
