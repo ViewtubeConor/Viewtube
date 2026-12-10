@@ -137,6 +137,8 @@ export type { StudioPanelModuleProps, StudioPanelModuleItem } from "./primitives
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioBarToggleProps, StudioDoubleSplitBarToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
 export { StudioVideoCatalogDropdown, StudioVideoStandIn } from "./primitives/StudioVideoCatalogDropdown"
+export { StudioGridCage, StudioGridCageCell } from "./primitives/StudioGridCage"
+export type { StudioGridCageProps, StudioGridCageCellProps, StudioGridCageSize } from "./primitives/StudioGridCage"
 export type { StudioVideoCatalogDropdownProps, StudioVideoOption } from "./primitives/StudioVideoCatalogDropdown"
 export { StudioLayoutBuilder, STUDIO_LAYOUT_BUILDER_ENTRIES } from "./primitives/StudioLayoutBuilder"
 export {

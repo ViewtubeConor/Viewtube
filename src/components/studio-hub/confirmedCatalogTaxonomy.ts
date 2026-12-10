@@ -104,6 +104,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Split Accordion · Train Motion", family: "accordions-layout" },
   { title: "Panel Module", family: "accordions-layout" },
   { title: "Beta Button Design Module", family: "accordions-layout" },
+  { title: "Layout Stack · Skeleton Grid Cage", family: "accordions-layout" },
   // 13 Chat & Meta
   { title: "StudioChatComposerDock · Message Composer Layout", family: "chat-meta" },
   { title: "Chat Response Shell + Response Metadata Row", family: "chat-meta" },
@@ -201,7 +202,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Prominent Action|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioActionButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
   { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule/ },
-  { family: "accordions-layout", title: /Split Accordion|Panel Module|StudioPanelModule|Component Grid|Beta Button Design|StudioBetaButtonDesignModule/ },
+  { family: "accordions-layout", title: /Split Accordion|Panel Module|StudioPanelModule|Component Grid|Beta Button Design|StudioBetaButtonDesignModule|Layout Stack|Skeleton Grid Cage/, componentNames: ["ConfirmedStudioGridCageFamily"] },
   { family: "chat-meta", title: /StudioChatComposerDock|StudioChatResponseShell|Chat Response Shell|Response Meta Row|Response Metadata Row|StudioResponseMetaRow/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
