@@ -185,3 +185,21 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 4. Certify Stripe test-mode and billing persistence.
 5. Build the unified account AI settings/usage experience.
 6. Certify hosted AI and live billing behind explicit release gates.
+
+
+## 8. Prompt governance and unified AI Control Center UI
+
+**UI/domain contract:** `docs/specifications/AI_PLATFORM_CONTROL_CENTER_UI_AND_DOMAIN_CONTRACT.md`.
+
+- [ ] Reconcile the existing prompt registry/specification and prompt-quality plans; do not create a second prompt catalogue.
+- [ ] Inventory prompt IDs, versions, owners, consuming operations, input/output schemas and evaluation coverage.
+- [ ] Ensure generation receipts preserve prompt ID/version without storing raw prompt text in ordinary usage logs.
+- [ ] Build the read-only AI Overview, Providers, Models, Prompts and Usage surfaces from canonical service projections.
+- [ ] Add safe prompt detail/version/preview/test views using synthetic inputs and existing governance.
+- [ ] Add server-backed provider/key status, model preference and account AI settings mutations.
+- [ ] Add token/media usage detail that distinguishes provider-reported, estimated and unavailable dimensions.
+- [ ] Add credit/plan/payment views using authoritative account and billing state; no local balance arithmetic.
+- [ ] Verify BYOK usage appears as telemetry without a ViewTube credit debit.
+- [ ] Certify responsive mobile/desktop behavior, keyboard access, loading/empty/error states and accessibility.
+
+**Exit:** one account-facing AI control center explains connection, model, prompts, usage, allowance and billing without duplicating canonical domain stores. This UI gate does not authorize hosted paid AI, top-ups or live Stripe.
