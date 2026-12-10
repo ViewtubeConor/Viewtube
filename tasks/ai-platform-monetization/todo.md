@@ -203,3 +203,18 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 - [ ] Certify responsive mobile/desktop behavior, keyboard access, loading/empty/error states and accessibility.
 
 **Exit:** one account-facing AI control center explains connection, model, prompts, usage, allowance and billing without duplicating canonical domain stores. This UI gate does not authorize hosted paid AI, top-ups or live Stripe.
+
+
+## Phase 2 implementation update — 2026-12-09
+
+- [x] Add an explicit billing checkout kill-switch policy for new Stripe sessions.
+- [x] Enforce `VT_KILL_LIVE_BILLING` for new subscription and top-up checkout.
+- [x] Enforce `VT_KILL_AI_TOPUP` for top-up checkout while leaving subscription checkout available.
+- [x] Preserve webhook processing and customer portal access during checkout shutdown so existing payment and cancellation events can still be reconciled.
+- [x] Add focused policy tests and register the AI billing safety suites in `npm run test:ai-billing-guards` and the main `npm test` command.
+- [ ] Execute focused tests, full tests, typecheck and build on the exact branch head; no test runner result is claimed from this session.
+- [ ] Add an HTTP-level checkout test proving a tripped switch returns 503 before any Stripe request is attempted.
+- [ ] Move provider execution behind a trusted server boundary; current signed quote issuance still accepts client-supplied token estimates and therefore does not establish trusted usage.
+- [ ] Replace registry-derived unverified multipliers with invoice-backed rates before hosted paid generation is enabled.
+
+**Scope note:** this phase wires the existing operator controls into the Stripe checkout boundary. It does not enable or certify live billing, and it does not solve trusted provider execution or globally shared spend-window accounting.
