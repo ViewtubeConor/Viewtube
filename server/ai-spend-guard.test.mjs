@@ -185,3 +185,36 @@ test("drill: ledger variance is reported as an error with the delta", () => {
 test("drill: a healthy account produces no alerts", () => {
   assert.deepEqual(evaluateAccountAlerts({ accountId: "acct-1", hourCredits: 10, ledgerCredits: 5, balanceCredits: 5 }), []);
 });
+
+
+// --- Billing checkout kill switches ------------------------------------------
+
+test("live billing kill switch blocks new subscription and top-up checkout", async () => {
+  const { checkBillingKillSwitches } = await import("./ai-spend-guard.mjs");
+  const env = { VT_KILL_LIVE_BILLING: "1" };
+  assert.deepEqual(checkBillingKillSwitches({ mode: "subscription", env }), {
+    ok: false, reason: "kill_switch_live_billing",
+  });
+  assert.deepEqual(checkBillingKillSwitches({ mode: "topup", env }), {
+    ok: false, reason: "kill_switch_live_billing",
+  });
+});
+
+test("top-up kill switch blocks only top-up checkout while subscription checkout remains available", async () => {
+  const { checkBillingKillSwitches } = await import("./ai-spend-guard.mjs");
+  const env = { VT_KILL_AI_TOPUP: "true" };
+  assert.deepEqual(checkBillingKillSwitches({ mode: "topup", env }), {
+    ok: false, reason: "kill_switch_topup",
+  });
+  assert.deepEqual(checkBillingKillSwitches({ mode: "subscription", env }), {
+    ok: true, reason: "allowed",
+  });
+});
+
+test("billing kill switches are read on each checkout attempt", async () => {
+  const { checkBillingKillSwitches } = await import("./ai-spend-guard.mjs");
+  const env = {};
+  assert.equal(checkBillingKillSwitches({ mode: "topup", env }).ok, true);
+  env.VT_KILL_AI_TOPUP = "on";
+  assert.equal(checkBillingKillSwitches({ mode: "topup", env }).reason, "kill_switch_topup");
+});
