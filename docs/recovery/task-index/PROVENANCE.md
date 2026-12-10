@@ -1,6 +1,6 @@
 # Task Index provenance — established operational workspace
 
-**Last Edited:** 2026-12-09
+**Last Edited:** 2026-12-10
 
 ## Canonical artifact
 
