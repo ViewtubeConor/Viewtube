@@ -37,3 +37,14 @@ The `proposals/` folder contains six proposed lifecycle updates for existing tas
 ## Safety
 
 No second task database, status ledger or parallel backlog is introduced. The Vault and AI Platform workstream plans remain the detailed implementation owners. Task Authority remains the only lifecycle/identity mutation authority.
+
+
+## Active task-list integration refresh — 2026-12-10
+
+- Current default-branch HEAD: `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit).
+- Added `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md` to inventory active task lists, map local aliases to existing VT identities, identify stale donor checklists and record unresolved aliases without creating a second ledger.
+- Expanded 26 existing AI Platform/Gemini Task Index descriptions, including model/tier policy, usage/credits, BYOK, Stripe, environment gates, prompt/model governance and donor alignment.
+- Task Index remains 1,577 unique IDs across 36 modules; no IDs or status fields changed.
+- Linked Finish Program, AI Platform and Vault task projections to the crosswalk. The older Finish Program evidence snapshot is explicitly marked provisional until refreshed against the current head; the Vault 2026-12-09 plan remains the controlling product plan over older Lane A–G checklist order.
+- The local One-Goal VT-2711 reference is absent from the current Task Index and remains an unresolved alias, not a newly allocated ID.
+- The six earlier lifecycle proposals and the AI Control Center candidate remain pending Task Authority acceptance. No canonical lifecycle mutation occurred.
