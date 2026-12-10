@@ -255,3 +255,19 @@ export const evaluateAccountAlerts = ({
   if (ledgerCredits !== balanceCredits) fired.push(ledgerVarianceAlert({ accountId, ledgerCredits, balanceCredits }));
   return fired;
 };
+
+
+/**
+ * Gate creation of new Stripe checkout sessions. Existing Stripe webhooks and
+ * customer-portal access deliberately remain available so paid events can be
+ * reconciled and customers can manage/cancel existing subscriptions.
+ */
+export const checkBillingKillSwitches = ({ mode = "subscription", env = process.env } = {}) => {
+  if (truthy(env.VT_KILL_LIVE_BILLING)) {
+    return { ok: false, reason: "kill_switch_live_billing" };
+  }
+  if (String(mode).trim().toLowerCase() === "topup" && truthy(env.VT_KILL_AI_TOPUP)) {
+    return { ok: false, reason: "kill_switch_topup" };
+  }
+  return { ok: true, reason: "allowed" };
+};
