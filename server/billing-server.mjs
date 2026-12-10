@@ -10,6 +10,7 @@ import { handleVaultOperationStore } from "./vault-operation-store.mjs";
 import { handleVaultCapabilitiesRoute, handleVaultSuggestTagsRoute, handleVaultTranscribeRoute } from "./vault-intelligence.mjs";
 import { handleYouTubeAcquireRoute } from "./youtube-acquisition.mjs";
 import { getReleaseMetadata } from "./release-metadata.mjs";
+import { checkBillingKillSwitches } from "./ai-spend-guard.mjs";
 import { getAuthenticatedViewtubeUserId, handleAccountRoute } from "./account-auth.mjs";
 import { routeSimpleAuth } from "./simple-auth-route.mjs";
 import publicChannelHandler from "../api/public-channel.mjs";
@@ -689,6 +690,13 @@ const handleCheckout = async (req, res) => {
 
   const userId = await getAuthenticatedViewtubeUserId(req);
   if (!userId) return json(res, 401, { error: "Authentication required for billing." });
+
+  // Keep existing webhook processing and customer-portal access alive, but stop
+  // creation of new paid checkout sessions when the operator kill switch is set.
+  const billingGate = checkBillingKillSwitches({ mode, env: process.env });
+  if (!billingGate.ok) {
+    return json(res, 503, { error: "Billing checkout is temporarily disabled.", reason: billingGate.reason });
+  }
 
   const allowedOrigin = BILLING_ORIGIN === "*" ? String(process.env.ACCOUNT_PUBLIC_ORIGIN || "http://localhost:5173") : BILLING_ORIGIN;
   for (const candidate of [successUrl, cancelUrl]) {
