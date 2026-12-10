@@ -223,7 +223,7 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 ## Task-list integration refresh — 2026-12-10
 
 **Current target:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Current HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27` (includes merged PR #37).
+**Inspected code baseline:** `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit; subsequent commits in this pass are task-index/documentation integration).
 
 Crosswalk this workstream through `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md`. Reuse existing Task Index identities: VT-1502, VT-1520–1529, VT-1537–1542, VT-1725–1727, VT-1851–1853, VT-2190–2196, VT-2653 and VT-2778. Do not create local replacements.
 
