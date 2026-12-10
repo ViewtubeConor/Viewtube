@@ -90,6 +90,8 @@ jobs:
       - run: npm run test:public-page-resolver
       - run: npm run test:vault-operation-store
       - run: npm run test:vault-workspace
+      - name: Verify Vault notes export
+        run: npx vitest run src/services/__tests__/vaultScratchpadExport.test.ts
       - name: Verify Vault Inspector and workspace consolidation
         run: npx vitest run src/views/CreatorVaultOS.selection-toolbar.test.ts
       - name: Verify Studio counter and dropdown regression contracts

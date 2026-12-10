@@ -127,6 +127,7 @@ import {
  deleteVaultScratchpad,
  listVaultScratchpads,
 } from "../services/vaultScratchpads"
+import { serializeVaultScratchpadExport } from "../services/vaultScratchpadExport"
 import {
  createVaultChecklistItem,
  deleteVaultChecklistItem,
@@ -1736,6 +1737,15 @@ const CreatorVaultOS: React.FC = () => {
  const removeScratchpad = (id: string) => {
   deleteVaultScratchpad(id)
   setScratchpadRefresh((value) => value + 1)
+ }
+
+ const exportWorkspaceNotes = () => {
+  const date = new Date().toISOString().slice(0, 10)
+  downloadVaultText(
+   serializeVaultScratchpadExport({ scratchpads, checklistItems }),
+   `viewtube-vault-notes-${date}.json`,
+   "application/json",
+  )
  }
 
  const downloadVaultText = (content: string, fileName: string, mimeType: string) => {
@@ -3350,6 +3360,12 @@ const CreatorVaultOS: React.FC = () => {
        persistenceId="vault-workspace-notes"
       >
        <div className="flex flex-col gap-3">
+        <SubToolboxInnerActionButton
+         label="Export Notes & Checklist"
+         iconName="database"
+         tone="cyan"
+         onClick={exportWorkspaceNotes}
+        />
         <StandardInput
          value={scratchpadTitle}
          onChange={(event) => setScratchpadTitle(event.target.value)}
