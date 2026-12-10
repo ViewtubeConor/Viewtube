@@ -12,7 +12,7 @@
 ## Authority and operating rules
 
 1. `docs/governance/TASK_AUTHORITY.md` owns permanent task identity, lifecycle, evidence and mutation receipts.
-2. `docs/recovery/task-index/ViewTube-Task-Index.html` is the current 1,577-task / 36-module shared Task Index projection. Its embedded `initialStatus` values are donor/display defaults, not canonical lifecycle.
+2. `docs/recovery/task-index/ViewTube-Task-Index.html` is the current 1,584-task / 36-module rendered Task Index projection (1,577 base ROADMAP tasks plus seven unique code-audit additions). Its embedded `initialStatus` values are donor/display defaults, not canonical lifecycle.
 3. `docs/programs/INTEGRATED_APPLICATION.md` owns cross-system program structure.
 4. Domain authorities and active plans own detailed implementation contracts. Local task IDs (RH-*, WF-*, UIC-*, STUDIO-*, A/B/C/D/P/S) are aliases/work-package identifiers, not replacements for VT identities.
 5. `tasks/viewtube-one-goal-status.md` is a temporary human-readable projection. It is not a second canonical status owner.
@@ -23,7 +23,7 @@
 
 - Default branch HEAD: `ab21f8260a18034fb8bb09db51d7d94df9153f27`.
 - HEAD is merge commit for PR #37 (AI credit charge and tier policy).
-- Task Index readback: 36 modules, 1,577 tasks, 1,577 unique IDs, zero duplicate IDs.
+- Task Index readback: 36 modules, 1,584 rendered tasks, 1,584 unique IDs, zero duplicate IDs. The base ROADMAP has 1,577 tasks; seven distinct code-audit additions (`vt-2706`–`vt-2712`) are also rendered.
 - The Task Index detail integration on this commit added/expanded 26 AI Platform task descriptions. No task IDs, `initialStatus` fields or lifecycle values were changed.
 - The 2026-12-10 Task Authority reconciliation proposals remain proposals; no accepted Task Authority mutation receipt was found in this pass.
 
@@ -66,7 +66,7 @@ Existing Task Index identities to reuse:
 - Prompt/model/metering and Gemini harvest: `vt-1725`–`vt-1727`, `vt-2778`.
 - Donor comparison: `vt-2653`.
 
-The local reference `VT-2711` is not present in the current 1,577-task Task Index readback. Treat it as an unresolved alias, not a permanent ID. The 2026-12-10 findings map the Settings key-state work to existing credential/Settings tasks and the AI Platform plan; do not create a second key-settings task until Task Authority resolves the alias.
+`vt-2711` is present as one of seven unique code-audit additions in the `product-ux` module. It is an existing Task Index identity for the narrow inline Gemini API-key Save/Enter behavior, not a new task to allocate. Keep the broader AI Platform key-state and tier-picker work distinct and cross-reference the existing credential/entitlement tasks.
 
 The unified AI Control Center is already captured as proposal `VT-TMP-2026-12-10-007`, related to `vt-1527`, `vt-1725`, `vt-1726`, `vt-1727` and `vt-2266`. It remains CANDIDATE pending Task Authority acceptance; PR #35 is a contract, not proof the full UI is implemented.
 
@@ -118,3 +118,8 @@ These proposals are not accepted mutations. Candidate `VT-TMP-2026-12-10-007` is
 - No active checklist was copied wholesale into the Task Index.
 - No second task database or status ledger was created.
 - Historical checklists remain available as provenance; current controlling plans outrank stale snapshots.
+
+
+### Rendered task integrity correction
+
+The embedded `SOURCE_TASK_ADDITIONS` and `CODE_AUDIT_TASK_ADDITIONS` contained 49 cross-module duplicate-ID rows. The previous per-module dedupe allowed them to render twice. The Task Index now uses a global ID set: base ROADMAP entries win, 49 duplicate additions are skipped, and seven unique code-audit tasks (`vt-2706`–`vt-2712`) remain. RED validation reproduced 49 duplicates (1,633 rows / 1,584 IDs); GREEN validation confirmed 1,584 rows / 1,584 IDs. No status or lifecycle fields changed.
