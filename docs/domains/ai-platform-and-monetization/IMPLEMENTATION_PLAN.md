@@ -1,9 +1,13 @@
 # AI Platform Implementation Plan
 
-**Date:** 2026-12-09
+**Date:** 2026-12-09 (updated 2026-12-10)
 **Scope:** beta tasks 16, 19, 20, 22, 23, 24, 26, 27, 28
 **Assumption:** the beta branch deploys after 2027-01-01. Plan for January pricing and models.
 **Rules (PR #35):** no second registry, ledger, or runtime. The server computes cost. BYOK stays no-charge. Provider cost and markup stay internal.
+**Rules (2026-12-10, see `MODEL_FLOOR_AND_BYOK_POLICY.md`):**
+
+- **Model floor.** The lowest text and reasoning models are `gemini-3.5-flash-lite` and `gemini-3.5-flash`. No Gemini 3.1 model anywhere.
+- **BYOK is a special permission.** It is not part of the general account or AI system. It is limited to specific upper-level plans or granted to specific accounts by an admin, and the server enforces it on every call.
 
 ## Order
 
@@ -18,13 +22,13 @@
 - Extend the existing credit ledger with entry types RESERVE, SETTLE, RELEASE, GRANT, REFUND. Store balances in milli-credits. Unique on (user, idempotency key, entry type). Reservations carry `expires_at`.
 - Server derives cost from provider usage and the dated rate in the canonical registry. Ignore `payload.credits`.
 - Per-user advisory lock, a reaper for expired holds, partial settlement on aborted streams, and a small overdraft floor (about $0.05).
-- BYOK bypass only after server-side key verification.
-- Tests: the donor's nine cases, plus tampered credits, two concurrent reserves on a small balance, expiry, abort, grouped rounding.
-- Done when: tampered amounts are ignored and a double reserve on a short balance has exactly one winner.
+- BYOK bypass only when the account holds the BYOK permission and the server has verified the key. Ignore any client-supplied BYOK flag. An account without the permission is rejected, never silently charged and never silently run on a key.
+- Tests: the donor's nine cases, plus tampered credits, two concurrent reserves on a small balance, expiry, abort, grouped rounding, and a BYOK call from an account without permission.
+- Done when: tampered amounts are ignored, a double reserve on a short balance has exactly one winner, and an unpermitted BYOK call is rejected.
 
 ## 28. Metering, provenance, receipts
 
-- Operation envelope fields: operation and correlation IDs, requested and served model, prompt version, SDK and API version, usage by token type, billing mode, cancellation state, idempotency key.
+- Operation envelope fields: operation and correlation IDs, requested and served model, prompt version, SDK and API version, usage by token type, billing mode (hosted, or BYOK for permitted accounts), BYOK permission source, cancellation state, idempotency key.
 - One transaction writes envelope, ledger settle, trace, and receipt. Reuse BrainTrace and ToolReceipt owners.
 - Daily reconciliation against the Google billing export. Variance above 2% opens an alert.
 - Internal report: realized multiplier per tool (admin only).
@@ -32,7 +36,7 @@
 
 ## 19. Plan contract and credit meter UI
 
-- One shared plans module for client and server: packs, bonus tiers, plan allowances, round-up rule.
+- One shared plans module for client and server: packs, bonus tiers, plan allowances, round-up rule, and which plans include the BYOK permission (none by default).
 - Billing panel shows available, allowance, bonus, purchased, reserved, last quote versus settled. No cost, markup, or margin.
 - Remove the free-form top-up input. Fixed pack buttons only. Webhook: timestamp tolerance, one grant per period, unknown SKU fails closed (remove the 50,000-credit fallback).
 - Tooltip component: shows about X and up to Y credits before each call (see credit plan for accuracy rules).
@@ -40,39 +44,47 @@
 
 ## 22. Caller inventory
 
-- Run `npm run audit:ai-generation-callers` on the exact head. Historical counts (65 SDK calls, 19 model literals, 18 credential aliases) must be re-confirmed.
+- Run `npm run audit:ai-generation-callers` on the exact head. Historical counts (65 SDK calls, 19 model literals, 18 credential aliases) must be re-confirmed. The CI inventory artifact reported 66 SDK sites and 19 literals at run #5506.
 - Classify each caller by owner, task, model, and retirement risk. Flag temperature, topP, topK, and prefilled-turn use.
+- List every Gemini 3.1 literal (and anything below the floor) in source, config, tests, mocks, and docs. These feed task 24.
 - Add a CI count of direct SDK imports outside adapters.
 
 ## 23. Registry refresh and probes
 
 - Extend the canonical registry in `geminiModelGovernance.ts` with lifecycle, effective-dated rates, and availability. Replace `costMultiplier` with per-model rate vectors. No separate pricing registry.
+- Delete every `gemini-3.1*` entry (including `gemini-3.1-pro`) and every candidate below the floor. Unknown or banned IDs fail closed.
 - Candidates stay `selectable: false` until a live probe, an evaluation, and a dated rate exist. Unverified rate means blocked from hosted credits.
-- Probe script per key, project, and region: list models, then one-token calls on sentinel models.
-- Remove `gemini-3.1-pro` if it does not exist on the target surface.
+- Probe script per key, project, and region: list models, then one-token calls on sentinel models. Sentinels are `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, and `gemini-4-neon`. Add a check that `gemini-3.5-flash` is served as itself and not rerouted.
+- Probes for user keys run only for accounts that hold the BYOK permission.
 
 ## 24. Retirement migration
 
-- Table every model ID in source, config, tests, and docs with its lifecycle date per API surface.
-- Replace dead or retiring IDs with the targets in `MODEL_REFERENCE_AND_COST_GRID.md`. Avoid 3.6 and 3.7 Flash (reported Vertex retirement 2027-01-28).
+- Table every model ID in source, config, tests, mocks, and docs with its lifecycle date per API surface.
+- Replace dead, retiring, or banned IDs with the targets in `MODEL_REFERENCE_AND_COST_GRID.md` and `MODEL_FLOOR_AND_BYOK_POLICY.md`. Avoid 3.6 and 3.7 Flash (reported Vertex retirement 2027-01-28).
+- Change the default model ID and the stored-preference fallback to `gemini-3.5-flash-lite`. Map any stored banned model (`vt_ai_model`) to the tier default.
+- Update the key-validation mocks and fixtures that name a 3.1 model.
+- Add the CI guard for banned model literals with a small allowlist for retirement notes and dated audits.
 - Per-task flag, canary 10%, 50%, 100%, rollback.
 
 ## 26. Gateway and provider boundary
 
 - Typed request, response, error, cancel, and usage contract. UI code never builds providers.
-- Reserve before the call, settle after. Single-hop fallback. No escalation to a pricier tier without sufficient reserve.
+- Reserve before the call, settle after. Single-hop fallback that never drops below the floor. No escalation to a pricier tier without sufficient reserve.
 - Propagate cancellation upstream. Check the donor branch `feat/brain-model-gateway-provider-substitution` first.
+- The BYOK adapter is reachable only after the permission check.
 - Done when: no direct SDK imports outside the adapter layer.
 
 ## 20. Settings AI panel and key validation
 
-- Validation state machine: empty, saved, validating, verified, degraded, invalid, revoked.
-- Test action is separate from model discovery. Remove the raw model picker. Show tier (Basic, Expert, Genius), not model IDs.
-- Phase 1 validates through the server without storing. Vault storage waits on the credential decision (task 21).
+- Default view for every account: tier picker (Basic, Expert, Genius), usage, and credits. No key entry and no BYOK copy.
+- The key card appears only for accounts that hold the BYOK permission. It uses the validation state machine: empty, saved, validating, verified, degraded, invalid, revoked.
+- Test action is separate from model discovery. Remove the raw model picker for everyone. Show tier, not model IDs.
+- Status of work: the state logic (`geminiKeyState.ts`), the context status, and the Test key button are on PR #37. They are not yet gated by the permission. Gating comes with the server permission check.
+- Phase 1 validates through the server without storing. Vault storage waits on the credential decision (task 21), which now applies only to permitted accounts.
 
 ## 27. Prompt registry and quality governance
 
 - Inventory prompts against `prompt-registry.json` before any consolidation.
-- Add owner, version, schema, model settings, and fixture path. Golden fixtures per family for missing data, real zeros, conflicts, empty evidence, locked creator text, and prompt injection.
+- Add owner, version, schema, model settings, and fixture path. Golden fixtures per family for missing data, real zeros, conflicts, empty evidence, locked creator text, and prompt injection. Model settings never name a banned model.
 - CI: promptfoo fails closed on schema and safety. Calibrate any model judge on human labels.
-- Add the tag generation and ranking prompt family (see credit plan, section 7).
+- Add the tag generation and ranking prompt family (see credit plan, section 7). A v2 output contract and fixtures are already on PR #37.

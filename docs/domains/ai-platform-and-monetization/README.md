@@ -1,6 +1,6 @@
 # AI Platform and Monetization: Main Resource
 
-**Date:** 2026-12-09
+**Date:** 2026-12-09 (updated 2026-12-10)
 **Status:** PLANNING AND REFERENCE. Documentation only. Changes no runtime behavior and does not authorize hosted paid AI, top-ups, or live Stripe.
 **Visibility:** INTERNAL. Provider cost, markup, margin, and realized-multiplier figures in this folder must never appear in any user-facing surface.
 **Parent authority:** `docs/domains/AI_PLATFORM_AND_MONETIZATION.md`
@@ -20,10 +20,18 @@ One index for the Gemini model, token usage, and ViewTube credit planning work. 
 6. **Tags.** Tag generation and ranking are AI-integrated, with provenance on every tag and no invented search volumes.
 7. **Bonuses.** $25 to $99.99 top-ups add 10% bonus credits. $100 and above adds 25%.
 
+## 2a. Decisions recorded 2026-12-10
+
+Full text and open items are in `MODEL_FLOOR_AND_BYOK_POLICY.md`.
+
+8. **Model floor.** The lowest permitted text and reasoning models are `gemini-3.5-flash-lite` and `gemini-3.5-flash`. No Gemini 3.1 model is used anywhere (routes, defaults, fallbacks, candidates, probes, fixtures, mocks, user-facing text).
+9. **BYOK is a special permission.** It is not part of the general account or AI system. It is available only to specific upper-level plans, or granted to specific accounts by an administrator. The server enforces it on every call. Accounts without it see no key UI.
+
 ## 3. Documents
 
 | File | Contents |
 |---|---|
+| `MODEL_FLOOR_AND_BYOK_POLICY.md` | Model floor, BYOK special permission, affected documents |
 | `IMPLEMENTATION_PLAN.md` | Plan for tasks 16, 19, 20, 22, 23, 24, 26, 27, 28 |
 | `GEMINI_TOKEN_USAGE_AND_CREDIT_SYSTEM_PLAN.md` | Token accounting, credit formula, buckets, quotes, tests |
 | `MODEL_REFERENCE_AND_COST_GRID.md` | Model reference, cost and multiplier grid, recommended updates |
@@ -40,7 +48,9 @@ One index for the Gemini model, token usage, and ViewTube credit planning work. 
 - Whether bonus credits expire, and the smallest top-up (a $10 minimum is suggested because of the fixed card fee).
 - Developer API, Vertex, or both. Several reported dates differ by surface.
 - Whether hosted requests always run on a paid Google account (free-tier data may be used by Google).
+- Whether `gemini-3.5-flash` is served as itself on the target surface (reported as routed to 3.6 Flash on the Developer API), and where it sits in the tiers.
+- Which plans include BYOK, whether admin grants expire, and what happens to keys users already hold.
 
 ## 5. Evidence status
 
-Every price, date, and model claim comes from the four research reports and one web check on 2026-12-09. None is independently verified against Google documentation. Re-verify before any pricing or registry change.
+Every price, date, and model claim comes from the four research reports and one web check on 2026-12-09, plus a 2026-12-10 check of Google's pages for 3.5 Flash-Lite. None is independently verified against live provider billing. Re-verify before any pricing or registry change.
