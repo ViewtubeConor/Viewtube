@@ -41,7 +41,7 @@ No second task database, status ledger or parallel backlog is introduced. The Va
 
 ## Active task-list integration refresh — 2026-12-10
 
-- Current default-branch HEAD: `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit).
+- Inspected code baseline before the integration commits: `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit).
 - Added `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md` to inventory active task lists, map local aliases to existing VT identities, identify stale donor checklists and record unresolved aliases without creating a second ledger.
 - Expanded 26 existing AI Platform/Gemini Task Index descriptions, including model/tier policy, usage/credits, BYOK, Stripe, environment gates, prompt/model governance and donor alignment.
 - The rendered Task Index contains 1,584 unique IDs across 36 modules (1,577 base ROADMAP tasks plus seven unique code-audit additions); no IDs or status fields were allocated or changed by this work.
