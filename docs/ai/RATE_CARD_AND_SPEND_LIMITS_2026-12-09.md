@@ -90,8 +90,21 @@ Truthy values are `1`, `true`, `yes`, `on` (case-insensitive). A tripped switch
 refuses with `503` and `reason: kill_switch_<name>`, and emits a
 `kill_switch_tripped` alert.
 
-`VT_KILL_AI_TOPUP` and `VT_KILL_LIVE_BILLING` are read by the guard but not yet
-gated inside the Stripe handlers; wiring those two is the next step.
+Both billing switches are enforced before a new Stripe checkout session is
+created in `server/billing-server.mjs`:
+
+- `VT_KILL_LIVE_BILLING` blocks new subscription and top-up checkout sessions.
+- `VT_KILL_AI_TOPUP` blocks top-up checkout sessions only.
+- Both return `503` with a stable reason code.
+- Existing webhook processing remains enabled so Stripe can reconcile payments,
+  refunds and subscription lifecycle events already in flight.
+- Customer-portal access remains enabled so customers can manage or cancel
+  existing subscriptions.
+
+The pure policy is covered by `server/ai-spend-guard.test.mjs`. The focused
+command `npm run test:ai-billing-guards` runs the spend-guard, pricing, route
+and reservation suites. These changes still require an executed CI result
+before they are considered certified.
 
 ## The drill
 
