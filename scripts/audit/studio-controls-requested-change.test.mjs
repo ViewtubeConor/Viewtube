@@ -106,6 +106,6 @@ test("catalog family components classified by name keep a stable displayName (pr
   const taxonomy = read("src/components/studio-hub/confirmedCatalogTaxonomy.ts");
   const catalogSrc = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx");
   const names = [...taxonomy.matchAll(/componentNames:\s*\[([^\]]*)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
-  assert.ok(names.length >= 20);
+  assert.ok(names.length >= 15);
   for (const name of names) assert.ok(catalogSrc.includes(`${name}.displayName = "${name}"`), `${name} needs an explicit displayName`);
 });

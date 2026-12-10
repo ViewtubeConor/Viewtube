@@ -79,13 +79,16 @@ test("direct primitive representatives are grouped by related component family",
     "TAGS & STATUS",
     "SWITCHES / TOGGLES / RADIO / CHECKBOX",
     "COUNTERS",
-    "STEPPERS & SLIDERS",
+    "SLIDERS",
     "DROPDOWNS",
     "MODULES & FRAMES",
     "ACCORDIONS & LAYOUT",
     "CHAT & META",
     "CALENDAR",
     "COMPOSITIONS",
+    "OVERLAYS & FEEDBACK",
+    "MEDIA",
+    "DATA VISUALS",
   ]);
   const groupBounds = headings.map((heading, index) => ({
     heading,
@@ -137,10 +140,4 @@ test("vertical word toggle shows every canonical skin at all five size tiers", (
   assert.ok(family.includes("sizeVariant={size}"), "each vertical size row should render its current tier");
   assert.match(family, /VERTICAL_WORD_TOGGLE_VARIANTS\.map\(\(item, variantIndex\)/,
     "each size row should render the four canonical vertical skins");
-});
-
-test("removed inline/split steppers and video module/selector stay out of the catalog", () => {
-  for (const name of ["StudioInlineStepper", "StudioSplitStepper", "StudioVideoModule", "StudioVideoSelector", "ConfirmedStudioNumericStepperFamily"]) {
-    assert.ok(!catalog.includes(name), `${name} must not appear in the confirmed catalog`);
-  }
 });

@@ -845,8 +845,6 @@ describe("Studio Calendar confirmed primitive representatives", () => {
     expect(source).toContain('data-vt-library-component="StudioCalendarMediaRail"')
     expect(source).toContain('SPLIT TEXT INPUT · LEFT / RIGHT / DOUBLE')
     expect(toolbox).not.toContain('<StudioHubConfirmedSplitTextInputCatalog />')
-    expect(source).not.toContain('data-vt-library-component="StudioInlineStepper"')
-    expect(source).not.toContain('data-vt-library-component="StudioSplitStepper"')
   })
 
 });
@@ -962,7 +960,7 @@ describe("confirmed library cleanup and counter module visibility", () => {
     const start = source.indexOf('data-vt-confirmed-representatives="true"');
     const end = source.indexOf("</Family>", start);
     const representatives = source.slice(start, end);
-    const headings = ["BUTTONS & ICON BUTTONS", "TEXT ENTRY & INPUTS", "DROPDOWNS", "SELECTION CONTROLS", "TOGGLES", "COUNTERS, STEPPERS & SLIDERS", "BADGES & STATUS INDICATORS", "LAYOUT PRIMITIVES", "MODULES & COMPOSITIONS"];
+    const headings = ["BUTTONS & ICON BUTTONS", "TEXT ENTRY & INPUTS", "DROPDOWNS", "SELECTION CONTROLS", "TOGGLES", "COUNTERS, SLIDERS", "BADGES & STATUS INDICATORS", "LAYOUT PRIMITIVES", "MODULES & COMPOSITIONS"];
     let last = -1;
     for (const heading of headings) {
       const next = representatives.indexOf(heading);

@@ -52,4 +52,5 @@
 
   .vt-studio-icon-badge { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
   .vt-studio-icon-badge__label { min-width: 0; overflow-wrap: anywhere; }
+
 }

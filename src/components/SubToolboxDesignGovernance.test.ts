@@ -188,7 +188,7 @@ describe("subtoolbox design governance", () => {
    expect(contents).toContain("SubToolboxStack")
   }
 
-  expect(manager).toContain("SubToolboxVideoSelector")
+  expect(manager).toContain("StudioVideoCatalogDropdown")
   expect(manager).toContain("StudioLabeledInput")
   expect(manager).toContain("StudioLabeledTextArea")
   expect(manager).toContain("MiniSubToolbox")
@@ -219,7 +219,6 @@ describe("subtoolbox design governance", () => {
   expect(toolbox).toContain("export const MiniSubToolbox")
   expect(toolbox).toContain('data-vt-toolbox-level="mini"')
   expect(systemCss).toContain(".vt-studio-floating-field")
-  expect(primitiveCss).toContain(".vt-subtoolbox-video-selector")
   expect(primitiveCss).toContain("text-overflow:clip")
   expect(primitiveCss).toContain(".vm-thumbnail-canvas")
   expect(manager).toContain('level="l0"')

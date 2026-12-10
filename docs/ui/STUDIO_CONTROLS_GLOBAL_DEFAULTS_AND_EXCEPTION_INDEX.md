@@ -36,7 +36,7 @@ A family is **source-confirmed** only when its specimen uses the production expo
 
 ## Numeric Stepper — removed (2026-12-09, STUDIO-41)
 
-- `StudioInlineStepper` and `StudioSplitStepper` were deleted from code, the CPL and the docs. Counters, side counters and sliders own numeric stepping.
+- `StudioInlineStepper` and `StudioSplitStepper` were deleted from the code system and the Confirmed catalog. Use the Counter family for numeric stepping.
 
 ## 1. Global defaults — independent of size
 

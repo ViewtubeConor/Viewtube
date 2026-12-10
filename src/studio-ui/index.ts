@@ -153,6 +153,7 @@ export type {
   StudioSpectrumIconProps,
   StudioIconBadgeProps,
   StudioMetricIconProps,
+  StudioVideoOption,
 } from "./primitives/StudioDashboardPrimitives";
 export type { StudioLayoutBuilderProps, StudioLayoutBuilderEntry, StudioLayoutBuilderWidth } from "./primitives/StudioLayoutBuilder";
 export type { StudioComponentGridProps, StudioComponentGridCellProps, StudioGridSize, StudioGridCorners } from "./primitives/StudioComponentGrid";
@@ -180,13 +181,11 @@ export {
 export {
   MetadataEditorRecipe,
   SearchResultsRecipe,
-  VideoSelectorRecipe,
   STUDIO_RECIPE_IDS,
 } from "./recipes"
 export type {
   MetadataEditorRecipeProps,
   StudioRecipeId,
-  VideoSelectorRecipeProps,
 } from "./recipes"
 
 export { StudioSplitAccordion } from "./primitives/StudioSplitAccordion"

@@ -4,7 +4,6 @@ import { SubToolboxSection, SubToolboxStack } from "../layouts"
 import { StudioDropdown } from "../primitives/StudioDropdown"
 import { StudioButton, StudioInput, StudioTextInput, StudioSplitLeftButton, StudioTextArea } from "../primitives/StudioControls"
 
-export const VIDEO_SELECTOR = "VIDEO_SELECTOR"
 export const TEXT_GENERATOR = "TEXT_GENERATOR"
 export const MEDIA_UPLOAD = "MEDIA_UPLOAD"
 export const TAG_EDITOR = "TAG_EDITOR"
@@ -17,7 +16,6 @@ export const AI_GENERATOR = "AI_GENERATOR"
 export const METADATA_EDITOR = "METADATA_EDITOR"
 
 export const STUDIO_RECIPE_IDS = [
-  VIDEO_SELECTOR,
   TEXT_GENERATOR,
   MEDIA_UPLOAD,
   TAG_EDITOR,
@@ -31,50 +29,6 @@ export const STUDIO_RECIPE_IDS = [
 ] as const
 
 export type StudioRecipeId = (typeof STUDIO_RECIPE_IDS)[number]
-
-export interface VideoSelectorRecipeProps {
-  connected: boolean
-  value?: string
-  options: Array<{ value: string; label: React.ReactNode; disabled?: boolean }>
-  onChange?: (value: string) => void
-  searchValue?: string
-  onSearchChange?: (value: string) => void
-  onConnect?: () => void
-}
-
-export const VideoSelectorRecipe: React.FC<VideoSelectorRecipeProps> = ({
-  connected,
-  value,
-  options,
-  onChange,
-  searchValue = "",
-  onSearchChange,
-  onConnect,
-}) => (
-  <SubToolboxStack>
-    <SubToolboxSection label="Choose Video">
-      <StudioDropdown
-        ariaLabel="Choose video"
-        value={value}
-        options={connected ? options : []}
-        onChange={onChange}
-        connectionMessage={connected ? undefined : "Connect your YouTube channel to load videos"}
-      />
-    </SubToolboxSection>
-    {connected ? (
-      <StudioTextInput type="search"
-        aria-label="Search videos"
-        value={searchValue}
-        onChange={(event) => onSearchChange?.(event.target.value)}
-        placeholder="Search videos…"
-      />
-    ) : (
-      <StudioSplitLeftButton icon={<Link2 size={20} aria-hidden="true" />} tone="success" onClick={onConnect}>
-        Connect Channel
-      </StudioSplitLeftButton>
-    )}
-  </SubToolboxStack>
-)
 
 export interface MetadataEditorRecipeProps {
   title: string

@@ -285,13 +285,8 @@ These rules apply to the Component Library presentation layer and do **not** cha
 - Anatomy is square icon rail → title region → optional header actions → content.
 - It is appropriate for tightly scoped embedded workflows such as the Video Manager thumbnail editor.
 
-### Rich Video Selector
-- Video Selector is a direct L0 compound and must not require a surrounding SubToolbox.
-- Trigger anatomy follows SubToolbox split-left proportions.
-- The square left rail contains the thumbnail at the top with equal visible fill margin and compact publish-date/runtime badges below it.
-- Title uses up to two full lines, dynamically reduces type for long titles, uses clipping rather than ellipsis, and never deliberately renders an ellipsis.
-- The opened panel is portaled above shell overflow/stacking contexts and carries the owning pair-A/pair-B values into the portal.
-- Search is the first row of the opened panel and uses the canonical split-left Search field.
+### Rich Video Selector (removed 2026-12-09, STUDIO-41)
+- `SubToolboxVideoSelector` and `StudioVideoSelector` were deleted. Video Manager now uses `StudioVideoCatalogDropdown`.
 
 ### Studio Upload Frame
 - `StudioUploadFrame` is the default reusable upload surface in the Confirmed Primitive Library.
@@ -312,7 +307,7 @@ These rules apply to the Component Library presentation layer and do **not** cha
 - The Confirmed Primitive Library renders these production components rather than parallel SubToolbox implementations.
 
 ### Video Manager production order
-1. Direct L0 Video Selector.
+1. Video catalog dropdown (`StudioVideoCatalogDropdown`).
 2. Video Details SubToolbox.
 3. Labeled Title field.
 4. Thumbnail Mini SubToolbox with Upload and Generate header actions.
@@ -762,7 +757,7 @@ This is a catalog information-architecture contract. It does not change the visu
 - Empty bar-toggle segments use 50% white / 50% primary fill; filled segments are black. Bars match the tier text height, use 2.5:1 height-to-width geometry and a slight radius; the percentage tooltip appears on focus. Counter value ratio is named in STUDIO_COUNTER_NUMBER_TOKENS; bar height/ratio/radius/fill are named in STUDIO_BAR_TOGGLE_TOKENS and emitted from the canonical token source. Recovery CSS must not duplicate these geometries.
 - Vertical word-toggle handles use measured word-block bounds (no line-height fudge) and the same side-inset/corner-radius relationship as the horizontal word-toggle handle. Competing fixed-inset recovery overrides are prohibited.
 - The Arrow / Side / Double Side / Bar Toggle family gallery covers Supreme, Standard, Compact, Mini, and Micro. Arrow Toggle includes left/right/double icon rails; Side Toggle includes left/right action-rail orientation; Double Side Toggle includes V1/V2 and primary/secondary/black-primary-text right faces. Horizontal Word Toggle and Vertical Word Toggle each cover all five sizes × four documented skins. Do not imply unsupported sizes for other primitives.
-- Numeric Steppers (`StudioInlineStepper`, `StudioSplitStepper`) and `StudioVideoModule` / `StudioVideoSelector` were removed 2026-12-09 (STUDIO-41); they are not in the code, the CPL or the Representatives section.
+- Inline and Split Steppers were removed 2026-12-09 (STUDIO-41); numeric stepping uses the Counter family.
 - `StudioDoubleSplitWordCounter` keeps its solid primary value-pane fill and inherited primary/default numeral treatment; it must not receive the 50%-white/primary numeral-rest blend. Arrow and Side Toggle faces inherit their normal control text color. The 50% white/primary mix remains limited to the controls whose contract explicitly calls for it.
 - Bar Toggle geometry and fills are owned by `src/styles/studio-control-value-toggles.css` and consume generated `STUDIO_BAR_TOGGLE_TOKENS` variables: bar height equals tier text height, height-to-width ratio is 2.5:1, radius is tokenized, empty segments are 50% white/primary, and filled segments use the tokenized black fill. Its tooltip is shown only during focus-within on the rightmost filled bar and includes a secondary-color downspout. Bar geometry, tooltip, and generic split-rail stacking must not be reintroduced in `studio-control-distill-overrides.css`; generic split-rail stacking belongs to `studio-control-core.css`.
 - Double-split slider palette is secondary side rails, primary center track, and a 50% white/secondary active progress fill. Gallery copy must describe that exact implementation.

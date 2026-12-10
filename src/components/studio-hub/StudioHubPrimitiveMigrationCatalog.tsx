@@ -94,7 +94,6 @@ import {
   SubToolboxTooltip,
   SubToolboxLegendTooltip,
   SubToolboxTree,
-  SubToolboxVideoSelector,
   ToolboxHeaderCollapseButton,
   ToolboxHeaderHelpButton,
   ToolboxHeaderIconRail,
@@ -217,7 +216,6 @@ export const STUDIO_HUB_MIGRATED_FAMILIES = [
   "Media Review Panel",
   "Labeled Input",
   "Labeled Textarea",
-  "Video Selector",
   "Mini SubToolbox",
   "Full-Width Section Band",
   "Text + Badge Data Grid",
@@ -321,7 +319,6 @@ const CATALOG_PREVIEW_GEOMETRY: { [family: string]: CatalogPreviewGeometry } = {
   "Media Review Panel": { mode: "canvas", inlineUnits: 10.8, portraitStack: true },
   "Labeled Input": { mode: "field", inlineUnits: 5.2, portraitStack: true },
   "Labeled Textarea": { mode: "field", inlineUnits: 6.2, portraitStack: true },
-  "Video Selector": { mode: "canvas", inlineUnits: 7.4, portraitStack: true },
   "Mini SubToolbox": { mode: "canvas", inlineUnits: 6.4, portraitStack: true },
   "Full-Width Section Band": { mode: "field", inlineUnits: 6.4, portraitStack: true },
   "Text + Badge Data Grid": { mode: "canvas", inlineUnits: 8.2, portraitStack: true },
@@ -1099,19 +1096,6 @@ const PrimitiveMigrationControl: React.FC<{
   }
   if (name === "Labeled Textarea") {
     return <StudioTextArea variant="floating-label" level={level} sizeVariant="standard" label="DESCRIPTION" defaultValue="A long-form video description demonstrates the raised label while preserving the larger writing area." aria-label="Description" />
-  }
-  if (name === "Video Selector") {
-    return <SubToolboxVideoSelector
-      level={level}
-      value="a"
-      options={[
-        { value: "a", title: "EGYPT PART CLASH COPY", dateLabel: "SEP 24 26", durationLabel: "0:35" },
-        { value: "b", title: "THE ENTIRE NAPOLEONIC CAMPAIGN EXPLAINED IN ONE VERY LONG VIDEO TITLE", dateLabel: "SEP 20 26", durationLabel: "12:44" },
-      ]}
-      searchValue=""
-      onSearchValueChange={() => undefined}
-      searchIcon={<Search size={18} strokeWidth={3} />}
-    />
   }
   if (name === "Mini SubToolbox") {
     return <MiniSubToolbox

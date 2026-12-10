@@ -50,8 +50,8 @@ const CHECKLIST_DEMO: StudioChecklistItem[] = [
 
 /**
  * Confirmed catalog specimens for the redesigned dashboard → Studio modules.
- * Renders the intended look from the design images (icon+title,
- * checklist progress, spectrum surface, metric icons).
+ * Renders the intended look from the design images (accent rail, icon+title,
+ * checklist progress, spectrum surface, metric icons, ).
  *
  * Place at: src/components/studio-hub/StudioHubRedesignedModulesCatalog.tsx
  * Mount in StudioHubConfirmedPrimitiveCatalog (or Complete catalog) as:

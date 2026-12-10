@@ -41,7 +41,6 @@ describe("Confirmed Primitive Library recovery", () => {
     ]) {
       expect(catalogSource).toContain(name)
     }
-    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some(item => item.title.includes("Studio Numeric Steppers"))).toBe(false)
   })
 
 

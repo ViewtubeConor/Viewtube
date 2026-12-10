@@ -1,7 +1,7 @@
 import React from "react"
 import {
   Activity, BarChart3, Bookmark, CalendarDays, Clock3, DollarSign,
-  Eye, Heart, MessageCircle, MousePointerClick, Share2, ThumbsUp,
+  Eye, Heart, MessageCircle, MousePointerClick, Play, Share2, ThumbsUp,
   Timer, TrendingUp, Users, type LucideIcon,
 } from "lucide-react"
 import type { StudioControlSize } from "../tokens"
@@ -105,6 +105,15 @@ export function StudioMetricIcon({
       className={className}
     />
   )
+}
+
+export interface StudioVideoOption {
+  id: string
+  title: string
+  thumbnailUrl?: string | null
+  duration?: string
+  metadata?: string
+  status?: string
 }
 
 export const STUDIO_DASHBOARD_MIGRATION_PRIMITIVES = {

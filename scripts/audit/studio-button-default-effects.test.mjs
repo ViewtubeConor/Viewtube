@@ -16,7 +16,7 @@ testCase("button primitives own default shadows and paint-only transitions", () 
   assert.match(policy, /:active:not\(:disabled\)[\s\S]*?transform:\s*none !important/);
 });
 
-testCase("badges, fields and dropdown surfaces stay flat and stationary", () => {
+testCase("badges, fields, dropdown surfaces, cells stay flat and stationary", () => {
   assert.match(policy, /\.vt-studio-split-left-badge[\s\S]*?box-shadow:\s*none !important/);
   assert.match(policy, /\.vt-studio-dropdown-menu\s*\{\s*box-shadow:\s*none !important/);
   assert.match(policy, /:focus-visible[\s\S]*?outline:[\s\S]*?box-shadow:\s*none !important/);

@@ -70,7 +70,7 @@ A component used inside another composition remains listed in its owning categor
 
 ## Explicit exclusions
 
-- InlineStepper and SplitStepper are removed and are not part of the current component inventory or Confirmed catalog.
+- InlineStepper, SplitStepper, StudioVideoModule, StudioVideoSelector and SubToolboxVideoSelector are removed (STUDIO-41) and are not part of the current component inventory or Confirmed catalog.
 - Do not create a second text-field or dropdown family to represent layout variants.
 - Do not create a duplicate primitive family for compatibility wrappers.
 - Do not place dropdown menu primitives under Compositions.
