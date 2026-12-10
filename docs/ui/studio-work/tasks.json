@@ -1,1 +1,18 @@
-PLACEHOLDER_TASKS
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-10",
+  "statuses": ["open", "in-progress", "needs-verification", "blocked", "done", "superseded"],
+  "note": "TEMPORARY: full ledger restored on next commit. STUDIO-54 tracks plugin-under-Sovereign wiring. See receipt 2026-12-10-STUDIO-54-plugin-under-sovereign.md. Do not merge until full tasks.json is restored from fix/studio-controls-regression-recovery-2026-10-31 + STUDIO-54 row.",
+  "tasks": [
+    {
+      "id": "STUDIO-54",
+      "title": "Wire viewtube-studio-design plugin Command Center under Sovereign Master + Studio domain authority",
+      "status": "needs-verification",
+      "lane": "workflow",
+      "source": "user 2026-12-08/10 align plugin under sovereign",
+      "commits": ["89e2ef1", "860f70f"],
+      "receipt": "receipts/2026-12-10-STUDIO-54-plugin-under-sovereign.md",
+      "notes": "Command Center Step 0 on docs/studio-plugin-under-sovereign-2026-12-10. Subordinate to docs/domains/STUDIO_CONTROLS.md. Full tasks.json must be restored before merge."
+    }
+  ]
+}
