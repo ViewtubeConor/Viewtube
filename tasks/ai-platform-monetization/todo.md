@@ -218,3 +218,15 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 - [ ] Replace registry-derived unverified multipliers with invoice-backed rates before hosted paid generation is enabled.
 
 **Scope note:** this phase wires the existing operator controls into the Stripe checkout boundary. It does not enable or certify live billing, and it does not solve trusted provider execution or globally shared spend-window accounting.
+
+
+## Task-list integration refresh — 2026-12-10
+
+**Current target:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Current HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27` (includes merged PR #37).
+
+Crosswalk this workstream through `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md`. Reuse existing Task Index identities: VT-1502, VT-1520–1529, VT-1537–1542, VT-1725–1727, VT-1851–1853, VT-2190–2196, VT-2653 and VT-2778. Do not create local replacements.
+
+The local reference VT-2711 is not present in the current 1,577-task Task Index readback; retain it as an unresolved historical alias pending Task Authority resolution. The Task Index descriptions for 26 existing AI Platform tasks were expanded on 2026-12-10; no status or identity fields were changed.
+
+PR #37 is merged, but `TASKS_20_22_27_FINDINGS_2026-12-10.md` explicitly records that the repository caller-audit command, Vitest, typecheck and build were not run for that findings pass. Treat its delivered artifacts as source/contract evidence only, not runtime or release certification.
