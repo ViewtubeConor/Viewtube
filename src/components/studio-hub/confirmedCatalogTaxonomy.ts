@@ -114,7 +114,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Layout Builder · Module + Tool", family: "compositions" },
   { title: "Publishing Card · 5:7 Compound Composition", family: "compositions" },
   { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
-  { title: "Studio Recipes · Video Selector / Metadata Editor / Search Results", family: "compositions" },
+  { title: "Studio Recipes · Metadata Editor / Search Results", family: "compositions" },
   // 16 Overlays & Feedback
   { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
 ]
@@ -139,7 +139,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
   "StudioVideoCatalogDropdown", "StudioTagInputEditor",
-  "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock", "VideoSelectorRecipe", "MetadataEditorRecipe", "SearchResultsRecipe",
+  "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock", "MetadataEditorRecipe", "SearchResultsRecipe",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
 
