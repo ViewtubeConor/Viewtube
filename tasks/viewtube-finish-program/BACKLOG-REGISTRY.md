@@ -3,7 +3,7 @@
 **Status:** ACTIVE planning registry for unfinished cross-system work.  
 **Last reconciled:** 2026-12-10  
 **Target branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Inspected target HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
+**Inspected target code baseline HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
 **Authority:** `docs/programs/INTEGRATED_APPLICATION.md` owns cross-system program structure; `docs/governance/TASK_AUTHORITY.md` owns exact task identity and lifecycle. This registry is a scoped planning projection, not a second task ledger.
 
 This registry complements the active Settings redesign under `tasks/plan.md` and `tasks/todo.md`. Cross-system completion work lives in `tasks/viewtube-finish-program/`.
