@@ -3,7 +3,7 @@ import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublish
 import { StudioSplitTextInput, StudioSplitLeftTextInput, StudioSplitRightTextInput, StudioDoubleSplitTextInput, StudioResourceSplitButton } from "../../studio-ui"
 import { Check, Home, Info, Search, Settings2, Sparkles } from "lucide-react"
 import { StudioSplitAccordionCatalogSpecimens } from "./StudioSplitAccordionCatalogSpecimens"
-import { VideoSelectorRecipe, MetadataEditorRecipe, SearchResultsRecipe } from "../../studio-ui/recipes"
+import { MetadataEditorRecipe, SearchResultsRecipe } from "../../studio-ui/recipes"
 import ConfirmedSpecimenGrid from "./ConfirmedSpecimenGrid"
 import { StudioConfirmedModuleLayoutBuilder } from "./StudioConfirmedModuleLayoutBuilder"
 import { StudioDailyOracleModule, StudioInteractiveChecklist, StudioSpectrumSurface, StudioSplitIconSection, StudioToneIconTitleModule } from "../../studio-ui"
@@ -322,6 +322,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Button · V1–V7 · Proportional size grid": "Buttons",
   "Split Button Family · All Sizes × Left / Right / Double / Two-Line": "Split Buttons & Badges",
   "Dropdown Family · All Sizes × Single / Simple / Split-Left / Multi-Select": "Dropdowns",
+  "Studio Recipes · Metadata Editor / Search Results": "Studio Recipes",
   "StudioChatComposerDock · Message Composer Layout": "Chat Composer",
   "StudioRadio · All Five Sizes": "Choice Controls",
   "Compatibility Field Exports · Standard": "Compat Fields",
@@ -681,7 +682,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPublishingCard"><span>Publishing Card · STANDARD</span><StudioPublishingCard sizeVariant="standard" title="A CREATOR UPDATE" description="A representative publishing workflow card." tags={["VIEWTUBE", "CREATOR UPDATE"]} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLayoutBuilder"><span>Layout Builder · STANDARD</span><StudioLayoutBuilder /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioConfirmedModuleLayoutBuilder"><span>Module Layout Builder · STANDARD</span><StudioConfirmedModuleLayoutBuilder /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="VideoSelectorRecipe"><span>Video Selector Recipe · CONNECTED</span><VideoSelectorRecipe connected value="catalog-1" options={CATALOG_DROPDOWN_VIDEOS.map(video => ({ value: video.id, label: video.title }))} onChange={() => undefined} searchValue="" /></div>
+        
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="MetadataEditorRecipe"><span>Metadata Editor Recipe · STANDARD</span><MetadataEditorRecipe title="Creator strategy" description="A short description of the next upload." onTitleChange={() => undefined} onDescriptionChange={() => undefined} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="SearchResultsRecipe"><span>Search Results Recipe · QUERY STATE</span><SearchResultsRecipe query="retention" onQueryChange={() => undefined}><p style={{ margin: 0 }}>3 matching resources.</p></SearchResultsRecipe></div>
       </div>
@@ -1997,7 +1998,6 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       {(["supreme", "mini", "micro"] as const).map(size => <div className="vt-confirmed-variant is-full-row vt-confirmed-square-variant-row" key={size}><span>{size.toUpperCase()} · VARIANTS 1–4</span><div className="vt-confirmed-square-variant-grid">{(["v1", "v2", "v3", "v4"] as const).map(variant => <StudioCircleIconButton key={variant} icon={<Settings2 aria-hidden="true" />} label={size + " circle icon " + variant} variant={variant} sizeVariant={size} data-vt-library-component="StudioCircleIconButton" />)}</div></div>)}
       <div className="vt-confirmed-variant"><span>44px standard · disabled</span><StudioCircleIconButton icon={<Settings2 aria-hidden="true" />} label="Disabled circle icon button" variant="v1" sizeVariant="standard" disabled data-vt-library-component="StudioCircleIconButton" /></div>
     </Family>
-
     <Family
       title="StudioSpectrumTag · 16px Default + 20px Bracket"
       nonDefaultSettings={[
@@ -2171,18 +2171,14 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       </div>
     </Family>
     <Family
-      title="Studio Recipes · Video Selector / Metadata Editor / Search Results"
+      title="Studio Recipes · Metadata Editor / Search Results"
       nonDefaultSettings={[
         "Recipes are compositions of production primitives, not new primitives; each keeps its own props contract.",
-        "Video Selector shows the connected state; the same recipe owns the connection-required state via its connected prop.",
         "Metadata Editor composes StudioInput + StudioTextArea; Search Results composes StudioTextInput with a result region.",
       ]}
-      provenance={<Provenance primitive="VideoSelectorRecipe · MetadataEditorRecipe · SearchResultsRecipe" tsx="src/studio-ui/recipes/index.tsx" css="src/styles/studio-control-system.css" tokens="Recipes inherit the size and focus contract of the primitives they compose" imports={["src/studio-ui/recipes/index.tsx", "src/studio-ui/index.ts"]} />}
+      provenance={<Provenance primitive="MetadataEditorRecipe · SearchResultsRecipe" tsx="src/studio-ui/recipes/index.tsx" css="src/styles/studio-control-system.css" tokens="Recipes inherit the size and focus contract of the primitives they compose" imports={["src/studio-ui/recipes/index.tsx", "src/studio-ui/index.ts"]} />}
     >
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="VideoSelectorRecipe">
-        <span>VIDEO SELECTOR RECIPE · CONNECTED</span>
-        <VideoSelectorRecipe connected value="catalog-1" options={CATALOG_DROPDOWN_VIDEOS.map(video => ({ value: video.id, label: video.title }))} onChange={() => undefined} searchValue="" />
-      </div>
+
       <div className="vt-confirmed-variant is-full-row" data-vt-library-component="MetadataEditorRecipe">
         <span>METADATA EDITOR RECIPE</span>
         <MetadataEditorRecipe title="Creator strategy" description="A short description of the next upload." onTitleChange={() => undefined} onDescriptionChange={() => undefined} />
