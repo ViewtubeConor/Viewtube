@@ -329,7 +329,6 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Component Grid · Grid / Cell / Row": "Component Grid",
   "Layout Builder · Module + Tool": "Layout Builder",
   "Studio Spectrum + Metric Icons · Semantic Icon System": "Spectrum Icons",
-  "Studio Video Module · Thumbnail + Text Anatomy": "Video Module",
   "Studio Video Selector · Searchable Split-left Menu": "Video Selector",
   "Studio Text Input · Standalone + Simple + Floating + Fixed Label": "Text Input",
   "Studio Text Area · Standalone + Simple + Floating + Fixed Label": "Text Area",
