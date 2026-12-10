@@ -6,7 +6,7 @@
 **Status:** ACTIVE  
 **Target repository:** `ViewtubeConor/Viewtube`  
 **Target default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Inspected HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
+**Inspected code baseline HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
 **Purpose:** integrate the repository's active task lists and execution projections without creating a second task database, losing local work identifiers, or treating stale checklist states as canonical lifecycle.
 
 ## Authority and operating rules
@@ -21,7 +21,7 @@
 
 ## Current target evidence
 
-- Default branch HEAD: `ab21f8260a18034fb8bb09db51d7d94df9153f27`.
+- Code baseline inspected before the integration documentation commits: `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit).
 - HEAD is merge commit for PR #37 (AI credit charge and tier policy).
 - Task Index readback: 36 modules, 1,584 rendered tasks, 1,584 unique IDs, zero duplicate IDs. The base ROADMAP has 1,577 tasks; seven distinct code-audit additions (`vt-2706`–`vt-2712`) are also rendered.
 - The Task Index detail integration on this commit added/expanded 26 AI Platform task descriptions. No task IDs, `initialStatus` fields or lifecycle values were changed.
