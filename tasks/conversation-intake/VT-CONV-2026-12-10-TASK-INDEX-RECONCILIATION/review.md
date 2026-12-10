@@ -44,7 +44,12 @@ No second task database, status ledger or parallel backlog is introduced. The Va
 - Current default-branch HEAD: `ab21f8260a18034fb8bb09db51d7d94df9153f27` (PR #37 merge commit).
 - Added `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md` to inventory active task lists, map local aliases to existing VT identities, identify stale donor checklists and record unresolved aliases without creating a second ledger.
 - Expanded 26 existing AI Platform/Gemini Task Index descriptions, including model/tier policy, usage/credits, BYOK, Stripe, environment gates, prompt/model governance and donor alignment.
-- Task Index remains 1,577 unique IDs across 36 modules; no IDs or status fields changed.
+- The rendered Task Index contains 1,584 unique IDs across 36 modules (1,577 base ROADMAP tasks plus seven unique code-audit additions); no IDs or status fields were allocated or changed by this work.
 - Linked Finish Program, AI Platform and Vault task projections to the crosswalk. The older Finish Program evidence snapshot is explicitly marked provisional until refreshed against the current head; the Vault 2026-12-09 plan remains the controlling product plan over older Lane A–G checklist order.
-- The local One-Goal VT-2711 reference is absent from the current Task Index and remains an unresolved alias, not a newly allocated ID.
+- VT-2711 is present as one of seven unique code-audit additions in the `product-ux` module and covers the narrow Gemini API-key Save/Enter behavior. It is an existing identity, not a newly allocated ID.
 - The six earlier lifecycle proposals and the AI Control Center candidate remain pending Task Authority acceptance. No canonical lifecycle mutation occurred.
+
+
+## Task Index duplicate-ID correction — 2026-12-10
+
+The HTML previously merged `SOURCE_TASK_ADDITIONS` and `CODE_AUDIT_TASK_ADDITIONS` using module-local duplicate checks. A RED reproduction found 1,633 rendered rows, 1,584 unique IDs and 49 duplicate rows. The merge now uses a global ID set. GREEN validation confirms 1,584 rendered rows, 1,584 unique IDs, zero duplicates, and all seven unique code-audit additions (`vt-2706`–`vt-2712`) remain included. No lifecycle or `initialStatus` values changed.
