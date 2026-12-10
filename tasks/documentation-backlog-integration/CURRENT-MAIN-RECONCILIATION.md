@@ -245,7 +245,7 @@ Governance treatment:
 ## Current default-branch integration refresh — 2026-12-10
 
 **Target:** `fix/studio-controls-regression-recovery-2026-10-31`  
-**Inspected HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
+**Inspected code baseline HEAD:** `ab21f8260a18034fb8bb09db51d7d94df9153f27`  
 **Task Index:** 1,584 rendered unique tasks across 36 modules; zero duplicate IDs (1,577 base ROADMAP tasks + seven unique code-audit additions).
 
 The current source inventory and workstream crosswalk are recorded in `ACTIVE-WORK-CROSSWALK-2026-12-10.md`. It covers the Finish Program, One-Goal projection, AI Platform, Brain Quality, AI Systems Management, System Convergence, Vault, Toolbox Workflow, Studio Controls audit/regression/token cleanup, UI System Convergence, P1 integration, documentation integration, Priority-25 scaffolds, the Studio local workbook, and historical Settings/UI task donors.
