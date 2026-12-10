@@ -227,6 +227,6 @@ These are existing permanent IDs. The Task Index's embedded `initialStatus` valu
 
 Crosswalk this workstream through `tasks/documentation-backlog-integration/ACTIVE-WORK-CROSSWALK-2026-12-10.md`. Reuse existing Task Index identities: VT-1502, VT-1520–1529, VT-1537–1542, VT-1725–1727, VT-1851–1853, VT-2190–2196, VT-2653 and VT-2778. Do not create local replacements.
 
-The local reference VT-2711 is not present in the current 1,577-task Task Index readback; retain it as an unresolved historical alias pending Task Authority resolution. The Task Index descriptions for 26 existing AI Platform tasks were expanded on 2026-12-10; no status or identity fields were changed.
+VT-2711 is present in the Task Index as one of seven unique code-audit additions in the `product-ux` module. It covers the narrow inline Gemini API-key Save/Enter behavior; keep it distinct from the broader Task 20 key-state/picker wiring. Do not allocate a replacement ID. The Task Index descriptions for 26 existing AI Platform tasks were expanded on 2026-12-10. The rendered Task Index contains 1,584 unique IDs (1,577 base ROADMAP tasks plus seven unique code-audit additions); no status or identity fields were changed.
 
 PR #37 is merged, but `TASKS_20_22_27_FINDINGS_2026-12-10.md` explicitly records that the repository caller-audit command, Vitest, typecheck and build were not run for that findings pass. Treat its delivered artifacts as source/contract evidence only, not runtime or release certification.
