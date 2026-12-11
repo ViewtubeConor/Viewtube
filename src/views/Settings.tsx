@@ -65,7 +65,6 @@ const Settings: React.FC = () => {
   const [billingStatus, setBillingStatus] = useState<string | null>(null)
   const [currentEmail, setCurrentEmail] = useState("")
   const [customReferralCode, setCustomReferralCode] = useState("")
-  const [customTopupAmount, setCustomTopupAmount] = useState("50")
   const [notifyBilling, setNotifyBilling] = useState(() => localStorage.getItem("vt.settings.billing-alerts") !== "off")
   const [confirmation, setConfirmation] = useState<SettingsConfirmationKind | null>(null)
   const [confirmationText, setConfirmationText] = useState("")
@@ -265,27 +264,6 @@ const Settings: React.FC = () => {
     }
   }
 
-  const handleCustomTopup = async () => {
-    const amountUsd = Math.max(0, Number(customTopupAmount) || 0)
-    if (amountUsd <= 0) {
-      setBillingStatus("Enter a valid top-up amount.")
-      return
-    }
-    try {
-      setBillingStatus("Creating custom top-up checkout session...")
-      const session = await createCheckoutSession({
-        planId: "creator_plus",
-        successUrl: `${window.location.origin}/account?panel=billing`,
-        cancelUrl: `${window.location.origin}/account?panel=billing`,
-        mode: "topup",
-        topupSku: `custom_${amountUsd.toFixed(2)}`,
-      })
-      window.location.href = session.checkoutUrl
-    } catch (error) {
-      const message = error instanceof Error ? error.message : String(error)
-      setBillingStatus(isTopupStripeConfigError(message) ? "Custom top-up checkout is not configured yet." : `Custom top-up failed: ${message}`)
-    }
-  }
 
   const openConfirmation = (kind: SettingsConfirmationKind) => {
     confirmationTriggerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -339,7 +317,6 @@ const Settings: React.FC = () => {
         currentEmail={currentEmail}
         currentHandleValue={displayedChannelHandle}
         customReferralCode={customReferralCode}
-        customTopupAmount={customTopupAmount}
         dataResetStatus={dataResetStatus}
         entitlement={entitlement}
         exportStatus={exportStatus}
@@ -354,8 +331,6 @@ const Settings: React.FC = () => {
         onChoosePlan={handleChoosePlan}
         onConnectChannel={handleAccountAction}
         onCustomReferralCodeChange={setCustomReferralCode}
-        onCustomTopup={handleCustomTopup}
-        onCustomTopupAmountChange={setCustomTopupAmount}
         onDeleteAccount={() => openConfirmation("delete")}
         onDisconnectChannel={() => void handleDisconnectAccountChannel()}
         onExport={() => void handleExport()}
