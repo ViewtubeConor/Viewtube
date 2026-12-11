@@ -47,35 +47,33 @@ Rules:
 Rules:
 
 1. BYOK is not part of the general account or AI system. No plan includes it by default and no account has it by default.
-2. BYOK is available only as a special permission, in one of two ways: (a) it is included in specific upper-level plans named in the shared plans module, or (b) an administrator grants it to a specific account as a special feature.
-3. Each permission has a record: account, source (plan or admin grant), granted by, granted at, reason, optional expiry, and revoked at. Grants and revocations are audited. Only admins can create or revoke a grant.
+2. BYOK is available only as a special permission (the `byok` flag). A signed-in user requests it, and the owner approves it. The server records it on a server-side allow-list matched on the verified Google login email. Executive accounts can request it, but no plan includes it. See `SPECIALTY_ACCOUNTS_REFERRALS_AND_DEMO_SPEC_2026-12-10.md`.
+3. Each permission has a record: account, source, granted by, granted at, reason, optional expiry, and revoked at. Grants and revocations are audited. Only the owner can create or revoke a grant.
 4. The server enforces the permission. Every BYOK call checks the permission and a verified key. A client-supplied BYOK flag is ignored. An account without permission is rejected with a clear error. It is never silently charged to hosted credits and never silently run on a key.
-5. Accounts without the permission see no key entry, no key panel, and no BYOK copy in the Settings AI panel. Permitted accounts see the key card (empty, saved, validating, verified, degraded, invalid, revoked). The raw model list stays removed for everyone.
+5. Accounts without the permission see no key entry, no key panel, and no BYOK copy in the Settings AI panel; they see an access request card. Permitted accounts see the key card (empty, saved, validating, verified, degraded, invalid, revoked). The raw model list stays removed for everyone.
 6. Billing: BYOK calls charge no ViewTube credits, as before. Usage telemetry is still recorded. The operation envelope records billing mode BYOK and the permission source. A hosted fallback needs the user's consent. Revoking the permission stops BYOK use immediately.
-7. Because the permission belongs to an account, BYOK is not available signed out. This is an implication of the rule and is not yet confirmed.
-8. Key storage stays with the credential decision (task 21). That decision now applies only to permitted accounts.
+7. Because the permission belongs to an account, BYOK is not available signed out.
+8. Key storage stays with the credential decision (task 21). That decision now applies only to accounts with the `byok` flag.
 9. Marketing, onboarding, and help text must not describe BYOK as a free option or an alternative to credits.
 
 ### Open items for this section
 
-- Which plans include BYOK.
 - Whether admin grants expire by default.
-- What happens to keys that users already hold in browser storage (ignore with a notice, then scrub after a grace period, or another path).
+- There are no existing accounts, so no stored-key migration is needed. Keys left in browser storage by earlier builds are ignored and cleared.
 
 ## 3. What this changes in earlier documents
 
 - The research memo (digest 02) suggested BYOK as a paid-tier feature from a low entry plan and a capped free trial. This policy replaces that.
 - The Beta Launch Plan sequences BYOK first. Under this policy hosted credits are the general path, and BYOK is permissioned. The plan needs revising.
-- Domain authority section 3B lists credential mode as hosted, BYOK, or unavailable. BYOK there applies only to permitted accounts.
+- Domain authority section 3B lists credential mode as hosted, BYOK, or unavailable. BYOK there applies only to accounts with the flag.
 - Task 16 (BYOK bypass), task 20 (key panel), task 21 (credentials), and task 28 (billing mode) change as shown in `IMPLEMENTATION_PLAN.md`.
 
 ### Document status
 
 | Document | Status |
 |---|---|
-| `README.md` (this folder) | Updated 2026-12-10 |
-| `IMPLEMENTATION_PLAN.md` | Updated 2026-12-10 |
-| `MODEL_REFERENCE_AND_COST_GRID.md` | Updated 2026-12-10 |
+| `README.md`, `IMPLEMENTATION_PLAN.md`, `MODEL_REFERENCE_AND_COST_GRID.md` (this folder) | Updated 2026-12-10 |
+| New specs of 2026-12-10 (plans, specialty accounts, UI components, decision log) | Created 2026-12-10 |
 | `docs/domains/AI_PLATFORM_AND_MONETIZATION.md` | Pending |
 | `docs/Account.md` | Pending |
 | `GEMINI_TOKEN_USAGE_AND_CREDIT_SYSTEM_PLAN.md` | Pending |
@@ -91,4 +89,4 @@ Rules:
 
 Model floor: "The lowest permitted text and reasoning models are gemini-3.5-flash-lite and gemini-3.5-flash. No Gemini 3.1 model may be used anywhere. See MODEL_FLOOR_AND_BYOK_POLICY.md."
 
-BYOK: "BYOK is not part of the general account or AI system. It is a special permission available only to specific upper-level plans or granted to specific accounts by an administrator, and the server enforces it on every call. See MODEL_FLOOR_AND_BYOK_POLICY.md."
+BYOK: "BYOK is not part of the general account or AI system. It is a special permission, requested by a signed-in user and approved by the owner on a server-side allow-list, and the server enforces it on every call. See MODEL_FLOOR_AND_BYOK_POLICY.md."

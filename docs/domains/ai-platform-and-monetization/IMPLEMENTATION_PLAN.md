@@ -1,34 +1,38 @@
 # AI Platform Implementation Plan
 
 **Date:** 2026-12-09 (updated 2026-12-10)
-**Scope:** beta tasks 16, 19, 20, 22, 23, 24, 26, 27, 28
+**Scope:** beta tasks 16, 19, 20, 22, 23, 24, 26, 27, 28, and workstreams W1 to W12 (see `DECISION_LOG_AND_OPEN_ITEMS_2026-12-10.md`)
 **Assumption:** the beta branch deploys after 2027-01-01. Plan for January pricing and models.
 **Rules (PR #35):** no second registry, ledger, or runtime. The server computes cost. BYOK stays no-charge. Provider cost and markup stay internal.
 **Rules (2026-12-10, see `MODEL_FLOOR_AND_BYOK_POLICY.md`):**
 
 - **Model floor.** The lowest text and reasoning models are `gemini-3.5-flash-lite` and `gemini-3.5-flash`. No Gemini 3.1 model anywhere.
-- **BYOK is a special permission.** It is not part of the general account or AI system. It is limited to specific upper-level plans or granted to specific accounts by an admin, and the server enforces it on every call.
+- **BYOK is a special permission.** Not part of the general account or AI system. Granted through a server-side email allow-list after a request, and the server enforces it on every call.
+- **Plans and credits** follow `PLANS_PRICING_AND_CREDITS_SPEC_2026-12-10.md`.
 
 ## Order
 
 1. Now: scan callers (22) and check whether `main` uses models that end on 2026-12-15 (`gemini-4-argon`) or 2026-12-18 (`gemini-3.1-flash-tts-preview`). These dates affect only production.
-2. Weeks 1 to 2: ledger (16), then envelope (28), then plan contract and meter (19).
-3. Weeks 2 to 3: registry and probes (23), retirement migration (24), then gateway (26).
-4. Weeks 3 to 4: key panel (20) and prompt governance (27). Fixtures for 27 can start earlier.
+2. Weeks 1 to 2: ledger (16), then envelope (28), then plan contract and meter (19). Start W1 (plan contract) and W6 (special permissions) alongside.
+3. Weeks 2 to 3: registry and probes (23), retirement migration (24), then gateway (26). Start W2, W3, and W4.
+4. Weeks 3 to 4: key panel (20) and prompt governance (27). Fixtures for 27 can start earlier. Then W5, W8, and W9.
+5. After that: W7, W10, W11, and W12.
 
 ## 16. Server-authoritative reserve, settle, release (P0)
 
 - Diff Beta PR #1276 against `server/account-store.mjs`. Port the smallest slice.
 - Extend the existing credit ledger with entry types RESERVE, SETTLE, RELEASE, GRANT, REFUND. Store balances in milli-credits. Unique on (user, idempotency key, entry type). Reservations carry `expires_at`.
+- Credit buckets: allowance (with the rollover aging rule), referral and promo, bonus, purchased. Spend in that order.
 - Server derives cost from provider usage and the dated rate in the canonical registry. Ignore `payload.credits`.
 - Per-user advisory lock, a reaper for expired holds, partial settlement on aborted streams, and a small overdraft floor (about $0.05).
-- BYOK bypass only when the account holds the BYOK permission and the server has verified the key. Ignore any client-supplied BYOK flag. An account without the permission is rejected, never silently charged and never silently run on a key.
-- Tests: the donor's nine cases, plus tampered credits, two concurrent reserves on a small balance, expiry, abort, grouped rounding, and a BYOK call from an account without permission.
+- BYOK bypass only when the account holds the `byok` permission and the server has verified the key. Ignore any client-supplied BYOK flag. An account without the permission is rejected, never silently charged and never silently run on a key.
+- Unlimited accounts skip the debit but still meter and enforce the hidden ceiling.
+- Tests: the donor's nine cases, plus tampered credits, two concurrent reserves on a small balance, expiry, abort, grouped rounding, rollover aging, spending order, and a BYOK call from an account without permission.
 - Done when: tampered amounts are ignored, a double reserve on a short balance has exactly one winner, and an unpermitted BYOK call is rejected.
 
 ## 28. Metering, provenance, receipts
 
-- Operation envelope fields: operation and correlation IDs, requested and served model, prompt version, SDK and API version, usage by token type, billing mode (hosted, or BYOK for permitted accounts), BYOK permission source, cancellation state, idempotency key.
+- Operation envelope fields: operation and correlation IDs, requested and served model, prompt version, SDK and API version, usage by token type, billing mode (hosted, BYOK for permitted accounts, or unlimited), permission source, cancellation state, idempotency key.
 - One transaction writes envelope, ledger settle, trace, and receipt. Reuse BrainTrace and ToolReceipt owners.
 - Daily reconciliation against the Google billing export. Variance above 2% opens an alert.
 - Internal report: realized multiplier per tool (admin only).
@@ -36,11 +40,11 @@
 
 ## 19. Plan contract and credit meter UI
 
-- One shared plans module for client and server: packs, bonus tiers, plan allowances, round-up rule, and which plans include the BYOK permission (none by default).
-- Billing panel shows available, allowance, bonus, purchased, reserved, last quote versus settled. No cost, markup, or margin.
-- Remove the free-form top-up input. Fixed pack buttons only. Webhook: timestamp tolerance, one grant per period, unknown SKU fails closed (remove the 50,000-credit fallback).
-- Tooltip component: shows about X and up to Y credits before each call (see credit plan for accuracy rules).
-- Done when: a $25 purchase grants 2,750 credits once, even if webhooks repeat.
+- One shared plans module for client and server: plan IDs (`free`, `creator`, `creator_plus`, `creator_pro`, `executive`), prices, annual price, allowances, rollover rule, trial rules, top-up packs and bonus tiers, and the round-up rule. See W1 and W3.
+- Billing panel shows available, allowance, referral and promo, bonus, purchased, reserved, last quote versus settled. No cost, markup, or margin.
+- Remove the free-form top-up input and the legacy packs. Fixed pack buttons only. Webhook: timestamp tolerance, one grant per period, unknown SKU fails closed (remove the 50,000-credit fallback).
+- Tooltip component: shows about X and up to Y credits before each call.
+- Done when: a $25 purchase grants 2,625 credits once, even if webhooks repeat.
 
 ## 22. Caller inventory
 
@@ -55,7 +59,7 @@
 - Delete every `gemini-3.1*` entry (including `gemini-3.1-pro`) and every candidate below the floor. Unknown or banned IDs fail closed.
 - Candidates stay `selectable: false` until a live probe, an evaluation, and a dated rate exist. Unverified rate means blocked from hosted credits.
 - Probe script per key, project, and region: list models, then one-token calls on sentinel models. Sentinels are `gemini-3.5-flash-lite`, `gemini-4-hydrogen`, and `gemini-4-neon`. Add a check that `gemini-3.5-flash` is served as itself and not rerouted.
-- Probes for user keys run only for accounts that hold the BYOK permission.
+- Probes for user keys run only for accounts that hold the `byok` permission.
 
 ## 24. Retirement migration
 
@@ -76,11 +80,11 @@
 
 ## 20. Settings AI panel and key validation
 
-- Default view for every account: tier picker (Basic, Expert, Genius), usage, and credits. No key entry and no BYOK copy.
-- The key card appears only for accounts that hold the BYOK permission. It uses the validation state machine: empty, saved, validating, verified, degraded, invalid, revoked.
-- Test action is separate from model discovery. Remove the raw model picker for everyone. Show tier, not model IDs.
-- Status of work: the state logic (`geminiKeyState.ts`), the context status, and the Test key button are on PR #37. They are not yet gated by the permission. Gating comes with the server permission check.
-- Phase 1 validates through the server without storing. Vault storage waits on the credential decision (task 21), which now applies only to permitted accounts.
+- Default view for every account: tier picker (Basic, Expert, Genius), credit meter, and usage. No key entry and no BYOK copy.
+- The key card appears only for accounts that hold the `byok` flag. It uses the validation state machine: empty, saved, validating, verified, degraded, invalid, revoked. Accounts without the flag see an access request card.
+- Test action is separate from model discovery. Remove the raw model picker for everyone. Show tier, not raw model IDs (read-only model names and numbers may show in the header).
+- Status of work: the state logic (`geminiKeyState.ts`), the context status, and the Test key button are on PR #37. They are not yet gated by the permission. Gating comes with the server permission check (W6).
+- Phase 1 validates through the server without storing. Vault storage waits on the credential decision (task 21), which now applies only to accounts with the `byok` flag.
 
 ## 27. Prompt registry and quality governance
 
@@ -88,3 +92,7 @@
 - Add owner, version, schema, model settings, and fixture path. Golden fixtures per family for missing data, real zeros, conflicts, empty evidence, locked creator text, and prompt injection. Model settings never name a banned model.
 - CI: promptfoo fails closed on schema and safety. Calibrate any model judge on human labels.
 - Add the tag generation and ranking prompt family (see credit plan, section 7). A v2 output contract and fixtures are already on PR #37.
+
+## Workstreams W1 to W12
+
+Defined in `DECISION_LOG_AND_OPEN_ITEMS_2026-12-10.md`: plan contract (W1), credit buckets (W2), top-up packs and Stripe SKUs (W3), subscription lifecycle (W4), referrals (W5), special permissions and admin console (W6), demo and test accounts (W7), account UI components (W8), discounts (W9), legal, notifications, and support tools (W10), gating consolidation (W11), and regional pricing (W12). Workstream labels are not task IDs; the Task Authority assigns IDs.
