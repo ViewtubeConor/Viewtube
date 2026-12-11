@@ -59,6 +59,21 @@ test("reserves before provider execution and settles provider-reported usage", a
   assert.equal(result.receipt.usageSource, "provider_reported");
 });
 
+test("rejects unbounded output token limits before reserving credits", async () => {
+  const { gateway, calls } = fixture();
+  await assert.rejects(
+    gateway.generate({
+      userId: "user-1",
+      operationId: "op-token-limit",
+      modelId: "gemini-3.1-flash",
+      contents: "hello",
+      maxOutputTokens: 100_000,
+    }),
+    (error) => error.code === "invalid_output_limit",
+  );
+  assert.deepEqual(calls, []);
+});
+
 test("does not call provider when the provider rate is unverified", async () => {
   const { gateway, calls } = fixture({
     authorizeModel: async () => ({ ok: false, reason: "unverified_rate" }),
