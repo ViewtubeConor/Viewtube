@@ -52,18 +52,25 @@ test("rejects cached usage greater than total prompt usage", () => {
   }), /cached token count cannot exceed prompt token count/);
 });
 
-test("does not price hosted usage from an unverified provider rate", () => {
-  const result = priceGeminiUsage({
-    modelId: "gemini-3.5-flash-lite",
-    response: {
-      usageMetadata: {
-        promptTokenCount: 1000,
-        candidatesTokenCount: 100,
-        totalTokenCount: 1100,
+test("does not price hosted usage from an unverified provider rate, even when the global override is set", () => {
+  const previousOverride = process.env.VT_ALLOW_UNVERIFIED_RATES;
+  process.env.VT_ALLOW_UNVERIFIED_RATES = "1";
+  try {
+    const result = priceGeminiUsage({
+      modelId: "gemini-3.5-flash-lite",
+      response: {
+        usageMetadata: {
+          promptTokenCount: 1000,
+          candidatesTokenCount: 100,
+          totalTokenCount: 1100,
+        },
       },
-    },
-  });
+    });
 
-  assert.equal(result.ok, false);
-  assert.equal(result.reason, "unverified_rate");
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "unverified_rate");
+  } finally {
+    if (previousOverride === undefined) delete process.env.VT_ALLOW_UNVERIFIED_RATES;
+    else process.env.VT_ALLOW_UNVERIFIED_RATES = previousOverride;
+  }
 });
