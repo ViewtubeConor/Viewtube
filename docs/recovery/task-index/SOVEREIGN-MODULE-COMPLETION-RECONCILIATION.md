@@ -17,8 +17,8 @@ This report evaluates implementation evidence for all 35 existing Sovereign modu
 
 | Evidence classification | Count | Meaning |
 |---|---:|---|
-| Implemented / documented | 8 | The task's stated documentation or artifact outcome is present. This is not automatically Task Authority DONE. |
-| Partially implemented | 18 | A meaningful foundation exists, but one or more stated deliverables or verification gates remain. |
+| Implemented / documented | 9 | The task's stated documentation or artifact outcome is present. This is not automatically Task Authority DONE. |
+| Partially implemented | 17 | A meaningful foundation exists, but one or more stated deliverables or verification gates remain. |
 | Open / not evidenced | 8 | No sufficient implementation evidence was found in the inspected canonical sources. |
 | Policy conflict requiring disposition | 1 | The task wording conflicts with a newer governing privacy rule. |
 | **Total** | **35** | All existing IDs retained. |
@@ -41,7 +41,7 @@ The JSON and HTML were independently fetched from the audit base branch and the 
 
 The HTML module is `sovereign-master-system`. Its task IDs match the JSON export exactly: `vt-2940`–`vt-2974`.
 
-The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable.
+The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14.
 
 ## 3. Task-by-task assessment
 
@@ -56,7 +56,7 @@ Classification key:
 | `vt-2940` — Inventory Master documents, registries, schemas and workstreams | **PARTIAL** | The Master authority map, resource index, registry, provenance and program plan provide a substantial inventory. A complete canonical/supporting/duplicate/historical/missing classification across all workstream records is not evidenced. Finish the exhaustive inventory and reconcile unregistered sources. |
 | `vt-2941` — Reconcile PR #1290's 33 commits and nine files | **OPEN** | The referenced PR could not be resolved at `ViewtubeConor/Viewtube/pulls/1290` (GitHub returned 404). The HTML detail labels C7 UNVERIFIED. Identify the correct repository/PR and opening SHA before attempting ancestry reconciliation; do not infer merge state. |
 | `vt-2942` — Recover and land Task Index HTML donors with provenance | **IMPLEMENTED / DOCUMENTED** | The canonical HTML is present at the recovery path and `PROVENANCE.md` records the VT15 donor lineage, composition and limitations. VT14 recovery/schema reconciliation remains separately open under `vt-2943`. |
-| `vt-2943` — Reconcile VT14/VT15 schemas and preserve IDs | **PARTIAL** | The current 1,577-task base corpus, 35-task Sovereign module and unrecovered historical 1,598 claim are documented. VT14 donor bytes and row-level VT14↔VT15 parity remain unavailable. VNext cutover is separately approval-gated. |
+| `vt-2943` — Reconcile VT14/VT15 schemas and preserve IDs | **IMPLEMENTED / DOCUMENTED** | The prior Sovereign worklog records direct parsing of VT14 schema14 (1,297 unique rows across 35 modules) and VT15 schema15 (1,542 unique rows across 35 modules): VT14 is a strict subset, and VT15 adds 245 IDs. The 35 Sovereign IDs extend VT15 to the 1,577-row base corpus. The separate historical 1,598-row source remains unrecovered and explicitly UNKNOWN; this matches the task's fallback requirement. VNext writer/storage cutover remains a separate creator-approval gate. |
 | `vt-2944` — Audit Task Authority and bind Task Index; Crown read-only | **IMPLEMENTED / DOCUMENTED** | `TASK_AUTHORITY.md`, `TASK_INDEX_TASK_AUTHORITY_BIND.md`, the operating guide and Crown contract establish one Task Index UI/projection, Task Authority lifecycle ownership and Crown's read-only boundary. The receipt-backed writer is not certified and remains an explicit separate gap; this report does not claim it exists. |
 | `vt-2945` — Align lifecycle and eight UI states | **PARTIAL** | The bind defines all eight display-state mappings and separates lifecycle from health/priority. Runtime cycle, persistence and receipt-backed projection behavior remain unverified. |
 | `vt-2946` — Reconcile Conversation OS checkpoints and handoffs | **PARTIAL** | Conversation OS and Handoffs authorities exist; the optional `agentSession` schema and handoff contract tests were added. Complete end-to-end conversation/task/evidence linking, checkpoint behavior and agent resume scenarios. |
@@ -156,6 +156,7 @@ All source files below were fetched from `fix/studio-controls-regression-recover
 | `docs/recovery/task-index/PROVENANCE.md` | `da03889f467ae9d56aedfcc58d3d3a6a6f1258f0` |
 | `.github/workflows/governance-steward.yml` | `9fa4c29d0bf57b8a3c0590f128f3c2b07a7307e6` |
 | `tasks/conversation-intake/VT-CONV-2026-12-10-TASK-INDEX-RECONCILIATION/review.md` | `18426eb4f5004e65f81f6891b2f56a0da6268d96` |
+| `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json` | `35661782ee9be1ead86acf3cf8844523318a0c8b` |
 | `.viewtube/exchange/missions/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12.json` | `e3375d6ee906074071e7b321f55f04c91ce85a44` |
 | `.viewtube/exchange/receipts/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12__partial-01.json` | `afa1ed08269ef179b6434df238f0440585b792d3` |
 | `.viewtube/exchange/decisions/VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12.json` | `3ba71e97a54596cfcf9605952a3876022cf5b34a` |
