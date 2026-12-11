@@ -424,11 +424,11 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
                     <span>COUNTER · SPLIT LEFT</span>
                     <ConfirmedCounterSpecimen layout="left" size="standard" value={counterLeftValue} onValueChange={setCounterLeftValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen split-left counter" />
                   </div>
-        <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter">
+        <div className="vt-confirmed-primitive-grid-cell">
                     <span>COUNTER · SPLIT RIGHT</span>
                     <ConfirmedCounterSpecimen layout="right" size="standard" value={counterRightValue} onValueChange={setCounterRightValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen split-right counter" />
                   </div>
-        <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter">
+        <div className="vt-confirmed-primitive-grid-cell">
                     <span>COUNTER · DOUBLE SPLIT</span>
                     <ConfirmedCounterSpecimen layout="double" size="standard" value={counterDoubleValue} onValueChange={setCounterDoubleValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen double-split counter" />
                   </div>
@@ -585,9 +585,9 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><ConfirmedWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.word.representative.size} skin={CONFIRMED_TOGGLE_SPECIMENS.word.representative.skin} words={CONFIRMED_TOGGLE_SPECIMENS.word.representative.words} value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><ConfirmedVerticalWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.size} variant={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.variant} words={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.words} value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO COUNTERS · THREE LAYOUTS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter"><span>Studio Counters · SPLIT LEFT · STANDARD</span><ConfirmedCounterSpecimen layout="left" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-left representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><ConfirmedCounterSpecimen layout="right" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={sideCounterValue} onValueChange={setSideCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-right representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><ConfirmedCounterSpecimen layout="double" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={counterValue} onValueChange={setCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter double-split representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT LEFT · STANDARD</span><ConfirmedCounterSpecimen layout="left" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-left representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><ConfirmedCounterSpecimen layout="right" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={sideCounterValue} onValueChange={setSideCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-right representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><ConfirmedCounterSpecimen layout="double" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={counterValue} onValueChange={setCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter double-split representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter"><span>Double Split Side Text Counter · STANDARD</span><StudioDoubleSplitSideTextCounter size="standard" actionSide="left" value={doubleSplitSideTextValue} onValueChange={setDoubleSplitSideTextValue} resetValue="42" ariaLabel="Double split side text counter standard representative" /></div>
@@ -689,7 +689,7 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
       nonDefaultSettings={[...CONFIRMED_COUNTER_SPECIMENS.nonDefaultSettings]}
       provenance={<Provenance primitive={CONFIRMED_COUNTER_SPECIMENS.primitive + " (layout: left | right | double)"} tsx={CONFIRMED_COUNTER_SPECIMENS.provenance.tsx} css={CONFIRMED_COUNTER_SPECIMENS.provenance.css} tokens={CONFIRMED_COUNTER_SPECIMENS.provenance.tokens} imports={[...CONFIRMED_COUNTER_SPECIMENS.provenance.imports]} />}
     >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioCounter">
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row">
         <div className="vt-confirmed-counter-size-rows">
           <div className="vt-confirmed-counter-size-row"><small>60px SUPREME</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={supremePrimary} onValueChange={setSupremePrimary} size="supreme" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Supreme counter" /></div></div>
           <div className="vt-confirmed-counter-size-row"><small>44px STANDARD</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={standardPrimary} onValueChange={setStandardPrimary} size="standard" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Standard counter" /></div></div>
@@ -698,13 +698,13 @@ const ConfirmedStudioCounterFamily: React.FC = () => {
           <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={microPrimary} onValueChange={setMicroPrimary} size="micro" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Micro counter" /></div></div>
         </div>
       </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter">
+      <div className="vt-confirmed-variant is-full-row">
         <strong>STUDIO COUNTERS · SPLIT LEFT</strong>
         <div className="vt-confirmed-counter-size-rows">
           {CONFIRMED_COUNTER_SPECIMENS.sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{CONFIRMED_COUNTER_SPECIMENS.sizeLabels[size]}</small><ConfirmedCounterSpecimen layout="left" value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel={size + " split-left counter"} /></div>)}
         </div>
       </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter">
+      <div className="vt-confirmed-variant is-full-row">
         <strong>STUDIO COUNTERS · SPLIT RIGHT</strong>
         <div className="vt-confirmed-counter-size-rows">
           {CONFIRMED_COUNTER_SPECIMENS.sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{CONFIRMED_COUNTER_SPECIMENS.sizeLabels[size]}</small><ConfirmedCounterSpecimen layout="right" value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel={size + " split-right counter"} /></div>)}
