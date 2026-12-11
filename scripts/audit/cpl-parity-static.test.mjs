@@ -43,3 +43,45 @@ test("non-specimen register has no unknown stale entries", () => {
 test("unsorted never silently falls back to Compositions", () => {
   assert.match(taxonomy, /return "unsorted"/)
 })
+
+test("browser probe waits for the lazy-loaded confirmed track", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /waitForSelector.*data-vt-library-track.*data-vt-confirmed-representatives/)
+  assert.match(probe, /data-vt-library-track=['"]confirmed/)
+})
+
+test("browser probe measures the primitive control, not only its specimen wrapper", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /data-vt-studio-control/)
+  assert.match(probe, /Number\.parseFloat\(getComputedStyle\(target\)\.height\)/)
+  assert.match(probe, /LAYOUT_PROPS/)
+})
+
+test("browser probe refuses to call wrapper fallbacks confirmed parity matches", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /UNVERIFIED_TARGET/)
+  assert.match(probe, /semanticSignature/)
+  assert.match(probe, /MISMATCHED_TARGET/)
+})
+
+test("specimen pairing uses measured control height as its tier, not authored size attributes", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /Number\.parseFloat\(getComputedStyle\(target\)\.height\)/)
+  assert.match(probe, /measuredTier/)
+  assert.match(probe, /data-vt-library-component.*measuredTier/)
+  assert.doesNotMatch(probe, /target\.getAttribute\([\"']data-size[\"']\).*\|\|/)
+})
+
+test("browser probe uses component-specific targets and semantic variants", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /StudioArrowToggle:.*vt-studio-value-toggle__face/)
+  assert.match(probe, /StudioSlider:.*input\[type=/)
+  assert.match(probe, /eventKind: specimen\.getAttribute\("data-event-kind"\)/)
+  assert.match(probe, /name === "StudioSlider" \? props\.filter/)
+})
+
+
+test("browser probe expands collapsed specimen groups before measuring tiers", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /querySelectorAll\(["']details["']\).*details\.open = true/)
+})
