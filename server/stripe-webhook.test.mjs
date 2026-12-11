@@ -186,3 +186,29 @@ test("an event without a usable identity grants no key", () => {
   assert.equal(resolveGrantPeriodKey({ type: "invoice.paid", data: { object: { subscription: "sub_9" } } }), null);
   assert.equal(isDuplicateGrant({ lastGrantPeriodKey: "anything", grantPeriodKey: null }), false);
 });
+
+
+// --- Governed AI credit packs (new pack_* namespace) --------------------------
+
+test("new AI credit packs resolve to their published base plus bonus credits", async () => {
+  const { resolveCreditPackGrant } = await import("./stripe-webhook.mjs");
+  assert.deepEqual(resolveCreditPackGrant("pack_10"), {
+    ok: true, sku: "pack_10", credits: 1000, baseCredits: 1000, bonusCredits: 0, priceUsd: 10,
+  });
+  assert.deepEqual(resolveCreditPackGrant("pack_25"), {
+    ok: true, sku: "pack_25", credits: 2750, baseCredits: 2500, bonusCredits: 250, priceUsd: 25,
+  });
+  assert.deepEqual(resolveCreditPackGrant("pack_50"), {
+    ok: true, sku: "pack_50", credits: 5500, baseCredits: 5000, bonusCredits: 500, priceUsd: 50,
+  });
+  assert.deepEqual(resolveCreditPackGrant("pack_100"), {
+    ok: true, sku: "pack_100", credits: 12500, baseCredits: 10000, bonusCredits: 2500, priceUsd: 100,
+  });
+});
+
+test("unknown AI credit pack SKUs fail closed", async () => {
+  const { resolveCreditPackGrant } = await import("./stripe-webhook.mjs");
+  for (const sku of ["pack_5", "pack_999", "topup_25", "", null, undefined]) {
+    assert.equal(resolveCreditPackGrant(sku).ok, false, String(sku));
+  }
+});
