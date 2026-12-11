@@ -10,7 +10,7 @@ const fixture = (overrides = {}) => {
     estimateCredits: async () => ({ ok: true, credits: 80 }),
     reserveCredits: async (input) => {
       calls.push(["reserve", input]);
-      return { allowed: true, reservationId: "reservation-1" };
+      return { allowed: true, duplicate: false, status: "reserved", reservationId: "reservation-1" };
     },
     executeProvider: async (input) => {
       calls.push(["provider", input]);
