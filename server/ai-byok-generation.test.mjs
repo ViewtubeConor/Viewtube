@@ -24,6 +24,7 @@ test("checks permission before provider use and records no-charge BYOK usage", a
   const { service, calls } = fixture();
   const result = await service.generate({
     userId: "user-1",
+    operationId: "byok-op-1",
     verifiedGoogleEmail: "creator@example.com",
     emailVerified: true,
     apiKey: "AIzaSyA-valid-test-key-123456789",
@@ -45,6 +46,7 @@ test("does not invoke provider or record usage when permission is denied", async
   await assert.rejects(
     service.generate({
       userId: "user-1",
+      operationId: "byok-op-2",
       verifiedGoogleEmail: "creator@example.com",
       emailVerified: true,
       apiKey: "AIzaSyA-valid-test-key-123456789",
@@ -62,6 +64,7 @@ test("does not record usage if provider metadata is invalid", async () => {
   });
   await assert.rejects(service.generate({
     userId: "user-1",
+    operationId: "byok-op-1",
     verifiedGoogleEmail: "creator@example.com",
     emailVerified: true,
     apiKey: "AIzaSyA-valid-test-key-123456789",
@@ -75,6 +78,7 @@ test("never records the raw key or prompt in usage telemetry", async () => {
   const { service, calls } = fixture();
   await service.generate({
     userId: "user-1",
+    operationId: "byok-op-1",
     verifiedGoogleEmail: "creator@example.com",
     emailVerified: true,
     apiKey: "AIzaSyA-valid-test-key-123456789",
