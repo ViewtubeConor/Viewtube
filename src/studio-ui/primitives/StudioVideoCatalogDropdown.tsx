@@ -141,6 +141,30 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
     if (!Number.isFinite(numeric)) return 0
     return /m/i.test(views) ? numeric * 1_000_000 : /k/i.test(views) ? numeric * 1_000 : numeric
   }
+  const formatViewCount = (raw?: string) => {
+    const numeric = parseViews(raw)
+    if (!Number.isFinite(numeric) || numeric <= 0) return "0"
+    const trim = (value: number) => (value >= 100 ? String(Math.round(value)) : value >= 10 ? String(Math.round(value)) : value.toFixed(1))
+    if (numeric < 1000) return String(Math.round(numeric)).slice(0, 3)
+    if (numeric < 1_000_000) return `${trim(numeric / 1_000)}K`
+    if (numeric < 1_000_000_000) return `${trim(numeric / 1_000_000)}M`
+    return `${trim(numeric / 1_000_000_000)}B`
+  }
+  const formatDate = (raw?: string) => {
+    if (!raw) return "--/--/--"
+    const parsed = new Date(raw)
+    if (Number.isNaN(parsed.getTime())) return raw
+    return `${parsed.getMonth() + 1}/${parsed.getDate()}/${String(parsed.getFullYear()).slice(2)}`
+  }
+  const formatClock = (raw?: string) => {
+    if (!raw) return "--:--:--"
+    const parts = raw.split(":").map(part => part.trim())
+    if (!parts.length || parts.some(part => part === "" || Number.isNaN(Number(part)))) return raw
+    const pad = (value: string) => value.padStart(2, "0")
+    if (parts.length >= 3) return `${pad(parts[0])}:${pad(parts[1])}:${pad(parts[2])}`
+    if (parts.length === 2) return `00:${pad(parts[0])}:${pad(parts[1])}`
+    return `00:00:${pad(parts[0])}`
+  }
   const visible = matchesFormat.slice().sort((a, b) => {
     if (activeSort === "VIEWS") return parseViews(b.viewCount) - parseViews(a.viewCount)
     if (activeSort === "LENGTH") return parseSeconds(b.duration) - parseSeconds(a.duration)
@@ -261,25 +285,25 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
               type="search"
               autoComplete="off"
             />
-          </div>
-          <div className="vt-studio-video-catalog-menu__filters">
-            <StudioSideToggle
-              size="mini"
-              options={STUDIO_VIDEO_FORMAT_OPTIONS}
-              value={activeFormat}
-              onValueChange={setFormat}
-              ariaLabel={`Filter ${label} by format`}
-              className="vt-studio-video-catalog-filter-toggle"
-            />
-            <span className="vt-studio-video-catalog-menu__filters-label">SORT BY:</span>
-            <StudioSideToggle
-              size="mini"
-              options={STUDIO_VIDEO_SORT_OPTIONS}
-              value={activeSort}
-              onValueChange={setSort}
-              ariaLabel={`Sort ${label}`}
-              className="vt-studio-video-catalog-sort-toggle"
-            />
+            <div className="vt-studio-video-catalog-menu__filters">
+              <StudioSideToggle
+                size="mini"
+                options={STUDIO_VIDEO_FORMAT_OPTIONS}
+                value={activeFormat}
+                onValueChange={setFormat}
+                ariaLabel={`Filter ${label} by format`}
+                className="vt-studio-video-catalog-filter-toggle"
+              />
+              <span className="vt-studio-video-catalog-menu__filters-label">SORT BY:</span>
+              <StudioSideToggle
+                size="mini"
+                options={STUDIO_VIDEO_SORT_OPTIONS}
+                value={activeSort}
+                onValueChange={setSort}
+                ariaLabel={`Sort ${label}`}
+                className="vt-studio-video-catalog-sort-toggle"
+              />
+            </div>
           </div>
           <div id={listId} className="vt-studio-video-catalog-menu__list" role="listbox" aria-label={label} aria-busy={loading || undefined}>
             {loading ? (
@@ -297,9 +321,9 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
                 <span className="vt-studio-video-catalog-option__thumb"><Thumb video={option} tone={options.indexOf(option)} /></span>
                 <span className="vt-studio-video-catalog-option__title">{option.title}</span>
                 <span className="vt-studio-video-catalog-option__tags">
-                  <StudioSpectrumTag label={option.viewCount ?? "0 VIEWS"} spectrumKey={`views-${option.id}`} size="16px" />
-                  <StudioSpectrumTag label={option.duration ?? "--:--"} spectrumKey={`length-${option.id}`} size="16px" />
-                  <StudioSpectrumTag label={option.publishedAt ?? "NO DATE"} spectrumKey={`date-${option.id}`} size="16px" />
+                  <StudioSpectrumTag label={`${formatViewCount(option.viewCount)} VIEWS`} spectrumKey={`views-${option.id}`} size="16px" />
+                  <StudioSpectrumTag label={formatClock(option.duration)} spectrumKey={`length-${option.id}`} size="16px" />
+                  <StudioSpectrumTag label={formatDate(option.publishedAt)} spectrumKey={`date-${option.id}`} size="16px" />
                 </span>
               </button>
             )) : (

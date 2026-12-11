@@ -1,7 +1,7 @@
 import React from "react"
 import "../../styles/studio-control-entry.css"
 import { getAlphabeticalSpectrumColor } from "../../styles/toolboxPalette"
-import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Heart as HeartIcon, Plus, RefreshCw, RotateCcw, Settings2, ThumbsUp, Upload } from "lucide-react"
+import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Download, Heart as HeartIcon, Plus, RefreshCw, Settings2, ThumbsUp, Upload } from "lucide-react"
 import { STUDIO_CONTROL_SIZE_CONTRACT, STUDIO_DROPDOWN_TOKENS, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize, type StudioControlInteractiveSize, type StudioIconSizeVariant } from "../tokens"
 import { useStudioInteractionFocus } from "./useStudioInteractionFocus"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
@@ -2573,20 +2573,26 @@ const StudioCounterResetRailButton: React.FC<{
   disabled?: boolean
   label: string
   onClick: () => void
-}> = ({ size, disabled, label, onClick }) => (
-  <button
-    type="button"
-    className="vt-studio-side-counter__reset"
-    data-vt-studio-counter-reset="true"
-    data-size={size}
-    aria-label={label}
-    title={label}
-    disabled={disabled}
-    onClick={onClick}
-  >
-    <RotateCcw aria-hidden="true" focusable="false" />
-  </button>
-)
+}> = ({ size, disabled, label, onClick }) => {
+  const [spinKey, setSpinKey] = React.useState(0)
+  return (
+    <button
+      type="button"
+      className="vt-studio-side-counter__reset"
+      data-vt-studio-counter-reset="true"
+      data-size={size}
+      data-spin={spinKey > 0 ? "true" : undefined}
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      onClick={() => { setSpinKey(key => key + 1); onClick() }}
+    >
+      <span className="vt-studio-side-counter__reset-icon" key={spinKey} aria-hidden="true">
+        <RefreshCw focusable="false" />
+      </span>
+    </button>
+  )
+}
 
 /** Up/down action stack shared by the double-split side counters and bar toggle. */
 export const StudioSideCounterActionStack: React.FC<{

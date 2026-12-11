@@ -9,11 +9,11 @@
    changes.
 
    Geometry contract
-     rest    translate(-3px, -3px)   shadow 3px 3px  (the shadow fills the
+     rest    translate(-6px, -6px)   shadow 6px 6px  (the shadow fills the
                                      button's standard, un-lifted location)
-     hover   translate(-1.5px,-1.5px) shadow 1.5px 1.5px
+     hover   translate(-3px, -3px)   shadow 3px 3px
      press   translate(0, 0)          shadow 0        (seated in the standard
-                                     location; the full 3px of lift is spent)
+                                     location; the full 6px of lift is spent)
      The shadow is 50% secondary, so the pair's second colour reads as a cast
      rather than a second border.
 
@@ -23,8 +23,8 @@
    ========================================================================== */
 
 .vt-studio-beta-button-design {
-  --vt-beta-button-lift: 3px;
-  --vt-beta-button-hover-lift: 1.5px;
+  --vt-beta-button-lift: 6px;
+  --vt-beta-button-hover-lift: 3px;
   --vt-beta-button-shadow-color: color-mix(in srgb, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) 50%, transparent);
   --vt-beta-button-shadow: var(--vt-beta-button-lift) var(--vt-beta-button-lift) 0 var(--vt-beta-button-shadow-color);
   --vt-beta-button-timing: 120ms cubic-bezier(.2, .8, .2, 1);

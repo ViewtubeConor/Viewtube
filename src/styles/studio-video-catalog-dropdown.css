@@ -10,6 +10,7 @@ html body .vt-studio-video-catalog-dropdown {
      derived from it so the image section is always exactly 16:9 (plus the one divider stroke). */
   --vt-video-row-h: calc(var(--vt-studio-control-height) * 1.4);
   --vt-video-row-thumb: calc(var(--vt-video-row-h) * 16 / 9 + var(--vt-studio-control-stroke, 3px));
+  --vt-video-tag-col: calc(var(--vt-studio-control-height) * 2.6);
 }
 html body .vt-studio-video-catalog-dropdown.is-split-left button[data-vt-studio-control="true"][data-dropdown-trigger="true"][data-size] {
   /* !important: the shared trigger rule carries a long :not() chain that outranks any plain selector. */
@@ -47,6 +48,15 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   background: var(--vt-studio-control-accent, var(--pair-a));
   border-bottom: var(--vt-studio-control-stroke, 3px) solid #000;
 }
+.vt-studio-video-catalog-menu__filters {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
+  padding: 4px 0 0; background: transparent;
+}
+.vt-studio-video-catalog-menu__filters-label {
+  font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
+  font-size: calc(var(--vt-studio-control-height, 44px) * .28);
+  font-weight: 1000; line-height: 1; color: #000; text-transform: uppercase;
+}
 .vt-studio-video-catalog-menu__list { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 .vt-studio-video-catalog-menu__status {
   padding: 12px 8px; text-align: center; font-weight: 1000; text-transform: uppercase; color: #000;
@@ -57,7 +67,7 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
    ONE vertical divider only. */
 .vt-studio-video-catalog-option {
   box-sizing: border-box; display: grid; align-items: stretch;
-  grid-template-columns: var(--vt-video-row-thumb) minmax(0, 1fr);
+  grid-template-columns: var(--vt-video-row-thumb) minmax(0, 1fr) var(--vt-video-tag-col, auto);
   width: 100%; margin: 0; padding: 0;
   height: var(--vt-video-row-h); min-height: var(--vt-video-row-h); max-height: var(--vt-video-row-h);
   border: 0; border-radius: 0; background: #fff; color: #000;
@@ -82,6 +92,18 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   align-self: center; min-width: 0; padding: 0 8px; overflow: hidden; line-height: 1.15; text-transform: uppercase;
   display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
   white-space: normal !important; overflow-wrap: anywhere;
+}
+/* Right-hand statistic column: three stacked badges, all the same width and
+   flush to the right edge of the row. */
+.vt-studio-video-catalog-option__tags {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: center;
+  gap: calc(var(--vt-studio-control-stroke, 3px) * .6);
+  box-sizing: border-box; min-width: 0; width: auto;
+  padding: 4px 6px 4px 4px;
+}
+.vt-studio-video-catalog-option__tags > * {
+  box-sizing: border-box; width: 100%; min-width: 0;
+  justify-content: flex-end; text-align: right;
 }
 /* Selected row: the colour fill is the only indicator. */
 .vt-studio-video-catalog-option[data-selected="true"] { background: var(--vt-studio-control-secondary, var(--pair-b)); }
