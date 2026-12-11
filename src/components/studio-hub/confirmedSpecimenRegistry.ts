@@ -50,6 +50,13 @@ export const CONFIRMED_SPECIMEN_REGISTRY = {
   leftWordCounter: {
     primitive: "StudioLeftWordCounter",
     sizes: ["supreme", "standard", "compact", "mini", "micro"] as const satisfies ReadonlyArray<StudioLeftWordCounterProps["size"]>,
+    sizeLabels: {
+      supreme: "60px SUPREME",
+      standard: "44px STANDARD",
+      compact: "28px COMPACT",
+      mini: "20px MINI",
+      micro: "12px MICRO",
+    },
     states: [
       { value: 1, label: "ONE · PRIMARY" },
       { value: 2, label: "TWO · SECONDARY" },
