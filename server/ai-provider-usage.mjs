@@ -28,6 +28,9 @@ export const extractGeminiUsage = (response) => {
   const reportedTotal = metadata.totalTokenCount === undefined
     ? promptTokenCount + outputTokens + thinkingTokens
     : readCount(metadata.totalTokenCount, "totalTokenCount");
+  if (!Number.isSafeInteger(reportedTotal)) {
+    throw new Error("Gemini total token count must be a non-negative safe integer.");
+  }
 
   if (cachedInputTokens > promptTokenCount) {
     throw new Error("Gemini cached token count cannot exceed prompt token count.");
@@ -65,6 +68,7 @@ export const priceGeminiUsage = ({ modelId, response, at, markup } = {}) => {
     },
     ...(at === undefined ? {} : { at }),
     ...(markup === undefined ? {} : { markup }),
+    allowUnverified: false,
   });
 
   if (!pricing.ok) return { ok: false, reason: pricing.reason, modelId: pricing.modelId, usage };
