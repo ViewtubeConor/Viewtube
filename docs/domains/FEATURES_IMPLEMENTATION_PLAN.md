@@ -261,4 +261,24 @@ A verification receipt must identify the commit/build, environment, account mode
 
 The initial repository crosswalk is complete and recorded in `docs/domains/FEATURES_RECONCILIATION.md`. It validates the presence of the cited source/document paths and the existence of all referenced Task Index IDs. It does not certify production wiring, end-to-end behavior, current task lifecycle, or release readiness.
 
-No application runtime code has been changed as part of this documentation reconciliation. The next implementation work should begin with Wave 0 verification and the highest-priority beta-critical gaps, not broad new feature construction.
+### First-pass Wave 0 findings
+
+The first maturity pass inspected FTR-001–FTR-009 and confirmed several material implementation boundaries:
+
+- **Post-publication analytics:** the outcome pipeline is called from canonical sync and has focused tests; authenticated deployed execution and failure/retry behavior still require verification.
+- **Brain evidence:** evidence records and quality logic exist; exact current prompt/grade/snapshot parity and full creator-facing evidence explorer coverage remain to be certified.
+- **CSV + Sheets:** Google Sheets is currently represented as a file-import source, not a proven live Sheets API sync. CSV mobile rehydration and merge/conflict behavior need end-to-end verification.
+- **Projects:** Project Builder, Calendar and Project→ContentBuild/Video Package identity bridges exist; persistence and cross-tool handoffs still need certification.
+- **YouTube API:** the typed API stabilization tracker remains explicitly partially complete.
+- **OAuth:** server-side auth/account storage exists, but production durability depends on PostgreSQL configuration; the account store falls back to development-file mode when `DATABASE_URL` is absent.
+- **Asset Engine / ContentBuild:** the repository and generation workflow exist, but the inspected ContentBuild adapter uses browser localStorage and memory fallback. Server-backed cross-device durability is not established.
+- **Channel profile:** the profile and Brain prompt integration exist, but the current adapter uses localStorage and the channel-context implementation record still lists automated build/test verification as pending.
+- **Vault:** the real workbench and substantial import/search/inspection operations exist, but asset and operation storage are browser-local; server authorization, durable worker/media storage and runtime certification remain open. The 2026-12-09 Vault Domain plan is the controlling simplification plan.
+
+**Foundational dependency:** durable account-scoped storage is a shared gap across ContentBuild, Vault and Brain context. Do not solve it with three independent feature stores. Identify or establish the single approved backend ownership boundary and migrate through the existing domain contracts.
+
+**Configuration dependency:** verify production `DATABASE_URL` and server storage mode before declaring account/session persistence ready.
+
+**Scope dependency:** do not turn Google Sheets file import into an assumed live API integration; do not expand Vault subtoolboxes beyond the current simplified creator library/import plan.
+
+No application runtime code has been changed as part of this documentation reconciliation. Continue Wave 0 across FTR-010–FTR-049, then turn verified gaps into task continuations or Task Authority proposals. Begin runtime implementation only against a named, evidence-backed beta-critical gap—not broad new feature construction.
