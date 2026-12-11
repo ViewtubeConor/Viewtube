@@ -9,6 +9,7 @@ const fixture = (overrides = {}) => {
   const calls = [];
   const service = createPermissionedByokGeneration({
     authorizePermission: async (input) => { calls.push(["permission", input]); return grant; },
+    authorizeModel: async ({ model }) => ({ ok: true, modelId: model }),
     executeProvider: async (input) => {
       calls.push(["provider", input]);
       return { text: "BYOK result", usageMetadata: { promptTokenCount: 12, candidatesTokenCount: 8, totalTokenCount: 20 } };
