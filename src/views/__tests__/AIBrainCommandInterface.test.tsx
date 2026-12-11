@@ -16,12 +16,11 @@ import AIBrainCommandInterface, {
  BrainFeedbackControls,
  BrainPromptLibrary,
  promptCardSummary,
- readPromptEvidenceRecords,
- getPromptEvidenceIntegrityStatus,
  shouldSendBrainComposerKey,
  shouldFollowBrainConversation,
  UserMessage,
 } from "../AIBrainCommandInterface"
+import { getPromptEvidenceIntegrityStatus, readPromptEvidenceRecords } from "../../services/brain/PromptEvidenceIntegrity"
 
 const createStorage = () => {
  const store = new Map<string, string>()
