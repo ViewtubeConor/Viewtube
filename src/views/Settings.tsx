@@ -64,6 +64,7 @@ const Settings: React.FC = () => {
   const [loadingPlan, setLoadingPlan] = useState<SubscriptionPlanId | null>(null)
   const [billingStatus, setBillingStatus] = useState<string | null>(null)
   const [currentEmail, setCurrentEmail] = useState("")
+  const [hasByokPermission, setHasByokPermission] = useState(false)
   const [customReferralCode, setCustomReferralCode] = useState("")
   const [notifyBilling, setNotifyBilling] = useState(() => localStorage.getItem("vt.settings.billing-alerts") !== "off")
   const [confirmation, setConfirmation] = useState<SettingsConfirmationKind | null>(null)
@@ -73,7 +74,7 @@ const Settings: React.FC = () => {
   const query = new URLSearchParams(location.search)
   const activePanel = resolveSettingsPanel(query.get("panel"))
   const entitlement = getCurrentEntitlement()
-  const canViewGeminiKey = entitlement.tier === "large" || isOwnerEmail(currentEmail)
+  const canViewGeminiKey = hasByokPermission
   const showInternalOpsLink = isOwnerEmail(currentEmail)
   const profileName = account.snapshot.profile.displayName || authState.channelName || ""
   const profileHandle = account.snapshot.google.channelHandle || authState.channelHandle || ""
@@ -97,6 +98,27 @@ const Settings: React.FC = () => {
   useEffect(() => {
     setGeminiKey(getVaultSnapshot().gemini || "")
   }, [])
+
+  useEffect(() => {
+    let active = true
+    const configuredBase = import.meta.env.VITE_ACCOUNT_API_BASE as string | undefined
+    const apiBase = (configuredBase || window.location.origin).replace(/\\/$/, "")
+    if (!isAuth) {
+      setHasByokPermission(false)
+      return () => { active = false }
+    }
+    fetch(`${apiBase}/api/account/ai-permissions`, {
+      credentials: "include",
+      headers: { Accept: "application/json" },
+    })
+      .then(async (response) => response.ok ? response.json() : null)
+      .then((payload) => {
+        if (active) setHasByokPermission(payload?.permissions?.byok === true)
+      })
+      .catch(() => { if (active) setHasByokPermission(false) })
+    return () => { active = false }
+  }, [isAuth, account.snapshot.profile.email])
+
 
   useEffect(() => {
     const snapshotEmail = account.snapshot.profile.email?.toLowerCase()
