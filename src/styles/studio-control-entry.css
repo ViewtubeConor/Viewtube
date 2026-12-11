@@ -54,6 +54,3 @@
 
 /* Closeable badge text contract (centring, global weight, stroke = text colour). Loaded after the refinements sheet. */
 @import "./studio-closeable-badge-text.css";
-
-/* Square icon button glyph = full tier icon size (no comparison scale, no wrapper cap). */
-@import "./studio-square-icon-size.css";
