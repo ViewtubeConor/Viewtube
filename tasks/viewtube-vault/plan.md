@@ -705,3 +705,13 @@ Confirmed source findings:
 - Strengthened the adapter fixture: healthy assets have a preview URL; the missing-preview case retains its source URL but has no preview URL. This guards against the original false-negative.
 - The earlier run confirmed the production build and local smoke passed, but full suite, typecheck/static quality, focused contracts, Gemini governance and source governance failed. Those failures include broad pre-existing Studio/Gemini/type errors and are not all attributable to this Vault change. The Vault adapter test itself was one identified failure and is corrected on the latest head.
 - Latest corrective commit: `8400fe68d13809d95e7b9ebdbdaac2b2944da3fe`. A fresh release-gates run (`48700547105`) is queued/in progress; no pass is claimed until its Vault adapter test and remaining checks finish.
+
+
+### 2026-12-11 — Ownership correction: Project Packaging Readiness
+
+- Moved the detailed six-slot readiness summary (Script, Title, Thumbnail, Description, Tags / SEO, Final Video) into the existing Project Build Command in Project Builder. It shows package completeness and whether the final video is linked for the currently active Project.
+- Removed the cross-project Project Packaging Readiness list from the Vault Asset Health panel. Vault now stays focused on asset-level health checks; Project Builder owns project/package readiness.
+- Preserved `getVaultProjectReadiness`, ContentBuild reads, Project records, asset associations and all stored data. No project or ContentBuild records were migrated or deleted.
+- Updated the Vault UI contract test to assert the new ownership boundary and added a server-rendered Project Build Command test for the six slots and missing-final-video state.
+- Renamed the health issue label to “Missing previews” and clarified that the check is based on the generated `previewUrl`, not the source asset URL.
+- **Verification:** implementation commits are on the PR branch. A fresh CI run must validate the new Project Build Command test, updated Vault contract test, adapter preview regression and production build. No runtime/mobile acceptance claim yet.
