@@ -675,3 +675,13 @@ Confirmed source findings:
 - **Preservation:** no task records, versions, duplicate assets, notes or relationship data are deleted. The existing persistence IDs and service ownership are retained.
 - **Verification:** release-gates run 48369174594 passed the production build, local smoke, calendar contracts, Brain quality loop and conversation/document contracts. Vault-specific checks passed: `vault-workspace` (11 tests), `vault-operation-store` (5 tests), and the newly wired `CreatorVaultOS.selection-toolbar.test.ts` (10 tests). The focused job still fails later in the pre-existing Studio counter/dropdown regression contract; source-governance and Gemini governance also fail in unrelated catalog/Brain areas. Full-suite and typecheck jobs were still running at the time of this record. Runtime desktop/mobile walkthrough and final CI acceptance remain open.
 - **Next:** reduce Workspace Notes to a safe export/migration path and remove it from the core workspace picker; make the workspace preferences affordance compact; replace the standalone Asset Health surface with equivalent Library filters; then finish the Similarity & Usage Review scope and audit unused panel callers before removing any persistence or services.
+
+
+### 2026-12-10 — Execution record: Workspace Notes retirement and data export
+
+- **Implemented:** Workspace Notes is no longer offered as a selectable toolbox in Workspace Layout and is hidden from the normal workspace surface.
+- **Data preservation:** the existing scratchpad and checklist storage/services are intentionally retained. Workspace Layout now offers **Export Legacy Workspace Notes**, downloading a JSON archive containing all saved scratchpads and checklist items with an export timestamp.
+- **Compatibility:** the legacy `workspace-notes` module identity remains in the persisted module-order schema so existing saved layouts can be read without destructive migration. The workspace picker uses a separate supported-module list.
+- **Tests:** added a workspace-state contract asserting that Workspace Notes is absent from the picker while the legacy module identity remains in the saved module-order model.
+- **Verification:** release-gates run 608 was queued after the change. Results are pending; do not claim tests/build/typecheck pass until the workflow completes.
+- **Still open:** Asset Health needs to become actionable Library filters (unassigned, untagged, flagged, missing preview) before its standalone panel is retired. The export path needs a browser walkthrough to confirm the download includes pre-existing scratchpad and checklist records. No note or checklist storage was deleted.
