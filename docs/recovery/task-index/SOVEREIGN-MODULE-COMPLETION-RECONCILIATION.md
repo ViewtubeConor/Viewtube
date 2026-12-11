@@ -41,7 +41,7 @@ The JSON and HTML were independently fetched from the audit base branch and the 
 
 The HTML module is `sovereign-master-system`. Its task IDs match the JSON export exactly: `vt-2940`–`vt-2974`.
 
-The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14.
+The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14.
 
 ## 3. Task-by-task assessment
 
@@ -60,7 +60,7 @@ Classification key:
 | `vt-2944` — Audit Task Authority and bind Task Index; Crown read-only | **IMPLEMENTED / DOCUMENTED** | `TASK_AUTHORITY.md`, `TASK_INDEX_TASK_AUTHORITY_BIND.md`, the operating guide and Crown contract establish one Task Index UI/projection, Task Authority lifecycle ownership and Crown's read-only boundary. The receipt-backed writer is not certified and remains an explicit separate gap; this report does not claim it exists. |
 | `vt-2945` — Align lifecycle and eight UI states | **PARTIAL** | The bind defines all eight display-state mappings and separates lifecycle from health/priority. Runtime cycle, persistence and receipt-backed projection behavior remain unverified. |
 | `vt-2946` — Reconcile Conversation OS checkpoints and handoffs | **PARTIAL** | Conversation OS and Handoffs authorities exist; the optional `agentSession` schema and handoff contract tests were added. Complete end-to-end conversation/task/evidence linking, checkpoint behavior and agent resume scenarios. |
-| `vt-2947` — Documentation governance, ownership and supersession | **PARTIAL** | Documentation Governance and registry authorities exist, and a reconciliation review groups C1–C8 issues. The task-specific Conflict and Reconciliation Register with source-by-source disposition, owner and supersession records is not evidenced as complete. |
+| `vt-2947` — Documentation governance, ownership and supersession | **PARTIAL** | Documentation Governance and registry authorities exist, and a reconciliation review groups C1–C8 issues. The task-specific Conflict and Reconciliation Register with source-by-source disposition, owner and supersession records is not evidenced as complete. The referenced C1–C8 snapshot itself was not recovered as a discrete source in this inspection, so its complete entries must not be reconstructed from partial mentions. |
 | `vt-2948` — Reconcile agent contracts, registry and skills | **OPEN** | The current `GEMINI.md` still names `agent/contracts/herald-out.md` as canonical; `.github/copilot-instructions.md` also points to Herald-era authority. `AGENTS.md` explicitly says Herald is superseded. Update the stale entry points and verify host parity (Claude, Codex, Gemini, Copilot, Grok and Cursor) after the required decision/approval. |
 | `vt-2949` — Finalize work-object and convergence architecture | **PARTIAL** | Master and Convergence describe bounded ownership and avoid default pairwise coordinators. Final cross-authority work-object, ownership and duplicate-coordinator verification remains in progress. |
 | `vt-2950` — Canonical logging architecture and session_context | **IMPLEMENTED / DOCUMENTED** | Master §7 defines required session context (date/time, application, authorized/UNKNOWN email, conversation title, repo/branch, PRs, files and task refs); Conversation Handoffs and the worklog schema define agent-session provenance. Live storage/automation is a separate verification concern. |
@@ -156,6 +156,7 @@ All source files below were fetched from `fix/studio-controls-regression-recover
 | `docs/recovery/task-index/PROVENANCE.md` | `da03889f467ae9d56aedfcc58d3d3a6a6f1258f0` |
 | `.github/workflows/governance-steward.yml` | `9fa4c29d0bf57b8a3c0590f128f3c2b07a7307e6` |
 | `tasks/conversation-intake/VT-CONV-2026-12-10-TASK-INDEX-RECONCILIATION/review.md` | `18426eb4f5004e65f81f6891b2f56a0da6268d96` |
+| `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json` | `35661782ee9be1ead86acf3cf8844523318a0c8b` |
 | `tasks/conversation-intake/VT-CONV-2026-12-08-SOVEREIGN-FINALIZATION/worklog.json` | `35661782ee9be1ead86acf3cf8844523318a0c8b` |
 | `.viewtube/exchange/missions/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12.json` | `e3375d6ee906074071e7b321f55f04c91ce85a44` |
 | `.viewtube/exchange/receipts/VT-MISSION-SOVEREIGN-MASTER-FINALIZATION-2026-12__partial-01.json` | `afa1ed08269ef179b6434df238f0440585b792d3` |
