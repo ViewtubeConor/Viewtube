@@ -3,23 +3,30 @@
    and the global Studio tokens; this file only (1) widens the left split to a 16:9 thumbnail section
    and (2) turns the menu into a fixed search row above full-width, divider-only video rows. */
 
-/* 16:9 left split: the thumbnail section is as wide as 16:9 of the trigger's inner height. */
+/* 16:9 left split. The closed trigger is closedHeightScale x the tier height, so the thumbnail track MUST be
+   derived from that closed height (not the base tier height) or it renders as a square. */
 html body .vt-studio-video-catalog-dropdown {
-  --vt-video-thumb-track: calc((var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
+  --vt-video-catalog-closed-h: calc(var(--vt-studio-control-height) * var(--vt-video-catalog-closed-scale, 1.75));
+  --vt-video-thumb-track: calc((var(--vt-video-catalog-closed-h) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
   --vt-video-row-h: calc(var(--vt-studio-control-height) * 1.4);
   --vt-video-row-thumb: calc(var(--vt-video-row-h) * 16 / 9 + var(--vt-studio-control-stroke, 3px));
   --vt-video-tag-col: calc(var(--vt-studio-control-height) * 2.6);
 }
 html body .vt-studio-video-catalog-dropdown.is-split-left button[data-vt-studio-control="true"][data-dropdown-trigger="true"][data-size] {
   grid-template-columns: var(--vt-video-thumb-track) minmax(0, 1fr) var(--vt-dropdown-segment-track) !important;
+  grid-template-rows: minmax(0, 1fr) !important;
+  align-items: stretch;
 }
 html body .vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-video-catalog-thumb {
   width: var(--vt-video-thumb-track); max-width: none; padding: 0; overflow: hidden;
 }
-/* Closed trigger thumbnail must stay 16:9: the shared split-rail rules otherwise collapse it to the square segment track. */
 html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-video-catalog-thumb {
   width: var(--vt-video-thumb-track) !important; min-width: var(--vt-video-thumb-track) !important; max-width: none !important;
-  justify-self: stretch; align-self: stretch;
+  height: 100% !important; max-height: none !important; justify-self: stretch; align-self: stretch;
+}
+/* Closed-trigger chevron: vertically centred in the taller trigger. */
+html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-dropdown-chevron {
+  align-self: center !important; justify-self: center; margin: 0 !important;
 }
 .vt-studio-video-catalog-thumb img,
 .vt-studio-video-catalog-option__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -50,13 +57,13 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   display: flex; align-items: stretch; padding: 4px 0 0; background: transparent;
 }
 /* Compact double-split word toggle: [format] | SORT BY: | [sort]. Everything is primary-filled except the secondary centre cell. */
-.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle {
-  flex: 1 1 100%; width: 100%; --vt-toggle-fill: var(--vt-studio-control-accent, var(--pair-a));
+html body .vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle {
+  flex: 1 1 100%; width: 100% !important; --vt-toggle-fill: var(--vt-studio-control-accent, var(--pair-a));
   background: var(--vt-studio-control-accent, var(--pair-a));
 }
-.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-value-toggle__double-side,
-.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle,
-.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle > [data-vt-studio-split-label] {
+html body .vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-value-toggle__double-side,
+html body .vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle,
+html body .vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle > [data-vt-studio-split-label] {
   --vt-toggle-fill: var(--vt-studio-control-accent, var(--pair-a));
   background: var(--vt-studio-control-accent, var(--pair-a));
 }

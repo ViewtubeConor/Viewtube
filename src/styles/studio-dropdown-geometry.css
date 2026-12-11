@@ -110,3 +110,17 @@ html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu)[data-size="micro
   --vt-menu-row-h: var(--vt-studio-micro-height); --vt-menu-row-stroke: var(--vt-studio-micro-stroke);
   --vt-menu-row-radius: var(--vt-studio-micro-radius); --vt-menu-row-font: var(--vt-studio-micro-font-size);
 }
+
+/* Global default: menu rows sit in one flex column with a fixed 3px gap (the legend multi spacing), so
+   no sibling-margin or margin override can collapse the spacing between rows. */
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu) {
+  display: flex !important; flex-direction: column; gap: 3px;
+}
+html body :is(.vt-studio-dropdown-menu, .vt-studio-legend-menu) :is(.vt-studio-dropdown-option, .vt-studio-legend-option, .vt-studio-legend-clear) {
+  margin: 0 !important; flex: 0 0 auto;
+}
+
+/* Legend multi chevron imports the default dropdown chevron size (same token the other dropdowns use). */
+html body .vt-studio-legend-trigger {
+  --vt-legend-chevron-size: var(--vt-studio-dropdown-chevron-size, 28px);
+}
