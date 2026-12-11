@@ -239,10 +239,10 @@ A verification receipt must identify the commit/build, environment, account mode
 
 ## 7. Immediate execution order
 
-1. Complete Wave 0 feature maturity records for FTR-001–FTR-009 and FTR-010–FTR-019 first; these are the foundations for the data/identity program.
-2. In parallel only where file ownership is separate, reconcile FTR-020–FTR-049 using the evidence crosswalk and canonical domain masters.
+1. Wave 0 static maturity findings now cover FTR-001–FTR-049. The next step is exact-head automated and authenticated runtime verification, not more speculative feature definition.
+2. Reconcile every finding against current Task Index lifecycle and owner evidence through Task Authority; do not infer task completion from code presence.
 3. Produce a beta-critical journey slice from verified gaps; do not try to complete every advanced feature before the first user-ready deployment.
-4. Update existing Task Index tasks only through Task Authority. Prepare proposals for true gaps; do not mutate lifecycle from this plan.
+4. Prepare proposals only for genuine gaps with no existing task owner; preserve IDs and histories.
 5. Start implementation only after the target feature has a current baseline, named owner, acceptance criteria, dependencies and verification plan.
 
 ## 8. Completion checklist
@@ -286,3 +286,49 @@ The first maturity pass inspected FTR-001–FTR-009 and confirmed several materi
 **Scope dependency:** do not turn Google Sheets file import into an assumed live API integration; do not expand Vault subtoolboxes beyond the current simplified creator library/import plan.
 
 No application runtime code has been changed as part of this documentation reconciliation. Continue Wave 0 across FTR-010–FTR-049, then turn verified gaps into task continuations or Task Authority proposals. Begin runtime implementation only against a named, evidence-backed beta-critical gap—not broad new feature construction.
+
+
+## 10. Wave 0 continuation — FTR-020 through FTR-049
+
+The second Wave 0 source-inspection pass is recorded in `FEATURES_RECONCILIATION.md`. It covered Brain orchestration/context/learning; OAuth and typed YouTube services; Video Manager, playlists, comments and publishing; Projects/ContentBuild/Asset Engine; Vault; Editor/Remotion; Script Architect; and Video Director.
+
+### Material findings that change implementation sequencing
+
+- **Brain:** orchestration, context resolution, evidence and learning primitives exist. Brain persistence is IndexedDB-backed; it is not the same as the account-server persistence required for cross-device continuity. Verify channel isolation, recovery and the complete evidence lifecycle before expanding learning features.
+- **YouTube operations:** typed server handlers exist for comments, video operations and playlists, with governance tests guarding key consumers. The active stabilization tracker remains partially complete; captions, the complete Publisher upload sequence and legacy-helper retirement remain open. Analytics query support must not be represented as complete Reporting API lifecycle support.
+- **Publishing:** the approved snapshot and transaction model has substantive integrity/idempotency checks and focused tests. Its repositories are still browser-local. The server-only upload path does not by itself make the entire publication transaction durable or fully resumable across devices.
+- **Projects:** a durable project-store abstraction exists, but its exported default has no transport injected in the inspected module. App bootstrap must be traced before claiming the Project system is server-backed.
+- **ContentBuild / Video Package:** both canonical repositories are browser-local in the inspected implementation. The identity model and validation are valuable and should be preserved while persistence is migrated through a single approved backend owner.
+- **Vault:** substantial client and server capabilities exist. The server operation and media stores require configured mounted persistent directories; deployed configuration and authenticated client integration are not certified. The December 9 Vault simplification plan remains controlling.
+- **Editor and specialist tools:** editor bridge, Script Architect and Video Director project state are localStorage-backed. Their project/content/asset handoffs need exact identity and cross-device recovery tests.
+- **Asset Engine generation:** typed request, scope validation and receipt services exist. Production caller coverage and task-specific context supply remain to be proven; service presence is not proof of every generator using the workflow.
+
+### Consolidated persistence map
+
+| Domain boundary | Inspected persistence | Wave 0 implication |
+|---|---|---|
+| Brain conversations, learning and claims | IndexedDB | Verify account/channel isolation, recovery and privacy; do not equate browser IndexedDB with server durability. |
+| Project records | Server/browser-only abstraction; default transport not injected in the inspected module | Trace app bootstrap and actual server transport before asserting durable Project saves. |
+| ContentBuild and events | localStorage with in-memory fallback | Requires approved account-scoped durable persistence for cross-device lifecycle continuity. |
+| Video Packages | localStorage with recovery envelope and validation | Preserve canonical ContentBuild linkage while migrating persistence; test stale-write/recovery. |
+| Publish transactions and approved snapshots | localStorage with strict integrity checks | Strong local safeguards, but server-backed transaction/receipt durability remains a release blocker for multi-device recovery. |
+| Vault asset records and operation ledger | localStorage; separate server stores exist | Prove client integration and mounted persistent disk configuration; do not report browser-local receipts as server receipts. |
+| Vault media binaries | IndexedDB client store plus optional server persistent disk | Verify which media classes are local versus server-backed and that UI capability state matches deployment. |
+| Editor project bridge | localStorage event/storage bridge | Treat as a local handoff mechanism, not durable project ownership. |
+| Script Architect and Video Director | localStorage draft/project vaults | Verify explicit handoff to canonical Project/ContentBuild and provide recovery/migration before cross-device claims. |
+
+### Wave 0 limitations
+
+This is a static repository audit with test inventory and selected owner-document review. No tests, typecheck, lint, production build, browser screenshots, authenticated Google/YouTube workflows, deployed storage checks or Render/Vercel smoke tests were run. Therefore no FTR-020–FTR-049 feature is certified VERIFIED or beta-ready by this pass.
+
+### Recommended next gate
+
+Before Wave 1 implementation, run a single exact-head verification campaign with these ordered slices:
+
+1. Confirm branch/head and inspect the active Task Authority/Task Index state for each referenced task.
+2. Trace real application boot/route callers for account session, Brain, Project transport, ContentBuild, Video Package, Publisher and Vault server capabilities.
+3. Run focused service/contract tests for Brain persistence, typed YouTube routes, PublishTransaction, Project identity, Video Package, Vault operations/media, editor bridge, Script Architect and Video Director.
+4. Run typecheck, changed-file lint and production build; record pre-existing failures separately.
+5. Exercise authenticated end-to-end journeys for project creation → ContentBuild → asset generation → Vault → Publisher → YouTube binding → post-publication analytics, plus mobile save/reload/recovery.
+6. Record a verification receipt against the exact commit and update feature maturity only from observable evidence.
+
