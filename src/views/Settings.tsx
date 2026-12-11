@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
 import { useBrain } from "../context/useBrain"
+import { useGeminiKey } from "../context/GeminiKeyContext"
 import { useUnifiedAccount } from "../context/UnifiedAccountContext"
 import {
   createBillingPortalSession,
@@ -14,7 +15,7 @@ import {
 import { loadAiBrainContext } from "../services/aiBrainContext"
 import { downloadExportBundle } from "../services/dataExport"
 import { googleService } from "../services/googleService"
-import { getVaultSnapshot, setVaultSnapshot } from "../services/keyVault"
+import { getVaultSnapshot } from "../services/keyVault"
 import {
   clearAnalyticsStateForFreshSync,
   clearCachedDataSoft,
@@ -48,6 +49,7 @@ const Settings: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
   const account = useUnifiedAccount()
+  const { validateAndSaveKey } = useGeminiKey()
   const { authState, channelConnection, connectChannel, disconnectChannel } = useBrain()
   const isAuth = account.snapshot.authentication.status === "authenticated" || authState.isAuthenticated
 
@@ -159,10 +161,15 @@ const Settings: React.FC = () => {
     disconnectChannel()
   }
 
-  const handleSaveGeminiKey = () => {
-    setVaultSnapshot({ gemini: geminiKey })
-    setSettingsSaveStatus("API key saved.")
-    setTimeout(() => setSettingsSaveStatus(null), 2500)
+  const handleSaveGeminiKey = async () => {
+    setSettingsSaveStatus("Validating Gemini API key...")
+    const valid = await validateAndSaveKey(geminiKey)
+    if (!valid) {
+      setSettingsSaveStatus("Gemini key validation failed. Review the key and try again.")
+      return
+    }
+    setGeminiKey("")
+    setSettingsSaveStatus("Gemini API key validated and saved in this browser's key vault.")
     window.dispatchEvent(new Event("yt_settings_updated"))
   }
 
