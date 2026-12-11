@@ -3619,7 +3619,7 @@ const CreatorVaultOS: React.FC = () => {
             <div className="mt-2 text-[10px] font-black uppercase opacity-55">No issues found</div>
            )}
           </div>
-         ))})}
+         ))}
         </div>
         <div className="border-t-[3px] border-current pt-3" data-vault-project-readiness-center>
          <div className="mb-2 text-xs font-black uppercase">Project Packaging Readiness</div>
