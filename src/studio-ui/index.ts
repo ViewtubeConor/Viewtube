@@ -135,6 +135,12 @@ export { StudioBetaButtonDesignModule } from "./primitives/StudioBetaButtonDesig
 export type { StudioBetaButtonDesignModuleProps } from "./primitives/StudioBetaButtonDesignModule";
 export type { StudioPanelModuleProps, StudioPanelModuleItem } from "./primitives/StudioPanelModule";
 export type { StudioArrowToggleProps, StudioSideToggleProps, StudioDoubleSideToggleProps, StudioBarToggleProps, StudioDoubleSplitBarToggleProps, StudioDoubleSplitWordCounterProps, StudioToggleAppearance } from "./primitives/StudioValueToggles";
+export { StudioLabeledDoubleSideToggle } from "./primitives/StudioLabeledDoubleSideToggle";
+export type { StudioLabeledDoubleSideToggleProps, StudioLabeledDoubleSideToggleSide } from "./primitives/StudioLabeledDoubleSideToggle";
+export { StudioBarToggleTooltip } from "./primitives/StudioBarToggleTooltip";
+export type { StudioBarToggleTooltipProps } from "./primitives/StudioBarToggleTooltip";
+export { StudioTagEditorBox } from "./primitives/StudioTagEditorBox";
+export type { StudioTagEditorBoxProps } from "./primitives/StudioTagEditorBox";
 export { StudioComponentGrid, StudioComponentGridCell, StudioComponentGridRow } from "./primitives/StudioComponentGrid"
 export { StudioVideoCatalogDropdown, StudioVideoStandIn } from "./primitives/StudioVideoCatalogDropdown"
 export type { StudioVideoCatalogDropdownProps, StudioVideoOption } from "./primitives/StudioVideoCatalogDropdown"

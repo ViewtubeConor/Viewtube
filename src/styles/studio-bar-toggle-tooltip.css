@@ -17,3 +17,8 @@ html body .vt-studio-bar-tooltip::after {
 html body .vt-studio-split-shell.vt-studio-value-toggle--bar .vt-studio-value-toggle__bars {
   clip-path: inset(-120px -64px -12px -64px);
 }
+/* Library specimen: show the bubble permanently, anchored above its parent. */
+html body .vt-studio-bar-tooltip.is-specimen {
+  visibility: visible;
+  opacity: 1;
+}
