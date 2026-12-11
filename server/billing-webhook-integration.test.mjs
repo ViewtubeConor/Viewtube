@@ -63,3 +63,17 @@ test("cancellation withdraws the allowance without erasing the wallet", () => {
   assert.match(cancelBlock, /rolloverCap: 0/);
   assert.match(cancelBlock, /subscriptionGrantRevokedAtIso/);
 });
+
+
+test("new governed pack SKUs have explicit Stripe price environment entries", () => {
+  for (const sku of ["pack_10", "pack_25", "pack_50", "pack_100"]) {
+    assert.match(source, new RegExp(`${sku}: process\\.env\\.STRIPE_PRICE_${sku.toUpperCase()}\\s*\\|\\|\\s*""`));
+  }
+});
+
+test("new credit pack grants use the governed pack resolver", () => {
+  assert.match(source, /resolveCreditPackGrant\(metadata\.topupSku\)/);
+  assert.match(source, /String\(metadata\.topupSku\)\.startsWith\("pack_"\)/);
+  assert.match(source, /packBaseCredits: grant\.baseCredits/);
+  assert.match(source, /packBonusCredits: grant\.bonusCredits/);
+});
