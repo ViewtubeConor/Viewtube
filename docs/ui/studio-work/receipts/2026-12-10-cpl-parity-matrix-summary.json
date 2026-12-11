@@ -1,1 +1,107 @@
-[{"viewport":{"width":1280,"height":900},"counts":{"representatives":110,"modules":270,"controlTargets":646,"wrapperFallbacks":44,"duplicateKeys":310},"statusCounts":{"MATCH":69,"MISSING_IN_MODULES":20,"UNVERIFIED_TARGET":35,"MISMATCHED_TARGET":2,"DIVERGENT":1,"MISSING_IN_REPRESENTATIVES":183},"divergences":[{"key":"StudioUploadFrame|641.3px","changed":[{"prop":"borderTopWidth","representative":"3px","module":"0px"},{"prop":"borderTopLeftRadius","representative":"6px","module":"12px"},{"prop":"fontWeight","representative":"1000","module":"400"},{"prop":"outlineWidth","representative":"1px","module":"3px"},{"prop":"outlineColor","representative":"rgb(255, 168, 92)","module":"rgb(0, 0, 0)"}],"targets":{"representative":{"tag":"LABEL","kind":"control-marker","signature":"{\"tag\":\"LABEL\",\"type\":\"\",\"role\":\"button\",\"variant\":[],\"controlFamily\":\"upload\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"641.3px","className":"vt-studio-upload-frame vt-studio-publishing-card__upload"},"module":{"tag":"LABEL","kind":"control-marker","signature":"{\"tag\":\"LABEL\",\"type\":\"\",\"role\":\"button\",\"variant\":[],\"controlFamily\":\"upload\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"641.3px","className":"vt-studio-upload-frame"}}}],"mismatchedTargets":[{"key":"StudioSplitLeftButton|44px","target":{"tag":"BUTTON","kind":"control-marker","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"true\"}","measuredTier":"44px","className":"vt-studio-play-pause-button"},"moduleTargets":[{"tag":"BUTTON","kind":"control-marker","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"44px","className":""}]},{"key":"StudioCalendarEventChip|16px","target":{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"PUBLISH\",\"eventKind\":\"publish\",\"eventStatus\":\"READY\",\"calendarSize\":\"standard\",\"selected\":\"true\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag is-selected vt-studio-calendar-event-chip__tag"},"moduleTargets":[{"tag":"BUTTON","kind":"semantic-selector","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"PUBLISH\",\"eventKind\":\"publish\",\"eventStatus\":\"scheduled\",\"calendarSize\":\"standard\",\"selected\":\"true\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag is-selected vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"TASK\",\"eventKind\":\"task\",\"eventStatus\":\"in progress\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"MILESTONE\",\"eventKind\":\"milestone\",\"eventStatus\":\"upcoming\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"REMINDER\",\"eventKind\":\"reminder\",\"eventStatus\":\"open\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"DEADLINE\",\"eventKind\":\"deadline\",\"eventStatus\":\"due soon\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"}]}],"unverifiedTargetSamples":[{"key":"StudioSplitIconSection|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioCloseableBadge|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioCloseableBadge|167.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"167.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioSpectrumTag|39.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"39.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioSpectrumIcon|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioMetricIcon|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioIconBadge|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioLedBadgeTab|326.1px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"326.1px","className":"vt-confirmed-variant is-full-row"}}],"missingModuleTierSamples":["StudioNumberInput|44px","StudioTextArea|93.5px","StudioSplitLeftTextInput|44px","StudioSplitRightTextInput|44px","StudioDoubleSplitTextInput|44px","StudioTwoLineButton|44px","ResourceLibrarySplitButton|44px","StudioWordToggle|44px","StudioVerticalWordToggle|63px","StudioDoubleSplitSlider|44px","StudioSplitLeftDropdown|44px","StudioLegendMultiDropdown|44px","StudioTopSplitModule|89.6px","StudioCollapsingSplitModule|167.6px","StudioTextBox|117.6px","StudioTwoLineInterModule|76px","StudioInteractiveChecklist|282px","StudioUploadFrame|653.6px","StudioChatComposerDock|114px","StudioPublishingCard|1626.8px"],"moduleOnlyTierCount":183},{"viewport":{"width":390,"height":844},"counts":{"representatives":112,"modules":275,"controlTargets":646,"wrapperFallbacks":44,"duplicateKeys":303},"statusCounts":{"MATCH":64,"MISSING_IN_MODULES":26,"UNVERIFIED_TARGET":38,"MISMATCHED_TARGET":3,"DIVERGENT":1,"MISSING_IN_REPRESENTATIVES":190},"divergences":[{"key":"StudioUploadFrame|171px","changed":[{"prop":"borderTopWidth","representative":"3px","module":"0px"},{"prop":"borderTopLeftRadius","representative":"6px","module":"12px"},{"prop":"fontWeight","representative":"1000","module":"400"},{"prop":"outlineWidth","representative":"1px","module":"3px"},{"prop":"outlineColor","representative":"rgb(255, 168, 92)","module":"rgb(0, 0, 0)"}],"targets":{"representative":{"tag":"LABEL","kind":"control-marker","signature":"{\"tag\":\"LABEL\",\"type\":\"\",\"role\":\"button\",\"variant\":[],\"controlFamily\":\"upload\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"171px","className":"vt-studio-upload-frame vt-studio-publishing-card__upload"},"module":{"tag":"LABEL","kind":"control-marker","signature":"{\"tag\":\"LABEL\",\"type\":\"\",\"role\":\"button\",\"variant\":[],\"controlFamily\":\"upload\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"171px","className":"vt-studio-upload-frame"}}}],"mismatchedTargets":[{"key":"StudioSplitLeftButton|44px","target":{"tag":"BUTTON","kind":"control-marker","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"true\"}","measuredTier":"44px","className":"vt-studio-play-pause-button"},"moduleTargets":[{"tag":"BUTTON","kind":"control-marker","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"44px","className":""}]},{"key":"StudioCalendarEventChip|16px","target":{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"PUBLISH\",\"eventKind\":\"publish\",\"eventStatus\":\"READY\",\"calendarSize\":\"standard\",\"selected\":\"true\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag is-selected vt-studio-calendar-event-chip__tag"},"moduleTargets":[{"tag":"BUTTON","kind":"semantic-selector","signature":"{\"tag\":\"BUTTON\",\"type\":\"button\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"PUBLISH\",\"eventKind\":\"publish\",\"eventStatus\":\"scheduled\",\"calendarSize\":\"standard\",\"selected\":\"true\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag is-selected vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"TASK\",\"eventKind\":\"task\",\"eventStatus\":\"in progress\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"MILESTONE\",\"eventKind\":\"milestone\",\"eventStatus\":\"upcoming\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"REMINDER\",\"eventKind\":\"reminder\",\"eventStatus\":\"open\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"},{"tag":"SPAN","kind":"semantic-selector","signature":"{\"tag\":\"SPAN\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"DEADLINE\",\"eventKind\":\"deadline\",\"eventStatus\":\"due soon\",\"calendarSize\":\"standard\",\"selected\":\"\"}","measuredTier":"16px","className":"vt-studio-spectrum-tag vt-studio-calendar-event-chip__tag"}]},{"key":"StudioAlert|44.4px","target":{"tag":"DIV","kind":"control-marker","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"alert\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"44.4px","className":"vt-x vt-x-banner"},"moduleTargets":[{"tag":"DIV","kind":"control-marker","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"status\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"44.4px","className":"vt-x vt-x-banner"}]}],"unverifiedTargetSamples":[{"key":"StudioSplitIconSection|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioCloseableBadge|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioCloseableBadge|167.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"167.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioSpectrumTag|39.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"39.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioSpectrumIcon|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioMetricIcon|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioIconBadge|63.8px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"63.8px","className":"vt-confirmed-variant is-full-row"}},{"key":"StudioLedBadgeTab|404.6px","target":{"tag":"DIV","kind":"wrapper-fallback","signature":"{\"tag\":\"DIV\",\"type\":\"\",\"role\":\"\",\"variant\":[],\"controlFamily\":\"\",\"fieldKind\":\"\",\"controlVariant\":\"\",\"semanticTag\":\"\",\"eventKind\":\"\",\"eventStatus\":\"\",\"calendarSize\":\"\",\"selected\":\"\"}","measuredTier":"404.6px","className":"vt-confirmed-variant is-full-row"}}],"missingModuleTierSamples":["StudioNumberInput|44px","StudioTextArea|93.5px","StudioTextBox|88.8px","StudioSplitLeftTextInput|44px","StudioSplitRightTextInput|44px","StudioDoubleSplitTextInput|44px","StudioTwoLineButton|44px","ResourceLibrarySplitButton|44px","StudioWordToggle|44px","StudioVerticalWordToggle|63px","StudioDoubleSplitSlider|44px","StudioSplitLeftDropdown|44px","StudioLegendMultiDropdown|44px","StudioTopSplitModule|111.2px","StudioCollapsingSplitModule|210.8px","StudioTextBox|160.8px","StudioCollapsingSplitModule|132.8px","StudioCollapsingTwoLineModule|111.2px","StudioTwoLineInterModule|76px","StudioMultiSectionModule|219.6px","StudioTextBox|39.6px","StudioDailyOracleModule|82.3px","StudioInteractiveChecklist|282px","StudioUploadFrame|183.4px","StudioChatComposerDock|114px","StudioPublishingCard|456.4px"],"moduleOnlyTierCount":190}]
+[
+  {
+    "viewport": 1280,
+    "counts": {
+      "representatives": 111,
+      "modules": 276,
+      "controlTargets": 690,
+      "wrapperFallbacks": 0,
+      "duplicateKeys": 303
+    },
+    "statusCounts": {
+      "MATCH": 75,
+      "MISSING_IN_MODULES": 28,
+      "MISSING_IN_REPRESENTATIVES": 199,
+      "MISMATCHED_TARGET": 6,
+      "DIVERGENT": 1,
+      "CONTEXT_MISMATCH": 1,
+      "UNVERIFIED_TARGET": 0
+    },
+    "divergences": [
+      {
+        "key": "StudioCloseableBadge|44px",
+        "changed": [
+          {
+            "prop": "fontSize",
+            "representative": "10px",
+            "module": "18px"
+          },
+          {
+            "prop": "fontWeight",
+            "representative": "800",
+            "module": "1000"
+          }
+        ]
+      }
+    ],
+    "contextMismatches": [
+      {
+        "key": "StudioUploadFrame|641.3px",
+        "reason": "same semantic control, different composition presentation context",
+        "representativeClass": "vt-studio-upload-frame vt-studio-publishing-card__upload",
+        "moduleClass": "vt-studio-upload-frame"
+      }
+    ],
+    "mismatchedComponents": [
+      "StudioSplitLeftButton",
+      "StudioSpectrumTag",
+      "StudioSpectrumIcon",
+      "StudioBrainStatusBadge",
+      "StudioCalendarMultiDayBar",
+      "StudioCalendarThumbnailEventChip"
+    ]
+  },
+  {
+    "viewport": 390,
+    "counts": {
+      "representatives": 113,
+      "modules": 280,
+      "controlTargets": 690,
+      "wrapperFallbacks": 0,
+      "duplicateKeys": 297
+    },
+    "statusCounts": {
+      "MATCH": 68,
+      "MISSING_IN_MODULES": 35,
+      "MISSING_IN_REPRESENTATIVES": 210,
+      "MISMATCHED_TARGET": 8,
+      "DIVERGENT": 1,
+      "CONTEXT_MISMATCH": 1,
+      "UNVERIFIED_TARGET": 0
+    },
+    "divergences": [
+      {
+        "key": "StudioCloseableBadge|44px",
+        "changed": [
+          {
+            "prop": "fontSize",
+            "representative": "10px",
+            "module": "18px"
+          },
+          {
+            "prop": "fontWeight",
+            "representative": "800",
+            "module": "1000"
+          }
+        ]
+      }
+    ],
+    "contextMismatches": [
+      {
+        "key": "StudioUploadFrame|171px",
+        "reason": "same semantic control, different composition presentation context",
+        "representativeClass": "vt-studio-upload-frame vt-studio-publishing-card__upload",
+        "moduleClass": "vt-studio-upload-frame"
+      }
+    ],
+    "mismatchedComponents": [
+      "StudioSplitLeftButton",
+      "StudioSpectrumTag",
+      "StudioSpectrumIcon",
+      "StudioBrainStatusBadge",
+      "StudioCalendarMultiDayBar",
+      "StudioCalendarThumbnailEventChip",
+      "StudioAlert"
+    ]
+  }
+]
