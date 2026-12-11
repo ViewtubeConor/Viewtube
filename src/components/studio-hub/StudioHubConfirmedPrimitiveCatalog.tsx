@@ -32,7 +32,6 @@ import {
   StudioChoice,
   StudioSideTextCounter,
   StudioSideTextCounterIcon,
-  StudioLeftWordCounter,
   StudioSplitLeftButton,
   StudioDoubleSplitButton,
   StudioSplitLeftBadge,
@@ -79,6 +78,7 @@ import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMulti
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
 import { CONFIRMED_TOGGLE_SPECIMENS, ConfirmedWordToggleSpecimen, ConfirmedVerticalWordToggleSpecimen } from "./confirmedToggleSpecimens"
 import { CONFIRMED_COUNTER_SPECIMENS, ConfirmedCounterSpecimen } from "./confirmedCounterSpecimens"
+import { CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS, ConfirmedLeftWordCounterSpecimen } from "./confirmedLeftWordCounterSpecimens"
 import { StudioResponseMetaRow } from "../../studio-ui/primitives/StudioResponseMetaRow"
 import { StudioLedBadgeTab } from "../../studio-ui/primitives/StudioLedBadgeTab"
 import { StudioChatComposerDock } from "../../studio-ui/primitives/StudioChatComposerDock"
@@ -466,7 +466,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [doubleRight, setDoubleRight] = React.useState("TARGET")
   const [counterValue, setCounterValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.double)
   const [sideCounterValue, setSideCounterValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.right)
-  const [leftWordValue, setLeftWordValue] = React.useState(1)
+  const [leftWordValue, setLeftWordValue] = React.useState(CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.representative.initialValue)
   const [sliderValue, setSliderValue] = React.useState(58)
   const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.left)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
@@ -588,7 +588,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT LEFT · STANDARD</span><ConfirmedCounterSpecimen layout="left" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-left representative" /></div>
         <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><ConfirmedCounterSpecimen layout="right" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={sideCounterValue} onValueChange={setSideCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-right representative" /></div>
         <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><ConfirmedCounterSpecimen layout="double" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={counterValue} onValueChange={setCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter double-split representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Left Word Counter · STANDARD</span><ConfirmedLeftWordCounterSpecimen size={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.representative.size} value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter"><span>Double Split Side Text Counter · STANDARD</span><StudioDoubleSplitSideTextCounter size="standard" actionSide="left" value={doubleSplitSideTextValue} onValueChange={setDoubleSplitSideTextValue} resetValue="42" ariaLabel="Double split side text counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideCounter"><span>Double Split Side Counter · STANDARD</span><StudioDoubleSplitSideCounter size="standard" actionSide="right" value={doubleSplitSideNumberValue} onValueChange={setDoubleSplitSideNumberValue} resetValue={24} ariaLabel="Double split side number counter standard representative" /></div>
@@ -920,28 +920,50 @@ const ConfirmedStudioDoubleSplitTextInputFamily: React.FC = () => {
 
 
 const ConfirmedStudioLeftWordCounterFamily: React.FC = () => {
-  const [variantValues, setVariantValues] = React.useState([1, 2, 3, 4])
-  const [sizeValues, setSizeValues] = React.useState([1, 2, 3, 4, 1])
-  const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
+  const [variantValues, setVariantValues] = React.useState([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.states])
+  const [sizeValues, setSizeValues] = React.useState([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.sizes])
   const updateAt = (setter: React.Dispatch<React.SetStateAction<number[]>>, index: number, value: number) =>
     setter(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
   return (
     <Family
       title="StudioLeftWordCounter · Four-State Cycle + Five Sizes"
-      nonDefaultSettings={[
-        "Hold-repeat increment/decrement actions use the shared left-counter timing; disabled and focus states come from the shared counter primitive.",
-        "Values wrap FOUR → ONE and ONE → FOUR; face states are primary, secondary, black/primary-text, and white/primary-text.",
-        "Word typography is constrained to the available face width so THREE remains readable without ellipsis.",
-      ]}
-      provenance={<Provenance primitive="StudioLeftWordCounter" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-word-counter.css" tokens="60px / 44px / 28px / 20px / 12px · four-state cyclic domain · shared left-counter hold-repeat" imports={["src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-word-counter.css"]} />}
+      nonDefaultSettings={[...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.nonDefaultSettings]}
+      provenance={<Provenance
+        primitive={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.primitive}
+        tsx={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.provenance.tsx}
+        css={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.provenance.css}
+        tokens={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.provenance.tokens}
+        imports={[...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.provenance.imports]}
+      />}
     >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioLeftWordCounter">
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row">
         <div className="vt-confirmed-counter-size-rows">
-          <div className="vt-confirmed-counter-size-row"><small>ONE · PRIMARY</small><div className="vt-confirmed-counter-pair"><StudioLeftWordCounter size="standard" value={variantValues[0]} onValueChange={value => updateAt(setVariantValues, 0, value)} ariaLabel="Primary word counter specimen" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>TWO · SECONDARY</small><div className="vt-confirmed-counter-pair"><StudioLeftWordCounter size="standard" value={variantValues[1]} onValueChange={value => updateAt(setVariantValues, 1, value)} ariaLabel="Secondary word counter specimen" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>THREE · BLACK / PRIMARY TEXT</small><div className="vt-confirmed-counter-pair"><StudioLeftWordCounter size="standard" value={variantValues[2]} onValueChange={value => updateAt(setVariantValues, 2, value)} ariaLabel="Black word counter specimen" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>FOUR · WHITE / PRIMARY TEXT</small><div className="vt-confirmed-counter-pair"><StudioLeftWordCounter size="standard" value={variantValues[3]} onValueChange={value => updateAt(setVariantValues, 3, value)} ariaLabel="White word counter specimen" /></div></div>
-          {sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{({ supreme: "60px SUPREME", standard: "44px STANDARD", compact: "28px COMPACT", mini: "20px MINI", micro: "12px MICRO" } as const)[size]}</small><div className="vt-confirmed-counter-pair"><StudioLeftWordCounter size={size} value={sizeValues[index]} onValueChange={value => updateAt(setSizeValues, index, value)} ariaLabel={`${size} word counter specimen`} /></div></div>)}
+          {CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.states.map((state, index) => (
+            <div className="vt-confirmed-counter-size-row" key={state.value}>
+              <small>{state.label}</small>
+              <div className="vt-confirmed-counter-pair">
+                <ConfirmedLeftWordCounterSpecimen
+                  size={CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.representative.size}
+                  value={variantValues[index]}
+                  onValueChange={value => updateAt(setVariantValues, index, value)}
+                  ariaLabel={state.label + " word counter specimen"}
+                />
+              </div>
+            </div>
+          ))}
+          {CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.sizes.map((size, index) => (
+            <div className="vt-confirmed-counter-size-row" key={size}>
+              <small>{CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.sizeLabels[size]}</small>
+              <div className="vt-confirmed-counter-pair">
+                <ConfirmedLeftWordCounterSpecimen
+                  size={size}
+                  value={sizeValues[index]}
+                  onValueChange={value => updateAt(setSizeValues, index, value)}
+                  ariaLabel={size + " word counter specimen"}
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </Family>
