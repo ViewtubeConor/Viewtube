@@ -16,6 +16,7 @@ import { routeSimpleAuth } from "./simple-auth-route.mjs";
 import publicChannelHandler from "../api/public-channel.mjs";
 import {
   appendAiCreditLedgerEntry,
+  expireStaleAiCreditReservations,
   claimWebhookEvent,
   completeWebhookEvent,
   failWebhookEvent,
@@ -920,5 +921,18 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, async () => {
   await initAccountStore();
   await ensureDataFiles();
+  const sweepExpiredReservations = async () => {
+    try {
+      const result = await expireStaleAiCreditReservations({ limit: 500 });
+      if (result.expiredCount > 0) {
+        console.info(`[billing] released ${result.expiredCount} expired AI credit reservations`);
+      }
+    } catch (error) {
+      console.error("[billing] AI credit reservation expiry sweep failed", error);
+    }
+  };
+  await sweepExpiredReservations();
+  const expirySweepTimer = setInterval(sweepExpiredReservations, 60_000);
+  expirySweepTimer.unref?.();
   console.log(`[billing] listening on http://localhost:${PORT}`);
 });
