@@ -1,7 +1,7 @@
 # Sovereign Module — Evidence-Based Completion Reconciliation
 
 **Production Date:** 2026-12-10  
-**Last Edited:** 2026-12-10  
+**Last Edited:** 2026-12-11  
 **Class:** RECOVERY / AUDIT  
 **Status:** READ-ONLY RECONCILIATION — NOT A TASK AUTHORITY MUTATION  
 **Repository:** `ViewtubeConor/Viewtube`  
@@ -17,8 +17,8 @@ This report evaluates implementation evidence for all 35 existing Sovereign modu
 
 | Evidence classification | Count | Meaning |
 |---|---:|---|
-| Implemented / documented | 9 | The task's stated documentation or artifact outcome is present. This is not automatically Task Authority DONE. |
-| Partially implemented | 17 | A meaningful foundation exists, but one or more stated deliverables or verification gates remain. |
+| Implemented / documented | 11 | The task's stated documentation or artifact outcome is present. This is not automatically Task Authority DONE. |
+| Partially implemented | 15 | A meaningful foundation exists, but one or more stated deliverables or verification gates remain. |
 | Open / not evidenced | 8 | No sufficient implementation evidence was found in the inspected canonical sources. |
 | Policy conflict requiring disposition | 1 | The task wording conflicts with a newer governing privacy rule. |
 | **Total** | **35** | All existing IDs retained. |
@@ -41,7 +41,7 @@ The JSON and HTML were independently fetched from the audit base branch and the 
 
 The HTML module is `sovereign-master-system`. Its task IDs match the JSON export exactly: `vt-2940`–`vt-2974`.
 
-The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14. The prior donor reconciliation worklog also records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14.
+The current provenance distinguishes the 1,577-row base ROADMAP from the 1,584-row rendered corpus after seven unique code-audit additions. Those counts are not interchangeable. The prior donor reconciliation worklog records VT14/VT15 schema parity; the remaining historical-source uncertainty is specifically the separate 1,598-row file, not VT14.
 
 ## 3. Task-by-task assessment
 
@@ -84,9 +84,9 @@ Classification key:
 | `vt-2968` — Land Task Index HTML at canonical recovery path | **IMPLEMENTED / DOCUMENTED** | Canonical file exists at `docs/recovery/task-index/ViewTube-Task-Index.html`; provenance records its path and donor lineage. |
 | `vt-2969` — Wire handoff session_context to journal requirements | **PARTIAL** | Handoff spec and optional `agentSession` schema capture platform/model, repo/branch, commits, task refs, files, decisions, blockers, tests and next action. Full template-to-journal contract and live package integration remain unverified. |
 | `vt-2970` — Weekly steward receipt after two sessions | **OPEN** | A read-only weekly Steward workflow exists, but no evidence of two consecutive completed steward sessions and the required resulting receipt was found. The expanded warnings in the task detail also need implementation and tests. |
-| `vt-2971` — Register governance docs and generate resource directory | **PARTIAL** | The partial mission receipt reports seven Sovereign source entries registered and a passing document audit. Generated category directory, Recovery.md and the ten brain-phase-0 root-file registration/move reconciliation remain open per the task detail. |
+| `vt-2971` — Register Sovereign governance docs in `docs/registry.json` | **IMPLEMENTED / DOCUMENTED** | The current registry contains 124 entries and includes records for the Sovereign Master, update plan, initial plan, AI agent prompt, Task Index operating guide and authority bind, alongside the canonical Task Authority, Conversation OS, Handoffs, Crown and Verification authorities. The registry entries retain their existing IDs and metadata; no target-only entries were removed. This satisfies the task's stated registry deliverable. |
 | `vt-2972` — Quarantine historical resource plan | **OPEN** | The resource index identifies the historical plan as a donor, but no completed harvest/quarantine ledger, destination-by-destination content map, pointer stub and no-loss verification were evidenced. Preserve the donor until harvest is complete. |
-| `vt-2973` — Publish agent copy-block in handoff defaults | **PARTIAL** | A concise copy block exists in `SOVEREIGN_AI_AGENT_PROMPT.md`. Its publication into the actual handoff defaults/template is not evidenced. |
+| `vt-2973` — Publish agent copy-block in handoff defaults | **IMPLEMENTED / DOCUMENTED** | Merged PR #71 (`71946c2b38c50567a47b463abc853e08e9ea2174`) copied the existing prompt block verbatim into `.claude/skills/viewtube-conversation-handoff/SKILL.md` and made it conditional on Sovereign/governance handoffs. The exact-block comparison passed before merge; the merged PR's handoff contract, document-system and document-audit checks passed. |
 | `vt-2974` — Verify eight-state cycle, DEBUG LOG badge and Save HTML | **OPEN** | Source parsing and HTML JavaScript syntax checks are recorded, but the provenance and partial mission receipt explicitly say browser runtime, interaction, persistence and mobile verification were not completed. |
 
 ## 4. Cross-cutting blockers and decisions
@@ -169,3 +169,30 @@ All source files below were fetched from `fix/studio-controls-regression-recover
 - The current HTML's embedded defaults and browser-local state are not canonical Task Authority lifecycle records.
 - A task classified IMPLEMENTED / DOCUMENTED is not automatically eligible for DONE. Task-specific acceptance, evidence and Task Authority approval still govern.
 - No task IDs, task text, HTML status fields, JSON `initialStatus` fields, Task Authority records, production branch, deployment or donor files were changed by this audit.
+
+
+## 5. Follow-up evidence — 2026-12-11
+
+This follow-up was performed against the updated recovery-branch head `8abc6fb143bff520d4d06d4b1b2a35fabbc69296`. It updates only the evidence assessment in this report; it does not mutate canonical Task Authority lifecycle states or the Task Index HTML/JSON.
+
+### Newly confirmed outcomes
+
+- **VT-2971:** The task's exact requested outcome is registration of Sovereign governance documents in `docs/registry.json` without removing target-only entries. The current registry contains 124 entries and includes the Master, update plan, initial plan, AI agent prompt, Task Index operating guide and Task Index authority bind, as well as the canonical Task Authority, Conversation OS, Handoffs, Crown and Verification authorities. No target-only entry removal was performed in this work.
+- **VT-2973:** PR #71 merged on 2026-12-11 as `71946c2b38c50567a47b463abc853e08e9ea2174`. The handoff skill now conditionally includes the existing Sovereign continuation block. The exact-copy comparison and handoff/document-system/document-audit checks passed.
+
+### Merged PR release-gate observations
+
+- **PR #70** (`48714142812`): production build, AI governance, handoff contract, document-system and document-audit checks passed. The focused-contracts job failed at the existing assertion: “editable split-text and side-counter shells must not expose the saturated backing fill.” Subsequent focused checks in that job were skipped.
+- **PR #71** (`48714315107`): production build, local smoke, brain quality loop, Gemini governance, calendar contracts and handoff/document checks passed. The following jobs failed:
+  - `static-quality`: TypeScript errors across route lazy-loading, composer props, Brain evidence snapshot typing, duplicate StudioVideoOption export, Studio layout builder props, Studio icon-button test variables, Studio value-toggle literal types, AI view exports and a missing testing-library module.
+  - `full-suite`: Gemini credit settlement ceiling assertions and a provider usage validation-message assertion.
+  - `focused-contracts`: the same split-text/side-counter saturated-fill assertion as PR #70.
+  - `source-governance`: confirmed-library layout test failed after the preceding Studio primitive registry, component-grid CSS, confirmed-catalog audit and source-governance checks passed; later checks were skipped.
+- The prior Sovereign handoff/review records already documented the same broad five release-gate categories on earlier baseline commits. This is evidence that the failures are not newly introduced by the two documentation-only PRs; it is not proof that every current error message is identical to the earlier baseline. The failing gates remain real repository blockers and need their own owner-scoped remediation.
+
+### Remaining approval and evidence gates
+
+- **VT-2947:** No discrete authoritative C1–C8 snapshot or completed task-specific Conflict and Reconciliation Register was found. Do not reconstruct missing source entries from partial mentions.
+- **VT-2948:** No explicit D2 approval record was found in the inspected repository search results. Keep the Herald-era entry-point reconciliation blocked pending recovery of the decision and required approval; do not rewrite host instructions speculatively.
+- The Task Index VNext writer/storage/cutover remains gated by `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`.
+- The historic 1,598-row donor remains UNKNOWN; the separate PR #1290 reference remains unresolved.
