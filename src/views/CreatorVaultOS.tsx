@@ -271,6 +271,7 @@ const CreatorVaultOS: React.FC = () => {
  const [source, setSource] = useState(initialWorkspace.source)
  const [sort, setSort] = useState<VaultWorkspaceSort>(initialWorkspace.sort)
  const [special, setSpecial] = useState(initialWorkspace.special)
+ const [healthIssue, setHealthIssue] = useState<"unassigned" | "untagged" | "flagged" | "missing-preview" | null>(null)
  const [assetOperationsMode, setAssetOperationsMode] = useState<VaultAssetOperationsMode>(initialWorkspace.assetOperationsMode)
  const [filterLifecycle, setFilterLifecycle] = useState(initialWorkspace.filterLifecycle)
  const [filterOrientation, setFilterOrientation] = useState(initialWorkspace.filterOrientation)
@@ -495,6 +496,7 @@ const CreatorVaultOS: React.FC = () => {
   source: source === "all" ? null : source,
   sort,
   special,
+  healthIssue,
   lifecycle: filterLifecycle === "all" ? null : filterLifecycle,
   orientation: filterOrientation === "all" ? null : filterOrientation,
   updatedAfter: filterUpdatedFrom ? new Date(`${filterUpdatedFrom}T00:00:00`).getTime() : null,
@@ -507,7 +509,7 @@ const CreatorVaultOS: React.FC = () => {
   minBytes: filterMinBytesMb ? Number(filterMinBytesMb) * 1024 * 1024 : null,
   maxBytes: filterMaxBytesMb ? Number(filterMaxBytesMb) * 1024 * 1024 : null,
  }), [
-  query, filterKind, selectedTags, tagMatch, groupAllowList, explorerProject, source, sort, special,
+  query, filterKind, selectedTags, tagMatch, groupAllowList, explorerProject, source, sort, special, healthIssue,
   filterLifecycle, filterOrientation, filterUpdatedFrom, filterUpdatedTo, filterMimeType,
   filterMinWidth, filterMinHeight, filterMinDuration, filterMaxDuration, filterMinBytesMb,
   filterMaxBytesMb,
@@ -2304,8 +2306,13 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </section>
 
-      {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterKind !== "all" || special !== "active" || explorerProject !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
+      {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterKind !== "all" || special !== "active" || healthIssue !== null || explorerProject !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
        <section aria-label="Vault active filters" className="flex flex-wrap gap-1">
+        {healthIssue ? (
+         <button type="button" onClick={() => setHealthIssue(null)} aria-label="Clear Asset Health filter">
+          <StudioSpectrumTag label={"HEALTH · " + healthIssue.replace("-", " ") + " ×"} spectrumKey="advanced" />
+         </button>
+        ) : null}
         {selectedTags.map((tag) => (
          <button key={tag} type="button" onClick={() => setSelectedTags((current) => current.filter((value) => value !== tag))} aria-label={`Clear tag filter ${tag}`}>
           <StudioSpectrumTag label={`TAG · ${tag === "__untagged__" ? "UNTAGGED" : tag} ×`} spectrumKey={tag} />
@@ -2373,6 +2380,7 @@ const CreatorVaultOS: React.FC = () => {
           setSource("all")
           setFilterKind("all")
           setSpecial("active")
+          setHealthIssue(null)
           setFilterLifecycle("all")
           setFilterOrientation("all")
           setFilterUpdatedFrom("")
@@ -3577,10 +3585,15 @@ const CreatorVaultOS: React.FC = () => {
        <div className="flex flex-col gap-3" data-vault-health-center>
         <div className="grid grid-cols-2 gap-2">
          {vaultHealthGroups.map((group) => (
-          <div key={group.id} className="border border-current/25 p-3" data-vault-health-group={group.id}>
+          <button key={group.id} type="button" className="border border-current/25 p-3 text-left" data-vault-health-group={group.id} onClick={() => {
+            setHealthIssue(group.id as "unassigned" | "untagged" | "flagged" | "missing-preview")
+            setLibraryLimit(100)
+            assetLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+           }}>
            <div className="text-xs font-black uppercase">{group.label}</div>
            <div className="my-1 text-2xl font-black">{group.assets.length}</div>
            <div className="text-[10px] font-bold opacity-60">{group.description}</div>
+          </button>
            {group.assets.length ? (
             <div className="mt-2 flex flex-col gap-2">
              {group.assets.slice(0, 3).map((asset) => (
