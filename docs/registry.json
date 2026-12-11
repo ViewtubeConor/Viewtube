@@ -2026,6 +2026,27 @@
         "docs/domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md",
         "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md"
       ]
+    },
+    {
+      "id": "DOC-PLAN-PARTNERSHIPS-BETAWORKS-APPLICATION-READINESS",
+      "path": "docs/domains/partnerships-and-strategic-resources/BETAWORKS_APPLICATION_READINESS_PLAN.md",
+      "class": "PLAN",
+      "status": "ACTIVE",
+      "concern": "betaworks-camp-application-readiness",
+      "owner": "Founder + Partnerships & Strategic Resources",
+      "productionDate": "2026-12-10",
+      "lastEdited": "2026-12-10",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md",
+        "docs/domains/partnerships-and-strategic-resources/BETAWORKS_PARTNER_PITCH.md",
+        "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md",
+        "docs/domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
