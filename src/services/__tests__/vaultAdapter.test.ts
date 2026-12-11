@@ -56,6 +56,21 @@ describe("Vault asset adapter", () => {
    .toEqual(["tagged", "untagged"])
  })
 
+ it("filters the four Asset Health checks through the canonical library search", () => {
+  localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify([
+   { id: "unassigned", name: "No project", kind: "image", source: "local", tags: ["Brand"], projectName: "", metadata: {}, updatedAt: 4 },
+   { id: "untagged", name: "No tags", kind: "video", source: "local", tags: [], projectName: "Campaign", metadata: {}, updatedAt: 3 },
+   { id: "flagged", name: "Needs review", kind: "audio", source: "local", tags: ["Music"], projectName: "Campaign", metadata: { needsAttention: true }, updatedAt: 2 },
+   { id: "no-preview", name: "No preview", kind: "image", source: "local", tags: ["Thumbnail"], projectName: "Campaign", url: "", previewUrl: "", metadata: {}, updatedAt: 1 },
+   { id: "healthy", name: "Ready", kind: "image", source: "local", tags: ["Ready"], projectName: "Campaign", url: "/asset.png", previewUrl: "/preview.png", metadata: {}, updatedAt: 0 },
+  ]))
+
+  expect(searchVaultAssets({ healthIssue: "unassigned" }).map((asset) => asset.id)).toEqual(["unassigned"])
+  expect(searchVaultAssets({ healthIssue: "untagged" }).map((asset) => asset.id)).toEqual(["untagged"])
+  expect(searchVaultAssets({ healthIssue: "flagged" }).map((asset) => asset.id)).toEqual(["flagged"])
+  expect(searchVaultAssets({ healthIssue: "missing-preview" }).map((asset) => asset.id)).toEqual(["no-preview"])
+ })
+
  it("matches multiple tags using the selected ANY or ALL rule", () => {
   localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify([
    { id: "both", name: "Both", kind: "image", source: "local", tags: ["Brand", "Logo"], metadata: {}, updatedAt: 3 },
