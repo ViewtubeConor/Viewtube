@@ -53,6 +53,23 @@ test("expired reservations are released exactly once and restore held credits", 
   assert.equal(persisted.aiReservations[reservation.reservationId].status, "released");
 });
 
+test("an idempotent retry cannot revive an expired reservation", async () => {
+  const userId = await createFundedCreator();
+  const reservation = await store.reserveAiCredits(userId, {
+    credits: 150,
+    idempotencyKey: "generation:retry-after-expiry",
+    expiresAt: new Date(Date.now() - 1).toISOString(),
+  });
+  const retry = await store.reserveAiCredits(userId, {
+    credits: 150,
+    idempotencyKey: "generation:retry-after-expiry",
+  });
+  assert.equal(retry.allowed, false);
+  assert.equal(retry.status, "released");
+  assert.equal(retry.reservationId, reservation.reservationId);
+  assert.equal(retry.availableCredits, 1_000);
+});
+
 test("an expired reservation cannot be settled even before the background reaper runs", async () => {
   const userId = await createFundedCreator();
   const reservation = await store.reserveAiCredits(userId, {
