@@ -1,7 +1,7 @@
-// Phase 0 probe: compares the same primitive kind inside Representatives vs family modules.
+// Phase 0 probe: compares each primitive rendered in Representatives with the same primitive in family modules.
 // Usage: node scripts/audit/cpl-parity-probe.mjs <url> [outFile]
-// Requires playwright. Selectors below are ASSUMPTIONS taken from source (data-vt-confirmed-representatives,
-// data-vt-studio-control-kind, data-vt-control-level); adjust after first run.
+// Requires playwright and a served Confirmed Primitive Library built from the branch head.
+// Key: data-vt-library-component="<ExportName>" (innermost element per name). Exits 1 if nothing matched.
 import { writeFileSync } from "node:fs"
 
 const url = process.argv[2]
@@ -13,36 +13,48 @@ const PROPS = ["height", "width", "borderTopWidth", "borderTopColor", "borderTop
 const { chromium } = await import("playwright")
 const browser = await chromium.launch()
 const results = []
+let failure = null
 for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }]) {
   const page = await browser.newPage({ viewport })
   await page.goto(url, { waitUntil: "networkidle" })
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true }))
-  const rows = await page.evaluate((props) => {
+  const report = await page.evaluate((props) => {
     const pick = (el) => { const cs = getComputedStyle(el); const o = {}; props.forEach((p) => { o[p] = cs[p] }); return o }
     const reps = document.querySelector('[data-vt-confirmed-representatives="true"]')
-    const all = [...document.querySelectorAll("[data-vt-studio-control-kind]")]
-    const key = (el) => `${el.getAttribute("data-vt-studio-control-kind")}|${el.getAttribute("data-vt-control-level") ?? ""}`
+    if (!reps) return { error: "no Representatives container found" }
+    const innermost = [...document.querySelectorAll("[data-vt-library-component]")].filter((el) => {
+      const name = el.getAttribute("data-vt-library-component")
+      return !el.querySelector(`[data-vt-library-component="${name}"]`)
+    })
+    const key = (el) => `${el.getAttribute("data-vt-library-component")}|${el.getAttribute("data-size") ?? el.getAttribute("data-vt-control-level") ?? ""}`
     const inReps = new Map(); const inModules = new Map()
-    for (const el of all) {
-      const bucket = reps && reps.contains(el) ? inReps : inModules
+    for (const el of innermost) {
+      const bucket = reps.contains(el) ? inReps : inModules
       if (!bucket.has(key(el))) bucket.set(key(el), el)
     }
-    const diffs = []
+    if (!inReps.size) return { error: "zero Representatives specimens matched data-vt-library-component" }
+    if (!inModules.size) return { error: "zero module specimens matched data-vt-library-component" }
+    const rows = []
     for (const [k, repEl] of inReps) {
       const modEl = inModules.get(k)
-      if (!modEl) { diffs.push({ key: k, status: "MISSING_IN_MODULES" }); continue }
+      if (!modEl) { rows.push({ key: k, status: "MISSING_IN_MODULES" }); continue }
       const a = pick(repEl); const b = pick(modEl)
       const changed = props.filter((p) => a[p] !== b[p]).map((p) => ({ prop: p, representative: a[p], module: b[p] }))
-      diffs.push({ key: k, status: changed.length ? "DIVERGENT" : "MATCH", changed })
+      rows.push({ key: k, status: changed.length ? "DIVERGENT" : "MATCH", changed })
     }
-    for (const k of inModules.keys()) if (!inReps.has(k)) diffs.push({ key: k, status: "MISSING_IN_REPRESENTATIVES" })
-    return diffs
+    for (const k of inModules.keys()) if (!inReps.has(k)) rows.push({ key: k, status: "MISSING_IN_REPRESENTATIVES" })
+    if (!rows.some((r) => r.status === "MATCH" || r.status === "DIVERGENT")) return { error: "no key shared by Representatives and modules" }
+    return { rows, counts: { representatives: inReps.size, modules: inModules.size } }
   }, PROPS)
-  results.push({ viewport, rows })
   await page.close()
+  if (report.error) { failure = `${viewport.width}px: ${report.error}`; break }
+  results.push({ viewport, ...report })
 }
 await browser.close()
+if (failure) { console.error(`PROBE FAILED: ${failure}. No matrix written.`); process.exit(1) }
 writeFileSync(out, JSON.stringify(results, null, 2))
-const divergent = results.flatMap((r) => r.rows).filter((r) => r.status !== "MATCH").length
-console.log(`wrote ${out}; non-matching rows: ${divergent}`)
-process.exit(0)
+for (const r of results) {
+  const c = r.rows.reduce((a, x) => ({ ...a, [x.status]: (a[x.status] ?? 0) + 1 }), {})
+  console.log(`${r.viewport.width}px reps=${r.counts.representatives} modules=${r.counts.modules}`, JSON.stringify(c))
+}
+console.log(`wrote ${out}`)
