@@ -5,7 +5,8 @@
 **Operational front door:** [Master Operating Document](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_MASTER_DOCUMENT.md)  
 **AI agent prompt:** [SOVEREIGN_AI_AGENT_PROMPT.md](SOVEREIGN_AI_AGENT_PROMPT.md)  
 **Update plan:** [VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md](VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md)  
-**Requirements plan:** [VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)
+**Requirements plan:** [VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md](VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md)  
+**Registry-generated directory:** [Resource Directory](../generated/RESOURCE_DIRECTORY.md) — category-level authority and supporting-document pointers generated from `docs/registry.json`.
 
 ## Sovereign operating set (current)
 
