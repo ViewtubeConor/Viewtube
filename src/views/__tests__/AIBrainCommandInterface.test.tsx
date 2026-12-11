@@ -1,6 +1,8 @@
 import React, { act } from "react"
 import { createRoot } from "react-dom/client"
 import { renderToStaticMarkup } from "react-dom/server"
+import { buildBrainEvidenceRecordQuality } from "../../services/brain/BrainEvidenceQuality"
+import type { EvidenceRecord } from "../../services/brain/EvidenceRecord"
 import { MemoryRouter } from "react-router-dom"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { GlobalDataContext, fallbackContext } from "../../context/GlobalDataContextTypes"
@@ -61,7 +63,7 @@ describe("AIBrainCommandInterface", () => {
 
 
  it("distinguishes missing legacy prompt manifests from mismatched evidence records", () => {
-  const record = {
+  const record: EvidenceRecord = {
    id: "analytics:snapshot-1:channel_summary:views",
    owner: "analytics-canon",
    sourceRef: "channel_summary",
@@ -135,6 +137,7 @@ describe("AIBrainCommandInterface", () => {
   expect(readPromptEvidenceRecords({
    evidenceRecords: [record],
    promptEvidenceRecordIds: [record.id],
+   evidenceRecordQuality: buildBrainEvidenceRecordQuality([record]),
   })).toEqual([record])
   expect(readPromptEvidenceRecords({
    evidenceRecords: [record],
