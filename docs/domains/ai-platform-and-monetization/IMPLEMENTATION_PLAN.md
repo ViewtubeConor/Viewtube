@@ -110,6 +110,7 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 - [x] Select browser-held BYOK with request-scoped server-side provider execution; do not persist per-user provider keys on the server. Decision and residual risks recorded in `docs/architecture/decisions/ADR-2026-12-10-browser-held-transient-byok.md`.
 - [x] Add a transient Gemini provider adapter with no persistence/logging path and sanitized provider errors.
 - [x] Add a permission guard contract requiring a verified Google login email and active owner grant; client-supplied permission flags do not grant access.
+- [x] Add a permissioned BYOK generation service that checks the special permission before provider execution, records provider-reported usage, and records zero ViewTube credit debit without persisting the key or prompt in usage telemetry.
 - [ ] Back the permission guard with the canonical server-side grant/revocation store and owner-only administration workflow.
 - [ ] Gate BYOK key UI and server-side key use on the special `byok` permission. Current owner/tier UI gating is not a substitute for server authorization.
 
