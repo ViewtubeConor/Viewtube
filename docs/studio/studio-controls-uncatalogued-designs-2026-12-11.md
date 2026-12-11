@@ -9,6 +9,10 @@ The Confirmed Primitive Catalog is the "direct primitives section". Its module i
 
 This audit maps each exported `Studio*` component to a catalog module by family and variant coverage. It is a source-level mapping, not a rendered enumeration. Items below are ordered by confidence. Where a family module exists but a named variant is not listed, that is called out as a variant gap rather than a whole missing design.
 
+## Correction after rendered check (2026-12-11)
+
+A rendered pass over `docs/studio/component-library/library.html` contradicts the library-absence claim below: every design listed in sections A and B renders there as a direct primitive, including `StudioSplitRightBadge`, `StudioDoubleSplitBadge`, `StudioNumberInput`, `StudioBrainStatusIndicator`, `StudioBrainStatusBadge`, `StudioTwoLineInterModule`, `StudioCalendarMediaRail` and `StudioCalendarThumbnailEventChip`. What is actually missing is a catalog module title covering the design, not the design itself. Read the entries below as "no catalogued module", not "absent from the library". The rendered capture lives in `docs/studio/studio-controls-designs.html`.
+
 ## A. Designs with no catalog module at all (high confidence)
 
 1. **Split-right badge** — `StudioSplitRightBadge` is exported from `StudioControls.tsx`. The catalog lists only `Split-left Badge · Standard + Compact + Micro`. There is no split-right badge module and no double-split badge module.

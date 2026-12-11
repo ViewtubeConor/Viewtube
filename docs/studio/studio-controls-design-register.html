@@ -173,7 +173,7 @@
   <header>
     <p class="eyebrow">Studio Controls · Design Register</p>
     <h1>Confirmed &amp; Tentative Designs</h1>
-    <p class="lede">Every Studio Controls design in one place: the modules confirmed in the Confirmed Primitive Catalog (which is what the generated primitive library renders), and the designs that exist in <code>src/studio-ui</code> but have no catalog module, so they never reach the library. Confirmed entries carry their catalog title and variant coverage verbatim; tentative entries record where the export lives and why it is uncatalogued.</p>
+    <p class="lede">Every Studio Controls design in one place: the modules confirmed in the Confirmed Primitive Catalog (which is what the generated primitive library renders), and the designs that exist in <code>src/studio-ui</code> but have no catalog module title, so they are uncatalogued even though the library renders them. Confirmed entries carry their catalog title and variant coverage verbatim; tentative entries record where the export lives and why it is uncatalogued.</p>
     <dl class="metabar">
       <div><dt>Captured</dt><dd>2026-12-11</dd></div>
       <div><dt>Branch</dt><dd><code>fix/studio-controls-punchlist-2026-12-11</code></dd></div>
@@ -189,7 +189,7 @@
     </div>
     <div class="legend__card legend__card--tentative">
       <div class="legend__top"><h2>Tentative</h2><span class="legend__n">9</span></div>
-      <p>Exported Studio Controls designs with no catalog module. Present in code, absent from the library, and not yet promoted to a confirmed design.</p>
+      <p>Exported Studio Controls designs with no catalog module. Rendered in the library but not named by any catalog module, so not yet a confirmed design.</p>
     </div>
   </div>
 
@@ -908,7 +908,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="double-split badge studiodoublesplitbadge same family gap: only the split-left orientation appears in the confirmed inventory, so the double-split geometry is undocumented.">
@@ -922,7 +922,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="two-line inter-module studiotwolineintermodule the catalog lists intermodule · standard only; the two-line variant has no module in the inventory.">
@@ -936,7 +936,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioInterModule.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="number input studionumberinput the text fields family lists studio text input, text area and text box, but no numeric input module.">
@@ -950,7 +950,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="brain status indicator studiobrainstatusindicator status coverage is status / navigation · led badge and tab system plus the spectrum/metric icon module. no brain status indicator module.">
@@ -964,7 +964,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="brain status badge studiobrainstatusbadge referenced in catalog source but has no dedicated module, so its 20px rectangular led contract is not documented as a design.">
@@ -978,7 +978,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>High</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="calendar media rail studiocalendarmediarail the calendar module is described as calendar event chips &amp; multi-day bars · mini representatives, which does not name a media rail.">
@@ -992,7 +992,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioCalendarPrimitives.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>Medium</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="calendar thumbnail event chip studiocalendarthumbnaileventchip the calendar module names event chips and multi-day bars, not the thumbnail chip variant.">
@@ -1006,7 +1006,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioCalendarPrimitives.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>Medium</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
         <article class="tent" data-status="tentative" data-search="checkbox and x-checkbox studiocheckbox · studioxcheckbox the catalog covers studiochoice · canonical choice face · radio / check / x and studioradio. the standalone checkbox exports are not separately shown, so they may be represented only through studiochoice.">
@@ -1020,7 +1020,7 @@
           <dl class="tent__meta">
             <div><dt>Source</dt><dd><code>src/studio-ui/primitives/StudioControls.tsx</code></dd></div>
             <div><dt>Confidence</dt><dd>Medium</dd></div>
-            <div><dt>Catalog status</dt><dd>No module in the confirmed inventory, so absent from the generated library</dd></div>
+            <div><dt>Catalog status</dt><dd>No catalog module title covers it, though it does render in the library's direct primitive set</dd></div>
           </dl>
         </article>
       </div>
@@ -1032,7 +1032,7 @@
     <h2>How this register was built</h2>
     <ul>
       <li>Confirmed entries are read from <code>CONFIRMED_CATALOG_MODULE_INVENTORY</code> in <code>src/components/studio-hub/confirmedCatalogTaxonomy.ts</code>. Each row splits the catalog title into a name and its variant coverage chips, unedited.</li>
-      <li>The generated library is produced from that same inventory, so a confirmed module is present in the library and a tentative design is absent from it. This register is an inventory, not a re-render of the 2 MB library file.</li>
+      <li>The generated library is produced from that same inventory, but it also renders direct primitives that no module title names. Tentative entries therefore render in the library while lacking a catalogued module; a static capture of those renders is in <code>docs/studio/studio-controls-designs.html</code>.</li>
       <li>Tentative entries come from the source audit of exported <code>Studio*</code> components against the catalog, at three confidence levels: A = no catalog module at all, B = variant gap inside an existing family.</li>
       <li>Items in the audit's section C (<code>StudioIconBadge</code>, <code>StudioMetricIcon</code>, <code>StudioSpectrumIcon</code>) are excluded here: they exist in catalog source and are likely rendered under different wrappers, so they are leads to verify in a browser rather than confirmed gaps.</li>
       <li>Compatibility aliases and internal geometry primitives are intentionally not listed: they are composition surfaces, not user-facing designs.</li>
