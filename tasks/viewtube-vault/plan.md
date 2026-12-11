@@ -685,3 +685,13 @@ Confirmed source findings:
 - **Tests:** added a workspace-state contract asserting that Workspace Notes is absent from the picker while the legacy module identity remains in the saved module-order model.
 - **Verification:** release-gates run 608 was queued after the change. Results are pending; do not claim tests/build/typecheck pass until the workflow completes.
 - **Still open:** Asset Health needs to become actionable Library filters (unassigned, untagged, flagged, missing preview) before its standalone panel is retired. The export path needs a browser walkthrough to confirm the download includes pre-existing scratchpad and checklist records. No note or checklist storage was deleted.
+
+
+### 2026-12-10 — Execution record: Asset Health → Library filters
+
+- **Implemented on the existing Vault work branch:** added a canonical `healthIssue` filter to `searchVaultAssets` for unassigned, untagged, flagged-for-review and missing-preview assets. The checks run inside the canonical search pipeline, so they compose with the existing query, group, tag, project, type, sort and pagination filters.
+- **UI wiring:** each Asset Health summary card now applies its corresponding Library filter and scrolls back to the Library. An active HEALTH chip clears that filter; Clear all also resets it. Individual sample-asset shortcuts remain available for direct Inspector selection.
+- **Regression coverage:** added adapter tests for all four health issue filters using mixed healthy/unhealthy assets.
+- **Preservation:** no asset metadata, groups, projects, notes, task records or health data were changed or deleted. This slice makes the checks actionable; it does not yet retire the opt-in Asset Health panel.
+- **Verification status:** source was read back after the edits. Tests have not yet been executed in a local checkout, and no GitHub Actions run was returned for the push head at the time of this update. Do not mark this slice certified until the new PR checks include the adapter test and view/typecheck/build checks.
+- **Next:** run focused adapter and CreatorVaultOS contract tests, TypeScript and production build; then move the four health entry points into the compact Library filter surface and retire the duplicate panel only after mobile interaction and data-preservation checks.
