@@ -2401,7 +2401,7 @@ const CreatorVaultOS: React.FC = () => {
         </button>
        </section>
       ) : null}
-      {(selectedTags.length > 0 || effectiveGroupIds.length > 0) ? (
+      {(selectedTags.length > 0 || effectiveGroupIds.length > 0 || healthIssue !== null) ? (
        <div data-vault-filter-summary className="border-l-[3px] border-current px-3 py-2 text-[10px] font-black uppercase opacity-75" role="status" aria-live="polite">
         Showing {visibleAssets.length} of {filteredAssetCount} matching assets · {allAssets.length} total assets
        </div>
