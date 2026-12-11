@@ -414,26 +414,27 @@ const CreatorVaultOS: React.FC = () => {
    id: "unassigned",
    label: "Unassigned assets",
    description: "Assets without a project connection.",
-   assets: allAssets.filter((asset) => !asset.projectName),
+   assets: allAssets.filter((asset) => !asset.metadata?.archivedAt && !asset.metadata?.trashedAt && !asset.projectId && !asset.projectName),
   },
   {
    id: "untagged",
    label: "Untagged assets",
    description: "Assets without reusable search and organization tags.",
-   assets: allAssets.filter((asset) => !(asset.tags || []).length),
+   assets: allAssets.filter((asset) => !asset.metadata?.archivedAt && !asset.metadata?.trashedAt && !(asset.tags || []).some((tag) => String(tag).trim())),
   },
   {
    id: "flagged",
    label: "Flagged for review",
    description: "Assets explicitly marked as needing attention.",
-   assets: allAssets.filter((asset) => asset.metadata?.needsAttention === true),
+   assets: allAssets.filter((asset) => !asset.metadata?.archivedAt && !asset.metadata?.trashedAt && asset.metadata?.needsAttention === true),
   },
   {
    id: "missing-preview",
    label: "Missing preview source",
    description: "Media assets without a URL or preview URL.",
    assets: allAssets.filter((asset) =>
-    ["image", "video", "audio"].includes(asset.kind) && !asset.previewUrl && !asset.url,
+    !asset.metadata?.archivedAt && !asset.metadata?.trashedAt
+    && ["image", "video", "audio"].includes(asset.kind) && !asset.previewUrl && !asset.url,
    ),
   },
  ], [allAssets])
@@ -3588,6 +3589,7 @@ const CreatorVaultOS: React.FC = () => {
           <div key={group.id} className="border border-current/25 p-3" data-vault-health-group={group.id}>
            <button type="button" className="w-full text-left" onClick={() => {
             setHealthIssue(group.id as "unassigned" | "untagged" | "flagged" | "missing-preview")
+            setSpecial("active")
             setLibraryLimit(100)
             assetLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
            }}>
