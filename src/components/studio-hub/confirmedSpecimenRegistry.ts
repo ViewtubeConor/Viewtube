@@ -1,4 +1,4 @@
-import type { StudioControlSkin, StudioVerticalWordToggleVariant } from "../../studio-ui/primitives/StudioControls"
+import type { StudioControlSkin, StudioVerticalWordToggleVariant, StudioCounterProps } from "../../studio-ui/primitives/StudioControls"
 import type { StudioControlSize } from "../../studio-ui/tokens"
 
 /** Canonical specimen inputs shared by the Representatives ledger and family modules. */
@@ -46,5 +46,40 @@ export const CONFIRMED_SPECIMEN_REGISTRY = {
       imports: ["src/studio-ui/primitives/StudioControls.tsx"],
     },
     representative: { size: "compact", variant: "primary-secondary", words: ["WRITE", "CREATE"] as const },
+  },
+  counter: {
+    primitive: "StudioCounter",
+    sizes: ["supreme", "standard", "compact", "mini", "micro"] as const satisfies ReadonlyArray<StudioControlSize>,
+    sizeLabels: {
+      supreme: "60px SUPREME",
+      standard: "44px STANDARD",
+      compact: "28px COMPACT",
+      mini: "20px MINI",
+      micro: "12px MICRO",
+    },
+    layouts: ["left", "right", "double"] as const satisfies ReadonlyArray<NonNullable<StudioCounterProps["layout"]>>,
+    min: 0,
+    max: 100,
+    step: 1,
+    representativeSize: "standard" as const,
+    representativeInitialValues: { left: 12, right: 36, double: 24 },
+    moduleInitialValues: {
+      left: [22, 22, 3, 3, 7],
+      right: [22, 22, 3, 3, 7],
+      double: [22, 22, 3, 3, 7],
+    },
+    nonDefaultSettings: [
+      "One counter family with three visual layouts: Split Left, Split Right, and Double Split; all expose the same bounded numeric increment/decrement behavior.",
+      "Split Left places the vertically divided up/down action rail on the left; Split Right mirrors it on the right; Double Split uses left/right horizontal action cells at both ends.",
+      "All layouts share the Studio split-shell geometry, five canonical size tiers, hold-repeat behavior, and 0–100 specimen range.",
+      "Split Left, Split Right, and Double Split are layout variants of the single StudioCounter primitive; no separate counter design families are catalogued.",
+      "The stepper chevron action is imported from the double-split word counter: one shared chevron button at 82% of the control height with a 3.75 stroke, transparent faces, and no rail border.",
+    ],
+    provenance: {
+      tsx: "src/studio-ui/primitives/StudioControls.tsx",
+      css: "src/styles/studio-control-system.css + src/styles/studio-split-foundation.css",
+      tokens: "60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded numeric stepping.",
+      imports: ["src/studio-ui/primitives/StudioControls.tsx"],
+    },
   },
 } as const
