@@ -1,8 +1,8 @@
 import React from "react"
-import { ChevronDown, Search } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
 import { VT_SPECTRUM_PALETTE_06 } from "../../styles/toolboxPalette"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
-import { StudioSplitLeftTextInput, StudioSplitShell, StudioSpectrumTag } from "./StudioControls"
+import { StudioDoubleSplitTextInput, StudioSplitShell, StudioSpectrumTag } from "./StudioControls"
 import { StudioSideToggle } from "./StudioValueToggles"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
 import "../../styles/studio-video-catalog-dropdown.css"
@@ -75,7 +75,7 @@ const Thumb: React.FC<{ video?: StudioVideoOption; tone?: number }> = ({ video, 
 /**
  * Searchable dropdown for a creator's video catalog. Same trigger and menu chrome as the
  * StudioDropdown split-left variant; the left split is a 16:9 thumbnail section, the menu
- * opens with a fixed split-left search input, and options are full-width split-left rows: a
+ * opens with a fixed double-split search input (X clear on the left, magnifier on the right), and options are full-width split-left rows: a
  * flush-left thumbnail section with a single vertical divider (no box, no left gap) and up to two
  * lines of title. The selected row is shown by its colour fill alone (no check mark). The closed
  * trigger switches to the same two-line row typography when its title is too long for one line.
@@ -213,6 +213,11 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
     close(true)
   }
 
+  const clearSearch = () => {
+    setQuery("")
+    searchRef.current?.focus()
+  }
+
   const onMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") { event.preventDefault(); close(true); return }
     if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
@@ -274,11 +279,16 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
       {menuPresence.mounted && !disabled ? (
         <div className="vt-studio-video-catalog-menu" data-size={sizeVariant} data-state={menuPresence.state} aria-hidden={open ? undefined : true} onKeyDown={onMenuKeyDown}>
           <div className="vt-studio-video-catalog-menu__search">
-            <StudioSplitLeftTextInput
+            <StudioDoubleSplitTextInput
               ref={searchRef}
               sizeVariant={sizeVariant}
               ariaLabel={`Search ${label}`}
-              leftIcon={<Search aria-hidden="true" focusable="false" />}
+              leftIcon={<X aria-hidden="true" focusable="false" />}
+              leftIconLabel="Clear search"
+              onLeftIconClick={clearSearch}
+              rightIcon={<Search aria-hidden="true" focusable="false" />}
+              rightIconLabel="Search"
+              onRightIconClick={() => searchRef.current?.focus()}
               value={query}
               onValueChange={setQuery}
               placeholder={searchPlaceholder}
