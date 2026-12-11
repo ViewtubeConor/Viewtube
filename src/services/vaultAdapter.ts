@@ -91,7 +91,7 @@ export const searchVaultAssets = (input: VaultAssetSearchInput = {}): VaultAsset
    if (input.healthIssue === "untagged" && (asset.tags || []).some((tag) => String(tag).trim())) return false
    if (input.healthIssue === "flagged" && asset.metadata?.needsAttention !== true) return false
    if (input.healthIssue === "missing-preview" && (
-    !["image", "video", "audio"].includes(asset.kind) || Boolean(asset.previewUrl || asset.url)
+    !["image", "video", "audio"].includes(asset.kind) || Boolean(asset.previewUrl)
    )) return false
    if (input.toolId != null && asset.toolId !== input.toolId) return false
    if (input.kind != null && asset.kind !== input.kind) return false
