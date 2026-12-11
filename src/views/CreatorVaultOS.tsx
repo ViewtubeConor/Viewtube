@@ -45,6 +45,7 @@ import {
  revealVaultWorkspaceModule,
  writeVaultWorkspaceState,
  DEFAULT_VAULT_MODULE_ORDER,
+ VAULT_WORKSPACE_PICKER_MODULES,
  type VaultAssetOperationsMode,
  type VaultWorkspaceDensity,
  type VaultWorkspaceModuleId,
@@ -1379,7 +1380,7 @@ const CreatorVaultOS: React.FC = () => {
   order: moduleOrder.includes(id)
    ? moduleOrder.indexOf(id)
    : moduleOrder.length + DEFAULT_VAULT_MODULE_ORDER.indexOf(id),
-  display: isModuleVisible(id) ? undefined : "none",
+  display: id === "workspace-notes" || !isModuleVisible(id) ? "none" : undefined,
  })
 
  const sendSelectedAssetToTool = (targetToolId: string) => {
@@ -1738,6 +1739,19 @@ const CreatorVaultOS: React.FC = () => {
   setScratchpadRefresh((value) => value + 1)
  }
 
+ const exportVaultWorkspaceNotes = () => {
+  const payload = {
+   exportedAt: new Date().toISOString(),
+   scratchpads: listVaultScratchpads(),
+   checklistItems: listVaultChecklistItems(),
+  }
+  downloadVaultText(
+   JSON.stringify(payload, null, 2),
+   `viewtube-vault-workspace-notes-${new Date().toISOString().slice(0, 10)}.json`,
+   "application/json",
+  )
+ }
+
  const downloadVaultText = (content: string, fileName: string, mimeType: string) => {
   const blob = new Blob([content], { type: mimeType })
   const url = URL.createObjectURL(blob)
@@ -2065,6 +2079,12 @@ const CreatorVaultOS: React.FC = () => {
            Close
           </button>
          </div>
+         <SubToolboxInnerActionButton
+          label="Export Legacy Workspace Notes"
+          iconName="download"
+          tone="cyan"
+          onClick={exportVaultWorkspaceNotes}
+         />
          <SubToolboxSegmentedToggle
           level="l1"
           ariaLabel="Vault workspace density"
@@ -2082,7 +2102,7 @@ const CreatorVaultOS: React.FC = () => {
           onClick={() => setArrangeMode((current) => !current)}
          />
          <div className="flex flex-col gap-2">
-          {DEFAULT_VAULT_MODULE_ORDER.map((id) => (
+          {VAULT_WORKSPACE_PICKER_MODULES.map((id) => (
            <div key={id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
             <SubToolboxInnerActionButton
              label={`${isModuleVisible(id) ? "Hide" : "Show"} · ${VAULT_MODULE_LABELS[id]}`}
