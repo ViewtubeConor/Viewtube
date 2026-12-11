@@ -113,8 +113,10 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 - [x] Add a permissioned BYOK generation service that checks the special permission before provider execution, records provider-reported usage, and records zero ViewTube credit debit without persisting the key or prompt in usage telemetry.
 - [x] Back the permission guard with PostgreSQL and file-backed grant/revocation persistence; bind grants to the account's canonical Google email and preserve grant/revocation audit fields.
 - [x] Add an owner-only grant/revoke route guarded by the configured `BYOK_OWNER_EMAILS` allow-list; revoke takes effect on the next permission check.
-- [ ] Add route-level integration tests and production PostgreSQL migration/concurrency certification.
-- [ ] Gate BYOK key UI and server-side key use on the special `byok` permission. Current owner/tier UI gating is not a substitute for server authorization.
+- [x] Add route-level integration tests for owner grant/revoke authorization and the account permission-status endpoint.
+- [ ] Certify the PostgreSQL grant/revocation migration and concurrent grant/revoke behavior in staging.
+- [x] Gate the Settings BYOK key panel on the authenticated server permission-status endpoint; client tier and owner flags no longer unlock the panel.
+- [ ] Gate actual provider execution on the special `byok` permission through the authenticated generation route; no production caller is connected yet.
 
 ### Phase 3 — usage and credit accounting
 - [x] Preserve and register the existing reserve/settle/release ledger, signed quote, spend guard and provider-usage suites.
