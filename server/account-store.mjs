@@ -463,6 +463,7 @@ export const deleteAccountRecord = async (userId) => {
       if (session.viewtubeUserId === userId) delete db.sessions[tokenHash];
     }
     db.aiLedger = db.aiLedger.filter((entry) => entry.viewtubeUserId !== userId);
+    db.byokGrants = (db.byokGrants || []).filter((grant) => grant.userId !== userId);
     return { deleted: true, reason: null };
   });
 };
