@@ -50,8 +50,6 @@ import {
   StudioTextBox,
   StudioTextInput,
   StudioNumberInput,
-  StudioWordToggle,
-  StudioVerticalWordToggle,
   StudioSpectrumTag,
   StudioCloseableBadge,
   StudioBrainStatusBadge,
@@ -80,6 +78,7 @@ import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalo
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
+import { CONFIRMED_TOGGLE_SPECIMENS, ConfirmedWordToggleSpecimen, ConfirmedVerticalWordToggleSpecimen } from "./confirmedToggleSpecimens"
 import { StudioResponseMetaRow } from "../../studio-ui/primitives/StudioResponseMetaRow"
 import { StudioLedBadgeTab } from "../../studio-ui/primitives/StudioLedBadgeTab"
 import { StudioChatComposerDock } from "../../studio-ui/primitives/StudioChatComposerDock"
@@ -140,13 +139,6 @@ const formatDefaultValue = (value: unknown): string => {
 
 const CANONICAL_SKINS = [{ skin: "solid" as const, label: "V1 · PRIMARY / SECONDARY" }, { skin: "color-swap" as const, label: "V2 · PRIMARY ↔ SECONDARY" }, { skin: "white-indicator" as const, label: "V3 · WHITE INDICATOR" }, { skin: "black-indicator" as const, label: "V4 · BLACK INDICATOR" }]
 const CHOICE_SKINS = CANONICAL_SKINS
-const WORD_TOGGLE_SKINS = CANONICAL_SKINS
-const VERTICAL_WORD_TOGGLE_VARIANTS = [
-  { variant: "primary-secondary" as const, label: "PRIMARY / SECONDARY" },
-  { variant: "black-fill" as const, label: "BLACK FILL" },
-  { variant: "primary-white-handle" as const, label: "PRIMARY + WHITE HANDLE" },
-  { variant: "white-fill" as const, label: "WHITE FILL" },
-]
 const CanonicalControlFamilies: React.FC = () => {
   const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
   const [states, setStates] = React.useState<Record<string, boolean>>({})
@@ -242,43 +234,36 @@ const CanonicalSplitBadgeFamily: React.FC = () => (
 )
 
 const CanonicalWordToggleFamily: React.FC = () => {
-  const [words, setWords] = React.useState<boolean[]>(Array(20).fill(false))
-  const [verticalWords, setVerticalWords] = React.useState<boolean[]>(Array(20).fill(false))
-  const verticalSizes = ["supreme", "standard", "compact", "mini", "micro"] as const
+  const [words, setWords] = React.useState<boolean[]>(Array(20).fill(CONFIRMED_TOGGLE_SPECIMENS.word.initialValue))
+  const [verticalWords, setVerticalWords] = React.useState<boolean[]>(Array(20).fill(CONFIRMED_TOGGLE_SPECIMENS.verticalWord.initialValue))
   const flip = (setter: React.Dispatch<React.SetStateAction<boolean[]>>, index: number, value?: boolean) => setter(current => current.map((old, i) => i === index ? (value ?? !old) : old))
   return <>
-    <Family title="Word Toggle · Five Sizes × Four Skins" nonDefaultSettings={[
-      "Horizontal word toggle shows all five canonical size tiers and four documented skins.",
-      "Intrinsic width is the explicit source-backed word-toggle exception; each specimen has its own row.",
-    ]} provenance={<Provenance primitive="StudioWordToggle" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Five canonical size tiers × four horizontal skins; intrinsic width by documented exception." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+    <Family title="Word Toggle · Five Sizes × Four Skins" nonDefaultSettings={[...CONFIRMED_TOGGLE_SPECIMENS.word.nonDefaultSettings]} provenance={<Provenance primitive={CONFIRMED_TOGGLE_SPECIMENS.word.primitive} tsx={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.tsx} css={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.css} tokens={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.tokens} imports={[...CONFIRMED_TOGGLE_SPECIMENS.word.provenance.imports]} />}>
       <div className="vt-confirmed-toggle-subfamily">
         <strong>WORD TOGGLE · ALL FIVE SIZES × FOUR SKINS</strong>
         <div className="vt-confirmed-control-family vt-confirmed-word-toggle-family">
-          {(["60", "44", "28", "20", "12"] as const).map((size, sizeIndex) => <div className="vt-confirmed-control-row" key={size}>
+          {CONFIRMED_TOGGLE_SPECIMENS.word.sizes.map((size, sizeIndex) => <div className="vt-confirmed-control-row" key={size}>
             <strong>{({"60":"SUPREME","44":"STANDARD","28":"COMPACT","20":"MINI","12":"MICRO"} as const)[size]} · WORD TOGGLE</strong>
-            <div className="vt-confirmed-control-variants" data-control-size={size}>{WORD_TOGGLE_SKINS.map((skin, col) => {
+            <div className="vt-confirmed-control-variants" data-control-size={size}>{CONFIRMED_TOGGLE_SPECIMENS.word.skins.map((skin, col) => {
               const index = sizeIndex * 4 + col
-              return <div key={skin.skin}><StudioWordToggle size={size} skin={skin.skin} value={words[index]} words={col === 0 ? ["WRITE","CREATE"] : ["OFF","ON"]} onValueChange={value => flip(setWords, index, value)} aria-label={size + " word toggle " + (col + 1)} /></div>
+              return <div key={skin.skin} data-vt-library-component="StudioWordToggle"><ConfirmedWordToggleSpecimen size={size} skin={skin.skin} value={words[index]} words={col === 0 ? ["WRITE","CREATE"] : ["OFF","ON"]} onValueChange={value => flip(setWords, index, value)} aria-label={size + " word toggle " + (col + 1)} /></div>
             })}</div>
           </div>)}
         </div>
       </div>
     </Family>
-    <Family title="Vertical Word Toggle · Five Sizes × Four Variants" nonDefaultSettings={[
-      "Vertical word toggle shows all four documented variants at all five canonical size tiers, each with independent state.",
-      "Its source-documented intrinsic width follows the longest word plus original horizontal padding; height remains content-driven.",
-    ]} provenance={<Provenance primitive="StudioVerticalWordToggle" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Five canonical size tiers × four vertical variants; documented content-driven height and intrinsic width." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+    <Family title="Vertical Word Toggle · Five Sizes × Four Variants" nonDefaultSettings={[...CONFIRMED_TOGGLE_SPECIMENS.verticalWord.nonDefaultSettings]} provenance={<Provenance primitive={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.primitive} tsx={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.tsx} css={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.css} tokens={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.tokens} imports={[...CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.imports]} />}>
       <div className="vt-confirmed-toggle-subfamily">
         <strong>VERTICAL WORD TOGGLE · ALL FIVE SIZES × FOUR VARIANTS</strong>
         <div className="vt-confirmed-vertical-word-toggle-family">
-          {verticalSizes.map((size, sizeIndex) => <div className="vt-confirmed-vertical-word-toggle-size-row" key={size}>
+          {CONFIRMED_TOGGLE_SPECIMENS.verticalWord.sizes.map((size, sizeIndex) => <div className="vt-confirmed-vertical-word-toggle-size-row" key={size}>
             <strong>{size.toUpperCase()} · FOUR VARIANTS</strong>
             <div className={size === "micro" ? "vt-confirmed-vertical-word-toggle-micro" : size === "compact" ? "vt-confirmed-vertical-word-toggle-compact" : "vt-confirmed-vertical-word-toggle-standard"}>
-              {VERTICAL_WORD_TOGGLE_VARIANTS.map((item, variantIndex) => {
-                const index = sizeIndex * VERTICAL_WORD_TOGGLE_VARIANTS.length + variantIndex
-                return <div className="vt-confirmed-vertical-word-toggle-specimen" key={item.variant}>
+              {CONFIRMED_TOGGLE_SPECIMENS.verticalWord.variants.map((item, variantIndex) => {
+                const index = sizeIndex * CONFIRMED_TOGGLE_SPECIMENS.verticalWord.variants.length + variantIndex
+                return <div className="vt-confirmed-vertical-word-toggle-specimen" key={item.variant} data-vt-library-component="StudioVerticalWordToggle">
                   <small>{item.label}</small>
-                  <StudioVerticalWordToggle sizeVariant={size} variant={item.variant} value={verticalWords[index]}
+                  <ConfirmedVerticalWordToggleSpecimen size={size} variant={item.variant} value={verticalWords[index]}
                     onValueChange={value => flip(setVerticalWords, index, value)}
                     words={variantIndex === 0 ? ["WRITE", "CREATE"] : ["OFF", "ON"]}
                     aria-label={size + " vertical word toggle " + item.label} />
@@ -474,8 +459,8 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [doubleSplitPressed, setDoubleSplitPressed] = React.useState(false)
   const [arrowValue, setArrowValue] = React.useState("ONE")
   const [barValue, setBarValue] = React.useState(40)
-  const [wordValue, setWordValue] = React.useState(false)
-  const [verticalWordValue, setVerticalWordValue] = React.useState(false)
+  const [wordValue, setWordValue] = React.useState(CONFIRMED_TOGGLE_SPECIMENS.word.initialValue)
+  const [verticalWordValue, setVerticalWordValue] = React.useState(CONFIRMED_TOGGLE_SPECIMENS.verticalWord.initialValue)
   const [sideValue, setSideValue] = React.useState("LOW")
   const [doubleLeft, setDoubleLeft] = React.useState("SOURCE")
   const [doubleRight, setDoubleRight] = React.useState("TARGET")
@@ -597,8 +582,8 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideToggle"><span>Side Toggle · STANDARD</span><StudioSideToggle size="standard" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Side toggle standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSideToggle"><span>Double Side Toggle · STANDARD</span><StudioDoubleSideToggle size="standard" variant="v1" left={{ value: doubleLeft, options: ["SOURCE", "INPUT", "ORIGIN"], onValueChange: setDoubleLeft, ariaLabel: "Double side toggle left representative" }} right={{ value: doubleRight, options: ["TARGET", "OUTPUT", "DESTINATION"], onValueChange: setDoubleRight, ariaLabel: "Double side toggle right representative" }} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBarToggle"><span>Bar Toggle · STANDARD</span><StudioBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Bar toggle standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><StudioWordToggle value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><StudioVerticalWordToggle value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><ConfirmedWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.word.representative.size} skin={CONFIRMED_TOGGLE_SPECIMENS.word.representative.skin} words={CONFIRMED_TOGGLE_SPECIMENS.word.representative.words} value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><ConfirmedVerticalWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.size} variant={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.variant} words={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.words} value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO COUNTERS · THREE LAYOUTS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left"><span>Studio Counters · SPLIT LEFT · STANDARD</span><StudioCounter layout="left" size="standard" value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={0} max={100} ariaLabel="Studio counter split-left representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><StudioCounter layout="right" size="standard" value={sideCounterValue} onValueChange={setSideCounterValue} min={0} max={100} ariaLabel="Studio counter split-right representative" /></div>
