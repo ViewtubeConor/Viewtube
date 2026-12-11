@@ -286,23 +286,40 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
               autoComplete="off"
             />
             <div className="vt-studio-video-catalog-menu__filters">
-              <StudioSideToggle
-                size="mini"
-                options={STUDIO_VIDEO_FORMAT_OPTIONS}
-                value={activeFormat}
-                onValueChange={setFormat}
-                ariaLabel={`Filter ${label} by format`}
-                className="vt-studio-video-catalog-filter-toggle"
-              />
-              <span className="vt-studio-video-catalog-menu__filters-label">SORT BY:</span>
-              <StudioSideToggle
-                size="mini"
-                options={STUDIO_VIDEO_SORT_OPTIONS}
-                value={activeSort}
-                onValueChange={setSort}
-                ariaLabel={`Sort ${label}`}
-                className="vt-studio-video-catalog-sort-toggle"
-              />
+              <div
+                className="vt-studio-value-toggle vt-studio-value-toggle--double vt-studio-video-catalog-filter-toggle"
+                role="group"
+                aria-label={`Filter and sort ${label}`}
+                data-vt-studio-control="true"
+                data-vt-studio-value-toggle="double"
+                data-variant="v1"
+                data-right-appearance="primary"
+                data-size="compact"
+              >
+                <div className="vt-studio-value-toggle__double-side">
+                  <StudioSideToggle
+                    size="compact"
+                    arrowSide="left"
+                    options={STUDIO_VIDEO_FORMAT_OPTIONS}
+                    value={activeFormat}
+                    onValueChange={setFormat}
+                    ariaLabel={`Filter ${label} by format`}
+                    className="vt-studio-value-toggle--nested"
+                  />
+                </div>
+                <span className="vt-studio-value-toggle__center-label">SORT BY:</span>
+                <div className="vt-studio-value-toggle__double-side">
+                  <StudioSideToggle
+                    size="compact"
+                    arrowSide="right"
+                    options={STUDIO_VIDEO_SORT_OPTIONS}
+                    value={activeSort}
+                    onValueChange={setSort}
+                    ariaLabel={`Sort ${label}`}
+                    className="vt-studio-value-toggle--nested"
+                  />
+                </div>
+              </div>
             </div>
           </div>
           <div id={listId} className="vt-studio-video-catalog-menu__list" role="listbox" aria-label={label} aria-busy={loading || undefined}>
