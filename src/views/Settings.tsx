@@ -102,7 +102,7 @@ const Settings: React.FC = () => {
   useEffect(() => {
     let active = true
     const configuredBase = import.meta.env.VITE_ACCOUNT_API_BASE as string | undefined
-    const apiBase = (configuredBase || window.location.origin).replace(/\\/$/, "")
+    const apiBase = (configuredBase || window.location.origin).replace(/\/$/, "")
     if (!isAuth) {
       setHasByokPermission(false)
       return () => { active = false }
