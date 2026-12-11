@@ -24,14 +24,16 @@ describe("ContentBuild repository", () => {
  })
 
  it("publishes a runtime invalidation event when canonical build history changes", () => {
-  let received: Event | null = null
-  const listener = (event: Event) => { received = event }
+  const received: CustomEvent[] = []
+  const listener = (event: Event) => {
+   if (event instanceof CustomEvent) received.push(event)
+  }
   window.addEventListener("vt_content_build_repository_changed", listener)
   try {
    createContentBuild({ id: "cb-runtime-invalidation", channelId: "channel-a" })
-   expect(received).not.toBeNull()
-   if (!(received instanceof CustomEvent)) throw new Error("Expected a CustomEvent invalidation payload.")
-   expect(received.detail).toMatchObject({ contentBuildId: "cb-runtime-invalidation" })
+   const event = received[0]
+   if (!event) throw new Error("Expected a CustomEvent invalidation payload.")
+   expect(event.detail).toMatchObject({ contentBuildId: "cb-runtime-invalidation" })
   } finally {
    window.removeEventListener("vt_content_build_repository_changed", listener)
   }
