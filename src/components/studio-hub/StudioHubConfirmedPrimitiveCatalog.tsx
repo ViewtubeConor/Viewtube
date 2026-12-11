@@ -920,8 +920,8 @@ const ConfirmedStudioDoubleSplitTextInputFamily: React.FC = () => {
 
 
 const ConfirmedStudioLeftWordCounterFamily: React.FC = () => {
-  const [variantValues, setVariantValues] = React.useState([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.states])
-  const [sizeValues, setSizeValues] = React.useState([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.sizes])
+  const [variantValues, setVariantValues] = React.useState<number[]>([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.states])
+  const [sizeValues, setSizeValues] = React.useState<number[]>([...CONFIRMED_LEFT_WORD_COUNTER_SPECIMENS.moduleInitialValues.sizes])
   const updateAt = (setter: React.Dispatch<React.SetStateAction<number[]>>, index: number, value: number) =>
     setter(current => current.map((previous, itemIndex) => itemIndex === index ? value : previous))
   return (
