@@ -36,7 +36,7 @@ function pageLoader(slug: string) {
   if (!loader) {
     throw new Error(`Capability page module not found for ${slug} (expected ${path})`)
   }
-  return loader as unknown as () => Promise<{ default: React.ComponentType }>
+  return loader as unknown as () => Promise<{ default: React.ComponentType<any> }>
 }
 
 function CapabilityPageLazy({ slug }: { slug: string }) {
