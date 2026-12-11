@@ -73,7 +73,7 @@ Review the single `StudioUploadFrame` divergence and improve semantic target map
 ### Findings
 
 1. **StudioUploadFrame:** composition-only difference, now classified as CONTEXT_MISMATCH. The representative uses vt-studio-publishing-card__upload; its border, radius and outline are owned by studio-publishing-card.css. This is not primitive drift.
-2. **StudioCloseableBadge:** the only remaining style divergence at both viewports. Same compact tier and semantic target, but representative typography computes to 10px / weight 800 versus module 18px / weight 1000. This remains a real parity candidate.
+2. **StudioCloseableBadge:** the only remaining measured divergence, but source inspection traced it to a catalog CSS leak, not primitive CSS. The broad `.vt-confirmed-variant > span:not([data-vt-studio-control="true"])` label rule also styles the badge root when it is a direct span child. It changes the representative to 10px / weight 800 while the module remains 18px / weight 1000. PR #51 narrows this rule to the first child label span; browser re-probe is pending.
 3. **CloseableBadge CSS ownership conflict:** the documented exception and canonical rule specify a borderless full pill with proportional heavy typography; studio-control-requested-refinements-2026-12-09.css reintroduces a control border/radius and fixed control-height. Resolve this conflict before certification.
 4. Mismatched targets differ in selected state, spectrum identity, status/appearance, event kind/status, or alert role/tone. They are excluded from style-drift claims.
 5. The 28/35 representative-only tiers remain coverage questions. The 199/210 module-only tiers are additional variants, not automatic defects.
@@ -84,3 +84,8 @@ Updated matrix summary: docs/ui/studio-work/receipts/2026-12-10-cpl-parity-matri
 ### Next
 
 Resolve the CloseableBadge CSS ownership conflict, classify the representative-only tiers, then begin Phase 2 import-first work with toggles. No production CSS or primitive implementation was changed in this audit.
+
+
+## Follow-up correction - catalog label selector
+
+Source inspection established that the remaining StudioCloseableBadge typography difference is caused by the Confirmed catalog label rule applying to every direct span child, including span-based component roots. PR #51 scopes the rule to the first child span, which is the label. The matrix in this receipt predates that correction; re-run the browser probe after PR #51 is available on the target branch before closing the parity finding.
