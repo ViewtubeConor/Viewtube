@@ -50,6 +50,10 @@ export const stepIndex = (step: FirstRunStep): number => FIRST_RUN_STEPS.indexOf
 
 export const isFirstRunComplete = (state: FirstRunState): boolean => state.step === "complete"
 
+/** A channel is connected only when the authenticated session exposes its channel ID. */
+export const hasFirstRunChannelConnection = (channelId: string | null | undefined): boolean =>
+  typeof channelId === "string" && channelId.trim().length > 0
+
 /** Advances to the next step, recording the current one as completed. */
 export const advanceFirstRun = (state: FirstRunState, at: string = nowIso()): FirstRunState => {
   if (state.step === "complete") return state

@@ -9,6 +9,7 @@ import {
   deserializeFirstRunState,
   firstRunProgress,
   goToFirstRunStep,
+  hasFirstRunChannelConnection,
   isFirstRunComplete,
   resumeFirstRunState,
   serverOnboardingPayload,
@@ -90,6 +91,13 @@ export const FirstRunOnboarding: React.FC<FirstRunOnboardingProps> = ({ onFinish
     onFinish?.(state.mode === "sample" ? "sample" : "connected")
   }, [onFinish, state])
 
+  // The OAuth return is the proof of connection. Never mark the creator as
+  // connected merely because they clicked the button.
+  useEffect(() => {
+    if (state.step !== "channel" || !hasFirstRunChannelConnection(account.snapshot.google.channelId)) return
+    go(completeChannelConnection(state))
+  }, [account.snapshot.google.channelId, go, state])
+
   const startSignIn = useCallback(async () => {
     setBusy(true)
     try {
@@ -104,9 +112,23 @@ export const FirstRunOnboarding: React.FC<FirstRunOnboardingProps> = ({ onFinish
     go(chooseSampleMode(state))
   }, [go, state])
 
-  const finishWithChannel = useCallback(() => {
-    go(completeChannelConnection(state))
-  }, [go, state])
+  const finishWithChannel = useCallback(async () => {
+    if (hasFirstRunChannelConnection(account.snapshot.google.channelId)) {
+      go(completeChannelConnection(state))
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      // Return to the app after Google consent. The resumed flow completes
+      // only after the session contains a real YouTube channel ID.
+      await account.start("connect_channel", "/?onboarding=welcome")
+    } catch {
+      setError("We could not start YouTube connection. Please try again.")
+    } finally {
+      setBusy(false)
+    }
+  }, [account, go, state])
 
   if (isFirstRunComplete(state)) {
     return (
@@ -193,8 +215,8 @@ export const FirstRunOnboarding: React.FC<FirstRunOnboardingProps> = ({ onFinish
             Connect YouTube to see your own numbers. Or look around with sample data and connect later from
             Settings.
           </p>
-          <button className="mt-4 rounded bg-sky-600 px-4 py-2 text-sm text-white" onClick={finishWithChannel}>
-            Connect YouTube
+          <button className="mt-4 rounded bg-sky-600 px-4 py-2 text-sm text-white disabled:opacity-50" disabled={busy} onClick={finishWithChannel}>
+            {busy ? "Connecting…" : "Connect YouTube"}
           </button>
           <button className="ml-3 mt-4 text-sm text-slate-400 underline" onClick={finishWithSample}>
             Use sample data instead

@@ -8,6 +8,7 @@ import {
   createFirstRunState,
   deserializeFirstRunState,
   firstRunProgress,
+  hasFirstRunChannelConnection,
   isFirstRunComplete,
   resumeFirstRunState,
   serverOnboardingPayload,
@@ -54,6 +55,13 @@ describe("first-run state machine", () => {
     expect(connected.mode).toBe("connected")
     expect(connected.sampleModeChosenAt).toBeNull()
     expect(connected.step).toBe("complete")
+  })
+
+  it("requires a real channel ID before treating YouTube as connected", () => {
+    expect(hasFirstRunChannelConnection(null)).toBe(false)
+    expect(hasFirstRunChannelConnection("")).toBe(false)
+    expect(hasFirstRunChannelConnection("   ")).toBe(false)
+    expect(hasFirstRunChannelConnection("UC123")).toBe(true)
   })
 
   it("reports progress for the step indicator", () => {
