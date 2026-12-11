@@ -30,7 +30,8 @@ describe("ContentBuild repository", () => {
   try {
    createContentBuild({ id: "cb-runtime-invalidation", channelId: "channel-a" })
    expect(received).not.toBeNull()
-   expect((received as CustomEvent).detail).toMatchObject({ contentBuildId: "cb-runtime-invalidation" })
+   if (!(received instanceof CustomEvent)) throw new Error("Expected a CustomEvent invalidation payload.")
+   expect(received.detail).toMatchObject({ contentBuildId: "cb-runtime-invalidation" })
   } finally {
    window.removeEventListener("vt_content_build_repository_changed", listener)
   }
