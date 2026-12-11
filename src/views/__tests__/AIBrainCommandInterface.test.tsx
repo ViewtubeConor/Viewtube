@@ -75,7 +75,11 @@ describe("AIBrainCommandInterface", () => {
   }
   expect(getPromptEvidenceIntegrityStatus(undefined)).toBe("unavailable")
   expect(getPromptEvidenceIntegrityStatus({ evidenceRecords: [record] })).toBe("unavailable")
-  expect(getPromptEvidenceIntegrityStatus({ evidenceRecords: [record], promptEvidenceRecordIds: [record.id] })).toBe("verified")
+  expect(getPromptEvidenceIntegrityStatus({
+   evidenceRecords: [record],
+   promptEvidenceRecordIds: [record.id],
+   evidenceRecordQuality: buildBrainEvidenceRecordQuality([record]),
+  })).toBe("verified")
   expect(getPromptEvidenceIntegrityStatus({ evidenceRecords: [record], promptEvidenceRecordIds: ["different-id"] })).toBe("mismatch")
   expect(getPromptEvidenceIntegrityStatus({ evidenceRecords: [], promptEvidenceRecordIds: [record.id] })).toBe("mismatch")
  })
