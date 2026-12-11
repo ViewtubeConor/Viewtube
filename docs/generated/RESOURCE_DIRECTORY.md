@@ -1,6 +1,17 @@
 # Registry-Generated Resource Directory
 
-> GENERATED from `docs/registry.json`. Do not hand-edit this file; update the registry and regenerate.
+> GENERATED from docs/registry.json. Do not hand-edit this file; update the registry and regenerate.
+
+**Production Date:** 2026-12-11  
+**Last Edited:** 2026-12-11  
+**Class:** GENERATED  
+**Status:** ACTIVE  
+**Concern:** documentation-resource-directory  
+**Owner:** Documentation Governance  
+**Registry ID:** DOC-GEN-RESOURCE-DIRECTORY  
+**Last Audited Main SHA:** N/A  
+**Supersedes:** None  
+**Related Authorities:** [docs/registry.json]; [docs/governance/DOCUMENTATION.md]; [docs/governance/MASTER_SYSTEM_REBUILD_RESOURCE_INDEX.md]
 
 **Registered documents:** 125  
 **Concerns:** 107  
