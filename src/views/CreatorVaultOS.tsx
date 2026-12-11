@@ -429,8 +429,8 @@ const CreatorVaultOS: React.FC = () => {
   },
   {
    id: "missing-preview",
-   label: "Missing preview source",
-   description: "Media assets without a URL or preview URL.",
+   label: "Missing previews",
+   description: "Media assets without a generated preview.",
    assets: allAssets.filter((asset) =>
     !asset.metadata?.archivedAt && !asset.metadata?.trashedAt
     && ["image", "video", "audio"].includes(asset.kind) && !asset.previewUrl,
