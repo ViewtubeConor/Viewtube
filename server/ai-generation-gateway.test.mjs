@@ -15,7 +15,7 @@ const fixture = (overrides = {}) => {
     executeProvider: async (input) => {
       calls.push(["provider", input]);
       return {
-        modelVersion: "gemini-3.1-flash",
+        modelVersion: "gemini-3.5-flash-lite",
         text: "generated",
         usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 50, totalTokenCount: 150 },
       };
@@ -46,7 +46,7 @@ test("reserves before provider execution and settles provider-reported usage", a
   const result = await gateway.generate({
     userId: "user-1",
     operationId: "op-1",
-    modelId: "gemini-3.1-flash",
+    modelId: "gemini-3.5-flash-lite",
     contents: [{ role: "user", parts: [{ text: "hello" }] }],
     maxOutputTokens: 300,
   });
@@ -65,7 +65,7 @@ test("rejects unbounded output token limits before reserving credits", async () 
     gateway.generate({
       userId: "user-1",
       operationId: "op-token-limit",
-      modelId: "gemini-3.1-flash",
+      modelId: "gemini-3.5-flash-lite",
       contents: "hello",
       maxOutputTokens: 100_000,
     }),
@@ -79,7 +79,7 @@ test("does not call provider when the provider rate is unverified", async () => 
     authorizeModel: async () => ({ ok: false, reason: "unverified_rate" }),
   });
   await assert.rejects(
-    gateway.generate({ userId: "user-1", operationId: "op-2", modelId: "gemini-3.1-flash", contents: "hello" }),
+    gateway.generate({ userId: "user-1", operationId: "op-2", modelId: "gemini-3.5-flash-lite", contents: "hello" }),
     (error) => error.code === "unverified_rate",
   );
   assert.deepEqual(calls, []);
@@ -103,7 +103,7 @@ test("does not re-execute a duplicate or already-settled operation", async () =>
     gateway.generate({
       userId: "user-1",
       operationId: "op-duplicate",
-      modelId: "gemini-3.1-flash",
+      modelId: "gemini-3.5-flash-lite",
       contents: "hello",
     }),
     (error) => error.code === "operation_already_started",
@@ -116,7 +116,7 @@ test("releases a reservation when provider execution fails", async () => {
     executeProvider: async () => { throw new Error("provider unavailable"); },
   });
   await assert.rejects(
-    gateway.generate({ userId: "user-1", operationId: "op-3", modelId: "gemini-3.1-flash", contents: "hello" }),
+    gateway.generate({ userId: "user-1", operationId: "op-3", modelId: "gemini-3.5-flash-lite", contents: "hello" }),
     /provider unavailable/,
   );
   assert.equal(calls.at(-1)[0], "release");
@@ -127,7 +127,7 @@ test("releases reservation and refuses settlement when provider usage is missing
     normalizeUsage: () => { throw new Error("provider usage missing"); },
   });
   await assert.rejects(
-    gateway.generate({ userId: "user-1", operationId: "op-4", modelId: "gemini-3.1-flash", contents: "hello" }),
+    gateway.generate({ userId: "user-1", operationId: "op-4", modelId: "gemini-3.5-flash-lite", contents: "hello" }),
     /provider usage missing/,
   );
   assert.equal(calls.at(-1)[0], "release");
@@ -141,7 +141,7 @@ test("caps actual charge at the pre-authorized reservation", async () => {
   await gateway.generate({
     userId: "user-1",
     operationId: "op-5",
-    modelId: "gemini-3.1-flash",
+    modelId: "gemini-3.5-flash-lite",
     contents: "hello",
   });
   const settlement = calls.find(([name]) => name === "settle")[1];
@@ -155,7 +155,7 @@ test("rejects browser-supplied usage estimates and malformed identity", async ()
     gateway.generate({
       userId: "user-1",
       operationId: "op-6",
-      modelId: "gemini-3.1-flash",
+      modelId: "gemini-3.5-flash-lite",
       contents: "hello",
       inputTokens: 1,
       outputTokens: 1,
@@ -163,7 +163,7 @@ test("rejects browser-supplied usage estimates and malformed identity", async ()
     (error) => error.code === "client_usage_forbidden",
   );
   await assert.rejects(
-    gateway.generate({ userId: "", operationId: "op-7", modelId: "gemini-3.1-flash", contents: "hello" }),
+    gateway.generate({ userId: "", operationId: "op-7", modelId: "gemini-3.5-flash-lite", contents: "hello" }),
     (error) => error.code === "invalid_identity",
   );
   assert.deepEqual(calls, []);
