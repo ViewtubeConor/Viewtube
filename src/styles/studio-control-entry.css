@@ -51,3 +51,6 @@
    icon-group geometry, two-line spacing, badge/checkbox parity and the new
    double split counter + bar toggle families. MUST stay last. */
 @import "./studio-control-requested-refinements-2026-12-09.css";
+
+/* Closeable badge text contract (centring, global weight, stroke = text colour). Loaded after the refinements sheet. */
+@import "./studio-closeable-badge-text.css";
