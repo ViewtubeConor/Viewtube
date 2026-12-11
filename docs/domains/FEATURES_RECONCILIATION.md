@@ -126,7 +126,7 @@ These labels describe evidence presence only. They do not mean the feature is co
 - Whether each feature's required acceptance criteria and existing tasks are current, non-duplicated and correctly sequenced.
 - Whether a feature is DONE, PARTIAL, PLANNED, BLOCKED or DEFERRED. The source inventory alone does not establish those lifecycle judgments.
 
-## 6. Wave 0 first-pass maturity findings — foundational systems
+## 6. Wave 0 first-pass maturity findings — FTR-001 through FTR-019
 
 This is a source inspection, not an end-to-end test run. The findings below are strong enough to shape implementation sequencing, but all runtime and deployment claims remain unverified.
 
