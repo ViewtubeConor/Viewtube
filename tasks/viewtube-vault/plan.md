@@ -696,3 +696,12 @@ Confirmed source findings:
 - **Preservation:** no asset metadata, groups, projects, notes, task records or health data were changed or deleted. This slice makes the checks actionable; it does not yet retire the opt-in Asset Health panel.
 - **Verification status:** source was read back after the edits. Tests have not yet been executed in a local checkout, and no GitHub Actions run was returned for the push head at the time of this update. Do not mark this slice certified until the new PR checks include the adapter test and view/typecheck/build checks.
 - **Next:** run focused adapter and CreatorVaultOS contract tests, TypeScript and production build; then verify the filter sheet on mobile and retire the duplicate panel only after its remaining project-readiness information has a clear owner and data-preservation checks pass.
+
+
+### 2026-12-11 — CI correction: missing preview semantics
+
+- Full-suite run `48700100940` exposed a real regression in the new health-filter test: the implementation treated an original asset URL as proof that a preview existed.
+- Corrected the canonical filter and Asset Health count to use `previewUrl` as the preview signal, independently of the source `url`.
+- Strengthened the adapter fixture: healthy assets have a preview URL; the missing-preview case retains its source URL but has no preview URL. This guards against the original false-negative.
+- The earlier run confirmed the production build and local smoke passed, but full suite, typecheck/static quality, focused contracts, Gemini governance and source governance failed. Those failures include broad pre-existing Studio/Gemini/type errors and are not all attributable to this Vault change. The Vault adapter test itself was one identified failure and is corrected on the latest head.
+- Latest corrective commit: `8400fe68d13809d95e7b9ebdbdaac2b2944da3fe`. A fresh release-gates run (`48700547105`) is queued/in progress; no pass is claimed until its Vault adapter test and remaining checks finish.
