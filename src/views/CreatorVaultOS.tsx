@@ -141,7 +141,6 @@ import {
  transcriptToScriptAsset,
  type VaultCaptionLine,
 } from "../services/vaultCaptions"
-import { getVaultProjectReadiness } from "../services/vaultReadiness"
 import {
  createVaultAssetHandoff,
  getVaultAssetToolTargets,
@@ -471,16 +470,6 @@ const CreatorVaultOS: React.FC = () => {
    .sort((a, b) => b.asset.updatedAt - a.asset.updatedAt)
   return { exactDuplicateGroups, similarPairs, usageReview }
  }, [allAssets, refreshTick])
- const projectReadinessRows = useMemo(() => brain.projects
-  .map((project) => ({
-   project,
-   readiness: getVaultProjectReadiness({
-    project,
-    assets: allAssets.filter((asset) => asset.projectId === project.id),
-   }),
-  }))
-  .sort((left, right) => Number(left.readiness.publishReady) - Number(right.readiness.publishReady)),
- [brain.projects, allAssets, refreshTick])
  const scratchpads = useMemo(() => listVaultScratchpads(), [scratchpadRefresh])
  const checklistItems = useMemo(() => listVaultChecklistItems(), [checklistRefresh])
  const customFields = useMemo(() => listVaultCustomFields(), [customFieldRefresh])
@@ -3635,38 +3624,6 @@ const CreatorVaultOS: React.FC = () => {
            )}
           </div>
          ))}
-        </div>
-        <div className="border-t-[3px] border-current pt-3" data-vault-project-readiness-center>
-         <div className="mb-2 text-xs font-black uppercase">Project Packaging Readiness</div>
-         <div className="mb-3 text-[10px] font-bold opacity-60">
-          {projectReadinessRows.filter((row) => row.readiness.publishReady).length} publish-ready · {projectReadinessRows.filter((row) => !row.readiness.packageReady).length} missing packaging fields · {projectReadinessRows.filter((row) => row.readiness.packageReady && !row.readiness.publishReady).length} missing final video
-         </div>
-         {projectReadinessRows.length ? (
-          <div className="flex flex-col gap-2">
-           {projectReadinessRows.slice(0, 5).map(({ project, readiness }) => (
-            <div key={project.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border border-current/20 p-2" data-vault-project-readiness={project.id}>
-             <div className="min-w-0">
-              <div className="truncate text-xs font-black uppercase">{project.videoTitle?.trim() || project.id}</div>
-              <div className="text-[10px] font-bold opacity-60">
-               {readiness.publishReady
-                ? "PACKAGE + FINAL VIDEO READY"
-                : readiness.missingPackaging.length
-                 ? `MISSING: ${readiness.missingPackaging.join(", ")}`
-                 : "PACKAGE READY · FINAL VIDEO NOT LINKED"}
-              </div>
-             </div>
-             <SubToolboxInnerActionButton
-              label="Set Active"
-              iconName="folder"
-              tone="purple"
-              onClick={() => setActiveProject(project.id)}
-             />
-            </div>
-           ))}
-          </div>
-         ) : (
-          <StudioTextBox size="standard" role="status" aria-live="polite">{"No projects are available for packaging readiness review."}</StudioTextBox>
-         )}
         </div>
         <div className="text-[10px] font-bold opacity-55">
          Health checks are read-only. Select an asset to inspect it; this panel does not alter metadata automatically.
