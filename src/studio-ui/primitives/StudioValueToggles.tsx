@@ -3,6 +3,7 @@ import "../../styles/studio-control-entry.css";
 import "../../styles/studio-control-value-toggles.css";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { StudioSplitShell } from "./StudioControls";
+import { StudioBarToggleTooltip } from "./StudioBarToggleTooltip";
 import { STUDIO_WORD_COUNTER_OPTIONS, normalizeStudioWordCounterIndex, resolveStudioWordCounterOptions } from "./StudioWordCounter";
 import { useStudioInteractionFocus, studioInteractionFocusShellProps } from "./useStudioInteractionFocus";
 import { STUDIO_GLOBAL_DEFAULTS, STUDIO_CONTROL_SIZE_BASE, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize } from "../tokens";
@@ -167,6 +168,29 @@ const BAR_METRICS: Record<string, { bar: number; gap: number; pad: number }> = {
   micro: { bar: 4, gap: 1, pad: 4 },
 };
 
+/**
+ * Number of bar cells that fit inside the CENTRE track only. The track is the split shell's inner width minus
+ * both side rails, so cells can never be rendered under (or behind) a rail button.
+ */
+function measureBarCount(element: HTMLElement, size: string): number {
+  const style = getComputedStyle(element);
+  let track = element.clientWidth;
+  const shell = element.closest<HTMLElement>("[data-vt-studio-split]");
+  if (shell) {
+    const shellStyle = getComputedStyle(shell);
+    const rails = Array.from(shell.querySelectorAll<HTMLElement>("[data-vt-studio-split-rail]"))
+      .reduce((sum, rail) => sum + rail.getBoundingClientRect().width, 0);
+    const inside = shell.clientWidth - (parseFloat(shellStyle.paddingLeft) || 0) - (parseFloat(shellStyle.paddingRight) || 0) - rails;
+    if (inside > 0) track = Math.min(track, inside);
+  }
+  const inner = track - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+  const gap = parseFloat(style.columnGap) || 0;
+  const fallback = BAR_METRICS[size] ?? BAR_METRICS.standard;
+  const bar = element.querySelector<HTMLElement>(".vt-studio-value-toggle__bar")?.getBoundingClientRect().width || fallback.bar;
+  const count = Math.floor((inner + gap) / (bar + gap));
+  return Math.max(1, Math.min(40, count || 1));
+}
+
 export function StudioBarToggle({
   value, onValueChange, disabled = false, size = "standard", appearance, ariaLabel = "Level",
   holdDelayMs = 350, repeatIntervalMs = 100, className, barCount: barCountProp,
@@ -178,19 +202,10 @@ export function StudioBarToggle({
     if (barCountProp != null) return;
     const element = barsRef.current;
     if (!element || typeof ResizeObserver === "undefined") return;
-    // Fit the count to the centre track's real inner width, using the rendered bar width and gap,
-    // so the value boxes can never run under (or be hidden behind) either side button.
-    const measure = () => {
-      const style = getComputedStyle(element);
-      const inner = element.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-      const gap = parseFloat(style.columnGap) || 0;
-      const fallback = BAR_METRICS[size] ?? BAR_METRICS.standard;
-      const bar = element.querySelector<HTMLElement>(".vt-studio-value-toggle__bar")?.getBoundingClientRect().width || fallback.bar;
-      const count = Math.floor((inner + gap) / (bar + gap));
-      setMeasuredCount(Math.max(4, Math.min(40, count || 4)));
-    };
+    const measure = () => setMeasuredCount(measureBarCount(element, size));
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    if (element.parentElement) observer.observe(element.parentElement);
     measure();
     return () => observer.disconnect();
   }, [size, barCountProp]);
@@ -251,22 +266,19 @@ export function StudioBarToggle({
     onClick={() => {}} onKeyDown={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); step(1); } }}>
     <ChevronRight aria-hidden="true" />
   </button>;
+  const percent = Math.max(0, Math.min(100, value));
   return <StudioSplitShell layout="double" sizeVariant={size}
     className={["vt-studio-value-toggle", "vt-studio-value-toggle--bar", className].filter(Boolean).join(" ")}
     shellProps={{ ...studioInteractionFocusShellProps(interactionFocus), "data-vt-studio-value-toggle": "bar", "data-size": size, style: focusModeStyle(size, appearance) }}
     leftRailContent={decrease} rightRailContent={increase}>
     <div ref={barsRef} className="vt-studio-value-toggle__bars" role="meter" aria-label={ariaLabel}
-      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(Math.max(0, Math.min(100, value)))} data-bar-count={barCount} data-adjusting={adjusting ? "true" : undefined}>
+      aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(percent)} data-bar-count={barCount} data-adjusting={adjusting ? "true" : undefined}>
       {Array.from({ length: barCount }, (_, index) => (
         <span key={index} className="vt-studio-value-toggle__bar" data-active={index < filled ? "true" : "false"}>
-          {filled > 0 && index === filled - 1 && (
-            <span className="vt-studio-value-toggle__bar-tooltip" aria-hidden="true">{Math.round(Math.max(0, Math.min(100, value)))}%</span>
-          )}
+          {filled > 0 && index === filled - 1 && <StudioBarToggleTooltip value={percent} />}
         </span>
       ))}
-      {filled === 0 && (
-        <span className="vt-studio-value-toggle__bar-tooltip vt-studio-value-toggle__bar-tooltip--empty" aria-hidden="true">{Math.round(Math.max(0, Math.min(100, value)))}%</span>
-      )}
+      {filled === 0 && <StudioBarToggleTooltip value={percent} empty />}
     </div>
   </StudioSplitShell>;
 }
@@ -345,17 +357,10 @@ export function StudioDoubleSplitBarToggle({
     if (barCountProp != null) return;
     const element = barsRef.current;
     if (!element || typeof ResizeObserver === "undefined") return;
-    const measure = () => {
-      const style = getComputedStyle(element);
-      const inner = element.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
-      const gap = parseFloat(style.columnGap) || 0;
-      const fallback = BAR_METRICS[size] ?? BAR_METRICS.standard;
-      const bar = element.querySelector<HTMLElement>(".vt-studio-value-toggle__bar")?.getBoundingClientRect().width || fallback.bar;
-      const count = Math.floor((inner + gap) / (bar + gap));
-      setMeasuredCount(Math.max(4, Math.min(40, count || 4)));
-    };
+    const measure = () => setMeasuredCount(measureBarCount(element, size));
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    if (element.parentElement) observer.observe(element.parentElement);
     measure();
     return () => observer.disconnect();
   }, [size, barCountProp]);
