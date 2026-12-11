@@ -85,3 +85,26 @@ test("browser probe expands collapsed specimen groups before measuring tiers", (
   const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
   assert.match(probe, /querySelectorAll\(["']details["']\).*details\.open = true/)
 })
+
+
+test("browser probe maps all known visual and interactive specimen roots", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  for (const selector of [
+    "vt-studio-split-rail", "vt-studio-closeable-badge", "vt-studio-spectrum-tag",
+    "vt-studio-spectrum-icon", "vt-studio-icon-badge", "vt-studio-led-badge-tab",
+    "vt-studio-brain-status", "vt-studio-brain-status-badge", "vt-studio-component-grid",
+    "vt-studio-component-grid__cell", "vt-studio-response-meta-row",
+    "vt-studio-calendar-event-chip", "vt-studio-calendar-multi-day-bar",
+    "vt-studio-calendar-thumbnail-event-chip", "vt-studio-calendar-media-rail",
+    "vt-studio-video-catalog-standin",
+  ]) assert.ok(probe.includes(selector), `missing semantic target ${selector}`)
+})
+
+test("browser probe separates composition-context differences from primitive style drift", () => {
+  const probe = readFileSync("scripts/audit/cpl-parity-probe.mjs", "utf8")
+  assert.match(probe, /presentationContext/)
+  assert.match(probe, /CONTEXT_MISMATCH/)
+  for (const field of ["size:", "spectrum:", "shape:", "tone:", "appearance:", "status:", "active:"]) {
+    assert.ok(probe.includes(field), `missing semantic variant field ${field}`)
+  }
+})
