@@ -116,7 +116,8 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 - [x] Add a server-only Gemini usage normalizer for provider-reported prompt, cached, output, thinking and tool-use token counts; it rejects missing or malformed usage and hard-blocks unverified rates even if the global development override is set.
 - [ ] Build the trusted server generation gateway to own prompt execution, provider-reported usage extraction and quote signing before hosted credit charges can be considered authoritative.
 - [ ] Migrate all production generation callers to the shared gateway and record operation receipts with requested/served model, prompt version and usage provenance.
-- [ ] Add PostgreSQL-backed reservation expiry/reaper and integration/concurrency certification.
+- [x] Add PostgreSQL reservation expiry timestamps, a bounded stale-reservation reaper, serialized release/refund behavior, and settlement/retry rejection after expiry; the billing server runs an initial sweep and repeats every 60 seconds.
+- [ ] Certify PostgreSQL-backed reservation expiry, reaper and concurrency behavior against a real staging database.
 
 ### Phase 4 — Stripe and commercial UX
 - [x] Add a new `pack_*` SKU namespace using the governed credit-pack resolver; legacy `topup_*` SKUs remain separate for backward compatibility.
