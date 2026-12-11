@@ -1,7 +1,6 @@
 import crypto from "node:crypto";
 import {
   authorizeCharge,
-  quoteAiCredits,
   signQuote,
   QuoteSecretMissingError,
 } from "./ai-credit-pricing.mjs";
@@ -1026,20 +1025,14 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
   if (method === "POST" && pathname === "/api/account/ai-credits/quote") {
     const userId = await sessionUserId(req);
     if (!userId) return json(res, 401, { error: "Authentication required." }), true;
-    const payload = await readJsonBody(req, readBody);
-    const quote = quoteAiCredits({
-      modelId: payload.modelId,
-      capability: payload.capability,
-      inputTokens: payload.inputTokens,
-      outputTokens: payload.outputTokens,
-    });
-    if (!quote.ok) return json(res, 422, { error: "This call cannot be priced.", reason: quote.reason, modelId: quote.modelId ?? null }), true;
-    try {
-      return json(res, 200, { quote: signQuote(quote) }), true;
-    } catch (error) {
-      if (error instanceof QuoteSecretMissingError) return json(res, 503, { error: "AI credit quoting is not configured." }), true;
-      throw error;
-    }
+
+    // Browser token estimates are not proof of provider usage. Until generation
+    // executes behind the server-owned provider gateway, this public route must
+    // not mint a signed quote from caller-controlled token counts.
+    return json(res, 503, {
+      error: "Credit quotes are available only after a trusted provider generation.",
+      reason: "trusted_usage_required",
+    }), true;
   }
 
   if (method === "POST" && pathname === "/api/account/ai-credits/reserve") {
