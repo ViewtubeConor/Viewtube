@@ -755,16 +755,18 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   // Only retain evidence whose full canonical prompt representation survived
   // section selection and the context budget. An ID substring is not proof that
   // the record itself was supplied to the model.
-  renderedEvidenceRecords = restoreOriginalModelInput && Array.isArray(restoredModelInputSnapshot?.evidenceRecords)
-   ? originalModelInputSnapshot.evidenceRecords
+  const originalEvidenceRecords = originalModelInputSnapshot?.evidenceRecords
+  const originalCreatorAnswerEvidenceRecords = originalModelInputSnapshot?.creatorAnswerEvidenceRecords
+  renderedEvidenceRecords = restoreOriginalModelInput && Array.isArray(originalEvidenceRecords)
+   ? originalEvidenceRecords
    : getEvidenceRecordsActuallyRendered(context.systemInstruction, promptEvidenceRecords)
-  renderedCreatorAnswerEvidenceRecords = restoreOriginalModelInput && Array.isArray(restoredModelInputSnapshot?.creatorAnswerEvidenceRecords)
-   ? originalModelInputSnapshot.creatorAnswerEvidenceRecords
+  renderedCreatorAnswerEvidenceRecords = restoreOriginalModelInput && Array.isArray(originalCreatorAnswerEvidenceRecords)
+   ? originalCreatorAnswerEvidenceRecords
    : getEvidenceRecordsActuallyRendered(context.systemInstruction, creatorAnswerEvidenceRecords)
   modelSystemInstruction = restoreOriginalModelInput
    ? restoredModelInputSnapshot?.systemInstruction
    : context.systemInstruction
-  modelHistory = restoreOriginalModelInput && Array.isArray(restoredModelInputSnapshot?.history)
+  modelHistory = restoreOriginalModelInput && Array.isArray(originalModelInputSnapshot?.history)
    ? originalModelInputSnapshot.history
    : (input.history || []).slice(-8)
   questionTrace.recordEvidence({
