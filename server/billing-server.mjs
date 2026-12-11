@@ -1,4 +1,4 @@
-import { StripeConfigurationError, compareEventRecency, isDuplicateGrant, resolveGrantPeriodKey, resolveTopupGrant, verifyStripeSignature } from "./stripe-webhook.mjs";
+import { StripeConfigurationError, compareEventRecency, isDuplicateGrant, resolveGrantPeriodKey, resolveTopupGrant, resolveCreditPackGrant, verifyStripeSignature } from "./stripe-webhook.mjs";
 import http from "node:http";
 import crypto from "node:crypto";
 import { promises as fs } from "node:fs";
@@ -51,6 +51,10 @@ const TOPUP_PRICE_MAP = {
   topup_5: process.env.STRIPE_PRICE_TOPUP_5 || "",
   topup_10: process.env.STRIPE_PRICE_TOPUP_10 || "",
   topup_25: process.env.STRIPE_PRICE_TOPUP_25 || "",
+  pack_10: process.env.STRIPE_PRICE_PACK_10 || "",
+  pack_25: process.env.STRIPE_PRICE_PACK_25 || "",
+  pack_50: process.env.STRIPE_PRICE_PACK_50 || "",
+  pack_100: process.env.STRIPE_PRICE_PACK_100 || "",
 };
 const PLAN_CREDITS = {
   basic: { monthly: 0, cap: 0, tier: "free" },
@@ -368,6 +372,10 @@ const createCheckoutSession = async ({
 
   const normalizedPlan = normalizePlanId(planId);
   const isTopup = mode === "topup";
+  const packGrant = isTopup && String(topupSku).startsWith("pack_") ? resolveCreditPackGrant(topupSku) : null;
+  if (isTopup && String(topupSku).startsWith("pack_") && !packGrant?.ok) {
+    throw new Error(`Unknown AI credit pack SKU: ${String(topupSku)}.`);
+  }
   const stripePrice = isTopup ? TOPUP_PRICE_MAP[topupSku] : PRICE_MAP[normalizedPlan];
   if (!stripePrice) {
     throw new Error(
@@ -473,7 +481,9 @@ const upsertEntitlementFromEvent = async (event) => {
       if (duplicateGrant) return;
       // An unknown SKU fails the event loudly. The previous ternary granted
       // 50,000 credits to any product it did not recognise.
-      const grant = resolveTopupGrant(metadata.topupSku);
+      const grant = String(metadata.topupSku).startsWith("pack_")
+        ? resolveCreditPackGrant(metadata.topupSku)
+        : resolveTopupGrant(metadata.topupSku);
       if (!grant.ok) throw new Error(`Stripe top-up SKU could not be resolved (${grant.reason}): ${grant.sku || "missing"}`);
       const topupCredits = grant.credits;
       entitlements[userId] = {
@@ -486,7 +496,7 @@ const upsertEntitlementFromEvent = async (event) => {
         entryType: "purchase",
         deltaCredits: topupCredits,
         idempotencyKey: event.id,
-        metadata: { stripeEventType: event.type, topupSku: metadata.topupSku },
+        metadata: { stripeEventType: event.type, topupSku: metadata.topupSku, ...(String(metadata.topupSku).startsWith("pack_") ? { packBaseCredits: grant.baseCredits, packBonusCredits: grant.bonusCredits } : {}) },
       });
       return;
     }
