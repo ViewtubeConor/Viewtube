@@ -52,6 +52,10 @@ These are independent sibling domains under the Master System. They inherit shar
 - Current versioned Task Index HTML: `docs/recovery/task-index/ViewTube-Task-Index.html` (1,577 ROADMAP rows / 36 modules; 44 supplemental source overlays are not additive). The prior `artifacts/task-index/` workspace path is not the current repository path.
 - Task Index VNext design donor: [Section 9C source plan](https://github.com/viewtube-dev/viewtube/blob/docs/sovereign-system-implementation-plan-2026-12-08/docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md#9c-task-index-vnext-implementation-contract); implementation and cutover await Crown decision `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`.
 
+## Generated directory maintenance
+
+Regenerate after registry changes with `npm run generate:resource-directory`. The document-system test checks that the committed projection is current; do not hand-edit `docs/generated/RESOURCE_DIRECTORY.md`.
+
 ## Program log
 
 Hosted in Master journal until WS-07 binds storage. Identity fields remain `UNKNOWN` unless explicitly authorized by the user in the current conversation; never infer or duplicate account emails.
