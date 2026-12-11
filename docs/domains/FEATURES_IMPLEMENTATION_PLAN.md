@@ -332,3 +332,21 @@ Before Wave 1 implementation, run a single exact-head verification campaign with
 5. Exercise authenticated end-to-end journeys for project creation → ContentBuild → asset generation → Vault → Publisher → YouTube binding → post-publication analytics, plus mobile save/reload/recovery.
 6. Record a verification receipt against the exact commit and update feature maturity only from observable evidence.
 
+
+
+## 11. Exact-head Wave 0 verification result
+
+The first automated verification receipt is recorded in `FEATURES_RECONCILIATION.md` for exact commit `efa85a025d1d03c011e87fa9cc41abaab95ed8d2`, release-gates run #622. The result is **FAILURE**, despite successful production build, local browser smoke, calendar contracts, Brain quality-loop and document/conversation contracts.
+
+Prioritized remediation sequence:
+
+1. **P0 — Brain runtime type safety:** correct the optional snapshot/evidence typing in `BrainOrchestrator.ts` and add/retain tests for absent snapshot, retry continuity and evidence preservation. Do not hide the optionality with unsafe casts.
+2. **P0 — global typecheck baseline:** fix the compile errors in small ownership-aligned groups. Separate feature defects (Brain/ContentBuild) from Studio UI, route, test fixture and dependency-resolution defects; capture a clean baseline before declaring any domain verified.
+3. **P0 — monetization settlement regression:** repair the three failing account-credit reservation tests in `server/account-store.mjs`; preserve unlimited-account behavior and the reserved-ceiling/available-balance invariants. This is a separate domain blocker but prevents release.
+4. **P1 — Studio source/confirmed catalog contracts:** reconcile the 33 failures against current component exports and actual catalog specimens. The tests appear to encode a previous library shape in multiple places; change tests only where the intended product contract has legitimately changed, and fix production CSS/components where behavior is genuinely missing.
+5. **P1 — focused CSS contract:** resolve the missing transparent background rule for split-text and side-counter shells, then rerun the focused-contract job so later Vault and focused checks are not skipped.
+6. **P1 — Gemini governance assertion:** update the stale source-shape test to assert observable validation/save behavior rather than requiring a specific internal `setApiKey(trimmedKey)` statement. Keep provider failure mapping and safe credential handling covered.
+7. **P1 — feature-specific test completion:** run the targeted service tests for Brain persistence/context/learning, OAuth and typed YouTube routes, publishing transaction/package, Projects/ContentBuild, Vault import/operations/media, Editor/Remotion, Script Architect and Video Director. Existing release-gate job coverage is incomplete and early failures skip later commands.
+8. **P2 — authenticated/runtime verification:** after clean focused tests and typecheck, exercise real Google connect/session, channel isolation, project/content identity, asset generation, Vault storage, Publisher upload/recovery and post-publication analytics in a controlled test account. Capture deployment SHA, account mode, screenshots and recovery receipts.
+
+**Do not batch these into one broad refactor.** Keep monetization, Studio controls and feature-domain changes under their existing owners. Wave 0 has established the evidence and order of work; each fix must retain the existing Task Index authority and be verified on the exact resulting commit.
