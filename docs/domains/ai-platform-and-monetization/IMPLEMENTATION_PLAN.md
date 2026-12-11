@@ -96,3 +96,35 @@
 ## Workstreams W1 to W12
 
 Defined in `DECISION_LOG_AND_OPEN_ITEMS_2026-12-10.md`: plan contract (W1), credit buckets (W2), top-up packs and Stripe SKUs (W3), subscription lifecycle (W4), referrals (W5), special permissions and admin console (W6), demo and test accounts (W7), account UI components (W8), discounts (W9), legal, notifications, and support tools (W10), gating consolidation (W11), and regional pricing (W12). Workstream labels are not task IDs; the Task Authority assigns IDs.
+
+
+## Phase 2–4 implementation progress — 2026-12-10
+
+This update records the scoped implementation slice on `feat/ai-platform-phases-2-3-4-2026-12-10`. It does not mark the full phases complete.
+
+### Phase 2 — safe settings mutations
+- [x] Main Settings AI key-save action now calls the shared `GeminiKeyContext.validateAndSaveKey` flow rather than writing a key and reporting success without provider validation.
+- [x] The settings status distinguishes validation-in-progress, validation failure and successful save.
+- [x] The BYOK panel accurately discloses browser-local storage; it no longer describes localStorage as a secure server vault.
+- [ ] Remove remaining legacy direct-provider credential fallbacks only after the caller and credential migration audit is complete.
+- [ ] Gate BYOK key UI and server-side key use on the special `byok` permission. Current owner/tier UI gating is not a substitute for server authorization.
+
+### Phase 3 — usage and credit accounting
+- [x] Preserve and register the existing reserve/settle/release ledger, signed quote, spend guard and provider-usage suites.
+- [x] Keep internal provider costs and margin separate from user-facing credit balances.
+- [ ] The current quote endpoint still accepts client-provided token estimates. A trusted server generation gateway must own prompt execution and provider-reported usage before hosted credit charges can be considered authoritative.
+- [ ] Migrate all production generation callers to the shared gateway and record operation receipts with requested/served model, prompt version and usage provenance.
+- [ ] Add PostgreSQL-backed reservation expiry/reaper and integration/concurrency certification.
+
+### Phase 4 — Stripe and commercial UX
+- [x] Add a new `pack_*` SKU namespace using the governed credit-pack resolver; legacy `topup_*` SKUs remain separate for backward compatibility.
+- [x] Add server checkout price-ID mappings for `pack_10`, `pack_25`, `pack_50`, and `pack_100`.
+- [x] Route pack webhook grants through the governed base-plus-bonus calculation; unknown pack SKUs fail closed.
+- [x] Replace free-form top-up entry in the Settings billing panel with fixed pack buttons.
+- [x] Document the new Stripe price environment variables.
+- [ ] Create and configure the four Stripe Price IDs in test mode; no IDs or Stripe account settings are invented here.
+- [ ] Add an HTTP-level Stripe checkout/webhook integration test using injected Stripe transport.
+- [ ] Converge JSON entitlement/referral persistence with the canonical PostgreSQL account/ledger authority before production billing.
+- [ ] Certify checkout, subscription changes, renewals, refunds, cancellation, replay, duplicate events and account isolation in Stripe test mode.
+
+**Release gate:** no hosted paid generation, credit-pack checkout or live billing should be enabled until provider rates are invoice-verified, the trusted generation boundary is in place, Stripe test-mode lifecycle is certified, and the durable entitlement/ledger authority is unified.
