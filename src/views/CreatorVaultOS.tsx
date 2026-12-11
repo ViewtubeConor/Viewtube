@@ -3585,15 +3585,17 @@ const CreatorVaultOS: React.FC = () => {
        <div className="flex flex-col gap-3" data-vault-health-center>
         <div className="grid grid-cols-2 gap-2">
          {vaultHealthGroups.map((group) => (
-          <button key={group.id} type="button" className="border border-current/25 p-3 text-left" data-vault-health-group={group.id} onClick={() => {
+          <div key={group.id} className="border border-current/25 p-3" data-vault-health-group={group.id}>
+           <button type="button" className="w-full text-left" onClick={() => {
             setHealthIssue(group.id as "unassigned" | "untagged" | "flagged" | "missing-preview")
             setLibraryLimit(100)
             assetLibraryRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
            }}>
-           <div className="text-xs font-black uppercase">{group.label}</div>
-           <div className="my-1 text-2xl font-black">{group.assets.length}</div>
-           <div className="text-[10px] font-bold opacity-60">{group.description}</div>
-          </button>
+            <div className="text-xs font-black uppercase">{group.label}</div>
+            <div className="my-1 text-2xl font-black">{group.assets.length}</div>
+            <div className="text-[10px] font-bold opacity-60">{group.description}</div>
+            <div className="mt-1 text-[10px] font-black uppercase">Show matching assets in Library →</div>
+           </button>
            {group.assets.length ? (
             <div className="mt-2 flex flex-col gap-2">
              {group.assets.slice(0, 3).map((asset) => (
@@ -3610,14 +3612,14 @@ const CreatorVaultOS: React.FC = () => {
               />
              ))}
              {group.assets.length > 3 ? (
-              <div className="text-[10px] font-bold opacity-60">Showing 3 of {group.assets.length}; use Explorer filters to narrow the full library.</div>
+              <div className="text-[10px] font-bold opacity-60">Showing 3 of {group.assets.length}; filter the Library to review all matching assets.</div>
              ) : null}
             </div>
            ) : (
             <div className="mt-2 text-[10px] font-black uppercase opacity-55">No issues found</div>
            )}
           </div>
-         ))}
+         ))})}
         </div>
         <div className="border-t-[3px] border-current pt-3" data-vault-project-readiness-center>
          <div className="mb-2 text-xs font-black uppercase">Project Packaging Readiness</div>
