@@ -959,14 +959,16 @@ export const expireStaleAiCreditReservations = async ({ now = new Date(), limit 
     );
     let expiredCount = 0;
     let releasedCredits = 0;
+    let remaining = batchLimit;
     for (const { viewtube_user_id: userId } of users.rows) {
+      if (remaining <= 0) break;
       const client = await pool.connect();
       try {
         await client.query("BEGIN");
         await client.query("SELECT pg_advisory_xact_lock(hashtext($1))", [userId]);
         const rows = await client.query(
           "SELECT id,reserved_credits,unlimited FROM viewtube_ai_credit_reservations WHERE viewtube_user_id=$1 AND status='reserved' AND expires_at <= $2 ORDER BY expires_at FOR UPDATE SKIP LOCKED LIMIT $3",
-          [userId, nowDate, batchLimit],
+          [userId, nowDate, remaining],
         );
         for (const row of rows.rows) {
           if (!row.unlimited) {
@@ -981,6 +983,7 @@ export const expireStaleAiCreditReservations = async ({ now = new Date(), limit 
             [row.id, userId],
           );
           expiredCount += 1;
+          remaining -= 1;
         }
         await client.query("COMMIT");
       } catch (error) {
