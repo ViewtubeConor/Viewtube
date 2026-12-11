@@ -125,3 +125,11 @@ describe("Vault contextual module access", () => {
    .toEqual(["asset-library", "import-tags", "inspector", "text-editor"])
  })
 })
+
+
+describe("Vault workspace simplification", () => {
+ it("keeps legacy Workspace Notes out of the workspace picker without deleting its module identity", () => {
+  expect(VAULT_WORKSPACE_PICKER_MODULES).not.toContain("workspace-notes")
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder).toContain("workspace-notes")
+ })
+})
