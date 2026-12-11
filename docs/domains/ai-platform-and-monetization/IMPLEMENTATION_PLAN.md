@@ -107,6 +107,10 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 - [x] The settings status distinguishes validation-in-progress, validation failure and successful save.
 - [x] The BYOK panel accurately discloses browser-local storage; it no longer describes localStorage as a secure server vault.
 - [ ] Remove remaining legacy direct-provider credential fallbacks only after the caller and credential migration audit is complete.
+- [x] Select browser-held BYOK with request-scoped server-side provider execution; do not persist per-user provider keys on the server. Decision and residual risks recorded in `docs/architecture/decisions/ADR-2026-12-10-browser-held-transient-byok.md`.
+- [x] Add a transient Gemini provider adapter with no persistence/logging path and sanitized provider errors.
+- [x] Add a permission guard contract requiring a verified Google login email and active owner grant; client-supplied permission flags do not grant access.
+- [ ] Back the permission guard with the canonical server-side grant/revocation store and owner-only administration workflow.
 - [ ] Gate BYOK key UI and server-side key use on the special `byok` permission. Current owner/tier UI gating is not a substitute for server authorization.
 
 ### Phase 3 — usage and credit accounting
@@ -115,6 +119,7 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 - [x] Disable public quote issuance from browser-supplied token estimates. The `/api/account/ai-credits/quote` route now fails closed with `trusted_usage_required` until a trusted provider execution path can supply usage.
 - [x] Add a server-only Gemini usage normalizer for provider-reported prompt, cached, output, thinking and tool-use token counts; it rejects missing or malformed usage and hard-blocks unverified rates even if the global development override is set.
 - [x] Add a tested server-side generation lifecycle orchestrator: server-authorized model, server-derived reservation estimate, reservation before provider execution, provider-reported usage normalization, verified pricing, capped settlement and failure release. It is an internal service seam only; no public generation route or production caller is connected yet. The service rejects browser-supplied usage, caps output-token limits, and refuses duplicate/in-flight operation replays.
+- [ ] Connect the transient BYOK provider adapter and permission guard to the authenticated API route; enforce HTTPS/origin, session auth, owner grant, payload/time limits, rate limits, and secret redaction.
 - [ ] Build the trusted server generation gateway to own prompt execution, provider-reported usage extraction and quote signing before hosted credit charges can be considered authoritative.
 - [ ] Migrate all production generation callers to the shared gateway and record operation receipts with requested/served model, prompt version and usage provenance.
 - [x] Add PostgreSQL reservation expiry timestamps, a bounded stale-reservation reaper, serialized release/refund behavior, and settlement/retry rejection after expiry; the billing server runs an initial sweep and repeats every 60 seconds.
