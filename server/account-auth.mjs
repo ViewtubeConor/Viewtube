@@ -15,6 +15,7 @@ import {
   deleteAccountRecord,
   getAccountSnapshotData,
   getGoogleCredentialRecord,
+  findActiveByokGrant,
   grantByokPermission,
   revokeByokPermission,
   getSessionUserId,
@@ -664,6 +665,18 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     const selected = await selectGoogleContentOwner(userId, ownerId);
     if (!selected) return json(res, 400, { error: "Choose a Content Owner available to this Google account." }), true;
     return json(res, 200, { activeContentOwnerId: selected }), true;
+  }
+
+  if (method === "GET" && pathname === "/api/account/ai-permissions") {
+    const userId = await sessionUserId(req);
+    if (!userId) return json(res, 401, { error: "ViewTube sign-in required.", permissions: { byok: false } }), true;
+    const account = await getAccountSnapshotData(userId);
+    const grant = account?.email
+      ? await findActiveByokGrant({ userId, verifiedGoogleEmail: account.email })
+      : null;
+    return json(res, 200, { permissions: { byok: Boolean(grant) }, byok: grant ? {
+      source: grant.source, grantedAt: grant.grantedAt, expiresAt: grant.expiresAt,
+    } : null }), true;
   }
 
   if (method === "POST" && pathname === "/api/account/admin/byok-grants") {
