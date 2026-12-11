@@ -112,7 +112,8 @@ This update records the scoped implementation slice on `feat/ai-platform-phases-
 ### Phase 3 — usage and credit accounting
 - [x] Preserve and register the existing reserve/settle/release ledger, signed quote, spend guard and provider-usage suites.
 - [x] Keep internal provider costs and margin separate from user-facing credit balances.
-- [ ] The current quote endpoint still accepts client-provided token estimates. A trusted server generation gateway must own prompt execution and provider-reported usage before hosted credit charges can be considered authoritative.
+- [x] Disable public quote issuance from browser-supplied token estimates. The `/api/account/ai-credits/quote` route now fails closed with `trusted_usage_required` until a trusted provider execution path can supply usage.
+- [ ] Build the trusted server generation gateway to own prompt execution, provider-reported usage extraction and quote signing before hosted credit charges can be considered authoritative.
 - [ ] Migrate all production generation callers to the shared gateway and record operation receipts with requested/served model, prompt version and usage provenance.
 - [ ] Add PostgreSQL-backed reservation expiry/reaper and integration/concurrency certification.
 
