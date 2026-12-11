@@ -29,7 +29,6 @@ const PLANS: Array<{ id: SubscriptionPlanId; label: string; price: string; bulle
 export interface SettingsBillingPanelProps {
   billingStatus: string | null
   customReferralCode: string
-  customTopupAmount: string
   entitlement: EntitlementState
   loadingPlan: SubscriptionPlanId | null
   meterLeft: number
@@ -38,8 +37,6 @@ export interface SettingsBillingPanelProps {
   meterUsed: number
   onChoosePlan: (planId: SubscriptionPlanId) => void
   onCustomReferralCodeChange: (value: string) => void
-  onCustomTopup: () => void
-  onCustomTopupAmountChange: (value: string) => void
   onOpenBillingPortal: () => void
   onSetCustomReferralCode: () => void
   onTopup: (sku: string) => void
