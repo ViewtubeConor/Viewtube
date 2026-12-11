@@ -49,7 +49,7 @@ export interface SettingsBillingPanelProps {
 }
 
 export const SettingsBillingPanel: React.FC<SettingsBillingPanelProps> = (props) => {
-  const { billingStatus, customReferralCode, customTopupAmount, entitlement, loadingPlan, meterLeft, meterPct, meterTotal, meterUsed, onChoosePlan, onCustomReferralCodeChange, onCustomTopup, onCustomTopupAmountChange, onOpenBillingPortal, onSetCustomReferralCode, onTopup } = props
+  const { billingStatus, customReferralCode, entitlement, loadingPlan, meterLeft, meterPct, meterTotal, meterUsed, onChoosePlan, onCustomReferralCodeChange, onOpenBillingPortal, onSetCustomReferralCode, onTopup } = props
   const [selectedPlanId, setSelectedPlanId] = useState<SubscriptionPlanId>(entitlement.subscriptionPlanId)
   useEffect(() => setSelectedPlanId(entitlement.subscriptionPlanId), [entitlement.subscriptionPlanId])
   const selectedPlan = useMemo(() => PLANS.find((plan) => plan.id === selectedPlanId) ?? PLANS[0], [selectedPlanId])
@@ -86,16 +86,17 @@ export const SettingsBillingPanel: React.FC<SettingsBillingPanelProps> = (props)
       <div className="grid gap-3 xl:grid-cols-2">
         <SubToolbox title="Top Up Credits" icon={<PlusCircle />} paletteIndex={7} collapsible isOpenInitial={false} persistenceId="settings-billing-topups">
           <SubToolboxStack density="dense">
-            <SubToolboxActions columns={3}>
-              {TOPUP_DEFINITIONS.map((topup) => <SubToolboxButton key={topup.sku} level="l1" size="compact" onClick={() => onTopup(topup.sku)}>${topup.priceUsd} · {topup.creditAmount.toLocaleString()}</SubToolboxButton>)}
+            <SubToolboxActions columns={2}>
+              {TOPUP_DEFINITIONS.map((topup) => <SubToolboxButton key={topup.sku} level="l1" size="compact" onClick={() => onTopup(topup.sku)}>
+                ${topup.priceUsd} · {topup.creditAmount.toLocaleString()} credits
+              </SubToolboxButton>)}
             </SubToolboxActions>
-            <SubToolboxDisclosure level="l1" title="Custom top-up" icon={<PlusCircle size={18} />}>
-              <SubToolboxStack density="dense">
-                <SubToolboxFieldLabel level="l2" htmlFor="settings-custom-topup">Amount in US dollars</SubToolboxFieldLabel>
-                <SubToolboxInput id="settings-custom-topup" level="l1" type="number" min={1} step={1} value={customTopupAmount} onChange={(event) => onCustomTopupAmountChange(event.target.value)} />
-                <SubToolboxButton level="l1" onClick={onCustomTopup}>Top up · 25% bonus at $50+</SubToolboxButton>
-              </SubToolboxStack>
-            </SubToolboxDisclosure>
+            <SubToolboxAlert
+              level="l2"
+              tone="info"
+              title="Fixed credit packs"
+              detail="Each pack has a published credit amount. Custom amounts and client-selected bonus calculations are disabled."
+            />
           </SubToolboxStack>
         </SubToolbox>
 
