@@ -180,10 +180,6 @@ export const BrainComposerDock: React.FC<BrainComposerDockProps> = ({
               if (canSend) onSend()
             }}
           />
-
-        </div>
-      }
-      action={
           <div className="vt-brain-composer-send-column" role="group" aria-label="Message actions">
             <StudioSquareIconButton
               type="button"
@@ -213,6 +209,7 @@ export const BrainComposerDock: React.FC<BrainComposerDockProps> = ({
               onClick={onSend}
             />
           </div>
+        </div>
       }
       tray={
         <>
