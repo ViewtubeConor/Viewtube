@@ -122,7 +122,7 @@ describe("AIBrainCommandInterface", () => {
  })
 
  it("restores only typed prompt evidence whose ordered IDs match the saved turn contract", () => {
-  const record = {
+  const record: EvidenceRecord = {
    id: "analytics:snapshot-1:channel_summary:views",
    owner: "analytics-canon",
    sourceRef: "channel_summary",
