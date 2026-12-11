@@ -224,3 +224,50 @@ No implementation task should be added merely because a feature appears in this 
 7. **Editor and specialist tools are local-first.** Editor bridge, Script Architect and Video Director retain browser-local project state. Their canonical Project/ContentBuild/Vault handoffs and cross-device recovery are not certified.
 8. **No test suite or authenticated runtime was executed in this pass.** The evidence is static source, test inventory and owner-document inspection only. A follow-on exact-head verification run is required before any feature is promoted to VERIFIED or beta-ready.
 
+
+
+## 9. Exact-head automated verification receipt
+
+**Commit under test:** `efa85a025d1d03c011e87fa9cc41abaab95ed8d2`  
+**Branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Workflow:** [ViewTube release gates · run #622](https://github.com/ViewtubeConor/Viewtube/actions/runs/48698184926)  
+**Event/time:** push; started 2026-12-11 02:26:51 UTC; completed 02:29:00 UTC.  
+**Result:** **FAILURE**. This is a real run on the exact commit, not a locally inferred result.
+
+### Completed checks
+
+| Job/check | Result | Evidence |
+|---|---|---|
+| Production build | PASS | `npm run build` completed successfully. |
+| Local browser smoke | PASS | Playwright install and local ViewTube smoke command completed successfully. |
+| Calendar contracts | PASS | Three Project Calendar service/interaction/component contract test files passed. |
+| Brain quality loop | PASS | Quality-loop contract and workflow tests passed. |
+| Conversation/document contracts | PASS | Conversation handoff, document-system and document audit commands passed. |
+| AI credit reservation suite | FAIL | 49/52 tests passed; three settlement tests fail in `server/account-store.mjs:811` with “AI credit settlement exceeded the reserved ceiling.” |
+| Confirmed-library/source governance | FAIL | 27/60 tests passed, 33 failed in `confirmed-library-layout.test.mjs`; failures include outdated/incorrect assumptions about public exports, catalog structure, specimen grid layout and control CSS. |
+| Focused contracts | FAIL | 6/7 passed; split-text/side-counter transparent-background contract failed because expected CSS selector/rule is absent. Later focused commands were skipped after the first failing step. |
+| Typecheck | FAIL | Multiple repository-wide TS errors, including BrainOrchestrator snapshot/evidence optionality, ContentBuildRepository test event typing, BrainRetryContinuity snapshot fixtures, Studio exports/layout types and several unrelated UI/test files. |
+| Gemini governance | FAIL | 20/21 test files and 88/89 tests passed; one brittle source assertion expects `setApiKey(trimmedKey);` in GeminiKeyContext although the implementation now follows a validation/dispatch path. The earlier caller inventory and generation-caller check passed. |
+| Runtime deployment/authenticated workflows | NOT RUN | This workflow's local smoke does not authenticate against production Google/YouTube or certify deployed persistence. |
+
+A later workflow run (#628) was cancelled during `npm ci`; it provides no additional test result and is not counted as a pass or failure.
+
+### Wave 0 feature-specific interpretation
+
+- **FTR-020 Brain Runtime:** typecheck exposes real compiler errors in `BrainOrchestrator.ts` around optional `originalModelInputSnapshot` and evidence arrays (lines 758–768). Treat this as a blocking implementation defect until corrected and covered by focused runtime-snapshot/retry tests.
+- **FTR-038 ContentBuild:** its repository test contains a TypeScript unsafe null-to-CustomEvent cast; this is a test typing defect that blocks clean typecheck, not evidence that the repository's runtime persistence behavior passed.
+- **FTR-039 Asset Engine generation:** the GenerationWorkflow test is included in Gemini governance's targeted Vitest command, but the job exits on the unrelated GeminiKeyContext contract failure after running the suite. Inspect the detailed Vitest output before assigning an individual GenerationWorkflow result; do not infer it from the job label.
+- **FTR-035–FTR-037 Projects/Calendar:** Calendar contracts passed; this does not certify the full Project server transport, Kanban/Builder persistence or cross-device identity handoffs.
+- **FTR-041–FTR-046 Vault:** Vault operation-store/workspace focused commands were skipped because the preceding focused CSS contract failed. Vault is not test-certified by this run.
+- **FTR-047–FTR-049 Editor and specialist tools:** no full editor/Remotion/Script Architect/Video Director end-to-end verification was completed.
+- **FTR-024–FTR-030 YouTube account and creator operations:** no authenticated Google OAuth/YouTube API journey was executed.
+
+### Verification decision
+
+Wave 0 static maturity reconciliation remains complete, but **automated verification is red and feature readiness remains unverified**. Do not promote any of the 49 feature records to VERIFIED or beta-ready from this run. Separate the defects into:
+1. direct Wave 0 feature blockers (BrainOrchestrator type errors; ContentBuild test typing; missing feature-specific tests);
+2. cross-cutting release-gate blockers (Studio confirmed-catalog/source tests and broad typecheck errors);
+3. separate monetization regression (account-credit settlement tests);
+4. stale governance assertion (Gemini key context source-shape assertion).
+
+No runtime code or Task Index lifecycle state was changed during this verification pass.
