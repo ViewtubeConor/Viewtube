@@ -108,3 +108,10 @@ test("browser probe separates composition-context differences from primitive sty
     assert.ok(probe.includes(field), `missing semantic variant field ${field}`)
   }
 })
+
+
+test("catalog label typography does not leak onto span-based primitive roots", () => {
+  const css = readFileSync("src/components/studio-hub/studio-hub-primitive-catalogs.css", "utf8")
+  assert.match(css, /\.vt-confirmed-variant > span:first-child:not\(\[data-vt-studio-control="true"\]\)/)
+  assert.doesNotMatch(css, /\.vt-confirmed-variant > span:not\(\[data-vt-studio-control="true"\]\)/)
+})
