@@ -143,7 +143,10 @@ describe("Studio control global contract", () => {
     expect(badge).toContain("width: max-content");
     expect(badge).toContain("border-radius: 999px");
     expect(badge).toContain("padding: 0 calc(var(--vt-badge-h) * .1) 0 calc(var(--vt-badge-h) * .4)");
-    expect(badge).toContain("font: 1000 calc(var(--vt-badge-h) * .9)/var(--vt-badge-h)");
+    expect(badge).toContain("font-size: var(--vt-badge-font-size)");
+    expect(badge).toContain("font-weight: var(--vt-badge-font-weight)");
+    expect(badge).toContain("line-height: var(--vt-badge-line-height)");
+    expect(badge).toContain("--vt-badge-font-size: var(--vt-studio-mini-font-size, 17.5px)");
     expect(badge).toContain("color-mix(in srgb, var(--vt-badge-primary) 50%, white)");
     const badgeShell = badge.slice(0, badge.indexOf("\n}"))
     expect(badgeShell).not.toMatch(/\n\s*border:\s/);

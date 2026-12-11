@@ -289,8 +289,8 @@ html body .vt-studio-video-catalog-dropdown .vt-studio-video-catalog-menu__searc
   align-items: center;
   gap: 6px;
   box-sizing: border-box;
-  padding: 4px 4px 6px;
-  background: #fff;
+  padding: 4px 0 0;
+  background: transparent;
 }
 
 .vt-studio-video-catalog-menu__filters-label {
@@ -355,16 +355,16 @@ html body .vt-studio-video-catalog-option {
 
 /* -- 6. Module body stroking ---------------------------------------------- */
 /* Module bodies sit inside a module shell that already owns the black
-   perimeter. They keep only the primary inset stroke, aligned to the shell's
-   inner edge: no secondary outer outline, no second black border. The panel
-   module keeps its canonical text-box treatment. */
+   perimeter. They carry no body fill and no inset stroke of their own: the
+   shell supplies the only perimeter. The panel module keeps its canonical
+   text-box treatment. */
 html body .vt-studio-module-body:not(.vt-studio-panel-module__textbox) {
   border-width: 0 !important;
   border-color: transparent !important;
   outline: 0 !important;
   outline-offset: 0 !important;
-  box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px)
-    var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) !important;
+  background: #fff !important;
+  box-shadow: none !important;
 }
 
 html body .vt-studio-module-body:not(.vt-studio-panel-module__textbox)::after {
@@ -461,7 +461,7 @@ button.vt-studio-resource-split-button[data-vt-studio-button="true"] .vt-studio-
   height: var(--vt-studio-control-height, 44px);
   min-height: var(--vt-studio-control-height, 44px);
   max-height: var(--vt-studio-control-height, 44px);
-  border-width: var(--vt-studio-control-stroke, 3px);
+  border: 0 !important;
   border-radius: calc(var(--vt-studio-control-height, 44px) * .5);
 }
 
@@ -506,28 +506,41 @@ html body button.vt-studio-44-choice[data-vt-studio-control="true"].is-checkbox.
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding: calc(var(--vt-studio-control-stroke, 3px) * 1.35);
+  padding: 0;
   border: 0;
-  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
-  color: #000;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
 }
 
-.vt-studio-side-counter__reset > svg {
+.vt-studio-side-counter__reset-icon {
+  display: grid;
+  place-items: center;
+  width: var(--vt-split-icon-size, 50%);
+  height: var(--vt-split-icon-size, 50%);
+}
+
+.vt-studio-side-counter__reset > svg,
+.vt-studio-side-counter__reset-icon > svg {
   display: block;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding: calc(var(--vt-studio-control-stroke, 3px) * .9);
-  border: var(--vt-studio-control-stroke, 3px) solid #000;
-  border-radius: 50%;
-  background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
-  stroke: #000;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  stroke: currentColor;
   stroke-width: var(--vt-split-icon-stroke, 1.9);
 }
 
-.vt-studio-side-counter__reset:hover:not(:disabled) > svg {
-  background: #fff;
+.vt-studio-side-counter__reset[data-spin="true"] .vt-studio-side-counter__reset-icon {
+  animation: vt-studio-counter-reset-spin 480ms cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes vt-studio-counter-reset-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .vt-studio-side-counter__reset:focus-visible {
@@ -549,25 +562,6 @@ html body button.vt-studio-44-choice[data-vt-studio-control="true"].is-checkbox.
   color: var(--vt-studio-number-color, #000);
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-size: calc(var(--vt-studio-control-font-size, 38px) * .62);
-  font-weight: 1000;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* Double split bar toggle: the number readout takes the same split value rail
-   treatment as the double split slider. */
-.vt-studio-double-split-bar-toggle .vt-studio-double-split-bar-toggle__value {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: 0 6px;
-  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
-  color: #000;
-  font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
-  font-size: calc(var(--vt-studio-control-font-size, 38px) * .5);
   font-weight: 1000;
   line-height: 1;
   font-variant-numeric: tabular-nums;
