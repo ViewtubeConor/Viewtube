@@ -1858,7 +1858,7 @@
   gap: 6px;
   min-width: 0;
 }
-.vt-confirmed-variant > span:not([data-vt-studio-control="true"]) {
+.vt-confirmed-variant > span:first-child:not([data-vt-studio-control="true"]) {
   font-size: 10px;
   font-weight: 800;
   text-transform: uppercase;
