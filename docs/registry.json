@@ -1973,6 +1973,42 @@
         "docs/editor/VIEWTUBE_YOUTUBE_EDITOR_SYSTEM_MASTER_RESOURCE.md",
         "docs/governance/VERIFICATION.md"
       ]
+    },
+    {
+      "id": "DOC-AUDIT-FEATURES-RECONCILIATION",
+      "path": "docs/domains/FEATURES_RECONCILIATION.md",
+      "class": "AUDIT",
+      "status": "IN_PROGRESS",
+      "concern": "repository-evidence-and-task-index-crosswalk-for-49-central-features",
+      "owner": "Features Domain",
+      "productionDate": "2026-12-10",
+      "lastEdited": "2026-12-10",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/FEATURES.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/recovery/task-index/PROVENANCE.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-FEATURES-IMPLEMENTATION",
+      "path": "docs/domains/FEATURES_IMPLEMENTATION_PLAN.md",
+      "class": "ACTIVE_PLAN",
+      "status": "ACTIVE",
+      "concern": "dependency-aware-completion-and-verification-of-49-repository-evidenced-feature-systems",
+      "owner": "Features Domain",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-10",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/FEATURES.md",
+        "docs/domains/FEATURES_RECONCILIATION.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
