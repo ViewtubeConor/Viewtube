@@ -434,7 +434,7 @@ const CreatorVaultOS: React.FC = () => {
    description: "Media assets without a URL or preview URL.",
    assets: allAssets.filter((asset) =>
     !asset.metadata?.archivedAt && !asset.metadata?.trashedAt
-    && ["image", "video", "audio"].includes(asset.kind) && !asset.previewUrl && !asset.url,
+    && ["image", "video", "audio"].includes(asset.kind) && !asset.previewUrl,
    ),
   },
  ], [allAssets])
