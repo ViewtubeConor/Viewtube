@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-09",
+  "lastEdited": "2026-12-10",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -2008,6 +2008,23 @@
         "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md",
         "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
         "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-REF-PARTNERSHIPS-BETAWORKS-PARTNER-PITCH",
+      "path": "docs/domains/partnerships-and-strategic-resources/BETAWORKS_PARTNER_PITCH.md",
+      "class": "PARTNER_PITCH",
+      "status": "DRAFT_FOUNDER_REVIEW",
+      "concern": "betaworks-camp-external-partner-pitch",
+      "owner": "Founder + Partnerships & Strategic Resources",
+      "productionDate": "2026-12-10",
+      "lastEdited": "2026-12-10",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/PARTNERSHIPS_AND_STRATEGIC_RESOURCES.md",
+        "docs/domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md",
+        "docs/domains/partnerships-and-strategic-resources/PIPELINE_AND_DATA_ROOM.md"
       ]
     }
   ],
