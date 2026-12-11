@@ -699,6 +699,14 @@ export const reserveAiCredits = async (userId, input = {}) => {
       if (existing.rowCount) {
         const row = existing.rows[0];
         if (Number(row.reserved_credits) !== credits) throw new Error("AI credit reservation idempotency key was reused with a different amount.");
+        if (row.status === "reserved" && row.expires_at && new Date(row.expires_at).getTime() <= Date.now()) {
+          if (!row.unlimited) await client.query(
+            "INSERT INTO viewtube_ai_credit_ledger(id,viewtube_user_id,entry_type,delta_credits,idempotency_key,metadata) VALUES($1,$2,'reservation_release',$3,$4,$5::jsonb) ON CONFLICT (viewtube_user_id,idempotency_key) DO NOTHING",
+            [`aic_${crypto.randomUUID().replace(/-/g, "")}`, userId, Number(row.reserved_credits), `expire:${row.id}`, JSON.stringify({ reservationId: row.id, reason: "expired" })],
+          );
+          await client.query("UPDATE viewtube_ai_credit_reservations SET status='released',updated_at=NOW(),metadata=metadata || jsonb_build_object('releaseReason','expired') WHERE id=$1", [row.id]);
+          row.status = "released";
+        }
         const balance = await client.query(
           "SELECT COALESCE(SUM(delta_credits),0) AS available FROM viewtube_ai_credit_ledger WHERE viewtube_user_id=$1",
           [userId],
@@ -743,6 +751,18 @@ export const reserveAiCredits = async (userId, input = {}) => {
     const existing = Object.values(db.aiReservations).find((item) => item.viewtubeUserId === userId && item.idempotencyKey === idempotencyKey);
     if (existing) {
       if (Number(existing.reservedCredits) !== credits) throw new Error("AI credit reservation idempotency key was reused with a different amount.");
+      if (existing.status === "reserved" && isReservationExpired(existing)) {
+        if (!existing.unlimited && !db.aiLedger.some((entry) => entry.viewtubeUserId === userId && entry.idempotencyKey === `expire:${existing.id}`)) {
+          db.aiLedger.push({
+            id: `aic_${crypto.randomUUID().replace(/-/g, "")}`, viewtubeUserId: userId,
+            entryType: "reservation_release", deltaCredits: Number(existing.reservedCredits),
+            idempotencyKey: `expire:${existing.id}`, metadata: { reservationId: existing.id, reason: "expired" }, createdAt: nowIso(),
+          });
+        }
+        existing.status = "released";
+        existing.metadata = { ...(existing.metadata || {}), releaseReason: "expired" };
+        existing.updatedAt = nowIso();
+      }
       return { allowed: existing.status === "reserved" || existing.status === "settled", duplicate: true,
         reservationId: existing.id, status: existing.status, availableCredits: ledgerAvailableCredits(db.aiLedger, userId),
         unlimited: Boolean(existing.unlimited) };
