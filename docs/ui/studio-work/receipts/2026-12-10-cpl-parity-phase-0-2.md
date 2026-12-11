@@ -47,7 +47,7 @@ Run the probe and the static test locally, attach the matrix and screenshots, th
 - `MISSING_IN_MODULES` rows mean no module specimen was found at that exact measured tier. Some are genuine coverage gaps; others are composite/module specimens whose overall height is not a control-size tier. They remain unclassified until target mapping is reviewed.
 - `UNVERIFIED_TARGET` rows have no semantic target or explicit control marker and are excluded from parity claims.
 - `MISMATCHED_TARGET` rows have different semantic targets at the same component/tier and are excluded from style-drift claims.
-- The only like-for-like computed-style divergence remaining at both viewport sizes is `StudioUploadFrame` at the measured 653.6px desktop tier / 171px mobile tier. Its border width, radius, font weight and outline differ. This is a review candidate, not an authorized CSS change.
+- Initial measured-tier pass reported StudioUploadFrame as a divergence; the follow-up target/context audit below supersedes that classification.
 - No production CSS or primitive implementation was changed. No screenshot certification was performed.
 
 Matrix summary: `docs/ui/studio-work/receipts/2026-12-10-cpl-parity-matrix-summary.json`. The full raw browser matrix was retained in the isolated audit workspace; the checked-in summary preserves status counts, remaining divergences, target mismatches and representative-tier gaps.
@@ -55,3 +55,32 @@ Matrix summary: `docs/ui/studio-work/receipts/2026-12-10-cpl-parity-matrix-summa
 ### Next
 
 Review the single `StudioUploadFrame` divergence and improve semantic target mappings for the 35/38 unverified specimens. Only after that should remaining missing-tier rows be classified as intentional variants or actual coverage gaps. Phase 2 import-first implementation remains separate.
+
+
+## Phase 0 follow-up - semantic target and composition-context audit
+
+- Added semantic target selectors for all 18 previously unverified component families.
+- Added size, spectrum, shape, tone, appearance, status and active-state semantics to matching.
+- Added composition-context matching. The Publishing Card upload modifier is no longer compared as a standalone primitive style.
+- Static tests: 11 passed, 0 failed.
+- Browser probe passed at 1280px and 390px.
+
+| Viewport | Representatives | Modules | Match | Missing module tier | Module-only tier | Mismatched target | Style divergence | Context mismatch | Unverified | Wrapper fallback |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1280px | 111 | 276 | 75 | 28 | 199 | 6 | 1 | 1 | 0 | 0 |
+| 390px | 113 | 280 | 68 | 35 | 210 | 8 | 1 | 1 | 0 | 0 |
+
+### Findings
+
+1. **StudioUploadFrame:** composition-only difference, now classified as CONTEXT_MISMATCH. The representative uses vt-studio-publishing-card__upload; its border, radius and outline are owned by studio-publishing-card.css. This is not primitive drift.
+2. **StudioCloseableBadge:** the only remaining style divergence at both viewports. Same compact tier and semantic target, but representative typography computes to 10px / weight 800 versus module 18px / weight 1000. This remains a real parity candidate.
+3. **CloseableBadge CSS ownership conflict:** the documented exception and canonical rule specify a borderless full pill with proportional heavy typography; studio-control-requested-refinements-2026-12-09.css reintroduces a control border/radius and fixed control-height. Resolve this conflict before certification.
+4. Mismatched targets differ in selected state, spectrum identity, status/appearance, event kind/status, or alert role/tone. They are excluded from style-drift claims.
+5. The 28/35 representative-only tiers remain coverage questions. The 199/210 module-only tiers are additional variants, not automatic defects.
+6. All prior unverified specimens now have semantic targets: zero unverified rows and zero wrapper fallbacks at both viewports.
+
+Updated matrix summary: docs/ui/studio-work/receipts/2026-12-10-cpl-parity-matrix-summary.json.
+
+### Next
+
+Resolve the CloseableBadge CSS ownership conflict, classify the representative-only tiers, then begin Phase 2 import-first work with toggles. No production CSS or primitive implementation was changed in this audit.
