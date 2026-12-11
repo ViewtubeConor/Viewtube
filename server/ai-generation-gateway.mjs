@@ -34,6 +34,10 @@ export const createTrustedGeminiGenerationGateway = ({
       if (input.inputTokens !== undefined || input.outputTokens !== undefined || input.usage !== undefined) {
         throw fail("client_usage_forbidden", "Provider usage and token estimates cannot be supplied by the caller.");
       }
+      if (input.maxOutputTokens !== undefined &&
+        (!Number.isSafeInteger(input.maxOutputTokens) || input.maxOutputTokens < 1 || input.maxOutputTokens > 8192)) {
+        throw fail("invalid_output_limit", "Generation output limit must be between 1 and 8192 tokens.");
+      }
       if (input.contents === undefined || input.contents === null || input.contents === "") {
         throw fail("empty_contents", "Generation contents are required.");
       }
