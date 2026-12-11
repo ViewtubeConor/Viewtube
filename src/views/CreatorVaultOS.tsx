@@ -2490,6 +2490,19 @@ const CreatorVaultOS: React.FC = () => {
           options={["all", "landscape", "portrait", "square"]}
          />
         </div>
+        <section aria-label="Asset readiness filters" className="mt-2">
+         <div className="mb-1 text-[10px] font-black uppercase opacity-60">Asset Readiness</div>
+         <div className="grid grid-cols-2 gap-2">
+          {vaultHealthGroups.map((group) => (
+           <button key={group.id} type="button" data-vault-health-filter={group.id} aria-pressed={healthIssue === group.id} className="min-h-10 border-2 border-current/30 px-2 py-2 text-left text-[10px] font-black uppercase" onClick={() => {
+            setHealthIssue((current) => current === group.id ? null : group.id as "unassigned" | "untagged" | "flagged" | "missing-preview")
+            setSpecial("active")
+           }}>
+            {group.label} · {group.assets.length}
+           </button>
+          ))}
+         </div>
+        </section>
         <section aria-label="Advanced Metadata Filters" className="mt-2">
          <div className="mb-1 text-[10px] font-black uppercase opacity-60">Advanced Metadata Filters</div>
          <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
