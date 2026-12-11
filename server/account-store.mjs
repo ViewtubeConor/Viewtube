@@ -1121,20 +1121,21 @@ export const revokeByokPermission = async ({ userId, revokedBy, reason = "revoke
   if (usePostgres()) {
     const result = await pool.query(
       `UPDATE viewtube_ai_byok_grants SET revoked_at=NOW(),revoked_by=$2,revoke_reason=$3
-       WHERE id=(SELECT id FROM viewtube_ai_byok_grants WHERE viewtube_user_id=$1 AND permission='byok'
-       AND revoked_at IS NULL ORDER BY granted_at DESC LIMIT 1) RETURNING *`,
+       WHERE viewtube_user_id=$1 AND permission='byok' AND revoked_at IS NULL RETURNING *`,
       [accountId, actor, revokeReason],
     );
-    return normalizeByokGrant(result.rows[0]);
+    return normalizeByokGrant(result.rows.sort((a, b) => new Date(b.granted_at) - new Date(a.granted_at))[0]);
   }
   return updateFileDb((db) => {
-    const grant = (db.byokGrants || []).filter((item) => item.userId === accountId && item.permission === "byok" && !item.revokedAt)
-      .sort((a, b) => Date.parse(b.grantedAt) - Date.parse(a.grantedAt))[0];
-    if (!grant) return null;
-    grant.revokedAt = nowIso();
-    grant.revokedBy = actor;
-    grant.revokeReason = revokeReason;
-    return grant;
+    const grants = (db.byokGrants || []).filter((item) => item.userId === accountId && item.permission === "byok" && !item.revokedAt);
+    if (!grants.length) return null;
+    const revokedAt = nowIso();
+    for (const grant of grants) {
+      grant.revokedAt = revokedAt;
+      grant.revokedBy = actor;
+      grant.revokeReason = revokeReason;
+    }
+    return grants.sort((a, b) => Date.parse(b.grantedAt) - Date.parse(a.grantedAt))[0];
   });
 };
 
