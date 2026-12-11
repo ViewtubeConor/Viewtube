@@ -40,6 +40,7 @@ export const withVerifiedPostgresSslMode = (connectionString) => {
 const emptyFileDb = () => ({
   users: {}, googleIdentities: {}, sessions: {}, oauthStates: {},
   onboarding: {}, subscriptions: {}, aiLedger: [], aiReservations: {}, aiUsageEvents: [], webhookEvents: {},
+  byokGrants: [],
 });
 
 let fileWriteQueue = Promise.resolve();
@@ -127,6 +128,21 @@ CREATE TABLE IF NOT EXISTS viewtube_ai_provider_usage (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE(viewtube_user_id, idempotency_key)
 );
+CREATE TABLE IF NOT EXISTS viewtube_ai_byok_grants (
+  id TEXT PRIMARY KEY,
+  viewtube_user_id TEXT NOT NULL REFERENCES viewtube_users(id) ON DELETE CASCADE,
+  verified_google_email TEXT NOT NULL,
+  permission TEXT NOT NULL CHECK (permission='byok'),
+  source TEXT NOT NULL,
+  granted_by TEXT NOT NULL,
+  granted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  expires_at TIMESTAMPTZ,
+  revoked_at TIMESTAMPTZ,
+  revoked_by TEXT,
+  revoke_reason TEXT
+);
+CREATE INDEX IF NOT EXISTS viewtube_ai_byok_grants_lookup_idx
+  ON viewtube_ai_byok_grants(viewtube_user_id, verified_google_email, granted_at DESC);
 CREATE TABLE IF NOT EXISTS viewtube_webhook_events (
   event_id TEXT PRIMARY KEY, event_type TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'processing',
   last_error TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -1019,6 +1035,105 @@ export const expireStaleAiCreditReservations = async ({ now = new Date(), limit 
       expiredCount += 1;
     }
     return { expiredCount, releasedCredits };
+  });
+};
+
+const normalizeByokGrant = (row) => row ? ({
+  id: row.id,
+  userId: row.viewtube_user_id || row.userId,
+  email: String(row.verified_google_email || row.email || "").toLowerCase(),
+  permission: row.permission,
+  source: row.source,
+  grantedBy: row.granted_by || row.grantedBy,
+  grantedAt: row.granted_at ? new Date(row.granted_at).toISOString() : row.grantedAt,
+  expiresAt: row.expires_at ? new Date(row.expires_at).toISOString() : row.expiresAt || null,
+  revokedAt: row.revoked_at ? new Date(row.revoked_at).toISOString() : row.revokedAt || null,
+  revokedBy: row.revoked_by || row.revokedBy || null,
+  revokeReason: row.revoke_reason || row.revokeReason || null,
+}) : null;
+
+export const grantByokPermission = async ({ userId, email, grantedBy, source = "owner_allowlist", expiresAt = null } = {}) => {
+  await initAccountStore();
+  const accountId = String(userId || "").trim();
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const actor = String(grantedBy || "").trim().toLowerCase();
+  const grantSource = String(source || "").trim().slice(0, 64);
+  if (!accountId || !normalizedEmail || !actor || !grantSource) throw new Error("BYOK grant requires account, verified email, grantor and source.");
+  if (expiresAt !== null && !Number.isFinite(Date.parse(expiresAt))) throw new Error("BYOK grant expiry must be a valid date.");
+  const id = `byok_${crypto.randomUUID().replace(/-/g, "")}`;
+  if (usePostgres()) {
+    const account = await pool.query("SELECT email FROM viewtube_users WHERE id=$1", [accountId]);
+    if (!account.rowCount || String(account.rows[0].email || "").trim().toLowerCase() !== normalizedEmail) {
+      throw new Error("BYOK grant email does not match the account identity.");
+    }
+    const result = await pool.query(
+      `INSERT INTO viewtube_ai_byok_grants(id,viewtube_user_id,verified_google_email,permission,source,granted_by,expires_at)
+       VALUES($1,$2,$3,'byok',$4,$5,$6) RETURNING *`,
+      [id, accountId, normalizedEmail, grantSource, actor, expiresAt],
+    );
+    return normalizeByokGrant(result.rows[0]);
+  }
+  return updateFileDb((db) => {
+    const account = db.users[accountId];
+    if (!account || String(account.email || "").trim().toLowerCase() !== normalizedEmail) {
+      throw new Error("BYOK grant email does not match the account identity.");
+    }
+    db.byokGrants ||= [];
+    const grant = { id, userId: accountId, email: normalizedEmail, permission: "byok", source: grantSource,
+      grantedBy: actor, grantedAt: nowIso(), expiresAt, revokedAt: null, revokedBy: null, revokeReason: null };
+    db.byokGrants.push(grant);
+    return grant;
+  });
+};
+
+export const findActiveByokGrant = async ({ userId, verifiedGoogleEmail, now = new Date() } = {}) => {
+  await initAccountStore();
+  const accountId = String(userId || "").trim();
+  const email = String(verifiedGoogleEmail || "").trim().toLowerCase();
+  if (!accountId || !email) return null;
+  const timestamp = new Date(now).getTime();
+  if (!Number.isFinite(timestamp)) throw new Error("BYOK grant lookup time must be valid.");
+  if (usePostgres()) {
+    const result = await pool.query(
+      `SELECT * FROM viewtube_ai_byok_grants
+       WHERE viewtube_user_id=$1 AND verified_google_email=$2 AND permission='byok'
+       AND revoked_at IS NULL AND (expires_at IS NULL OR expires_at > $3)
+       ORDER BY granted_at DESC LIMIT 1`,
+      [accountId, email, new Date(timestamp)],
+    );
+    return normalizeByokGrant(result.rows[0]);
+  }
+  const db = await readFileDb();
+  const grant = (db.byokGrants || []).filter((item) =>
+    item.userId === accountId && item.email === email && item.permission === "byok" &&
+    !item.revokedAt && (!item.expiresAt || Date.parse(item.expiresAt) > timestamp))
+    .sort((a, b) => Date.parse(b.grantedAt) - Date.parse(a.grantedAt))[0];
+  return normalizeByokGrant(grant);
+};
+
+export const revokeByokPermission = async ({ userId, revokedBy, reason = "revoked by owner" } = {}) => {
+  await initAccountStore();
+  const accountId = String(userId || "").trim();
+  const actor = String(revokedBy || "").trim().toLowerCase();
+  const revokeReason = String(reason || "revoked by owner").trim().slice(0, 240);
+  if (!accountId || !actor) throw new Error("BYOK revocation requires account and revoking owner.");
+  if (usePostgres()) {
+    const result = await pool.query(
+      `UPDATE viewtube_ai_byok_grants SET revoked_at=NOW(),revoked_by=$2,revoke_reason=$3
+       WHERE id=(SELECT id FROM viewtube_ai_byok_grants WHERE viewtube_user_id=$1 AND permission='byok'
+       AND revoked_at IS NULL ORDER BY granted_at DESC LIMIT 1) RETURNING *`,
+      [accountId, actor, revokeReason],
+    );
+    return normalizeByokGrant(result.rows[0]);
+  }
+  return updateFileDb((db) => {
+    const grant = (db.byokGrants || []).filter((item) => item.userId === accountId && item.permission === "byok" && !item.revokedAt)
+      .sort((a, b) => Date.parse(b.grantedAt) - Date.parse(a.grantedAt))[0];
+    if (!grant) return null;
+    grant.revokedAt = nowIso();
+    grant.revokedBy = actor;
+    grant.revokeReason = revokeReason;
+    return grant;
   });
 };
 
