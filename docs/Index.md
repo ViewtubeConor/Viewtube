@@ -122,3 +122,4 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Implementation plan](domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md)
 - [Betaworks Camp application strategy](domains/partnerships-and-strategic-resources/BETAWORKS_CAMP_APPLICATION_STRATEGY.md) — current thesis, ViewTube positioning, capability evidence, demo plan, interview prep and application readiness.
 - [Betaworks partner pitch](domains/partnerships-and-strategic-resources/BETAWORKS_PARTNER_PITCH.md) — founder-review draft with the external narrative, demo flow, five-minute pitch, evidence gates and outreach email.
+- [Betaworks application readiness plan](domains/partnerships-and-strategic-resources/BETAWORKS_APPLICATION_READINESS_PLAN.md) — phased execution plan for intake verification, founder/company readiness, product evidence, demo, customer validation, application and submission.
