@@ -5,6 +5,7 @@ import {
  readVaultWorkspaceState,
  revealVaultWorkspaceModule,
  writeVaultWorkspaceState,
+ VAULT_WORKSPACE_PICKER_MODULES,
 } from "../vaultWorkspaceState"
 
 describe("Vault workspace customization", () => {
