@@ -38,11 +38,29 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
       // Composite controls need a stable visual target; measuring their shell can
       // report inherited typography instead of the control users actually see.
       const TARGET_SELECTORS = {
+        StudioSplitIconSection: "[data-vt-studio-split-rail]",
+        StudioCloseableBadge: ".vt-studio-closeable-badge",
+        StudioSpectrumTag: ".vt-studio-spectrum-tag",
+        StudioSpectrumIcon: ".vt-studio-spectrum-icon",
+        StudioMetricIcon: ".vt-studio-spectrum-icon",
+        StudioIconBadge: ".vt-studio-icon-badge",
+        StudioLedBadgeTab: ".vt-studio-led-badge-tab",
+        StudioBrainStatusIndicator: ".vt-studio-brain-status",
+        StudioBrainStatusBadge: ".vt-studio-brain-status-badge",
+        StudioComponentGrid: ".vt-studio-component-grid",
+        StudioComponentGridCell: ".vt-studio-component-grid__cell",
+        StudioComponentGridRow: ".vt-studio-component-grid__cell",
+        StudioResponseMetaRow: ".vt-studio-response-meta-row",
+        StudioCalendarEventChip: ".vt-studio-calendar-event-chip",
+        StudioCalendarMultiDayBar: ".vt-studio-calendar-multi-day-bar",
+        StudioCalendarThumbnailEventChip: ".vt-studio-calendar-thumbnail-event-chip",
+        StudioCalendarMediaRail: ".vt-studio-calendar-media-rail",
+        StudioVideoStandIn: ".vt-studio-video-catalog-standin",
         StudioArrowToggle: ".vt-studio-value-toggle__face",
         StudioCounter: ".vt-studio-side-counter__value, .vt-studio-counter__value, .vt-studio-double-side-counter__value",
         StudioSlider: 'input[type="range"]',
         StudioChatComposerDock: ".vt-studio-chat-composer-dock",
-        StudioCalendarEventChip: ".vt-studio-calendar-event-chip__mini-label, .vt-studio-spectrum-tag",
+        StudioCalendarEventChip: ".vt-studio-calendar-event-chip",
       }
       const targetFor = (el, name) => {
         const selector = TARGET_SELECTORS[name]
@@ -54,7 +72,8 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
         if (marked) return { element: marked, kind: "control-marker" }
         return { element: el, kind: "wrapper-fallback" }
       }
-      const semanticSignature = (target, specimen) => JSON.stringify({
+      const semanticSignature = (target, specimen, includePresentationContext = true) => {
+        const signature = {
         tag: target.tagName,
         type: target.getAttribute("type") ?? "",
         role: target.getAttribute("role") ?? "",
@@ -63,11 +82,25 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
         fieldKind: target.getAttribute("data-vt-field-kind") ?? "",
         controlVariant: target.getAttribute("data-variant") ?? "",
         semanticTag: target.getAttribute("data-tag") ?? "",
+        size: target.getAttribute("data-size") ?? specimen.getAttribute("data-size") ?? "",
+        spectrum: target.getAttribute("data-spectrum") ?? "",
+        shape: target.getAttribute("data-shape") ?? "",
+        tone: target.getAttribute("data-tone") ?? "",
+        appearance: target.getAttribute("data-appearance") ?? "",
+        status: target.getAttribute("data-status") ?? "",
+        active: target.getAttribute("data-active") ?? "",
         eventKind: specimen.getAttribute("data-event-kind") ?? "",
         eventStatus: specimen.getAttribute("data-event-status") ?? "",
         calendarSize: specimen.getAttribute("data-calendar-size") ?? "",
         selected: specimen.getAttribute("data-selected") ?? "",
-      })
+        }
+        if (includePresentationContext) {
+          // Composition-only modifiers alter the outer control's appearance and must
+          // not be mistaken for primitive drift when the other specimen is standalone.
+          signature.presentationContext = target.classList.contains("vt-studio-publishing-card__upload") ? "publishing-card" : "standalone"
+        }
+        return JSON.stringify(signature)
+      }
       // Authored size attributes are inconsistent across the two specimen surfaces.
       // The rendered control height is the common observable tier contract.
       const measuredTier = (target) => {
@@ -93,6 +126,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
         else wrapperFallbacks += 1
         const specimenKey = key(specimen, target)
         const signature = semanticSignature(target, specimen)
+        const baseSignature = semanticSignature(target, specimen, false)
         // A native range input has no rendered text. Its inherited font metrics are
         // not part of the slider's visual contract and must not create false diffs.
         const comparedProps = name === "StudioSlider" ? props.filter((prop) => !["fontSize", "fontWeight", "letterSpacing"].includes(prop)) : props
@@ -100,6 +134,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
         if (entries.some((entry) => entry.signature === signature)) { duplicateKeys += 1; return }
         entries.push({
           signature,
+          baseSignature,
           verified: hasControl,
           measuredTier: measuredTier(target),
           comparedProps,
@@ -124,6 +159,12 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 
           if (!modules.length) { rows.push({ key: specimenKey, status: "MISSING_IN_MODULES", target: representative.target }); continue }
           const module = modules.find((candidate) => candidate.verified && candidate.signature === representative.signature)
           if (!module) {
+            const contextOnlyMatch = modules.find((candidate) => candidate.verified && candidate.baseSignature === representative.baseSignature)
+            if (contextOnlyMatch) {
+              matchedModules.add(contextOnlyMatch)
+              rows.push({ key: specimenKey, status: "CONTEXT_MISMATCH", reason: "same semantic control, different composition presentation context", target: representative.target, moduleTarget: contextOnlyMatch.target })
+              continue
+            }
             const verifiedModules = modules.filter((candidate) => candidate.verified)
             rows.push({ key: specimenKey, status: verifiedModules.length ? "MISMATCHED_TARGET" : "UNVERIFIED_TARGET", target: representative.target, moduleTargets: modules.map((candidate) => candidate.target) })
             continue
