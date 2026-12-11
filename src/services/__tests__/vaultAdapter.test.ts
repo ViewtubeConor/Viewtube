@@ -58,11 +58,11 @@ describe("Vault asset adapter", () => {
 
  it("filters the four Asset Health checks through the canonical library search", () => {
   localStorage.setItem("vt_creator_vault_assets_v1", JSON.stringify([
-   { id: "unassigned", name: "No project", kind: "image", source: "local", tags: ["Brand"], projectName: "", metadata: {}, updatedAt: 4 },
-   { id: "untagged", name: "No tags", kind: "video", source: "local", tags: [], projectName: "Campaign", metadata: {}, updatedAt: 3 },
-   { id: "project-id-only", name: "Project ID only", kind: "image", source: "local", tags: ["Project"], projectId: "project-1", projectName: "", metadata: {}, updatedAt: 2.5 },
-   { id: "flagged", name: "Needs review", kind: "audio", source: "local", tags: ["Music"], projectName: "Campaign", metadata: { needsAttention: true }, updatedAt: 2 },
-   { id: "no-preview", name: "No preview", kind: "image", source: "local", tags: ["Thumbnail"], projectName: "Campaign", url: "", previewUrl: "", metadata: {}, updatedAt: 1 },
+   { id: "unassigned", name: "No project", kind: "image", source: "local", tags: ["Brand"], projectName: "", previewUrl: "/preview-unassigned.png", metadata: {}, updatedAt: 4 },
+   { id: "untagged", name: "No tags", kind: "video", source: "local", tags: [], projectName: "Campaign", previewUrl: "/preview-untagged.png", metadata: {}, updatedAt: 3 },
+   { id: "project-id-only", name: "Project ID only", kind: "image", source: "local", tags: ["Project"], projectId: "project-1", projectName: "", previewUrl: "/preview-project.png", metadata: {}, updatedAt: 2.5 },
+   { id: "flagged", name: "Needs review", kind: "audio", source: "local", tags: ["Music"], projectName: "Campaign", previewUrl: "/preview-flagged.png", metadata: { needsAttention: true }, updatedAt: 2 },
+   { id: "no-preview", name: "No preview", kind: "image", source: "local", tags: ["Thumbnail"], projectName: "Campaign", url: "/source-no-preview.png", previewUrl: "", metadata: {}, updatedAt: 1 },
    { id: "healthy", name: "Ready", kind: "image", source: "local", tags: ["Ready"], projectName: "Campaign", url: "/asset.png", previewUrl: "/preview.png", metadata: {}, updatedAt: 0 },
   ]))
 
