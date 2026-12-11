@@ -3,7 +3,7 @@ export const STUDIO_WORD_COUNTER_OPTIONS = ["ONE", "TWO", "THREE", "FOUR"] as co
 export type StudioWordCounterOption = typeof STUDIO_WORD_COUNTER_OPTIONS[number];
 
 /** Return a safe one-based cyclic index for any finite or invalid input. */
-export function normalizeStudioWordCounterIndex(value: number, optionCount = STUDIO_WORD_COUNTER_OPTIONS.length): number {
+export function normalizeStudioWordCounterIndex(value: number, optionCount: number = STUDIO_WORD_COUNTER_OPTIONS.length): number {
   const count = Number.isFinite(optionCount) ? Math.max(1, Math.floor(optionCount)) : STUDIO_WORD_COUNTER_OPTIONS.length;
   if (!Number.isFinite(value)) return 1;
   return ((Math.round(value) - 1) % count + count) % count + 1;
