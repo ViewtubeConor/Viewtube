@@ -31,7 +31,8 @@
             "representative": "800",
             "module": "1000"
           }
-        ]
+        ],
+        "cause": "Confirmed catalog label selector styles the direct span primitive root; see PR #51. Not established as production primitive CSS drift."
       }
     ],
     "contextMismatches": [
@@ -83,7 +84,8 @@
             "representative": "800",
             "module": "1000"
           }
-        ]
+        ],
+        "cause": "Confirmed catalog label selector styles the direct span primitive root; see PR #51. Not established as production primitive CSS drift."
       }
     ],
     "contextMismatches": [
