@@ -277,6 +277,10 @@ The first maturity pass inspected FTR-001–FTR-009 and confirmed several materi
 
 **Foundational dependency:** durable account-scoped storage is a shared gap across ContentBuild, Vault and Brain context. Do not solve it with three independent feature stores. Identify or establish the single approved backend ownership boundary and migrate through the existing domain contracts.
 
+**Analytics contract dependency:** the VT-SYNC v1 report registry is explicitly descriptive; the existing sync engine remains the executor until registry-driven query migration is complete. The separate CSV/Document Analytics API currently contains a `scaffold://` stub that throws. Do not treat either scaffold as production ingestion.
+
+**Analytics persistence dependency:** VT-SYNC uses IndexedDB for local dataset persistence, while Intelligence Hub report state initializes from localStorage. Verify the intended durability/sync model and mobile/private-browser failure handling rather than assuming all local caches are durable shared records.
+
 **Configuration dependency:** verify production `DATABASE_URL` and server storage mode before declaring account/session persistence ready.
 
 **Scope dependency:** do not turn Google Sheets file import into an assumed live API integration; do not expand Vault subtoolboxes beyond the current simplified creator library/import plan.
