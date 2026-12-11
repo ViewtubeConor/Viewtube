@@ -14,6 +14,7 @@
 // network or a server.
 
 import crypto from "node:crypto";
+import { resolvePackGrant } from "./ai-credit-charge.mjs";
 
 export const DEFAULT_TOLERANCE_SECONDS = 300;
 
@@ -103,6 +104,20 @@ export const TOPUP_GRANTS = Object.freeze({
 /**
  * @returns {{ ok: true, sku: string, credits: number } | { ok: false, reason: string, sku: string }}
  */
+/** Resolve the new, namespaced AI credit packs without changing legacy topup_* grants. */
+export const resolveCreditPackGrant = (sku) => {
+  const result = resolvePackGrant(sku);
+  if (!result.ok) return { ok: false, reason: result.reason, sku: result.sku };
+  return {
+    ok: true,
+    sku: result.sku,
+    credits: result.totalCredits,
+    baseCredits: result.baseCredits,
+    bonusCredits: result.bonusCredits,
+    priceUsd: result.priceUsd,
+  };
+};
+
 export const resolveTopupGrant = (sku) => {
   const key = String(sku ?? "").trim();
   if (!key) return { ok: false, reason: "missing_sku", sku: "" };

@@ -96,3 +96,49 @@
 ## Workstreams W1 to W12
 
 Defined in `DECISION_LOG_AND_OPEN_ITEMS_2026-12-10.md`: plan contract (W1), credit buckets (W2), top-up packs and Stripe SKUs (W3), subscription lifecycle (W4), referrals (W5), special permissions and admin console (W6), demo and test accounts (W7), account UI components (W8), discounts (W9), legal, notifications, and support tools (W10), gating consolidation (W11), and regional pricing (W12). Workstream labels are not task IDs; the Task Authority assigns IDs.
+
+
+## Phase 2–4 implementation progress — 2026-12-10
+
+This update records the scoped implementation slice on `feat/ai-platform-phases-2-3-4-2026-12-10`. It does not mark the full phases complete.
+
+### Phase 2 — safe settings mutations
+- [x] Main Settings AI key-save action now calls the shared `GeminiKeyContext.validateAndSaveKey` flow rather than writing a key and reporting success without provider validation.
+- [x] The settings status distinguishes validation-in-progress, validation failure and successful save.
+- [x] The BYOK panel accurately discloses browser-local storage; it no longer describes localStorage as a secure server vault.
+- [ ] Remove remaining legacy direct-provider credential fallbacks only after the caller and credential migration audit is complete.
+- [x] Select browser-held BYOK with request-scoped server-side provider execution; do not persist per-user provider keys on the server. Decision and residual risks recorded in `docs/architecture/decisions/ADR-2026-12-10-browser-held-transient-byok.md`.
+- [x] Add a transient Gemini provider adapter with no persistence/logging path and sanitized provider errors.
+- [x] Add a permission guard contract requiring a verified Google login email and active owner grant; client-supplied permission flags do not grant access.
+- [x] Add a permissioned BYOK generation service that checks the special permission before provider execution, records provider-reported usage, and records zero ViewTube credit debit without persisting the key or prompt in usage telemetry.
+- [x] Back the permission guard with PostgreSQL and file-backed grant/revocation persistence; bind grants to the account's canonical Google email and preserve grant/revocation audit fields.
+- [x] Add an owner-only grant/revoke route guarded by the configured `BYOK_OWNER_EMAILS` allow-list; revoke takes effect on the next permission check.
+- [x] Add route-level integration tests for owner grant/revoke authorization and the account permission-status endpoint.
+- [ ] Certify the PostgreSQL grant/revocation migration and concurrent grant/revoke behavior in staging.
+- [x] Gate the Settings BYOK key panel on the authenticated server permission-status endpoint; client tier and owner flags no longer unlock the panel.
+- [ ] Gate actual provider execution on the special `byok` permission through the authenticated generation route; no production caller is connected yet.
+
+### Phase 3 — usage and credit accounting
+- [x] Preserve and register the existing reserve/settle/release ledger, signed quote, spend guard and provider-usage suites.
+- [x] Keep internal provider costs and margin separate from user-facing credit balances.
+- [x] Disable public quote issuance from browser-supplied token estimates. The `/api/account/ai-credits/quote` route now fails closed with `trusted_usage_required` until a trusted provider execution path can supply usage.
+- [x] Add a server-only Gemini usage normalizer for provider-reported prompt, cached, output, thinking and tool-use token counts; it rejects missing or malformed usage and hard-blocks unverified rates even if the global development override is set.
+- [x] Add a tested server-side generation lifecycle orchestrator: server-authorized model, server-derived reservation estimate, reservation before provider execution, provider-reported usage normalization, verified pricing, capped settlement and failure release. It is an internal service seam only; no public generation route or production caller is connected yet. The service rejects browser-supplied usage, caps output-token limits, and refuses duplicate/in-flight operation replays.
+- [ ] Connect the transient BYOK provider adapter and permission guard to the authenticated API route; enforce HTTPS/origin, session auth, owner grant, payload/time limits, rate limits, and secret redaction.
+- [ ] Build the trusted server generation gateway to own prompt execution, provider-reported usage extraction and quote signing before hosted credit charges can be considered authoritative.
+- [ ] Migrate all production generation callers to the shared gateway and record operation receipts with requested/served model, prompt version and usage provenance.
+- [x] Add PostgreSQL reservation expiry timestamps, a bounded stale-reservation reaper, serialized release/refund behavior, and settlement/retry rejection after expiry; the billing server runs an initial sweep and repeats every 60 seconds.
+- [ ] Certify PostgreSQL-backed reservation expiry, reaper and concurrency behavior against a real staging database.
+
+### Phase 4 — Stripe and commercial UX
+- [x] Add a new `pack_*` SKU namespace using the governed credit-pack resolver; legacy `topup_*` SKUs remain separate for backward compatibility.
+- [x] Add server checkout price-ID mappings for `pack_10`, `pack_25`, `pack_50`, and `pack_100`.
+- [x] Route pack webhook grants through the governed base-plus-bonus calculation; unknown pack SKUs fail closed.
+- [x] Replace free-form top-up entry in the Settings billing panel with fixed pack buttons.
+- [x] Document the new Stripe price environment variables.
+- [ ] Create and configure the four Stripe Price IDs in test mode; no IDs or Stripe account settings are invented here.
+- [ ] Add an HTTP-level Stripe checkout/webhook integration test using injected Stripe transport.
+- [ ] Converge JSON entitlement/referral persistence with the canonical PostgreSQL account/ledger authority before production billing.
+- [ ] Certify checkout, subscription changes, renewals, refunds, cancellation, replay, duplicate events and account isolation in Stripe test mode.
+
+**Release gate:** no hosted paid generation, credit-pack checkout or live billing should be enabled until provider rates are invoice-verified, the trusted generation boundary is in place, Stripe test-mode lifecycle is certified, and the durable entitlement/ledger authority is unified.

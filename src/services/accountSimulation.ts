@@ -190,7 +190,7 @@ const normalizeHandle = (handle: string): string => {
 }
 
 const topupCreditsForEvent = (): number =>
-  TOPUP_DEFINITIONS.find((item) => item.sku === "topup_10")?.creditAmount || 18_000
+  TOPUP_DEFINITIONS.find((item) => item.sku === "pack_10")?.creditAmount || 1_000
 
 const deriveEntitlementSnapshot = (
   selectedPlanId: SubscriptionPlanId,

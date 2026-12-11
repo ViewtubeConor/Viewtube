@@ -17,6 +17,13 @@ delete process.env.DATABASE_URL;
 
 const { handleAccountRoute } = await import("./account-auth.mjs");
 const { createAccountSession } = await import("./account-store.mjs");
+const { quoteAiCredits, signQuote } = await import("./ai-credit-pricing.mjs");
+
+const trustedQuote = (inputTokens, outputTokens = 0, modelId = "gemini-3.1-flash") => {
+  const quote = quoteAiCredits({ modelId, inputTokens, outputTokens });
+  assert.equal(quote.ok, true);
+  return signQuote(quote);
+};
 
 test.after(() => fs.rmSync(storeDir, { recursive: true, force: true }));
 
@@ -45,22 +52,21 @@ const call = async (pathname, body) => {
   return res;
 };
 
-test("a quote is issued for a priceable call", async () => {
+test("public quote endpoint refuses browser-supplied token estimates until trusted generation exists", async () => {
   const res = await call("/api/account/ai-credits/quote", {
     modelId: "gemini-3.1-flash",
     inputTokens: 1000,
     outputTokens: 500,
   });
-  assert.equal(res.status, 200);
-  assert.equal(res.body.quote.credits, 4);
-  assert.equal(res.body.quote.modelId, "gemini-3.1-flash");
-  assert.match(res.body.quote.signature, /^[0-9a-f]{64}$/);
+  assert.equal(res.status, 503);
+  assert.equal(res.body.reason, "trusted_usage_required");
+  assert.equal(res.body.quote, undefined);
 });
 
-test("an unpriced call is refused rather than defaulted", async () => {
+test("public quote endpoint does not disclose pricing for untrusted model estimates", async () => {
   const res = await call("/api/account/ai-credits/quote", { modelId: "gemini-9-imaginary", inputTokens: 10 });
-  assert.equal(res.status, 422);
-  assert.equal(res.body.reason, "unknown_model");
+  assert.equal(res.status, 503);
+  assert.equal(res.body.reason, "trusted_usage_required");
   assert.equal(res.body.quote, undefined);
 });
 
@@ -77,9 +83,9 @@ test("consume refuses an unsigned request entirely", async () => {
 });
 
 test("consume accepts the server's own quote and debits that amount", async () => {
-  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash-lite", inputTokens: 5000 });
+  const quoted = trustedQuote(5000, 0, "gemini-3.1-flash-lite");
   const res = await call("/api/account/ai-credits/consume", {
-    quote: quoted.body.quote,
+    quote: quoted,
     idempotencyKey: "k3",
   });
   // The store refuses because this throwaway user has no purchased credits;
@@ -90,9 +96,9 @@ test("consume accepts the server's own quote and debits that amount", async () =
 });
 
 test("a tampered quote is rejected", async () => {
-  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash", inputTokens: 1000 });
+  const quoted = trustedQuote(1000);
   const res = await call("/api/account/ai-credits/consume", {
-    quote: { ...quoted.body.quote, credits: 1 },
+    quote: { ...quoted, credits: 1 },
     idempotencyKey: "k4",
   });
   assert.equal(res.status, 400);
@@ -113,10 +119,10 @@ test("reserve, settle and release all demand a signature", async () => {
 // --- Task 14: kill switches and spend limits are enforced by the route -------
 
 test("a kill switch stops a reservation before any credit is held", async () => {
-  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash", inputTokens: 1000 });
+  const quoted = trustedQuote(1000);
   process.env.VT_KILL_AI_HOSTED = "1";
   try {
-    const res = await call("/api/account/ai-credits/reserve", { quote: quoted.body.quote, idempotencyKey: "kill-1" });
+    const res = await call("/api/account/ai-credits/reserve", { quote: quoted, idempotencyKey: "kill-1" });
     assert.equal(res.status, 503);
     assert.equal(res.body.reason, "kill_switch_hosted_ai");
   } finally {
@@ -129,14 +135,14 @@ test("exceeding the account daily ceiling returns 429 with a retry hint", async 
   const { getSessionUserId } = await import("./account-store.mjs");
   const userId = await getSessionUserId(session.token);
   spendGuard.reset();
-  const quoted = await call("/api/account/ai-credits/quote", { modelId: "gemini-3.1-flash", inputTokens: 90_000 });
+  const quoted = trustedQuote(90_000);
   // Isolate the daily ceiling: the per-minute window would otherwise trip first.
   const originalMinute = spendGuard.limits.accountPerMinuteCredits;
   spendGuard.limits.accountPerMinuteCredits = 100_000;
   spendGuard.begin({ accountId: userId, ip: "198.51.100.7", credits: 5000 });
   spendGuard.finish();
   try {
-    const res = await call("/api/account/ai-credits/reserve", { quote: quoted.body.quote, idempotencyKey: "limit-1" });
+    const res = await call("/api/account/ai-credits/reserve", { quote: quoted, idempotencyKey: "limit-1" });
     assert.equal(res.status, 429);
     assert.equal(res.body.reason, "account_daily_limit");
     assert.equal(res.body.retryAfterSeconds, 3600);
