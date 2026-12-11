@@ -15,6 +15,8 @@ import {
   deleteAccountRecord,
   getAccountSnapshotData,
   getGoogleCredentialRecord,
+  grantByokPermission,
+  revokeByokPermission,
   getSessionUserId,
   markGoogleConnectionExpired,
   markGoogleConnectionRevoked,
@@ -662,6 +664,51 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     const selected = await selectGoogleContentOwner(userId, ownerId);
     if (!selected) return json(res, 400, { error: "Choose a Content Owner available to this Google account." }), true;
     return json(res, 200, { activeContentOwnerId: selected }), true;
+  }
+
+  if (method === "POST" && pathname === "/api/account/admin/byok-grants") {
+    const actorId = await sessionUserId(req);
+    if (!actorId) return json(res, 401, { error: "ViewTube sign-in required." }), true;
+    const actor = await getAccountSnapshotData(actorId);
+    const ownerEmails = String(process.env.BYOK_OWNER_EMAILS || "").split(",")
+      .map((value) => value.trim().toLowerCase()).filter(Boolean);
+    const actorEmail = String(actor?.email || "").trim().toLowerCase();
+    if (!actorEmail || !ownerEmails.includes(actorEmail)) {
+      return json(res, 403, { error: "Owner permission is required for BYOK grant administration." }), true;
+    }
+    const payload = await readJsonBody(req, readBody);
+    const action = String(payload.action || "").trim().toLowerCase();
+    const targetUserId = plainText(payload.userId, 128);
+    if (!targetUserId || !["grant", "revoke"].includes(action)) {
+      return json(res, 400, { error: "A target account and grant or revoke action are required." }), true;
+    }
+    try {
+      if (action === "grant") {
+        const targetEmail = plainText(payload.email, 320).toLowerCase();
+        const grant = await grantByokPermission({
+          userId: targetUserId,
+          email: targetEmail,
+          grantedBy: actorEmail,
+          source: "owner_allowlist",
+          expiresAt: payload.expiresAt || null,
+        });
+        return json(res, 200, { permission: "byok", grant: {
+          id: grant.id, userId: grant.userId, email: grant.email, source: grant.source,
+          grantedAt: grant.grantedAt, expiresAt: grant.expiresAt,
+        } }), true;
+      }
+      const revoked = await revokeByokPermission({
+        userId: targetUserId,
+        revokedBy: actorEmail,
+        reason: plainText(payload.reason, 240) || "revoked by owner",
+      });
+      return json(res, 200, { revoked: Boolean(revoked), revokedAt: revoked?.revokedAt || null }), true;
+    } catch (error) {
+      const message = error?.message === "BYOK grant email does not match the account identity."
+        ? error.message
+        : "BYOK permission change could not be completed.";
+      return json(res, 400, { error: message }), true;
+    }
   }
 
   if (method === "GET" && pathname === "/api/plans") {
