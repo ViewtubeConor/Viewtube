@@ -70,6 +70,32 @@ test("does not call provider when the provider rate is unverified", async () => 
   assert.deepEqual(calls, []);
 });
 
+test("does not re-execute a duplicate or already-settled operation", async () => {
+  const calls = [];
+  const { gateway } = fixture({
+    reserveCredits: async () => ({
+      allowed: true,
+      duplicate: true,
+      status: "settled",
+      reservationId: "reservation-existing",
+    }),
+    executeProvider: async () => {
+      calls.push("provider");
+      return { usageMetadata: { promptTokenCount: 1, candidatesTokenCount: 1 } };
+    },
+  });
+  await assert.rejects(
+    gateway.generate({
+      userId: "user-1",
+      operationId: "op-duplicate",
+      modelId: "gemini-3.1-flash",
+      contents: "hello",
+    }),
+    (error) => error.code === "operation_already_started",
+  );
+  assert.deepEqual(calls, []);
+});
+
 test("releases a reservation when provider execution fails", async () => {
   const { gateway, calls } = fixture({
     executeProvider: async () => { throw new Error("provider unavailable"); },
