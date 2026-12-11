@@ -1,6 +1,8 @@
-import React from "react"
+// @vitest-environment jsdom
+
+import React, { act } from "react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { cleanup, fireEvent, render, screen } from "@testing-library/react"
+import { createRoot, type Root } from "react-dom/client"
 import { ChannelContextSettingsSection } from "./ChannelContextSettingsSection"
 
 const createStorage = () => {
@@ -15,41 +17,57 @@ const createStorage = () => {
 
 describe("ChannelContextSettingsSection local persistence", () => {
   let storage: ReturnType<typeof createStorage>
+  let host: HTMLDivElement
+  let root: Root
 
   beforeEach(() => {
     storage = createStorage()
     vi.stubGlobal("localStorage", storage)
+    host = document.createElement("div")
+    document.body.appendChild(host)
+    root = createRoot(host)
+    act(() => root.render(<ChannelContextSettingsSection />))
   })
 
   afterEach(() => {
-    cleanup()
+    act(() => root.unmount())
+    host.remove()
     vi.unstubAllGlobals()
   })
 
-  it("persists each answer locally as it is edited and restores it after remount", () => {
-    const firstRender = render(<ChannelContextSettingsSection />)
-    fireEvent.change(screen.getByLabelText(/What is your channel name\?/i), {
-      target: { value: "History Lab" },
+  const editField = async (question: string, value: string) => {
+    const label = Array.from(host.querySelectorAll("label")).find((item) => item.textContent?.includes(question))
+    const field = label?.querySelector("input, textarea") as HTMLInputElement | HTMLTextAreaElement | null
+    if (!field) throw new Error(`Could not find field for question: ${question}`)
+    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), "value")?.set
+    if (!setter) throw new Error("Could not set the native form value.")
+    setter.call(field, value)
+    await act(async () => {
+      field.dispatchEvent(new Event("input", { bubbles: true }))
+      field.dispatchEvent(new Event("change", { bubbles: true }))
     })
+    return field
+  }
+
+  it("persists each answer locally as it is edited and restores it after remount", async () => {
+    await editField("What is your channel name?", "History Lab")
 
     const saved = JSON.parse(storage.getItem("vt_ai_brain_context_v1") || "{}")
     expect(saved.channelContext.identity.name).toBe("History Lab")
     expect(saved.updatedAt).toBeTruthy()
-    expect(screen.getByRole("status").textContent).toMatch(/saved locally/i)
+    expect(host.textContent).toMatch(/saved locally/i)
 
-    firstRender.unmount()
-    render(<ChannelContextSettingsSection />)
-    expect((screen.getByLabelText(/What is your channel name\?/i) as HTMLInputElement).value).toBe("History Lab")
+    act(() => root.render(null))
+    await act(async () => root.render(<ChannelContextSettingsSection />))
+    const restored = Array.from(host.querySelectorAll("label"))
+      .find((item) => item.textContent?.includes("What is your channel name?"))
+      ?.querySelector("input, textarea") as HTMLInputElement | HTMLTextAreaElement | null
+    expect(restored?.value).toBe("History Lab")
   })
 
-  it("persists textarea answers and array answers through the same Creator Brain profile", () => {
-    render(<ChannelContextSettingsSection />)
-    fireEvent.change(screen.getByLabelText(/Describe your channel in one sentence\./i), {
-      target: { value: "Research-led history explainers for curious viewers." },
-    })
-    fireEvent.change(screen.getByLabelText(/Which themes should AI prioritize\?/i), {
-      target: { value: "primary sources, overlooked campaigns" },
-    })
+  it("persists textarea answers and array answers through the same Creator Brain profile", async () => {
+    await editField("Describe your channel in one sentence.", "Research-led history explainers for curious viewers.")
+    await editField("Which themes should AI prioritize?", "primary sources, overlooked campaigns")
 
     const saved = JSON.parse(storage.getItem("vt_ai_brain_context_v1") || "{}")
     expect(saved.channelContext.identity.description).toBe("Research-led history explainers for curious viewers.")
