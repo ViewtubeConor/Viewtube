@@ -6,35 +6,33 @@
 /* 16:9 left split: the thumbnail section is as wide as 16:9 of the trigger's inner height. */
 html body .vt-studio-video-catalog-dropdown {
   --vt-video-thumb-track: calc((var(--vt-studio-control-height) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
-  /* Menu rows: ONE fixed height for every row (fits two title lines); the thumbnail column is
-     derived from it so the image section is always exactly 16:9 (plus the one divider stroke). */
   --vt-video-row-h: calc(var(--vt-studio-control-height) * 1.4);
   --vt-video-row-thumb: calc(var(--vt-video-row-h) * 16 / 9 + var(--vt-studio-control-stroke, 3px));
   --vt-video-tag-col: calc(var(--vt-studio-control-height) * 2.6);
 }
 html body .vt-studio-video-catalog-dropdown.is-split-left button[data-vt-studio-control="true"][data-dropdown-trigger="true"][data-size] {
-  /* !important: the shared trigger rule carries a long :not() chain that outranks any plain selector. */
   grid-template-columns: var(--vt-video-thumb-track) minmax(0, 1fr) var(--vt-dropdown-segment-track) !important;
 }
 html body .vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-video-catalog-thumb {
   width: var(--vt-video-thumb-track); max-width: none; padding: 0; overflow: hidden;
 }
+/* Closed trigger thumbnail must stay 16:9: the shared split-rail rules otherwise collapse it to the square segment track. */
+html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] .vt-studio-video-catalog-thumb {
+  width: var(--vt-video-thumb-track) !important; min-width: var(--vt-video-thumb-track) !important; max-width: none !important;
+  justify-self: stretch; align-self: stretch;
+}
 .vt-studio-video-catalog-thumb img,
 .vt-studio-video-catalog-option__thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Trigger label: one left-aligned line that ellipsizes (the shared !important split-left label rule centres and clips). */
 html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown button[data-dropdown-trigger="true"] [data-vt-studio-split-label] {
   display: flex !important; align-items: center; justify-content: flex-start !important; text-align: left !important; padding-inline: 8px !important; overflow: hidden; width: auto !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box;
 }
 .vt-studio-video-catalog-trigger-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-/* Too long for one line: same typography as the open menu rows (half size, up to two lines). */
 .vt-studio-video-catalog-trigger-title[data-two-line="true"] {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
   white-space: normal; text-overflow: clip; overflow-wrap: anywhere; line-height: 1.15; text-transform: uppercase;
   font-size: calc(var(--vt-studio-control-font-size, 38px) * .5);
 }
 
-/* Menu: own chrome (not .vt-studio-dropdown-menu, whose !important padding/fill and split-left
-   option rules would box the rows). Fixed search row above a scrolling list. */
 .vt-studio-video-catalog-menu {
   box-sizing: border-box; position: absolute; z-index: 610; top: calc(100% + 4px); left: 0; width: 100%; margin: 0;
   display: flex; flex-direction: column; overflow: hidden;
@@ -49,22 +47,33 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   border-bottom: var(--vt-studio-control-stroke, 3px) solid #000;
 }
 .vt-studio-video-catalog-menu__filters {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
-  padding: 4px 0 0; background: transparent;
+  display: flex; align-items: stretch; padding: 4px 0 0; background: transparent;
 }
-.vt-studio-video-catalog-menu__filters-label {
+/* Compact double-split word toggle: [format] | SORT BY: | [sort]. Everything is primary-filled except the secondary centre cell. */
+.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle {
+  flex: 1 1 100%; width: 100%; --vt-toggle-fill: var(--vt-studio-control-accent, var(--pair-a));
+  background: var(--vt-studio-control-accent, var(--pair-a));
+}
+.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-value-toggle__double-side,
+.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle,
+.vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter-toggle .vt-studio-split-shell.vt-studio-value-toggle > [data-vt-studio-split-label] {
+  --vt-toggle-fill: var(--vt-studio-control-accent, var(--pair-a));
+  background: var(--vt-studio-control-accent, var(--pair-a));
+}
+.vt-studio-value-toggle__center-label {
+  flex: 0 0 auto; display: grid; place-items: center; box-sizing: border-box; padding: 0 8px;
+  background: var(--vt-studio-control-secondary, var(--pair-b)); color: #000;
+  border-left: var(--vt-studio-control-stroke, 3px) solid #000;
+  border-right: var(--vt-studio-control-stroke, 3px) solid #000;
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
-  font-size: calc(var(--vt-studio-control-height, 44px) * .28);
-  font-weight: 1000; line-height: 1; color: #000; text-transform: uppercase;
+  font-size: var(--vt-studio-control-font-size, 24px); font-weight: 1000; line-height: 1;
+  text-transform: uppercase; white-space: nowrap;
 }
 .vt-studio-video-catalog-menu__list { flex: 1 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; }
 .vt-studio-video-catalog-menu__status {
   padding: 12px 8px; text-align: center; font-weight: 1000; text-transform: uppercase; color: #000;
 }
 
-/* Rows: split-left sections, like the closed trigger. Full width, horizontal dividers between rows;
-   the thumbnail is a flush-left section (no gap, no box, no radius) separated from the title by
-   ONE vertical divider only. */
 .vt-studio-video-catalog-option {
   box-sizing: border-box; display: grid; align-items: stretch;
   grid-template-columns: var(--vt-video-row-thumb) minmax(0, 1fr) var(--vt-video-tag-col, auto);
@@ -83,18 +92,14 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   background: var(--vt-studio-control-secondary, var(--pair-b));
   border: 0; border-right: var(--vt-studio-control-stroke, 3px) solid #000; border-radius: 0;
 }
-/* Image + stand-in always fill the section edge to edge (no letterboxing, no inner icon sizing). */
 .vt-studio-video-catalog-option__thumb svg,
 .vt-studio-video-catalog-thumb svg { width: 100%; height: 100%; }
 .vt-studio-video-catalog-standin { display: block; }
-/* Long titles wrap to two lines beside the thumbnail, then truncate. */
 .vt-studio-video-catalog-option__title {
   align-self: center; min-width: 0; padding: 0 8px; overflow: hidden; line-height: 1.15; text-transform: uppercase;
   display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
   white-space: normal !important; overflow-wrap: anywhere;
 }
-/* Right-hand statistic column: three stacked badges, all the same width and
-   flush to the right edge of the row. */
 .vt-studio-video-catalog-option__tags {
   display: flex; flex-direction: column; align-items: stretch; justify-content: center;
   gap: calc(var(--vt-studio-control-stroke, 3px) * .6);
@@ -105,9 +110,7 @@ html body .vt-studio-dropdown.is-split-left.vt-studio-video-catalog-dropdown but
   box-sizing: border-box; width: 100%; min-width: 0;
   justify-content: flex-end; text-align: right;
 }
-/* Selected row: the colour fill is the only indicator. */
 .vt-studio-video-catalog-option[data-selected="true"] { background: var(--vt-studio-control-secondary, var(--pair-b)); }
-/* Hover / keyboard focus follow the global focus contract: black text, secondary outline, 65% stroke, zero offset. */
 .vt-studio-video-catalog-option:hover { background: color-mix(in srgb, var(--vt-studio-control-accent, var(--pair-a)) 15%, white); }
 .vt-studio-video-catalog-option[data-selected="true"]:hover { background: var(--vt-studio-control-secondary, var(--pair-b)); }
 .vt-studio-video-catalog-option:focus { outline: none; }
