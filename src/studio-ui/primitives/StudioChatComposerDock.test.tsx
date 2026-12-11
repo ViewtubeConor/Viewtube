@@ -31,4 +31,18 @@ describe("StudioChatComposerDock", () => {
     expect(html.indexOf('aria-label="Composer tools"')).toBeLessThan(html.indexOf(">Send</button>"))
     expect(html).toContain('data-vt-composer-part="bottom-row"')
   })
+
+  it("allows the field to own its action rail without rendering an empty toolbar action slot", () => {
+    const html = renderToStaticMarkup(
+      <StudioChatComposerDock
+        layout="toolbar-actions"
+        field={<div><textarea aria-label="Message" /><button type="button">Send</button></div>}
+        tray={<button type="button">Tools</button>}
+      />,
+    )
+
+    expect(html).toContain('data-vt-composer-layout="toolbar-actions"')
+    expect(html).toContain(">Send</button>")
+    expect(html).not.toContain('data-vt-composer-part="action"')
+  })
 })
