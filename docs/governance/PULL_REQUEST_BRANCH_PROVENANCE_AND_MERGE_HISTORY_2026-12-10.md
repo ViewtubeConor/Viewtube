@@ -332,3 +332,21 @@ The exhaustive merged-PR commit membership can therefore be reconciled from the 
 ### 10.4 Corrected verification boundary
 
 Earlier versions of this audit described the paginated commit-list endpoint as unavailable. That statement is superseded: the GitHub REST API was reachable through the repository fetch action, and PR commit pages were enumerated. The remaining limitation is specifically PR #1's 9,005-commit donor history and historical source-ref reachability, not the PR commits endpoint itself.
+
+
+### 10.5 Macro AI branch post-merge delta: #15 → #24 → #25
+
+PR #15 merged at 2026-12-09 19:26:30Z. The exact PR #24 commit list was checked, and timestamps separate pre-merge work from true follow-up work:
+
+| Full commit SHA | Committer timestamp (UTC) | Subject | Classification |
+|---|---|---|---|
+| `d40a2ccda635a97d37457629ec0f686314e18e18` | 2026-12-09T19:27:02Z | feat(onboarding): resumable first run with labelled sample mode | Post-#15 feature commit |
+| `e24672a51afa2a9d269d0db4311c0c59c2c10c48` | 2026-12-09T19:29:49Z | feat(analytics): one canonical ingestion path with freshness and provenance | Post-#15 feature commit |
+| `713826f95fb89ad123754433ca362587e53192b9` | 2026-12-09T19:29:57Z | Merge remote-tracking branch 'origin/fix/studio-controls-regression-recovery-2026-10-31' into agent/macro-11-7-10-13-15-2026-12-09 | Merge-base synchronization commit after #15; not a feature commit |
+| `f43767f40875804ae0885d74fe214ac0e13dc475` | 2026-12-09T19:34:46Z | feat(brain,projects): certify Brain first run and make projects durable | Post-#15 feature commit |
+
+PR #24 merged at 2026-12-09 19:32:58Z. PR #25's sole commit is the following post-#24 feature commit:
+
+- `f43767f40875804ae0885d74fe214ac0e13dc475` — 2026-12-09T19:34:46Z — feat(brain,projects): certify Brain first run and make projects durable.
+
+**Corrected count:** #24's seven commits are not seven post-#15 commits. The post-merge feature delta is the onboarding commit and analytics ingestion commit; a third later commit is a merge synchronization. #25 contributes one post-#24 feature commit.
