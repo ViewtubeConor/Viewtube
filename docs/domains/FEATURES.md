@@ -3,7 +3,7 @@
 **Production Date:** 2026-12-09  
 **Last Edited:** 2026-12-10  
 **Class:** DOMAIN_AUTHORITY  
-**Status:** ACTIVE — 49-feature repository-evidenced inventory; initial code/document/task crosswalk published; maturity and end-to-end verification pending  
+**Status:** ACTIVE — 49-feature repository-evidenced inventory; Wave 0 static maturity reconciliation completed for all 49; exact-head automated, authenticated runtime and release verification pending  
 **Concern:** product-feature inventory, boundaries, completeness, dependencies, and implementation readiness  
 **Owner:** Features Domain  
 **Registry ID:** DOC-DOMAIN-FEATURES  
