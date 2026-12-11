@@ -1,4 +1,4 @@
-import type { StudioControlSkin, StudioVerticalWordToggleVariant, StudioCounterProps } from "../../studio-ui/primitives/StudioControls"
+import type { StudioControlSkin, StudioVerticalWordToggleVariant, StudioCounterProps, StudioLeftWordCounterProps } from "../../studio-ui/primitives/StudioControls"
 import type { StudioControlSize } from "../../studio-ui/tokens"
 
 /** Canonical specimen inputs shared by the Representatives ledger and family modules. */
@@ -46,6 +46,39 @@ export const CONFIRMED_SPECIMEN_REGISTRY = {
       imports: ["src/studio-ui/primitives/StudioControls.tsx"],
     },
     representative: { size: "compact", variant: "primary-secondary", words: ["WRITE", "CREATE"] as const },
+  },
+  leftWordCounter: {
+    primitive: "StudioLeftWordCounter",
+    sizes: ["supreme", "standard", "compact", "mini", "micro"] as const satisfies ReadonlyArray<StudioLeftWordCounterProps["size"]>,
+    sizeLabels: {
+      supreme: "60px SUPREME",
+      standard: "44px STANDARD",
+      compact: "28px COMPACT",
+      mini: "20px MINI",
+      micro: "12px MICRO",
+    },
+    states: [
+      { value: 1, label: "ONE · PRIMARY" },
+      { value: 2, label: "TWO · SECONDARY" },
+      { value: 3, label: "THREE · BLACK / PRIMARY TEXT" },
+      { value: 4, label: "FOUR · WHITE / PRIMARY TEXT" },
+    ] as const,
+    representative: { size: "standard", initialValue: 1 },
+    moduleInitialValues: {
+      states: [1, 2, 3, 4] as const,
+      sizes: [1, 2, 3, 4, 1] as const,
+    },
+    nonDefaultSettings: [
+      "Hold-repeat increment/decrement actions use the shared left-counter timing; disabled and focus states come from the shared counter primitive.",
+      "Values wrap FOUR → ONE and ONE → FOUR; face states are primary, secondary, black/primary-text, and white/primary-text.",
+      "Word typography is constrained to the available face width so THREE remains readable without ellipsis.",
+    ],
+    provenance: {
+      tsx: "src/studio-ui/primitives/StudioControls.tsx",
+      css: "src/styles/studio-control-system.css + src/styles/studio-control-word-counter.css",
+      tokens: "60px / 44px / 28px / 20px / 12px · four-state cyclic domain · shared left-counter hold-repeat",
+      imports: ["src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-word-counter.css"],
+    },
   },
   counter: {
     primitive: "StudioCounter",
