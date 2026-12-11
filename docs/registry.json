@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-09",
+  "lastEdited": "2026-12-10",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -1947,6 +1947,31 @@
         "docs/domains/VAULT.md",
         "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
         "tasks/viewtube-vault/plan.md"
+      ]
+    },
+    {
+      "id": "DOC-DOMAIN-FEATURES",
+      "path": "docs/domains/FEATURES.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "application-feature-inventory-evidence-reconciliation-and-completion-coordination",
+      "owner": "Features Domain",
+      "productionDate": "2026-12-09",
+      "lastEdited": "2026-12-10",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/FEATURES_RECONCILIATION.md",
+        "docs/domains/FEATURES_IMPLEMENTATION_PLAN.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/recovery/task-index/ViewTube-Task-Index.html",
+        "docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md",
+        "docs/analytics/VIEWTUBE_ANALYTICS_VT_SYNC_MASTER_RESOURCE.md",
+        "docs/brain/VIEWTUBE_AI_SYSTEMS_MASTER_RESOURCE.md",
+        "docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md",
+        "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
+        "docs/editor/VIEWTUBE_YOUTUBE_EDITOR_SYSTEM_MASTER_RESOURCE.md",
+        "docs/governance/VERIFICATION.md"
       ]
     }
   ],
