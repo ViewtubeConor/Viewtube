@@ -25,7 +25,6 @@ import {
   StudioCheckbox,
   StudioXCheckbox,
   StudioLegendMultiDropdown,
-  StudioCounter,
   StudioSlider,
   StudioDoubleSplitSlider,
   StudioDoubleSplitSideTextCounter,
@@ -50,8 +49,6 @@ import {
   StudioTextBox,
   StudioTextInput,
   StudioNumberInput,
-  StudioWordToggle,
-  StudioVerticalWordToggle,
   StudioSpectrumTag,
   StudioCloseableBadge,
   StudioBrainStatusBadge,
@@ -80,6 +77,8 @@ import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalo
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
+import { CONFIRMED_TOGGLE_SPECIMENS, ConfirmedWordToggleSpecimen, ConfirmedVerticalWordToggleSpecimen } from "./confirmedToggleSpecimens"
+import { CONFIRMED_COUNTER_SPECIMENS, ConfirmedCounterSpecimen } from "./confirmedCounterSpecimens"
 import { StudioResponseMetaRow } from "../../studio-ui/primitives/StudioResponseMetaRow"
 import { StudioLedBadgeTab } from "../../studio-ui/primitives/StudioLedBadgeTab"
 import { StudioChatComposerDock } from "../../studio-ui/primitives/StudioChatComposerDock"
@@ -140,13 +139,6 @@ const formatDefaultValue = (value: unknown): string => {
 
 const CANONICAL_SKINS = [{ skin: "solid" as const, label: "V1 · PRIMARY / SECONDARY" }, { skin: "color-swap" as const, label: "V2 · PRIMARY ↔ SECONDARY" }, { skin: "white-indicator" as const, label: "V3 · WHITE INDICATOR" }, { skin: "black-indicator" as const, label: "V4 · BLACK INDICATOR" }]
 const CHOICE_SKINS = CANONICAL_SKINS
-const WORD_TOGGLE_SKINS = CANONICAL_SKINS
-const VERTICAL_WORD_TOGGLE_VARIANTS = [
-  { variant: "primary-secondary" as const, label: "PRIMARY / SECONDARY" },
-  { variant: "black-fill" as const, label: "BLACK FILL" },
-  { variant: "primary-white-handle" as const, label: "PRIMARY + WHITE HANDLE" },
-  { variant: "white-fill" as const, label: "WHITE FILL" },
-]
 const CanonicalControlFamilies: React.FC = () => {
   const sizes = ["supreme", "standard", "compact", "mini", "micro"] as const
   const [states, setStates] = React.useState<Record<string, boolean>>({})
@@ -242,43 +234,36 @@ const CanonicalSplitBadgeFamily: React.FC = () => (
 )
 
 const CanonicalWordToggleFamily: React.FC = () => {
-  const [words, setWords] = React.useState<boolean[]>(Array(20).fill(false))
-  const [verticalWords, setVerticalWords] = React.useState<boolean[]>(Array(20).fill(false))
-  const verticalSizes = ["supreme", "standard", "compact", "mini", "micro"] as const
+  const [words, setWords] = React.useState<boolean[]>(Array(20).fill(CONFIRMED_TOGGLE_SPECIMENS.word.initialValue))
+  const [verticalWords, setVerticalWords] = React.useState<boolean[]>(Array(20).fill(CONFIRMED_TOGGLE_SPECIMENS.verticalWord.initialValue))
   const flip = (setter: React.Dispatch<React.SetStateAction<boolean[]>>, index: number, value?: boolean) => setter(current => current.map((old, i) => i === index ? (value ?? !old) : old))
   return <>
-    <Family title="Word Toggle · Five Sizes × Four Skins" nonDefaultSettings={[
-      "Horizontal word toggle shows all five canonical size tiers and four documented skins.",
-      "Intrinsic width is the explicit source-backed word-toggle exception; each specimen has its own row.",
-    ]} provenance={<Provenance primitive="StudioWordToggle" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Five canonical size tiers × four horizontal skins; intrinsic width by documented exception." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+    <Family title="Word Toggle · Five Sizes × Four Skins" nonDefaultSettings={[...CONFIRMED_TOGGLE_SPECIMENS.word.nonDefaultSettings]} provenance={<Provenance primitive={CONFIRMED_TOGGLE_SPECIMENS.word.primitive} tsx={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.tsx} css={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.css} tokens={CONFIRMED_TOGGLE_SPECIMENS.word.provenance.tokens} imports={[...CONFIRMED_TOGGLE_SPECIMENS.word.provenance.imports]} />}>
       <div className="vt-confirmed-toggle-subfamily">
         <strong>WORD TOGGLE · ALL FIVE SIZES × FOUR SKINS</strong>
         <div className="vt-confirmed-control-family vt-confirmed-word-toggle-family">
-          {(["60", "44", "28", "20", "12"] as const).map((size, sizeIndex) => <div className="vt-confirmed-control-row" key={size}>
+          {CONFIRMED_TOGGLE_SPECIMENS.word.sizes.map((size, sizeIndex) => <div className="vt-confirmed-control-row" key={size}>
             <strong>{({"60":"SUPREME","44":"STANDARD","28":"COMPACT","20":"MINI","12":"MICRO"} as const)[size]} · WORD TOGGLE</strong>
-            <div className="vt-confirmed-control-variants" data-control-size={size}>{WORD_TOGGLE_SKINS.map((skin, col) => {
+            <div className="vt-confirmed-control-variants" data-control-size={size}>{CONFIRMED_TOGGLE_SPECIMENS.word.skins.map((skin, col) => {
               const index = sizeIndex * 4 + col
-              return <div key={skin.skin}><StudioWordToggle size={size} skin={skin.skin} value={words[index]} words={col === 0 ? ["WRITE","CREATE"] : ["OFF","ON"]} onValueChange={value => flip(setWords, index, value)} aria-label={size + " word toggle " + (col + 1)} /></div>
+              return <div key={skin.skin} data-vt-library-component="StudioWordToggle"><ConfirmedWordToggleSpecimen size={size} skin={skin.skin} value={words[index]} words={col === 0 ? ["WRITE","CREATE"] : ["OFF","ON"]} onValueChange={value => flip(setWords, index, value)} aria-label={size + " word toggle " + (col + 1)} /></div>
             })}</div>
           </div>)}
         </div>
       </div>
     </Family>
-    <Family title="Vertical Word Toggle · Five Sizes × Four Variants" nonDefaultSettings={[
-      "Vertical word toggle shows all four documented variants at all five canonical size tiers, each with independent state.",
-      "Its source-documented intrinsic width follows the longest word plus original horizontal padding; height remains content-driven.",
-    ]} provenance={<Provenance primitive="StudioVerticalWordToggle" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css" tokens="Five canonical size tiers × four vertical variants; documented content-driven height and intrinsic width." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}>
+    <Family title="Vertical Word Toggle · Five Sizes × Four Variants" nonDefaultSettings={[...CONFIRMED_TOGGLE_SPECIMENS.verticalWord.nonDefaultSettings]} provenance={<Provenance primitive={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.primitive} tsx={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.tsx} css={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.css} tokens={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.tokens} imports={[...CONFIRMED_TOGGLE_SPECIMENS.verticalWord.provenance.imports]} />}>
       <div className="vt-confirmed-toggle-subfamily">
         <strong>VERTICAL WORD TOGGLE · ALL FIVE SIZES × FOUR VARIANTS</strong>
         <div className="vt-confirmed-vertical-word-toggle-family">
-          {verticalSizes.map((size, sizeIndex) => <div className="vt-confirmed-vertical-word-toggle-size-row" key={size}>
+          {CONFIRMED_TOGGLE_SPECIMENS.verticalWord.sizes.map((size, sizeIndex) => <div className="vt-confirmed-vertical-word-toggle-size-row" key={size}>
             <strong>{size.toUpperCase()} · FOUR VARIANTS</strong>
             <div className={size === "micro" ? "vt-confirmed-vertical-word-toggle-micro" : size === "compact" ? "vt-confirmed-vertical-word-toggle-compact" : "vt-confirmed-vertical-word-toggle-standard"}>
-              {VERTICAL_WORD_TOGGLE_VARIANTS.map((item, variantIndex) => {
-                const index = sizeIndex * VERTICAL_WORD_TOGGLE_VARIANTS.length + variantIndex
-                return <div className="vt-confirmed-vertical-word-toggle-specimen" key={item.variant}>
+              {CONFIRMED_TOGGLE_SPECIMENS.verticalWord.variants.map((item, variantIndex) => {
+                const index = sizeIndex * CONFIRMED_TOGGLE_SPECIMENS.verticalWord.variants.length + variantIndex
+                return <div className="vt-confirmed-vertical-word-toggle-specimen" key={item.variant} data-vt-library-component="StudioVerticalWordToggle">
                   <small>{item.label}</small>
-                  <StudioVerticalWordToggle sizeVariant={size} variant={item.variant} value={verticalWords[index]}
+                  <ConfirmedVerticalWordToggleSpecimen size={size} variant={item.variant} value={verticalWords[index]}
                     onValueChange={value => flip(setVerticalWords, index, value)}
                     words={variantIndex === 0 ? ["WRITE", "CREATE"] : ["OFF", "ON"]}
                     aria-label={size + " vertical word toggle " + item.label} />
@@ -435,17 +420,17 @@ const ConfirmedPrimitiveGridOverview: React.FC = () => {
                     <span>TEXT AREA</span>
                     <StudioTextArea sizeVariant="standard" rows={2} aria-label="Grid specimen text area" placeholder="TYPE HERE" />
                   </div>
-        <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="left">
+        <div className="vt-confirmed-primitive-grid-cell">
                     <span>COUNTER · SPLIT LEFT</span>
-                    <StudioCounter layout="left" size="standard" value={counterLeftValue} onValueChange={setCounterLeftValue} min={0} max={100} ariaLabel="Grid specimen split-left counter" />
+                    <ConfirmedCounterSpecimen layout="left" size="standard" value={counterLeftValue} onValueChange={setCounterLeftValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen split-left counter" />
                   </div>
-        <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="right">
+        <div className="vt-confirmed-primitive-grid-cell">
                     <span>COUNTER · SPLIT RIGHT</span>
-                    <StudioCounter layout="right" size="standard" value={counterRightValue} onValueChange={setCounterRightValue} min={0} max={100} ariaLabel="Grid specimen split-right counter" />
+                    <ConfirmedCounterSpecimen layout="right" size="standard" value={counterRightValue} onValueChange={setCounterRightValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen split-right counter" />
                   </div>
-        <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioCounter" data-vt-counter-layout="double">
+        <div className="vt-confirmed-primitive-grid-cell">
                     <span>COUNTER · DOUBLE SPLIT</span>
-                    <StudioCounter layout="double" size="standard" value={counterDoubleValue} onValueChange={setCounterDoubleValue} min={0} max={100} ariaLabel="Grid specimen double-split counter" />
+                    <ConfirmedCounterSpecimen layout="double" size="standard" value={counterDoubleValue} onValueChange={setCounterDoubleValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Grid specimen double-split counter" />
                   </div>
         <div className="vt-confirmed-primitive-grid-cell" data-vt-library-component="StudioSlider" data-vt-slider-layout="left">
                     <span>SLIDER · SPLIT LEFT</span>
@@ -474,16 +459,16 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [doubleSplitPressed, setDoubleSplitPressed] = React.useState(false)
   const [arrowValue, setArrowValue] = React.useState("ONE")
   const [barValue, setBarValue] = React.useState(40)
-  const [wordValue, setWordValue] = React.useState(false)
-  const [verticalWordValue, setVerticalWordValue] = React.useState(false)
+  const [wordValue, setWordValue] = React.useState(CONFIRMED_TOGGLE_SPECIMENS.word.initialValue)
+  const [verticalWordValue, setVerticalWordValue] = React.useState(CONFIRMED_TOGGLE_SPECIMENS.verticalWord.initialValue)
   const [sideValue, setSideValue] = React.useState("LOW")
   const [doubleLeft, setDoubleLeft] = React.useState("SOURCE")
   const [doubleRight, setDoubleRight] = React.useState("TARGET")
-  const [counterValue, setCounterValue] = React.useState(24)
-  const [sideCounterValue, setSideCounterValue] = React.useState(36)
+  const [counterValue, setCounterValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.double)
+  const [sideCounterValue, setSideCounterValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.right)
   const [leftWordValue, setLeftWordValue] = React.useState(1)
   const [sliderValue, setSliderValue] = React.useState(58)
-  const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(12)
+  const [leftCounterRepValue, setLeftCounterRepValue] = React.useState(CONFIRMED_COUNTER_SPECIMENS.representativeInitialValues.left)
   const [doubleWordCounterValue, setDoubleWordCounterValue] = React.useState(2)
   const [doubleSplitSideTextValue, setDoubleSplitSideTextValue] = React.useState("42")
   const [doubleSplitSideNumberValue, setDoubleSplitSideNumberValue] = React.useState(24)
@@ -597,17 +582,17 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideToggle"><span>Side Toggle · STANDARD</span><StudioSideToggle size="standard" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Side toggle standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSideToggle"><span>Double Side Toggle · STANDARD</span><StudioDoubleSideToggle size="standard" variant="v1" left={{ value: doubleLeft, options: ["SOURCE", "INPUT", "ORIGIN"], onValueChange: setDoubleLeft, ariaLabel: "Double side toggle left representative" }} right={{ value: doubleRight, options: ["TARGET", "OUTPUT", "DESTINATION"], onValueChange: setDoubleRight, ariaLabel: "Double side toggle right representative" }} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBarToggle"><span>Bar Toggle · STANDARD</span><StudioBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Bar toggle standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><StudioWordToggle value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><StudioVerticalWordToggle value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><ConfirmedWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.word.representative.size} skin={CONFIRMED_TOGGLE_SPECIMENS.word.representative.skin} words={CONFIRMED_TOGGLE_SPECIMENS.word.representative.words} value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><ConfirmedVerticalWordToggleSpecimen size={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.size} variant={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.variant} words={CONFIRMED_TOGGLE_SPECIMENS.verticalWord.representative.words} value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO COUNTERS · THREE LAYOUTS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left"><span>Studio Counters · SPLIT LEFT · STANDARD</span><StudioCounter layout="left" size="standard" value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={0} max={100} ariaLabel="Studio counter split-left representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><StudioCounter layout="right" size="standard" value={sideCounterValue} onValueChange={setSideCounterValue} min={0} max={100} ariaLabel="Studio counter split-right representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="double-split"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Studio counter double-split representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT LEFT · STANDARD</span><ConfirmedCounterSpecimen layout="left" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-left representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><ConfirmedCounterSpecimen layout="right" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={sideCounterValue} onValueChange={setSideCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter split-right representative" /></div>
+        <div className="vt-confirmed-variant is-full-row"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><ConfirmedCounterSpecimen layout="double" size={CONFIRMED_COUNTER_SPECIMENS.representativeSize} value={counterValue} onValueChange={setCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Studio counter double-split representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter"><span>Double Split Side Text Counter · STANDARD</span><StudioDoubleSplitSideTextCounter size="standard" actionSide="left" value={doubleSplitSideTextValue} onValueChange={setDoubleSplitSideTextValue} resetValue="42" ariaLabel="Double split side text counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideCounter"><span>Double Split Side Counter · STANDARD</span><StudioDoubleSplitSideCounter size="standard" actionSide="right" value={doubleSplitSideNumberValue} onValueChange={setDoubleSplitSideNumberValue} resetValue={24} ariaLabel="Double split side number counter standard representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitBarToggle" data-vt-counter-layout="double-split"><span>Double Split Bar Toggle · STANDARD</span><StudioDoubleSplitBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Double split bar toggle standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitBarToggle"><span>Double Split Bar Toggle · STANDARD</span><StudioDoubleSplitBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Double split bar toggle standard representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO SLIDERS · THREE LAYOUTS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="left"><span>Studio Slider · SPLIT LEFT · STANDARD</span><StudioSlider layout="left" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-left representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSlider" data-vt-slider-layout="split-right"><span>Studio Slider · SPLIT RIGHT · STANDARD</span><StudioSlider layout="right" size="standard" value={sliderValue} onValueChange={setSliderValue} min={0} max={100} ariaLabel="Studio slider split-right representative" /></div>
@@ -691,44 +676,38 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
 }
 
 const ConfirmedStudioCounterFamily: React.FC = () => {
-  const [supremePrimary, setSupremePrimary] = React.useState(22)
-  const [standardPrimary, setStandardPrimary] = React.useState(22)
-  const [miniPrimary, setMiniPrimary] = React.useState(3)
-  const [compactPrimary, setCompactPrimary] = React.useState(3)
-  const [microPrimary, setMicroPrimary] = React.useState(7)
-  const [leftValues, setLeftValues] = React.useState([22, 22, 3, 3, 7])
-  const [rightValues, setRightValues] = React.useState([22, 22, 3, 3, 7])
+  const [supremePrimary, setSupremePrimary] = React.useState(CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.double[0])
+  const [standardPrimary, setStandardPrimary] = React.useState(CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.double[1])
+  const [miniPrimary, setMiniPrimary] = React.useState(CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.double[3])
+  const [compactPrimary, setCompactPrimary] = React.useState(CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.double[2])
+  const [microPrimary, setMicroPrimary] = React.useState(CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.double[4])
+  const [leftValues, setLeftValues] = React.useState([...CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.left])
+  const [rightValues, setRightValues] = React.useState([...CONFIRMED_COUNTER_SPECIMENS.moduleInitialValues.right])
   return (
     <Family
       title="Studio Counters · Split Left / Split Right / Double Split · Five Sizes"
-      nonDefaultSettings={[
-        "One counter family with three visual layouts: Split Left, Split Right, and Double Split; all expose the same bounded numeric increment/decrement behavior.",
-        "Split Left places the vertically divided up/down action rail on the left; Split Right mirrors it on the right; Double Split uses left/right horizontal action cells at both ends.",
-        "All layouts share the Studio split-shell geometry, five canonical size tiers, hold-repeat behavior, and 0–100 specimen range.",
-        "Split Left, Split Right, and Double Split are layout variants of the single StudioCounter primitive; no separate counter design families are catalogued.",
-        "The stepper chevron action is imported from the double-split word counter: one shared chevron button at 82% of the control height with a 3.75 stroke, transparent faces, and no rail border.",
-      ]}
-      provenance={<Provenance primitive="StudioCounter (layout: left | right | double)" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css" tokens="60px / 44px / 28px / 20px / 12px · shared split-shell · left / right / double layouts · bounded numeric stepping." imports={["src/studio-ui/primitives/StudioControls.tsx"]} />}
+      nonDefaultSettings={[...CONFIRMED_COUNTER_SPECIMENS.nonDefaultSettings]}
+      provenance={<Provenance primitive={CONFIRMED_COUNTER_SPECIMENS.primitive + " (layout: left | right | double)"} tsx={CONFIRMED_COUNTER_SPECIMENS.provenance.tsx} css={CONFIRMED_COUNTER_SPECIMENS.provenance.css} tokens={CONFIRMED_COUNTER_SPECIMENS.provenance.tokens} imports={[...CONFIRMED_COUNTER_SPECIMENS.provenance.imports]} />}
     >
-      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row" data-vt-library-component="StudioCounter">
+      <div className="vt-confirmed-variant is-full-row vt-confirmed-counter-row">
         <div className="vt-confirmed-counter-size-rows">
-          <div className="vt-confirmed-counter-size-row"><small>60px SUPREME</small><div className="vt-confirmed-counter-pair"><StudioCounter value={supremePrimary} onValueChange={setSupremePrimary} size="supreme" min={0} max={100} ariaLabel="Supreme counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>44px STANDARD</small><div className="vt-confirmed-counter-pair"><StudioCounter value={standardPrimary} onValueChange={setStandardPrimary} size="standard" min={0} max={100} ariaLabel="Standard counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-counter-pair"><StudioCounter value={compactPrimary} onValueChange={setCompactPrimary} size="compact" min={0} max={100} ariaLabel="Compact counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-counter-pair"><StudioCounter value={miniPrimary} onValueChange={setMiniPrimary} size="mini" min={0} max={100} ariaLabel="Mini counter" /></div></div>
-          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-counter-pair"><StudioCounter value={microPrimary} onValueChange={setMicroPrimary} size="micro" min={0} max={100} ariaLabel="Micro counter" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>60px SUPREME</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={supremePrimary} onValueChange={setSupremePrimary} size="supreme" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Supreme counter" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>44px STANDARD</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={standardPrimary} onValueChange={setStandardPrimary} size="standard" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Standard counter" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>28px COMPACT</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={compactPrimary} onValueChange={setCompactPrimary} size="compact" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Compact counter" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>20px MINI</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={miniPrimary} onValueChange={setMiniPrimary} size="mini" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Mini counter" /></div></div>
+          <div className="vt-confirmed-counter-size-row"><small>12px MICRO</small><div className="vt-confirmed-counter-pair"><ConfirmedCounterSpecimen layout="double" value={microPrimary} onValueChange={setMicroPrimary} size="micro" min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Micro counter" /></div></div>
         </div>
       </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left">
+      <div className="vt-confirmed-variant is-full-row">
         <strong>STUDIO COUNTERS · SPLIT LEFT</strong>
         <div className="vt-confirmed-counter-size-rows">
-          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioCounter layout="left" value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-left counter"} /></div>)}
+          {CONFIRMED_COUNTER_SPECIMENS.sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{CONFIRMED_COUNTER_SPECIMENS.sizeLabels[size]}</small><ConfirmedCounterSpecimen layout="left" value={leftValues[index]} onValueChange={next => setLeftValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel={size + " split-left counter"} /></div>)}
         </div>
       </div>
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right">
+      <div className="vt-confirmed-variant is-full-row">
         <strong>STUDIO COUNTERS · SPLIT RIGHT</strong>
         <div className="vt-confirmed-counter-size-rows">
-          {(["supreme", "standard", "compact", "mini", "micro"] as const).map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"][index]}</small><StudioCounter layout="right" value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={0} max={100} ariaLabel={size + " split-right counter"} /></div>)}
+          {CONFIRMED_COUNTER_SPECIMENS.sizes.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}><small>{CONFIRMED_COUNTER_SPECIMENS.sizeLabels[size]}</small><ConfirmedCounterSpecimen layout="right" value={rightValues[index]} onValueChange={next => setRightValues(current => current.map((value, item) => item === index ? next : value))} size={size} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel={size + " split-right counter"} /></div>)}
         </div>
       </div>
     </Family>
@@ -1562,7 +1541,7 @@ const DataVisualSpecimens: React.FC = () => {
             subtitle="Average view duration by second"
             controllerRows={[
               [<StudioArrowToggle key="a" size="compact" value={arrowValue} options={options} onValueChange={setArrowValue} ariaLabel="Data visual range" />],
-              [<StudioSideToggle key="b" size="compact" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Data visual metric" />, <StudioCounter key="c" size="compact" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Data visual samples" />],
+              [<StudioSideToggle key="b" size="compact" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Data visual metric" />, <ConfirmedCounterSpecimen key="c" layout="double" size="compact" value={counterValue} onValueChange={setCounterValue} min={CONFIRMED_COUNTER_SPECIMENS.min} max={CONFIRMED_COUNTER_SPECIMENS.max} step={CONFIRMED_COUNTER_SPECIMENS.step} ariaLabel="Data visual samples" />],
               [<StudioSpectrumTag key="d" label="SHORTS" spectrumKey="shorts" />, <StudioSpectrumTag key="e" label="LAST 28D" spectrumKey="completed" />, <StudioSpectrumTag key="f" label="LIVE" spectrumKey="live" />],
             ]}
             stats={[{ label: "AVG VIEWED", value: "72%", tone: "accent" }, { label: "STAYED", value: "58%" }, { label: "SWIPED AWAY", value: "42%", tone: "warn" }, { label: "VIEWS", value: "1.2M" }]}

@@ -3,7 +3,7 @@
 **Date:** 2026-12-10
 **Domain Authority:** `docs/domains/STUDIO_CONTROLS.md`
 **Base:** `fix/studio-controls-regression-recovery-2026-10-31`
-**Status:** PLAN. Phase 0-2 groundwork committed; execution evidence pending (see receipt).
+**Status:** PHASE 2 IN PROGRESS. Word Toggle + Vertical Word Toggle are implemented on PR #57; the numeric StudioCounter family is the next import-first slice on `feat/cpl-phase2-studio-counter-import-first-2026-12-10`. See the Phase 2 receipts under `docs/ui/studio-work/receipts/`.
 
 ## Goal
 Make each Confirmed Primitive Library (CPL) family module and its Representatives row render the same production primitive with the same props and the same computed design, remove CSS override layers with proof, and close missing-design gaps.
@@ -28,7 +28,7 @@ See `CPL_PARITY_DECISIONS.md`. Gate 1: every decision recorded in the exception 
 ## Phase 2 - One specimen definition per primitive
 1. Add `src/components/studio-hub/confirmedSpecimenRegistry.ts` holding canonical props, tiers, variants, states per exported primitive.
 2. Render both the Representatives row and the family module from it via one helper; delete duplicated JSX.
-3. Migrate by taxonomy order, toggles and counters first.
+3. Migrate by taxonomy order, toggles and counters first. Word Toggle family complete; numeric `StudioCounter` family is in progress. Word counters and double-split counter remain separate taxonomy families.
 4. Derive `nonDefaultSettings` and Provenance from the registry.
 5. Add a test failing when a module and its Representatives row resolve to different props.
 Gate 2: probe shows zero props-drift rows; coverage, recovery, taxonomy suites green.

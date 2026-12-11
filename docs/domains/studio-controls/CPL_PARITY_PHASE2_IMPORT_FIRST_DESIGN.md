@@ -1,6 +1,6 @@
 # Phase 2 design: import, don't rewrite
 
-**Status:** DESIGN. Not implemented. Needs the Phase 0 probe output first.
+**Status:** IN PROGRESS. Phase 0 probe is available; the Word Toggle family is the first implemented slice. Counters are next. See `docs/ui/studio-work/receipts/2026-12-10-phase2-word-toggle-import-first.md`.
 
 ## Problem
 `StudioHubConfirmedPrimitiveCatalog.tsx` is about 247 KB. The Representatives block and each family module hand-write the same primitive markup separately, so props can drift.
