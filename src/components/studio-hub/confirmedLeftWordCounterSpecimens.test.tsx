@@ -36,8 +36,8 @@ describe("confirmed catalog left word-counter reuse", () => {
   it("uses one shared renderer for the representative and all nine family specimens", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
     const catalog = renderToStaticMarkup(<StudioHubConfirmedPrimitiveCatalog />)
-    expect(source).not.toMatch(/<StudioLeftWordCounter\\b/)
-    expect(source.match(/<ConfirmedLeftWordCounterSpecimen\\b/g)).toHaveLength(10)
+    expect(source).not.toMatch(/<StudioLeftWordCounter\b/)
+    expect(source.match(/<ConfirmedLeftWordCounterSpecimen\b/g)).toHaveLength(3)
     expect(catalog.match(/data-vt-library-component="StudioLeftWordCounter"/g)).toHaveLength(10)
   })
 })
