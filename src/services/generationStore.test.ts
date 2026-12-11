@@ -23,8 +23,10 @@ describe("generation store runtime invalidation", () => {
  })
 
  it("publishes a runtime invalidation event when generation history is cleared", () => {
-  let received: Event | null = null
-  const listener = (event: Event) => { received = event }
+  const received: CustomEvent[] = []
+  const listener = (event: Event) => {
+   if (event instanceof CustomEvent) received.push(event)
+  }
   window.addEventListener("vt_generation_records_changed", listener)
   try {
    localStorage.setItem("vt_supertool_generations_v1", JSON.stringify([{ id: "generation-1" }]))
