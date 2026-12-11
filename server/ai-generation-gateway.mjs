@@ -65,6 +65,9 @@ export const createTrustedGeminiGenerationGateway = ({
       if (!reservation?.allowed || !reservation.reservationId) {
         throw fail("insufficient_credits", "There are not enough available AI credits for this generation.");
       }
+      if (reservation.duplicate || reservation.status !== "reserved") {
+        throw fail("operation_already_started", "This generation operation has already been reserved or completed.");
+      }
 
       let providerResponse;
       let usage;
