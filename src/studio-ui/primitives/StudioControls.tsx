@@ -1684,7 +1684,7 @@ export const StudioTopSplitModule: React.FC<StudioTopSplitModuleProps> = ({
         ) : null}
       </div>
       {children != null ? (
-        <StudioTextBox className="vt-studio-top-split-module__body vt-studio-module-body" size={sizeVariant}>{children}</StudioTextBox>
+        <div className="vt-studio-top-split-module__body">{children}</div>
       ) : null}
     </Comp>
   )
@@ -1742,7 +1742,7 @@ export const StudioCollapsingSplitModule: React.FC<StudioCollapsingSplitModulePr
         )}
       </summary>
       {children != null ? (
-        <StudioTextBox className="vt-studio-top-split-module__body vt-studio-module-body" size={sizeVariant}>{children}</StudioTextBox>
+        <div className="vt-studio-top-split-module__body">{children}</div>
       ) : null}
     </details>
   )
