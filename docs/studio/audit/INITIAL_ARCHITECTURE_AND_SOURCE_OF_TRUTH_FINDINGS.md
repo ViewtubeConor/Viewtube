@@ -258,6 +258,23 @@ On the baseline branch, `StudioTagInputEditor.tsx` passed `data-vt-library-compo
 **Remaining audit question:** The confirmed catalog also wraps some `StudioTagInputEditor` and `StudioLabeledDoubleSideToggle` specimens in outer elements carrying the same `data-vt-library-component` marker that the component itself now emits. Check the rendered DOM and CPL probe target count for nested duplicate markers. If duplicates exist, use a separate specimen-wrapper attribute rather than repeating the component marker.
 
 
+### F-012 — AST registry reachability is currently limited to direct catalog imports
+
+**Severity:** P1 audit-report correctness  
+**Status:** Confirmed source-code limitation; transitive specimen graph still required
+
+The current `studio-primitive-registry.mjs` resolves public export implementation chains, but its `catalogBindings` and representative-marker checks are built from imports in `StudioHubConfirmedPrimitiveCatalog.tsx` itself. It does not yet traverse the imported family/specimen modules and aggregate their component imports, JSX tags, and specimen wrappers.
+
+That means components rendered only inside a child module such as `StudioConfirmedNewDesignSpecimens.tsx` can be incorrectly reported as not imported or not represented by the top-level catalog, even though the module is mounted and the production component is rendered.
+
+The marker contract is now intentionally split:
+- `data-vt-library-specimen` identifies the catalog specimen wrapper.
+- `data-vt-library-component` identifies the real production component root.
+
+The confirmed-catalog coverage script and Vitest coverage test now recognize specimen wrappers and separately assert the component-root markers for the three new building blocks. The AST registry still needs to traverse reachable catalog modules and treat specimen wrappers as coverage evidence without mistaking component-root markers for specimen wrappers.
+
+**Required fix:** Build the transitive catalog-module graph from the top-level catalog, collect imports/JSX/marker evidence from reachable family specimen modules, and report component-root identity separately from specimen-wrapper reachability. Add a fixture test where a public component is imported and rendered only in a child specimen module.
+
 ## Next audit actions
 
 1. Verify the three newly registered specimens through catalog coverage and browser renders.
