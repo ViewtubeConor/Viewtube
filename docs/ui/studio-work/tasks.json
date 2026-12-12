@@ -450,9 +450,11 @@
       "status": "needs-verification",
       "lane": "code",
       "source": "user 2026-12-09",
-      "commits": [],
+      "commits": [
+        "8b4ca89179e5e3a97150df117da43a4b27a324c1"
+      ],
       "receipt": "receipts/2026-12-09-remove-accent-rail-icon-title-fix-group-checklist-splitleft.md",
-      "notes": "Group width explicit from section count; checklist rows/bar tinted from secondary; split-left bay square, no vertical padding."
+      "notes": "Square icon group geometry/palette and stylesheet ownership have been changed in the STUDIO-22 receipt/PR #95; this is only one part of the task. Checklist palette and split-left geometry remain, and the group change still needs test/build plus desktop/mobile visual verification. Keep status needs-verification."
     },
     {
       "id": "STUDIO-41",
