@@ -234,3 +234,17 @@ The owning module and public barrel remain unchanged. `src/studio-ui/index.ts` c
 The test checks that the aggregate no longer re-exports the toggle module, all six toggle values and seven associated public types remain available from the barrel, and the toggle implementation retains its internal `StudioSplitShell` dependency.
 
 **Verification limitation:** the repository is not mounted as a local checkout in this session, and the branch push did not trigger any GitHub Actions workflow. Therefore the new test, existing Studio Controls suite, typecheck and build have **not been executed** here. The source and package-script changes were re-fetched from the branch to confirm their committed contents; that is source verification, not a passing test run.
+
+
+### Post-change source-level verification
+
+The committed source was re-fetched and the regression contract's assertions were evaluated against the branch contents. All 16 source-level checks passed:
+
+- No value-toggle re-export remains in `StudioControls.tsx`.
+- All six public value-toggle exports and seven associated type exports remain in `src/studio-ui/index.ts`.
+- `StudioValueToggles.tsx` still imports the internal `StudioSplitShell`.
+- The dedicated regression test is registered in `package.json` and included in `test:studio-controls`.
+
+The remaining direct imports of `StudioControls` from other primitives are consumers of shared controls, not a back-edge from the value-toggle implementation. The aggregate's own implementation dependencies inspected here are the dedicated `StudioTextInput`, `StudioTextArea`, `StudioWordCounter`, focus and menu-presence helpers. The two field modules do not import back from `StudioControls`; `StudioWordCounter.ts` has no imports. This narrows the known active primitive cycle to the removed value-toggle re-export edge.
+
+These are source-level checks performed against retrieved branch contents, **not execution of Node/Vitest**. The full TypeScript dependency graph and runtime module initialization still require local test/build verification.
