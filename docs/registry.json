@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-10",
+  "lastEdited": "2026-12-11",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -2190,6 +2190,25 @@
         "docs/domains/partnerships-and-strategic-resources/IMPLEMENTATION_PLAN.md",
         "docs/governance/TASK_AUTHORITY.md",
         "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-GOV-TASK-INDEX-BACKUP-RECOVERY",
+      "path": "docs/governance/TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md",
+      "class": "SPECIFICATION",
+      "status": "NEEDS_REVIEW",
+      "concern": "task-index-backup-recovery-and-continuity",
+      "owner": "Task Authority + Documentation Governance",
+      "productionDate": "2026-12-11",
+      "lastEdited": "2026-12-11",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/TASK_INDEX_OPERATING_GUIDE.md",
+        "docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md",
+        "docs/governance/VERIFICATION.md",
+        "docs/governance/DOCUMENTATION.md"
       ]
     }
   ],
