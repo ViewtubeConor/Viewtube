@@ -40,6 +40,23 @@ test("parses CSS selectors, declarations, important overrides, custom properties
   assert.deepEqual(report.rules.map(rule => rule.selector), [".field, .field input", "html body .field"]);
 });
 
+
+test("preserves media/support context so responsive variants are not mislabeled as same-scope conflicts", () => {
+  const report = analyzeCss(`
+    .field { color: red; }
+    @media (max-width: 600px) {
+      .field { color: blue; }
+    }
+    @supports (display: grid) {
+      .field { display: grid; }
+    }
+  `, "src/styles/responsive.css");
+
+  assert.deepEqual(report.rules[0].atRules, []);
+  assert.deepEqual(report.rules[1].atRules, ["@media (max-width: 600px)"]);
+  assert.deepEqual(report.rules[2].atRules, ["@supports (display: grid)"]);
+});
+
 test("inventories locally exported Studio declarations and stylesheet dependencies", () => {
   const parsed = analyzeSource(`
     import "./field.css";
