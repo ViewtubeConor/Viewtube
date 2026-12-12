@@ -59,8 +59,8 @@ export const buildStudioDataVisualRows = (
 
 const compactValue = (value: number): string => {
   if (!Number.isFinite(value)) return "—"
-  if (Math.abs(value) >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\\.0$/, "")}M`
-  if (Math.abs(value) >= 10_000) return `${(value / 1_000).toFixed(1).replace(/\\.0$/, "")}K`
+  if (Math.abs(value) >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
+  if (Math.abs(value) >= 10_000) return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}K`
   return Math.round(value).toLocaleString()
 }
 
