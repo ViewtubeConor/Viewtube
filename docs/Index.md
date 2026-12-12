@@ -49,7 +49,8 @@ Recovery state lives at the repository root:
 Recovery-specific operating material lives in recovery/Index.md.
 
 Task Index: [ViewTube-Task-Index.html](recovery/task-index/ViewTube-Task-Index.html) — shared human/agent/developer task workspace with its manager skill embedded.  
-Task Index provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
+Task Index provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).  
+Task Index backup/recovery: [TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md](governance/TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md) — documented procedure; independent restore drill still required.
 
 ## Navigation rule
 
