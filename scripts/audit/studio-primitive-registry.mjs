@@ -10,6 +10,8 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   const file = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const imports = [];
   const exports = [];
+  const declarations = [];
+  const stylesheets = [];
   const jsxTags = new Set();
   const librarySpecimens = [];
 
@@ -30,6 +32,11 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
 
   for (const statement of file.statements) {
     if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+      const specifier = statement.moduleSpecifier.text;
+      if (/\.(?:css|scss|sass|less)(?:\?.*)?$/i.test(specifier)) {
+        stylesheets.push(specifier);
+        continue;
+      }
       const clause = statement.importClause;
       const bindings = [];
       if (clause?.name) bindings.push({ imported: "default", local: clause.name.text, typeOnly: Boolean(clause.isTypeOnly) });
@@ -48,14 +55,33 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
       imports.push({ source: statement.moduleSpecifier.text, bindings, typeOnly: Boolean(clause?.isTypeOnly) });
     }
 
-    if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
-      && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+    const modifiers = ts.canHaveModifiers(statement) ? ts.getModifiers(statement) : undefined;
+    const isExportedDeclaration = Boolean(modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword));
+    if (isExportedDeclaration) {
+      const addDeclaration = (name, kind, typeOnly = false) => {
+        if (name) declarations.push({ name, kind, typeOnly });
+      };
+      if (ts.isFunctionDeclaration(statement) || ts.isClassDeclaration(statement) || ts.isInterfaceDeclaration(statement)
+        || ts.isTypeAliasDeclaration(statement) || ts.isEnumDeclaration(statement)) {
+        addDeclaration(statement.name?.text, ts.isFunctionDeclaration(statement) ? "function"
+          : ts.isClassDeclaration(statement) ? "class"
+          : ts.isInterfaceDeclaration(statement) ? "interface"
+          : ts.isTypeAliasDeclaration(statement) ? "type"
+          : "enum", ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement));
+      } else if (ts.isVariableStatement(statement)) {
+        for (const declaration of statement.declarationList.declarations) {
+          if (ts.isIdentifier(declaration.name)) addDeclaration(declaration.name.text, "variable", false);
+        }
+      }
+    }
+
+    if (ts.isExportDeclaration(statement) && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
       for (const element of statement.exportClause.elements) {
         exports.push({
           exported: element.name.text,
           origin: element.propertyName?.text ?? element.name.text,
           typeOnly: Boolean(statement.isTypeOnly || element.isTypeOnly),
-          source: statement.moduleSpecifier.text,
+          source: statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null,
         });
       }
     }
@@ -91,7 +117,7 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   };
   visit(file);
 
-  return { imports, exports, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
+  return { imports, exports, declarations, stylesheets, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
 }
 
 function walkSource(root) {
