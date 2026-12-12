@@ -1566,7 +1566,7 @@ describe("StudioSideTextCounterIcon primitive", () => {
     expect(html).toContain('data-vt-studio-control-kind="studio-side-text-counter-icon"');
     expect(html).toContain('data-vt-studio-split="right"');
     expect(html).toContain("COUNTER_ICON");
-    expect(html).toMatch(/class="[^"]*\\bvt-studio-side-text-counter__input\\b[^"]*"/);
+    expect(html).toMatch(/class="[^"]*\bvt-studio-side-text-counter__input\b[^"]*"/);
     expect(html).toContain('class="vt-studio-side-text-input__icon"');
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     expect(fields).toContain("text-align: center;");
@@ -1619,8 +1619,8 @@ describe("legacy split text-input quarantine", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     const system = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(barrel).not.toMatch(/\\bStudioSplitTextInput\\b|\\bStudioIconRailTextInput\\b|\\bStudioDoubleSplitTextInput\\b/);
-    expect(catalog).not.toMatch(/\\bStudioSplitTextInput\\b|\\bStudioIconRailTextInput\\b|\\bStudioSideTextInput\\b|\\bStudioDoubleSplitTextInput\\b/);
+    expect(barrel).not.toMatch(/\bStudioSplitTextInput\b|\bStudioIconRailTextInput\b|\bStudioDoubleSplitTextInput\b/);
+    expect(catalog).not.toMatch(/\bStudioSplitTextInput\b|\bStudioIconRailTextInput\b|\bStudioSideTextInput\b|\bStudioDoubleSplitTextInput\b/);
     expect(fields).not.toContain("vt-studio-side-text-input__input");
     expect(fields).not.toContain("vt-studio-double-split-text-input");
     expect(system).not.toContain("vt-studio-double-split-text-input");
