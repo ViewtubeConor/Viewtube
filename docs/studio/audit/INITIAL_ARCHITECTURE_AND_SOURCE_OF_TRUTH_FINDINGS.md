@@ -146,16 +146,16 @@ Existing checks include:
 - `scripts/audit/studio-public-export-catalog-matrix.mjs` — separate public export/catalog matrix.
 - `scripts/audit/studio-controls-system-audit.test.mjs` — a 425-line Node test suite of static token/CSS/control contracts.
 
-The package exposes `audit:confirmed-catalog` and `audit:studio-primitive-registry`, plus multiple test commands. The `studio-controls-system-audit.test.mjs` filename is a test suite; no corresponding `studio-controls-system-audit.mjs` runner was found at the inspected path.
+The package exposes `audit:confirmed-catalog` and `audit:studio-primitive-registry`, plus multiple focused test commands. The TypeScript/PostCSS registry has since been extended to inventory local exported declarations, component stylesheet ownership, CSS imports, declarations, custom properties, variable references, parse diagnostics, and selector/property collision candidates. It also generates JSON and Markdown reports under `reports/studio-primitive-registry/`. The regex public-export matrix remains a parallel smoke check, and the dedicated `studio-controls-system-audit.test.mjs` remains a test suite rather than the aggregate report runner.
 
-**Recommendation:** Build one shared parser-backed audit data layer and have focused checks consume it. Keep focused tests for individual contracts. Add a single documented aggregate audit command only after its output and failure semantics are defined. Avoid keeping two source parsers that can disagree.
+**Recommendation:** Treat the AST/PostCSS registry as the shared evidence engine. Compare the regex matrix against it until parity is demonstrated, then retire duplicate parsing logic. Remaining gaps include complete re-export/consumer resolution and browser-level cascade validation. Keep focused tests for individual component contracts.
 
 ### F-004 — CSS cascade is extensive and override-heavy; this is a review target, not yet a defect finding
 
 **Severity:** P2 investigation priority  
-**Status:** Confirmed static count; semantic conflicts not yet established
+**Status:** PostCSS-backed declaration inventory committed; browser-level conflict verdicts pending
 
-The active entry file imports 25 stylesheets. A raw token scan across those imported files counted 652 `!important` declarations. Largest concentrations include:
+The active entry file imports 25 stylesheets. The source registry now parses the stylesheet graph and reports 652 `!important` declarations alongside selector/property overlap candidates and at-rule context. Largest concentrations include:
 - `studio-control-system.css`: 313
 - `studio-control-recovery-overrides.css`: 131
 - `studio-control-corrections-10-31.css`: 79
