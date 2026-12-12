@@ -8,22 +8,17 @@
 
 The Studio Controls system has a recognizable layered architecture, but its governance data and rendered catalog are maintained through several separate representations. The strongest immediate finding is not that the taxonomy and TSX catalog should be merged into one file. It is that their responsibilities need to be made explicit and their synchronization should be generated or mechanically enforced.
 
-The initial source analysis also found three public component exports that are not currently in either the required specimen list or the documented non-specimen exclusion list:
-
-- `StudioLabeledDoubleSideToggle`
-- `StudioBarToggleTooltip`
-- `StudioTagEditorBox`
-
-The existing `confirmed-catalog-coverage.mjs` script is designed to detect public exports that are neither tagged in the catalog nor explicitly excluded. Static set reconciliation predicts these three names will be reported as missing coverage. The script has not been executed in this audit environment, so this is a source-derived prediction, not a claimed test result.
+The baseline branch was missing three public component exports from both the required specimen list and the documented non-specimen exclusion list: `StudioLabeledDoubleSideToggle`, `StudioBarToggleTooltip`, and `StudioTagEditorBox`. The baseline CI failure confirmed the gap. The active audit branch has since registered all three as required exports and mounted their real production specimens through `StudioConfirmedNewDesignSpecimens.tsx`; coverage and reachability tests now include that module. The remaining work is successful test/CI and browser verification, not adding the three specimens again.
 
 ## Baseline measurements
 
 | Source | Size | Role |
 |---|---:|---|
-| `src/studio-ui/index.ts` | 11,266 bytes / 259 lines | Public Studio UI barrel; 129 value exports detected |
+| `src/studio-ui/index.ts` | 11,245 bytes / 258 lines | Public Studio UI barrel; 129 value exports detected |
 | `src/studio-ui/tokens.ts` | 15,276 bytes / 347 lines | Shared token and size definitions |
-| `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` | 245,836 bytes / 2,559 lines | Main catalog composition and rendered specimens |
-| `src/components/studio-hub/confirmedCatalogTaxonomy.ts` | 19,737 bytes / 235 lines | Family metadata, inventory, required exports, exclusions, classifiers |
+| `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` | 246,098 bytes / 2,564 lines | Main catalog composition and rendered specimens |
+| `src/components/studio-hub/confirmedCatalogTaxonomy.ts` | 19,818 bytes / 235 lines | Family metadata, inventory, required exports, exclusions, classifiers |
+| `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx` | 5,012 bytes / 81 lines | Dedicated specimens for the three recently integrated building blocks |
 | `src/components/studio-hub/ConfirmedCatalogModules.tsx` | 1,761 bytes / 32 lines | Shared details/accordion wrappers |
 | `src/components/studio-hub/ConfirmedCatalogChrome.tsx` | 3,245 bytes / 68 lines | Size selector and catalog-wide controls |
 | `src/components/studio-hub/StudioConfirmedModuleLayoutBuilder.tsx` | 5,924 bytes / 90 lines | Catalog layout-builder composition |
@@ -32,16 +27,16 @@ The existing `confirmed-catalog-coverage.mjs` script is designed to detect publi
 | `scripts/audit/confirmed-catalog-coverage.mjs` | 7,597 bytes | Barrel/specimen/taxonomy coverage check |
 
 Taxonomy counts from the current source:
-- 68 declared catalog module inventory titles.
-- 99 required specimen exports.
+- 67 declared catalog module inventory titles.
+- 102 required specimen exports.
 - 29 documented non-specimen exclusions.
 - 16 named family metadata entries (plus the special representatives/unsorted family IDs).
 
 Catalog counts from source scanning:
 - 101 unique `data-vt-library-component` names in the Direct Representatives block.
-- 104 unique library component/module marker names across the catalog source.
-- All 99 names in the required export list have a matching marker in the scanned catalog/specimen sources.
-- Three public exports are neither required nor excluded (listed above).
+- 107 unique library component/module marker names across the catalog and dedicated specimen sources.
+- All 102 names in the required export list have a matching marker in the scanned catalog/specimen sources.
+- All 129 public value exports are either represented or explicitly excluded; no unresolved public exports remain in the current static set reconciliation.
 - Three additional catalog marker names are variant/state identifiers rather than public barrel exports: `StudioDropdown-disabled`, `StudioChatComposerDock-toolbar`, and `StudioCollapsingSplitModule-compact`. These should be explicitly classified as variant/specimen identifiers in the inventory model.
 
 Counts are static source measurements, not rendered-browser counts.
@@ -127,14 +122,14 @@ On the baseline branch, none appeared in the taxonomy's required-export list or 
 
 **Branch changes:** The audit branch adds all three to the required-export list, imports and renders `ConfirmedNewDesignSpecimens` inside Direct Representatives, includes that specimen source in the coverage audit, and adds tests that require the module to be reachable from the confirmed catalog.
 
-**Remaining verification:** Run the catalog audit, public-export matrix, Vitest coverage test, and desktop/mobile visual checks. The Bar Toggle tooltip's populated and empty-track forms and the Tag Editor Box's size/state variants still need explicit visual verification.
+**Remaining verification:** Run the catalog audit, public-export matrix, Vitest coverage test, and desktop/mobile visual checks. The dedicated specimen module now renders both filled and empty tooltip states and all five size tiers for the Labeled Double Side Toggle and Tag Editor Box. A new SSR test asserts this markup; browser-level visual verification remains pending.
 
 ### F-002 — Taxonomy inventory and catalog rendering are separate manually maintained representations
 
 **Severity:** P1 drift risk  
 **Status:** Confirmed architecture observation
 
-`CONFIRMED_CATALOG_MODULE_INVENTORY` in `confirmedCatalogTaxonomy.ts` declares 68 module titles. The catalog TSX separately contains the rendered JSX family/module structure. The TSX imports family metadata, family order, classification helpers, and combined-title validation, but does not use the module inventory as its runtime source for rendering.
+`CONFIRMED_CATALOG_MODULE_INVENTORY` in `confirmedCatalogTaxonomy.ts` declares 67 module titles. The catalog TSX separately contains the rendered JSX family/module structure. The TSX imports family metadata, family order, classification helpers, and combined-title validation, but does not use the module inventory as its runtime source for rendering.
 
 The existing coverage script compares inventory titles to titles found in the catalog source. This is useful enforcement, but it is still a synchronization check between two separately authored lists. It does not make the inventory the single source of truth.
 
@@ -160,7 +155,7 @@ The package exposes `audit:confirmed-catalog` and `audit:studio-primitive-regist
 **Severity:** P2 investigation priority  
 **Status:** Confirmed static count; semantic conflicts not yet established
 
-The active entry file imports 25 stylesheets. A raw token scan across those imported files counted approximately 651 `!important` declarations. Largest concentrations include:
+The active entry file imports 25 stylesheets. A raw token scan across those imported files counted 652 `!important` declarations. Largest concentrations include:
 - `studio-control-system.css`: 313
 - `studio-control-recovery-overrides.css`: 131
 - `studio-control-corrections-10-31.css`: 79
