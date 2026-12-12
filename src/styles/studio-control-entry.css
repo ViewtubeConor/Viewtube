@@ -57,3 +57,6 @@
 
 /* Square icon button group: single divider system, sections sum to the group width. */
 @import "./studio-square-icon-group-dividers.css";
+
+/* Square icon button glyph alignment: no text-button padding on the icon face. */
+@import "./studio-square-icon-face-alignment.css";
