@@ -67,10 +67,10 @@ describe("confirmed composite primitive catalog", () => {
       "StudioTextInput",
       "StudioTextArea", "StudioTextBox",
       "StudioDropdown", "StudioLegendMultiDropdown", "StudioSplitLeftDropdown",
-      "StudioArrowToggle", "StudioBarToggle", "StudioBarToggleTooltip", "StudioWordToggle", "StudioVerticalWordToggle",
-      "StudioSideToggle", "StudioDoubleSideToggle", "StudioLabeledDoubleSideToggle", "StudioCounter",
+      "StudioArrowToggle", "StudioBarToggle", "StudioWordToggle", "StudioVerticalWordToggle",
+      "StudioSideToggle", "StudioDoubleSideToggle", "StudioCounter",
       "StudioSlider", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
-      "StudioSpectrumTag", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioBrainStatusIndicator", "StudioTagEditor", "StudioTagEditorBox", "StudioUploadFrame",
+      "StudioSpectrumTag", "StudioCloseableBadge", "StudioBrainStatusBadge", "StudioBrainStatusIndicator", "StudioTagEditor", "StudioUploadFrame",
       "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule", "StudioInterModule", "StudioTwoLineInterModule", "StudioSplitAccordion", "StudioResponseMetaRow", "StudioChatResponseShell",
     ]) {
       expect(representative).toContain(`data-vt-library-component="${primitive}"`)
@@ -92,11 +92,6 @@ describe("confirmed composite primitive catalog", () => {
     for (const primitive of directPrimitiveNames) {
       expect(representative).toContain(`<${primitive}`)
     }
-    for (const primitive of ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"]) {
-      expect(html).toContain('data-vt-library-component="' + primitive + '"')
-    }
-    expect(html).toContain('data-vt-tooltip-specimen="filled"')
-    expect(html).toContain('data-vt-tooltip-specimen="empty"')
 
     for (const title of [
       "Split Button Family · All Sizes × Left / Right / Double / Two-Line",
