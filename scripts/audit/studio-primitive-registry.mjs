@@ -304,7 +304,7 @@ export function buildRegistry(root = process.cwd()) {
   };
 
   const publicExports = barrel.exports.filter((entry) => /^Studio/.test(entry.exported) && !entry.typeOnly);
-  const publicRows = publicExports.map((entry) => {
+  const publicRows = report.publicExports.map((row) => "| `" + row.name + "` | " + row.status + " | " + (row.implementationFile ?? "unresolved") + " | " + row.exportChain.join(" → ") + " | " + (row.representativeMarker ? "yes" : "no") + " | " + (row.rendered ? "yes" : "no") + " |").join("\n");
     const binding = catalogBindings.find((item) => item.imported === entry.exported);
     const implementation = resolveExportSource(barrelPath, entry.exported);
     const marker = Boolean(binding && catalog.librarySpecimens.some((specimen) =>
@@ -458,7 +458,7 @@ export function renderMarkdown(report) {
   const cssImportRows = report.cssImportEdges.map((row) => "| `" + row.importer + "` | `" + row.specifier + "` | " + (row.resolved ? "`" + row.resolved + "`" : "external") + " | " + (row.exists ? "yes" : "no") + " |").join("\n");
   const cssConflictRows = report.duplicateSelectorPropertyPairs.map((row) => "| `" + row.selector + "` | `" + row.property + "` | " + row.occurrences + " | " + row.scope + " | " + row.owners.map((owner) => "`" + owner.file + ":" + (owner.line ?? "?") + "` = " + owner.value + (owner.important ? " !important" : "")).join("<br>") + " |").join("\n");
   const cssErrorRows = report.cssRows.filter((row) => row.parseDiagnostics.length).map((row) => "| `" + row.file + "` | " + row.parseDiagnostics.join("; ") + " |").join("\n") || "| — | None | — |";
-  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Export source | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|\n${publicRows}\n\n## Source-defined Studio declarations
+  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Resolved implementation | Re-export chain | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|---|\n${publicRows}\n\n## Source-defined Studio declarations
 
 This section includes locally exported Studio symbols, not only re-exports from the public barrel. It provides the source inventory needed to classify visual components separately from types, tokens, hooks, and helpers.
 
