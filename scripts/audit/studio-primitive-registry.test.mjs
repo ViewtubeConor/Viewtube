@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { analyzeCss, analyzeSource, buildRegistry } from "./studio-primitive-registry.mjs";
+import { analyzeCss, analyzeSource, buildRegistry, renderMarkdown } from "./studio-primitive-registry.mjs";
 
 test("parses aliased named imports, type-only imports, re-exports, and JSX local names", () => {
   const parsed = analyzeSource(`
@@ -158,6 +158,16 @@ test("resolves a public export through an intermediate barrel to its implementat
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+
+test("renders the full source and CSS audit report without missing report fields", () => {
+  const report = buildRegistry(process.cwd());
+  const markdown = renderMarkdown(report);
+  assert.match(markdown, /Source-defined Studio declarations/);
+  assert.match(markdown, /CSS cascade and override inventory/);
+  assert.match(markdown, /Potential selector\/property collisions/);
+  assert.match(markdown, /StudioTagEditorBox/);
 });
 
 test("target branch controls already in the barrel are classified as public exports", () => {
