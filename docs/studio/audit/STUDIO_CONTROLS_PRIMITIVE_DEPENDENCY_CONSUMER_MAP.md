@@ -212,3 +212,25 @@ A focused consumer check was completed after the initial map:
 **Updated recommendation:** the smallest cycle break is now strongly favored: remove only the value-toggle value/type re-export statements from `StudioControls.tsx`, retaining all direct public-barrel exports from `StudioValueToggles.tsx`. This keeps `StudioSplitShell` internal and avoids moving its implementation. Before implementation, run a final exact-import search over the complete branch and add a test that asserts the public barrel still exports every required toggle. Do not remove similarly named `StudioWordToggle` / `Studiotoggle` aliases; those are a separate component family.
 
 **Caveat:** GitHub code search is not a substitute for the local TypeScript registry and may not enumerate external consumers. The repository's current test source indicates that the toggle tests already use the dedicated module.
+
+
+## 11. Minimal cycle-boundary change applied on the audit branch
+
+**Implementation commit:** `c681dec249d1579953045542b579d71aa7641a58`
+
+The two compatibility re-export statements for the value-toggle family were removed from `src/studio-ui/primitives/StudioControls.tsx`:
+
+- Value exports: `StudioArrowToggle`, `StudioSideToggle`, `StudioDoubleSideToggle`, `StudioBarToggle`, `STUDIO_VALUE_TOGGLE_VARIANTS`.
+- Type exports: `StudioToggleAppearance`, `StudioArrowToggleProps`, `StudioSideToggleProps`, `StudioDoubleSideToggleProps`, `StudioBarToggleProps`.
+
+The owning module and public barrel remain unchanged. `src/studio-ui/index.ts` continues exporting all public value-toggle values and types from `StudioValueToggles.tsx`. `StudioSplitShell` remains internal and in `StudioControls.tsx`; no component implementation or markup was moved.
+
+### Regression contract added
+
+- `scripts/audit/studio-value-toggle-cycle.test.mjs`
+- `npm run test:studio-value-toggle-cycle`
+- Integrated into `npm run test:studio-controls`.
+
+The test checks that the aggregate no longer re-exports the toggle module, all six toggle values and seven associated public types remain available from the barrel, and the toggle implementation retains its internal `StudioSplitShell` dependency.
+
+**Verification limitation:** the repository is not mounted as a local checkout in this session, and the branch push did not trigger any GitHub Actions workflow. Therefore the new test, existing Studio Controls suite, typecheck and build have **not been executed** here. The source and package-script changes were re-fetched from the branch to confirm their committed contents; that is source verification, not a passing test run.
