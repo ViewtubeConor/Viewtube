@@ -92,7 +92,7 @@ test("real repository registry includes source declarations and CSS ownership ed
   assert.ok(report.sourceDeclarations.some(item => item.name === "StudioBarToggleTooltip"));
   assert.ok(report.sourceDeclarations.some(item => item.name === "StudioTagEditorBox"));
   assert.ok(report.stylesheetImports.some(item =>
-    item.importer.endsWith("StudioValueToggles.tsx") && item.specifier.includes("studio-bar-toggle-tooltip.css")
+    item.importer.endsWith("StudioBarToggleTooltip.tsx") && item.specifier.includes("studio-bar-toggle-tooltip.css")
   ));
 });
 
