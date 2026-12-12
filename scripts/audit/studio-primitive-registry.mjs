@@ -401,6 +401,8 @@ export function buildRegistry(root = process.cwd()) {
       publicStudioValueExports: publicRows.length,
       publicExportsWithRepresentatives: publicRows.filter((row) => row.status === "public-represented").length,
       publicExportGaps: publicRows.filter((row) => row.status !== "public-represented").length,
+      publicExportsWithResolvedImplementation: publicRows.filter((row) => Boolean(row.implementationFile)).length,
+      unresolvedPublicExportImplementations: publicRows.filter((row) => !row.implementationFile).length,
       catalogOnlyUnexportedSymbols: catalogOnlyRows.length,
       symbolsWithConsumers: consumerRows.length,
       unresolvedLocalImports: unresolved.length,
