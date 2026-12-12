@@ -1,6 +1,6 @@
 # Studio Controls CI and Defect Baseline Register
 
-**Status:** Baseline CI failures confirmed from GitHub Actions logs; two targeted fixes committed on the audit branch and pending verification  
+**Status:** Baseline CI failures confirmed from GitHub Actions logs; catalog, CSS, and Studio-specific typecheck fixes committed on the audit branch and pending verification  
 **Baseline commit:** `375f18cb8c7efb56c7082359e071070d9aa2c286`  
 **Baseline workflow:** ViewTube release gates, run #790 (`48907713738`)  
 **Audit PR:** #81 — draft  
@@ -86,7 +86,7 @@ The stylesheet had transparent inner field-slot rules and a filled input surface
 ## 4. Studio-specific TypeScript errors
 
 **Severity:** P1/P2  
-**Status:** Confirmed from baseline typecheck log; not yet fixed
+**Status:** Confirmed from baseline typecheck log; targeted fixes committed, pending verification
 
 The baseline `npm run typecheck` output includes these Studio-specific errors:
 
@@ -99,7 +99,9 @@ The baseline `npm run typecheck` output includes these Studio-specific errors:
 | `src/studio-ui/primitives/StudioValueToggles.tsx` line 303 | Number passed where literal type `4` is required | Word-counter option-count parameter has been inferred too narrowly from the default tuple length |
 | `src/studio-ui/primitives/StudioWordCounter.test.ts` line 32 | Literal `1` rejected where `4` is required | Same overly narrow option-count signature is exposed by a one-option test |
 
-The duplicate type export and word-counter literal inference are good consolidation candidates because they indicate duplicated type ownership and an over-narrow inferred API.
+**Branch changes:** The audit branch now removes the duplicate `StudioVideoOption` type from `StudioDashboardPrimitives` and keeps the richer dropdown type as the single public export; changes `StudioChoiceProps.checked` to optional to match the component's existing uncontrolled-state implementation; maps the Layout Builder's unsupported Micro textarea tier to Mini; widens the word-counter option-count parameter to `number`; and adds local React root/host setup to the square-icon-button group test.
+
+The duplicate type export and word-counter literal inference were consolidation/API defects, not just isolated compiler warnings. All changes are committed but still require typecheck and focused-test verification.
 
 ## 5. Non-Studio TypeScript errors
 
@@ -126,9 +128,9 @@ These are outside Studio Controls but block the full repository test suite. Keep
 
 1. **P1 — Catalog integration:** verify the new specimen-module integration and resolve the three public-export coverage failures.
 2. **P1 — Split field root transparency:** rerun the focused split foundation contract against the branch fix.
-3. **P1 — Typecheck:** fix the duplicate public type export and builder prop/type contract errors.
-4. **P2 — Test integrity:** repair undefined `root` and `host` references in the square-icon-button interaction test.
-5. **P2 — Word-counter API:** widen the option-count parameter to `number` and preserve one-option behavior.
+3. **P1 — Typecheck:** verify the canonical video-option type, optional choice state, and textarea tier mapping.
+4. **P2 — Test integrity:** verify the square-icon-button group test's isolated React root/host fixture.
+5. **P2 — Word-counter API:** verify the widened option-count parameter preserves one-option behavior.
 6. **P2 — Verify complete CI:** rerun the full suite and separate Studio failures from the non-Studio baseline blockers.
 
 ## 8. Verification ledger
@@ -137,10 +139,10 @@ These are outside Studio Controls but block the full repository test suite. Keep
 |---|---|---|---|
 | Three public exports missing from confirmed coverage | `audit:confirmed-catalog` failure | Integrated specimen module; required list, audits, and reachability tests updated | Pending |
 | Split shell transparent background contract | Focused split test failure | Added root transparent rule in `studio-control-fields.css` | Pending |
-| Duplicate `StudioVideoOption` export | Typecheck failure | None | No |
-| Layout Builder prop/type errors | Typecheck failure | None | No |
-| Square icon interaction test undefined variables | Typecheck failure | None | No |
-| Word-counter literal type mismatch | Typecheck failure | None | No |
+| Duplicate `StudioVideoOption` export | Typecheck failure | Removed duplicate; dropdown type remains canonical | Pending |
+| Layout Builder prop/type errors | Typecheck failure | Choice checked state made optional; textarea Micro maps to Mini | Pending |
+| Square icon interaction test undefined variables | Typecheck failure | Added local root/host fixture to group test | Pending |
+| Word-counter literal type mismatch | Typecheck failure | Widened `optionCount` to `number` | Pending |
 | Non-Studio type errors | Typecheck failure | None | No |
 | AI credit/provider usage failures | Full-suite test failure | None | No |
 
