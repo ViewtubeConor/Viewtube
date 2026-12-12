@@ -1,6 +1,6 @@
 # Studio Controls Comprehensive System Audit
 
-**Status:** Audit initiated; discovery only  
+**Status:** Audit initiated; source inventory, CSS parser, architecture decision, and initial defect repairs in progress  
 **Audit branch:** `audit/studio-controls-system-complete-2026-12-11`  
 **Baseline branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Scope:** Studio Controls source, catalog, Direct Primitives library, styles, tokens, interactions, tests, documentation, and governance.
@@ -117,7 +117,7 @@ Existing scripts should be reconciled and reused rather than creating a competin
 ### 3. Important nested designs need explicit inventory treatment
 
 - `StudioBarToggleTooltip` is a standalone component in `src/studio-ui/primitives/StudioBarToggleTooltip.tsx`, imported and used by `StudioValueToggles.tsx`. It has its own CSS file and a specimen-visible variant. It was absent from the baseline required-export list; the audit branch now adds it to required exports and mounts its standalone specimen.
-- `StudioTagEditorBox` is a standalone component in `src/studio-ui/primitives/StudioTagEditorBox.tsx`. Its own implementation adds `data-vt-library-component="StudioTagEditorBox"` and it has a dedicated CSS file. It is now used as the outer container of `StudioTagInputEditor`; the audit branch adds its independent specimen and required-export registration. Its runtime marker currently overrides the marker prop passed by the composite, which needs an explicit marker-ownership decision.
+- `StudioTagEditorBox` is a standalone component in `src/studio-ui/primitives/StudioTagEditorBox.tsx`. Its own implementation adds `data-vt-library-component="StudioTagEditorBox"` and it has a dedicated CSS file. It is now used as the outer container of `StudioTagInputEditor`; the audit branch adds its independent specimen and required-export registration. A root-marker ownership bug was confirmed and fixed on the audit branch: the box now preserves the explicit `StudioTagInputEditor` marker while defaulting to `StudioTagEditorBox` when used standalone; a regression test was added.
 - `StudioComponentGrid`, `StudioComponentGridCell`, and `StudioComponentGridRow` are explicitly included in taxonomy and catalog coverage. Audit the full 1–5 column, 1–3 row, gap, radius, placement, and span behavior, not only the representative specimen.
 - `StudioLayoutBuilder` and `StudioConfirmedModuleLayoutBuilder` are distinct concepts and must not be conflated with Component Grid.
 
@@ -285,3 +285,36 @@ The artifact list is a target structure. Existing reports should be reused or co
 - `9bb2758806a885f07de89d1da17e17d4ab5332dc` — tag-editor marker ownership finding.
 
 **Important:** These commits add audit documentation only. No production component, catalog, token, or CSS behavior has been changed.
+
+
+## Progress update — 2026-12-12
+
+### Completed or committed on the audit branch
+
+- Added a catalog architecture decision: metadata/policy belongs in a typed manifest; specimen JSX remains in family-oriented TSX modules; the confirmed catalog remains an orchestrator. The hardcoded, migration, and confirmed tracks are not to be merged wholesale.
+- Reconnected the previously stranded new-design specimen module and registered the three missing public exports as required specimens.
+- Added specimen reachability checks to the confirmed-catalog and public-export coverage audits.
+- Fixed the split-field outer-shell transparency contract.
+- Reconciled baseline Studio typecheck defects in the current source: duplicate `StudioVideoOption` ownership, textarea Micro-tier mapping, optional choice-control checked state, square-icon test fixture scope, and word-counter option-count typing.
+- Fixed the Tag Editor Box marker-ownership bug and added a dedicated standalone/composition regression test to the Studio Controls test suite.
+- Extended the AST registry to inventory locally exported Studio declarations and TSX-to-CSS import edges.
+- Added a PostCSS analysis layer that inventories CSS rules/declarations, `!important`, custom properties, variable references, `@import` edges, parse errors, and exact selector/property collision candidates.
+- Added a CI step to generate and upload the machine-readable source/CSS registry report as a short-lived workflow artifact.
+- Added the architecture, duplication, CSS, and CI defect registers.
+
+### Verification status
+
+- These changes are committed on the audit branch.
+- The current CI workflow is the verification gate. A passing source scan or successful file write is not treated as proof that tests pass.
+- The PostCSS collision report identifies candidates, not confirmed visual conflicts. Specificity, source order, media conditions, cascade layers, runtime DOM, and computed styles still require browser-level analysis.
+- No broad catalog or CSS refactor has been performed. The audit is deliberately separating evidence gathering from behavior-changing consolidation.
+
+### Next work
+
+1. Obtain the generated AST/PostCSS report and classify the highest-risk selector collisions and import paths.
+2. Complete re-export-chain and dependency graph coverage.
+3. Reconcile all exported designs and meaningful variants against Direct Representatives and family galleries.
+4. Verify all new specimen and marker changes in desktop/mobile browser layouts.
+5. Build a measured CSS ownership map and decide which correction layers are still required.
+6. Extract the confirmed catalog into family modules only after manifest parity is proven.
+7. Update the official task index and master governance documents with verified findings and implementation status.
