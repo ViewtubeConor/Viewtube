@@ -10,7 +10,6 @@ import {
 } from "recharts"
 import {
   useCanonicalRows,
-  useCanonicalWindowTotals,
   type AnalyticsWindow,
   type CanonicalMetricKey,
   type CanonicalVideoRow,
@@ -58,6 +57,20 @@ export const buildStudioDataVisualRows = (
     })
     .sort((a, b) => b.value - a.value)
 
+type SummaryMetric = Extract<CanonicalMetricKey, "views" | "subscribersGained" | "revenue">
+
+/** Sum only explicitly available canonical observations; null means no evidence. */
+export const sumAvailableStudioDataMetric = (
+  rows: readonly CanonicalVideoRow[],
+  metric: SummaryMetric,
+): number | null => {
+  const values = rows
+    .map((row) => row.metrics?.[metric])
+    .filter((cell) => cell?.availability === "available" && cell.value !== null && Number.isFinite(cell.value))
+  if (!values.length) return null
+  return values.reduce((sum, cell) => sum + (cell?.value ?? 0), 0)
+}
+
 const compactValue = (value: number): string => {
   if (!Number.isFinite(value)) return "—"
   if (Math.abs(value) >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`
@@ -78,7 +91,6 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
   const [metric, setMetric] = useState<VisualMetric>("views")
   const [pageIndex, setPageIndex] = useState(0)
   const rows = useCanonicalRows(windowValue)
-  const totals = useCanonicalWindowTotals(windowValue)
   const { budget: densityBudget } = useDataVisualDensityBudget("video-performance", 20)
   const allChartRows = useMemo(
     () => buildStudioDataVisualRows(rows, metric),
@@ -95,11 +107,14 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
     [allChartRows, activePage, densityBudget],
   )
 
+  const viewsTotal = sumAvailableStudioDataMetric(rows, "views")
+  const subscribersTotal = sumAvailableStudioDataMetric(rows, "subscribersGained")
+  const revenueTotal = sumAvailableStudioDataMetric(rows, "revenue")
   const stats = [
     { label: "VIDEOS", value: rows.length ? compactValue(rows.length) : "—" },
-    { label: "VIEWS", value: rows.length ? compactValue(totals.views) : "—", tone: "accent" as const },
-    { label: "SUBS GAINED", value: rows.length ? compactValue(totals.subscribersGained) : "—" },
-    { label: "REVENUE", value: rows.length ? moneyValue(totals.revenue) : "—", tone: "warn" as const },
+    { label: "VIEWS", value: viewsTotal === null ? "—" : compactValue(viewsTotal), tone: "accent" as const },
+    { label: "SUBS GAINED", value: subscribersTotal === null ? "—" : compactValue(subscribersTotal) },
+    { label: "REVENUE", value: revenueTotal === null ? "—" : moneyValue(revenueTotal), tone: "warn" as const },
   ]
 
   return (
