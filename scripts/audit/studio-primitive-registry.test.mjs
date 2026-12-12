@@ -84,6 +84,18 @@ test("builds a derived public-export and consumer graph from the existing catalo
   }
 });
 
+
+test("real repository registry includes source declarations and CSS ownership edges", () => {
+  const report = buildRegistry(process.cwd());
+  assert.ok(report.summary.studioExportedDeclarations > 0);
+  assert.ok(report.summary.stylesheetImportEdges > 0);
+  assert.ok(report.sourceDeclarations.some(item => item.name === "StudioBarToggleTooltip"));
+  assert.ok(report.sourceDeclarations.some(item => item.name === "StudioTagEditorBox"));
+  assert.ok(report.stylesheetImports.some(item =>
+    item.importer.endsWith("StudioValueToggles.tsx") && item.specifier.includes("studio-bar-toggle-tooltip.css")
+  ));
+});
+
 test("target branch controls already in the barrel are classified as public exports", () => {
   const root = process.cwd();
   const report = buildRegistry(root);
