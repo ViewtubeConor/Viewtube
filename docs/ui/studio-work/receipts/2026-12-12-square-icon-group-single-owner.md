@@ -3,7 +3,7 @@
 - Receipt: R-2026-12-12-02
 - Status: OPEN
 - Tasks: STUDIO-22, STUDIO-40
-- Branch/Commit: `fix/studio-square-icon-group-single-owner-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> pending
+- Branch/Commit: `fix/studio-square-icon-group-single-owner-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> test-first `f84bc94ccf81699e341fefbcdd1d536f8a50f83c`; implementation `a4df694cb6756a210c633399457a52649567e601`
 
 ## Pre-work
 
@@ -62,3 +62,48 @@ Verification to run:
 
 Known blockers:
 - GitHub connector can edit source files but cannot execute npm tests, build/typecheck, or browser screenshot capture in this session. This PR must remain unverified until those commands and visual checks run in an executable environment.
+
+## Post-work — implementation committed; verification remains open
+
+Canonical owner:
+- `src/styles/studio-split-icon-section.css` now owns the square icon group shell, child sizing and internal dividers.
+- `src/styles/studio-control-entry.css` loads the canonical geometry owner after the requested-refinements layer.
+- The retired `studio-square-icon-group-dividers.css` no longer exists or imports.
+
+Files changed:
+- `package.json`
+- `scripts/audit/split-icon-single-source.test.mjs`
+- `src/styles/studio-control-entry.css`
+- `src/styles/studio-split-icon-section.css`
+- Deleted `src/styles/studio-square-icon-group-dividers.css`
+- This receipt and `docs/ui/studio-work/tasks.json`
+
+Before/after screenshots:
+- Not captured. Browser/runtime access is unavailable in this session; visual verification remains outstanding.
+
+Tests/build/runtime evidence:
+- Test-first changes committed before the CSS implementation.
+- Added assertions that the duplicate sheet is absent, group border/divider rules are palette-colored, and the canonical geometry layer follows requested refinements.
+- Wired `split-icon-single-source.test.mjs` into `npm run test:studio-control-css-ownership`.
+- Tests were **not executed**; no RED/GREEN result is claimed.
+- Build/typecheck and desktop/mobile interaction screenshots were not run.
+
+Fixed in source:
+- Consolidated effective square group width arithmetic, face width, divider width and button-face layout into the canonical stylesheet.
+- Moved canonical split geometry after the requested-refinements layer so it remains authoritative without a second imported sheet.
+- Changed square-group outer border and divider strokes from black to the secondary VT12 semantic-pair color.
+- Removed the duplicate stylesheet and its entry import.
+- Kept React markup, group selection behavior and circle icon sizing unchanged.
+
+Remaining:
+- Run `npm run test:studio-control-css-ownership`, `npm run test:studio-controls`, and `npm run build`.
+- Verify desktop/mobile widths and selected/focus states with analyzed screenshots.
+- Confirm actual computed group width and square face geometry at all five size tiers.
+- Broader STUDIO-22 override cleanup and remaining STUDIO-40 checklist/split-left work remain open.
+
+Blocked/at-risk:
+- No executable repository checkout/browser is available through the current GitHub connector.
+- This must remain a draft until tests/build/runtime checks run.
+
+Exact next action:
+- Open a draft PR against the actual default branch, then run the listed checks in an executable checkout before requesting merge.
