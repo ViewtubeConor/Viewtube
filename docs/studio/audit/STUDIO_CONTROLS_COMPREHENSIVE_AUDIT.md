@@ -257,7 +257,9 @@ The first 2026-12-11 measurements below were taken from the older recovery branc
 - Reconciled baseline Studio typecheck defects in the current source: duplicate `StudioVideoOption` ownership, textarea Micro-tier mapping, optional choice-control checked state, square-icon test fixture scope, and word-counter option-count typing.
 - Fixed the Tag Editor Box marker-ownership bug and added a dedicated standalone/composition regression test to the Studio Controls test suite.
 - Extended the AST registry to inventory locally exported Studio declarations and TSX-to-CSS import edges.
-- Added a PostCSS analysis layer that inventories CSS rules/declarations, `!important`, custom properties, variable references, `@import` edges, parse errors, and exact selector/property collision candidates.
+- Added a PostCSS analysis layer that inventories CSS rules/declarations, `!important`, custom properties, variable references, `@import` edges, parse errors, at-rule contexts, and exact selector/property collision candidates.
+- Added export-chain resolution so the registry can trace public barrel exports through intermediate re-export modules to their implementation file.
+- Corrected the audit parser's CSS-variable regex after CI caught an invalid expression; corrected the new specimen component's displayName; removed the duplicate split-badge perimeter from the family stylesheet; and made the Chat Composer Dock action contract layout-aware so Brain's field-owned Send action does not require an empty dock-level action.
 - Added a CI step to generate and upload the machine-readable source/CSS registry report as a short-lived workflow artifact.
 - Added the architecture, duplication, CSS, CI defect, and VT12 color-role migration registers.
 - Expanded `StudioConfirmedNewDesignSpecimens` to show filled and empty tooltip states plus all five supported size tiers for `StudioLabeledDoubleSideToggle` and `StudioTagEditorBox`; added an SSR regression test and included it in `test:studio-controls`.
@@ -265,6 +267,7 @@ The first 2026-12-11 measurements below were taken from the older recovery branc
 ### Verification status
 
 - These changes are committed on the audit branch.
+- CI run #854 on commit `6c2dea94` passed production build, local smoke, calendar contracts, Gemini governance, Brain quality loop and conversation handoff. It failed source governance on the CSS-variable regex, static quality on the new specimen displayName and Brain composer action contract, focused contracts on the duplicate split-badge perimeter, and full-suite tests on the existing AI-credit/provider-usage failures. The first three Studio findings have been corrected in later commits; a fresh current-head run is still required.
 - The current CI workflow is the verification gate. A passing source scan or successful file write is not treated as proof that tests pass.
 - The PostCSS collision report identifies candidates, not confirmed visual conflicts. Specificity, source order, media conditions, cascade layers, runtime DOM, and computed styles still require browser-level analysis.
 - No broad catalog or CSS refactor has been performed. The audit is deliberately separating evidence gathering from behavior-changing consolidation.
