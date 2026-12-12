@@ -1138,57 +1138,52 @@ describe("StudioSideTextCounterIcon confirmed-library registration", () => {
 
 
 describe("SideTextCounter-based split text-input confirmed-library registration", () => {
-  it("registers all four public primitives in the Standard representative ledger", () => {
+  it("registers only the active split-left and split-right inputs in the Standard representative ledger", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
     const representativeStart = source.indexOf("const ConfirmedDirectPrimitiveRows")
     const representativeEnd = source.indexOf("const ConfirmedStudioCounterFamily", representativeStart)
     const representative = source.slice(representativeStart, representativeEnd)
-    for (const name of ["StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput"]) {
+    for (const name of ["StudioSplitLeftTextInput", "StudioSplitRightTextInput"]) {
       expect(representative).toContain('data-vt-library-component="' + name + '"')
       expect(representative).toContain("<" + name)
     }
+    expect(representative).not.toContain("StudioSplitTextInput")
+    expect(representative).not.toContain("StudioDoubleSplitTextInput")
   })
 
-  it("gives each split input its own five-size production module", () => {
+  it("gives the active split-left and split-right inputs their own five-size modules", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
-    const moduleNames = [
-      "ConfirmedStudioSplitTextInputFamily",
-      "ConfirmedStudioSplitLeftTextInputFamily",
-      "ConfirmedStudioSplitRightTextInputFamily",
-      "ConfirmedStudioDoubleSplitTextInputFamily",
-    ]
-    const titles = [
-      "StudioSplitTextInput · Left / Right / Double · Five Sizes",
-      "StudioSplitLeftTextInput · Five Sizes",
-      "StudioSplitRightTextInput · Five Sizes",
-      "StudioDoubleSplitTextInput · Five Sizes",
-    ]
-    const primitives = ["StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput"]
-    for (let index = 0; index < moduleNames.length; index++) {
-      const start = source.indexOf("const " + moduleNames[index])
-      const end = source.indexOf("\nconst ", start + 1)
+    for (const [name, title] of [
+      ["ConfirmedStudioSplitLeftTextInputFamily", "StudioSplitLeftTextInput · Five Sizes"],
+      ["ConfirmedStudioSplitRightTextInputFamily", "StudioSplitRightTextInput · Five Sizes"],
+    ]) {
+      const start = source.indexOf("const " + name)
+      const end = source.indexOf("\\nconst ", start + 1)
       expect(start).toBeGreaterThanOrEqual(0)
-      expect(source).toContain('title="' + titles[index] + '"')
-      expect(source).toContain("<" + moduleNames[index] + " />")
+      expect(source).toContain('title="' + title + '"')
       const moduleSource = source.slice(start, end < 0 ? source.length : end)
       for (const size of ["supreme", "standard", "compact", "mini", "micro"]) {
         expect(moduleSource).toContain('"' + size + '"')
       }
-      expect(moduleSource).toContain('primitive="' + primitives[index] + '"')
     }
   })
 
-  it("uses the public Studio UI exports and shared SideTextCounter field styles", () => {
+  it("keeps legacy generic/double split inputs out of the public barrel while retaining source compatibility", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
     const barrel = readFileSync(resolve(process.cwd(), "src/studio-ui/index.ts"), "utf8")
     const controls = readFileSync(resolve(process.cwd(), "src/studio-ui/primitives/StudioControls.tsx"), "utf8")
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8")
-    expect(catalog).toContain('from "../../studio-ui"')
-    for (const name of ["StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput"]) {
+    for (const name of ["StudioSplitLeftTextInput", "StudioSplitRightTextInput"]) {
       expect(barrel).toContain(name)
+      expect(catalog).toContain(name)
       expect(controls).toContain("export const " + name)
     }
-    expect(fields).toContain(".vt-studio-split-text-input input.vt-studio-side-text-counter__input")
+    for (const name of ["StudioSplitTextInput", "StudioDoubleSplitTextInput"]) {
+      expect(barrel).not.toMatch(new RegExp("\\\\b" + name + "\\\\b"))
+      expect(catalog).not.toContain(name)
+      expect(controls).toContain("export const " + name)
+    }
+    expect(fields).toContain("html body .vt-studio-side-text-counter")
     expect(fields).toContain("--vt-field-fill-rest")
     expect(fields).toContain("--vt-field-fill-focus")
   })
