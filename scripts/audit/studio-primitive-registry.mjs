@@ -153,11 +153,20 @@ export function analyzeCss(source, fileName = "unknown.css") {
         line: declaration.source?.start?.line ?? null,
       });
     });
-    if (declarations.length) rules.push({
-      selector: rule.selector,
-      line: rule.source?.start?.line ?? null,
-      declarations,
-    });
+    if (declarations.length) {
+      const atRules = [];
+      let parent = rule.parent;
+      while (parent && !parent.type?.includes("root")) {
+        if (parent.type === "atrule") atRules.unshift(`@${parent.name} ${parent.params}`.trim());
+        parent = parent.parent;
+      }
+      rules.push({
+        selector: rule.selector,
+        line: rule.source?.start?.line ?? null,
+        atRules,
+        declarations,
+      });
+    }
   });
 
   return {
@@ -373,7 +382,7 @@ export function buildRegistry(root = process.cwd()) {
       for (const declaration of rule.declarations) {
         const key = rule.selector + "\\u0000" + declaration.property;
         const owners = cssDeclarationOwners.get(key) ?? [];
-        owners.push({ file: row.file, line: declaration.line, value: declaration.value, important: declaration.important });
+        owners.push({ file: row.file, line: declaration.line, value: declaration.value, important: declaration.important, atRules: rule.atRules });
         cssDeclarationOwners.set(key, owners);
       }
     }
@@ -382,7 +391,15 @@ export function buildRegistry(root = process.cwd()) {
     .filter(([, owners]) => owners.length > 1)
     .map(([key, owners]) => {
       const [selector, property] = key.split("\\u0000");
-      return { selector, property, occurrences: owners.length, owners };
+      const contexts = new Set(owners.map((owner) => JSON.stringify(owner.atRules)));
+      return {
+        selector,
+        property,
+        occurrences: owners.length,
+        contextCount: contexts.size,
+        scope: contexts.size === 1 ? "same-context-overlap" : "cross-context-variant-or-overlap",
+        owners,
+      };
     })
     .sort((a, b) => a.selector.localeCompare(b.selector) || a.property.localeCompare(b.property));
 
