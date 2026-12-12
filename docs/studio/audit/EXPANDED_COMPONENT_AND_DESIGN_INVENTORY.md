@@ -256,3 +256,10 @@ A source-level comparison confirms that `src/studio-ui/primitives/StudioControls
 | `StudioIconRailTextInput.tsx` | Deprecated legacy-name aliases to the split text-input implementations | Preserve while legacy consumers exist; do not count as a second implementation |
 
 **Consolidation decision:** Do not delete these shims as “duplicate files.” The meaningful refactor candidate is the 3,600+ line canonical module: extract cohesive families only after mapping helper dependencies, import consumers, prop contracts, and CSS/style-entry ownership. Keep `StudioControls.tsx` as a facade if extraction occurs so current import paths and names remain stable. Avoid moving style imports or changing cascade order as a side effect of component extraction.
+
+
+## 14. Taxonomy type drift
+
+The active catalog taxonomy has 16 family IDs and 16 display titles (plus the Representatives and Unsorted buckets), but the exported `ConfirmedCatalogFamilyName` type still contains only seven broad legacy labels. The active catalog module re-exports this type, while repository search did not find an active in-repository consumer of the type itself.
+
+Treat this as stale public type metadata, not as a reason to collapse the current taxonomy. Before changing it, check downstream consumers. The likely correction is to derive the type from the literal family metadata titles plus the two special bucket labels, with a type-level test that every active family title is assignable. Preserve the old union under a clearly marked compatibility name only if a real consumer requires it.
