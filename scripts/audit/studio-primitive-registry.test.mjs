@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { analyzeSource, buildRegistry } from "./studio-primitive-registry.mjs";
+import { analyzeCss, analyzeSource, buildRegistry } from "./studio-primitive-registry.mjs";
 
 test("parses aliased named imports, type-only imports, re-exports, and JSX local names", () => {
   const parsed = analyzeSource(`
@@ -23,6 +23,22 @@ test("parses aliased named imports, type-only imports, re-exports, and JSX local
   assert.deepEqual(parsed.jsxTags.sort(), ["Button", "StudioTextInput"]);
 });
 
+
+
+test("parses CSS selectors, declarations, important overrides, custom properties and imports", () => {
+  const report = analyzeCss(`
+    @import "./tokens.css";
+    .field, .field input { --field-fill: pink; background: var(--field-fill); }
+    html body .field { background: transparent !important; }
+  `, "src/styles/field.css");
+
+  assert.equal(report.imports[0], "./tokens.css");
+  assert.equal(report.declarationCount, 3);
+  assert.equal(report.importantDeclarations, 1);
+  assert.ok(report.variableReferences.includes("--field-fill"));
+  assert.ok(report.customProperties.includes("--field-fill"));
+  assert.deepEqual(report.rules.map(rule => rule.selector), [".field, .field input", "html body .field"]);
+});
 
 test("inventories locally exported Studio declarations and stylesheet dependencies", () => {
   const parsed = analyzeSource(`
