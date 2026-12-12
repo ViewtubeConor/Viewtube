@@ -240,3 +240,48 @@ The artifact list is a target structure. Existing reports should be reused or co
 | Simplification | Not started | Evidence-based removal/consolidation proposals |
 
 **No production component behavior has been changed by this audit charter.**
+
+
+## Progress update — 2026-12-11
+
+### Repository work completed
+
+- Created dedicated audit branch `audit/studio-controls-system-complete-2026-12-11` from `fix/studio-controls-regression-recovery-2026-10-31`.
+- Added this audit charter.
+- Added `docs/studio/audit/INITIAL_ARCHITECTURE_AND_SOURCE_OF_TRUTH_FINDINGS.md`.
+- Reconciled the Studio public barrel against the catalog's required-export and non-specimen lists.
+- Inspected the catalog/taxonomy boundary, the layout-builder shared registry, the catalog chrome/module wrappers, and the main CSS entry cascade.
+- Recorded a source-level Tag Input Editor marker ownership conflict.
+
+### Confirmed initial measurements
+
+- 129 public value exports in `src/studio-ui/index.ts`.
+- 68 catalog module inventory titles.
+- 99 required specimen exports.
+- 29 documented non-specimen exclusions.
+- 101 unique names in the Direct Representatives block.
+- 104 unique library marker names in the catalog source.
+- Three public exports remain unclassified for specimen/exclusion coverage: `StudioLabeledDoubleSideToggle`, `StudioBarToggleTooltip`, and `StudioTagEditorBox`.
+- The active Studio CSS entry imports 25 stylesheets. A raw scan counted approximately 651 `!important` declarations across those imports; semantic cascade conflicts remain to be verified.
+- The taxonomy inventory and the catalog's rendered module structure are separately maintained; the coverage script checks their synchronization, but the inventory is not the runtime source used to render the catalog.
+
+### Phase status
+
+| Phase | Status | Evidence / remaining work |
+|---|---|---|
+| 0. Baseline and scope freeze | In progress | Dedicated branch and source baseline selected; exact baseline commit and full source manifest still need recording. |
+| 1. Exhaustive discovery | In progress | Public export/catalog counts reconciled; full primitive, consumer, CSS, token, and composition discovery remains. |
+| 2. Design decomposition | In progress | Three unclassified public exports and nested tag editor/tooltip designs identified; full variant/state inventory remains. |
+| 3. Architecture and rule analysis | In progress | Initial architecture and CSS cascade report committed; full dependency and selector/property ownership maps remain. |
+| 4. Defect and quality analysis | In progress | Tag Input Editor marker-prop override identified; runtime, accessibility, responsive, performance, and historical bug reconciliation remain. |
+| 5. Consolidation decisions | Not started | Requires complete evidence and dependency map. |
+| 6. Implementation and verification | Not started | No production behavior changes made; fixes require tests and visual verification. |
+| 7. Governance and closeout | Not started | Final register, task-index reconciliation, aggregate audit, and PR remain. |
+
+### Current audit commits
+
+- `597e612971609c075f312544f16122de6408ec50` — audit charter.
+- `e8b3d6e96e8a563bff83a95d84f5006bb65d0a61` — initial architecture/source-of-truth report.
+- `9bb2758806a885f07de89d1da17e17d4ab5332dc` — tag-editor marker ownership finding.
+
+**Important:** These commits add audit documentation only. No production component, catalog, token, or CSS behavior has been changed.
