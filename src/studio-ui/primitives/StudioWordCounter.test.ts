@@ -28,6 +28,11 @@ describe("shared Studio word-counter domain", () => {
     expect(resolveStudioWordCounterOptions(["LOW", "HIGH"])).toEqual(["LOW", "HIGH"]);
   });
 
+  it("accepts a runtime option count rather than only the canonical four", () => {
+    const optionCount: number = 3;
+    expect(normalizeStudioWordCounterIndex(4, optionCount)).toBe(1);
+  });
+
   it("keeps a one-option domain stable", () => {
     expect(normalizeStudioWordCounterIndex(99, 1)).toBe(1);
   });
