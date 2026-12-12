@@ -1,0 +1,197 @@
+# Studio Controls — Primitive Dependency & Consumer Map
+
+**Branch:** `audit/studio-controls-system-complete-2026-12-11`  
+**Status:** Static source map from the branch; no implementation changes.  
+**Primary sources:** `src/studio-ui/primitives/StudioControls.tsx`, `StudioValueToggles.tsx`, `src/studio-ui/index.ts`, dedicated primitive entry files, and in-repository importers.
+
+## Executive summary
+
+The active Studio Controls system is not a collection of independent one-component files. It is a hybrid architecture:
+
+- `StudioControls.tsx` is a large implementation module (3,634 lines; 167,308 characters) and a compatibility facade.
+- `StudioValueToggles.tsx` is a dedicated implementation module (452 lines; 24,332 characters) but is re-exported from `StudioControls.tsx`.
+- Several dedicated primitive files are thin compatibility entry points that re-export implementations from `StudioControls.tsx`.
+- The public barrel `src/studio-ui/index.ts` mixes exports from the aggregate module and dedicated modules.
+- The Confirmed Primitive Library also mixes public-barrel imports with direct module imports.
+
+The most useful next consolidation is not a wholesale file split. It is to formalize ownership and break the value-toggle cycle with the smallest safe change.
+
+## 1. Confirmed module dependency cycle
+
+```mermaid
+flowchart LR
+  A["StudioControls.tsx\n3,634 lines"] -->|"re-exports values + types"| B["StudioValueToggles.tsx\n452 lines"]
+  B -->|"imports StudioSplitShell"| A
+  C["src/studio-ui/index.ts"] -->|"exports toggle API directly"| B
+  C -->|"exports main control API"| A
+```
+
+**Confirmed source edges:**
+1. `StudioControls.tsx` re-exports toggle values and types from `./StudioValueToggles` near the end of the file.
+2. `StudioValueToggles.tsx` imports `StudioSplitShell` from `./StudioControls`.
+3. `src/studio-ui/index.ts` already exports the public toggle API directly from `./primitives/StudioValueToggles`.
+
+**Runtime status:** The cycle is confirmed in source. No runtime exception or initialization bug has been demonstrated in this audit.
+
+### Preferred low-risk cycle resolution
+
+Before extracting `StudioSplitShell`, test the smaller change:
+
+- Remove the compatibility re-export of toggle values/types from `StudioControls.tsx`.
+- Keep the existing direct public-barrel exports from `StudioValueToggles.tsx`.
+- Keep `StudioSplitShell` internal and in its current module for this first pass, consistent with the D6 decision in `docs/domains/studio-controls/CPL_PARITY_DECISIONS.md`.
+- Search all in-repository production and test imports for direct imports of toggle symbols from `StudioControls`; migrate any found to `StudioValueToggles` or the public barrel.
+- Add a dependency-cycle contract test and run toggle, split-shell, layout-builder, dropdown, upload-frame and catalog tests.
+
+This removes the back-edge without moving a shared implementation or changing the public barrel. If external consumers rely on the old internal path, retain a deprecated facade only if it can be implemented without recreating the cycle. If the smaller change is not viable, the fallback is to extract the shell into a dependency-neutral internal module, not to export it publicly.
+
+## 2. StudioControls direct import consumers
+
+The following active source files directly import from `StudioControls.tsx` or from its compatibility entry points. This inventory is based on source retrieval from the audit branch. It is a static map, not a runtime execution trace.
+
+### Primitive-to-primitive consumers
+
+| Importer | What it obtains from the aggregate module | Ownership classification |
+|---|---|---|
+| `StudioDropdown.tsx` | `StudioDropdown` and related types, re-export only | Deprecated compatibility entry |
+| `StudioSimpleDropdown.tsx` | `StudioSimpleDropdown` and related types, re-export only | Deprecated compatibility entry |
+| `StudioSplitTextInput.tsx` | Split text input family and types, re-export only | Compatibility entry; implementation remains aggregate |
+| `StudioIconRailTextInput.tsx` | Legacy icon-rail names mapped to split text inputs | Deprecated alias facade |
+| `StudioPanelModule.tsx` | `StudioTextBox` | Shared primitive consumer |
+| `StudioResourceSplitButton.tsx` | `StudioSpectrumTag`, `StudioSplitIconSection` | Shared primitive consumer |
+| `StudioBetaButtonDesignModule.tsx` | Button and icon-button families | Shared primitive consumer |
+| `StudioUploadFrame.tsx` | Internal `StudioSplitShell` | Shared internal composition consumer |
+| `StudioTagInputEditor.tsx` | Closeable/spectrum tags, square icon button, text input | Compound primitive consumer |
+| `StudioMultiSectionModule.tsx` | `StudioTextBox` | Shared primitive consumer |
+| `StudioCalendarPrimitives.tsx` | Closeable/spectrum tags | Compound primitive consumer |
+| `StudioInteractiveChecklist.tsx` | Spectrum tag, split text input, text input, top split module, checkbox | Compound primitive consumer |
+| `StudioLayoutBuilder.tsx` | Imports value toggles directly from `StudioValueToggles`; imports text input/textarea directly from dedicated modules | Composition consumer; not a reason to re-export toggles from aggregate |
+| `StudioVideoCatalogDropdown.tsx` | Split text input, internal `StudioSplitShell`, spectrum tag | Compound primitive consumer |
+
+### Application, feature and catalog consumers
+
+| Importer | Imported controls / families |
+|---|---|
+| `src/components/brain/BrainStatusIndicatorShowcase.tsx` | Brain status indicator |
+| `src/components/studio-hub/StudioHubProductionButtonCatalog.tsx` | Button and split-left button |
+| `src/components/metadata/EducationTimestampNotes.tsx` | Text area |
+| `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx` | Closeable badge, square icon button, text input |
+| `src/views/vault/VaultVideoWorkbench.tsx` | Text box |
+| `src/components/subtoolbox/SubToolboxCompoundPrimitives.tsx` | Split-left button |
+| `src/views/vault/VaultImageWorkbench.tsx` | Side text counter, square icon button, text box |
+| `src/components/subtoolbox/VaultAssetModule.tsx` | Spectrum tag |
+| `src/components/projects/ProjectKanbanWorkspace.tsx` | Text input |
+| `src/components/subtoolbox/SubToolboxSplitPrimitives.tsx` | Split-left button and props |
+| `src/components/subtoolbox/SubToolboxPrimitives.tsx` | Word toggle, text box, input/textarea aliases, switch and choice aliases |
+| `src/components/metadata/CanonicalMetadataSections.tsx` | Text input and text area |
+| `src/components/studio-hub/StudioHubCompletePrimitiveCatalog.tsx` | Broad catalog of buttons, badges, dropdowns, counters, sliders, text fields, switches, upload frame |
+| `src/components/studio-hub/StudioHubPrimitiveMigrationCatalog.tsx` | Migration catalog for buttons, dropdowns, counters, sliders and fields |
+| `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` | Core confirmed catalog controls via aggregate import, plus many dedicated-module imports |
+| `src/views/CreatorVaultOS.tsx` | Legend dropdown, spectrum tag, textarea, textbox, text input, upload frame |
+
+**Static count:** 14 primitive-to-primitive importer paths and 16 application/catalog importer paths were inspected. The list should be refreshed by running the TypeScript registry on a local checkout before any import migration is merged.
+
+## 3. SplitShell consumers and ownership
+
+`StudioSplitShell` is intentionally not exported from the public barrel. The current source and direct consumers show it is an internal composition primitive.
+
+| Source | Usage |
+|---|---|
+| `StudioControls.tsx` | Owns the implementation and uses it for split buttons, dropdowns, split text inputs and related compositions |
+| `StudioValueToggles.tsx` | Imports it for arrow, side, bar and double-side toggle families |
+| `StudioUploadFrame.tsx` | Imports it for upload-frame split anatomy |
+| `StudioVideoCatalogDropdown.tsx` | Imports it for catalog dropdown split anatomy |
+
+The ownership docs state that `StudioSplitShell` is internal and that `StudioControls.tsx` and `StudioValueToggles.tsx` retain the production markup/interaction. The D6 parity decision also explicitly says `StudioSplitShell` stays internal. These constraints argue against exporting the shell merely to fix the cycle.
+
+**Resolution order:** first remove the unnecessary aggregate re-export of `StudioValueToggles`, because the public barrel already exports that family directly. Only extract the shell if the dependency audit shows another unavoidable cycle or a better ownership boundary.
+
+## 4. Dedicated modules that are currently facades
+
+| File | Current implementation status | Recommendation |
+|---|---|---|
+| `StudioDropdown.tsx` | 4-line deprecated re-export of implementation in `StudioControls.tsx` | Keep as a compatibility path until consumer/external usage is proven absent; eventual implementation owner should be dedicated dropdown module |
+| `StudioSimpleDropdown.tsx` | 4-line deprecated re-export of implementation in `StudioControls.tsx` | Fold as the `simple` variant of `StudioDropdown` as recorded in D6; retain facade only if needed |
+| `StudioSplitTextInput.tsx` | 15-line re-export of implementations in `StudioControls.tsx` | Do not treat as a second implementation; choose one canonical module location after CSS and test ownership is mapped |
+| `StudioIconRailTextInput.tsx` | 8-line deprecated alias facade mapping older names to split text input exports | Keep alias ledger; deprecate only after consumer search and migration |
+| `StudioTextInput.tsx` | Real dedicated implementation imported by `StudioControls.tsx` and directly by other primitives | Canonical implementation should remain here |
+| `StudioTextArea.tsx` | Real dedicated implementation imported by `StudioControls.tsx` and directly by other primitives | Canonical implementation should remain here |
+| `StudioValueToggles.tsx` | Real dedicated toggle implementation, re-exported by aggregate module and public barrel | Canonical implementation should remain here |
+
+The current source has a split between implementation ownership and filename/API ownership. The facade files are not duplicate component implementations, but they do add navigation and maintenance overhead.
+
+## 5. Public barrel import policy
+
+The public barrel `src/studio-ui/index.ts` currently:
+- Exports the main control family from `./primitives/StudioControls`.
+- Exports the value-toggle family directly from `./primitives/StudioValueToggles`.
+- Exports many later families directly from dedicated primitive modules.
+- Exports `StudioDropdown` through the compatibility facade `./primitives/StudioDropdown`.
+- Does not export `StudioSplitShell`, consistent with its internal-only status.
+
+The Confirmed Primitive Library imports some controls from `../../studio-ui`, some from `../../studio-ui/primitives/StudioControls`, and some directly from dedicated primitive modules. This creates a split test contract: a specimen may work through a private implementation import even if the public API is absent or broken.
+
+**Recommendation:** use the public barrel for public-API specimens and consumer examples. Allow direct implementation imports only for internal compositions and explicitly mark those cases in the catalog manifest.
+
+## 6. Large-module decomposition candidates
+
+Do not split `StudioControls.tsx` by arbitrary line ranges. Extract by family and dependency direction, with tests and CSS ownership following each family.
+
+| Candidate family | Current implementation location | Extraction priority | Notes |
+|---|---|---:|---|
+| Split shell + split icon section | `StudioControls.tsx` | P1, after cycle fix | Keep internal; shared by buttons, fields, upload frame, video catalog, toggles |
+| Dropdowns | `StudioControls.tsx` | P1 | D6 already directs `StudioSimpleDropdown` into `StudioDropdown`; move implementation only with menu/focus contracts |
+| Split text inputs | `StudioControls.tsx` | P1 | Existing facade file is already present; align implementation and CSS ownership before moving |
+| Buttons + split buttons | `StudioControls.tsx` | P2 | Many consumers; preserve all button variants and split geometry contracts |
+| Badges + tags | `StudioControls.tsx` | P2 | Compound consumers include tag editor, calendar and vault |
+| Choices/switches/word toggles | `StudioControls.tsx` | P2 | Aliases/casing require consumer map |
+| Counters/steppers/sliders | `StudioControls.tsx` plus dedicated toggle family | P2 | Shared rail behavior and size-tier tests are critical |
+| Text input/textarea | Dedicated modules | Keep | Already have canonical implementations |
+
+## 7. Alias and compatibility ledger
+
+| Alias / wrapper | Canonical target | Current status |
+|---|---|---|
+| `Studioarea` | `StudioTextArea` | Alias declared in aggregate module |
+| `StudioSwitch` | `Studioswitch` | Alias declared in aggregate module |
+| `StudioWordToggle` | `Studiotoggle` | Alias declared in aggregate module |
+| `StudioDropdown.tsx` | `StudioDropdown` in `StudioControls.tsx` | Deprecated re-export facade |
+| `StudioSimpleDropdown.tsx` | `StudioSimpleDropdown` / `StudioDropdown` simple variant | Deprecated re-export facade |
+| `StudioSplitTextInput.tsx` | Split input family in `StudioControls.tsx` | Re-export facade |
+| `StudioIconRailTextInput.tsx` | Split text input family | Deprecated legacy aliases |
+| `StudioInput` | `StudioTextInput` implementation | Exported from dedicated text input module and re-exported by aggregate |
+| `StudioNumberInput` | `StudioTextInput` with `type="number"` | Thin behavioral wrapper, not a duplicate input implementation |
+
+Do not infer that an alias is removable just because it is a one-line assignment. Search production and test consumers, then check historical/public import compatibility.
+
+## 8. Audit and test implications
+
+The repository already has a TypeScript/PostCSS registry engine at `scripts/audit/studio-primitive-registry.mjs`. It parses source using the TypeScript compiler API, follows local import edges, records Studio-prefixed imported bindings, notes whether an imported local name appears as JSX, traverses catalog-reachable modules, and analyzes CSS rules/imports.
+
+This is the correct foundation for generating the full machine-readable dependency graph. It should be the single canonical report generator rather than duplicating its work with another regex-based registry.
+
+**Focused tests to run after a cycle or extraction change:**
+- `src/studio-ui/primitives/StudioValueToggles.test.tsx`
+- `src/studio-ui/primitives/StudioControls.test.tsx`
+- `src/studio-ui/primitives/StudioControls.react-hooks.test.ts`
+- `src/studio-ui/primitives/StudioControls.migration.test.tsx`
+- `src/studio-ui/primitives/StudioControls.hold-repeat.test.tsx`
+- `src/studio-ui/primitives/StudioSplitTextInput.test.tsx`
+- `src/studio-ui/primitives/StudioUploadFrame.test.tsx` (if present; confirm path before invoking)
+- `src/studio-ui/primitives/StudioVideoCatalogDropdown.test.tsx` (if present; confirm path before invoking)
+- `src/studio-ui/primitives/StudioLayoutBuilder.test.tsx` (if present; confirm path before invoking)
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.test.tsx`
+- `scripts/audit/studio-primitive-registry.mjs` via `npm run test:studio-primitive-registry`
+
+The current `test:studio-controls` script already includes the ValueToggles, Controls, SplitTextInput, catalog and several focused contract tests. It does not replace a full production build or the actual `/development` browser probe.
+
+## 9. Remaining verification
+
+- Full import graph must be regenerated locally with `npm run audit:studio-primitive-registry` on this exact branch.
+- GitHub code search is useful for discovery but is not a complete branch-specific consumer graph; the source paths listed above were fetched from the audit branch where possible.
+- No npm scripts, tests, typecheck, build, browser test or live CPL probe were run in this step.
+- No implementation, public export, alias, CSS rule or catalog specimen was changed.
+
+## Decision
+
+Treat `StudioControls.tsx` as a compatibility aggregate pending family-by-family decomposition. Treat individual facade files as aliases, not duplicate implementations. Break the circular dependency first using the lowest-risk route: preserve `StudioSplitShell` as internal and remove the unnecessary aggregate toggle re-export only after the consumer/test check confirms no required internal import path depends on it.
