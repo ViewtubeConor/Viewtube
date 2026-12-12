@@ -261,7 +261,7 @@ On the baseline branch, `StudioTagInputEditor.tsx` passed `data-vt-library-compo
 ### F-012 — AST registry reachability is currently limited to direct catalog imports
 
 **Severity:** P1 audit-report correctness  
-**Status:** Confirmed source-code limitation; transitive specimen graph still required
+**Status:** Source fix and regression tests added on the audit branch; execution pending
 
 The current `studio-primitive-registry.mjs` resolves public export implementation chains, but its `catalogBindings` and representative-marker checks are built from imports in `StudioHubConfirmedPrimitiveCatalog.tsx` itself. It does not yet traverse the imported family/specimen modules and aggregate their component imports, JSX tags, and specimen wrappers.
 
@@ -273,7 +273,9 @@ The marker contract is now intentionally split:
 
 The confirmed-catalog coverage script and Vitest coverage test now recognize specimen wrappers and separately assert the component-root markers for the three new building blocks. The AST registry still needs to traverse reachable catalog modules and treat specimen wrappers as coverage evidence without mistaking component-root markers for specimen wrappers.
 
-**Required fix:** Build the transitive catalog-module graph from the top-level catalog, collect imports/JSX/marker evidence from reachable family specimen modules, and report component-root identity separately from specimen-wrapper reachability. Add a fixture test where a public component is imported and rendered only in a child specimen module.
+**Implemented on the audit branch:** The registry now traverses reachable relative imports under `src/components/studio-hub/`, aggregates imports/JSX/specimen markers, recognizes `data-vt-library-specimen`, and uses that graph when classifying public exports. The Markdown report lists the reachable catalog modules. Tests cover both a synthetic child-module fixture and the three real new-design components.
+
+**Remaining limitation:** The graph currently follows Studio Hub-local specimen modules; broader cross-directory catalog composition and TypeScript path-alias imports still need review. Run `node --test scripts/audit/studio-primitive-registry.test.mjs`, `npm run audit:studio-primitive-registry`, and the confirmed-catalog checks in CI before marking this verified.
 
 ## Next audit actions
 
