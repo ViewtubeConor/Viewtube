@@ -122,7 +122,9 @@ Committed audit deliverables include:
 - System/dependency map, source-of-truth analysis, CSS cascade/override baseline, and CI defect baseline.
 - Reconnected required specimen coverage for the Bar Toggle Tooltip, Tag Editor Box, and Labeled Double Side Toggle.
 - Split-field shell transparency repair and Tag Editor Box compound-marker ownership repair with a focused regression test.
-- Expanded TypeScript AST/PostCSS registry for declarations, public export resolution, consumers, stylesheet imports, CSS declarations, `!important`, at-rule context, and selector/property collision candidates.
+- Expanded TypeScript AST/PostCSS registry for declarations, public export-chain resolution, consumers, stylesheet imports, CSS declarations, `!important`, at-rule context, and selector/property collision candidates.
+- Removed the duplicate split-badge perimeter from the family stylesheet so StudioSplitShell remains the single perimeter owner.
+- Aligned StudioChatComposerDock's action API with its layouts: inline-actions requires the dock action; toolbar-actions can omit it when the composition owns the action inside the field.
 - Task Index evidence links on existing task IDs `vt-2657`, `vt-2662`–`vt-2666`, `vt-2680`, `vt-2708`, `vt-2720`, `vt-2847`, and `vt-2855`. Only detail text was changed; no lifecycle/status fields were changed.
 
 **Certification state:** PR #81 is open and unmerged. CI and browser verification remain required. The CSS report's duplicate selector/property rows are investigation candidates, not confirmed computed-style conflicts. No default/production branch changes are claimed. This audit does not close the domain's completion gates.
