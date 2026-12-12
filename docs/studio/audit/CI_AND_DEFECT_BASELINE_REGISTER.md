@@ -147,3 +147,32 @@ These are outside Studio Controls but block the full repository test suite. Keep
 | AI credit/provider usage failures | Full-suite test failure | None | No |
 
 No item is marked fixed or verified based solely on this static audit. The new branch needs CI evidence before closure.
+
+
+## 9. Audit-branch CI findings from run #854
+
+**Run:** 48910003922  
+**Tested commit:** `6c2dea94a96afccb56b07653d9e786d370c753c2`  
+**Important limitation:** This run predates several later audit commits. It is evidence for that tested commit only, not a current-head result.
+
+| Job | Result | Finding |
+|---|---|---|
+| Production build | Pass | Build completed on the tested commit |
+| Local smoke | Pass | Smoke checks completed |
+| Calendar contracts | Pass | Not a Studio Controls failure |
+| Gemini governance | Pass | Not a Studio Controls failure |
+| Brain quality loop | Pass | Passed on the tested commit |
+| Conversation handoff | Pass | Not a Studio Controls failure |
+| Source governance | Fail | New CSS variable parser had an invalid regular expression; corrected on a later commit |
+| Static quality | Fail | Wrong component displayName in the new specimen module; corrected on a later commit. Brain composer consumer contract also failed typecheck; addressed by making the dock action contract layout-aware. Remaining failures are outside Studio Controls |
+| Focused contracts | Fail | Split badge family stylesheet still declared a perimeter already owned by StudioSplitShell; duplicate border/radius/overflow rule removed on a later commit |
+| Full suite | Fail | Same three AI credit reservation ceiling failures and one provider-usage error-message mismatch recorded in the baseline |
+
+### Later branch corrections (not yet verified by a fresh run)
+
+1. Corrected the PostCSS variable-reference regex from double-escaped backslashes to a valid regex literal.
+2. Corrected `ConfirmedNewDesignSpecimens.displayName` to reference the actual exported component name.
+3. Removed the duplicate split-badge root perimeter rule from `studio-control-split.css`; the shared `StudioSplitShell` remains the single perimeter owner.
+4. Changed `StudioChatComposerDockProps` into a layout-aware contract: `inline-actions` requires the trailing action, while `toolbar-actions` may omit it when the composition owns its action inside the field. Added a focused test for the no-dock-action toolbar case.
+
+The current branch still requires a fresh typecheck, source-governance run, focused-contract run, and browser verification. Do not treat the later commits as verified until those checks run against the latest head.
