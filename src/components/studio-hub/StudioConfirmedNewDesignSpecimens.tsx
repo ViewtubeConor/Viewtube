@@ -36,7 +36,7 @@ export const ConfirmedNewDesignSpecimens: React.FC = () => {
 
   return (
     <div className="vt-confirmed-new-design-specimens" style={{ display: "grid", gap: 16 }}>
-      <div data-vt-library-component="StudioLabeledDoubleSideToggle">
+      <div data-vt-library-specimen="StudioLabeledDoubleSideToggle">
         <small>LABELED DOUBLE SIDE TOGGLE · FIVE SIZE TIERS</small>
         {SIZE_TIERS.map(size => (
           <div key={size} data-vt-specimen-size={size} style={{ display: "grid", gap: 4 }}>
@@ -50,7 +50,7 @@ export const ConfirmedNewDesignSpecimens: React.FC = () => {
           </div>
         ))}
       </div>
-      <div data-vt-library-component="StudioBarToggleTooltip">
+      <div data-vt-library-specimen="StudioBarToggleTooltip">
         <small>BAR TOGGLE TOOLTIP · FILLED + EMPTY TRACK · 2×</small>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
           <div data-vt-tooltip-specimen="filled" style={{ position: "relative", width: 96, height: 44, marginTop: 64 }}>
@@ -61,7 +61,7 @@ export const ConfirmedNewDesignSpecimens: React.FC = () => {
           </div>
         </div>
       </div>
-      <div data-vt-library-component="StudioTagEditorBox">
+      <div data-vt-library-specimen="StudioTagEditorBox">
         <small>TAG EDITOR BOX · FIVE SIZE TIERS · CLOSEABLE BADGES + ICON BUTTON + TEXT INPUT</small>
         {SIZE_TIERS.map(size => (
           <div key={size} data-vt-specimen-size={size} style={{ display: "grid", gap: 4 }}>
