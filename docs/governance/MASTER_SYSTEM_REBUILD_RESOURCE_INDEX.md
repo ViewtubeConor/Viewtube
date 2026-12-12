@@ -19,6 +19,7 @@
 | Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Display-state mapping and Task Authority receipt gate; no uncertified dual-write | ACTIVE interim |
 | Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed lifecycle/identity mutation contract; repo-native writer/storage not yet certified | ACTIVE / IMPLEMENTATION GAP
 | Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Current branch HTML corpus: 1,577 ROADMAP tasks / 36 modules; donor lineage and status limits | ACTIVE
+| Task Index backup/recovery runbook | `docs/governance/TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md` | Protected files, independent backup, restore procedure and validation; drill not yet verified | NEEDS_REVIEW
 | Docs index | `docs/Index.md` | Navigation | ACTIVE |
 
 ## Registered domain authorities
