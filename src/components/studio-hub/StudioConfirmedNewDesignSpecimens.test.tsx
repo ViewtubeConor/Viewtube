@@ -21,4 +21,13 @@ describe("confirmed new-design primitive specimens", () => {
     const sizes = [...html.matchAll(/data-vt-library-component="StudioTagEditorBox"[^>]*data-size="(supreme|standard|compact|mini|micro)"/g)].map(match => match[1])
     expect(sizes).toEqual(sizeTiers)
   })
+
+  it("keeps one library-component marker on each production root", () => {
+    expect([...html.matchAll(/data-vt-library-component="StudioLabeledDoubleSideToggle"/g)]).toHaveLength(5)
+    expect([...html.matchAll(/data-vt-library-component="StudioTagEditorBox"/g)]).toHaveLength(5)
+    expect([...html.matchAll(/data-vt-library-component="StudioBarToggleTooltip"/g)]).toHaveLength(2)
+    expect(html).toContain('data-vt-library-specimen="StudioLabeledDoubleSideToggle"')
+    expect(html).toContain('data-vt-library-specimen="StudioTagEditorBox"')
+    expect(html).toContain('data-vt-library-specimen="StudioBarToggleTooltip"')
+  })
 })
