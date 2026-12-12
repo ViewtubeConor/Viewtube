@@ -223,3 +223,21 @@ This document was assembled from the current branch's source files and repositor
 - Do not rebase by force-pushing, merge the PR, or update production/default branch as part of this audit without an explicit, reviewed integration plan. First preserve the current audit branch and its commits, then choose a conflict-resolution strategy that accounts for the 83 base-only commits.
 
 The source inventory is therefore a durable audit artifact, but the implementation branch is not integration-ready.
+
+
+## 12. AST registry and CSS audit-tool limitations confirmed on the current source branch
+
+The existing TypeScript/PostCSS registry is a strong foundation, but its output is not yet a complete semantic inventory.
+
+- Its public export rows and catalog import bindings are filtered to `Studio*` names. Visual recipes such as `MetadataEditorRecipe` and `SearchResultsRecipe` are exported by the public barrel and required by the taxonomy, but are outside those AST rows.
+- Its source declaration list is limited to locally exported `Studio*` declarations. It does not enumerate every private helper, every export form, or all visual exports.
+- Its consumer map captures direct named imports of `Studio*` symbols. Namespace imports, namespace JSX members, and consumer re-export chains are not fully joined to implementation nodes.
+- A same-file JSX tag match is static evidence of a source reference, not proof of runtime reachability, rendered state, prop/variant coverage, or browser parity.
+- Catalog module traversal follows the active catalog's reachable local `src/components/studio-hub/` modules; nested visual components outside that scope require separate explicit linkage.
+- The CSS scanner reports exact selector/property repetitions and at-rule contexts. It does not calculate selector specificity, selector-list overlap, cascade layer precedence, nested import order, inheritance, or computed browser results.
+
+**Inventory rule:** retain the AST report, text-based coverage matrix, taxonomy policy, and targeted component tests as separate corroborating evidence until the AST model covers all required public visuals and demonstrates parity. Do not delete a stylesheet or merge component modules based on syntactic duplicate counts alone.
+
+The next registry iteration should model distinct node types for source declarations, public API symbols, visual components, helper/data exports, specimen markers, catalog modules, consumer references, and component composition edges. Variant/state and dynamic runtime coverage must be separately labelled; unknown evidence must not be promoted to “covered.”
+
+The CSS iteration should build an ordered import traversal from `studio-control-entry.css`, preserve nested at-rule/layer conditions, add specificity and likely selector-overlap candidates, and distinguish exact syntactic duplicates from probable cascade conflicts and browser-confirmed conflicts.
