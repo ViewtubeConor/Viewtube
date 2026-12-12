@@ -37,3 +37,10 @@ The original VT15 donor is preserved in the ChatGPT Library. The canonical repos
 ## 2026-12-10 rendered-list integrity correction
 
 The Task Index runtime previously deduplicated source additions only within each module. This allowed the same VT ID to appear in a second module. The merge now uses one global ID set across all modules and both embedded addition sources. Existing base entries win; only IDs absent from the entire base corpus are added. No task ID or `initialStatus` value was changed by this correction.
+
+## Backup, recovery and continuity procedure
+
+- Runbook: [TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md](../../governance/TASK_INDEX_BACKUP_RECOVERY_RUNBOOK.md).
+- Protected recovery set: Task Index HTML, documentation registry, ideas registry, Sovereign task export and this provenance record.
+- The runbook defines Git-history and independent-backup layers, integrity manifests, recovery steps and validation gates.
+- **Restore status:** procedure documented; independent backup and non-destructive restore drill are NOT VERIFIED. Do not mark VT-2957 complete until the restore-drill acceptance record contains actual evidence.
