@@ -68,6 +68,9 @@ import {
 import { StudioPanelModule } from "../../studio-ui/primitives/StudioPanelModule"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
 import { StudioDoubleSplitBarToggle, StudioDoubleSplitWordCounter } from "../../studio-ui/primitives/StudioValueToggles"
+import { StudioLabeledDoubleSideToggle } from "../../studio-ui/primitives/StudioLabeledDoubleSideToggle"
+import { StudioBarToggleTooltip } from "../../studio-ui/primitives/StudioBarToggleTooltip"
+import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBox"
 import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
 import { StudioDropdown } from "../../studio-ui/primitives/StudioDropdown"
@@ -479,6 +482,8 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [sideValue, setSideValue] = React.useState("LOW")
   const [doubleLeft, setDoubleLeft] = React.useState("SOURCE")
   const [doubleRight, setDoubleRight] = React.useState("TARGET")
+  const [labeledLeft, setLabeledLeft] = React.useState("CREATED")
+  const [labeledRight, setLabeledRight] = React.useState("VIEWS")
   const [counterValue, setCounterValue] = React.useState(24)
   const [sideCounterValue, setSideCounterValue] = React.useState(36)
   const [leftWordValue, setLeftWordValue] = React.useState(1)
@@ -559,6 +564,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <h4 className="vt-confirmed-representative-heading">TAGS & STATUS</h4>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumTag"><span>Spectrum Tag · 16PX + 20PX</span><span style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}><StudioSpectrumTag label="CREATOR" spectrumKey="CREATOR" selected={false} ariaLabel="Spectrum tag 16px specimen" /><StudioSpectrumTag label="CREATOR" spectrumKey="CREATOR" size="20px" selected={false} ariaLabel="Spectrum tag 20px specimen" /></span></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagEditor"><span>Tag Editor · STANDARD REPRESENTATIVE</span><StudioTagEditor defaultValue={["CREATOR", "VIDEO"]} ariaLabel="Tag editor standard specimen" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTagEditorBox"><span>Tag Editor Box · STANDARD CONTAINER</span><StudioTagEditorBox sizeVariant="standard"><StudioTagEditor defaultValue={["CREATOR", "VIDEO"]} ariaLabel="Tag editor box specimen" /></StudioTagEditorBox></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSpectrumIcon"><span>Spectrum Icon · STANDARD</span><StudioSpectrumIcon icon={<Info aria-hidden="true" />} spectrum="purple" size="standard" label="purple spectrum icon" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioMetricIcon"><span>Metric Icon · STANDARD</span><StudioMetricIcon metric={(Object.keys(STUDIO_METRIC_ICON_SET) as (keyof typeof STUDIO_METRIC_ICON_SET)[])[0]} size="standard" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioIconBadge"><span>Icon Badge · STANDARD</span><StudioIconBadge icon={<Sparkles aria-hidden="true" />} spectrum="purple" size="standard">AI insight</StudioIconBadge></div>
@@ -596,7 +602,9 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="Studiotoggle"><span>Studiotoggle · STANDARD ALIAS</span><Studiotoggle value={compatToggleValue} onValueChange={setCompatToggleValue} aria-label="Studiotoggle compatibility specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideToggle"><span>Side Toggle · STANDARD</span><StudioSideToggle size="standard" value={sideValue} options={["LOW", "MID", "HIGH"]} onValueChange={setSideValue} ariaLabel="Side toggle standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSideToggle"><span>Double Side Toggle · STANDARD</span><StudioDoubleSideToggle size="standard" variant="v1" left={{ value: doubleLeft, options: ["SOURCE", "INPUT", "ORIGIN"], onValueChange: setDoubleLeft, ariaLabel: "Double side toggle left representative" }} right={{ value: doubleRight, options: ["TARGET", "OUTPUT", "DESTINATION"], onValueChange: setDoubleRight, ariaLabel: "Double side toggle right representative" }} /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLabeledDoubleSideToggle"><span>Labeled Double Side Toggle · SORT BY</span><StudioLabeledDoubleSideToggle size="standard" centerLabel="SORT BY:" left={{ value: labeledLeft, options: ["CREATED", "UPDATED", "PUBLISHED"], onValueChange: setLabeledLeft, ariaLabel: "Labeled toggle left representative" }} right={{ value: labeledRight, options: ["VIEWS", "LIKES", "COMMENTS"], onValueChange: setLabeledRight, ariaLabel: "Labeled toggle right representative" }} /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBarToggle"><span>Bar Toggle · STANDARD</span><StudioBarToggle size="standard" value={barValue} onValueChange={setBarValue} ariaLabel="Bar toggle standard representative" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioBarToggleTooltip"><span>Bar Toggle Tooltip · 40%</span><span style={{ position: "relative", display: "inline-flex", minHeight: 44, minWidth: 72, alignItems: "center", justifyContent: "center" }}><StudioBarToggleTooltip value={40} /></span></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioWordToggle"><span>Word Toggle · STANDARD</span><StudioWordToggle value={wordValue} onValueChange={setWordValue} aria-label="Word toggle standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioVerticalWordToggle"><span>Vertical Word Toggle · COMPACT</span><StudioVerticalWordToggle value={verticalWordValue} onValueChange={setVerticalWordValue} aria-label="Vertical word toggle representative" /></div>
         <h4 className="vt-confirmed-representative-heading">STUDIO COUNTERS · THREE LAYOUTS</h4>
