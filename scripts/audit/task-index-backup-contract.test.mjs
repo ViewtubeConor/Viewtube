@@ -22,7 +22,8 @@ test("Task Index backup validates wrapper metadata, supported schema and status 
   assert.match(html, /j\.type\s*!==\s*['"]ViewTube Task Index Backup['"]/);
   assert.match(html, /j\.version\s*>\s*CANONICAL_SCHEMA_VERSION/);
   assert.match(html, /payload\.statuses/);
-  assert.match(handler, /applyImported\(validateTaskIndexBackup\(j\)\)/);
+  assert.match(handler, /const payload=validateTaskIndexBackup\(j\)/);
+  assert.match(handler, /applyImported\(payload\)/);
 });
 
 test("Task Index backup download defers object URL revocation until after the browser consumes the click", () => {
