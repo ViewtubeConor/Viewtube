@@ -247,3 +247,10 @@ Latest GitHub state after these documentation commits:
 - Base compare: `139` commits ahead / `101` behind; still `diverged`. The base branch advanced again during this work.
 - Zero pull-request workflow runs are associated with the exact head.
 - No source-code behavior was changed; no tests/build/browser results are claimed.
+
+
+## Continuation — taxonomy type drift
+
+A further source audit found that the active Confirmed catalog has 16 ordered family IDs/display titles, but the exported `ConfirmedCatalogFamilyName` type still contains only seven broad legacy labels. The catalog module re-exports this type. Repository code search found no active in-repository consumer of the type itself; external/downstream use is unknown.
+
+Added SC-AUD-012 to `PHASE_1_SOURCE_FINDINGS.md` and a type-drift note to the expanded inventory. This is a stale public type-contract finding, not a reason to collapse the 16-family taxonomy. The safe next step is a type-level regression test and a downstream-compatibility check before changing the exported union. No code was changed because the current session cannot run the required RED/GREEN type-test loop or downstream compatibility verification.
