@@ -106,7 +106,7 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
     <StudioDataVisualModule
       railIcon={<span aria-hidden="true">V</span>}
       title="VIDEO PERFORMANCE"
-      subtitle="VT SYNC CANONICAL DATA · TOP 20 VIDEOS"
+      subtitle="VT SYNC CANONICAL DATA · RANKED VIDEO METRICS"
       controllerRows={[
         [
           <StudioArrowToggle
@@ -148,9 +148,9 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
       stats={stats}
       insight={{
         tag: "READOUT",
-        text: rows.length
+        text: allChartRows.length
           ? `Showing ${activePage * densityBudget + 1}–${Math.min((activePage + 1) * densityBudget, allChartRows.length)} of ${allChartRows.length} available ${METRIC_LABELS[metric].toLowerCase()} values, ranked highest first.`
-          : "No canonical video rows are available for this window yet.",
+          : `No available ${METRIC_LABELS[metric].toLowerCase()} values for this window.`,
       }}
       className="w-full"
     >
