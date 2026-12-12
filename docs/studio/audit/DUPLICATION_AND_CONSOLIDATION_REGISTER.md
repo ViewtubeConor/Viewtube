@@ -164,6 +164,21 @@ A marker-ownership bug was confirmed:
 
 **Verification:** Pending CI and desktop/mobile browser review. The marker fix preserves the composite's root identity while allowing the standalone box specimen to identify itself.
 
+### 10A. New building blocks: distinct contracts, not duplicate controls
+
+The three newly integrated designs should remain separate public building blocks:
+
+- **StudioLabeledDoubleSideToggle vs StudioDoubleSideToggle:** the center label is a distinct middle segment and changes the visual contract. Keep the labeled variant separate; share lower-level side-toggle behavior rather than merging the components.
+- **StudioBarToggleTooltip vs StudioTooltip:** the bar tooltip is an anchored speech bubble with a centered pointer and a specific empty-track placement. Keep the specialized geometry/state contract; share generic token or positioning utilities only where behavior is genuinely identical.
+- **StudioTagEditorBox vs StudioTagInputEditor:** the former is a container primitive; the latter is a tag-management composition. Keep both, with explicit component identity and nested composition identity.
+
+The confirmed specimen module now renders:
+- Labeled Double Side Toggle at all five supported size tiers.
+- Tag Editor Box at all five supported size tiers, with matching closeable badges, text inputs, and add buttons.
+- Bar Toggle Tooltip in both filled-track and empty-track states.
+
+An SSR regression test asserts the five-tier markers and both tooltip states. CI and desktop/mobile browser verification remain pending.
+
 ## 11. Layout Builder vs Component Grid
 
 Keep these separate:
