@@ -51,6 +51,8 @@ Recovery-specific operating material lives in recovery/Index.md.
 Task Index: [ViewTube-Task-Index.html](recovery/task-index/ViewTube-Task-Index.html) — shared human/agent/developer task workspace with its manager skill embedded.  
 Task Index provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
 
+Registry-generated resource directory: [Resource Directory](generated/RESOURCE_DIRECTORY.md) — category-level primary authorities and supporting documents generated from `docs/registry.json`.
+
 ## Navigation rule
 
 Canonical current knowledge belongs directly under docs/.
@@ -81,6 +83,7 @@ Do not create a new document for an existing subject. Update or consolidate its 
 - [Task Index Operating Guide](governance/TASK_INDEX_OPERATING_GUIDE.md) — shared HTML workflow, human/agent collaboration, 8 statuses and embedded AI-efficient manager skill.
 - [Task Index ↔ Task Authority Bind](governance/TASK_INDEX_TASK_AUTHORITY_BIND.md) — UI status ↔ lifecycle mapping.
 - [Update Implementation Plan](governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md) — Phases A–F.
+- [Registry-Generated Resource Directory](generated/RESOURCE_DIRECTORY.md) — category-level primary authorities and supporting documents, projected from `docs/registry.json`.
 - [Initial Implementation Plan](governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md) — requirements baseline.
 - [Studio Controls Domain](domains/STUDIO_CONTROLS.md) — control primitives, tokens, catalog and visual certification.
 - [Beta Branch Collection Domain](domains/BETA_BRANCH_COLLECTION.md) — branch provenance, feature preservation and selective integration.
