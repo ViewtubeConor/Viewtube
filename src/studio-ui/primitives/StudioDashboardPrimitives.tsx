@@ -107,7 +107,6 @@ export function StudioMetricIcon({
   )
 }
 
-
 export const STUDIO_DASHBOARD_MIGRATION_PRIMITIVES = {
   spectrumIcon: StudioSpectrumIcon,
   iconBadge: StudioIconBadge,

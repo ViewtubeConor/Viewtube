@@ -113,7 +113,7 @@ export const getDevelopmentPathEntries = (): DevelopmentPathEntry[] => {
   for (const [toolId, title] of DEVELOPMENT_INTERNAL_TOOL_PATHS) pages.push({ path: "/tools/" + toolId, title, section: "system", lifecycle: "lab", visibility: "hidden", href: "/tools/" + toolId, kind: "page" })
   const infrastructure: DevelopmentPathEntry[] = DEVELOPMENT_API_PATHS.map((entry) => ({
     path: entry.path, title: entry.title, section: entry.kind, lifecycle: "infrastructure",
-    visibility: "not a page", href: entry.href || entry.path, kind: "api",
+    visibility: "not a page", href: ("href" in entry ? entry.href : undefined) || entry.path, kind: "api",
   }))
   return [...pages, ...infrastructure]
 }

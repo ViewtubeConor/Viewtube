@@ -3,7 +3,7 @@ import { ChevronDown, Search, X } from "lucide-react"
 import { VT_SPECTRUM_PALETTE_06 } from "../../styles/toolboxPalette"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
 import { StudioDoubleSplitTextInput, StudioSplitShell, StudioSpectrumTag } from "./StudioControls"
-import { StudioSideToggle } from "./StudioValueToggles"
+import { StudioLabeledDoubleSideToggle } from "./StudioLabeledDoubleSideToggle"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
 import "../../styles/studio-video-catalog-dropdown.css"
 
@@ -296,40 +296,14 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
               autoComplete="off"
             />
             <div className="vt-studio-video-catalog-menu__filters">
-              <div
-                className="vt-studio-value-toggle vt-studio-value-toggle--double vt-studio-video-catalog-filter-toggle"
-                role="group"
-                aria-label={`Filter and sort ${label}`}
-                data-vt-studio-control="true"
-                data-vt-studio-value-toggle="double"
-                data-variant="v1"
-                data-right-appearance="primary"
-                data-size="compact"
-              >
-                <div className="vt-studio-value-toggle__double-side">
-                  <StudioSideToggle
-                    size="compact"
-                    arrowSide="left"
-                    options={STUDIO_VIDEO_FORMAT_OPTIONS}
-                    value={activeFormat}
-                    onValueChange={setFormat}
-                    ariaLabel={`Filter ${label} by format`}
-                    className="vt-studio-value-toggle--nested"
-                  />
-                </div>
-                <span className="vt-studio-value-toggle__center-label">SORT BY:</span>
-                <div className="vt-studio-value-toggle__double-side">
-                  <StudioSideToggle
-                    size="compact"
-                    arrowSide="right"
-                    options={STUDIO_VIDEO_SORT_OPTIONS}
-                    value={activeSort}
-                    onValueChange={setSort}
-                    ariaLabel={`Sort ${label}`}
-                    className="vt-studio-value-toggle--nested"
-                  />
-                </div>
-              </div>
+              <StudioLabeledDoubleSideToggle
+                className="vt-studio-video-catalog-filter-toggle"
+                size="compact"
+                ariaLabel={`Filter and sort ${label}`}
+                centerLabel="SORT BY:"
+                left={{ options: STUDIO_VIDEO_FORMAT_OPTIONS, value: activeFormat, onValueChange: setFormat, ariaLabel: `Filter ${label} by format` }}
+                right={{ options: STUDIO_VIDEO_SORT_OPTIONS, value: activeSort, onValueChange: setSort, ariaLabel: `Sort ${label}` }}
+              />
             </div>
           </div>
           <div id={listId} className="vt-studio-video-catalog-menu__list" role="listbox" aria-label={label} aria-busy={loading || undefined}>

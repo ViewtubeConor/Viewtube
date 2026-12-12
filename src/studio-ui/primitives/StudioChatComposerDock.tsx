@@ -37,9 +37,7 @@ export const StudioChatComposerDock = React.forwardRef<HTMLElement, StudioChatCo
       </div>
     ) : null
 
-    const actionNode = action == null ? null : (
-      <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div>
-    )
+    const actionNode = action ? <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div> : null
 
     return (
       <footer

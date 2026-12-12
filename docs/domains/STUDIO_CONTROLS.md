@@ -1,7 +1,7 @@
 # Studio Controls Domain Authority
 
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-12  
+**Last Edited:** 2026-12-09  
 **Class:** DOMAIN_AUTHORITY  
 **Status:** ACTIVE — implementation certification remains evidence-gated  
 **Concern:** studio-controls-primitives-tokens-catalog-and-visual-certification  
@@ -52,6 +52,7 @@ Studio Controls does not own:
 | Specialist plugin procedures | `docs/plugins/viewtube-studio-design/` (versioned skill snapshot; subordinate to this authority) |
 | CSS-focused Grok helper | `.grok/skills/css-ui-system-organizer/SKILL.md` (specialist helper; subordinate to this authority) |
 | Work protocol | `docs/ui/studio-work/README.md` and `AGENT_PROMPT.md` |
+| Outstanding work crosswalk | `docs/domains/studio-controls/STUDIO_CONTROLS_OUTSTANDING_WORK_REGISTER_2026-12-11.md` (navigation/reconciliation only; workbook JSON remains status authority) |
 
 The authoring guide and global defaults index are subordinate specifications. This domain authority defines ownership and routing; it does not copy their detailed component contracts.
 
@@ -96,7 +97,7 @@ Use the repository's current Verification authority and the existing Studio work
 
 ## Current reconciliation evidence
 
-This authority is being registered from the current integration branch, not certified against production `main`.
+This authority is maintained on the repository's default branch. Runtime certification remains evidence-gated; the separate `main` branch is divergent and must not be assumed to contain the same source state.
 
 - PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub metadata observed 2026-12-09 reports 1,677 changed files, 8,961 commits, 402,134 additions, 7,890 deletions, and `mergeable=false`. The changed-file listing contains 1,677 paths; 528 match Studio, control, toolbox, beta, or Sovereign governance search terms. This is a search-filter count, not 528 verified unique features.
 - The PR description reports a passing build and two focused checks, but also five remaining full-focus-audit failures and no browser/screenshot verification. These are PR-reported results, not tests rerun by this domain-registration change.
@@ -108,32 +109,6 @@ No Studio branch has been merged or deleted by this registration.
 
 
 The PR #1 Studio/Controls/Toolbox path triage is recorded in [`PR1_STUDIO_SOURCE_DISPOSITION.md`](studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md) (registry ID `DOC-AUDIT-STUDIO-PR1-PATHS`). It classifies 461 lexical path matches into source families and existing owners; it is not a feature count, import list, or runtime certification.
-
-
-## Comprehensive system audit — 2026-12-12
-
-The active comprehensive audit is [PR #81](https://github.com/ViewtubeConor/Viewtube/pull/81), branch `audit/studio-controls-system-complete-2026-12-11`, based on `fix/studio-controls-regression-recovery-2026-10-31`.
-
-Scope includes the complete design/export/variant inventory; component, consumer and CSS dependency mapping; catalog/taxonomy source-of-truth boundaries; duplicate and conflicting code/rules; override and specificity analysis; API/state/type integrity; bugs and regressions; accessibility; responsive behavior; performance; test coverage; and justified system reduction.
-
-Committed audit deliverables include:
-- Comprehensive audit charter and 20 workstreams.
-- Catalog architecture decision and duplication/consolidation register.
-- System/dependency map, source-of-truth analysis, CSS cascade/override baseline, and CI defect baseline.
-- Reconnected required specimen coverage for the Bar Toggle Tooltip, Tag Editor Box, and Labeled Double Side Toggle.
-- Split-field shell transparency repair and Tag Editor Box compound-marker ownership repair with a focused regression test.
-- Expanded TypeScript AST/PostCSS registry for declarations, public export-chain resolution, consumers, stylesheet imports, CSS declarations, `!important`, at-rule context, and selector/property collision candidates.
-- Removed the duplicate split-badge perimeter from the family stylesheet so StudioSplitShell remains the single perimeter owner.
-- Aligned StudioChatComposerDock's action API with its layouts: inline-actions requires the dock action; toolbar-actions can omit it when the composition owns the action inside the field.
-- Task Index evidence links on existing task IDs `vt-2657`, `vt-2662`–`vt-2666`, `vt-2680`, `vt-2708`, `vt-2720`, `vt-2847`, and `vt-2855`. Only detail text was changed; no lifecycle/status fields were changed.
-
-**Certification state:** PR #81 is open and unmerged. CI and browser verification remain required. The CSS report's duplicate selector/property rows are investigation candidates, not confirmed computed-style conflicts. No default/production branch changes are claimed. This audit does not close the domain's completion gates.
-
-See:
-- `docs/studio/audit/STUDIO_CONTROLS_COMPREHENSIVE_AUDIT.md`
-- `docs/studio/audit/CATALOG_ARCHITECTURE_DECISION.md`
-- `docs/studio/audit/DUPLICATION_AND_CONSOLIDATION_REGISTER.md`
-- `docs/studio/audit/CI_AND_DEFECT_BASELINE_REGISTER.md`
 
 ## Completion gates
 
@@ -153,7 +128,7 @@ This domain is a sibling of every other registered domain. It inherits shared go
 
 ## User-confirmed visual contract and implementation gap
 
-The current visual contract is the colorful neo-brutalist ViewTube system using the existing VT12 palette and semantic color pairs. For widget surfaces and Studio Controls used within them:
+The dashboard/widget visual contract is the colorful neo-brutalist ViewTube system using the existing VT12 palette and semantic color pairs. This rule governs dashboard and widget CSS UI components/primitives only; it does not govern the Studio Controls system:
 
 - **No black widget text, strokes, or borders.** Use the active VT12 semantic palette pair for foreground, border, inline stroke, and focus outline. Do not introduce raw black as a default or fallback.
 - Resting text inputs use a very light tint of the active widget/pair color with a slightly more saturated palette-colored border and caret.
@@ -161,13 +136,13 @@ The current visual contract is the colorful neo-brutalist ViewTube system using 
 - Mobile widget/control surfaces fill the available width; do not shrink established title typography to solve layout problems.
 - Any deliberate black treatment requires a separately named, explicitly user-approved exception; legacy documentation or current code is not approval.
 
-**Known implementation gap:** current source snapshots still contain black field borders/text/glyph rules in `src/styles/studio-control-fields.css` and related primitive styles. The documentation and skill updates establish the target contract; they do not claim the runtime migration is complete. Track the source changes, generated token output, catalog specimens, regression tests, and browser screenshots as a separate bounded Studio Controls implementation workstream.
+**Scope correction:** black field borders, text, strokes, and glyph treatments in `src/styles/studio-control-fields.css` and Studio Controls primitives are not violations of the dashboard/widget no-black rule. Do not migrate, override, or remove them on the basis of that rule. Studio Controls must be evaluated against its own component-specific visual contracts and approved design decisions; any separate Studio Controls color change requires its own explicit scope and regression evidence.
 
 ## Branch-level feature preservation
 
 The initial 12-candidate branch inventory is recorded in [`docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md`](studio-controls/BRANCH_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-STUDIO-BRANCH-MATRIX`). A fully paginated `studio` search returned 563 unique names; 12 high-signal branches have been compared against the current recovery base. Three historical candidates are ancestors with no unique commits; four focused/divergent branches contain unique implementation work requiring selective review; broader integration branches contain audit/handoff documents that need owner reconciliation.
 
-The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. Those conflict with the current ViewTube requirement for palette-driven colored outlines and no black widget text/strokes/borders. Such changes must be excluded or adapted, not imported wholesale. The current base already has canonical Resource Split Button and Panel Module primitives, so their old donor implementations must not be reintroduced.
+The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. The dashboard/widget no-black rule does not automatically prohibit these treatments in Studio Controls; assess them against the specific component contract and regression history. Apply the no-black rule only where the implementation is actually a dashboard/widget CSS UI component or primitive. The current base already has canonical Resource Split Button and Panel Module primitives, so their old donor implementations must not be reintroduced.
 
 
 ## Preserved Master–Studio donor resources
@@ -178,3 +153,10 @@ The historical Master–Studio audit package is preserved and routed through [`d
 ## Current PR #4 lineage check — 2026-12-09
 
 The active domain-registration PR is [#4](https://github.com/ViewtubeConor/viewtube/pull/4), head `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`, based on `fix/studio-controls-regression-recovery-2026-10-31`. The comparison snapshot against default-branch head `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f` was 97 commits ahead / 78 behind, status `diverged`; GitHub reports `mergeable=false`. This is branch drift, not evidence that the domain documentation is wrong. Refresh from the latest base before merge; preserve the existing domain inventory and re-check conflicts. No merge is authorized by this record.
+
+
+## Comprehensive audit — default-branch continuation
+
+The audit documentation is integrated through [PR #96](https://github.com/ViewtubeConor/Viewtube/pull/96). The current Phase 2 export/catalog/CSS reconciliation is recorded in [PHASE_2_EXPORT_CATALOG_CSS_EDGE_MATRIX.md](../studio/audit/PHASE_2_EXPORT_CATALOG_CSS_EDGE_MATRIX.md). It confirms 16 active taxonomy families, 65 module inventory records, 100 required specimen names present in both the public barrel and catalog marker set, and identifies the next AST and ordered-CSS analysis gaps.
+
+**Color-policy boundary:** the no-black rule applies to dashboard/widget CSS UI components and primitives only. It does not govern Studio Controls. The prior VT12 Studio Controls migration proposal has been superseded; do not migrate Studio Controls colors under that rule.

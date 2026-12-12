@@ -43,10 +43,8 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   // 2 Split & Icon-Rail Text Fields
   { title: "StudioSideTextCounter · Editable Text + Numeric Stepper · Five Sizes", family: "split-text-fields" },
   { title: "StudioSideTextCounterIcon · Editable Text + Single Icon Rail · Five Sizes", family: "split-text-fields" },
-  { title: "StudioSplitTextInput · Left / Right / Double · Five Sizes", family: "split-text-fields" },
   { title: "StudioSplitLeftTextInput · Five Sizes", family: "split-text-fields" },
   { title: "StudioSplitRightTextInput · Five Sizes", family: "split-text-fields" },
-  { title: "StudioDoubleSplitTextInput · Five Sizes", family: "split-text-fields" },
   // 3 Buttons
   { title: "Button · V1–V7 · Proportional size grid", family: "buttons" },
   { title: "Split Button Family · All Sizes × Left / Right / Double / Two-Line", family: "buttons", combined: true },
@@ -135,7 +133,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioInterModule", "StudioTwoLineInterModule", "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule",
   "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist",
   "StudioSplitIconSection", "StudioSpectrumSurface", "StudioToneIconTitleModule",
-  "StudioSplitTextInput", "StudioSplitLeftTextInput", "StudioSplitRightTextInput", "StudioDoubleSplitTextInput",
+  "StudioSplitLeftTextInput", "StudioSplitRightTextInput",
   "StudioPublishingCard", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
   "StudioVideoCatalogDropdown", "StudioTagInputEditor",
@@ -191,7 +189,7 @@ type Matcher = { family: ConfirmedCatalogFamilyId; title?: RegExp; componentName
 const CLASSIFIERS: Matcher[] = [
   { family: "representatives", title: /Direct Imported Primitive Representatives|Primitive Representatives · Standard/ },
   { family: "choice-toggles", title: /Switches, Radios & Checkboxes|Word Toggles?|Arrow \/ Side \/ Double Side \/ Bar Toggles|Arrow Toggle|Side Toggle|Double Side Toggle|Bar Toggle|StudioSwitch|StudioRadio|StudioCheckbox|StudioXCheckbox|StudioWordToggle|StudioVerticalWordToggle|StudioArrowToggle|StudioSideToggle|StudioDoubleSideToggle|StudioBarToggle|StudioChoice|Compatibility Control Exports/, componentNames: ["CanonicalControlFamilies", "CanonicalWordToggleFamily", "ConfirmedStudioValueToggleFamily"] },
-  { family: "split-text-fields", title: /StudioSideTextCounterIcon|Icon Rail Text Inputs|Icon Button Rail Text Inputs|SplitTextInput|SplitLeftTextInput|SplitRightTextInput|SplitLeftInput|SearchInput|SideTextCounter/, componentNames: ["ConfirmedStudioSideTextCounterFamily", "ConfirmedStudioSideTextCounterIconFamily", "ConfirmedStudioSplitTextInputFamily", "ConfirmedStudioSplitLeftTextInputFamily", "ConfirmedStudioSplitRightTextInputFamily", "ConfirmedStudioDoubleSplitTextInputFamily"] },
+  { family: "split-text-fields", title: /StudioSideTextCounterIcon|Icon Rail Text Inputs|Icon Button Rail Text Inputs|SplitLeftTextInput|SplitRightTextInput|SplitLeftInput|SearchInput|SideTextCounter/, componentNames: ["ConfirmedStudioSideTextCounterFamily", "ConfirmedStudioSideTextCounterIconFamily", "ConfirmedStudioSplitLeftTextInputFamily", "ConfirmedStudioSplitRightTextInputFamily"] },
   { family: "text-fields", title: /Studio Text Input|Studio Text Area|Studio Text Box|StudioTextInput|StudioTextArea|StudioTextBox|UsernameInput|NumberInput|Compatibility Field Exports/ },
   { family: "icon-buttons", title: /Square Icon Button|Circle Icon Button|Icon Button ·/ },
   { family: "badges", title: /Split-left Badge|Split-right Badge|Double-split Badge|StudioSplitLeftBadge|StudioSplitRightBadge|StudioDoubleSplitBadge|Closeable Badge|StudioCloseableBadge/, componentNames: ["CanonicalSplitBadgeFamily"] },

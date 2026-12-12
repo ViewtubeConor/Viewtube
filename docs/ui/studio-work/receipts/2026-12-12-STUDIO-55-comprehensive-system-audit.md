@@ -3,7 +3,7 @@
 - Receipt: R-2026-12-12-01
 - Status: BACKFILLED
 - Tasks: STUDIO-55
-- Branch/Commit: audit/studio-controls-system-complete-2026-12-11 @ c176d4f382838105f42377dd14cd64bd4b911409 -> ongoing
+- Branch/Commit: fix/studio-controls-regression-recovery-2026-10-31 @ 2d71eeef60f07ef2f080d371e6dffbc6a615364d (default branch continuation)
 
 ## Pre-work (backfilled from the initiating conversation)
 
@@ -254,3 +254,15 @@ Latest GitHub state after these documentation commits:
 A further source audit found that the active Confirmed catalog has 16 ordered family IDs/display titles, but the exported `ConfirmedCatalogFamilyName` type still contains only seven broad legacy labels. The catalog module re-exports this type. Repository code search found no active in-repository consumer of the type itself; external/downstream use is unknown.
 
 Added SC-AUD-012 to `PHASE_1_SOURCE_FINDINGS.md` and a type-drift note to the expanded inventory. This is a stale public type-contract finding, not a reason to collapse the 16-family taxonomy. The safe next step is a type-level regression test and a downstream-compatibility check before changing the exported union. No code was changed because the current session cannot run the required RED/GREEN type-test loop or downstream compatibility verification.
+
+
+## Default-branch continuation — 2026-12-12
+
+The audit documentation was integrated without importing the divergent branch's production-code changes:
+- PR #96 merged the 12-document audit package into `fix/studio-controls-regression-recovery-2026-10-31` at `bec3b9c24af9da56e98d9d6b61909fe991628420`.
+- Added `docs/studio/audit/PHASE_2_EXPORT_CATALOG_CSS_EDGE_MATRIX.md` with current default-branch counts and export/catalog/CSS edge findings (commit `11473390bc1e9d26501f5e6256ff77bb48a266b7`).
+- Corrected `docs/domains/STUDIO_CONTROLS.md`: the no-black rule is for dashboard/widget CSS UI components and primitives, not the Studio Controls system.
+- Superseded the prior `VT12_COLOR_ROLE_MIGRATION_PLAN.md` because it incorrectly extended that policy to Studio Controls. No Studio Controls color migration is authorized or required by the dashboard/widget rule.
+- Updated the CSS cascade audit to state the correct policy boundary.
+
+Verification status: documentation/source reconciliation only. No npm tests, TypeScript checks, production build, browser screenshots, computed styles, or CPL parity probe were run. Task STUDIO-55 remains in progress until AST/CSS graph work and the required executable/browser verification are complete.
