@@ -239,6 +239,19 @@ The current source contains component-specific black styling:
 
 These treatments must be compared against the current VT 12 design rules and any explicit component exceptions. Do not assume every black declaration is invalid, and do not silently retain a component-level exception that contradicts the governing design contract.
 
+
+### F-011 — Tag Input Editor attempts to set a marker that its container component overwrites
+
+**Severity:** P2 specimen identity / audit reliability  
+**Status:** Confirmed source-level prop-spread conflict; runtime DOM verification pending
+
+`StudioTagInputEditor.tsx` passes `data-vt-library-component="StudioTagInputEditor"` to `StudioTagEditorBox` (line 82). `StudioTagEditorBox.tsx` spreads the remaining HTML attributes first and then writes its own fixed `data-vt-library-component="StudioTagEditorBox"` attribute (line 21). React therefore receives both props with the same key and the container's explicit value wins.
+
+The result is that the component-level attempt to identify the composed `StudioTagInputEditor` as a library specimen is overridden by the building block's own marker. The catalog currently has a separate representative wrapper, but the component's own marker contract is misleading and a source scanner that reads JSX attributes without resolving component prop precedence may report coverage that does not match the rendered DOM.
+
+**Recommendation:** Preserve both identities without competing for one attribute. For example, keep `StudioTagEditorBox` on the outer container and put a `StudioTagInputEditor` marker on an inner composition-owned wrapper, or introduce a documented multi-identity marker contract and teach the audit tooling to parse it. Add a DOM-level test that asserts both identities are discoverable after render.
+
+
 ## Next audit actions
 
 1. Add the three unclassified public exports to the catalog coverage decision process and build appropriate specimens or documented nested-only exclusions.
