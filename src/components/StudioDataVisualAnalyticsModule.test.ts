@@ -15,7 +15,7 @@ const row = (
   durationSeconds: 120,
   sourceMode: "api",
   metrics: {
-    views: { value, status: value === null ? "unavailable" : "available", source: "api", availability: "available", confidence: "high" },
+    views: { value, status: value === null ? "unavailable" : "actual", source: "api", availability: "available", confidence: value === null ? "unavailable" : "raw_direct" },
   } as CanonicalVideoRow["metrics"],
 })
 
