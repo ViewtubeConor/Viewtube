@@ -1,6 +1,6 @@
 # Studio Controls Catalog Tracks and Stranded Specimens
 
-**Status:** Source-backed initial finding; integration and runtime verification pending  
+**Status:** Source-backed finding; specimen integration committed; CI and browser verification pending  
 **Baseline branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Audit branch:** `audit/studio-controls-system-complete-2026-12-11`
 
@@ -59,11 +59,11 @@ The following source facts are established:
 
 | Export | Public barrel | Component implementation | Specimen implementation | Active confirmed catalog |
 |---|---|---|---|---|
-| `StudioBarToggleTooltip` | Yes | `StudioBarToggleTooltip.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also nested in `StudioBarToggle` | Parent Bar Toggle is rendered; standalone specimen module is not integrated |
+| `StudioBarToggleTooltip` | Yes | `StudioBarToggleTooltip.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also nested in `StudioBarToggle` | Standalone specimen now mounted on the audit branch; CI verification pending |
 | `StudioTagEditorBox` | Yes | `StudioTagEditorBox.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also used as the outer container by `StudioTagInputEditor` | Independent specimen now mounted by the audit branch; CI pending |
-| `StudioLabeledDoubleSideToggle` | Yes | `StudioLabeledDoubleSideToggle.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx` | Not directly imported/rendered |
+| `StudioLabeledDoubleSideToggle` | Yes | `StudioLabeledDoubleSideToggle.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx` | Standalone specimen now mounted on the audit branch; CI verification pending |
 
-These are not automatically all defects of equal severity. The Bar Toggle tooltip has indirect parent rendering; the Tag Editor Box is already used as a building block inside the Tag Input Editor composition; and the Labeled Double Side Toggle is a separate exported design. The Tag Input Editor has its own outer catalog wrapper, but the Tag Editor Box still lacks an independent specimen in the active confirmed catalog. Each needs an explicit coverage decision.
+These are not automatically all defects of equal severity. The Bar Toggle tooltip has indirect parent rendering; the Tag Editor Box is already used as a building block inside the Tag Input Editor composition; and the Labeled Double Side Toggle is a separate exported design. The Tag Input Editor and Tag Editor Box now have distinct specimens in Direct Representatives. The box now also preserves a caller-supplied library marker so the composite's root is not mislabeled as the box; the new regression test is pending CI.
 
 ## 4. New architectural questions
 
