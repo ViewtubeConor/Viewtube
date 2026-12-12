@@ -300,3 +300,32 @@ This policy resolves the current ambiguity: the tooltip is a nested primitive wi
 3. Track cascade layers and important-origin precedence; retain source order for same-specificity ties.
 4. Group declarations by property and overlapping selector scope, then require computed-style/browser evidence before assigning a final owner or deleting a rule.
 5. Keep the report language explicit: syntactic duplicate, probable overlap, and browser-confirmed conflict are three different statuses.
+
+
+### Finding SC-AUD-011 — StudioControls is a large canonical implementation module; several dedicated files are compatibility re-export shims, not duplicate implementations
+
+**Status:** Confirmed from current source  
+**Severity:** P2 (maintainability / ownership clarity)  
+**Files:**
+- `src/studio-ui/primitives/StudioControls.tsx`
+- `src/studio-ui/primitives/StudioDropdown.tsx`
+- `src/studio-ui/primitives/StudioSimpleDropdown.tsx`
+- `src/studio-ui/primitives/StudioSplitTextInput.tsx`
+- `src/studio-ui/primitives/StudioIconRailTextInput.tsx`
+- `src/studio-ui/index.ts`
+
+**Evidence:**
+- `StudioControls.tsx` is 3,634 lines / 167,308 bytes on the audited branch. It contains several unrelated primitive families, their prop contracts, internal helpers, and re-exports from the text-field and value-toggle modules.
+- `StudioDropdown.tsx` (255 bytes) and `StudioSimpleDropdown.tsx` (279 bytes) explicitly identify themselves as deprecated compatibility entry points and re-export implementations from `StudioControls.tsx`.
+- `StudioSplitTextInput.tsx` (492 bytes) explicitly states that the split-input implementation lives in `StudioControls.tsx` and re-exports its named variants/types.
+- `StudioIconRailTextInput.tsx` (407 bytes) is a deprecated alias layer that maps legacy icon-rail names to the split text-input implementations in `StudioControls.tsx`.
+- Therefore, these small files are not competing implementations and should not be treated as duplicate source merely because their filenames resemble standalone primitive modules.
+
+**Correct conclusion:** The real consolidation target is the oversized canonical implementation module and its family boundaries—not the compatibility shims. The shims preserve import-path/API compatibility and should remain until the full consumer graph proves they can be retired safely.
+
+**Action:**
+1. Treat `StudioControls.tsx` as the current canonical owner for the implementations it defines.
+2. Build a family-by-family declaration/import dependency map before extraction; identify shared helpers such as split shell geometry and internal action stacks.
+3. If extraction is justified, move cohesive implementation families into dedicated modules while preserving `StudioControls.tsx` as a compatibility facade that re-exports the existing public names.
+4. Preserve deprecated path shims until production and test consumers have been enumerated and migrated deliberately.
+5. Avoid moving CSS imports or changing import order during a source-only extraction; retain one explicit style-entry owner and prove behavior with tests/build/browser parity.
