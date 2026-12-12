@@ -46,7 +46,7 @@ import { StudioComponentGrid, StudioComponentGridCell } from "./StudioComponentG
 import { StudioPanelModule } from "./StudioPanelModule"
 import { StudioSplitAccordion } from "./StudioSplitAccordion"
 import { StudioTextInput } from "./StudioTextInput"
-import { StudioTextArea } from "./StudioTextArea"
+import { StudioTextArea, type StudioTextAreaSize } from "./StudioTextArea"
 import { StudioInterModule } from "./StudioInterModule"
 import type { StudioControlSize } from "../tokens"
 import "../../styles/studio-layout-builder.css"
@@ -93,6 +93,14 @@ const clamp = <T extends StudioControlSize>(size: StudioControlSize, allowed: re
   (allowed.includes(size as T) ? size : allowed.includes("standard" as T) ? "standard" : allowed[0]) as T
 const TWO_SIZES = ["standard", "compact"] as const
 const THREE_SIZES = ["standard", "compact", "micro"] as const
+const TEXT_AREA_SIZE: Record<StudioControlSize, StudioTextAreaSize> = {
+  supreme: "supreme",
+  standard: "standard",
+  compact: "compact",
+  mini: "mini",
+  // The textarea family deliberately excludes the 12px Micro tier.
+  micro: "mini",
+}
 
 const entry = (id: string, label: string, render: StudioLayoutBuilderEntry["render"], intrinsic?: boolean): StudioLayoutBuilderEntry =>
   ({ id, label, render, ...(intrinsic ? { intrinsic } : {}) })
@@ -127,7 +135,7 @@ export const STUDIO_LAYOUT_BUILDER_ENTRIES: readonly StudioLayoutBuilderEntry[] 
   // Text fields and inputs
   entry("text-input", "Text Input", size => <StudioTextInput sizeVariant={size} aria-label="Text input" placeholder="TYPE HERE" />),
   entry("number-input", "Number Input", size => <StudioNumberInput sizeVariant={size} aria-label="Number input" defaultValue={12} />),
-  entry("text-area", "Text Area", size => <StudioTextArea sizeVariant={size} rows={2} aria-label="Text area" placeholder="TYPE HERE" />),
+  entry("text-area", "Text Area", size => <StudioTextArea sizeVariant={TEXT_AREA_SIZE[size]} rows={2} aria-label="Text area" placeholder="TYPE HERE" />),
   entry("text-box", "Text Box", size => <StudioTextBox size={size}>TEXT BOX CONTENT</StudioTextBox>),
   entry("side-text-counter", "Side Text Counter", size => <Live initial="12">{(value, set) => <StudioSideTextCounter size={size} value={value} onValueChange={set} ariaLabel="Side text counter" />}</Live>),
   entry("side-text-counter-icon", "Side Text Counter · Icon Rail", size => <Live initial="12">{(value, set) => <StudioSideTextCounterIcon size={size} value={value} onValueChange={set} icon={<Sparkles aria-hidden="true" />} iconLabel="Icon action" ariaLabel="Side text counter with icon" />}</Live>),
