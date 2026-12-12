@@ -168,3 +168,75 @@ This policy resolves the current ambiguity: the tooltip is a nested primitive wi
 5. Run the already-added tooltip and tag-editor-box specimen tests; extend only where runtime inspection exposes an uncovered state.
 6. Reconcile the design register and task index with these findings.
 7. Run the focused test suite and browser checks in a real repository checkout; this report does not claim those runs have occurred.
+
+
+### Finding SC-AUD-006 — The two layout builders are separate interfaces over one canonical component registry
+
+**Status:** Confirmed source architecture; shared-registry design is already implemented  
+**Severity:** P3 (contract and test coverage review)  
+**Files:**
+- `src/studio-ui/primitives/StudioLayoutBuilder.tsx`
+- `src/components/studio-hub/StudioConfirmedModuleLayoutBuilder.tsx`
+- `src/studio-ui/index.ts`
+- `src/styles/studio-layout-builder.css`
+- `src/styles/studio-confirmed-module-layout-builder.css`
+
+**Evidence:**
+- The production `StudioLayoutBuilder` exports `STUDIO_LAYOUT_BUILDER_ENTRIES`, a shared registry of real production components with render callbacks and optional intrinsic sizing.
+- `StudioConfirmedModuleLayoutBuilder` imports that registry through the public Studio barrel and uses it for its component dropdown and preview renderer.
+- The production builder is the end-user layout editor; the confirmed builder is a library specimen/composition builder. They have separate UI state, layout models, controls, and styles.
+- The registry is already shared, so duplicating the component list or render map in the confirmed builder would be a regression.
+
+**Correct conclusion:** Retain both builders as separate interfaces. Their shared entry registry is the correct reuse boundary. Do not merge the components simply because both create rows and columns.
+
+**Remaining action:**
+1. Test that every entry ID is unique and that each render callback returns a valid component at all supported size brackets.
+2. Verify that the confirmed builder's width model (full/half/third/quarter) maps correctly to the production builder's width model (full/1/2/1/3/1/4).
+3. Add interaction tests for adding a component, row overflow, explicit new rows, removing items, and empty rows.
+4. Check whether the module-level `nextId` counter should be replaced with `useId`/stable IDs or remain as a simple local key allocator; this is a deterministic-rendering and testability question, not a confirmed bug.
+5. Ensure the component registry's public import path does not create a problematic circular dependency through `src/studio-ui/index.ts`; inspect the actual module graph and build output.
+
+### Finding SC-AUD-007 — Component Grid full-width row emits a fixed span of five
+
+**Status:** Confirmed source behavior; downstream impact not yet established  
+**Severity:** P2 (metadata correctness / audit reliability)  
+**Files:**
+- `src/studio-ui/primitives/StudioComponentGrid.tsx`
+- `src/styles/studio-component-grid.css`
+- `scripts/audit/studio-component-grid-css-minifier.test.mjs`
+- `docs/STUDIO_COMPONENT_GRID.md`
+
+**Evidence:**
+- `StudioComponentGrid` accepts 1–5 columns.
+- `StudioComponentGridRow` renders `StudioComponentGridCell` with `colSpan={5}`, so the cell emits `data-col-span="5"` and `grid-column-end: span 5`.
+- The same row overrides its inline `gridColumn` with `1 / -1`, which is the actual full-width placement rule.
+- Therefore, for parent grids with fewer than five columns, the DOM metadata says five columns while the inline grid placement means all available columns.
+
+**Correct conclusion:** The visual placement may be correct; the diagnostic metadata is not an accurate representation of the effective full-width span for all supported grid widths. This is a real source inconsistency, but no evidence yet shows a consumer reads `data-col-span`.
+
+**Action:**
+1. Search all production, test, probe, and CSS consumers of `data-col-span`.
+2. If the attribute is only diagnostic, replace the misleading numeric value with an explicit `data-full-width="true"` marker and avoid a fake numeric span; preserve any existing selectors/consumers.
+3. If a consumer requires numeric span, pass the parent column count through a dedicated full-row API or compute the effective span from the grid context.
+4. Add component tests for 1-, 2-, 3-, 4-, and 5-column grids.
+5. Keep the visual CSS rule `grid-column: 1 / -1` unless browser testing shows a layout defect.
+
+### Finding SC-AUD-008 — Component Grid focus and child-border suppression need accessibility/runtime verification
+
+**Status:** Confirmed CSS policy; accessibility impact unverified  
+**Severity:** P2 (verification)  
+**Files:**
+- `src/styles/studio-component-grid.css`
+- `src/studio-ui/primitives/StudioComponentGrid.tsx`
+
+**Evidence:**
+- The grid intentionally owns the outer border and internal dividers, and child elements have border and radius suppressed with `!important`.
+- Focus outlines on descendant Studio controls are suppressed with `outline: none !important`; a 2px inset focus box-shadow is used instead.
+- The stylesheet does not by itself prove that keyboard focus is always visible under forced-colors/high-contrast settings, clipping, nested controls, or all child control types.
+
+**Action:**
+1. Verify keyboard-only navigation through multiple grid cells and ensure the active control is visibly identifiable.
+2. Test forced-colors/high-contrast mode and Windows browser behavior.
+3. Confirm the inset focus ring is not clipped by the grid's `overflow: hidden` or obscured by adjacent cells.
+4. Confirm nested focusable children are not incorrectly stripped of their own border or radius when the grid contains a composition rather than one direct control.
+5. Only change the focus/border rules after browser evidence and regression tests are available.
