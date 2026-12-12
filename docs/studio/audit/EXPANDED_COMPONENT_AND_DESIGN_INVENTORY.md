@@ -211,3 +211,15 @@ For each primitive/composition, record:
 ## 10. Evidence limitations
 
 This document was assembled from the current branch's source files and repository directory inventory. It does not claim that the AST registry was executed locally, that the full test suite passed, that all production consumers were enumerated by runtime, or that desktop/mobile computed styles were captured. The next report artifact must provide those machine-generated counts and file-level evidence.
+
+
+## 11. Current PR integration baseline (checked 2026-12-11/12)
+
+- PR #81 head after this inventory commit: `5b9416557e616d37327a3484283ccc1885a688d5`.
+- PR #81 base: `fix/studio-controls-regression-recovery-2026-10-31`.
+- GitHub compare reports the head branch as **132 commits ahead and 83 commits behind** the base; status is `diverged`.
+- No GitHub Actions workflow runs were returned for the new head commit.
+- This confirms that the dirty merge state is not a small file conflict to wave away. The branch must be reconciled against a moving base and reviewed for both source conflicts and semantic regressions.
+- Do not rebase by force-pushing, merge the PR, or update production/default branch as part of this audit without an explicit, reviewed integration plan. First preserve the current audit branch and its commits, then choose a conflict-resolution strategy that accounts for the 83 base-only commits.
+
+The source inventory is therefore a durable audit artifact, but the implementation branch is not integration-ready.
