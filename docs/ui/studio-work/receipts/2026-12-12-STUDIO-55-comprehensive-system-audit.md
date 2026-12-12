@@ -185,3 +185,44 @@ Next actions:
 2. Add or extend focused Component Grid prop-contract tests if the runtime coverage audit confirms they are missing.
 3. Perform desktop/mobile browser verification for the newly connected specimens and Component Grid.
 4. Continue exhaustive public/local declaration, variant/state, CSS ownership, override, and consumer inventory.
+
+
+## Continuation — AST registry and CSS audit completeness review
+
+Reviewed the current branch versions of:
+- `src/studio-ui/primitives/StudioControls.tsx`
+- `src/studio-ui/index.ts`
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
+- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+- `scripts/audit/studio-primitive-registry.mjs`
+- `scripts/audit/studio-primitive-registry.test.mjs`
+- `src/styles/studio-control-entry.css`
+- `src/styles/studio-control-system.css`
+
+### Confirmed conclusions
+
+1. The AST registry is a useful extraction foundation: it parses TS/TSX with the TypeScript compiler API, resolves named export chains, traces direct named imports and aliases, follows reachable active catalog modules, records specimen markers, and parses CSS with PostCSS.
+2. It is not yet a complete visual-export/consumer graph. Its public export and catalog binding filters use the `Studio` prefix, so the recipe exports `MetadataEditorRecipe` and `SearchResultsRecipe` are outside those rows even though the taxonomy requires them. Namespace imports/JSX members and full consumer re-export chains are not represented. Same-file JSX presence does not prove runtime reachability or variant coverage.
+3. The source declaration list contains exported `Studio*` declarations, not all internal declarations or every TypeScript export form.
+4. The CSS report detects exact selector/property repetitions and records at-rule context. It does not compute selector specificity, selector-list overlap, import execution order, cascade-layer precedence, inheritance, or browser computed styles. A repeated pair is a candidate, not a verdict.
+5. The entry CSS imports a long ordered set of base, family, recovery, correction, parity, and refinement layers. Any consolidation/removal must be based on ordered cascade analysis plus computed-style/browser evidence, not a simple count of duplicate declarations.
+
+### Documentation updates committed
+
+- `docs/studio/audit/PHASE_1_SOURCE_FINDINGS.md`: added SC-AUD-009 (AST registry scope limits) and SC-AUD-010 (CSS scanner semantic-cascade limits).
+- `docs/studio/audit/EXPANDED_COMPONENT_AND_DESIGN_INVENTORY.md`: added explicit inventory policy for corroborating AST, taxonomy, text-matrix, component-test, and browser evidence.
+- No production component, CSS, or behavior was changed in this continuation.
+
+### Verification status
+
+- Source inspection only; no local command execution is claimed.
+- No new CI workflow result or generated registry artifact was available for this exact source state.
+- No browser screenshots, computed-style captures, accessibility tree, or desktop/mobile interaction verification were produced.
+- PR #81 remains open/unmerged and the branch remains 134 commits ahead / 83 behind its base at the last compare. Integration remains blocked pending deliberate reconciliation and current-head CI.
+
+### New follow-up work
+
+- Extend AST fixtures for non-`Studio*` visual recipe exports, namespace imports/JSX, `export *`, export assignments, destructured declarations, and consumer re-export chains.
+- Model composition JSX edges and statically recoverable variants separately from runtime/browser coverage.
+- Build an ordered CSS import traversal with specificity, selector-overlap candidates, cascade layers, and explicit evidence statuses.
+- Preserve existing coverage checks until AST parity is demonstrated.
