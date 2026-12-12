@@ -102,6 +102,14 @@ html body .vt-studio-video-catalog-menu__filters .vt-studio-video-catalog-filter
 .vt-studio-video-catalog-option__thumb svg,
 .vt-studio-video-catalog-thumb svg { width: 100%; height: 100%; }
 .vt-studio-video-catalog-standin { display: block; }
+/* Thumbnail artwork carries no black outline: the stand-in's sun, hills and play disc are flat fills, and
+   thumbnails/images draw no border or outline of their own (the single row divider stays). */
+html body .vt-studio-video-catalog-standin *,
+html body .vt-studio-video-catalog-standin { stroke: none !important; outline: 0 !important; }
+html body .vt-studio-video-catalog-thumb img,
+html body .vt-studio-video-catalog-option__thumb img,
+html body .vt-studio-video-catalog-thumb svg,
+html body .vt-studio-video-catalog-option__thumb svg { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
 .vt-studio-video-catalog-option__title {
   align-self: center; min-width: 0; padding: 0 8px; overflow: hidden; line-height: 1.15; text-transform: uppercase;
   display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
