@@ -70,7 +70,7 @@ Classification key:
 | `vt-2954` — Supervised agent assignment and coordination | **OPEN** | Mission/Crown coordination records exist, but an implemented supervised assignment workflow with explicit approval gates for consequential actions was not evidenced. |
 | `vt-2955` — Communication and notification system | **PARTIAL** | Conversation Handoffs defines resumability, work capture and reconciliation. Operational notification delivery, routing, acknowledgement and failure handling are not evidenced. |
 | `vt-2956` — Crown / Command Center source-backed read models | **PARTIAL** | Crown mission/work-order/receipt structures and read-only task-status rules exist. The partial mission receipt reports zero `taskRefs` in pre-existing mission dossiers and incomplete cross-link validation. Finish source-backed read-model and orphan-link verification. |
-| `vt-2957` — Backup, recovery and continuity | **OPEN** | Git is documented as shared persistence and browser localStorage as device-local. A tested backup/restore, export recovery, registry recovery and continuity procedure for the HTML workspace was not evidenced. |
+| `vt-2957` — Backup, recovery and continuity | **OPEN — PR #82 IN REVIEW** | PR #82 adds versioned in-browser JSON backup validation, restore confirmation/error handling, a 4-check contract test and an expanded Task Index Operating Guide covering Git bundle + independent protected-file archive + SHA-256 manifest + recovery branch + continuity receipt. It remains unmerged; no independent external backup or non-destructive restore drill has been evidenced, and browser/mobile verification remains outstanding. Keep OPEN until the PR is merged and the actual restore-drill receipt passes. |
 | `vt-2958` — Controlled automation with audit and rollback | **PARTIAL** | The Governance Steward workflow is implemented as read-only, uses `contents: read`, runs checks and uploads audit logs. It explicitly cannot write, open PRs, mutate statuses or rollback. The task's controlled action/audit/rollback layer remains unimplemented or unverified. |
 | `vt-2959` — End-to-end readiness report | **OPEN** | A partial mission receipt exists and records runtime, mobile, writer and release-gate limitations. Final end-to-end certification and readiness disposition are still pending. |
 | `vt-2960` — Master as single day-to-day front door | **IMPLEMENTED / DOCUMENTED** | Master document contains the operating sequence, authority map, navigation, task pointers, create/finish/log skills and journal. Continue maintenance as an operational obligation; do not treat its presence as proof that all dependent phases are done. |
@@ -196,6 +196,10 @@ This follow-up was performed against the updated recovery-branch head `8abc6fb14
 - **VT-2948:** No explicit D2 approval record was found in the inspected repository search results. Keep the Herald-era entry-point reconciliation blocked pending recovery of the decision and required approval; do not rewrite host instructions speculatively.
 - The Task Index VNext writer/storage/cutover remains gated by `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`.
 - The historic 1,598-row donor remains UNKNOWN; the separate PR #1290 reference remains unresolved.
+
+
+
+- **VT-2957 follow-up:** PR #82 now carries both the in-browser backup/restore safeguards and the repository-level protected-set recovery procedure in the existing Task Index Operating Guide. The guide and provenance/navigation updates are in PR #82's current head. The separate documentation-only PR #86 was closed without merge to avoid creating a competing runbook. No independent backup or restore drill has been performed; classification remains OPEN.
 
 ## 8. Follow-up evidence — 2026-12-11 (continued)
 
