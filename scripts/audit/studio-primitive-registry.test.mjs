@@ -104,6 +104,7 @@ test("builds a derived public-export and consumer graph from the existing catalo
 test("real repository registry includes source declarations and CSS ownership edges", () => {
   const report = buildRegistry(process.cwd());
   assert.ok(report.summary.studioExportedDeclarations > 0);
+  assert.equal(report.summary.unresolvedPublicExportImplementations, 0);
   assert.ok(report.summary.stylesheetImportEdges > 0);
   assert.ok(report.sourceDeclarations.some(item => item.name === "StudioBarToggleTooltip"));
   assert.ok(report.sourceDeclarations.some(item => item.name === "StudioTagEditorBox"));
