@@ -55,7 +55,7 @@
     "vt-e1-render:dev": "node src/server/vt-e1-render-server.mjs",
     "audit:documents": "node scripts/audit/document-system.mjs",
     "audit:studio-work": "node scripts/audit/studio-work-system.mjs",
-    "test:document-system": "node --test scripts/audit/document-system.test.mjs",
+    "test:document-system": "node --test scripts/audit/document-system.test.mjs scripts/audit/task-index-backup-contract.test.mjs",
     "test:convergence-governance": "node --test scripts/governance/convergence.test.mjs scripts/governance/ideas-consolidation.test.mjs scripts/governance/build-capability-coverage.test.mjs",
     "audit:convergence": "node scripts/governance/audit-convergence.mjs",
     "generate:ideas-master": "node scripts/governance/build-ideas-master.mjs",
@@ -93,7 +93,8 @@
     "audit:studio-primitive-registry": "node scripts/audit/studio-primitive-registry.mjs",
     "test:studio-primitive-registry": "node --test scripts/audit/studio-primitive-registry.test.mjs",
     "audit:gemini-sdk": "node scripts/audit/gemini-sdk-compat.mjs",
-    "test:gemini-sdk": "node --test scripts/audit/gemini-sdk-compat.test.mjs"
+    "test:gemini-sdk": "node --test scripts/audit/gemini-sdk-compat.test.mjs",
+    "test:task-index-backup": "node --test scripts/audit/task-index-backup-contract.test.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
