@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 import type { CanonicalVideoRow } from "../services/analytics-canon"
-import { buildStudioDataVisualRows } from "./StudioDataVisualAnalyticsModule"
+import { buildStudioDataVisualRows, sumAvailableStudioDataMetric } from "./StudioDataVisualAnalyticsModule"
 import { dataVisualModuleContract, isRegisteredDataVisualModuleId } from "./dataVisualModuleContract"
 
 const row = (
@@ -47,6 +47,12 @@ describe("buildStudioDataVisualRows", () => {
     expect(buildStudioDataVisualRows([row("zero", "Zero views", 0)], "views")).toEqual([
       { videoId: "zero", label: "Zero views", value: 0 },
     ])
+  })
+
+  it("returns null for a metric with no available observations, but preserves a real zero sum", () => {
+    expect(sumAvailableStudioDataMetric([row("missing", "Missing", null)], "views")).toBeNull()
+    expect(sumAvailableStudioDataMetric([row("zero", "Zero", 0)], "views")).toBe(0)
+    expect(sumAvailableStudioDataMetric([row("a", "A", 5), row("b", "B", 7)], "views")).toBe(12)
   })
 
   it("returns no invented marks when no rows have the selected metric", () => {
