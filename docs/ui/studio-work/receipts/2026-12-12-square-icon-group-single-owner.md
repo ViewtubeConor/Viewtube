@@ -66,7 +66,7 @@ Known blockers:
 ## Post-work — implementation committed; verification remains open
 
 Canonical owner:
-- `src/styles/studio-split-icon-section.css` now owns square icon group size-tier variables, shell width/height/border/radius, child sizing, dividers, focus outline, disabled state and animation overflow.
+- `src/styles/studio-split-icon-section.css` now owns square icon group size-tier variables, shell width/height/border/radius, child sizing, square internal dividers, rounded outer faces, focus outline, disabled state and visible animation overflow.
 - `src/styles/studio-control-entry.css` loads the canonical geometry owner after the requested-refinements layer.
 - Group-specific geometry blocks were removed from `studio-control-system.css`, including the late legacy black-shell/black-divider block and redundant face/overflow rules.
 - `studio-control-distill-overrides.css` remains free of group geometry.
@@ -91,9 +91,9 @@ Tests/build/runtime evidence:
 - Build/typecheck and desktop/mobile interaction screenshots were not run.
 
 Fixed in source:
-- Consolidated effective square group width arithmetic, face width, divider width, size-tier variables, focus/disabled behavior and button-face layout into the canonical stylesheet. Removed the remaining system-layer group selector clusters so the source scan has one production CSS owner.
+- Consolidated effective square group width arithmetic, face width, divider width, size-tier variables, focus/disabled behavior and button-face layout into the canonical stylesheet. Removed the remaining system-layer group selector clusters (including legacy shell, sizing, radius, state and overflow blocks) so the source scan has one production CSS owner.
 - Moved canonical split geometry after the requested-refinements layer so it remains authoritative without a second imported sheet.
-- Changed square-group outer border and divider strokes from black to the secondary VT12 semantic-pair color.
+- Changed square-group outer border and divider strokes from black to the secondary VT12 semantic-pair color; retained rounded first/last face corners and visible overflow for button effects.
 - Removed the duplicate stylesheet and its entry import.
 - Kept React markup, group selection behavior and circle icon sizing unchanged.
 
