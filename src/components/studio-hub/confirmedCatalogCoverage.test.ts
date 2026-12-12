@@ -17,6 +17,11 @@ const newDesignImplementations = {
   StudioBarToggleTooltip: read("src/studio-ui/primitives/StudioBarToggleTooltip.tsx"),
   StudioTagEditorBox: read("src/studio-ui/primitives/StudioTagEditorBox.tsx"),
 }
+const newDesignImplementationMarkers = {
+  StudioLabeledDoubleSideToggle: 'data-vt-library-component="StudioLabeledDoubleSideToggle"',
+  StudioBarToggleTooltip: 'data-vt-library-component="StudioBarToggleTooltip"',
+  StudioTagEditorBox: 'libraryComponentName ?? "StudioTagEditorBox"',
+}
 const specimenSources = [
   catalog,
   newDesignSpecimens,
@@ -63,7 +68,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     expect(representatives).toContain("<ConfirmedNewDesignSpecimens")
     for (const name of ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"]) {
       expect(newDesignSpecimens).toContain(`data-vt-library-specimen="${name}"`)
-      expect(newDesignImplementations[name as keyof typeof newDesignImplementations]).toContain(`data-vt-library-component="${name}"`)
+      expect(newDesignImplementations[name as keyof typeof newDesignImplementations]).toContain(newDesignImplementationMarkers[name as keyof typeof newDesignImplementationMarkers])
     }
   })
 
@@ -114,7 +119,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
       if (isNestedNewDesign) {
         expect(representatives, "new building-block specimen module").toContain("<ConfirmedNewDesignSpecimens")
         expect(newDesignSpecimens, name).toContain(`data-vt-library-specimen="${name}"`)
-        expect(newDesignImplementations[name as keyof typeof newDesignImplementations], name).toContain(`data-vt-library-component="${name}"`)
+        expect(newDesignImplementations[name as keyof typeof newDesignImplementations], name).toContain(newDesignImplementationMarkers[name as keyof typeof newDesignImplementationMarkers])
       } else {
         expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
       }
