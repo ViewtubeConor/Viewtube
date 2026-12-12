@@ -167,9 +167,9 @@ There is existing audit infrastructure worth retaining. The main issue is fragme
 
 ## 8. Next technical deliverables
 
-- Full AST dependency graph for all Studio TS/TSX modules.
-- CSS import graph with effective import order.
-- Public export and consumer map.
+- Expand the AST dependency graph to resolve re-export chains and map all exported symbols, consumers, and component dependencies.
+- Parse CSS selectors and declarations to complement the new TSX-to-stylesheet import graph and establish effective cascade order.
+- Public export and consumer map, including local declarations and stylesheet ownership edges.
 - Component-to-specimen reachability map.
 - Track lifecycle/retirement decision record.
 - Canonical catalog manifest proposal.
