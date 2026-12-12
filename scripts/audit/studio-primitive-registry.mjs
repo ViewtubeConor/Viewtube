@@ -226,6 +226,23 @@ export function buildRegistry(root = process.cwd()) {
       rendered: catalog.jsxTags.includes(item.local),
     }));
 
+  const sourceDeclarations = [...parsedFiles.entries()]
+    .filter(([filePath]) => isStudioModule(filePath))
+    .flatMap(([filePath, parsed]) => parsed.declarations
+      .filter((declaration) => /^Studio/.test(declaration.name))
+      .map((declaration) => ({ ...declaration, file: relative(root, filePath) })))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.file.localeCompare(b.file));
+
+  const stylesheetImports = [...parsedFiles.entries()].flatMap(([filePath, parsed]) => parsed.stylesheets.map((specifier) => {
+    const resolvedPath = path.resolve(path.dirname(filePath), specifier.split("?")[0]);
+    return {
+      importer: relative(root, filePath),
+      specifier,
+      resolved: relative(root, resolvedPath),
+      exists: fs.existsSync(resolvedPath),
+    };
+  })).sort((a, b) => a.importer.localeCompare(b.importer) || a.specifier.localeCompare(b.specifier));
+
   const consumerRows = [...consumers.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name, uses]) => ({
     name,
     consumerCount: uses.length,
@@ -244,8 +261,13 @@ export function buildRegistry(root = process.cwd()) {
       catalogOnlyUnexportedSymbols: catalogOnlyRows.length,
       symbolsWithConsumers: consumerRows.length,
       unresolvedLocalImports: unresolved.length,
+      studioExportedDeclarations: sourceDeclarations.length,
+      stylesheetImportEdges: stylesheetImports.length,
+      unresolvedStylesheetImports: stylesheetImports.filter((edge) => !edge.exists).length,
     },
     publicExports: publicRows,
+    sourceDeclarations,
+    stylesheetImports,
     catalogOnlyUnexportedSymbols: catalogOnlyRows,
     consumers: consumerRows,
     unresolvedLocalImports: unresolved,
