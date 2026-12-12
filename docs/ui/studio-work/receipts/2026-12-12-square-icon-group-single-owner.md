@@ -66,8 +66,10 @@ Known blockers:
 ## Post-work — implementation committed; verification remains open
 
 Canonical owner:
-- `src/styles/studio-split-icon-section.css` now owns the square icon group shell, child sizing and internal dividers.
+- `src/styles/studio-split-icon-section.css` now owns square icon group size-tier variables, shell width/height/border/radius, child sizing, dividers, focus outline, disabled state and animation overflow.
 - `src/styles/studio-control-entry.css` loads the canonical geometry owner after the requested-refinements layer.
+- Group-specific geometry blocks were removed from `studio-control-system.css`, including the late legacy black-shell/black-divider block and redundant face/overflow rules.
+- `studio-control-distill-overrides.css` remains free of group geometry.
 - The retired `studio-square-icon-group-dividers.css` no longer exists or imports.
 
 Files changed:
@@ -83,13 +85,13 @@ Before/after screenshots:
 
 Tests/build/runtime evidence:
 - Test-first changes committed before the CSS implementation.
-- Added assertions that the duplicate sheet is absent, group border/divider rules are palette-colored, and the canonical geometry layer follows requested refinements.
+- Added assertions that the duplicate sheet is absent, group border/divider rules are palette-colored, and the canonical geometry layer follows requested refinements. Updated the system audit, CSS ownership audit, primitive tests, catalog tests and focus/geometry audit to reference the canonical owner instead of the former system/divider layers.
 - Wired `split-icon-single-source.test.mjs` into `npm run test:studio-control-css-ownership`.
 - Tests were **not executed**; no RED/GREEN result is claimed.
 - Build/typecheck and desktop/mobile interaction screenshots were not run.
 
 Fixed in source:
-- Consolidated effective square group width arithmetic, face width, divider width and button-face layout into the canonical stylesheet.
+- Consolidated effective square group width arithmetic, face width, divider width, size-tier variables, focus/disabled behavior and button-face layout into the canonical stylesheet. Removed the remaining system-layer group selector clusters so the source scan has one production CSS owner.
 - Moved canonical split geometry after the requested-refinements layer so it remains authoritative without a second imported sheet.
 - Changed square-group outer border and divider strokes from black to the secondary VT12 semantic-pair color.
 - Removed the duplicate stylesheet and its entry import.
