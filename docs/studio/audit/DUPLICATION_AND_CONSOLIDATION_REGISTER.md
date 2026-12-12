@@ -208,3 +208,15 @@ They may share grid primitives, but they are not duplicate systems.
 - Do not flatten all CSS into one file.
 - Do not remove public exports solely to make coverage tests pass.
 - Do not treat every repeated declaration as accidental duplication.
+
+
+## 13. Chat Composer Dock layout/action contract
+
+The Brain composer uses `StudioChatComposerDock` with `layout="toolbar-actions"`, but it owns its Send action inside the field composition. The dock's original type required an `action` for every layout, even though the toolbar layout can legitimately use a separate field-owned action.
+
+**Branch change:** The props contract is now discriminated by layout:
+- `inline-actions` requires the dock-level action.
+- `toolbar-actions` permits an omitted dock-level action.
+- The action wrapper is only rendered when an action exists.
+
+A focused test covers toolbar-actions with no dock-level action. This aligns the API with the actual composition without weakening the inline layout contract. CI verification remains pending.
