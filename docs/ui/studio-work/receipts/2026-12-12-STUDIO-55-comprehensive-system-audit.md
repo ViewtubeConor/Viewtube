@@ -150,3 +150,8 @@ Run #854 passed production build, local smoke, calendar contracts, Gemini govern
 - StudioChatComposerDock now uses a discriminated layout/action contract, and its test is included in the Studio Controls test command.
 
 No current-head test result is available yet. This receipt remains BACKFILLED and open; it must not be closed until the new source-governance, focused-contract, static-quality, and browser checks pass or are explicitly dispositioned.
+
+
+### Final parser review notes
+
+The source/CSS report now resolves nested public export chains and nested catalog specimens, preserves media/support at-rule contexts for CSS comparisons, and has an explicit Markdown-render test. Review also corrected the CSS @import regexes and restored the structured public-export mapping after a report-formatting edit. These changes are documented in the CI defect register. The receipt remains open pending current-head CI and browser evidence.
