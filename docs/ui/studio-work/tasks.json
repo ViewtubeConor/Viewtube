@@ -253,7 +253,7 @@
       "source": "notebook: PRIORITIES",
       "commits": [],
       "receipt": "receipts/2026-12-12-square-icon-group-single-owner.md",
-      "notes": "This pass consolidates square icon group geometry into studio-split-icon-section.css, removes the later duplicate divider sheet, changes group strokes to the VT12 secondary pair, and wires the single-source audit into the CSS-ownership command. Tests/build/browser checks have not run; broader override cleanup remains open."
+      "notes": "This pass consolidates square icon group geometry, size-tier variables, focus/disabled states and overflow into studio-split-icon-section.css; removes all group selectors from studio-control-system.css and the later duplicate divider sheet; switches outer/divider strokes to the VT12 secondary pair; and updates ownership tests to the canonical owner. Tests/build/browser checks have not run; broader override cleanup remains open."
     },
     {
       "id": "STUDIO-23",
