@@ -230,3 +230,16 @@ test("follows child specimen modules and distinguishes wrapper identity from com
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+
+test("real repository registry resolves nested new-design specimens through the catalog module graph", () => {
+  const report = buildRegistry(process.cwd());
+  assert.ok(report.catalogModules.includes("src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx"));
+  for (const name of ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"]) {
+    const row = report.publicExports.find((item) => item.name === name);
+    assert.ok(row, name + " should be present in the public export report");
+    assert.equal(row.status, "public-represented", name + " should resolve through its nested specimen module");
+    assert.equal(row.representativeMarker, true, name + " should have a specimen-wrapper marker");
+    assert.equal(row.rendered, true, name + " should be rendered by a reachable catalog module");
+  }
+});
