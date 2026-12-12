@@ -72,28 +72,38 @@ This is a source audit only. No browser-rendered parity, build, typecheck, or te
 3. Confirm the parent composition retains the `StudioTagInputEditor` marker while standalone specimens retain `StudioTagEditorBox`.
 4. Keep the existing separate specimen coverage; do not force two library identities onto one DOM root.
 
-### Finding SC-AUD-003 — Component Grid is represented but its full contract is not demonstrated
+### Finding SC-AUD-003 — Component Grid is present and documented; component-level boundary coverage remains to be checked
 
-**Status:** Confirmed partial coverage; completeness unverified  
-**Severity:** P2  
+**Status:** Catalog/source/docs present; exhaustive prop-contract verification pending  
+**Severity:** P3  
 **Files:**
 - `src/studio-ui/primitives/StudioComponentGrid.tsx`
 - `src/styles/studio-component-grid.css`
 - `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
-- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.test.tsx`
+- `src/components/studio-hub/__tests__/StudioHubComponentLibraryMobileRegression.test.ts`
+- `scripts/audit/studio-component-grid-css-minifier.test.mjs`
+- `scripts/audit/confirmed-library-layout.test.mjs`
+- `docs/STUDIO_COMPONENT_GRID.md`
+- `docs/ui/STUDIO_CONFIRMED_COMPONENT_INVENTORY.md`
 
 **Evidence:**
-- The catalog imports `StudioComponentGrid`, `StudioComponentGridCell`, and `StudioComponentGridRow`.
-- The Direct Representatives section includes a two-column/two-row grid composition containing a cell and row.
-- The Component Grid family includes a grid specimen and a separate row-helper specimen.
-- The taxonomy identifies the grid family and describes supported grid behavior, but the current specimen sample is not evidence that all combinations are represented.
+- The production API supports 1–5 columns, 1–3 rows, five size tiers, radius/square corners, and a configurable numeric gap.
+- Cells support explicit column/row placement and column/row spans. The row helper is intended to span the full grid width.
+- The Confirmed catalog has a dedicated Component Grid family and includes Grid, Cell, and Row specimens. The top-level live overview grid is a separate catalog layout and must not be confused with the production `StudioComponentGrid` component.
+- `docs/STUDIO_COMPONENT_GRID.md` documents the full prop ranges and ownership boundary: grid CSS owns placement/gaps/equal-height rows/corners; child primitives own faces, chevrons, dividers, focus, and interaction.
+- Existing tests cover grid CSS divider geometry, catalog registration, mobile library layout, and broad Confirmed Library responsiveness.
+- The current focused grid test does not appear to exhaustively test the production component's own prop boundaries (clamping, gap override, corner variants, cell placement/spans, or row helper semantics).
+
+**Correct conclusion:** The Component Grid is not missing from the library. It has a production implementation, catalog family, inventory entry, documentation, and supporting tests. The remaining question is whether its own public prop contract has sufficient executable coverage, not whether the design needs to be added.
+
+**Candidate metadata defect to verify:** `StudioComponentGridRow` delegates to `StudioComponentGridCell` with `colSpan=5` while applying `gridColumn: "1 / -1"` to make the row span the full grid. The visual CSS intent is correct, but the emitted `data-col-span="5"` may misdescribe the actual span when the parent grid has fewer than five columns. Confirm whether any audit/probe/consumer relies on this attribute; if so, use an explicit full-width marker or derive the metadata from the parent grid rather than reporting a false numeric span.
 
 **Action:**
-1. Extract the actual prop/type contract from `StudioComponentGrid.tsx`.
-2. Build a coverage matrix for columns, rows, gap, radius, cell placement, row span, column span, size, and responsive behavior.
-3. Add specimens for boundary values and meaningful composition patterns, not every mathematically possible combination.
-4. Add browser checks for overflow, row/cell sizing, and narrow viewport behavior.
-5. Keep the grid, cell, and row as separately classified elements while documenting their composition relationship.
+1. Add focused component tests for min/max columns and rows, size/corner variants, custom/default gap, cell placement/spans, and full-width row behavior.
+2. Decide whether `data-col-span` on the row helper is intended to be diagnostic metadata; correct it only if consumers depend on its accuracy.
+3. Keep the existing catalog family and docs; do not create another grid primitive or duplicate catalog section.
+4. Verify actual overflow and row sizing in the browser at desktop and mobile widths.
 
 ### Finding SC-AUD-004 — Layout Builder and Confirmed Module Layout Builder must remain separately classified
 
