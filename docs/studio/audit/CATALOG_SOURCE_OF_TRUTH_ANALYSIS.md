@@ -55,7 +55,7 @@ The audit should compare these tools for coverage overlap, false positives, fals
 
 ## Confirmed catalog coverage gaps to investigate
 
-### A. StudioTagEditorBox — public export with no catalog entry
+### A. StudioTagEditorBox — baseline coverage gap, now integrated as a standalone specimen
 
 Evidence:
 
@@ -63,11 +63,11 @@ Evidence:
 - Implemented in `src/studio-ui/primitives/StudioTagEditorBox.tsx`.
 - Has its own CSS in `src/styles/studio-tag-editor-box.css`.
 - Adds `data-vt-library-component="StudioTagEditorBox"` to its rendered root.
-- Does not appear in `CONFIRMED_CATALOG_REQUIRED_EXPORTS`.
-- The Confirmed Primitive Catalog TSX does not import or reference it.
-- The current base revision imports and renders `StudioTagEditorBox` as the outer container of `StudioTagInputEditor`; the latter passes a `data-vt-library-component="StudioTagInputEditor"` prop to the box, but the box's own hard-coded `data-vt-library-component="StudioTagEditorBox"` is applied after the spread props and overrides that marker. The active catalog separately wraps Tag Input Editor specimens in an outer `StudioTagInputEditor` marker, so catalog coverage exists for the composition even though its own runtime root marker is owned by the box.
+- On the baseline branch, it was absent from `CONFIRMED_CATALOG_REQUIRED_EXPORTS` and had no independent specimen in the active confirmed catalog.
+- The current source uses `StudioTagEditorBox` as the outer container of `StudioTagInputEditor`; the latter passes a `data-vt-library-component="StudioTagInputEditor"` prop to the box, but the box's hard-coded `data-vt-library-component="StudioTagEditorBox"` is applied after the spread props and overrides that marker. The active catalog separately wraps Tag Input Editor specimens in an outer `StudioTagInputEditor` marker.
+- The audit branch now registers `StudioTagEditorBox` as required and mounts the standalone specimen module inside Direct Representatives; CI verification is pending.
 
-**Initial classification:** Confirmed public-export/catalog coverage gap for the standalone container specimen, unless a deliberate nested-only disposition is approved and documented. It is now used as the outer building block of `StudioTagInputEditor`, but that composite specimen does not replace an independent view of the container's own size tiers, empty/populated layouts, and container-specific styling. Also investigate the marker override: the box currently overwrites the Tag Input Editor marker passed through its props.
+**Initial classification:** It was a confirmed baseline public-export/catalog coverage gap. The audit branch now provides an independent container specimen and includes the export in the required list. Verify the specimen's full size/state coverage and resolve or explicitly document the marker ownership collision with `StudioTagInputEditor`.
 
 ### B. StudioBarToggleTooltip — public export and nested visual design
 
@@ -79,10 +79,10 @@ Evidence:
 - Imported by `src/studio-ui/primitives/StudioValueToggles.tsx`.
 - Rendered inside `StudioBarToggle` for the active bar cell, or in the empty-track state.
 - Not listed in `CONFIRMED_CATALOG_REQUIRED_EXPORTS`.
-- Not imported directly or given its own library specimen marker in the catalog TSX.
-- The Bar Toggle catalog specimens exercise the parent component, but the tooltip's visibility is conditional on the control's interaction/state.
+- The baseline catalog did not import the standalone specimen module. The audit branch now mounts that module inside Direct Representatives, where the tooltip receives its own library marker and specimen.
+- The Bar Toggle family also renders the parent control; tooltip visibility in that parent remains conditional on interaction/state.
 
-**Initial classification:** Nested standalone visual design with indirect parent coverage but no explicit independent specimen/variant coverage. Decide whether it needs its own specimen row, a documented nested-design record under Bar Toggle, or both. Do not treat its mere presence in the parent's implementation as proof that its visual states are verified.
+**Initial classification:** The baseline had only indirect parent coverage. The audit branch now adds a standalone specimen; verify its populated/empty-track variants and keyboard/focus/hover behavior before marking coverage complete.
 
 ## Architecture recommendation to validate
 
