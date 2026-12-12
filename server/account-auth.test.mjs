@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { withVerifiedPostgresSslMode } from "./account-store.mjs";
 import {
   PUBLIC_PLANS,
@@ -137,10 +141,6 @@ test("trusted account origins accept only explicitly configured preview hosts", 
 
 
 test("production account storage starts without PostgreSQL using the configured local store", () => {
-  const { spawnSync } = require("node:child_process");
-  const { mkdtempSync, rmSync } = require("node:fs");
-  const { tmpdir } = require("node:os");
-  const { join } = require("node:path");
   const storeDir = mkdtempSync(join(tmpdir(), "viewtube-account-store-"));
   const accountStoreUrl = new URL("./account-store.mjs", import.meta.url).href;
   const script = `import { initAccountStore } from ${JSON.stringify(accountStoreUrl)}; await initAccountStore(); console.log("ACCOUNT_STORE_READY");`;
