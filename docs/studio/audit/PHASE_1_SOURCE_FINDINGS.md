@@ -240,3 +240,63 @@ This policy resolves the current ambiguity: the tooltip is a nested primitive wi
 3. Confirm the inset focus ring is not clipped by the grid's `overflow: hidden` or obscured by adjacent cells.
 4. Confirm nested focusable children are not incorrectly stripped of their own border or radius when the grid contains a composition rather than one direct control.
 5. Only change the focus/border rules after browser evidence and regression tests are available.
+
+
+### Finding SC-AUD-009 — The AST registry is a strong source inventory, but not yet a complete component/variant evidence graph
+
+**Status:** Confirmed scanner-scope limitations from direct source inspection  
+**Severity:** P1 (audit completeness / false-negative risk)  
+**Files:**
+- `scripts/audit/studio-primitive-registry.mjs`
+- `scripts/audit/studio-primitive-registry.test.mjs`
+- `src/studio-ui/index.ts`
+- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+
+**What the scanner already does well:**
+- Uses the TypeScript compiler API for TS/TSX imports, exported declarations, named re-exports, JSX tags, and library specimen markers.
+- Resolves public named re-export chains to implementation declarations.
+- Walks the active Confirmed catalog's reachable local modules under `src/components/studio-hub/`.
+- Records direct named imports from `src/studio-ui/**`, aliases, whether the imported local name appears as a JSX tag in the same file, and whether the consumer is a test.
+- Parses CSS with PostCSS and records declarations, custom properties, variable references, `!important`, imports, and at-rule context.
+
+**Confirmed coverage limits:**
+1. Public value exports and catalog bindings are filtered to names beginning with `Studio`. The public barrel also exports visual recipes such as `MetadataEditorRecipe` and `SearchResultsRecipe`, which are required by the taxonomy but are not represented in the registry's `publicExports` rows or Studio-prefixed catalog bindings. The separate text-based coverage check currently compensates for some of this, but the AST report is not the single complete visual-export authority.
+2. The source declaration inventory includes locally exported declarations beginning with `Studio`; it is not a full inventory of private/internal declarations, all exported identifiers, or every public visual symbol.
+3. Import-consumer mapping handles named imports whose imported symbol begins with `Studio`. Namespace imports are parsed as `*` but excluded from the consumer filter; namespace JSX such as `<Controls.StudioButton />` is therefore not joined to the imported component. Re-exported imports are not traced from each consumer to their final implementation in the consumer table.
+4. The same-file JSX check only proves that the local import binding appears as a JSX tag in that file. It does not prove runtime rendering, reachability through a conditional branch, props/variant coverage, or visual correctness.
+5. The catalog traversal intentionally follows local modules under `src/components/studio-hub/`; it does not establish that every imported visual element from other source roots is represented unless the reachable catalog module itself carries the specimen marker.
+6. The parser records named export declarations/re-exports; it does not provide a complete semantic model for every TypeScript export form (for example, `export *`, export assignments, namespace member usage, or destructured variable declarations).
+
+**Correct conclusion:** The AST registry is the preferred extraction foundation, but its current output must be described as a strong partial graph—not as the definitive complete inventory of all public visuals, internal helpers, consumers, nested designs, or variants.
+
+**Action:**
+1. Expand the registry's public visual export policy to derive candidates from catalog imports/specimen markers and the taxonomy, not only the `Studio` prefix.
+2. Add fixtures for recipe exports, namespace imports/JSX, `export *`, export assignments, destructured declarations, and consumer re-export chains.
+3. Distinguish source declaration, public API symbol, visual component, data/helper export, catalog specimen, and consumer usage as separate node types.
+4. Record component-to-component JSX edges and prop/variant literals where statically recoverable; label dynamic/conditional cases as unknown rather than assumed covered.
+5. Preserve the existing independent coverage checks until the AST report demonstrates parity. Do not remove the text-based matrix merely because the AST report is more sophisticated.
+
+### Finding SC-AUD-010 — CSS scanner detects exact syntactic duplicates, not semantic cascade conflicts
+
+**Status:** Confirmed limitation, explicitly acknowledged by current report wording  
+**Severity:** P1 (CSS audit confidence)  
+**Files:**
+- `scripts/audit/studio-primitive-registry.mjs`
+- `scripts/audit/studio-primitive-registry.test.mjs`
+- `src/styles/studio-control-entry.css`
+- `src/styles/studio-control-system.css`
+
+**Evidence:**
+- PostCSS records each selector/property pair and flags repeated occurrences only when the selector string and property string match exactly.
+- At-rule context is retained, but the duplicate detector does not compute selector specificity, selector-list intersection, cascade layer precedence, stylesheet import order, source order, inheritance, or runtime state/DOM applicability.
+- A broad selector such as `[data-vt-studio-control]` and a narrower selector such as `button[data-vt-studio-control][data-size="compact"]` can compete for the same property without appearing as an exact duplicate pair.
+- The entry stylesheet imports a long ordered sequence of base, family, recovery, correction, parity, and requested-refinement sheets. An unordered list of CSS files/edges is not itself a final cascade verdict.
+
+**Correct conclusion:** The current CSS report is a useful collision candidate inventory and import map. It cannot establish that an override is dead, contradictory, redundant, or safe to delete.
+
+**Action:**
+1. Add an explicit ordered stylesheet-entry traversal beginning at `studio-control-entry.css`, resolving nested `@import` edges in execution order and preserving media/support/layer conditions.
+2. Add selector specificity and selector-list parsing, then report likely overlap candidates separately from exact duplicate selector/property pairs.
+3. Track cascade layers and important-origin precedence; retain source order for same-specificity ties.
+4. Group declarations by property and overlapping selector scope, then require computed-style/browser evidence before assigning a final owner or deleting a rule.
+5. Keep the report language explicit: syntactic duplicate, probable overlap, and browser-confirmed conflict are three different statuses.
