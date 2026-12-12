@@ -140,7 +140,7 @@ export function analyzeCss(source, fileName = "unknown.css") {
     declarationCount += 1;
     if (declaration.important) importantDeclarations += 1;
     if (declaration.prop.startsWith("--")) customProperties.add(declaration.prop);
-    for (const match of declaration.value.matchAll(/var\\(\\s*(--[\\w-]+)/g)) variableReferences.add(match[1]);
+    for (const match of declaration.value.matchAll(/var\(\s*(--[\w-]+)/g)) variableReferences.add(match[1]);
   });
 
   root.walkRules((rule) => {
