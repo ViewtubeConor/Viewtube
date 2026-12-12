@@ -93,6 +93,7 @@ const clamp = <T extends StudioControlSize>(size: StudioControlSize, allowed: re
   (allowed.includes(size as T) ? size : allowed.includes("standard" as T) ? "standard" : allowed[0]) as T
 const TWO_SIZES = ["standard", "compact"] as const
 const THREE_SIZES = ["standard", "compact", "micro"] as const
+const TEXT_AREA_SIZES = ["supreme", "standard", "compact", "mini"] as const
 
 const entry = (id: string, label: string, render: StudioLayoutBuilderEntry["render"], intrinsic?: boolean): StudioLayoutBuilderEntry =>
   ({ id, label, render, ...(intrinsic ? { intrinsic } : {}) })
@@ -127,7 +128,7 @@ export const STUDIO_LAYOUT_BUILDER_ENTRIES: readonly StudioLayoutBuilderEntry[] 
   // Text fields and inputs
   entry("text-input", "Text Input", size => <StudioTextInput sizeVariant={size} aria-label="Text input" placeholder="TYPE HERE" />),
   entry("number-input", "Number Input", size => <StudioNumberInput sizeVariant={size} aria-label="Number input" defaultValue={12} />),
-  entry("text-area", "Text Area", size => <StudioTextArea sizeVariant={size} rows={2} aria-label="Text area" placeholder="TYPE HERE" />),
+  entry("text-area", "Text Area", size => <StudioTextArea sizeVariant={clamp(size, TEXT_AREA_SIZES)} rows={2} aria-label="Text area" placeholder="TYPE HERE" />),
   entry("text-box", "Text Box", size => <StudioTextBox size={size}>TEXT BOX CONTENT</StudioTextBox>),
   entry("side-text-counter", "Side Text Counter", size => <Live initial="12">{(value, set) => <StudioSideTextCounter size={size} value={value} onValueChange={set} ariaLabel="Side text counter" />}</Live>),
   entry("side-text-counter-icon", "Side Text Counter · Icon Rail", size => <Live initial="12">{(value, set) => <StudioSideTextCounterIcon size={size} value={value} onValueChange={set} icon={<Sparkles aria-hidden="true" />} iconLabel="Icon action" ariaLabel="Side text counter with icon" />}</Live>),
@@ -137,9 +138,9 @@ export const STUDIO_LAYOUT_BUILDER_ENTRIES: readonly StudioLayoutBuilderEntry[] 
   entry("legend-multi-dropdown", "Legend Multi Dropdown", size => <StudioLegendMultiDropdown sizeVariant={size} label="LEGEND" options={[{ value: "a", label: "SERIES A" }, { value: "b", label: "SERIES B" }, { value: "c", label: "SERIES C" }]} defaultValue={["a"]} selectionMode="multiple" />),
   // Switches, toggles, choices
   entry("switch", "Switch", size => <Live initial={false}>{(on, set) => <StudioSwitch shape="rect" checked={on} onClick={() => set(!on)} sizeVariant={size} aria-label="Switch" />}</Live>, true),
-  entry("radio", "Radio", size => <StudioRadio sizeVariant={size} aria-label="Radio" />, true),
-  entry("checkbox", "Checkbox", size => <StudioCheckbox sizeVariant={size} aria-label="Checkbox" />, true),
-  entry("x-checkbox", "X Checkbox", size => <StudioXCheckbox sizeVariant={size} aria-label="X checkbox" />, true),
+  entry("radio", "Radio", size => <Live initial={false}>{(checked, set) => <StudioRadio checked={checked} onClick={() => set(!checked)} sizeVariant={size} aria-label="Radio" />}</Live>, true),
+  entry("checkbox", "Checkbox", size => <Live initial={false}>{(checked, set) => <StudioCheckbox checked={checked} onClick={() => set(!checked)} sizeVariant={size} aria-label="Checkbox" />}</Live>, true),
+  entry("x-checkbox", "X Checkbox", size => <Live initial={false}>{(checked, set) => <StudioXCheckbox checked={checked} onClick={() => set(!checked)} sizeVariant={size} aria-label="X checkbox" />}</Live>, true),
   entry("word-toggle", "Word Toggle", size => <Live initial={false}>{(value, set) => <StudioWordToggle value={value} onValueChange={set} words={["OFF", "ON"]} size={WORD_TOGGLE_SIZE[size]} aria-label="Word toggle" />}</Live>, true),
   entry("vertical-word-toggle", "Vertical Word Toggle", size => <Live initial={false}>{(value, set) => <StudioVerticalWordToggle value={value} onValueChange={set} sizeVariant={size} aria-label="Vertical word toggle" />}</Live>, true),
   entry("arrow-toggle", "Arrow Toggle", size => <Live initial="ONE">{(value, set) => <StudioArrowToggle size={size} options={["ONE", "TWO", "THREE"]} value={value} onValueChange={set} ariaLabel="Arrow toggle" />}</Live>),
