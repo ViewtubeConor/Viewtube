@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest"
+import type { CanonicalVideoRow } from "../services/analytics-canon"
+import { buildStudioDataVisualRows } from "./StudioDataVisualAnalyticsModule"
+
+const row = (
+  id: string,
+  title: string,
+  value: number | null,
+): CanonicalVideoRow => ({
+  id,
+  videoId: id,
+  title,
+  uploadDate: "2026-01-01",
+  format: "long",
+  durationSeconds: 120,
+  sourceMode: "api",
+  metrics: {
+    views: { value, status: value === null ? "unavailable" : "available", source: "api", availability: "available", confidence: "high" },
+  } as CanonicalVideoRow["metrics"],
+})
+
+describe("buildStudioDataVisualRows", () => {
+  it("ranks available metric values descending and preserves video identity", () => {
+    const result = buildStudioDataVisualRows(
+      [row("a", "Alpha", 12), row("b", "Bravo", 30), row("c", "Charlie", 18)],
+      "views",
+    )
+
+    expect(result).toEqual([
+      { videoId: "b", label: "Bravo", value: 30 },
+      { videoId: "c", label: "Charlie", value: 18 },
+      { videoId: "a", label: "Alpha", value: 12 },
+    ])
+  })
+
+  it("omits unavailable values rather than drawing them as zero", () => {
+    const result = buildStudioDataVisualRows(
+      [row("a", "Available", 4), row("b", "Unavailable", null)],
+      "views",
+    )
+
+    expect(result).toEqual([{ videoId: "a", label: "Available", value: 4 }])
+  })
+
+  it("returns no invented marks when no rows have the selected metric", () => {
+    expect(buildStudioDataVisualRows([row("a", "Missing", null)], "views")).toEqual([])
+  })
+})
