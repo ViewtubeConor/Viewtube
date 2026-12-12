@@ -1,9 +1,9 @@
 # Studio Controls register — default-branch reconciliation
 
 - Receipt: R-2026-12-12-01
-- Status: OPEN
+- Status: CLOSED
 - Tasks: STUDIO-02, STUDIO-22
-- Branch/Commit: `docs/studio-controls-register-default-branch-reconciliation-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> pending
+- Branch/Commit: `docs/studio-controls-register-default-branch-reconciliation-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> `44014cbe21020e5099a8b040f0eefbdc1f1b4394`, `b3a9896aa8b2fc16aaed1f423458cb0c4b1da1d0`
 
 ## Pre-work
 
@@ -52,3 +52,44 @@ Verification to run:
 Known blockers:
 - GitHub connector can read/write repository files but cannot execute npm tests, typecheck, build, or browser screenshot capture in this session.
 - Main/default branch divergence must remain explicit; no wholesale integration.
+
+## Post-work
+
+Canonical owner:
+- `docs/domains/STUDIO_CONTROLS.md` owns domain routing.
+- `docs/domains/studio-controls/STUDIO_CONTROLS_OUTSTANDING_WORK_REGISTER_2026-12-11.md` is a human-readable crosswalk; `docs/ui/studio-work/tasks.json` remains the task-status authority.
+
+Files changed:
+- Added the consolidated register to the repository's actual default-branch line.
+- Added the register to the domain authority reference table.
+- Added this reconciliation receipt.
+- Updated the workbook's STUDIO-02 receipt pointer and note only; task status remains `in-progress`.
+
+Before/after screenshots:
+- Not applicable. Documentation-only change; no rendered UI changed.
+
+Tests/build/runtime evidence:
+- Re-fetched the edited register and authority from the feature branch.
+- Recounted the workbook: 54 tasks; 33 done, 7 in-progress, 9 needs-verification, 3 blocked, 2 open; 21 non-done tasks.
+- Compared the 100-design donor branch with the actual default branch: 3 commits ahead / 566 behind, diverged.
+- No npm tests, typecheck, build, or browser screenshots were run; none are claimed.
+
+Fixed:
+- Corrected the register's executive summary from 22 outstanding tasks to 21.
+- Updated the 50-design audit status to merged and confirmed its file is present on the default branch.
+- Replaced the missing relative 100-design path with an exact donor-branch URL.
+- Updated the donor divergence note to the current comparison.
+- Added the register to the domain authority.
+- Documented the duplicate square-icon group geometry ownership: the canonical split-icon sheet and a later separately imported divider sheet both style the group; the ownership guard is designed to catch the second sheet.
+
+Remaining:
+- The broader STUDIO-02 documentation consolidation remains open.
+- STUDIO-22 still requires code-level CSS ownership cleanup and executed tests.
+- The no-black palette/focus migration, tracking authority reconciliation, and STUDIO-54 runtime/browser verification remain outstanding.
+
+Blocked/at-risk:
+- GitHub connector cannot execute repository scripts or browser screenshot capture.
+- Do not merge the 100-design donor branch wholesale.
+
+Exact next action:
+- Open a review PR to the actual default branch. Keep the production palette migration as a separate implementation PR with failing regression tests first.
