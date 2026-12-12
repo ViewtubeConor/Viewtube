@@ -15,6 +15,7 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   const stylesheets = [];
   const jsxTags = new Set();
   const librarySpecimens = [];
+  const librarySpecimenWrappers = [];
 
   const jsxTagName = (tag) => {
     if (ts.isIdentifier(tag)) return tag.text;
@@ -96,29 +97,31 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
 
     if (ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) {
       const opening = ts.isJsxElement(node) ? node.openingElement : node;
-      const marker = opening.attributes.properties.find((property) =>
-        ts.isJsxAttribute(property) && property.name.getText(file) === "data-vt-library-component"
-      );
-      const markerValue = marker?.initializer;
-      const component = markerValue && ts.isStringLiteral(markerValue)
-        ? markerValue.text
-        : markerValue && ts.isJsxExpression(markerValue) && markerValue.expression && ts.isStringLiteral(markerValue.expression)
-          ? markerValue.expression.text
-          : null;
-
-      if (component) {
-        const tags = ts.isJsxElement(node)
-          ? node.children.flatMap((child) => collectDescendantTags(child))
-          : collectDescendantTags(node);
-        librarySpecimens.push({ component, tags: [...new Set(tags)] });
-      }
+      const readMarker = (attributeName) => {
+        const marker = opening.attributes.properties.find((property) =>
+          ts.isJsxAttribute(property) && property.name.getText(file) === attributeName
+        );
+        const markerValue = marker?.initializer;
+        return markerValue && ts.isStringLiteral(markerValue)
+          ? markerValue.text
+          : markerValue && ts.isJsxExpression(markerValue) && markerValue.expression && ts.isStringLiteral(markerValue.expression)
+            ? markerValue.expression.text
+            : null;
+      };
+      const tags = ts.isJsxElement(node)
+        ? node.children.flatMap((child) => collectDescendantTags(child))
+        : collectDescendantTags(node);
+      const component = readMarker("data-vt-library-component");
+      const specimen = readMarker("data-vt-library-specimen");
+      if (component) librarySpecimens.push({ component, tags: [...new Set(tags)] });
+      if (specimen) librarySpecimenWrappers.push({ component: specimen, tags: [...new Set(tags)] });
     }
 
     ts.forEachChild(node, visit);
   };
   visit(file);
 
-  return { imports, exports, declarations, stylesheets, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
+  return { imports, exports, declarations, stylesheets, jsxTags: [...jsxTags], librarySpecimens, librarySpecimenWrappers, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
 }
 
 
@@ -265,13 +268,44 @@ export function buildRegistry(root = process.cwd()) {
   const barrelPath = path.join(root, "src/studio-ui/index.ts");
   const catalog = parsedFiles.get(catalogPath) ?? analyzeSource(fs.readFileSync(catalogPath, "utf8"), catalogPath);
   const barrel = parsedFiles.get(barrelPath) ?? analyzeSource(fs.readFileSync(barrelPath, "utf8"), barrelPath);
-  const catalogBindings = catalog.imports.flatMap((item) => {
+
+  // Follow the catalog's reachable local specimen modules. A component rendered in a family
+  // module is part of the confirmed library even when the top-level catalog only imports that module.
+  const catalogModulePaths = new Set([catalogPath]);
+  const catalogQueue = [catalogPath];
+  while (catalogQueue.length) {
+    const currentPath = catalogQueue.shift();
+    const current = parsedFiles.get(currentPath);
+    if (!current) continue;
+    for (const item of current.imports) {
+      if (!item.source.startsWith(".")) continue;
+      const resolved = ts.resolveModuleName(item.source, currentPath, options, ts.sys).resolvedModule?.resolvedFileName;
+      if (!resolved || !parsedFiles.has(resolved)) continue;
+      if (!relative(root, resolved).startsWith("src/components/studio-hub/")) continue;
+      if (!catalogModulePaths.has(resolved)) {
+        catalogModulePaths.add(resolved);
+        catalogQueue.push(resolved);
+      }
+    }
+  }
+  const catalogModuleRecords = [...catalogModulePaths].map((filePath) => ({
+    file: relative(root, filePath),
+    parsed: parsedFiles.get(filePath),
+  })).filter((item) => item.parsed);
+  const catalogJsxTags = new Set(catalogModuleRecords.flatMap((item) => item.parsed.jsxTags));
+  const catalogSpecimens = catalogModuleRecords.flatMap((item) => [
+    ...item.parsed.librarySpecimens,
+    ...item.parsed.librarySpecimenWrappers,
+  ]);
+  const catalogBindings = catalogModuleRecords.flatMap(({ file, parsed }) => parsed.imports.flatMap((item) => {
     const resolved = item.source.startsWith(".")
-      ? ts.resolveModuleName(item.source, catalogPath, options, ts.sys).resolvedModule?.resolvedFileName
+      ? ts.resolveModuleName(item.source, path.join(root, file), options, ts.sys).resolvedModule?.resolvedFileName
       : null;
     if (!resolved || !isStudioModule(resolved)) return [];
-    return item.bindings.filter((binding) => /^Studio/.test(binding.imported)).map((binding) => ({ ...binding, module: relative(root, resolved) }));
-  });
+    return item.bindings.filter((binding) => /^Studio/.test(binding.imported) && !binding.typeOnly)
+      .map((binding) => ({ ...binding, module: relative(root, resolved), importer: file }));
+  }));
+
   const resolveExportSource = (filePath, symbolName, seen = new Set()) => {
     const key = filePath + "::" + symbolName;
     if (seen.has(key)) return null;
@@ -305,12 +339,12 @@ export function buildRegistry(root = process.cwd()) {
 
   const publicExports = barrel.exports.filter((entry) => /^Studio/.test(entry.exported) && !entry.typeOnly);
   const publicRows = report.publicExports.map((row) => "| `" + row.name + "` | " + row.status + " | " + (row.implementationFile ?? "unresolved") + " | " + row.exportChain.join(" → ") + " | " + (row.representativeMarker ? "yes" : "no") + " | " + (row.rendered ? "yes" : "no") + " |").join("\n");
-    const binding = catalogBindings.find((item) => item.imported === entry.exported);
+    const bindings = catalogBindings.filter((item) => item.imported === entry.exported);
     const implementation = resolveExportSource(barrelPath, entry.exported);
-    const marker = Boolean(binding && catalog.librarySpecimens.some((specimen) =>
+    const marker = bindings.some((binding) => catalogSpecimens.some((specimen) =>
       specimen.component === entry.exported && specimen.tags.includes(binding.local)
     ));
-    const rendered = Boolean(binding && catalog.jsxTags.includes(binding.local));
+    const rendered = bindings.some((binding) => catalogJsxTags.has(binding.local));
     return {
       name: entry.exported,
       origin: entry.origin,
@@ -318,24 +352,24 @@ export function buildRegistry(root = process.cwd()) {
       implementationFile: implementation?.implementationFile ?? null,
       declarationKind: implementation?.declarationKind ?? null,
       exportChain: implementation?.exportChain ?? [relative(root, barrelPath)],
-      catalogImport: Boolean(binding),
+      catalogImport: bindings.length > 0,
       representativeMarker: marker,
       rendered,
       status: marker && rendered ? "public-represented" : binding ? "public-imported-without-representative" : "public-not-imported",
     };
   });
-  const catalogOnlyRows = catalogBindings
+  const catalogOnlyRows = [...new Map(catalogBindings
     .filter((item) => !publicExports.some((entry) => entry.exported === item.imported) && !item.typeOnly)
-    .map((item) => ({
+    .map((item) => [item.imported + "::" + item.local + "::" + item.module, {
       name: item.imported,
       localName: item.local,
       source: item.module,
       status: "not-exported-from-public-barrel-owner-disposition-required",
-      representativeMarker: catalog.librarySpecimens.some((specimen) =>
+      representativeMarker: catalogSpecimens.some((specimen) =>
         specimen.component === item.imported && specimen.tags.includes(item.local)
       ),
-      rendered: catalog.jsxTags.includes(item.local),
-    }));
+      rendered: catalogJsxTags.has(item.local),
+    }]))).values()];
 
   const sourceDeclarations = [...parsedFiles.entries()]
     .filter(([filePath]) => isStudioModule(filePath))
@@ -419,6 +453,8 @@ export function buildRegistry(root = process.cwd()) {
       publicExportsWithRepresentatives: publicRows.filter((row) => row.status === "public-represented").length,
       publicExportGaps: publicRows.filter((row) => row.status !== "public-represented").length,
       publicExportsWithResolvedImplementation: publicRows.filter((row) => Boolean(row.implementationFile)).length,
+      reachableCatalogModules: catalogModulePaths.size,
+      reachableCatalogSpecimens: catalogSpecimens.length,
       unresolvedPublicExportImplementations: publicRows.filter((row) => !row.implementationFile).length,
       catalogOnlyUnexportedSymbols: catalogOnlyRows.length,
       symbolsWithConsumers: consumerRows.length,
@@ -438,6 +474,7 @@ export function buildRegistry(root = process.cwd()) {
       cssParseErrors: cssRows.reduce((sum, row) => sum + row.parseDiagnostics.length, 0),
     },
     publicExports: publicRows,
+    catalogModules: catalogModuleRecords.map((item) => item.file).sort(),
     sourceDeclarations,
     stylesheetImports,
     cssRows,
