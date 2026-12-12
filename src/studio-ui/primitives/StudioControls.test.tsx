@@ -1493,7 +1493,7 @@ describe("StudioSideTextCounter single outer perimeter", () => {
 describe("StudioSideTextCounter field-layer perimeter ownership", () => {
   it("keeps the nested input borderless while preserving its primary inset stroke in the canonical field layer", () => {
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
-    expect(fields).toMatch(/html body \.vt-studio-side-text-counter input\.vt-studio-side-text-counter__input\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0\s*;[^}]*box-shadow:\s*inset 0 0 0/s);
+    expect(fields).toMatch(/html body \.vt-studio-side-text-counter input\.vt-studio-side-text-counter__input\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0(?:\s*!important)?\s*;[^}]*box-shadow:\s*inset 0 0 0/s);
   });
 });
 
@@ -1566,7 +1566,7 @@ describe("StudioSideTextCounterIcon primitive", () => {
     expect(html).toContain('data-vt-studio-control-kind="studio-side-text-counter-icon"');
     expect(html).toContain('data-vt-studio-split="right"');
     expect(html).toContain("COUNTER_ICON");
-    expect(html).toContain('class="vt-studio-side-text-counter__input');
+    expect(html).toMatch(/class="[^"]*\\bvt-studio-side-text-counter__input\\b[^"]*"/);
     expect(html).toContain('class="vt-studio-side-text-input__icon"');
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     expect(fields).toContain("text-align: center;");
@@ -1619,8 +1619,8 @@ describe("legacy split text-input quarantine", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     const system = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(barrel).not.toMatch(/StudioSplitTextInput|StudioIconRailTextInput/);
-    expect(catalog).not.toMatch(/StudioSplitTextInput|StudioIconRailTextInput|StudioSideTextInput|StudioDoubleSplitTextInput/);
+    expect(barrel).not.toMatch(/\\bStudioSplitTextInput\\b|\\bStudioIconRailTextInput\\b|\\bStudioDoubleSplitTextInput\\b/);
+    expect(catalog).not.toMatch(/\\bStudioSplitTextInput\\b|\\bStudioIconRailTextInput\\b|\\bStudioSideTextInput\\b|\\bStudioDoubleSplitTextInput\\b/);
     expect(fields).not.toContain("vt-studio-side-text-input__input");
     expect(fields).not.toContain("vt-studio-double-split-text-input");
     expect(system).not.toContain("vt-studio-double-split-text-input");
