@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import postcss from "postcss";
 
 const SOURCE_EXTENSIONS = /\.(?:tsx?|jsx?)$/;
 const STUDIO_MODULE = /\/src\/studio-ui(?:\/|$)/;
@@ -120,6 +121,56 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   return { imports, exports, declarations, stylesheets, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
 }
 
+
+export function analyzeCss(source, fileName = "unknown.css") {
+  const root = postcss.parse(source, { from: fileName });
+  const rules = [];
+  const imports = [];
+  const customProperties = new Set();
+  const variableReferences = new Set();
+  let declarationCount = 0;
+  let importantDeclarations = 0;
+
+  root.walkAtRules("import", (rule) => {
+    const match = rule.params.match(/^(?:url\\()?\\s*["']?([^"'\\s)]+)["']?\\s*\\)?/i);
+    if (match?.[1]) imports.push(match[1]);
+  });
+
+  root.walkDecls((declaration) => {
+    declarationCount += 1;
+    if (declaration.important) importantDeclarations += 1;
+    if (declaration.prop.startsWith("--")) customProperties.add(declaration.prop);
+    for (const match of declaration.value.matchAll(/var\\(\\s*(--[\\w-]+)/g)) variableReferences.add(match[1]);
+  });
+
+  root.walkRules((rule) => {
+    const declarations = [];
+    rule.walkDecls((declaration) => {
+      declarations.push({
+        property: declaration.prop,
+        value: declaration.value,
+        important: declaration.important,
+        line: declaration.source?.start?.line ?? null,
+      });
+    });
+    if (declarations.length) rules.push({
+      selector: rule.selector,
+      line: rule.source?.start?.line ?? null,
+      declarations,
+    });
+  });
+
+  return {
+    rules,
+    imports,
+    declarationCount,
+    importantDeclarations,
+    customProperties: [...customProperties].sort(),
+    variableReferences: [...variableReferences].sort(),
+    parseDiagnostics: [],
+  };
+}
+
 function walkSource(root) {
   const result = [];
   const visit = (directory) => {
@@ -128,6 +179,22 @@ function walkSource(root) {
       if (entry.isDirectory()) {
         if (entry.name !== "node_modules" && entry.name !== "__tests__fixtures__") visit(full);
       } else if (SOURCE_EXTENSIONS.test(entry.name)) result.push(full);
+    }
+  };
+  visit(path.join(root, "src"));
+  return result;
+}
+
+
+function walkCssFiles(root) {
+  const result = [];
+  const visit = (directory) => {
+    if (!fs.existsSync(directory)) return;
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== "node_modules" && entry.name !== "__tests__fixtures__") visit(full);
+      } else if (entry.name.endsWith(".css")) result.push(full);
     }
   };
   visit(path.join(root, "src"));
