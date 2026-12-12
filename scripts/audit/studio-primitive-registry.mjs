@@ -433,6 +433,8 @@ export function buildRegistry(root = process.cwd()) {
       cssImportEdges: cssImportEdges.length,
       unresolvedCssImports: cssImportEdges.filter((edge) => !edge.exists).length,
       duplicateSelectorPropertyPairs: duplicateSelectorPropertyPairs.length,
+      sameContextCssOverlaps: duplicateSelectorPropertyPairs.filter((row) => row.scope === "same-context-overlap").length,
+      crossContextCssVariants: duplicateSelectorPropertyPairs.filter((row) => row.scope === "cross-context-variant-or-overlap").length,
       cssParseErrors: cssRows.reduce((sum, row) => sum + row.parseDiagnostics.length, 0),
     },
     publicExports: publicRows,
@@ -481,9 +483,9 @@ ${cssImportRows || "| — | None | — | — |"}
 
 ### Potential selector/property collisions
 
-| Selector | Property | Occurrences | Source declarations |
-|---|---|---:|---|
-${cssConflictRows || "| — | None | — | — |"}
+| Selector | Property | Occurrences | Scope | Source declarations |
+|---|---|---:|---|---|
+${cssConflictRows || "| — | None | — | — | —"}
 
 ### CSS parse errors
 
