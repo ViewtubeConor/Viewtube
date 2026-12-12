@@ -110,6 +110,11 @@ test("real repository registry includes source declarations and CSS ownership ed
   assert.ok(report.stylesheetImports.some(item =>
     item.importer.endsWith("StudioBarToggleTooltip.tsx") && item.specifier.includes("studio-bar-toggle-tooltip.css")
   ));
+  assert.ok(report.summary.cssFiles > 0);
+  assert.ok(report.summary.cssRules > 0);
+  assert.ok(report.summary.cssDeclarations > 0);
+  assert.ok(report.summary.cssImportantDeclarations > 0);
+  assert.ok(report.duplicateSelectorPropertyPairs.length > 0);
 });
 
 test("target branch controls already in the barrel are classified as public exports", () => {
