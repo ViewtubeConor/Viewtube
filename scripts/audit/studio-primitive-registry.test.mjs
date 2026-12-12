@@ -23,6 +23,37 @@ test("parses aliased named imports, type-only imports, re-exports, and JSX local
   assert.deepEqual(parsed.jsxTags.sort(), ["Button", "StudioTextInput"]);
 });
 
+
+test("inventories locally exported Studio declarations and stylesheet dependencies", () => {
+  const parsed = analyzeSource(`
+    import "./field.css";
+    import { StudioButton } from "./StudioButton";
+    export interface StudioButtonProps { label: string }
+    export type StudioControlSize = "mini" | "standard";
+    export function StudioField() { return <StudioButton />; }
+    export const STUDIO_FIELD_TOKEN = "field";
+    export const InternalHelper = () => null;
+  `, "/repo/src/studio-ui/primitives/StudioField.tsx");
+
+  assert.deepEqual(parsed.stylesheets, ["./field.css"]);
+  assert.deepEqual(parsed.declarations.filter(item => item.name.startsWith("Studio")), [
+    { name: "StudioButtonProps", kind: "interface", typeOnly: true },
+    { name: "StudioControlSize", kind: "type", typeOnly: true },
+    { name: "StudioField", kind: "function", typeOnly: false },
+  ]);
+});
+
+test("records CSS imports separately from source-module imports", () => {
+  const parsed = analyzeSource(`
+    import React from "react";
+    import "../styles/field.css";
+    import "./nested.css";
+    export const StudioField = () => <div />;
+  `, "/repo/src/studio-ui/primitives/StudioField.tsx");
+  assert.deepEqual(parsed.stylesheets, ["../styles/field.css", "./nested.css"]);
+  assert.deepEqual(parsed.imports.map(item => item.source), ["react"]);
+});
+
 test("builds a derived public-export and consumer graph from the existing catalog and barrel", () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "studio-primitive-registry-"));
   const write = (relativePath, content) => {
