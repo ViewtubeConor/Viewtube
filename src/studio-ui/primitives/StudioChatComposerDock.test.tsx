@@ -3,15 +3,16 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { StudioChatComposerDock } from "./StudioChatComposerDock"
 
-const renderDock = (layout?: "inline-actions" | "toolbar-actions") =>
-  renderToStaticMarkup(
-    <StudioChatComposerDock
-      layout={layout}
-      field={<textarea aria-label="Message" />}
-      tray={<button type="button">Tools</button>}
-      action={<button type="button">Send</button>}
-    />,
-  )
+const renderDock = (layout?: "inline-actions" | "toolbar-actions") => {
+  const shared = {
+    field: <textarea aria-label="Message" />,
+    tray: <button type="button">Tools</button>,
+    action: <button type="button">Send</button>,
+  }
+  return layout === "toolbar-actions"
+    ? renderToStaticMarkup(<StudioChatComposerDock {...shared} layout="toolbar-actions" />)
+    : renderToStaticMarkup(<StudioChatComposerDock {...shared} layout="inline-actions" />)
+}
 
 describe("StudioChatComposerDock", () => {
   it("preserves the existing inline-actions layout by default", () => {
