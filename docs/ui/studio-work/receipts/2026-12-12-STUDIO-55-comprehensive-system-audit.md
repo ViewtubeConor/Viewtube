@@ -1,0 +1,123 @@
+# Comprehensive Studio Controls system audit and consolidation
+
+- Receipt: R-2026-12-12-01
+- Status: BACKFILLED
+- Tasks: STUDIO-55
+- Branch/Commit: audit/studio-controls-system-complete-2026-12-11 @ c176d4f382838105f42377dd14cd64bd4b911409 -> ongoing
+
+## Pre-work (backfilled from the initiating conversation)
+
+Prompt (verbatim, include notebook/screenshot descriptions):
+"Since we're running a complete audit, we should accomplish other tasks at the same time. For example, instances of important, instances of overrides, conflicting, contradicting rules, complete system structure and layout, all the bugs with it, codes that have to be combined and merged and optimized and reduced like the likely contradicting complete confirmed primitive catalog and confirmed primitive catalog TSX files, etc. Create a list of 20 more things that we should include while doing the complete and full audit. Give me your best possible ideas"
+
+Follow-up instruction: "Go"
+
+**Receipt timing note:** This is a backfilled recovery receipt. The audit branch and initial source/document changes had already been created in the preceding conversation before the current continuation established this work-system receipt. It is intentionally not represented as a pre-edit receipt.
+
+Target:
+Complete the source-backed Studio Controls audit while performing safe, directly supported fixes and architectural consolidation planning on a dedicated branch/PR. Preserve production behavior unless a defect is reproduced and a narrow fix is justified.
+
+Existing authorities read:
+- docs/domains/STUDIO_CONTROLS.md
+- docs/ui/studio-work/README.md
+- docs/ui/studio-work/AGENT_PROMPT.md
+- docs/ui/studio-work/receipts/_TEMPLATE.md
+- docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md
+- docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md
+- docs/governance/TASK_AUTHORITY.md
+- docs/governance/TASK_INDEX_OPERATING_GUIDE.md
+- docs/recovery/task-index/PROVENANCE.md
+
+Existing work checked (prior art, ledger, ideas, open PRs):
+- Existing Studio work ledger through STUDIO-54.
+- Existing canonical Task Index IDs vt-2657, vt-2662–vt-2666, vt-2680, vt-2708, vt-2720, vt-2847, vt-2855.
+- PR #81 on the audit branch.
+- PR #45 merged baseline and current recovery branch.
+- Existing AST registry, confirmed-catalog coverage audit, regex export matrix, CSS audit tests, and component specimens.
+
+Convergence decision (which canonical owner; nothing parallel created):
+Keep primitive implementations in src/studio-ui, rendered specimens in family TSX modules, classification/coverage metadata in a future typed manifest, and CSS in component/family-owned stylesheets. Keep the hardcoded, migration, and confirmed library tracks distinct until lifecycle/retirement evidence supports change. Extend existing audit tooling rather than create a competing registry. Task Index remains the canonical task workspace; this workbook receipt is subordinate evidence only.
+
+Files likely affected:
+- src/studio-ui/primitives/
+- src/studio-ui/index.ts
+- src/styles/
+- src/components/studio-hub/
+- scripts/audit/
+- .github/workflows/release-gates.yml
+- docs/studio/audit/
+- docs/domains/STUDIO_CONTROLS.md
+- docs/recovery/task-index/
+- docs/ui/studio-work/
+
+Acceptance criteria:
+1. All public Studio exports and local exported declarations are inventoried and mapped to implementation files.
+2. Every visual export is represented in the confirmed library or has a documented, evidence-backed disposition.
+3. All meaningful variants, sizes, states, and responsive behaviors are recorded.
+4. CSS import ownership, declarations, !important usage, at-rule context, and selector/property collision candidates are reportable.
+5. Catalog, taxonomy, generated library, and coverage tools have one documented ownership/consolidation plan.
+6. Baseline bugs are separated from current branch fixes and unrelated repository CI failures.
+7. Narrow fixes have regression tests; no completion claim without current CI and browser evidence.
+8. Task Index links are updated without changing canonical task IDs or lifecycle/status fields.
+9. No direct default/production branch modification, merge, or deployment.
+
+Verification to run:
+- npm run test:studio-primitive-registry
+- npm run audit:studio-primitive-registry
+- npm run audit:confirmed-catalog
+- npm run test:confirmed-library-layout
+- npm run test:studio-controls
+- npm run typecheck
+- focused split-field foundation and CSS ownership tests
+- production build and full CI
+- desktop/mobile browser inspection and computed-style/screenshot evidence
+
+Known blockers:
+- No local repository checkout/network access in this session; local test commands cannot be run here.
+- Earlier CI runs were cancelled during rapid branch updates; the most recent available release-gate run was against an earlier audit head.
+- Browser screenshots/computed-style inspection have not yet been completed.
+- PostCSS selector/property overlaps are syntactic candidates, not proof of visual conflict.
+
+## Post-work (current progress; not closed)
+
+Canonical owner:
+Studio Controls Domain Authority; implementation remains in canonical primitive, catalog, and stylesheet source locations.
+
+Files changed:
+- Catalog specimen wiring, taxonomy and coverage tests.
+- Split-field CSS root transparency.
+- StudioTagEditorBox marker ownership and regression test.
+- AST/PostCSS source/CSS registry and tests.
+- CI workflow source/CSS report step and artifact upload.
+- Audit charter, architecture decision, duplication register, CI defect baseline, CSS initial audit, source-of-truth and dependency map.
+- Task Index detail cross-links and provenance.
+- Studio Controls Domain Authority audit registration.
+
+Before/after screenshots:
+None yet. Browser verification remains open.
+
+Tests/build/runtime evidence:
+Baseline run #790 recorded the original catalog, split-field and TypeScript failures. Targeted fixes and new tests are committed, but a fresh current-head CI result and browser verification are still required. No local test run is claimed.
+
+Fixed or changed on branch:
+- Three previously missing public exports now have required, mounted specimens and reachability checks.
+- Split-field outer shells explicitly remain transparent.
+- StudioTagEditorBox now preserves a caller-supplied compound-component marker; standalone use defaults to its own marker.
+- AST registry now records local declarations, export-chain implementation sources, and stylesheet imports.
+- PostCSS scanner now records CSS rules/declarations, !important, custom properties, variable references, @import edges, at-rule contexts, and potential selector/property collisions.
+- Catalog architecture recommendation and lifecycle distinctions are documented.
+- Existing Task Index task records now link to PR #81 without lifecycle/status edits.
+
+Remaining:
+- Obtain and inspect the current-head source/CSS report artifact.
+- Complete browser and computed-style verification.
+- Finish full variant/state inventory and component/consumer graph.
+- Resolve remaining typecheck/test failures on current head.
+- Decide and implement the typed catalog manifest only after parity tests.
+- Complete governance/task-index reconciliation and close this receipt only with required evidence.
+
+Blocked/at-risk:
+Fresh current-head CI and browser verification. Do not mark STUDIO-55 done until acceptance criteria and verification are met.
+
+Exact next action:
+Run the source-governance, focused-contract, static-quality and build checks on the latest PR head; inspect the generated registry artifact and use its evidence to prioritize CSS conflicts and missing specimen coverage.
