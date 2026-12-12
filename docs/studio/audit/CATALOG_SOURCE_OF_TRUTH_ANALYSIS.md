@@ -65,7 +65,7 @@ Evidence:
 - Adds `data-vt-library-component="StudioTagEditorBox"` to its rendered root.
 - On the baseline branch, it was absent from `CONFIRMED_CATALOG_REQUIRED_EXPORTS` and had no independent specimen in the active confirmed catalog.
 - The current source uses `StudioTagEditorBox` as the outer container of `StudioTagInputEditor`; the latter passes a `data-vt-library-component="StudioTagInputEditor"` prop to the box, but the box's hard-coded `data-vt-library-component="StudioTagEditorBox"` is applied after the spread props and overrides that marker. The active catalog separately wraps Tag Input Editor specimens in an outer `StudioTagInputEditor` marker.
-- The audit branch now registers `StudioTagEditorBox` as required and mounts the standalone specimen module inside Direct Representatives; CI verification is pending.
+- The audit branch now registers `StudioTagEditorBox` as required, mounts the standalone specimen module inside Direct Representatives, and preserves `StudioTagInputEditor`'s explicit root marker; CI verification is pending.
 
 **Initial classification:** It was a confirmed baseline public-export/catalog coverage gap. The audit branch now provides an independent container specimen and includes the export in the required list. Verify the specimen's full size/state coverage and resolve or explicitly document the marker ownership collision with `StudioTagInputEditor`.
 
