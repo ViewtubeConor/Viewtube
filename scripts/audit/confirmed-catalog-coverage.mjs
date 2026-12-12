@@ -14,6 +14,7 @@ const catalogPath = "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalo
 const taxonomyPath = "src/components/studio-hub/confirmedCatalogTaxonomy.ts"
 const barrelPath = "src/studio-ui/index.ts"
 const specimenFiles = [
+  "src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx",
   "src/components/studio-hub/StudioSplitAccordionCatalogSpecimens.tsx",
   "src/components/studio-hub/StudioConfirmedModuleLayoutBuilder.tsx",
   "src/components/studio-hub/ConfirmedSpecimenGrid.tsx",
