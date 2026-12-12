@@ -1158,7 +1158,7 @@ describe("SideTextCounter-based split text-input confirmed-library registration"
       ["ConfirmedStudioSplitRightTextInputFamily", "StudioSplitRightTextInput · Five Sizes"],
     ]) {
       const start = source.indexOf("const " + name)
-      const end = source.indexOf("\\nconst ", start + 1)
+      const end = source.indexOf("\nconst ", start + 1)
       expect(start).toBeGreaterThanOrEqual(0)
       expect(source).toContain('title="' + title + '"')
       const moduleSource = source.slice(start, end < 0 ? source.length : end)
@@ -1179,7 +1179,7 @@ describe("SideTextCounter-based split text-input confirmed-library registration"
       expect(controls).toContain("export const " + name)
     }
     for (const name of ["StudioSplitTextInput", "StudioDoubleSplitTextInput"]) {
-      expect(barrel).not.toMatch(new RegExp("\\\\b" + name + "\\\\b"))
+      expect(barrel).not.toMatch(new RegExp("\\b" + name + "\\b"))
       expect(catalog).not.toContain(name)
       expect(controls).toContain("export const " + name)
     }
