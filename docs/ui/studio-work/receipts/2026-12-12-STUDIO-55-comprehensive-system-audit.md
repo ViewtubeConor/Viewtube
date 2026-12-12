@@ -226,3 +226,24 @@ Reviewed the current branch versions of:
 - Model composition JSX edges and statically recoverable variants separately from runtime/browser coverage.
 - Build an ordered CSS import traversal with specificity, selector-overlap candidates, cascade layers, and explicit evidence statuses.
 - Preserve existing coverage checks until AST parity is demonstrated.
+
+
+## Continuation — canonical implementation versus compatibility shim reconciliation
+
+Reviewed the 3,634-line / 167,308-byte `StudioControls.tsx` alongside the dedicated dropdown and split-input entry points.
+
+Confirmed:
+- `StudioDropdown.tsx` and `StudioSimpleDropdown.tsx` are deprecated compatibility re-export files pointing back to the implementations in `StudioControls.tsx`.
+- `StudioSplitTextInput.tsx` is a documented re-export facade for the split/left/right/double variants implemented in `StudioControls.tsx`.
+- `StudioIconRailTextInput.tsx` is a deprecated alias layer mapping legacy icon-rail names to the same split-input implementations.
+- These are not duplicate implementations and should not be removed just to reduce file count.
+- The real maintainability candidate is the very large canonical implementation module. Any extraction should be family-based, dependency-aware, preserve public names through a facade, and avoid moving style imports or altering CSS cascade order.
+
+Added SC-AUD-011 to `PHASE_1_SOURCE_FINDINGS.md` and a canonical-owner/compatibility-shim matrix to `EXPANDED_COMPONENT_AND_DESIGN_INVENTORY.md`.
+
+Latest GitHub state after these documentation commits:
+- PR #81 remains open, unmerged, and not mergeable.
+- Head: `9284695747fe2c128138e7b62a7b4e79b5de1c80`.
+- Base compare: `139` commits ahead / `101` behind; still `diverged`. The base branch advanced again during this work.
+- Zero pull-request workflow runs are associated with the exact head.
+- No source-code behavior was changed; no tests/build/browser results are claimed.
