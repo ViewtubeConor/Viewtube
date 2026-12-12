@@ -263,9 +263,41 @@ export function buildRegistry(root = process.cwd()) {
     if (!resolved || !isStudioModule(resolved)) return [];
     return item.bindings.filter((binding) => /^Studio/.test(binding.imported)).map((binding) => ({ ...binding, module: relative(root, resolved) }));
   });
+  const resolveExportSource = (filePath, symbolName, seen = new Set()) => {
+    const key = filePath + "::" + symbolName;
+    if (seen.has(key)) return null;
+    seen.add(key);
+    const parsed = parsedFiles.get(filePath);
+    if (!parsed) return null;
+    const declaration = parsed.declarations.find((item) => item.name === symbolName);
+    if (declaration) return {
+      implementationFile: relative(root, filePath),
+      declarationKind: declaration.kind,
+      exportChain: [relative(root, filePath)],
+    };
+
+    const reexport = parsed.exports.find((item) => item.exported === symbolName);
+    if (!reexport) return null;
+    if (reexport.source) {
+      const resolved = ts.resolveModuleName(reexport.source, filePath, options, ts.sys).resolvedModule?.resolvedFileName;
+      if (!resolved) return null;
+      const nested = resolveExportSource(resolved, reexport.origin, seen);
+      return nested ? { ...nested, exportChain: [relative(root, filePath), ...nested.exportChain] } : null;
+    }
+
+    const imported = parsed.imports.flatMap((item) => item.bindings.map((binding) => ({ ...binding, source: item.source })))
+      .find((item) => item.local === reexport.origin);
+    if (!imported || !imported.source.startsWith(".") && !imported.source.startsWith("/")) return null;
+    const resolved = ts.resolveModuleName(imported.source, filePath, options, ts.sys).resolvedModule?.resolvedFileName;
+    if (!resolved) return null;
+    const nested = resolveExportSource(resolved, imported.imported, seen);
+    return nested ? { ...nested, exportChain: [relative(root, filePath), ...nested.exportChain] } : null;
+  };
+
   const publicExports = barrel.exports.filter((entry) => /^Studio/.test(entry.exported) && !entry.typeOnly);
   const publicRows = publicExports.map((entry) => {
     const binding = catalogBindings.find((item) => item.imported === entry.exported);
+    const implementation = resolveExportSource(barrelPath, entry.exported);
     const marker = Boolean(binding && catalog.librarySpecimens.some((specimen) =>
       specimen.component === entry.exported && specimen.tags.includes(binding.local)
     ));
@@ -274,6 +306,9 @@ export function buildRegistry(root = process.cwd()) {
       name: entry.exported,
       origin: entry.origin,
       source: entry.source,
+      implementationFile: implementation?.implementationFile ?? null,
+      declarationKind: implementation?.declarationKind ?? null,
+      exportChain: implementation?.exportChain ?? [relative(root, barrelPath)],
       catalogImport: Boolean(binding),
       representativeMarker: marker,
       rendered,
