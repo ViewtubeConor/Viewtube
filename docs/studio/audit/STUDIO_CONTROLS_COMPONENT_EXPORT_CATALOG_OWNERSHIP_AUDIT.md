@@ -135,3 +135,10 @@ Keep old markers temporarily as compatibility aliases while the registry migrate
 ## Decision rule
 
 No component, alias, catalog row, export or audit script should be deleted solely because it appears redundant. First classify it as canonical implementation, compatibility alias, wrapper, variant, state, composition, internal helper, utility, retired implementation or true duplicate; then verify consumers and runtime coverage.
+
+
+## Addendum — cycle resolution and current export matrix (2026-12-12)
+
+The original recommended refactor sequence above predates the minimal value-toggle cycle fix. Do **not** extract `StudioSplitShell` solely to resolve that original cycle: the audit branch removed the value-toggle value/type re-export edge from `StudioControls.tsx`, while preserving direct public exports from `StudioValueToggles.tsx` and keeping `StudioSplitShell` internal. The change was source-checked and committed; full local tests/typecheck/build remain unrun.
+
+For the current symbol-level public API inventory, use `docs/studio/audit/STUDIO_CONTROLS_PUBLIC_EXPORT_OWNERSHIP_MATRIX.md`. It records all 239 Studio-prefixed public symbols (100 value, 139 type) and distinguishes public barrel targets from fully resolved implementation ownership. Continue to preserve compatibility aliases until exact consumers and import chains are resolved.
