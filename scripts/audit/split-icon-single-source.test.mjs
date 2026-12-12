@@ -98,14 +98,14 @@ test("split icon sections and icon-group sections take geometry only from studio
 
 test("square icon group geometry has one palette-colored owner", () => {
   const entry = read("src/styles/studio-control-entry.css")
-  const imports = [...entry.matchAll(/@import\\s+"([^"]+)"/g)].map((m) => m[1])
+  const imports = [...entry.matchAll(/@import\s+"([^"]+)"/g)].map((m) => m[1])
   assert.ok(!imports.includes("./studio-square-icon-group-dividers.css"),
     "the separate divider sheet must not compete with the canonical split-icon owner")
   assert.equal(fs.existsSync(path.join(root, "src/styles/studio-square-icon-group-dividers.css")), false,
     "the duplicate square-icon group stylesheet must be retired")
 
   const groupRules = rules(read(SPLIT)).filter(({ selector }) => selector.includes("square-icon-button-group"))
-  const blackRules = groupRules.filter(({ body }) => /(?:border(?:-[\\w-]+)?|background)\\s*:[^;]*(?:#000(?:000)?\\b|black\\b)/i.test(body))
+  const blackRules = groupRules.filter(({ body }) => /(?:border(?:-[\w-]+)?|background)\s*:[^;]*(?:#000(?:000)?\b|black\b)/i.test(body))
   assert.deepEqual(blackRules, [],
     "square icon group borders and dividers must use the VT12 semantic pair, not black")
 })
