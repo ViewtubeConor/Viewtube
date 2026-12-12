@@ -69,7 +69,8 @@
     "test:brain-quality-loop": "vitest run src/services/brain/__tests__/brainQualityLoop.test.ts",
     "test:prompt-registry-governance": "node --test scripts/audit/prompt-registry-governance.test.mjs",
     "test:vault-operation-store": "node --test server/vault-operation-store.test.mjs",
-    "test:studio-button-default-effects": "node --test scripts/audit/studio-button-default-effects.test.mjs"
+    "test:studio-button-default-effects": "node --test scripts/audit/studio-button-default-effects.test.mjs",
+    "start": "npm run start:production"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
