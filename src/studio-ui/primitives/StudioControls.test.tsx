@@ -1265,6 +1265,8 @@ describe("StudioSquareIconButtonGroup joined rail", () => {
     expect(css).toContain(".vt-studio-square-icon-button-group");
     expect(css).toContain("border-left: var(--vt-group-stroke) solid var(--vt-studio-control-secondary, var(--pair-b));");
     expect(css).toContain("border-radius: 0;");
+    expect(css).toContain("border-top-left-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));");
+    expect(css).toContain("border-top-right-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));");
     expect(css).toContain("overflow: visible !important;");
   });
 });
