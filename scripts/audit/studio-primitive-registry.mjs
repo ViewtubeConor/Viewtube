@@ -411,6 +411,32 @@ ${declarationRows}
 |---|---|---|---:|
 ${stylesheetRows}
 
+## CSS cascade and override inventory
+
+The CSS scan reports syntactic overlaps, not a computed-browser cascade verdict. Duplicate selector/property pairs are potential conflicts; actual precedence still depends on selector specificity, stylesheet load order, media/support conditions, cascade layers, and runtime DOM.
+
+| CSS files | Rules | Declarations | !important declarations | CSS imports | Unresolved CSS imports | Duplicate selector/property pairs | Parse errors |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| ${report.summary.cssFiles} | ${report.summary.cssRules} | ${report.summary.cssDeclarations} | ${report.summary.cssImportantDeclarations} | ${report.summary.cssImportEdges} | ${report.summary.unresolvedCssImports} | ${report.summary.duplicateSelectorPropertyPairs} | ${report.summary.cssParseErrors} |
+
+### CSS @import edges
+
+| Importing stylesheet | Import | Resolved path | Exists |
+|---|---|---|---:|
+${cssImportRows || "| — | None | — | — |"}
+
+### Potential selector/property collisions
+
+| Selector | Property | Occurrences | Source declarations |
+|---|---|---:|---|
+${cssConflictRows || "| — | None | — | — |"}
+
+### CSS parse errors
+
+| File | Error |
+|---|---|
+${cssErrorRows}
+
 ## Catalog symbols not exported from the public barrel\n\nThese symbols are catalog imports but are not currently public-barrel exports. This is a classification queue, not an assumption that they should become public.\n\n| Symbol | Status | Implementation module | Catalog marker |\n|---|---|---|---|\n${internalRows}\n\n## Production consumers\n\n| Symbol | Import uses | Production files | Test files |\n|---|---:|---|---:|\n${consumerRows}\n`;
 }
 
