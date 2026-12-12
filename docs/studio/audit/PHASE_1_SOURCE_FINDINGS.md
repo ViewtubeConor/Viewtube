@@ -8,66 +8,69 @@ This is a source audit only. No browser-rendered parity, build, typecheck, or te
 
 ## Executive findings
 
-1. **The current catalog coverage gate does not explicitly require every nested visual building block to have its own specimen.** It verifies public exports and tagged catalog names, but the tag-editor box is nested under the tag-editor composition and its marker is overridden by the parent composition. The bar-toggle tooltip is imported and rendered by the bar-toggle implementation but has no standalone specimen in the Confirmed catalog.
-2. **The tooltip and tag-editor box are distinct design elements, not redundant copies of the parent controls.** The tooltip is an anchored feedback overlay; the box is a container/surface primitive. Both deserve explicit inventory classification and independent visual coverage if they are intended to be part of the design library.
+1. **The bar-toggle tooltip and tag-editor box are not missing from the current audit branch.** An initial catalog-only search missed the connected `StudioConfirmedNewDesignSpecimens.tsx` module. The active catalog renders `ConfirmedNewDesignSpecimens`, and the coverage script includes that module in its specimen-source list. The specimens and tests exist; browser/CI verification is still outstanding.
+2. **The tooltip and tag-editor box are distinct design elements, not redundant copies of their parent controls.** The tooltip is an anchored feedback overlay; the box is a container/surface primitive. Both have independent specimen markers and explicit coverage assertions in the connected specimen module.
 3. **The component grid is already represented, but the coverage is too narrow to certify its full design contract.** The catalog has a grid/cell/row composition specimen and a separate row helper specimen. The current source snippets do not establish full coverage for column counts, row counts, gaps, placement, spans, responsive behavior, or all size variants.
 4. **The two layout builders are intentionally different compositions.** `StudioLayoutBuilder` is a production composition builder; `StudioConfirmedModuleLayoutBuilder` is a library/module layout composition. They should remain distinct unless a behavior-level comparison proves otherwise.
 5. **Existing audit scripts overlap but are not identical.** The TypeScript/PostCSS registry scanner is richer than the regex-oriented public-export/catalog matrix. The next consolidation step should make them consume a shared parser-backed report rather than replace one with the other blindly.
 
 ## Confirmed evidence
 
-### Finding SC-AUD-001 — Bar-toggle tooltip lacks an independent catalog specimen
+### Finding SC-AUD-001 — Bar-toggle tooltip has independent specimens; runtime verification remains
 
-**Status:** Confirmed source-level coverage gap  
-**Severity:** P2  
+**Status:** Source coverage present; browser/CI verification pending  
+**Severity:** P3 (verification gap, not a missing-design defect)  
 **Files:**
 - `src/studio-ui/primitives/StudioBarToggleTooltip.tsx`
 - `src/studio-ui/primitives/StudioValueToggles.tsx`
 - `src/styles/studio-bar-toggle-tooltip.css`
+- `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx`
 - `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
-- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+- `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.test.tsx`
 
 **Evidence:**
-- `StudioBarToggleTooltip.tsx` defines a standalone exported React component with its own props (`value`, `suffix`, `empty`, `className`), its own CSS import, and the marker `data-vt-library-component="StudioBarToggleTooltip"`.
-- `StudioValueToggles.tsx` imports and renders this component as part of the bar-toggle behavior.
-- The Confirmed catalog source contains no `<StudioBarToggleTooltip ... />` specimen and no `data-vt-library-component="StudioBarToggleTooltip"` row.
-- The taxonomy references the symbol, but the catalog does not render an independent specimen.
+- The tooltip is a standalone exported component with its own props, CSS import, and `data-vt-library-component` marker.
+- The bar-toggle implementation also uses it in production.
+- `StudioConfirmedNewDesignSpecimens.tsx` imports the production tooltip component and renders both populated-track and empty-track specimen states.
+- The active catalog imports and renders `ConfirmedNewDesignSpecimens` in the Direct Representatives area.
+- `confirmed-catalog-coverage.mjs` includes `StudioConfirmedNewDesignSpecimens.tsx` among its specimen sources.
+- `StudioConfirmedNewDesignSpecimens.test.tsx` asserts both tooltip states and two tooltip component markers.
 
-**Interpretation:** The tooltip is an independent visual subprimitive used by a larger control. Its runtime integration is not a substitute for a stable library specimen. The catalog should show at least the normal filled-cell state and the empty-track state, with a documented anchor context.
+**Correct conclusion:** This is not a missing catalog design in the current audit branch. The earlier initial source scan looked only for tooltip tags in the main catalog TSX and failed to follow the imported specimen module. That was an incomplete search, now corrected.
 
-**Action:**
-1. Add a dedicated tooltip specimen module/section or a clearly labeled subprimitive specimen in the existing bar-toggle family.
-2. Show both `empty=false` and `empty=true`, including the bubble, spout, anchor, clipping boundary, and representative bar track.
-3. Add a coverage assertion that the public tooltip export is represented independently.
-4. Add a focused component test for numeric rounding, suffix, empty modifier, and accessibility-hidden behavior.
-5. Add browser verification for clipping, stacking, positioning, and responsive anchor behavior.
+**Remaining action:**
+1. Run the focused Vitest specimen test and the Confirmed catalog coverage audit on the current PR head.
+2. Verify both states in the rendered `/development` Confirmed track at desktop and mobile.
+3. Check bubble positioning, spout geometry, clipping, stacking, and anchor behavior with computed styles.
+4. Keep the current independent specimen and test coverage; do not add a duplicate specimen.
 
-### Finding SC-AUD-002 — Tag-editor container box is hidden inside the composition specimen
+### Finding SC-AUD-002 — Tag Editor Box has independent specimens; nested composition marker is intentional
 
-**Status:** Confirmed source-level nested-design coverage gap  
-**Severity:** P2  
+**Status:** Source coverage present; browser/CI verification pending  
+**Severity:** P3 (verification gap, not a missing-design defect)  
 **Files:**
 - `src/studio-ui/primitives/StudioTagEditorBox.tsx`
 - `src/studio-ui/primitives/StudioTagInputEditor.tsx`
 - `src/styles/studio-tag-editor-box.css`
+- `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx`
 - `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
-- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+- `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.test.tsx`
 
 **Evidence:**
-- `StudioTagEditorBox.tsx` defines a standalone forward-ref component with its own size prop, class contract, root control marker, library-component marker, and dedicated CSS.
-- `StudioTagInputEditor.tsx` composes the box with text input, add button, and closeable/spectrum tag list.
-- The parent passes `data-vt-library-component="StudioTagInputEditor"` to the box, overriding the box's standalone default marker. Thus the rendered composition is correctly identified as the editor, but the nested box is not independently discoverable in the DOM specimen inventory.
-- The Confirmed catalog has Tag Input Editor variants across five closeable size tiers and two spectrum sizes, but no independent `StudioTagEditorBox` specimen.
-- A focused `StudioTagEditorBox.test.tsx` exists, so the component has some unit-level coverage; this does not replace visual library coverage.
+- `StudioTagEditorBox.tsx` is a standalone forward-ref container primitive with its own size contract, root marker, CSS, border, radius, fill, padding, and minimum-height behavior.
+- `StudioTagInputEditor.tsx` composes the box with text input, add button, and closeable/spectrum tags. In that composition, the box root marker is intentionally overridden to identify the whole composition as `StudioTagInputEditor`.
+- `StudioConfirmedNewDesignSpecimens.tsx` imports the production box and renders it independently in all five canonical size tiers.
+- The active catalog renders the new-design specimen module.
+- `StudioConfirmedNewDesignSpecimens.test.tsx` asserts all five sizes and the component/specimen markers.
+- A focused `StudioTagEditorBox.test.tsx` also exists.
 
-**Interpretation:** The box is not redundant with the editor. It owns the container surface: border, radius, fill, padding, minimum height, flex behavior, and size-tier geometry. The editor owns tag-entry behavior and composition. These are separate design responsibilities.
+**Correct conclusion:** The box is not missing from the current audit branch, and the nested marker override is not itself a defect. The independent specimen is the appropriate way to inspect the box without corrupting the parent composition's identity.
 
-**Action:**
-1. Add a direct `StudioTagEditorBox` specimen showing the empty container and a populated container.
-2. Show its supported size tiers and document which properties belong to the box versus the editor composition.
-3. Preserve the parent editor's marker when nested; do not change its marker behavior merely to make the inner box visible.
-4. Add a dedicated specimen wrapper/marker for the nested box if the probe needs to inspect it without changing production DOM semantics.
-5. Add coverage checks for both the editor composition and its box primitive.
+**Remaining action:**
+1. Run the dedicated Tag Editor Box test and the new-design specimen test.
+2. Verify the independent box specimens and the full Tag Input Editor composition in the live Confirmed track.
+3. Confirm the parent composition retains the `StudioTagInputEditor` marker while standalone specimens retain `StudioTagEditorBox`.
+4. Keep the existing separate specimen coverage; do not force two library identities onto one DOM root.
 
 ### Finding SC-AUD-003 — Component Grid is represented but its full contract is not demonstrated
 
@@ -152,6 +155,6 @@ This policy resolves the current ambiguity: the tooltip is a nested primitive wi
 2. Parse the complete CSS import graph and classify duplicate selector/property pairs by selector specificity, media context, layer, and load order.
 3. Compare all five audit/test scripts and identify overlapping extraction logic.
 4. Expand the component inventory to include local nested primitives that are not public barrel exports.
-5. Add tests for tooltip and tag-editor-box specimen coverage before changing the catalog.
+5. Run the already-added tooltip and tag-editor-box specimen tests; extend only where runtime inspection exposes an uncovered state.
 6. Reconcile the design register and task index with these findings.
 7. Run the focused test suite and browser checks in a real repository checkout; this report does not claim those runs have occurred.
