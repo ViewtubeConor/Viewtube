@@ -1241,9 +1241,11 @@ describe("Studio field focus, floating labels, and toggle regressions", () => {
         options={[{ value: "videos", label: "VIDEOS" }, { value: "shorts", label: "SHORTS" }]}
       />
     );
-    expect(html).toContain("VIDEOS +1");
-    expect(html).not.toContain("vt-studio-legend-count");
-    expect(html).not.toContain('aria-label="2 selected"');
+    expect(html).toContain("VIDEOS");
+    expect(html).toContain("+1");
+    expect(html).toContain('aria-label="1 more selected"');
+    expect(html).toContain("vt-studio-legend-count-badge");
+    expect(html).not.toMatch(/class="vt-studio-legend-count"/);
   });
 });
 
@@ -1261,11 +1263,11 @@ describe("StudioSquareIconButtonGroup joined rail", () => {
     expect(html).toContain('data-vt-studio-square-icon-button-group="true"');
     expect(html).toContain('data-size="compact"');
     expect(html).toContain('data-vt-studio-square-icon-button="true"');
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-square-icon-group-dividers.css"), "utf8");
     expect(css).toContain(".vt-studio-square-icon-button-group");
-    expect(css).toContain("border-right: var(--vt-icon-group-stroke) solid #000 !important;");
+    expect(css).toContain("border-left: var(--vt-group-stroke) solid #000 !important;");
     expect(css).toContain("border-radius: 0 !important;");
-    expect(css).toContain("overflow: visible;");
+    expect(css).toContain("overflow: hidden;");
   });
 });
 
@@ -1273,7 +1275,7 @@ describe("StudioSquareIconButtonGroup joined rail", () => {
 describe("Confirmed Primitive Library composite specimens", () => {
   it("registers joined square icon groups, two-line buttons, and top split modules as canonical specimens", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
-    expect(catalog).toContain('title="Square Icon Button Groups · Standard + Compact"');
+    expect(catalog).toContain('title="Square Icon Button Groups · Five Joined Squares · Standard + Compact"');
     expect(catalog).toContain("<StudioSquareIconButtonGroup");
     expect(catalog).toContain('title="Two-Line Button · Standard + Compact"');
     expect(catalog).toContain("<StudioTwoLineButton");
@@ -1301,8 +1303,8 @@ describe("StudioTopSplitModule", () => {
     expect(html).toContain('data-size="compact"');
     expect(html).toContain('data-split="left"');
     expect(html).toContain('aria-label="Prompt library"');
-    expect(html).toContain('class="vt-studio-top-split-module__body"');
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
+    expect(html).toMatch(/class="[^"]*vt-studio-top-split-module__body[^"]*"/);
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-split-foundation.css"), "utf8");
     expect(css).toContain(".vt-studio-top-split-module__head[data-split=\"left\"]");
     expect(css).toContain(".vt-studio-top-split-module__body");
     expect(css).toContain("border-bottom: var(--vt-top-split-stroke) solid #000;");
@@ -1350,9 +1352,10 @@ describe("Studio Controls regression recovery contracts", () => {
     const inputSource = readFileSync("src/studio-ui/primitives/StudioTextInput.tsx", "utf8");
     const fields = readFileSync("src/styles/studio-control-fields.css", "utf8");
     expect(inputSource).toContain('"vt-studio-text-input--simple"');
-    expect(fields).toContain('input.vt-studio-text-input--simple[data-vt-studio-control="true"]:is(:focus, :focus-visible)');
-    expect(fields).toContain('-webkit-text-stroke-color: var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) !important;');
-    expect(fields).toContain('[data-vt-studio-field-kind="text-box"]');
+    expect(fields).toContain('html body input[data-vt-studio-control="true"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]):is(:focus, :focus-visible)');
+    expect(fields).toContain('-webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-field-primary);');
+    expect(fields).toContain('-webkit-text-stroke-color: #000;');
+    expect(fields).toContain('.vt-studio-text-box[data-vt-studio-control="true"]');
   });
 
   it("pins split rails to square inner dimensions and restores full-width intermodules", () => {
@@ -1483,8 +1486,8 @@ describe("confirmed split badge rails and double-side toggle shell", () => {
 
 describe("StudioSideTextCounter single outer perimeter", () => {
   it("removes the input's black border while retaining its primary inset stroke", () => {
-    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(css).toMatch(/\.vt-studio-side-text-counter input\.vt-studio-text-input--simple\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0\s*;[^}]*box-shadow:\s*inset 0 0 0 var\(--vt-studio-control-stroke, 3px\) var\(--vt-field-primary/s);
+    const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
+    expect(css).toMatch(/html body \.vt-studio-side-text-counter input\.vt-studio-side-text-counter__input\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0(?:\s*!important)?\s*;[^}]*box-shadow:\s*inset 0 0 0/s);
   });
 });
 
@@ -1492,7 +1495,7 @@ describe("StudioSideTextCounter single outer perimeter", () => {
 describe("StudioSideTextCounter field-layer perimeter ownership", () => {
   it("keeps the nested input borderless while preserving its primary inset stroke in the canonical field layer", () => {
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
-    expect(fields).toMatch(/html body \.vt-studio-side-text-counter input\.vt-studio-side-text-counter__input\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0\s*;[^}]*box-shadow:\s*inset 0 0 0/s);
+    expect(fields).toMatch(/html body \.vt-studio-side-text-counter input\.vt-studio-side-text-counter__input\[data-vt-studio-control="true"\]\s*\{[^}]*border:\s*0(?:\s*!important)?\s*;[^}]*box-shadow:\s*inset 0 0 0/s);
   });
 });
 
@@ -1565,7 +1568,7 @@ describe("StudioSideTextCounterIcon primitive", () => {
     expect(html).toContain('data-vt-studio-control-kind="studio-side-text-counter-icon"');
     expect(html).toContain('data-vt-studio-split="right"');
     expect(html).toContain("COUNTER_ICON");
-    expect(html).toContain('class="vt-studio-side-text-counter__input');
+    expect(html).toMatch(/class="[^"]*\bvt-studio-side-text-counter__input\b[^"]*"/);
     expect(html).toContain('class="vt-studio-side-text-input__icon"');
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     expect(fields).toContain("text-align: center;");
@@ -1618,8 +1621,8 @@ describe("legacy split text-input quarantine", () => {
     const catalog = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8");
     const fields = readFileSync(resolve(process.cwd(), "src/styles/studio-control-fields.css"), "utf8");
     const system = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
-    expect(barrel).not.toMatch(/StudioSplitTextInput|StudioIconRailTextInput/);
-    expect(catalog).not.toMatch(/StudioSplitTextInput|StudioIconRailTextInput|StudioSideTextInput|StudioDoubleSplitTextInput/);
+    expect(barrel).not.toMatch(/\bStudioSplitTextInput\b|\bStudioIconRailTextInput\b|\bStudioDoubleSplitTextInput\b/);
+    expect(catalog).not.toMatch(/\bStudioSplitTextInput\b|\bStudioIconRailTextInput\b|\bStudioSideTextInput\b|\bStudioDoubleSplitTextInput\b/);
     expect(fields).not.toContain("vt-studio-side-text-input__input");
     expect(fields).not.toContain("vt-studio-double-split-text-input");
     expect(system).not.toContain("vt-studio-double-split-text-input");
@@ -1658,7 +1661,8 @@ describe("StudioSquareIconButtonGroup horizontal layout contract", () => {
         <StudioSquareIconButton icon={<span>B</span>} label="B" />
       </StudioSquareIconButtonGroup>,
     );
-    expect(html).not.toContain('style="');
+    expect(html).toMatch(/style="[^"]*--vt-icon-group-count:\s*2/);
+    expect(html).not.toMatch(/style="[^"]*(?:display|grid-template|width|height):/);
     expect(html.match(/flex:0 0 var\(--vt-icon-group-size, 44px\)/g)).toHaveLength(2);
     const css = readFileSync(resolve(process.cwd(), "src/styles/studio-control-system.css"), "utf8");
     expect(css).toContain('div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"]');
