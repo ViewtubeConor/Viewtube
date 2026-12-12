@@ -1,7 +1,7 @@
 import React, { useMemo } from "react"
 import { ListChecks, Plus } from "lucide-react"
 import type { StudioControlSize } from "../tokens"
-import { StudioSpectrumTag, StudioSplitRightTextInput, StudioTopSplitModule, StudioXCheckbox } from "./StudioControls"
+import { StudioSpectrumTag, StudioSplitRightTextInput, StudioTextInput, StudioTopSplitModule, StudioXCheckbox } from "./StudioControls"
 import "../../styles/studio-control-entry.css"
 import "../../styles/studio-interactive-checklist.css"
 
@@ -20,20 +20,22 @@ export type StudioChecklistItem = {
 export type StudioInteractiveChecklistProps = {
   items: readonly StudioChecklistItem[]
   onItemChange?: (id: string, checked: boolean) => void
-  /** Called when the user adds a task from the input row. In controlled mode the caller must append it to `items`. */
+  /** Called when the user adds a task from the input rows. In controlled mode the caller must append it to `items`. */
   onItemAdd?: (item: StudioChecklistItem) => void
   controlled?: boolean
-  /** Retained for compatibility; the checklist is always a compact composition. */
+  /** Retained for compatibility; the checklist is always a standard-size composition. */
   size?: Extract<StudioControlSize, "standard" | "compact">
   className?: string
   style?: React.CSSProperties
   title?: string
   addPlaceholder?: string
+  subtitlePlaceholder?: string
 }
 
 /**
- * Interactive checklist composition: a compact StudioTopSplitModule (split-left header = title) holding compact
- * X-checkbox rows with 20px spectrum tags, an add-task text input, and the completion bar at the bottom.
+ * Interactive checklist composition: a standard StudioTopSplitModule (split-left header = title) holding standard
+ * X-checkbox rows with 20px spectrum tags, add-task title + subtitle inputs, and the completion bar at the bottom.
+ * Rows run edge to edge; the module body carries no side padding.
  */
 export function StudioInteractiveChecklist({
   items,
@@ -44,6 +46,7 @@ export function StudioInteractiveChecklist({
   style,
   title = "CHECKLIST",
   addPlaceholder = "ADD A TASK",
+  subtitlePlaceholder = "SUBTITLE (OPTIONAL)",
 }: StudioInteractiveChecklistProps) {
   const [localChecked, setLocalChecked] = React.useState<Record<string, boolean>>(() => {
     const init: Record<string, boolean> = {}
@@ -52,6 +55,7 @@ export function StudioInteractiveChecklist({
   })
   const [added, setAdded] = React.useState<StudioChecklistItem[]>([])
   const [draft, setDraft] = React.useState("")
+  const [subtitleDraft, setSubtitleDraft] = React.useState("")
   const counter = React.useRef(0)
   const rows = controlled ? items : [...items, ...added]
 
@@ -88,11 +92,25 @@ export function StudioInteractiveChecklist({
   const addTask = () => {
     const label = draft.trim().replace(/\s+/g, " ")
     if (!label) return
+    const description = subtitleDraft.trim().replace(/\s+/g, " ")
     counter.current += 1
-    const item: StudioChecklistItem = { id: `added-${counter.current}-${Date.now()}`, label, checked: false }
+    const item: StudioChecklistItem = {
+      id: `added-${counter.current}-${Date.now()}`,
+      label,
+      description: description || undefined,
+      checked: false,
+    }
     if (!controlled) setAdded((prev) => [...prev, item])
     onItemAdd?.(item)
     setDraft("")
+    setSubtitleDraft("")
+  }
+
+  const onEnter = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      event.preventDefault()
+      addTask()
+    }
   }
 
   return (
@@ -100,12 +118,12 @@ export function StudioInteractiveChecklist({
       title={title}
       split="left"
       startIcon={<ListChecks aria-hidden="true" />}
-      sizeVariant="compact"
+      sizeVariant="standard"
       className={["vt-studio-checklist-module", className].filter(Boolean).join(" ")}
       style={style}
       data-vt-studio-control-kind="interactive-checklist"
     >
-      <div className="vt-studio-checklist" data-vt-studio-control-kind="interactive-checklist-body" data-size="compact">
+      <div className="vt-studio-checklist" data-vt-studio-control-kind="interactive-checklist-body" data-size="standard">
         <ul className="vt-studio-checklist__list" role="list">
           {rows.map((item) => {
             const checked = isChecked(item)
@@ -119,7 +137,7 @@ export function StudioInteractiveChecklist({
                 <StudioXCheckbox
                   checked={checked}
                   onClick={() => toggle(item)}
-                  sizeVariant="compact"
+                  sizeVariant="standard"
                   aria-label={item.label}
                   disabled={item.disabled}
                 />
@@ -141,8 +159,17 @@ export function StudioInteractiveChecklist({
           })}
         </ul>
         <div className="vt-studio-checklist__add">
+          <StudioTextInput
+            sizeVariant="standard"
+            value={subtitleDraft}
+            placeholder={subtitlePlaceholder}
+            aria-label="New task subtitle"
+            autoComplete="off"
+            onChange={(event) => setSubtitleDraft(event.target.value)}
+            onKeyDown={onEnter}
+          />
           <StudioSplitRightTextInput
-            sizeVariant="compact"
+            sizeVariant="standard"
             value={draft}
             onValueChange={setDraft}
             placeholder={addPlaceholder}
@@ -151,12 +178,7 @@ export function StudioInteractiveChecklist({
             rightIcon={<Plus aria-hidden="true" />}
             rightIconLabel="Add task"
             onRightIconClick={addTask}
-            onKeyDown={(event) => {
-              if (event.key === "Enter") {
-                event.preventDefault()
-                addTask()
-              }
-            }}
+            onKeyDown={onEnter}
           />
         </div>
         <div

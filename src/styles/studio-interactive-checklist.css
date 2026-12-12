@@ -1,8 +1,13 @@
-/* StudioInteractiveChecklist body — lives inside a compact StudioTopSplitModule (module owns border + header). */
+/* StudioInteractiveChecklist body — lives inside a standard StudioTopSplitModule (module owns border + header).
+   The module body carries no side padding so rows run edge to edge. */
+
+.vt-studio-checklist-module > .vt-studio-top-split-module__body {
+  padding: 0 !important;
+}
 
 .vt-studio-checklist {
-  --vt-check-stroke: var(--vt-studio-compact-stroke, 2px);
-  --vt-check-control-size: var(--vt-studio-compact-height, 28px);
+  --vt-check-stroke: var(--vt-studio-control-stroke, 3px);
+  --vt-check-control-size: var(--vt-studio-control-height, 44px);
   /* Colour pair: every tint derives from the secondary (pair-b); no literal colours. */
   --vt-check-secondary: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   display: flex;
@@ -20,6 +25,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .vt-studio-checklist__row {
@@ -27,7 +33,10 @@
   grid-template-columns: var(--vt-check-control-size) minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  padding: 3px 8px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px 8px;
   border-bottom: 1px solid color-mix(in srgb, #000 12%, transparent);
   background: transparent;
 }
@@ -50,7 +59,7 @@
 .vt-studio-checklist__label {
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: 1000;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
   text-transform: uppercase;
   color: #000;
@@ -66,7 +75,10 @@
 }
 
 .vt-studio-checklist__add {
-  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px;
   border-bottom: 1px solid color-mix(in srgb, #000 12%, transparent);
 }
 
@@ -75,8 +87,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 28px;
-  margin: 4px 8px 8px;
+  height: 32px;
+  margin: 6px 8px 8px;
   border: 2px solid #000;
   border-radius: 6px;
   background: color-mix(in srgb, var(--vt-check-secondary) 16%, #fff);
@@ -97,7 +109,7 @@
   z-index: 1;
   font-family: var(--vt-studio-control-font-family, Inter, ui-sans-serif, system-ui, sans-serif);
   font-weight: 1000;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0;
   text-transform: uppercase;
   color: #000;
