@@ -63,7 +63,7 @@ check("barrel exposes the Studio public surface", barrelExports.length >= 100, `
 
 // ── Catalog specimen tags ────────────────────────────────────────────────────
 const tagged = uniq([
-  ...[...catalog.matchAll(/data-vt-library-(?:component|module)="([^"]+)"/g)].map((m) => m[1]),
+  ...[...catalog.matchAll(/data-vt-library-(?:component|module|specimen)="([^"]+)"/g)].map((m) => m[1]),
   ...specimenSources.flatMap((source) =>
     [...source.matchAll(/data-vt-library-(?:component|module)="([^"]+)"/g)].map((m) => m[1]),
   ),
