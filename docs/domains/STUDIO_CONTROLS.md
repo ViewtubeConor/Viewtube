@@ -1,7 +1,7 @@
 # Studio Controls Domain Authority
 
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-09  
+**Last Edited:** 2026-12-12  
 **Class:** DOMAIN_AUTHORITY  
 **Status:** ACTIVE — implementation certification remains evidence-gated  
 **Concern:** studio-controls-primitives-tokens-catalog-and-visual-certification  
@@ -108,6 +108,30 @@ No Studio branch has been merged or deleted by this registration.
 
 
 The PR #1 Studio/Controls/Toolbox path triage is recorded in [`PR1_STUDIO_SOURCE_DISPOSITION.md`](studio-controls/PR1_STUDIO_SOURCE_DISPOSITION.md) (registry ID `DOC-AUDIT-STUDIO-PR1-PATHS`). It classifies 461 lexical path matches into source families and existing owners; it is not a feature count, import list, or runtime certification.
+
+
+## Comprehensive system audit — 2026-12-12
+
+The active comprehensive audit is [PR #81](https://github.com/ViewtubeConor/Viewtube/pull/81), branch `audit/studio-controls-system-complete-2026-12-11`, based on `fix/studio-controls-regression-recovery-2026-10-31`.
+
+Scope includes the complete design/export/variant inventory; component, consumer and CSS dependency mapping; catalog/taxonomy source-of-truth boundaries; duplicate and conflicting code/rules; override and specificity analysis; API/state/type integrity; bugs and regressions; accessibility; responsive behavior; performance; test coverage; and justified system reduction.
+
+Committed audit deliverables include:
+- Comprehensive audit charter and 20 workstreams.
+- Catalog architecture decision and duplication/consolidation register.
+- System/dependency map, source-of-truth analysis, CSS cascade/override baseline, and CI defect baseline.
+- Reconnected required specimen coverage for the Bar Toggle Tooltip, Tag Editor Box, and Labeled Double Side Toggle.
+- Split-field shell transparency repair and Tag Editor Box compound-marker ownership repair with a focused regression test.
+- Expanded TypeScript AST/PostCSS registry for declarations, public export resolution, consumers, stylesheet imports, CSS declarations, `!important`, at-rule context, and selector/property collision candidates.
+- Task Index evidence links on existing task IDs `vt-2657`, `vt-2662`–`vt-2666`, `vt-2680`, `vt-2708`, `vt-2720`, `vt-2847`, and `vt-2855`. Only detail text was changed; no lifecycle/status fields were changed.
+
+**Certification state:** PR #81 is open and unmerged. CI and browser verification remain required. The CSS report's duplicate selector/property rows are investigation candidates, not confirmed computed-style conflicts. No default/production branch changes are claimed. This audit does not close the domain's completion gates.
+
+See:
+- `docs/studio/audit/STUDIO_CONTROLS_COMPREHENSIVE_AUDIT.md`
+- `docs/studio/audit/CATALOG_ARCHITECTURE_DECISION.md`
+- `docs/studio/audit/DUPLICATION_AND_CONSOLIDATION_REGISTER.md`
+- `docs/studio/audit/CI_AND_DEFECT_BASELINE_REGISTER.md`
 
 ## Completion gates
 
