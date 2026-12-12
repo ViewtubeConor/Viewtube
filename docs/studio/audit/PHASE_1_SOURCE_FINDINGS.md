@@ -329,3 +329,29 @@ This policy resolves the current ambiguity: the tooltip is a nested primitive wi
 3. If extraction is justified, move cohesive implementation families into dedicated modules while preserving `StudioControls.tsx` as a compatibility facade that re-exports the existing public names.
 4. Preserve deprecated path shims until production and test consumers have been enumerated and migrated deliberately.
 5. Avoid moving CSS imports or changing import order during a source-only extraction; retain one explicit style-entry owner and prove behavior with tests/build/browser parity.
+
+
+### Finding SC-AUD-012 — ConfirmedCatalogFamilyName is a stale seven-label type beside the active sixteen-family taxonomy
+
+**Status:** Confirmed type-policy mismatch; downstream use not found in repository code search  
+**Severity:** P2 (public type/API accuracy)  
+**Files:**
+- `src/components/studio-hub/confirmedCatalogTaxonomy.ts`
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.test.tsx`
+- `scripts/audit/confirmed-library-layout.test.mjs`
+
+**Evidence:**
+- The active taxonomy defines 16 ordered family IDs (excluding Representatives and Unsorted).
+- `CONFIRMED_CATALOG_FAMILY_META` provides 16 distinct display titles: Text Fields; Split & Icon-Rail Text Fields; Buttons; Icon Buttons; Badges; Tags & Status; Switches / Toggles / Radio / Checkbox; Counters; Steppers & Sliders; Dropdowns; Modules & Frames; Accordions & Layout; Chat & Meta; Calendar; Compositions; Overlays & Feedback.
+- The exported `ConfirmedCatalogFamilyName` union still lists only seven broad/legacy labels: Text Fields, Buttons & Badges, Dropdowns, Controls, Modules & Frames, Compositions, and Unsorted.
+- `StudioHubConfirmedPrimitiveCatalog.tsx` re-exports this type, so it remains part of the catalog module's public type surface.
+- Repository code search found the active definition and re-export, plus historical/archive references and test delimiters; no active consumer of the type itself was found.
+
+**Correct conclusion:** This appears to be stale legacy typing, not evidence that the active 16-family metadata is wrong. It should not be used as the current family-name type.
+
+**Action:**
+1. Confirm whether external consumers import `ConfirmedCatalogFamilyName`; repository search cannot prove the absence of downstream consumers.
+2. If retained, redefine it from the current family metadata's literal title values plus the explicit Representatives/Unsorted labels, or replace it with a clearly named legacy type if compatibility requires the old seven labels.
+3. Add a type-level test that the union accepts every current family display name and rejects removed legacy labels unless they are explicitly documented compatibility values.
+4. Remove the stale re-export only after checking downstream usage and compatibility policy. Do not alter the 16-family IDs/order to fit the old union.
