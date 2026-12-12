@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { CanonicalVideoRow } from "../services/analytics-canon"
 import { buildStudioDataVisualRows } from "./StudioDataVisualAnalyticsModule"
+import { dataVisualModuleContract, isRegisteredDataVisualModuleId } from "./dataVisualModuleContract"
 
 const row = (
   id: string,
@@ -44,5 +45,20 @@ describe("buildStudioDataVisualRows", () => {
 
   it("returns no invented marks when no rows have the selected metric", () => {
     expect(buildStudioDataVisualRows([row("a", "Missing", null)], "views")).toEqual([])
+  })
+})
+
+describe("video performance canvas registration", () => {
+  it("registers the module as a bounded spatial chart", () => {
+    expect(isRegisteredDataVisualModuleId("video-performance")).toBe(true)
+    expect(dataVisualModuleContract("video-performance")).toMatchObject({
+      id: "video-performance",
+      family: "spatial",
+      canvasAspect: "16:9",
+      density: "normal",
+      overflow: "clip",
+      densityProfile: { desktop: 20, landscape: 12, portrait: 8 },
+      markInteraction: "field",
+    })
   })
 })
