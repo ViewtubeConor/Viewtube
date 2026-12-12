@@ -24,6 +24,13 @@ test("value-toggle public API is exported by its owning module, not re-exported 
     "StudioBarToggle",
     "StudioDoubleSplitBarToggle",
     "StudioDoubleSplitWordCounter",
+    "StudioArrowToggleProps",
+    "StudioSideToggleProps",
+    "StudioDoubleSideToggleProps",
+    "StudioBarToggleProps",
+    "StudioDoubleSplitBarToggleProps",
+    "StudioDoubleSplitWordCounterProps",
+    "StudioToggleAppearance",
   ]) {
     assert.match(
       barrel,
