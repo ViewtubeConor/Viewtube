@@ -112,23 +112,22 @@ StudioLayoutBuilder.tsx
 
 ## Confirmed findings and required follow-up
 
-### F-001 — Three public exports are not classified for catalog coverage
+### F-001 — Three public exports were missing from confirmed catalog coverage
 
 **Severity:** P1 catalog governance gap  
-**Status:** Confirmed by static source reconciliation
+**Baseline status:** Confirmed by the baseline CI failure  
+**Audit-branch status:** Specimen integration and coverage policy updated; CI verification pending
 
-The public barrel exports the following components at `src/studio-ui/index.ts:138–142`:
-
+The public barrel exports:
 - `StudioLabeledDoubleSideToggle`
 - `StudioBarToggleTooltip`
 - `StudioTagEditorBox`
 
-The taxonomy's required list begins at line 122 and its explicit non-specimen exclusions begin at line 152. None of the three names appears in either list. The catalog coverage script treats every public value export as requiring a specimen or a documented exclusion.
+On the baseline branch, none appeared in the taxonomy's required-export list or explicit non-specimen exclusions. The baseline `audit:confirmed-catalog` job failed on all three.
 
-Recommended disposition:
-- **StudioLabeledDoubleSideToggle:** Add a direct specimen. It has its own distinct labelled center segment and a component-level library marker. Do not treat it as interchangeable with the ordinary double-side toggle.
-- **StudioBarToggleTooltip:** Decide whether to give it a standalone specimen showing both populated and empty-track forms, or explicitly classify it as a nested-only design with a dedicated parent specimen that exposes the tooltip states. It is a public component used by `StudioBarToggle`.
-- **StudioTagEditorBox:** Add an independent container specimen, while retaining its nested representation inside `StudioTagInputEditor`. It has its own implementation, CSS, and library marker and is used as the container in the tag-input composition.
+**Branch changes:** The audit branch adds all three to the required-export list, imports and renders `ConfirmedNewDesignSpecimens` inside Direct Representatives, includes that specimen source in the coverage audit, and adds tests that require the module to be reachable from the confirmed catalog.
+
+**Remaining verification:** Run the catalog audit, public-export matrix, Vitest coverage test, and desktop/mobile visual checks. The Bar Toggle tooltip's populated and empty-track forms and the Tag Editor Box's size/state variants still need explicit visual verification.
 
 ### F-002 — Taxonomy inventory and catalog rendering are separate manually maintained representations
 
@@ -226,41 +225,53 @@ This is a useful model for catalog governance: share data definitions where the 
 
 `StudioComponentGrid`, `StudioComponentGridCell`, and `StudioComponentGridRow` are a layout primitive with configurable columns, rows, cell placement, and spans. `StudioLayoutBuilder` is an interactive composition tool that lets a user assemble a layout from production controls. `StudioConfirmedModuleLayoutBuilder` is a separate catalog composition that shares the layout-builder entries registry. These should not be collapsed into one family solely because all involve layout.
 
-### F-010 — Potential visual-rule contradiction needs explicit reconciliation
+### F-010 — Confirmed conflict between the VT 12 no-black rule and the token/test system
 
-**Severity:** P1 decision required if the rule remains active  
-**Status:** Candidate conflict; verify current governing policy and exceptions
+**Severity:** P1 design-system policy contradiction  
+**Status:** Confirmed source-level contradiction; palette-role migration requires implementation planning
 
-The current source contains component-specific black styling:
-- `StudioTagEditorBox` documents a black stroke and its stylesheet declares a black border.
-- `StudioBarToggleTooltip` documents black text.
-- `StudioLabeledDoubleSideToggle` documents black text in its secondary center label.
-- `StudioControls.tsx` documents global defaults and exceptions; `studio-control-system.css` also declares black focused field text and glyph stroke.
+The established Studio Controls design rule is that widget text, strokes, and borders must not be black. The current implementation and tests encode the opposite policy at foundational levels:
 
-These treatments must be compared against the current VT 12 design rules and any explicit component exceptions. Do not assume every black declaration is invalid, and do not silently retain a component-level exception that contradicts the governing design contract.
+- `src/studio-ui/tokens.ts` assigns `#000000` to `STUDIO_COLOR_ROLES.border`, `activeText`, and `focusGlyphStroke`, and to several focus/default text and stroke roles.
+- `src/studio-ui/primitives/StudioControls.tsx` defines global stroke defaults and button variants using black strokes, black text, and black fills.
+- `src/styles/studio-control-system.css` and `studio-control-fields.css` apply black borders, focused field text, and glyph strokes.
+- Component-specific styles, including Tag Editor Box and Labeled Double Side Toggle, also contain black border/text declarations.
+- `scripts/audit/studio-controls-system-audit.test.mjs` explicitly asserts that focused field text and glyph strokes are `#000`. The test suite therefore protects the conflicting rule instead of detecting it.
+
+This is not merely a component-level exception. The token layer, component defaults, CSS, and tests reinforce the same black styling policy.
+
+**Recommendation:** Define semantic palette-pair roles before replacing values:
+- Foreground on primary fill.
+- Foreground on secondary fill.
+- Primary/secondary outline and border roles.
+- Focus glyph and field-text roles.
+- Transparent-surface text and border roles.
+
+Map these roles to the VT 12 palette pair, verify contrast for all supported pair combinations, replace hardcoded black declarations, and rewrite tests to assert semantic palette variables rather than `#000`. Preserve no black text/stroke/border exceptions unless explicitly approved. Do not perform a blind global replacement because text contrast depends on the active fill/surface.
 
 
-### F-011 — Tag Input Editor attempts to set a marker that its container component overwrites
+### F-011 — Tag Editor Box marker override was fixed; specimen-wrapper duplication remains to verify
 
 **Severity:** P2 specimen identity / audit reliability  
-**Status:** Confirmed source-level prop-spread conflict; runtime DOM verification pending
+**Baseline status:** Confirmed prop-spread conflict  
+**Audit-branch status:** Component now preserves the caller's marker and defaults to its own identity; focused component test added
 
-`StudioTagInputEditor.tsx` passes `data-vt-library-component="StudioTagInputEditor"` to `StudioTagEditorBox` (line 82). `StudioTagEditorBox.tsx` spreads the remaining HTML attributes first and then writes its own fixed `data-vt-library-component="StudioTagEditorBox"` attribute (line 21). React therefore receives both props with the same key and the container's explicit value wins.
+On the baseline branch, `StudioTagInputEditor.tsx` passed `data-vt-library-component="StudioTagInputEditor"` to `StudioTagEditorBox`, but the box wrote its own fixed marker after spreading props, overriding the composite identity.
 
-The result is that the component-level attempt to identify the composed `StudioTagInputEditor` as a library specimen is overridden by the building block's own marker. The catalog currently has a separate representative wrapper, but the component's own marker contract is misleading and a source scanner that reads JSX attributes without resolving component prop precedence may report coverage that does not match the rendered DOM.
+**Branch change:** `StudioTagEditorBox` now accepts/preserves a supplied library-component marker and defaults to `StudioTagEditorBox` when none is supplied. `StudioTagEditorBox.test.tsx` covers both the default and caller-supplied identity.
 
-**Recommendation:** Preserve both identities without competing for one attribute. For example, keep `StudioTagEditorBox` on the outer container and put a `StudioTagInputEditor` marker on an inner composition-owned wrapper, or introduce a documented multi-identity marker contract and teach the audit tooling to parse it. Add a DOM-level test that asserts both identities are discoverable after render.
+**Remaining audit question:** The confirmed catalog also wraps some `StudioTagInputEditor` and `StudioLabeledDoubleSideToggle` specimens in outer elements carrying the same `data-vt-library-component` marker that the component itself now emits. Check the rendered DOM and CPL probe target count for nested duplicate markers. If duplicates exist, use a separate specimen-wrapper attribute rather than repeating the component marker.
 
 
 ## Next audit actions
 
-1. Add the three unclassified public exports to the catalog coverage decision process and build appropriate specimens or documented nested-only exclusions.
+1. Verify the three newly registered specimens through catalog coverage and browser renders.
 2. Build a stable manifest schema and reconcile it with the 68 module inventory titles, 99 required exports, 29 exclusions, and 101 direct representative names.
 3. Inspect every component-owned stylesheet in addition to the 25 entry imports.
 4. Build a selector/property ownership report; identify repeated selectors across files and compute specificity/source-order conflicts.
-5. Trace the 651 `!important` declarations to live elements and classify each as necessary, redundant, compensating, or conflicting.
+5. Trace the 652 current `!important` declarations across the 25 imported stylesheets to live elements and classify each as necessary, redundant, compensating, or conflicting.
 6. Reconcile the registry, coverage, matrix, and system-contract test tooling into a single evidence model.
-7. Inspect the actual catalog in desktop/mobile browser renders before modifying specimens or cascade order.
+7. Establish the VT 12 semantic color-role mapping and replace the black token/test policy only after contrast and desktop/mobile visual verification.
 
 ## Source references
 
