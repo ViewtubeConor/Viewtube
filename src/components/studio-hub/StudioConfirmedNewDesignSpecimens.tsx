@@ -18,10 +18,10 @@ const withSizeValues = <T,>(value: T): Record<SpecimenSize, T> =>
  * (no catalog-only lookalike) and carries data-vt-library-component so the confirmed library can list it.
  */
 export const ConfirmedNewDesignSpecimens: React.FC = () => {
-  const [formatBySize, setFormatBySize] = React.useState(() => withSizeValues(FORMAT_OPTIONS[0]))
-  const [sortBySize, setSortBySize] = React.useState(() => withSizeValues(SORT_OPTIONS[0]))
-  const [tagsBySize, setTagsBySize] = React.useState(() => withSizeValues(["CREATOR", "VIDEO"]))
-  const [draftBySize, setDraftBySize] = React.useState(() => withSizeValues(""))
+  const [formatBySize, setFormatBySize] = React.useState<Record<SpecimenSize, string>>(() => withSizeValues(FORMAT_OPTIONS[0]))
+  const [sortBySize, setSortBySize] = React.useState<Record<SpecimenSize, string>>(() => withSizeValues(SORT_OPTIONS[0]))
+  const [tagsBySize, setTagsBySize] = React.useState<Record<SpecimenSize, string[]>>(() => withSizeValues(["CREATOR", "VIDEO"]))
+  const [draftBySize, setDraftBySize] = React.useState<Record<SpecimenSize, string>>(() => withSizeValues(""))
 
   const add = (size: SpecimenSize) => {
     const next = draftBySize[size].trim().toUpperCase()
