@@ -81,6 +81,81 @@ The HTML workspace provides two distinct persistence actions:
 - Preserve the original backup unchanged. Work from a copy when inspecting or repairing JSON.
 - The repository contract test checks that export fields, wrapper validation, restore error handling and delayed download-URL cleanup remain present. Browser/mobile download and restore behavior still requires a real-browser verification receipt before VT-2957 can be considered complete.
 
+### Independent repository and registry recovery
+
+The in-browser JSON backup above preserves the current browser workspace state. It is not a repository backup. A complete recovery point must pair the JSON workspace export with the exact canonical HTML commit and preserve the supporting registries from that same commit.
+
+**Protected recovery set**
+- docs/recovery/task-index/ViewTube-Task-Index.html — self-contained UI and embedded workspace.
+- docs/registry.json — documentation registry.
+- ideas/registry.json — ideas registry.
+- docs/recovery/task-index/sovereign-module-tasks.json — Sovereign task ID/text export and provenance.
+- docs/recovery/task-index/PROVENANCE.md — corpus composition, donor lineage and operational limits.
+- The versioned Task Index JSON backup downloaded through the UI, kept unchanged beside the commit identifier.
+
+**Backup procedure**
+
+Run from a clean checkout. Set BACKUP_DIR to an approved, access-controlled location outside the repository and outside the working device's failure domain. Do not commit backup archives into the repository.
+
+~~~bash
+set -euo pipefail
+BRANCH="fix/studio-controls-regression-recovery-2026-10-31"
+STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+BACKUP_DIR="/path/to/approved/external-backup/ViewTube/$STAMP"
+mkdir -p "$BACKUP_DIR"
+
+git fetch origin "$BRANCH"
+git switch "$BRANCH"
+git pull --ff-only origin "$BRANCH"
+test -z "$(git status --porcelain)"
+git rev-parse HEAD | tee "$BACKUP_DIR/commit.txt"
+
+git bundle create "$BACKUP_DIR/viewtube-$STAMP.bundle" --all
+git bundle verify "$BACKUP_DIR/viewtube-$STAMP.bundle"
+
+tar -czf "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" \
+  docs/recovery/task-index/ViewTube-Task-Index.html \
+  docs/registry.json \
+  ideas/registry.json \
+  docs/recovery/task-index/sovereign-module-tasks.json \
+  docs/recovery/task-index/PROVENANCE.md
+
+sha256sum "$BACKUP_DIR/viewtube-$STAMP.bundle" \
+  "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" \
+  > "$BACKUP_DIR/SHA256SUMS"
+sha256sum -c "$BACKUP_DIR/SHA256SUMS"
+tar -tzf "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" >/dev/null
+~~~
+
+Retain the downloaded UI JSON backup beside this recovery point and record its filename and SHA-256 hash. The Git bundle, protected-file archive and UI JSON backup must all refer to the same reviewed commit/session. Confirm that an authorized second operator or separate session can read the independent copy. A GitHub remote and a bundle stored on the same device/account are not independent backups.
+
+**Repository recovery**
+
+1. Identify the last known-good commit from the handoff/backup manifest; never guess a SHA.
+2. Restore from the independent bundle in an isolated clone or create a new recovery branch from the authorized branch.
+3. Inspect the recovered protected files before replacing current copies. Compare their hashes and review all differences.
+4. For an approved partial restore, use git restore --source <verified-sha> -- <explicit-paths> on the recovery branch. Do not force-push, rewrite shared history or overwrite newer accepted work without a reviewed comparison.
+5. Preserve the matching UI JSON backup and restore it through Load Backup only after opening the trusted HTML version. Keep the pre-restore backup unchanged.
+6. Open a reviewable PR for shared repository restoration; do not replace the shared branch in place.
+
+**Recovery validation**
+
+~~~bash
+npm ci
+npm run audit:documents
+npm run test:document-system
+npm run test:convergence-governance
+git diff --check
+~~~
+
+Then verify the Task Index corpus count and unique IDs against provenance; parse and validate both registries; confirm every registered path resolves; and exercise HTML load, Save Changes, Download Backup, Load Backup, reload, import/export and desktop/mobile layouts in a disposable browser profile. A passing static check does not certify browser behavior or restore correctness.
+
+**Continuity receipt**
+
+Record repository/branch, last accepted commit SHA, recovery-point SHA, backup manifest identifier, protected file hashes, UI backup hash, open PRs, approval gates, commands/results, deviations, operator and next action in the existing Conversation OS handoff/journal. Do not create a second continuity ledger or include credentials/private account data.
+
+**Acceptance boundary:** this procedure and the PR #82 backup contract test are foundations only. The independent backup must actually be created and a non-destructive restore drill must pass before VT-2957 can be called complete. Browser/mobile verification and a recovery receipt remain required. Do not mutate Task Authority lifecycle state or perform the separately approval-gated VNext writer/storage cutover during recovery.
+
 ## 6. Standard update procedure
 
 1. Read the in-file skill and hidden `AI_BACKEND_REFERENCE`.
