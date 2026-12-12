@@ -18,6 +18,7 @@ import {
 import { StudioDataVisualModule } from "../studio-ui/primitives/StudioDataVisualModule"
 import { StudioArrowToggle, StudioSideToggle } from "../studio-ui/primitives/StudioValueToggles"
 import { DataVisualCanvas } from "./DataVisualCanvas"
+import { useDataVisualDensityBudget } from "./dataVisualCanvasGeometry"
 
 type VisualMetric = Extract<CanonicalMetricKey, "views" | "likes" | "comments">
 
@@ -75,11 +76,23 @@ const moneyValue = (value: number): string =>
 export const StudioDataVisualAnalyticsModule: React.FC = () => {
   const [windowValue, setWindowValue] = useState<AnalyticsWindow>("28d")
   const [metric, setMetric] = useState<VisualMetric>("views")
+  const [pageIndex, setPageIndex] = useState(0)
   const rows = useCanonicalRows(windowValue)
   const totals = useCanonicalWindowTotals(windowValue)
-  const chartRows = useMemo(
-    () => buildStudioDataVisualRows(rows, metric).slice(0, 20),
+  const { budget: densityBudget } = useDataVisualDensityBudget("video-performance", 20)
+  const allChartRows = useMemo(
+    () => buildStudioDataVisualRows(rows, metric),
     [rows, metric],
+  )
+  const pageCount = Math.max(1, Math.ceil(allChartRows.length / densityBudget))
+  const activePage = Math.min(pageIndex, pageCount - 1)
+  const pageOptions = useMemo(
+    () => Array.from({ length: pageCount }, (_, index) => `PAGE ${index + 1}/${pageCount}`),
+    [pageCount],
+  )
+  const chartRows = useMemo(
+    () => allChartRows.slice(activePage * densityBudget, (activePage + 1) * densityBudget),
+    [allChartRows, activePage, densityBudget],
   )
 
   const stats = [
@@ -102,7 +115,10 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
             value={METRIC_LABELS[metric]}
             onValueChange={(value) => {
               const next = METRIC_OPTIONS.find((option) => METRIC_LABELS[option] === value)
-              if (next) setMetric(next)
+              if (next) {
+                setMetric(next)
+                setPageIndex(0)
+              }
             }}
             ariaLabel="Rank videos by metric"
             size="compact"
@@ -112,8 +128,19 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
             key="window"
             options={WINDOW_OPTIONS}
             value={windowValue}
-            onValueChange={(value) => setWindowValue(value as AnalyticsWindow)}
+            onValueChange={(value) => {
+              setWindowValue(value as AnalyticsWindow)
+              setPageIndex(0)
+            }}
             ariaLabel="Analytics window"
+            size="compact"
+          />,
+          <StudioArrowToggle
+            key="page"
+            options={pageOptions}
+            value={pageOptions[activePage] ?? "PAGE 1/1"}
+            onValueChange={(value) => setPageIndex(Math.max(0, pageOptions.indexOf(value)))}
+            ariaLabel="Video performance chart page"
             size="compact"
           />,
         ],
@@ -122,7 +149,7 @@ export const StudioDataVisualAnalyticsModule: React.FC = () => {
       insight={{
         tag: "READOUT",
         text: rows.length
-          ? `Showing ${chartRows.length} of ${rows.length} videos with available ${METRIC_LABELS[metric].toLowerCase()} values, ranked highest first.`
+          ? `Showing ${activePage * densityBudget + 1}–${Math.min((activePage + 1) * densityBudget, allChartRows.length)} of ${allChartRows.length} available ${METRIC_LABELS[metric].toLowerCase()} values, ranked highest first.`
           : "No canonical video rows are available for this window yet.",
       }}
       className="w-full"
