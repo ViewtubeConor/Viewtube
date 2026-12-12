@@ -193,6 +193,27 @@ button[data-vt-studio-square-icon-button="true"] [data-vt-studio-button-icon] sv
    The group has one outer perimeter and one square face per child. A divider
    is included in each later child's width; all dimensions derive from the
    selected control tier and the actual number of children. */
+.vt-studio-square-icon-button-group {
+  --vt-icon-group-size: var(--vt-studio-control-height, 44px);
+  --vt-icon-group-stroke: var(--vt-studio-control-stroke, 3px);
+  --vt-icon-group-radius: var(--vt-studio-control-radius, 6px);
+  isolation: isolate;
+}
+.vt-studio-square-icon-button-group[data-size="standard"] {
+  --vt-icon-group-size: 44px;
+  --vt-icon-group-stroke: 3px;
+  --vt-icon-group-radius: 6px;
+}
+.vt-studio-square-icon-button-group[data-size="compact"] {
+  --vt-icon-group-size: 28px;
+  --vt-icon-group-stroke: 2px;
+  --vt-icon-group-radius: 4px;
+}
+.vt-studio-square-icon-button-group[data-size="micro"] {
+  --vt-icon-group-size: 12px;
+  --vt-icon-group-stroke: 1px;
+  --vt-icon-group-radius: 2px;
+}
 html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] {
   --vt-group-stroke: var(--vt-icon-group-stroke, var(--vt-studio-control-stroke, 3px));
   --vt-group-face: calc(var(--vt-icon-group-size, var(--vt-studio-control-height, 44px)) - 2 * var(--vt-group-stroke));
@@ -229,7 +250,7 @@ html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-butt
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible !important;
 }
 html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):not(:first-child) {
   flex-basis: calc(var(--vt-group-face) + var(--vt-group-stroke));
@@ -253,4 +274,14 @@ html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-butt
   border-radius: 0;
   box-shadow: none;
   background: transparent;
+  overflow: visible !important;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):focus-visible {
+  outline: calc(var(--vt-group-stroke) * var(--vt-studio-focus-outline-width-ratio, 0.65))
+    solid var(--vt-studio-control-secondary, var(--pair-b));
+  z-index: 1;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
