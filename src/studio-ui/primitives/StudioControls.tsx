@@ -274,7 +274,12 @@ export const Studioswitch: React.FC<StudioControlButtonProps> = ({ skin = "solid
   <button type={type} role="switch" aria-checked={checked} data-vt-studio-control="true" data-size={sizeVariant} className={studioClasses("vt-studio-44-switch", `is-${shape}`, studioSkinClass(skin), checked && "is-on", className)} {...props}><span className="vt-studio-44-handle" aria-hidden="true" /></button>
 );
 export type StudioChoiceKind = "radio" | "checkbox";
-export interface StudioChoiceProps extends StudioControlButtonProps { kind: StudioChoiceKind; mark?: "check" | "xwide" }
+export interface StudioChoiceProps extends Omit<StudioControlButtonProps, "checked"> {
+  /** Optional controlled state; when omitted, the choice owns its checked state. */
+  checked?: boolean
+  kind: StudioChoiceKind
+  mark?: "check" | "xwide"
+}
 const STUDIO_RADIO_MOTIONS = ["build", "orbit", "spiral"] as const
 type StudioRadioMotion = typeof STUDIO_RADIO_MOTIONS[number]
 const StudioRadioMotion: React.FC<{ motion: "build" | "orbit" | "spiral"; direction: "on" | "off"; run: number; checked: boolean; onEmpty: () => void }> = ({ motion, direction, run, checked, onEmpty }) => {

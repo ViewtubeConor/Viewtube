@@ -11,8 +11,10 @@ import {
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8")
 
 const catalog = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx")
+const newDesignSpecimens = read("src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx")
 const specimenSources = [
   catalog,
+  newDesignSpecimens,
   read("src/components/studio-hub/StudioSplitAccordionCatalogSpecimens.tsx"),
   read("src/components/studio-hub/StudioMultiSectionModuleCatalogSpecimen.tsx"),
   read("src/components/studio-hub/ConfirmedSpecimenGrid.tsx"),
@@ -39,6 +41,24 @@ const taggedComponents = new Set(
 describe("Confirmed Primitive Library coverage of the real Studio barrel", () => {
   it("reads a non-trivial public export barrel", () => {
     expect(publicValueExports.length).toBeGreaterThan(100)
+  })
+
+  it("registers the newest building-block exports as required specimens", () => {
+    expect(CONFIRMED_CATALOG_REQUIRED_EXPORTS).toEqual(expect.arrayContaining([
+      "StudioLabeledDoubleSideToggle",
+      "StudioBarToggleTooltip",
+      "StudioTagEditorBox",
+    ]))
+  })
+
+  it("mounts the new-design specimen component inside Direct Representatives", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const end = catalog.indexOf("</Family>", start)
+    const representatives = catalog.slice(start, end)
+    expect(representatives).toContain("<ConfirmedNewDesignSpecimens")
+    for (const name of ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"]) {
+      expect(newDesignSpecimens).toContain(`data-vt-library-component="${name}"`)
+    }
   })
 
   it("renders a catalog specimen for every public export that is not explicitly excluded", () => {
@@ -84,7 +104,13 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
     const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
     for (const name of CONFIRMED_CATALOG_REQUIRED_EXPORTS) {
-      expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
+      const isNestedNewDesign = ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"].includes(name)
+      if (isNestedNewDesign) {
+        expect(representatives, "new building-block specimen module").toContain("<ConfirmedNewDesignSpecimens")
+        expect(newDesignSpecimens, name).toContain(`data-vt-library-component="${name}"`)
+      } else {
+        expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
+      }
     }
   })
 

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { analyzeSource, buildRegistry } from "./studio-primitive-registry.mjs";
+import { analyzeCss, analyzeSource, buildRegistry } from "./studio-primitive-registry.mjs";
 
 test("parses aliased named imports, type-only imports, re-exports, and JSX local names", () => {
   const parsed = analyzeSource(`
@@ -21,6 +21,53 @@ test("parses aliased named imports, type-only imports, re-exports, and JSX local
     { exported: "StudioTextInputProps", origin: "StudioTextInputProps", typeOnly: true, source: "./fields" },
   ]);
   assert.deepEqual(parsed.jsxTags.sort(), ["Button", "StudioTextInput"]);
+});
+
+
+
+test("parses CSS selectors, declarations, important overrides, custom properties and imports", () => {
+  const report = analyzeCss(`
+    @import "./tokens.css";
+    .field, .field input { --field-fill: pink; background: var(--field-fill); }
+    html body .field { background: transparent !important; }
+  `, "src/styles/field.css");
+
+  assert.equal(report.imports[0], "./tokens.css");
+  assert.equal(report.declarationCount, 3);
+  assert.equal(report.importantDeclarations, 1);
+  assert.ok(report.variableReferences.includes("--field-fill"));
+  assert.ok(report.customProperties.includes("--field-fill"));
+  assert.deepEqual(report.rules.map(rule => rule.selector), [".field, .field input", "html body .field"]);
+});
+
+test("inventories locally exported Studio declarations and stylesheet dependencies", () => {
+  const parsed = analyzeSource(`
+    import "./field.css";
+    import { StudioButton } from "./StudioButton";
+    export interface StudioButtonProps { label: string }
+    export type StudioControlSize = "mini" | "standard";
+    export function StudioField() { return <StudioButton />; }
+    export const STUDIO_FIELD_TOKEN = "field";
+    export const InternalHelper = () => null;
+  `, "/repo/src/studio-ui/primitives/StudioField.tsx");
+
+  assert.deepEqual(parsed.stylesheets, ["./field.css"]);
+  assert.deepEqual(parsed.declarations.filter(item => item.name.startsWith("Studio")), [
+    { name: "StudioButtonProps", kind: "interface", typeOnly: true },
+    { name: "StudioControlSize", kind: "type", typeOnly: true },
+    { name: "StudioField", kind: "function", typeOnly: false },
+  ]);
+});
+
+test("records CSS imports separately from source-module imports", () => {
+  const parsed = analyzeSource(`
+    import React from "react";
+    import "../styles/field.css";
+    import "./nested.css";
+    export const StudioField = () => <div />;
+  `, "/repo/src/studio-ui/primitives/StudioField.tsx");
+  assert.deepEqual(parsed.stylesheets, ["../styles/field.css", "./nested.css"]);
+  assert.deepEqual(parsed.imports.map(item => item.source), ["react"]);
 });
 
 test("builds a derived public-export and consumer graph from the existing catalog and barrel", () => {
@@ -51,6 +98,23 @@ test("builds a derived public-export and consumer graph from the existing catalo
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }
+});
+
+
+test("real repository registry includes source declarations and CSS ownership edges", () => {
+  const report = buildRegistry(process.cwd());
+  assert.ok(report.summary.studioExportedDeclarations > 0);
+  assert.ok(report.summary.stylesheetImportEdges > 0);
+  assert.ok(report.sourceDeclarations.some(item => item.name === "StudioBarToggleTooltip"));
+  assert.ok(report.sourceDeclarations.some(item => item.name === "StudioTagEditorBox"));
+  assert.ok(report.stylesheetImports.some(item =>
+    item.importer.endsWith("StudioBarToggleTooltip.tsx") && item.specifier.includes("studio-bar-toggle-tooltip.css")
+  ));
+  assert.ok(report.summary.cssFiles > 0);
+  assert.ok(report.summary.cssRules > 0);
+  assert.ok(report.summary.cssDeclarations > 0);
+  assert.ok(report.summary.cssImportantDeclarations > 0);
+  assert.ok(report.duplicateSelectorPropertyPairs.length > 0);
 });
 
 test("target branch controls already in the barrel are classified as public exports", () => {

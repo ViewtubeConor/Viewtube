@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
+import postcss from "postcss";
 
 const SOURCE_EXTENSIONS = /\.(?:tsx?|jsx?)$/;
 const STUDIO_MODULE = /\/src\/studio-ui(?:\/|$)/;
@@ -10,6 +11,8 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   const file = ts.createSourceFile(fileName, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const imports = [];
   const exports = [];
+  const declarations = [];
+  const stylesheets = [];
   const jsxTags = new Set();
   const librarySpecimens = [];
 
@@ -30,6 +33,11 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
 
   for (const statement of file.statements) {
     if (ts.isImportDeclaration(statement) && ts.isStringLiteral(statement.moduleSpecifier)) {
+      const specifier = statement.moduleSpecifier.text;
+      if (/\.(?:css|scss|sass|less)(?:\?.*)?$/i.test(specifier)) {
+        stylesheets.push(specifier);
+        continue;
+      }
       const clause = statement.importClause;
       const bindings = [];
       if (clause?.name) bindings.push({ imported: "default", local: clause.name.text, typeOnly: Boolean(clause.isTypeOnly) });
@@ -48,14 +56,33 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
       imports.push({ source: statement.moduleSpecifier.text, bindings, typeOnly: Boolean(clause?.isTypeOnly) });
     }
 
-    if (ts.isExportDeclaration(statement) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)
-      && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
+    const modifiers = ts.canHaveModifiers(statement) ? ts.getModifiers(statement) : undefined;
+    const isExportedDeclaration = Boolean(modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword));
+    if (isExportedDeclaration) {
+      const addDeclaration = (name, kind, typeOnly = false) => {
+        if (name) declarations.push({ name, kind, typeOnly });
+      };
+      if (ts.isFunctionDeclaration(statement) || ts.isClassDeclaration(statement) || ts.isInterfaceDeclaration(statement)
+        || ts.isTypeAliasDeclaration(statement) || ts.isEnumDeclaration(statement)) {
+        addDeclaration(statement.name?.text, ts.isFunctionDeclaration(statement) ? "function"
+          : ts.isClassDeclaration(statement) ? "class"
+          : ts.isInterfaceDeclaration(statement) ? "interface"
+          : ts.isTypeAliasDeclaration(statement) ? "type"
+          : "enum", ts.isInterfaceDeclaration(statement) || ts.isTypeAliasDeclaration(statement));
+      } else if (ts.isVariableStatement(statement)) {
+        for (const declaration of statement.declarationList.declarations) {
+          if (ts.isIdentifier(declaration.name)) addDeclaration(declaration.name.text, "variable", false);
+        }
+      }
+    }
+
+    if (ts.isExportDeclaration(statement) && statement.exportClause && ts.isNamedExports(statement.exportClause)) {
       for (const element of statement.exportClause.elements) {
         exports.push({
           exported: element.name.text,
           origin: element.propertyName?.text ?? element.name.text,
           typeOnly: Boolean(statement.isTypeOnly || element.isTypeOnly),
-          source: statement.moduleSpecifier.text,
+          source: statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier) ? statement.moduleSpecifier.text : null,
         });
       }
     }
@@ -91,7 +118,57 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   };
   visit(file);
 
-  return { imports, exports, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
+  return { imports, exports, declarations, stylesheets, jsxTags: [...jsxTags], librarySpecimens, parseDiagnostics: file.parseDiagnostics.map((item) => ts.flattenDiagnosticMessageText(item.messageText, "\n")) };
+}
+
+
+export function analyzeCss(source, fileName = "unknown.css") {
+  const root = postcss.parse(source, { from: fileName });
+  const rules = [];
+  const imports = [];
+  const customProperties = new Set();
+  const variableReferences = new Set();
+  let declarationCount = 0;
+  let importantDeclarations = 0;
+
+  root.walkAtRules("import", (rule) => {
+    const match = rule.params.match(/^(?:url\\()?\\s*["']?([^"'\\s)]+)["']?\\s*\\)?/i);
+    if (match?.[1]) imports.push(match[1]);
+  });
+
+  root.walkDecls((declaration) => {
+    declarationCount += 1;
+    if (declaration.important) importantDeclarations += 1;
+    if (declaration.prop.startsWith("--")) customProperties.add(declaration.prop);
+    for (const match of declaration.value.matchAll(/var\\(\\s*(--[\\w-]+)/g)) variableReferences.add(match[1]);
+  });
+
+  root.walkRules((rule) => {
+    const declarations = [];
+    rule.walkDecls((declaration) => {
+      declarations.push({
+        property: declaration.prop,
+        value: declaration.value,
+        important: declaration.important,
+        line: declaration.source?.start?.line ?? null,
+      });
+    });
+    if (declarations.length) rules.push({
+      selector: rule.selector,
+      line: rule.source?.start?.line ?? null,
+      declarations,
+    });
+  });
+
+  return {
+    rules,
+    imports,
+    declarationCount,
+    importantDeclarations,
+    customProperties: [...customProperties].sort(),
+    variableReferences: [...variableReferences].sort(),
+    parseDiagnostics: [],
+  };
 }
 
 function walkSource(root) {
@@ -102,6 +179,22 @@ function walkSource(root) {
       if (entry.isDirectory()) {
         if (entry.name !== "node_modules" && entry.name !== "__tests__fixtures__") visit(full);
       } else if (SOURCE_EXTENSIONS.test(entry.name)) result.push(full);
+    }
+  };
+  visit(path.join(root, "src"));
+  return result;
+}
+
+
+function walkCssFiles(root) {
+  const result = [];
+  const visit = (directory) => {
+    if (!fs.existsSync(directory)) return;
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name !== "node_modules" && entry.name !== "__tests__fixtures__") visit(full);
+      } else if (entry.name.endsWith(".css")) result.push(full);
     }
   };
   visit(path.join(root, "src"));
@@ -200,6 +293,64 @@ export function buildRegistry(root = process.cwd()) {
       rendered: catalog.jsxTags.includes(item.local),
     }));
 
+  const sourceDeclarations = [...parsedFiles.entries()]
+    .filter(([filePath]) => isStudioModule(filePath))
+    .flatMap(([filePath, parsed]) => parsed.declarations
+      .filter((declaration) => /^Studio/.test(declaration.name))
+      .map((declaration) => ({ ...declaration, file: relative(root, filePath) })))
+    .sort((a, b) => a.name.localeCompare(b.name) || a.file.localeCompare(b.file));
+
+  const stylesheetImports = [...parsedFiles.entries()].flatMap(([filePath, parsed]) => parsed.stylesheets.map((specifier) => {
+    const resolvedPath = path.resolve(path.dirname(filePath), specifier.split("?")[0]);
+    return {
+      importer: relative(root, filePath),
+      specifier,
+      resolved: relative(root, resolvedPath),
+      exists: fs.existsSync(resolvedPath),
+    };
+  })).sort((a, b) => a.importer.localeCompare(b.importer) || a.specifier.localeCompare(b.specifier));
+
+  const cssFiles = walkCssFiles(root);
+  const cssRows = cssFiles.map((filePath) => {
+    const source = fs.readFileSync(filePath, "utf8");
+    try {
+      return { file: relative(root, filePath), ...analyzeCss(source, filePath) };
+    } catch (error) {
+      return { file: relative(root, filePath), rules: [], imports: [], declarationCount: 0,
+        importantDeclarations: 0, customProperties: [], variableReferences: [],
+        parseDiagnostics: [error instanceof Error ? error.message : String(error)] };
+    }
+  });
+  const cssImportEdges = cssRows.flatMap((row) => row.imports.map((specifier) => {
+    const external = /^(?:https?:|data:|\\/\\/)/i.test(specifier);
+    const resolvedPath = external ? null : path.resolve(path.dirname(path.join(root, row.file)), specifier.split("?")[0]);
+    return {
+      importer: row.file,
+      specifier,
+      resolved: resolvedPath ? relative(root, resolvedPath) : null,
+      external,
+      exists: external ? true : Boolean(resolvedPath && fs.existsSync(resolvedPath)),
+    };
+  }));
+  const cssDeclarationOwners = new Map();
+  for (const row of cssRows) {
+    for (const rule of row.rules) {
+      for (const declaration of rule.declarations) {
+        const key = rule.selector + "\\u0000" + declaration.property;
+        const owners = cssDeclarationOwners.get(key) ?? [];
+        owners.push({ file: row.file, line: declaration.line, value: declaration.value, important: declaration.important });
+        cssDeclarationOwners.set(key, owners);
+      }
+    }
+  }
+  const duplicateSelectorPropertyPairs = [...cssDeclarationOwners.entries()]
+    .filter(([, owners]) => owners.length > 1)
+    .map(([key, owners]) => {
+      const [selector, property] = key.split("\\u0000");
+      return { selector, property, occurrences: owners.length, owners };
+    })
+    .sort((a, b) => a.selector.localeCompare(b.selector) || a.property.localeCompare(b.property));
+
   const consumerRows = [...consumers.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name, uses]) => ({
     name,
     consumerCount: uses.length,
@@ -218,8 +369,24 @@ export function buildRegistry(root = process.cwd()) {
       catalogOnlyUnexportedSymbols: catalogOnlyRows.length,
       symbolsWithConsumers: consumerRows.length,
       unresolvedLocalImports: unresolved.length,
+      studioExportedDeclarations: sourceDeclarations.length,
+      stylesheetImportEdges: stylesheetImports.length,
+      unresolvedStylesheetImports: stylesheetImports.filter((edge) => !edge.exists).length,
+      cssFiles: cssRows.length,
+      cssRules: cssRows.reduce((sum, row) => sum + row.rules.length, 0),
+      cssDeclarations: cssRows.reduce((sum, row) => sum + row.declarationCount, 0),
+      cssImportantDeclarations: cssRows.reduce((sum, row) => sum + row.importantDeclarations, 0),
+      cssImportEdges: cssImportEdges.length,
+      unresolvedCssImports: cssImportEdges.filter((edge) => !edge.exists).length,
+      duplicateSelectorPropertyPairs: duplicateSelectorPropertyPairs.length,
+      cssParseErrors: cssRows.reduce((sum, row) => sum + row.parseDiagnostics.length, 0),
     },
     publicExports: publicRows,
+    sourceDeclarations,
+    stylesheetImports,
+    cssRows,
+    cssImportEdges,
+    duplicateSelectorPropertyPairs,
     catalogOnlyUnexportedSymbols: catalogOnlyRows,
     consumers: consumerRows,
     unresolvedLocalImports: unresolved,
@@ -230,7 +397,47 @@ function renderMarkdown(report) {
   const publicRows = report.publicExports.map((row) => `| \`${row.name}\` | ${row.status} | ${row.source} | ${row.representativeMarker ? "yes" : "no"} | ${row.rendered ? "yes" : "no"} |`).join("\n");
   const internalRows = report.catalogOnlyUnexportedSymbols.map((row) => `| \`${row.name}\` | ${row.status} | \`${row.source}\` | ${row.representativeMarker ? "yes" : "no"} |`).join("\n") || "| — | None | — | — |";
   const consumerRows = report.consumers.map((row) => `| \`${row.name}\` | ${row.consumerCount} | ${row.productionConsumers.map((file) => `\`${file}\``).join(", ") || "—"} | ${row.testConsumers.length} |`).join("\n");
-  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Export source | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|\n${publicRows}\n\n## Catalog symbols not exported from the public barrel\n\nThese symbols are catalog imports but are not currently public-barrel exports. This is a classification queue, not an assumption that they should become public.\n\n| Symbol | Status | Implementation module | Catalog marker |\n|---|---|---|---|\n${internalRows}\n\n## Production consumers\n\n| Symbol | Import uses | Production files | Test files |\n|---|---:|---|---:|\n${consumerRows}\n`;
+  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Export source | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|\n${publicRows}\n\n## Source-defined Studio declarations
+
+This section includes locally exported Studio symbols, not only re-exports from the public barrel. It provides the source inventory needed to classify visual components separately from types, tokens, hooks, and helpers.
+
+| Symbol | Declaration kind | Type-only | Source file |
+|---|---|---:|---|
+${declarationRows}
+
+## Stylesheet import graph
+
+| Importing source | Stylesheet specifier | Resolved path | Exists |
+|---|---|---|---:|
+${stylesheetRows}
+
+## CSS cascade and override inventory
+
+The CSS scan reports syntactic overlaps, not a computed-browser cascade verdict. Duplicate selector/property pairs are potential conflicts; actual precedence still depends on selector specificity, stylesheet load order, media/support conditions, cascade layers, and runtime DOM.
+
+| CSS files | Rules | Declarations | !important declarations | CSS imports | Unresolved CSS imports | Duplicate selector/property pairs | Parse errors |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| ${report.summary.cssFiles} | ${report.summary.cssRules} | ${report.summary.cssDeclarations} | ${report.summary.cssImportantDeclarations} | ${report.summary.cssImportEdges} | ${report.summary.unresolvedCssImports} | ${report.summary.duplicateSelectorPropertyPairs} | ${report.summary.cssParseErrors} |
+
+### CSS @import edges
+
+| Importing stylesheet | Import | Resolved path | Exists |
+|---|---|---|---:|
+${cssImportRows || "| — | None | — | — |"}
+
+### Potential selector/property collisions
+
+| Selector | Property | Occurrences | Source declarations |
+|---|---|---:|---|
+${cssConflictRows || "| — | None | — | — |"}
+
+### CSS parse errors
+
+| File | Error |
+|---|---|
+${cssErrorRows}
+
+## Catalog symbols not exported from the public barrel\n\nThese symbols are catalog imports but are not currently public-barrel exports. This is a classification queue, not an assumption that they should become public.\n\n| Symbol | Status | Implementation module | Catalog marker |\n|---|---|---|---|\n${internalRows}\n\n## Production consumers\n\n| Symbol | Import uses | Production files | Test files |\n|---|---:|---|---:|\n${consumerRows}\n`;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
