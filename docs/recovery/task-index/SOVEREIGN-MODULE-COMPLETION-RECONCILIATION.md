@@ -196,3 +196,31 @@ This follow-up was performed against the updated recovery-branch head `8abc6fb14
 - **VT-2948:** No explicit D2 approval record was found in the inspected repository search results. Keep the Herald-era entry-point reconciliation blocked pending recovery of the decision and required approval; do not rewrite host instructions speculatively.
 - The Task Index VNext writer/storage/cutover remains gated by `VT-DECISION-TASK-INDEX-VNEXT-CUTOVER-2026-12`.
 - The historic 1,598-row donor remains UNKNOWN; the separate PR #1290 reference remains unresolved.
+
+## 8. Follow-up evidence — 2026-12-11 (continued)
+
+This update records subsequent implementation PRs and their CI evidence. All classifications in §1 and §3 remain evidence assessments against merged canonical sources; open PRs do not change those classifications until merged and verified.
+
+### New implementation PRs
+
+- **PR #77 — generated resource directory:** open. Adds a registry-generated category directory and appends a generated-artifact entry to the registry on its feature branch (125 entries there). It remains unmerged. Its CI run failed in source governance, static quality, focused contracts and full suite. The generated output is not yet part of the canonical recovery branch.
+- **PR #79 — Confirmed Primitive Library coverage:** open. Adds direct specimens and required-export entries for `StudioLabeledDoubleSideToggle`, `StudioBarToggleTooltip` and `StudioTagEditorBox`. Its source-governance log confirms **PASS** for “every public export is catalogued or explicitly excluded.” Other source-governance and focused-contract assertions still fail; this PR is not certified merge-ready.
+- **PR #80 — split editable-field shell transparency:** open. Adds the missing transparent outer-shell rule for split text inputs and side counters. The original saturated-fill assertion is no longer the remaining focused-contract failure on this branch; the badge-perimeter ownership assertion still fails.
+- **PR #82 — Task Index backup/restore guardrails:** open. Adds backup envelope/version/status-map validation, restore confirmation, FileReader failure handling, repeat-file selection support, delayed Blob URL cleanup, a contract test and an operating runbook. Its first CI attempt exposed a mismatch in the new test's assertion about the validated payload handoff; the test was corrected on the PR head. Browser/mobile restore verification remains outstanding, so VT-2957 is not complete.
+- **PR #83 — split badge single-perimeter ownership:** open. Removes the duplicate split-badge border/radius declaration from the family stylesheet so `StudioSplitShell` remains the sole perimeter owner. CI was queued at this audit update; no passing result is claimed.
+
+### CI failure separation
+
+- **Confirmed catalog coverage:** PR #79's exact public-export coverage audit now passes. Other older catalog/layout assertions still fail and are not equivalent to the missing-export defect.
+- **Split controls:** the two distinct focused-contract failures are (1) transparent editable split/side-counter shells and (2) duplicate split-badge perimeter ownership. PRs #80 and #83 address those separate rules; both require passing CI before acceptance.
+- **Static quality:** broad TypeScript errors remain across application, Brain and Studio modules, including duplicate `StudioVideoOption`, layout-builder prop mismatches, missing Brain exports and test typing/dependency errors. These are not resolved by the documentation PRs.
+- **Full suite:** Gemini credit settlement ceiling and provider-usage validation-message assertions remain failing in the observed runs.
+- **Task Index backup:** the new contract test's initial expectation mismatch was corrected; the updated run must complete before reporting its result. Real browser/mobile restore behavior still needs a verification receipt.
+
+### Classification and governance boundaries
+
+- **VT-2952 remains PARTIAL:** PR #77 proposes the generated resource directory but is unmerged and its full checks are failing.
+- **VT-2957 remains OPEN / implementation in review:** PR #82 adds meaningful safeguards and a runbook, but it is unmerged and browser/mobile restore verification is outstanding.
+- **VT-2947, VT-2948, VT-2953, VT-2972 and the VNext cutover remain gated** as described above. No missing C1–C8 source, D2/D3 decision, or historical donor was reconstructed.
+- No Task Authority lifecycle state, canonical HTML status, task ID, or production deployment was changed by these follow-up PRs.
+
