@@ -349,3 +349,18 @@ This confirms the mixed import policy is present in the actual confirmed catalog
 The branch's `test:studio-controls` script already invokes the new `test:studio-value-toggle-cycle` and `test:studio-primitive-registry` contracts in addition to a broad collection of control, catalog, geometry and layout tests. The presence of these commands in `package.json` does not establish that they pass; no test command was executed during this remote source inspection.
 
 **New concrete next artifact:** a symbol-level public export ownership matrix, joined to catalog import dispositions and the taxonomy family inventory. This should be generated from the TypeScript AST registry rather than maintained as a second hand-written list.
+
+
+## 13. Public export ownership matrix linked (2026-12-12)
+
+A symbol-level public API baseline is now committed separately:
+
+- `docs/studio/audit/STUDIO_CONTROLS_PUBLIC_EXPORT_OWNERSHIP_MATRIX.md`
+- 239 Studio-prefixed barrel symbols: 100 value exports and 139 type exports.
+- 32 barrel target modules.
+- Taxonomy: 102 required catalog exports and 29 documented non-specimen exclusions.
+- The matrix records public target path, value/type status, public rename, taxonomy disposition, matching top-level catalog import path, and top-level JSX/marker evidence.
+
+The matrix deliberately distinguishes the barrel's re-export target from the final implementation owner. In particular, symbols routed through `StudioControls` still need TypeScript AST resolution through imports/re-exports before extraction decisions. It also labels catalog import/marker evidence as top-level-only; full reachability and runtime mounting are not inferred.
+
+The 239-row matrix was fetched back from the branch and checked for row count after commit. This verifies the committed inventory is complete relative to the source-text extraction used to create it; it does not replace running the TypeScript registry or tests.
