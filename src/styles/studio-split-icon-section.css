@@ -232,7 +232,7 @@ html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-butt
   border: var(--vt-group-stroke) solid var(--vt-studio-control-secondary, var(--pair-b));
   border-radius: var(--vt-icon-group-radius, var(--vt-studio-control-radius, 6px));
   background: var(--vt-studio-control-accent, var(--pair-a));
-  overflow: hidden;
+  overflow: visible !important;
 }
 html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]) {
   position: relative;
@@ -260,6 +260,14 @@ html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-butt
 html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"])::before {
   content: none;
   display: none;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):first-child > [data-vt-studio-button-face] {
+  border-top-left-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));
+  border-bottom-left-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):last-child > [data-vt-studio-button-face] {
+  border-top-right-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));
+  border-bottom-right-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));
 }
 html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]) > [data-vt-studio-button-face] {
   display: grid;
