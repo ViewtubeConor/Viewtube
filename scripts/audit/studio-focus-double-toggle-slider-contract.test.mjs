@@ -115,6 +115,8 @@ test("double-split slider gallery copy matches the canonical rail, center, and p
 test("square icon button groups keep a rounded outer shell, square sections, and animation overflow", () => {
   assert.ok(controls.includes("border-radius: var(--vt-icon-group-radius, var(--vt-studio-control-radius, 6px));"));
   assert.ok(controls.includes("border-radius: 0;"));
+  assert.ok(controls.includes("border-top-left-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));"));
+  assert.ok(controls.includes("border-top-right-radius: calc(var(--vt-icon-group-radius, 6px) - var(--vt-group-stroke));"));
   assert.ok(controls.includes(".vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group=\"true\"]"));
   assert.ok(controls.includes("border-left: var(--vt-group-stroke) solid var(--vt-studio-control-secondary, var(--pair-b));"));
   assert.ok(controls.includes("overflow: visible !important;"));
