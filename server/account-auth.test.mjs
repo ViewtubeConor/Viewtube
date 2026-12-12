@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { withVerifiedPostgresSslMode } from "./account-store.mjs";
 import {
   PUBLIC_PLANS,
@@ -133,4 +137,22 @@ test("trusted account origins accept only explicitly configured preview hosts", 
   assert.equal(isTrustedAccountOrigin("https://unlisted-preview.vercel.app"), false);
   process.env.ACCOUNT_PUBLIC_ORIGIN = previousOrigin;
   process.env.ACCOUNT_TRUSTED_ORIGINS = previousTrusted;
+});
+
+
+test("production account storage starts without PostgreSQL using the configured local store", () => {
+  const storeDir = mkdtempSync(join(tmpdir(), "viewtube-account-store-"));
+  const accountStoreUrl = new URL("./account-store.mjs", import.meta.url).href;
+  const script = `import { initAccountStore } from ${JSON.stringify(accountStoreUrl)}; await initAccountStore(); console.log("ACCOUNT_STORE_READY");`;
+
+  try {
+    const result = spawnSync(process.execPath, ["--input-type=module", "-e", script], {
+      encoding: "utf8",
+      env: { ...process.env, NODE_ENV: "production", DATABASE_URL: "", ACCOUNT_STORE_DIR: storeDir },
+    });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    assert.match(result.stdout, /ACCOUNT_STORE_READY/);
+  } finally {
+    rmSync(storeDir, { recursive: true, force: true });
+  }
 });
