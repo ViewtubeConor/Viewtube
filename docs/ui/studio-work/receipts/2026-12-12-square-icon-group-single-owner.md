@@ -1,0 +1,64 @@
+# Square icon group — single geometry owner
+
+- Receipt: R-2026-12-12-02
+- Status: OPEN
+- Tasks: STUDIO-22, STUDIO-40
+- Branch/Commit: `fix/studio-square-icon-group-single-owner-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> pending
+
+## Pre-work
+
+Prompt (verbatim, include notebook/screenshot descriptions):
+“Carry on” — continue the Studio Controls source audit and make the next safe implementation change.
+
+Target:
+Remove duplicate square-icon-group geometry ownership while preserving the current effective section sizing/divider layout, replace prohibited black group border/divider strokes with a VT12 semantic-pair color, and make the ownership guard part of the dedicated CSS-ownership test command.
+
+Existing authorities read:
+- `docs/domains/STUDIO_CONTROLS.md`
+- `docs/ui/studio-work/AGENT_PROMPT.md`
+- `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`
+- `docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md`
+- `src/styles/studio-control-entry.css`
+- `src/styles/studio-split-icon-section.css`
+- `src/styles/studio-square-icon-group-dividers.css`
+- `scripts/audit/split-icon-single-source.test.mjs`
+- `scripts/audit/studio-control-css-ownership.test.mjs`
+- `src/studio-ui/primitives/StudioControls.tsx`
+- `package.json`
+
+Existing work checked (prior art, ledger, ideas, open PRs):
+- STUDIO-22 remains in-progress; STUDIO-40 remains needs-verification.
+- The React group renders a toolbar div with `data-vt-studio-square-icon-button-group="true"`; children are square-icon buttons with `data-vt-studio-square-icon-button="true"` and `data-vt-icon-section="true"`.
+- `studio-split-icon-section.css` contains an earlier legacy group section and a later generic group rule block.
+- `studio-square-icon-group-dividers.css` is imported after requested refinements and independently sets the same group sizing, width, and divider properties with `!important`.
+- The single-source audit excludes the canonical stylesheet but not the later divider stylesheet; the latter is expected to be reported as an offender by its source scan.
+- The package's `test:studio-control-css-ownership` command currently runs only `studio-control-css-ownership.test.mjs`; the single-source audit is not wired into it.
+
+Convergence decision:
+Keep `studio-split-icon-section.css` as the only geometry owner. Preserve the later divider sheet's effective sizing rules by moving them into the canonical sheet and loading that owner after requested refinements. Delete the duplicate sheet and its import. Do not alter TSX markup or square/circle icon sizing contracts.
+
+Files likely affected:
+- `src/styles/studio-control-entry.css`
+- `src/styles/studio-split-icon-section.css`
+- `src/styles/studio-square-icon-group-dividers.css` (delete)
+- `scripts/audit/split-icon-single-source.test.mjs`
+- `package.json`
+- This receipt and the Studio workbook ledger
+
+Acceptance criteria:
+- Only the canonical split-icon stylesheet owns square icon group geometry.
+- Existing group face sizing and total-width arithmetic are preserved.
+- Outer and internal group strokes use a VT12 semantic-pair color, not black.
+- The duplicate divider stylesheet is not imported and is deleted.
+- The dedicated CSS ownership command includes the single-source audit.
+- No circle-icon sizing behavior or TSX interaction behavior changes.
+
+Verification to run:
+- `npm run test:studio-control-css-ownership`
+- `node --test scripts/audit/split-icon-single-source.test.mjs`
+- `npm run test:studio-controls`
+- `npm run build`
+- Browser screenshots at desktop and mobile widths, with selected and focus states.
+
+Known blockers:
+- GitHub connector can edit source files but cannot execute npm tests, build/typecheck, or browser screenshot capture in this session. This PR must remain unverified until those commands and visual checks run in an executable environment.
