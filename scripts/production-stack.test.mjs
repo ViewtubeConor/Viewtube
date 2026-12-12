@@ -1,6 +1,12 @@
 import test from "node:test"
 import assert from "node:assert/strict"
+import { readFile } from "node:fs/promises"
 import { getProductionStackConfig } from "./production-stack.mjs"
+
+test("Render start script delegates to the production stack", async () => {
+  const packageJson = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"))
+  assert.equal(packageJson.scripts.start, "npm run start:production")
+})
 
 test("production stack uses Render's public port and an isolated internal API port", () => {
   const config = getProductionStackConfig({
