@@ -26,7 +26,7 @@ The source comments explicitly describe the hardcoded track as frozen, the primi
 - `src/components/studio-hub/StudioHubProductionButtonCatalog.tsx`
 - `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
 
-## 2. A specimen component exists outside the confirmed catalog
+## 2. The new-design specimen module was stranded on baseline and is now connected on the audit branch
 
 `src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx` exports `ConfirmedNewDesignSpecimens`. It contains actual production-component specimens for:
 
@@ -36,21 +36,22 @@ The source comments explicitly describe the hardcoded track as frozen, the primi
 
 The file's own comment says it is intended to provide direct-primitive specimens for the confirmed library. It adds `data-vt-library-component` markers to each row and renders the real production exports.
 
-However:
+On the baseline branch:
 
-- `StudioHubConfirmedPrimitiveCatalog.tsx` does not import or render `ConfirmedNewDesignSpecimens`.
-- `ToolboxUIReferenceLibrary.tsx` does not import or render it.
-- Repository code search found no other source reference to the exported `ConfirmedNewDesignSpecimens` component.
-- The component is therefore an apparently stranded specimen module: it contains work intended for the library but is not connected to the active confirmed-library render path.
+- `StudioHubConfirmedPrimitiveCatalog.tsx` did not import or render `ConfirmedNewDesignSpecimens`.
+- `ToolboxUIReferenceLibrary.tsx` did not import or render it.
+- Repository code search found no other source reference to the exported component.
 
-This is a stronger finding than simply saying the tooltip and tag-editor box are missing. Their specimen code already exists; the integration step appears to have been missed.
+The audit branch now imports and renders `ConfirmedNewDesignSpecimens` inside the Direct Representatives module. It also updates the coverage audit, public-export matrix, and Vitest coverage test to include the specimen source and assert that the module is mounted by the confirmed catalog.
+
+**Current status:** No longer stranded in the audit branch; integration is committed but pending CI and browser verification.
 
 ### Required follow-up
 
-1. Determine whether this file was intentionally held for a future catalog phase or accidentally left disconnected.
-2. Check its current tests, history, and branch ancestry.
-3. Integrate it into the confirmed catalog in a deliberate family/section, or document and remove it only if the designs are intentionally excluded.
-4. Add a test that fails if a specimen component module exists but is not reachable from the confirmed catalog's render tree.
+1. Run `audit:confirmed-catalog`, `test:confirmed-library-layout`, and the public-export/catalog matrix against the branch.
+2. Verify the three specimens in the rendered Direct Representatives section on desktop and mobile.
+3. Decide whether the specimens should later move into their individual family galleries after the family-level inventory pass.
+4. Keep a test that fails if a specimen component module exists but is not reachable from the confirmed catalog render tree.
 
 ## 3. Public exports with specimen/integration implications
 
@@ -59,7 +60,7 @@ The following source facts are established:
 | Export | Public barrel | Component implementation | Specimen implementation | Active confirmed catalog |
 |---|---|---|---|---|
 | `StudioBarToggleTooltip` | Yes | `StudioBarToggleTooltip.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also nested in `StudioBarToggle` | Parent Bar Toggle is rendered; standalone specimen module is not integrated |
-| `StudioTagEditorBox` | Yes | `StudioTagEditorBox.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also used as the outer container by `StudioTagInputEditor` | Not directly imported/rendered as an independent specimen |
+| `StudioTagEditorBox` | Yes | `StudioTagEditorBox.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also used as the outer container by `StudioTagInputEditor` | Independent specimen now mounted by the audit branch; CI pending |
 | `StudioLabeledDoubleSideToggle` | Yes | `StudioLabeledDoubleSideToggle.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx` | Not directly imported/rendered |
 
 These are not automatically all defects of equal severity. The Bar Toggle tooltip has indirect parent rendering; the Tag Editor Box is already used as a building block inside the Tag Input Editor composition; and the Labeled Double Side Toggle is a separate exported design. The Tag Input Editor has its own outer catalog wrapper, but the Tag Editor Box still lacks an independent specimen in the active confirmed catalog. Each needs an explicit coverage decision.
@@ -82,4 +83,4 @@ Do not merge the four catalog files into one component simply to reduce file cou
 - **Production buttons:** determine whether this is still an independent surface or should be a dedicated family within the confirmed catalog.
 - **Confirmed library:** canonical inventory and verification surface for approved production primitives.
 
-Then reconnect or deliberately disposition the stranded specimen module. This is a direct example of why the expanded audit must inspect not only whether a design exists in source, but whether the complete path from implementation to specimen to visible library is connected.
+The audit branch has reconnected the specimen module. This is a direct example of why the expanded audit must inspect not only whether a design exists in source, but whether the complete path from implementation to specimen to visible library is connected.
