@@ -310,6 +310,47 @@ export function buildRegistry(root = process.cwd()) {
     };
   })).sort((a, b) => a.importer.localeCompare(b.importer) || a.specifier.localeCompare(b.specifier));
 
+  const cssFiles = walkCssFiles(root);
+  const cssRows = cssFiles.map((filePath) => {
+    const source = fs.readFileSync(filePath, "utf8");
+    try {
+      return { file: relative(root, filePath), ...analyzeCss(source, filePath) };
+    } catch (error) {
+      return { file: relative(root, filePath), rules: [], imports: [], declarationCount: 0,
+        importantDeclarations: 0, customProperties: [], variableReferences: [],
+        parseDiagnostics: [error instanceof Error ? error.message : String(error)] };
+    }
+  });
+  const cssImportEdges = cssRows.flatMap((row) => row.imports.map((specifier) => {
+    const external = /^(?:https?:|data:|\\/\\/)/i.test(specifier);
+    const resolvedPath = external ? null : path.resolve(path.dirname(path.join(root, row.file)), specifier.split("?")[0]);
+    return {
+      importer: row.file,
+      specifier,
+      resolved: resolvedPath ? relative(root, resolvedPath) : null,
+      external,
+      exists: external ? true : Boolean(resolvedPath && fs.existsSync(resolvedPath)),
+    };
+  }));
+  const cssDeclarationOwners = new Map();
+  for (const row of cssRows) {
+    for (const rule of row.rules) {
+      for (const declaration of rule.declarations) {
+        const key = rule.selector + "\\u0000" + declaration.property;
+        const owners = cssDeclarationOwners.get(key) ?? [];
+        owners.push({ file: row.file, line: declaration.line, value: declaration.value, important: declaration.important });
+        cssDeclarationOwners.set(key, owners);
+      }
+    }
+  }
+  const duplicateSelectorPropertyPairs = [...cssDeclarationOwners.entries()]
+    .filter(([, owners]) => owners.length > 1)
+    .map(([key, owners]) => {
+      const [selector, property] = key.split("\\u0000");
+      return { selector, property, occurrences: owners.length, owners };
+    })
+    .sort((a, b) => a.selector.localeCompare(b.selector) || a.property.localeCompare(b.property));
+
   const consumerRows = [...consumers.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([name, uses]) => ({
     name,
     consumerCount: uses.length,
@@ -331,10 +372,21 @@ export function buildRegistry(root = process.cwd()) {
       studioExportedDeclarations: sourceDeclarations.length,
       stylesheetImportEdges: stylesheetImports.length,
       unresolvedStylesheetImports: stylesheetImports.filter((edge) => !edge.exists).length,
+      cssFiles: cssRows.length,
+      cssRules: cssRows.reduce((sum, row) => sum + row.rules.length, 0),
+      cssDeclarations: cssRows.reduce((sum, row) => sum + row.declarationCount, 0),
+      cssImportantDeclarations: cssRows.reduce((sum, row) => sum + row.importantDeclarations, 0),
+      cssImportEdges: cssImportEdges.length,
+      unresolvedCssImports: cssImportEdges.filter((edge) => !edge.exists).length,
+      duplicateSelectorPropertyPairs: duplicateSelectorPropertyPairs.length,
+      cssParseErrors: cssRows.reduce((sum, row) => sum + row.parseDiagnostics.length, 0),
     },
     publicExports: publicRows,
     sourceDeclarations,
     stylesheetImports,
+    cssRows,
+    cssImportEdges,
+    duplicateSelectorPropertyPairs,
     catalogOnlyUnexportedSymbols: catalogOnlyRows,
     consumers: consumerRows,
     unresolvedLocalImports: unresolved,
