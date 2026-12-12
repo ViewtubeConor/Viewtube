@@ -107,15 +107,6 @@ export function StudioMetricIcon({
   )
 }
 
-export interface StudioVideoOption {
-  id: string
-  title: string
-  thumbnailUrl?: string | null
-  duration?: string
-  metadata?: string
-  status?: string
-}
-
 export const STUDIO_DASHBOARD_MIGRATION_PRIMITIVES = {
   spectrumIcon: StudioSpectrumIcon,
   iconBadge: StudioIconBadge,
