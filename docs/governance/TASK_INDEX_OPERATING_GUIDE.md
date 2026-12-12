@@ -1,7 +1,7 @@
 # Task Index Operating Guide
 
 **Production Date:** 2026-12-08  
-**Last Edited:** 2026-12-09  
+**Last Edited:** 2026-12-11  
 **Class:** SPECIFICATION  
 **Status:** ACTIVE / SHARED SOURCE-CONTROLLED WORKSPACE  
 **Concern:** Task Index operation, human/agent collaboration, task-state presentation and Task Authority binding  
@@ -50,7 +50,38 @@ The complete **ViewTube Task Index — Shared Manager Skill** is embedded in the
 
 The visible help panel at the top of the HTML also provides the quick-start instructions. Keep the in-file skill readable and current; update it when the operating contract changes.
 
-## 5. Standard update procedure
+## 5. Backup, restore and continuity
+
+The HTML workspace provides two distinct persistence actions:
+
+- **Save Changes** writes a self-contained `ViewTube-Task-Index.html` file. This captures the current workspace and its embedded corpus/logic; it does not commit the file to Git automatically.
+- **Download Backup** exports a versioned JSON envelope containing the current task statuses, badges/notes, Quick Wins and flags, collapsed-module state, customizations, settings, embedded AI skill, debug log and session-change log.
+
+### Before editing or restoring
+
+1. Fetch the latest canonical HTML from Git before beginning a new editing session. Do not treat an older browser tab or localStorage copy as current.
+2. On the browser/device that contains the workspace edits, select **Download Backup** and retain the JSON file outside the browser.
+3. Use **Save Changes** when you need a self-contained HTML snapshot. Commit approved shared changes to the canonical repository path through a branch/PR.
+4. Keep the JSON backup and the matching canonical HTML commit together as a recovery pair. Record the commit SHA and backup creation date in the handoff.
+
+### Restore
+
+1. Open the trusted canonical HTML version or the last known-good HTML file.
+2. Select **Download Backup** first if the current browser workspace contains anything worth preserving.
+3. Select **Load Backup**, choose the versioned JSON backup, and confirm the overwrite prompt.
+4. The loader checks the backup envelope type, supported version and presence of the task-status map before applying it. It then persists the restored workspace to the current browser's localStorage.
+5. Reload the page and verify the task corpus count, several known task IDs/status projections, notes/badges, flags, customizations, settings and embedded skill. Compare the loaded file's date/commit with the recovery record.
+6. If the restored state is wrong, stop editing. Reopen the pre-restore HTML/backup pair and repeat with the correct recovery point; do not overwrite the last known-good backup.
+
+### Recovery boundaries and verification
+
+- Browser localStorage is device-local and is not a shared backup or synchronization service.
+- Git history is the shared source-controlled recovery layer for the HTML, registry and governance documents. Use the last known-good commit or a reviewable revert; do not rewrite history.
+- A JSON backup restores workspace state into the current browser. It does not restore a deleted Git file, repository registry, credentials, external services or another device's localStorage.
+- Preserve the original backup unchanged. Work from a copy when inspecting or repairing JSON.
+- The repository contract test checks that export fields, wrapper validation, restore error handling and delayed download-URL cleanup remain present. Browser/mobile download and restore behavior still requires a real-browser verification receipt before VT-2957 can be considered complete.
+
+## 6. Standard update procedure
 
 1. Read the in-file skill and hidden `AI_BACKEND_REFERENCE`.
 2. Fetch the latest canonical HTML from the default branch.
@@ -62,7 +93,7 @@ The visible help panel at the top of the HTML also provides the quick-start inst
 8. Save/commit the complete HTML to `docs/recovery/task-index/ViewTube-Task-Index.html` only for approved content/projection changes.
 9. Record the commit, affected IDs, Task Authority receipt, tests and remaining work in the relevant work log/handoff.
 
-## 6. Scope and maintenance
+## 7. Scope and maintenance
 
 Keep the existing Task Index interface and task corpus as the baseline. Improve it incrementally; do not redesign or rebuild it merely to satisfy legacy document differences. Keep Task Authority, Conversation OS and Crown as supporting governance/coordination authorities without creating another task ledger.
 
