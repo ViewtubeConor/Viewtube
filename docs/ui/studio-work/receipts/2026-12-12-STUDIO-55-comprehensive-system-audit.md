@@ -155,3 +155,33 @@ No current-head test result is available yet. This receipt remains BACKFILLED an
 ### Final parser review notes
 
 The source/CSS report now resolves nested public export chains and nested catalog specimens, preserves media/support at-rule contexts for CSS comparisons, and has an explicit Markdown-render test. Review also corrected the CSS @import regexes and restored the structured public-export mapping after a report-formatting edit. These changes are documented in the CI defect register. The receipt remains open pending current-head CI and browser evidence.
+
+
+## Continuation — Phase 1 source reconciliation
+
+Latest audit head after this continuation: `a46f62fa4431ed04d13a39ad89677db540100cbb`.
+
+Added `docs/studio/audit/PHASE_1_SOURCE_FINDINGS.md` with source-backed findings for the tooltip, tag-editor box, component grid, layout builders, and audit-tool overlap.
+
+Important correction recorded: an initial narrow scan of the main catalog TSX alone appeared to show that `StudioBarToggleTooltip` and `StudioTagEditorBox` lacked specimens. Following the import graph showed that both already have independent specimens in `StudioConfirmedNewDesignSpecimens.tsx`, which is mounted by the active Confirmed catalog and included in coverage source lists. The SSR test checks both tooltip states and all five tag-box size tiers. These are therefore not current source-coverage gaps; browser and CI verification remain open.
+
+Component Grid source contract reconciled:
+- 1–5 columns; 1–3 rows.
+- Five size tiers; radius/square corners; optional numeric gap.
+- Cells expose row/column placement and spans; row helper intends full-width behavior.
+- Production grid docs, catalog specimens, CSS tests, and responsive library tests already exist.
+- Remaining gap is focused runtime/component testing of prop boundaries and a metadata question: the row helper currently sets `colSpan=5` while applying `gridColumn: 1 / -1`. Verify whether `data-col-span="5"` is relied upon when the parent grid has fewer than five columns before changing it.
+
+Existing PR reconciliation:
+- This audit branch is the head branch of PR #81; no parallel PR was opened.
+- PR #81 body was refreshed to the current head and now links the Phase 1 findings.
+- GitHub reports PR #81 open, unmerged, and `mergeable=false` / `mergeable_state=dirty`.
+- Current head `a46f62fa` has zero check runs. Run #854 is historical and tested `6c2dea94`, not the current head.
+- No fresh CI, local tests, browser screenshots, or computed-style verification are claimed.
+- Do not merge until base conflicts are reconciled and current-head gates pass.
+
+Next actions:
+1. Run current-head CI and inspect the generated AST/PostCSS artifact.
+2. Add or extend focused Component Grid prop-contract tests if the runtime coverage audit confirms they are missing.
+3. Perform desktop/mobile browser verification for the newly connected specimens and Component Grid.
+4. Continue exhaustive public/local declaration, variant/state, CSS ownership, override, and consumer inventory.
