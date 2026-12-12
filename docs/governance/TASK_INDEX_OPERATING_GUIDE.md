@@ -101,7 +101,8 @@ Run from a clean checkout. Set BACKUP_DIR to an approved, access-controlled loca
 set -euo pipefail
 BRANCH="fix/studio-controls-regression-recovery-2026-10-31"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-BACKUP_DIR="/path/to/approved/external-backup/ViewTube/$STAMP"
+BACKUP_DIR="/path/to/approved/encrypted-external-backup/ViewTube/$STAMP"
+UI_BACKUP_FILE="/path/to/downloaded/viewtube-task-index-canonical-backup.json"
 mkdir -p "$BACKUP_DIR"
 
 git fetch origin "$BRANCH"
@@ -120,14 +121,17 @@ tar -czf "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" \
   docs/recovery/task-index/sovereign-module-tasks.json \
   docs/recovery/task-index/PROVENANCE.md
 
+cp "$UI_BACKUP_FILE" "$BACKUP_DIR/task-index-ui-backup.json"
+
 sha256sum "$BACKUP_DIR/viewtube-$STAMP.bundle" \
   "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" \
+  "$BACKUP_DIR/task-index-ui-backup.json" \
   > "$BACKUP_DIR/SHA256SUMS"
 sha256sum -c "$BACKUP_DIR/SHA256SUMS"
 tar -tzf "$BACKUP_DIR/task-index-recovery-$STAMP.tar.gz" >/dev/null
 ~~~
 
-Retain the downloaded UI JSON backup beside this recovery point and record its filename and SHA-256 hash. The Git bundle, protected-file archive and UI JSON backup must all refer to the same reviewed commit/session. Confirm that an authorized second operator or separate session can read the independent copy. A GitHub remote and a bundle stored on the same device/account are not independent backups.
+Retain the downloaded UI JSON backup beside this recovery point and record its filename and SHA-256 hash. The Git bundle, protected-file archive and UI JSON backup must all refer to the same reviewed commit/session. Store the backup in encrypted, access-controlled external storage and confirm that an authorized second operator or separate session can read the independent copy. A GitHub remote and a bundle stored on the same device/account are not independent backups.
 
 **Repository recovery**
 
