@@ -51,6 +51,8 @@ Recovery-specific operating material lives in recovery/Index.md.
 Task Index: [ViewTube-Task-Index.html](recovery/task-index/ViewTube-Task-Index.html) — shared human/agent/developer task workspace with its manager skill embedded.  
 Task Index provenance: [task-index/PROVENANCE.md](recovery/task-index/PROVENANCE.md).
 
+Registry-generated resource directory: [Resource Directory](generated/RESOURCE_DIRECTORY.md) — category-level primary authorities and supporting documents generated from `docs/registry.json`.
+
 ## Navigation rule
 
 Canonical current knowledge belongs directly under docs/.
