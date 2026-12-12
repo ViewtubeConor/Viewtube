@@ -278,7 +278,21 @@ function renderMarkdown(report) {
   const publicRows = report.publicExports.map((row) => `| \`${row.name}\` | ${row.status} | ${row.source} | ${row.representativeMarker ? "yes" : "no"} | ${row.rendered ? "yes" : "no"} |`).join("\n");
   const internalRows = report.catalogOnlyUnexportedSymbols.map((row) => `| \`${row.name}\` | ${row.status} | \`${row.source}\` | ${row.representativeMarker ? "yes" : "no"} |`).join("\n") || "| — | None | — | — |";
   const consumerRows = report.consumers.map((row) => `| \`${row.name}\` | ${row.consumerCount} | ${row.productionConsumers.map((file) => `\`${file}\``).join(", ") || "—"} | ${row.testConsumers.length} |`).join("\n");
-  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Export source | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|\n${publicRows}\n\n## Catalog symbols not exported from the public barrel\n\nThese symbols are catalog imports but are not currently public-barrel exports. This is a classification queue, not an assumption that they should become public.\n\n| Symbol | Status | Implementation module | Catalog marker |\n|---|---|---|---|\n${internalRows}\n\n## Production consumers\n\n| Symbol | Import uses | Production files | Test files |\n|---|---:|---|---:|\n${consumerRows}\n`;
+  return `# Studio Primitive Registry Audit\n\nGenerated from the current source tree. This report is derived from production imports and the Confirmed Primitive Library; it is not a second hand-maintained registry.\n\n## Summary\n\n${Object.entries(report.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n")}\n\n## Public Studio exports\n\n| Export | Status | Export source | Catalog marker | Rendered in catalog |\n|---|---|---|---|---|\n${publicRows}\n\n## Source-defined Studio declarations
+
+This section includes locally exported Studio symbols, not only re-exports from the public barrel. It provides the source inventory needed to classify visual components separately from types, tokens, hooks, and helpers.
+
+| Symbol | Declaration kind | Type-only | Source file |
+|---|---|---:|---|
+${declarationRows}
+
+## Stylesheet import graph
+
+| Importing source | Stylesheet specifier | Resolved path | Exists |
+|---|---|---|---:|
+${stylesheetRows}
+
+## Catalog symbols not exported from the public barrel\n\nThese symbols are catalog imports but are not currently public-barrel exports. This is a classification queue, not an assumption that they should become public.\n\n| Symbol | Status | Implementation module | Catalog marker |\n|---|---|---|---|\n${internalRows}\n\n## Production consumers\n\n| Symbol | Import uses | Production files | Test files |\n|---|---:|---|---:|\n${consumerRows}\n`;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
