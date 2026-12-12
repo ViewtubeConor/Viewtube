@@ -116,8 +116,8 @@ Existing scripts should be reconciled and reused rather than creating a competin
 
 ### 3. Important nested designs need explicit inventory treatment
 
-- `StudioBarToggleTooltip` is a standalone component in `src/studio-ui/primitives/StudioBarToggleTooltip.tsx`, imported and used by `StudioValueToggles.tsx`. It has its own CSS file and a specimen-visible variant. It is not listed in the taxonomy's required public export list; determine whether it is an internal subprimitive, a library design that needs an explicit specimen, or both.
-- `StudioTagEditorBox` is a standalone component in `src/studio-ui/primitives/StudioTagEditorBox.tsx`. Its own implementation adds `data-vt-library-component="StudioTagEditorBox"` and it has a dedicated CSS file. Determine all consumers and whether it is rendered through the parent tag-editor specimen or deserves an independent library entry.
+- `StudioBarToggleTooltip` is a standalone component in `src/studio-ui/primitives/StudioBarToggleTooltip.tsx`, imported and used by `StudioValueToggles.tsx`. It has its own CSS file and a specimen-visible variant. It was absent from the baseline required-export list; the audit branch now adds it to required exports and mounts its standalone specimen.
+- `StudioTagEditorBox` is a standalone component in `src/studio-ui/primitives/StudioTagEditorBox.tsx`. Its own implementation adds `data-vt-library-component="StudioTagEditorBox"` and it has a dedicated CSS file. It is now used as the outer container of `StudioTagInputEditor`; the audit branch adds its independent specimen and required-export registration. Its runtime marker currently overrides the marker prop passed by the composite, which needs an explicit marker-ownership decision.
 - `StudioComponentGrid`, `StudioComponentGridCell`, and `StudioComponentGridRow` are explicitly included in taxonomy and catalog coverage. Audit the full 1–5 column, 1–3 row, gap, radius, placement, and span behavior, not only the representative specimen.
 - `StudioLayoutBuilder` and `StudioConfirmedModuleLayoutBuilder` are distinct concepts and must not be conflated with Component Grid.
 
