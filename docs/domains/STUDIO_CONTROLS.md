@@ -128,7 +128,7 @@ This domain is a sibling of every other registered domain. It inherits shared go
 
 ## User-confirmed visual contract and implementation gap
 
-The current visual contract is the colorful neo-brutalist ViewTube system using the existing VT12 palette and semantic color pairs. For widget surfaces and Studio Controls used within them:
+The dashboard/widget visual contract is the colorful neo-brutalist ViewTube system using the existing VT12 palette and semantic color pairs. This rule governs dashboard and widget CSS UI components/primitives only; it does not govern the Studio Controls system:
 
 - **No black widget text, strokes, or borders.** Use the active VT12 semantic palette pair for foreground, border, inline stroke, and focus outline. Do not introduce raw black as a default or fallback.
 - Resting text inputs use a very light tint of the active widget/pair color with a slightly more saturated palette-colored border and caret.
@@ -136,13 +136,13 @@ The current visual contract is the colorful neo-brutalist ViewTube system using 
 - Mobile widget/control surfaces fill the available width; do not shrink established title typography to solve layout problems.
 - Any deliberate black treatment requires a separately named, explicitly user-approved exception; legacy documentation or current code is not approval.
 
-**Known implementation gap:** current source snapshots still contain black field borders/text/glyph rules in `src/styles/studio-control-fields.css` and related primitive styles. The documentation and skill updates establish the target contract; they do not claim the runtime migration is complete. Track the source changes, generated token output, catalog specimens, regression tests, and browser screenshots as a separate bounded Studio Controls implementation workstream.
+**Scope correction:** black field borders, text, strokes, and glyph treatments in `src/styles/studio-control-fields.css` and Studio Controls primitives are not violations of the dashboard/widget no-black rule. Do not migrate, override, or remove them on the basis of that rule. Studio Controls must be evaluated against its own component-specific visual contracts and approved design decisions; any separate Studio Controls color change requires its own explicit scope and regression evidence.
 
 ## Branch-level feature preservation
 
 The initial 12-candidate branch inventory is recorded in [`docs/domains/studio-controls/BRANCH_PRESERVATION_MATRIX.md`](studio-controls/BRANCH_PRESERVATION_MATRIX.md) (registry ID `DOC-AUDIT-STUDIO-BRANCH-MATRIX`). A fully paginated `studio` search returned 563 unique names; 12 high-signal branches have been compared against the current recovery base. Three historical candidates are ancestors with no unique commits; four focused/divergent branches contain unique implementation work requiring selective review; broader integration branches contain audit/handoff documents that need owner reconciliation.
 
-The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. Those conflict with the current ViewTube requirement for palette-driven colored outlines and no black widget text/strokes/borders. Such changes must be excluded or adapted, not imported wholesale. The current base already has canonical Resource Split Button and Panel Module primitives, so their old donor implementations must not be reintroduced.
+The calendar/global-primitive donor includes some explicit black text/stroke/focus changes. The dashboard/widget no-black rule does not automatically prohibit these treatments in Studio Controls; assess them against the specific component contract and regression history. Apply the no-black rule only where the implementation is actually a dashboard/widget CSS UI component or primitive. The current base already has canonical Resource Split Button and Panel Module primitives, so their old donor implementations must not be reintroduced.
 
 
 ## Preserved Master–Studio donor resources
