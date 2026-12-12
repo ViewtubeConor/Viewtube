@@ -318,3 +318,34 @@ The inspected composition edges are predominantly one-way from compound modules 
 5. Only then propose extractions, each as a separate test-backed change with before/after dependency and visual parity evidence.
 
 **Verification status for this update:** source import/export declarations were retrieved from the named audit branch and inspected. No local registry run, Node/Vitest test, TypeScript typecheck, production build, browser interaction or computed-style capture was performed. No source implementation or CSS was changed in this pass.
+
+
+## 12. Public API and confirmed-catalog boundary review (2026-12-12)
+
+### 12.1 Public barrel ownership
+
+A fresh read of `src/studio-ui/index.ts` confirms the public barrel is a broad API aggregator, not a single implementation owner. It exports:
+- Core controls from `StudioControls`.
+- Toggle components and their types directly from `StudioValueToggles`.
+- Dedicated modules for panel, beta button design, labeled toggle, tooltip, tag editor box, component grid, video catalog, layout builder, dashboard primitives, dropdown facade, split accordion, inter/response modules, LED badge tab, chat modules, calendar, resource split button, daily oracle, checklist, spectrum surface, multi-section module, overlays, tag input editor and data visual module.
+- Some component families as separate value and type export declarations, and at least one public rename: `StudioIconTitleModule as StudioToneIconTitleModule`.
+
+This reinforces the need for an export manifest that records each public symbol independently, including its implementation owner, barrel path, alias/rename status and type/value status. Counting export statements or source files alone will undercount public API surface.
+
+### 12.2 Confirmed catalog import boundary
+
+`StudioHubConfirmedPrimitiveCatalog.tsx` is approximately 246 KB and imports from both:
+- The public `../../studio-ui` barrel.
+- Direct private module paths such as `../../studio-ui/primitives/StudioControls`, `StudioValueToggles`, `StudioComponentGrid`, `StudioPanelModule`, `StudioSplitAccordion`, `StudioCalendarPrimitives`, `StudioDropdown`, `StudioVideoCatalogDropdown`, `StudioLayoutBuilder`, `StudioOverlays` and other dedicated modules.
+
+This confirms the mixed import policy is present in the actual confirmed catalog, not merely a theoretical concern. It is not automatically a defect: direct imports may be necessary for internal-only compositions or transitional entries. Each direct import should receive an explicit disposition in the catalog ownership manifest: `public-api-specimen`, `internal-composition`, `compatibility-path` or `migration-pending`.
+
+### 12.3 Taxonomy ownership
+
+`src/components/studio-hub/confirmedCatalogTaxonomy.ts` is a standalone metadata file (19,818 characters in the inspected branch snapshot) with no imports. It is therefore not a runtime dependency of its own; its consistency contract is with the catalog and registry data that consume it. Keep taxonomy metadata separate from specimen JSX, but add parity checks for family IDs, module IDs, display titles, required exports and marker identities so that the two sources cannot silently drift.
+
+### 12.4 Existing test coverage implications
+
+The branch's `test:studio-controls` script already invokes the new `test:studio-value-toggle-cycle` and `test:studio-primitive-registry` contracts in addition to a broad collection of control, catalog, geometry and layout tests. The presence of these commands in `package.json` does not establish that they pass; no test command was executed during this remote source inspection.
+
+**New concrete next artifact:** a symbol-level public export ownership matrix, joined to catalog import dispositions and the taxonomy family inventory. This should be generated from the TypeScript AST registry rather than maintained as a second hand-written list.
