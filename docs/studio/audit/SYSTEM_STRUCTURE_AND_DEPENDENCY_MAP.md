@@ -115,7 +115,7 @@ The audit must establish whether the hardcoded and migration tracks still provid
 | `StudioSplitAccordionCatalogSpecimens.tsx` | Dedicated accordion specimen compositions |
 | `StudioMultiSectionModuleCatalogSpecimen.tsx` | Dedicated multi-section module specimen |
 | `StudioConfirmedModuleLayoutBuilder.tsx` | Catalog-specific module composition builder |
-| `StudioConfirmedNewDesignSpecimens.tsx` | New direct specimens not currently wired into the confirmed catalog render path |
+| `StudioConfirmedNewDesignSpecimens.tsx` | New direct specimens; now imported and rendered inside the Direct Representatives module on the audit branch |
 
 ### Important ownership observation
 
@@ -156,7 +156,7 @@ There is existing audit infrastructure worth retaining. The main issue is fragme
 
 1. Which of the three reference-library tracks are still required?
 2. Is `StudioHubConfirmedPrimitiveCatalog.tsx` the single authoritative confirmed specimen surface?
-3. Why does `StudioConfirmedNewDesignSpecimens.tsx` exist outside that render path?
+3. Does `StudioConfirmedNewDesignSpecimens.tsx` need to remain a combined cross-family specimen module, or should its three specimens later move into their individual family galleries?
 4. Should the taxonomy manifest generate family inventory and coverage checks?
 5. Should all component specimens have a single registered home?
 6. Which public exports are visual designs versus helpers/configuration/hooks?
