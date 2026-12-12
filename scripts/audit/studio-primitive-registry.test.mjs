@@ -201,3 +201,32 @@ test("a library marker must wrap the matching primitive, not merely coexist else
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+
+test("follows child specimen modules and distinguishes wrapper identity from component-root identity", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "studio-transitive-specimen-"));
+  const write = (relativePath, content) => {
+    const fullPath = path.join(root, relativePath);
+    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+    fs.writeFileSync(fullPath, content);
+  };
+  try {
+    write("tsconfig.json", JSON.stringify({ compilerOptions: { moduleResolution: "bundler", module: "esnext", jsx: "react-jsx" } }));
+    write("src/studio-ui/index.ts", 'export { StudioButton } from "./primitives/StudioButton";');
+    write("src/studio-ui/primitives/StudioButton.tsx",
+      'export const StudioButton = () => <button data-vt-library-component="StudioButton" />;');
+    write("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx",
+      'import { NewSpecimen } from "./NewSpecimen"; export const Catalog = () => <NewSpecimen />;');
+    write("src/components/studio-hub/NewSpecimen.tsx",
+      'import { StudioButton } from "../../studio-ui"; export const NewSpecimen = () => <div data-vt-library-specimen="StudioButton"><StudioButton /></div>;');
+
+    const report = buildRegistry(root);
+    const button = report.publicExports.find((row) => row.name === "StudioButton");
+    assert.ok(button);
+    assert.equal(button.representativeMarker, true);
+    assert.equal(button.rendered, true);
+    assert.equal(button.status, "public-represented");
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
