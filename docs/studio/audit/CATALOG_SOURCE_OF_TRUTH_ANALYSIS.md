@@ -65,9 +65,9 @@ Evidence:
 - Adds `data-vt-library-component="StudioTagEditorBox"` to its rendered root.
 - Does not appear in `CONFIRMED_CATALOG_REQUIRED_EXPORTS`.
 - The Confirmed Primitive Catalog TSX does not import or reference it.
-- `StudioTagInputEditor` is a separate composition with its own root marker and does not instantiate `StudioTagEditorBox`.
+- The current base revision imports and renders `StudioTagEditorBox` as the outer container of `StudioTagInputEditor`; the latter passes a `data-vt-library-component="StudioTagInputEditor"` prop to the box, but the box's own hard-coded `data-vt-library-component="StudioTagEditorBox"` is applied after the spread props and overrides that marker. The active catalog separately wraps Tag Input Editor specimens in an outer `StudioTagInputEditor` marker, so catalog coverage exists for the composition even though its own runtime root marker is owned by the box.
 
-**Initial classification:** Confirmed public-export/catalog coverage gap, unless a deliberate non-specimen disposition is approved and documented. It is a standalone visual container and should be evaluated as its own design, not silently conflated with Tag Editor or Tag Input Editor.
+**Initial classification:** Confirmed public-export/catalog coverage gap for the standalone container specimen, unless a deliberate nested-only disposition is approved and documented. It is now used as the outer building block of `StudioTagInputEditor`, but that composite specimen does not replace an independent view of the container's own size tiers, empty/populated layouts, and container-specific styling. Also investigate the marker override: the box currently overwrites the Tag Input Editor marker passed through its props.
 
 ### B. StudioBarToggleTooltip — public export and nested visual design
 
