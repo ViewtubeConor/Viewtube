@@ -64,10 +64,10 @@ Evidence:
 - Has its own CSS in `src/styles/studio-tag-editor-box.css`.
 - Adds `data-vt-library-component="StudioTagEditorBox"` to its rendered root.
 - On the baseline branch, it was absent from `CONFIRMED_CATALOG_REQUIRED_EXPORTS` and had no independent specimen in the active confirmed catalog.
-- The current source uses `StudioTagEditorBox` as the outer container of `StudioTagInputEditor`; the latter passes a `data-vt-library-component="StudioTagInputEditor"` prop to the box, but the box's hard-coded `data-vt-library-component="StudioTagEditorBox"` is applied after the spread props and overrides that marker. The active catalog separately wraps Tag Input Editor specimens in an outer `StudioTagInputEditor` marker.
+- On the baseline branch, `StudioTagEditorBox` overwrote the `StudioTagInputEditor` marker because it wrote a fixed marker after spreading props. The audit branch now accepts a caller-supplied `data-vt-library-component` value and defaults to `StudioTagEditorBox` when used standalone; a focused regression test covers both identities.
 - The audit branch now registers `StudioTagEditorBox` as required, mounts the standalone specimen module inside Direct Representatives, and preserves `StudioTagInputEditor`'s explicit root marker; CI verification is pending.
 
-**Initial classification:** It was a confirmed baseline public-export/catalog coverage gap. The audit branch now provides an independent container specimen and includes the export in the required list. Verify the specimen's full size/state coverage and resolve or explicitly document the marker ownership collision with `StudioTagInputEditor`.
+**Current classification:** The baseline coverage gap is resolved in source: the audit branch registers the export and mounts a standalone specimen. The specimen now renders all five supported size tiers with the matching badge/input/button controls. The marker-ownership bug is fixed and has a focused regression test. CI and desktop/mobile visual verification remain pending.
 
 ### B. StudioBarToggleTooltip — public export and nested visual design
 
@@ -82,7 +82,19 @@ Evidence:
 - The baseline catalog did not import the standalone specimen module. The audit branch now mounts that module inside Direct Representatives, where the tooltip receives its own library marker and specimen.
 - The Bar Toggle family also renders the parent control; tooltip visibility in that parent remains conditional on interaction/state. The audit branch now includes an independent tooltip specimen and required-export entry.
 
-**Initial classification:** The baseline had only indirect parent coverage. The audit branch now adds a standalone specimen; verify its populated/empty-track variants and keyboard/focus/hover behavior before marking coverage complete.
+**Current classification:** The baseline had only indirect parent coverage. The audit branch now adds a standalone specimen with both populated-track and empty-track variants. An SSR test asserts both states. Keyboard/focus/hover behavior and desktop/mobile visual output still require browser verification.
+
+### C. StudioLabeledDoubleSideToggle — baseline export gap, now integrated with size coverage
+
+Evidence:
+- Publicly exported from the Studio UI barrel.
+- A distinct production component with a center label and two independently selectable side controls.
+- It was absent from the baseline required-export list and active confirmed catalog.
+- The audit branch now registers it as required and mounts its standalone specimen through `StudioConfirmedNewDesignSpecimens.tsx`.
+- The specimen now renders all five supported size tiers, with independent controlled state per tier.
+- The new SSR test verifies that the five size markers are present in order.
+
+**Current classification:** The baseline coverage gap is resolved in source. CI and desktop/mobile browser verification remain pending. Do not collapse it into `StudioDoubleSideToggle`; its center-label treatment is a meaningful design distinction.
 
 ## Architecture recommendation to validate
 
@@ -107,6 +119,6 @@ Evidence:
 1. Parse the full public barrel and all re-export chains, including aliases and type-only exports.
 2. Build an AST-based inventory of all source-defined components, hooks, tokens, stylesheets, and specimen markers.
 3. Map all consumers of `StudioTagEditorBox` and `StudioBarToggleTooltip`.
-4. Compare every taxonomy record with actual catalog JSX, specimen markers, and generated library output.
+4. Compare every taxonomy record with actual catalog JSX, specimen markers, and generated library output; current static reconciliation finds 102 required exports and no unresolved public exports.
 5. Reconcile all existing audit scripts/tests and identify one shared evidence model. The AST registry now also records local exported declarations and component-owned stylesheet import edges; validate these additions in CI.
 6. Produce an architecture decision record before any catalog consolidation.
