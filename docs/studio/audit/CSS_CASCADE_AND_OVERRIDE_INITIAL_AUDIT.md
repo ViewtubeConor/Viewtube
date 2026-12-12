@@ -120,7 +120,7 @@ These clusters may contain legitimate separation of concerns. They are also the 
 5. Trace CSS imports from the public Studio barrel, component modules, and application entry points to determine actual runtime load paths.
 6. Inspect the production build's emitted CSS to verify whether duplicate import paths are deduplicated.
 7. Compare generated tokens with handwritten declarations and component-level inline custom properties.
-8. Verify the VT 12 color rules and the prohibition on black widget text/strokes/borders against computed styles, not just source strings.
+8. Verify the no-black rule only on dashboard/widget CSS UI components and primitives. Do not apply it to Studio Controls; evaluate Studio Controls against its separate component-specific visual contracts.
 9. Replace compensating overrides with correct ownership only after a regression test demonstrates the expected behavior.
 10. Preserve the order of necessary layers until browser-level parity tests prove a safe consolidation.
 
