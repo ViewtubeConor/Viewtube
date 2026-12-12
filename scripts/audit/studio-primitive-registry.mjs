@@ -338,13 +338,13 @@ export function buildRegistry(root = process.cwd()) {
   };
 
   const publicExports = barrel.exports.filter((entry) => /^Studio/.test(entry.exported) && !entry.typeOnly);
-  const publicRows = report.publicExports.map((row) => "| `" + row.name + "` | " + row.status + " | " + (row.implementationFile ?? "unresolved") + " | " + row.exportChain.join(" → ") + " | " + (row.representativeMarker ? "yes" : "no") + " | " + (row.rendered ? "yes" : "no") + " |").join("\n");
-    const bindings = catalogBindings.filter((item) => item.imported === entry.exported);
-    const implementation = resolveExportSource(barrelPath, entry.exported);
-    const marker = bindings.some((binding) => catalogSpecimens.some((specimen) =>
+  const publicRows = publicExports.map((entry) => {
+    const binding = catalogBindings.find((item) => item.imported === entry.exported);
+    const marker = Boolean(binding && catalog.librarySpecimens.some((specimen) =>
       specimen.component === entry.exported && specimen.tags.includes(binding.local)
     ));
-    const rendered = bindings.some((binding) => catalogJsxTags.has(binding.local));
+    const rendered = Boolean(binding && catalog.jsxTags.includes(binding.local));
+    const implementation = resolveExportSource(barrelPath, entry.exported);
     return {
       name: entry.exported,
       origin: entry.origin,
@@ -352,7 +352,7 @@ export function buildRegistry(root = process.cwd()) {
       implementationFile: implementation?.implementationFile ?? null,
       declarationKind: implementation?.declarationKind ?? null,
       exportChain: implementation?.exportChain ?? [relative(root, barrelPath)],
-      catalogImport: bindings.length > 0,
+      catalogImport: Boolean(binding),
       representativeMarker: marker,
       rendered,
       status: marker && rendered ? "public-represented" : binding ? "public-imported-without-representative" : "public-not-imported",
