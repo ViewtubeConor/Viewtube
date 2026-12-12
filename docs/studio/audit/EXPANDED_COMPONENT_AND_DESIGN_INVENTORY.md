@@ -241,3 +241,18 @@ The existing TypeScript/PostCSS registry is a strong foundation, but its output 
 The next registry iteration should model distinct node types for source declarations, public API symbols, visual components, helper/data exports, specimen markers, catalog modules, consumer references, and component composition edges. Variant/state and dynamic runtime coverage must be separately labelled; unknown evidence must not be promoted to “covered.”
 
 The CSS iteration should build an ordered import traversal from `studio-control-entry.css`, preserve nested at-rule/layer conditions, add specificity and likely selector-overlap candidates, and distinguish exact syntactic duplicates from probable cascade conflicts and browser-confirmed conflicts.
+
+
+## 13. Canonical implementation ownership versus compatibility entry points
+
+A source-level comparison confirms that `src/studio-ui/primitives/StudioControls.tsx` is a large canonical implementation module (3,634 lines / 167,308 bytes on this branch), while several similarly named dedicated files are deliberately thin compatibility shims:
+
+| File | Current role | Correct treatment |
+|---|---|---|
+| `StudioControls.tsx` | Canonical implementations for many button, toggle, counter, dropdown, split-input, badge, and module families; shared internal helpers | Review for family-based extraction and clearer ownership; do not split without dependency and regression evidence |
+| `StudioDropdown.tsx` | Deprecated compatibility re-export of `StudioDropdown` from `StudioControls.tsx` | Preserve until import consumers are migrated and compatibility policy permits retirement |
+| `StudioSimpleDropdown.tsx` | Deprecated compatibility re-export of `StudioSimpleDropdown` from `StudioControls.tsx` | Same |
+| `StudioSplitTextInput.tsx` | Documented re-export facade for split/left/right/double text inputs implemented in `StudioControls.tsx` | Preserve public names; possible future canonical family extraction |
+| `StudioIconRailTextInput.tsx` | Deprecated legacy-name aliases to the split text-input implementations | Preserve while legacy consumers exist; do not count as a second implementation |
+
+**Consolidation decision:** Do not delete these shims as “duplicate files.” The meaningful refactor candidate is the 3,600+ line canonical module: extract cohesive families only after mapping helper dependencies, import consumers, prop contracts, and CSS/style-entry ownership. Keep `StudioControls.tsx` as a facade if extraction occurs so current import paths and names remain stable. Avoid moving style imports or changing cascade order as a side effect of component extraction.
