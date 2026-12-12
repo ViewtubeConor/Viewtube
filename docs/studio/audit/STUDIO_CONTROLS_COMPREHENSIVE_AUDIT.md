@@ -217,74 +217,33 @@ The artifact list is a target structure. Existing reports should be reused or co
 
 | Workstream | Status | Next evidence required |
 |---|---|---|
-| Design inventory | In progress | Complete source/export/CSS discovery |
-| Architecture map | Not started | Full import/dependency graph |
-| Duplicate systems | Not started | Cross-file semantic comparison |
-| Contradictory rules | Initial observations | CSS cascade and runtime tracing |
-| Overrides | Not started | Repository-wide selector/inline-style inventory |
-| Catalog consolidation | Initial observations | Full data-flow and consumer analysis |
-| Dead code | Not started | Reachability and production-consumer analysis |
-| Shared abstractions | Not started | Behavior-level comparison |
-| API consistency | Not started | Export/prop contract extraction |
-| TypeScript integrity | Not started | Compiler diagnostics and type audit |
-| State/interactions | Not started | Component-level interaction matrix |
-| Tokens/styling ownership | Existing tests available | Full token and selector ownership report |
-| Responsive behavior | Not started | Viewport matrix and browser evidence |
-| Visual parity | Existing CPL tooling | Full specimen/variant coverage |
-| Accessibility | Not started | Automated and manual checks |
-| Performance | Not started | Browser profile and render-cost baseline |
-| Bug history | Partial history known | Commit/PR/test reconciliation |
-| Automated tests | Existing fragmented checks | Shared coverage model and missing guards |
-| Build/runtime | Not started | Typecheck/build/test/browser run |
-| Documentation/governance | Snapshot exists | Reconcile docs and task index |
-| Simplification | Not started | Evidence-based removal/consolidation proposals |
+| Design inventory | In progress | Current static reconciliation: 129 public value exports, 102 required specimens, 29 explicit exclusions, 67 module titles, 107 specimen marker names, and no unresolved public exports. Finish all source/variant/state discovery. |
+| Architecture map | Initial map committed | Expand AST dependency/re-export graph and verify full component ownership. |
+| Duplicate systems | Initial register committed | Validate each candidate by behavior, consumers, and variant parity before consolidating. |
+| Contradictory rules | Confirmed VT12 color-role conflict | Migrate black text/stroke/border roles to semantic palette tokens after contract and contrast tests. |
+| Overrides | PostCSS inventory committed | Classify selector/property collisions with specificity, order, media, cascade layers, and browser computed styles. |
+| Catalog consolidation | Architecture decision recorded | Implement and validate one typed manifest; keep specimen JSX in family-oriented modules. |
+| Dead code | Not started | Complete reachability and consumer analysis before removal decisions. |
+| Shared abstractions | Partial | Shared Layout Builder registry identified; compare other duplicated geometry/behavior. |
+| API consistency | Partial | Verify baseline type fixes, then audit props/defaults/callback contracts across exports. |
+| TypeScript integrity | Baseline Studio fixes committed | Run typecheck and resolve remaining Studio and repository-wide diagnostics. |
+| State/interactions | Partial | New specimens and marker regression tests added; complete controlled/uncontrolled and keyboard/pointer audit. |
+| Tokens/styling ownership | Migration plan committed | Implement semantic VT 12 color roles and map component/CSS ownership. |
+| Responsive behavior | Not started | Desktop/tablet/mobile viewport matrix and browser evidence. |
+| Visual parity | Partial | Five-tier specimen coverage added for new controls; full CPL and browser visual verification remains. |
+| Accessibility | Not started | Automated and manual keyboard, semantic, focus, and contrast checks. |
+| Performance | Not started | Browser render/profile baseline and catalog cost measurement. |
+| Bug history | Initial CI/defect register committed | Reconcile historical requests, PRs, regressions, and fixes into one verified ledger. |
+| Automated tests | Expanded | Run focused and aggregate suites; verify the AST/PostCSS artifact and all catalog gates in CI. |
+| Build/runtime | Pending verification | Current-head typecheck, build, focused tests, and full suite. |
+| Documentation/governance | In progress | Reconcile the official task index and master governance docs with verified status. |
+| Simplification | Initial consolidation register and decision committed | Approve only evidence-backed reductions; implement in reviewable phases. |
+**Scope note:** This charter is documentation. The existing audit branch and PR contain scoped component, CSS, test, and audit-tool changes; those changes are not considered verified until CI and browser checks pass.
 
-**No production component behavior has been changed by this audit charter.**
 
+## Initial snapshot superseded
 
-## Progress update — 2026-12-11
-
-### Repository work completed
-
-- Created dedicated audit branch `audit/studio-controls-system-complete-2026-12-11` from `fix/studio-controls-regression-recovery-2026-10-31`.
-- Added this audit charter.
-- Added `docs/studio/audit/INITIAL_ARCHITECTURE_AND_SOURCE_OF_TRUTH_FINDINGS.md`.
-- Reconciled the Studio public barrel against the catalog's required-export and non-specimen lists.
-- Inspected the catalog/taxonomy boundary, the layout-builder shared registry, the catalog chrome/module wrappers, and the main CSS entry cascade.
-- Recorded a source-level Tag Input Editor marker ownership conflict.
-
-### Confirmed initial measurements
-
-- 129 public value exports in `src/studio-ui/index.ts`.
-- 68 catalog module inventory titles.
-- 99 required specimen exports.
-- 29 documented non-specimen exclusions.
-- 101 unique names in the Direct Representatives block.
-- 104 unique library marker names in the catalog source.
-- Three public exports remain unclassified for specimen/exclusion coverage: `StudioLabeledDoubleSideToggle`, `StudioBarToggleTooltip`, and `StudioTagEditorBox`.
-- The active Studio CSS entry imports 25 stylesheets. A raw scan counted approximately 651 `!important` declarations across those imports; semantic cascade conflicts remain to be verified.
-- The taxonomy inventory and the catalog's rendered module structure are separately maintained; the coverage script checks their synchronization, but the inventory is not the runtime source used to render the catalog.
-
-### Phase status
-
-| Phase | Status | Evidence / remaining work |
-|---|---|---|
-| 0. Baseline and scope freeze | In progress | Dedicated branch and source baseline selected; exact baseline commit and full source manifest still need recording. |
-| 1. Exhaustive discovery | In progress | Public export/catalog counts reconciled; full primitive, consumer, CSS, token, and composition discovery remains. |
-| 2. Design decomposition | In progress | Three unclassified public exports and nested tag editor/tooltip designs identified; full variant/state inventory remains. |
-| 3. Architecture and rule analysis | In progress | Initial architecture and CSS cascade report committed; full dependency and selector/property ownership maps remain. |
-| 4. Defect and quality analysis | In progress | Tag Input Editor marker-prop override identified; runtime, accessibility, responsive, performance, and historical bug reconciliation remain. |
-| 5. Consolidation decisions | Not started | Requires complete evidence and dependency map. |
-| 6. Implementation and verification | Not started | No production behavior changes made; fixes require tests and visual verification. |
-| 7. Governance and closeout | Not started | Final register, task-index reconciliation, aggregate audit, and PR remain. |
-
-### Current audit commits
-
-- `597e612971609c075f312544f16122de6408ec50` — audit charter.
-- `e8b3d6e96e8a563bff83a95d84f5006bb65d0a61` — initial architecture/source-of-truth report.
-- `9bb2758806a885f07de89d1da17e17d4ab5332dc` — tag-editor marker ownership finding.
-
-**Important:** These commits add audit documentation only. No production component, catalog, token, or CSS behavior has been changed.
+The first 2026-12-11 measurements below were taken from the older recovery branch and are superseded by the current-branch reconciliation and status table above. The audit branch was already present with prior audit and implementation commits; it was not a clean branch created for this pass.
 
 
 ## Progress update — 2026-12-12
@@ -300,7 +259,8 @@ The artifact list is a target structure. Existing reports should be reused or co
 - Extended the AST registry to inventory locally exported Studio declarations and TSX-to-CSS import edges.
 - Added a PostCSS analysis layer that inventories CSS rules/declarations, `!important`, custom properties, variable references, `@import` edges, parse errors, and exact selector/property collision candidates.
 - Added a CI step to generate and upload the machine-readable source/CSS registry report as a short-lived workflow artifact.
-- Added the architecture, duplication, CSS, and CI defect registers.
+- Added the architecture, duplication, CSS, CI defect, and VT12 color-role migration registers.
+- Expanded `StudioConfirmedNewDesignSpecimens` to show filled and empty tooltip states plus all five supported size tiers for `StudioLabeledDoubleSideToggle` and `StudioTagEditorBox`; added an SSR regression test and included it in `test:studio-controls`.
 
 ### Verification status
 
