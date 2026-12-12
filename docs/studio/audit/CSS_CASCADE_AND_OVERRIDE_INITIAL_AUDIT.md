@@ -68,6 +68,34 @@ The counts are literal string counts, not a computed-cascade severity score. A s
 
 This is a duplicated source import path. The bundler may deduplicate the emitted stylesheet through its module graph, so do not call it a confirmed duplicate runtime injection until build output is inspected. The direct import in the barrel is nevertheless redundant if the entry sheet is guaranteed to be loaded first.
 
+## First-pass selector overlap scan
+
+A source-text selector scan was run against the first 20 of the 25 imported stylesheets:
+
+- 10,161 stylesheet lines scanned.
+- 603 literal `!important` occurrences in those 20 files.
+- 2,018 distinct normalized selector strings.
+- 84 selector strings appeared in more than one stylesheet.
+- 89 selector/property pairs had different literal values across files.
+
+The remaining five imported sheets add 49 more `!important` occurrences, bringing the current 25-sheet entry chain to **652 literal `!important` occurrences**.
+
+Representative overlap candidates include:
+
+| Selector | Files involved | Differing declarations observed |
+|---|---|---|
+| `.vt-studio-legend-label` | system + dated corrections | position, dimensions, padding, border, radius, fill, typography |
+| `.vt-studio-44-choice` | system + motion | transition declarations |
+| `.vt-studio-44-switch` | system + motion | transition declarations |
+| `.vt-studio-floating-field > :is(input, textarea):not(:placeholder-shown) + .vt-studio-floating-field-label` | system + fields + distillation | text stroke and label geometry |
+| `.vt-studio-counter` | shared focus + system | outline offset and transition |
+| `.vt-studio-dropdown.is-split-left button[data-dropdown-trigger="true"] [data-vt-studio-split-label]` | system + recovery | padding |
+| `.vt-studio-side-counter__actions` | system + side-rail unification | width, min-width, row geometry |
+
+**Interpretation warning:** This was a first-pass regex scan, not a PostCSS cascade evaluator. It does not fully preserve nested `@media` / `@supports` / keyframe ancestry, selector specificity, source order, inheritance, or `!important` precedence. Some differences may be intentional responsive or reduced-motion variants. These are candidate ownership conflicts, not confirmed visual bugs.
+
+**Next step:** Replace this heuristic with a PostCSS AST report that records each declaration with selector, property, value, source file, source order, enclosing at-rules, specificity, importance, and custom-property dependencies. Then compare effective computed styles at the supported viewport/state matrix.
+
 ## Other stylesheet clusters requiring ownership review
 
 The tree includes several related naming clusters that should be compared at selector and behavior level:
