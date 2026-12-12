@@ -37,3 +37,7 @@ The original VT15 donor is preserved in the ChatGPT Library. The canonical repos
 ## 2026-12-10 rendered-list integrity correction
 
 The Task Index runtime previously deduplicated source additions only within each module. This allowed the same VT ID to appear in a second module. The merge now uses one global ID set across all modules and both embedded addition sources. Existing base entries win; only IDs absent from the entire base corpus are added. No task ID or `initialStatus` value was changed by this correction.
+
+## Backup and restore continuity
+
+The [Task Index Operating Guide](../../governance/TASK_INDEX_OPERATING_GUIDE.md) contains the in-browser JSON backup/restore procedure and the independent repository/registry backup extension. The protected set includes the self-contained HTML, docs registry, ideas registry, Sovereign task export and this provenance record. Browser localStorage is device-local, not shared persistence. The procedure is documented, but independent backup creation and a non-destructive restore drill remain NOT VERIFIED; do not mark VT-2957 complete until a receipt records actual results.
