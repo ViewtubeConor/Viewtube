@@ -176,3 +176,14 @@ No item is marked fixed or verified based solely on this static audit. The new b
 4. Changed `StudioChatComposerDockProps` into a layout-aware contract: `inline-actions` requires the trailing action, while `toolbar-actions` may omit it when the composition owns its action inside the field. Added a focused test for the no-dock-action toolbar case.
 
 The current branch still requires a fresh typecheck, source-governance run, focused-contract run, and browser verification. Do not treat the later commits as verified until those checks run against the latest head.
+
+
+### Audit-report self-check corrections
+
+During review of the newer report generator, additional issues were caught before a fresh CI run:
+- The CSS @import URL and protocol-relative URL regexes had the same double-escaping problem as the var() regex; both are now corrected.
+- The Markdown report renderer now defines the declaration, stylesheet, CSS import, collision, and parse-error row sets and has a test that renders the full report.
+- Public export coverage now uses the complete reachable catalog module graph, including nested specimen wrappers, rather than only the top-level catalog file.
+- Public implementation mapping is restored as structured data and the Markdown report renders the resolved implementation and re-export chain.
+
+These corrections are committed after run #854 and remain unverified by a current-head workflow.
