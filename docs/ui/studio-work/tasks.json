@@ -593,6 +593,22 @@
       "commits": [],
       "receipt": "receipts/2026-12-11-studio-controls-punchlist.md",
       "notes": "Borderless spinning refresh rail, badge typography from shared bracket tokens, borderless closeable badges, square/circle icon decoupling, square icon-group dividers, flat module bodies, shared bar-toggle readout, video catalog row badges and filters, doubled beta travel. Rendered screenshot verification still pending."
+    },
+    {
+      "id": "STUDIO-55",
+      "title": "Complete the comprehensive Studio Controls system audit and reconcile findings with domain governance",
+      "status": "in-progress",
+      "lane": "workflow",
+      "source": "user instruction: comprehensive Studio Controls audit; merge audit documentation to default and continue there",
+      "commits": [
+        "bec3b9c24af9da56e98d9d6b61909fe991628420",
+        "11473390bc1e9d26501f5e6256ff77bb48a266b7",
+        "464323a6f32c972ec46a6c0c4ef599de22230bc4",
+        "ea9fbdc7eb644f14421aa8851729aa3a5d0f0721",
+        "2d71eeef60f07ef2f080d371e6dffbc6a615364d"
+      ],
+      "receipt": "receipts/2026-12-12-STUDIO-55-comprehensive-system-audit.md",
+      "notes": "Audit documentation integrated to the default branch via PR #96. Phase 2 source reconciliation confirms 16 active taxonomy families, 65 module inventory records, 100 required specimen exports with 0 missing barrel/marker names, 274 explicit public named bindings, and 105 unique whole-catalog specimen markers. Corrected the mis-scoped dashboard/widget no-black rule: it does not apply to Studio Controls. Remaining: complete AST export/consumer/composition graph, ordered CSS analysis, tests/build, browser/computed-style/CPL verification, and task-index closeout."
     }
   ]
 }
