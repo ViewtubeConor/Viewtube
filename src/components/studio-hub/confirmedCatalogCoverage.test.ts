@@ -12,6 +12,11 @@ const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8"
 
 const catalog = read("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx")
 const newDesignSpecimens = read("src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx")
+const newDesignImplementations = {
+  StudioLabeledDoubleSideToggle: read("src/studio-ui/primitives/StudioLabeledDoubleSideToggle.tsx"),
+  StudioBarToggleTooltip: read("src/studio-ui/primitives/StudioBarToggleTooltip.tsx"),
+  StudioTagEditorBox: read("src/studio-ui/primitives/StudioTagEditorBox.tsx"),
+}
 const specimenSources = [
   catalog,
   newDesignSpecimens,
@@ -35,7 +40,7 @@ const publicValueExports = (() => {
 })()
 
 const taggedComponents = new Set(
-  [...specimenSources.matchAll(/data-vt-library-(?:component|module)="([A-Za-z0-9_]+)"/g)].map((match) => match[1]),
+  [...specimenSources.matchAll(/data-vt-library-(?:component|module|specimen)="([A-Za-z0-9_]+)"/g)].map((match) => match[1]),
 )
 
 describe("Confirmed Primitive Library coverage of the real Studio barrel", () => {
@@ -57,7 +62,8 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     const representatives = catalog.slice(start, end)
     expect(representatives).toContain("<ConfirmedNewDesignSpecimens")
     for (const name of ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"]) {
-      expect(newDesignSpecimens).toContain(`data-vt-library-component="${name}"`)
+      expect(newDesignSpecimens).toContain(`data-vt-library-specimen="${name}"`)
+      expect(newDesignImplementations[name as keyof typeof newDesignImplementations]).toContain(`data-vt-library-component="${name}"`)
     }
   })
 
@@ -107,7 +113,8 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
       const isNestedNewDesign = ["StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox"].includes(name)
       if (isNestedNewDesign) {
         expect(representatives, "new building-block specimen module").toContain("<ConfirmedNewDesignSpecimens")
-        expect(newDesignSpecimens, name).toContain(`data-vt-library-component="${name}"`)
+        expect(newDesignSpecimens, name).toContain(`data-vt-library-specimen="${name}"`)
+        expect(newDesignImplementations[name as keyof typeof newDesignImplementations], name).toContain(`data-vt-library-component="${name}"`)
       } else {
         expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
       }
