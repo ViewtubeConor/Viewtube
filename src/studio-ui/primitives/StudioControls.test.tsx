@@ -1350,9 +1350,10 @@ describe("Studio Controls regression recovery contracts", () => {
     const inputSource = readFileSync("src/studio-ui/primitives/StudioTextInput.tsx", "utf8");
     const fields = readFileSync("src/styles/studio-control-fields.css", "utf8");
     expect(inputSource).toContain('"vt-studio-text-input--simple"');
-    expect(fields).toContain('input.vt-studio-text-input--simple[data-vt-studio-control="true"]:is(:focus, :focus-visible)');
-    expect(fields).toContain('-webkit-text-stroke-color: var(--vt-field-primary, var(--vt-studio-control-accent, var(--pair-a, #36e0f6))) !important;');
-    expect(fields).toContain('[data-vt-studio-field-kind="text-box"]');
+    expect(fields).toContain('html body input[data-vt-studio-control="true"]:not([type="checkbox"]):not([type="radio"]):not([type="range"]):is(:focus, :focus-visible)');
+    expect(fields).toContain('-webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-field-primary);');
+    expect(fields).toContain('-webkit-text-stroke-color: #000;');
+    expect(fields).toContain('.vt-studio-text-box[data-vt-studio-control="true"]');
   });
 
   it("pins split rails to square inner dimensions and restores full-width intermodules", () => {
