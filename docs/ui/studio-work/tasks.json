@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "statuses": [
     "open",
     "in-progress",
@@ -28,8 +28,8 @@
       "lane": "workflow",
       "source": "notebook: STUDIO CONTROLS",
       "commits": [],
-      "receipt": "receipts/2026-12-06-floating-label-selected-dropdown-layout-library.md",
-      "notes": "Skill copies collapsed to one canonical; stale root duplicates archived this session; broader docs/plans consolidation still open."
+      "receipt": "receipts/2026-12-12-studio-controls-register-reconciliation.md",
+      "notes": "Default-branch outstanding-work register crosswalk ported and reconciled; executive count corrected to 21 non-done tasks and domain authority linked. Broader docs/plans consolidation remains open."
     },
     {
       "id": "STUDIO-03",

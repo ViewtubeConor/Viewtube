@@ -52,6 +52,7 @@ Studio Controls does not own:
 | Specialist plugin procedures | `docs/plugins/viewtube-studio-design/` (versioned skill snapshot; subordinate to this authority) |
 | CSS-focused Grok helper | `.grok/skills/css-ui-system-organizer/SKILL.md` (specialist helper; subordinate to this authority) |
 | Work protocol | `docs/ui/studio-work/README.md` and `AGENT_PROMPT.md` |
+| Outstanding work crosswalk | `docs/domains/studio-controls/STUDIO_CONTROLS_OUTSTANDING_WORK_REGISTER_2026-12-11.md` (navigation/reconciliation only; workbook JSON remains status authority) |
 
 The authoring guide and global defaults index are subordinate specifications. This domain authority defines ownership and routing; it does not copy their detailed component contracts.
 
@@ -96,7 +97,7 @@ Use the repository's current Verification authority and the existing Studio work
 
 ## Current reconciliation evidence
 
-This authority is being registered from the current integration branch, not certified against production `main`.
+This authority is maintained on the repository's default branch. Runtime certification remains evidence-gated; the separate `main` branch is divergent and must not be assumed to contain the same source state.
 
 - PR #1, **Consolidate beta launch and Studio Controls work**, is open from `fix/studio-controls-regression-recovery-2026-10-31` to `main`. GitHub metadata observed 2026-12-09 reports 1,677 changed files, 8,961 commits, 402,134 additions, 7,890 deletions, and `mergeable=false`. The changed-file listing contains 1,677 paths; 528 match Studio, control, toolbox, beta, or Sovereign governance search terms. This is a search-filter count, not 528 verified unique features.
 - The PR description reports a passing build and two focused checks, but also five remaining full-focus-audit failures and no browser/screenshot verification. These are PR-reported results, not tests rerun by this domain-registration change.
