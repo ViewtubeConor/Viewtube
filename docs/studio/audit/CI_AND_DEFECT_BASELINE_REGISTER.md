@@ -1,6 +1,6 @@
 # Studio Controls CI and Defect Baseline Register
 
-**Status:** Baseline CI failures confirmed from GitHub Actions logs; branch fixes pending verification  
+**Status:** Baseline CI failures confirmed from GitHub Actions logs; two targeted fixes committed on the audit branch and pending verification  
 **Baseline commit:** `375f18cb8c7efb56c7082359e071070d9aa2c286`  
 **Baseline workflow:** ViewTube release gates, run #790 (`48907713738`)  
 **Audit PR:** #81 — draft  
@@ -56,7 +56,9 @@ Additional current-source context:
 
 This is not merely a missing taxonomy label. The specimen code exists but its module is disconnected from the active library render path.
 
-**Recommended resolution:** Decide the correct family placement for each design, connect the actual specimen component to the active confirmed catalog, update the manifest/taxonomy and coverage sources, and add a reachability test. Do not add the exports to the non-specimen exception list merely to silence the failure.
+**Branch change:** The audit branch now imports and renders `ConfirmedNewDesignSpecimens` inside the Direct Representatives module, adds the three exports to `CONFIRMED_CATALOG_REQUIRED_EXPORTS`, and updates both coverage audits and their tests to include the specimen source and require catalog reachability. This preserves the actual component specimens rather than hiding them in non-specimen exceptions.
+
+**Verification state:** The integration is committed but has not yet been run through CI. It must pass both `audit:confirmed-catalog` and the public-export/catalog matrix before closure. Do not add the exports to the non-specimen exception list merely to silence the failure.
 
 ## 3. Split-field root background contract failure
 
@@ -76,6 +78,8 @@ The assertion requires the field stylesheet to contain a transparent background 
 The stylesheet had transparent inner field-slot rules and a filled input surface, but lacked the explicit transparent outer-shell rule required by the existing contract.
 
 **Change made on the audit branch:** Added a narrowly scoped rule to `src/styles/studio-control-fields.css` so the outer shell stays transparent and the input itself owns the field fill.
+
+**Branch change:** The explicit outer-shell transparency rule is committed in `src/styles/studio-control-fields.css`.
 
 **Verification state:** The existing test failed on the baseline. The fix has been committed to the audit branch but no new CI result has yet verified it.
 
@@ -120,7 +124,7 @@ These are outside Studio Controls but block the full repository test suite. Keep
 
 ## 7. Prioritized Studio fix queue
 
-1. **P1 — Catalog integration:** connect the stranded specimen component and resolve the three public-export coverage failures.
+1. **P1 — Catalog integration:** verify the new specimen-module integration and resolve the three public-export coverage failures.
 2. **P1 — Split field root transparency:** rerun the focused split foundation contract against the branch fix.
 3. **P1 — Typecheck:** fix the duplicate public type export and builder prop/type contract errors.
 4. **P2 — Test integrity:** repair undefined `root` and `host` references in the square-icon-button interaction test.
@@ -131,7 +135,7 @@ These are outside Studio Controls but block the full repository test suite. Keep
 
 | Item | Baseline evidence | Branch change | Verified? |
 |---|---|---|---|
-| Three public exports missing from confirmed coverage | `audit:confirmed-catalog` failure | Not yet integrated | No |
+| Three public exports missing from confirmed coverage | `audit:confirmed-catalog` failure | Integrated specimen module; required list, audits, and reachability tests updated | Pending |
 | Split shell transparent background contract | Focused split test failure | Added root transparent rule in `studio-control-fields.css` | Pending |
 | Duplicate `StudioVideoOption` export | Typecheck failure | None | No |
 | Layout Builder prop/type errors | Typecheck failure | None | No |
