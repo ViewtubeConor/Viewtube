@@ -604,10 +604,16 @@
         "fd81b962",
         "c176d4f3",
         "3de9b4d0",
-        "aad56d13"
+        "aad56d13",
+        "f7800f85",
+        "e8e1ec95",
+        "bd9561da",
+        "4dd409aa",
+        "8abfb97e",
+        "48545254"
       ],
       "receipt": "receipts/2026-12-12-STUDIO-55-comprehensive-system-audit.md",
-      "notes": "PR #81. Covers design/export/variant inventory, architecture, catalog/taxonomy ownership, AST/PostCSS source/CSS report, override/conflict candidates, bugs/type/API/state contracts, responsive/accessibility/performance, consolidation and Task Index cross-links. Baseline defects and branch fixes documented; current-head CI and browser verification still pending."
+      "notes": "PR #81. Covers design/export/variant inventory, architecture, catalog/taxonomy ownership, AST/PostCSS source/CSS report, override/conflict candidates, bugs/type/API/state contracts, responsive/accessibility/performance, consolidation and Task Index cross-links. Baseline defects and branch fixes documented; current-head CI and browser verification still pending. CI run #854 exposed and later commits corrected the CSS parser regex, specimen displayName, duplicate split-badge perimeter, and Brain composer toolbar action contract. Current-head verification remains pending."
     }
   ]
 }
