@@ -117,6 +117,31 @@ test("real repository registry includes source declarations and CSS ownership ed
   assert.ok(report.duplicateSelectorPropertyPairs.length > 0);
 });
 
+
+test("resolves a public export through an intermediate barrel to its implementation source", () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "studio-export-chain-"));
+  const write = (relativePath, source) => {
+    const fullPath = path.join(root, relativePath);
+    fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+    fs.writeFileSync(fullPath, source);
+  };
+  try {
+    write("tsconfig.json", JSON.stringify({ compilerOptions: { moduleResolution: "bundler", module: "esnext", jsx: "react-jsx" } }));
+    write("src/studio-ui/index.ts", 'export { StudioButton as StudioPublicButton } from "./barrel";');
+    write("src/studio-ui/barrel.ts", 'export { StudioButton } from "./primitives/StudioButton";');
+    write("src/studio-ui/primitives/StudioButton.tsx", "export function StudioButton() { return null; }");
+    write("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx",
+      'import { StudioPublicButton } from "../../studio-ui"; export const Catalog = () => <div data-vt-library-component="StudioPublicButton"><StudioPublicButton /></div>;');
+
+    const report = buildRegistry(root);
+    const entry = report.publicExports.find(item => item.name === "StudioPublicButton");
+    assert.equal(entry?.implementationFile, "src/studio-ui/primitives/StudioButton.tsx");
+    assert.deepEqual(entry?.exportChain, ["src/studio-ui/index.ts", "src/studio-ui/barrel.ts", "src/studio-ui/primitives/StudioButton.tsx"]);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
 test("target branch controls already in the barrel are classified as public exports", () => {
   const root = process.cwd();
   const report = buildRegistry(root);
