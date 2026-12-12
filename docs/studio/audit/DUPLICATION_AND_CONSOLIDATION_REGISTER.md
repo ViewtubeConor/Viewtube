@@ -160,7 +160,9 @@ A marker-ownership bug was confirmed:
 
 **Branch fix:** `StudioTagEditorBox` now accepts an explicit `data-vt-library-component` prop and defaults to its own marker only when no parent marker is supplied. A focused test covers both standalone and composed usage, and the test is included in `test:studio-controls`.
 
-**Verification:** Pending CI. The fix preserves the composite's root identity while allowing the standalone box specimen to identify itself.
+**Coverage update:** `StudioConfirmedNewDesignSpecimens.tsx` now renders the Tag Editor Box in all five supported size tiers, with matching closeable badges, text input, and add button. Per-tier state is isolated so editing one size does not change the others. `StudioConfirmedNewDesignSpecimens.test.tsx` asserts all five rendered size markers.
+
+**Verification:** Pending CI and desktop/mobile browser review. The marker fix preserves the composite's root identity while allowing the standalone box specimen to identify itself.
 
 ## 11. Layout Builder vs Component Grid
 
