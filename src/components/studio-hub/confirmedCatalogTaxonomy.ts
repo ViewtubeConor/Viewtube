@@ -125,7 +125,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioChoice",
   "StudioCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon",
   "StudioLeftWordCounter", "StudioDoubleSplitSlider", "StudioSlider",
-  "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioDoubleSplitWordCounter", "StudioDoubleSplitSideTextCounter", "StudioDoubleSplitSideCounter", "StudioDoubleSplitBarToggle",
+  "StudioArrowToggle", "StudioSideToggle", "StudioDoubleSideToggle", "StudioBarToggle", "StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox", "StudioDoubleSplitWordCounter", "StudioDoubleSplitSideTextCounter", "StudioDoubleSplitSideCounter", "StudioDoubleSplitBarToggle",
   "StudioTwoLineButton", "StudioSplitTwoLineButton", "StudioActionButton", "StudioSquareIconButton",
   "StudioSquareIconButtonGroup", "StudioCircleIconButton", "StudioPlayPauseButton", "StudioSplitLeftButton",
   "StudioDoubleSplitButton", "StudioSplitRightButton", "StudioSplitLeftBadge", "StudioSplitRightBadge", "StudioDoubleSplitBadge",
