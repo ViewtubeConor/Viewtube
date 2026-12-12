@@ -15,7 +15,7 @@
 | AI agent prompt | `docs/governance/SOVEREIGN_AI_AGENT_PROMPT.md` | Copy-ready agent instructions | ACTIVE |
 | Update implementation plan | `docs/governance/VIEWTUBE_SOVEREIGN_MASTER_SYSTEM_UPDATE_IMPLEMENTATION_PLAN.md` | Phases A–F + design-wish checklist | ACTIVE |
 | Requirements / architecture plan | `docs/governance/VIEWTUBE_SOVEREIGN_SYSTEM_INITIAL_IMPLEMENTATION_PLAN.md` | Reference pointer to viewtube-dev source plan; Task Index VNext Section 9C is approval-gated design input | REFERENCE / CREATOR DECISION PENDING |
-| Task Index operating guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` | Index process + skill summary | ACTIVE |
+| Task Index operating guide | `docs/governance/TASK_INDEX_OPERATING_GUIDE.md` | Shared workspace, Task Authority boundary, in-browser backup/restore and independent repository/registry recovery procedure | ACTIVE |
 | Task Index ↔ Authority bind | `docs/governance/TASK_INDEX_TASK_AUTHORITY_BIND.md` | Display-state mapping and Task Authority receipt gate; no uncertified dual-write | ACTIVE interim |
 | Task Authority | `docs/governance/TASK_AUTHORITY.md` | Sole governed lifecycle/identity mutation contract; repo-native writer/storage not yet certified | ACTIVE / IMPLEMENTATION GAP
 | Task Index provenance | `docs/recovery/task-index/PROVENANCE.md` | Current branch HTML corpus: 1,577 ROADMAP tasks / 36 modules; donor lineage and status limits | ACTIVE
