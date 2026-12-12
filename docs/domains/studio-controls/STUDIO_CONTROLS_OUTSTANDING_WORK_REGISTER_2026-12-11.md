@@ -198,3 +198,47 @@ These are not safe to settle by choosing whichever document is newest without tr
 A task is complete only when its canonical owner is identified, its acceptance criteria are met, and its evidence is recorded. For user-visible work, evidence must include opened/analyzed before-and-after screenshots at desktop and mobile widths plus relevant interaction states. For code work, include focused tests, build/typecheck results and baseline comparison. For migrations, include consumer/import coverage and rollback/provenance. For blocked work, record the exact decision or technical dependency; do not disguise it as done.
 
 **Next action:** refresh the ledger and source SHA, then execute STUDIO-54's remaining verification and resolve the typography authority conflict before broad CSS migration.
+
+
+## 11. Fresh default-branch source inspection — December 12
+
+This section records direct source findings from the default branch after the register was opened. These are static inspections only; no browser, build or test run is claimed.
+
+### STUDIO-54 item-by-item source status
+
+| # | Request | Source finding | Classification |
+|---:|---|---|---|
+| 1 | Borderless refresh/reset split-rail control with spinning double-arrow | The primitive source exports refresh icon/effect presets, but the initial source scan did not locate a dedicated refresh control implementation using the requested double-arrow-circle artwork. Trace the exact catalog specimen/consumer and confirm the animation trigger before calling this complete. | Needs targeted trace + runtime verification |
+| 2 | Wide block caret on all editable surfaces | `studio-text-caret.css` declares `caret-shape: block` for generic and named fields. The receipt documents Safari/iOS lack of native support; Chrome support is version-dependent. | Implemented where browser supports it; Safari blocked |
+| 3 | Borderless closeable badges with inherited bracket typography except text colour/stroke | `studio-control-requested-refinements-2026-12-09.css` sets badge border to 0; `studio-closeable-badge-text.css` inherits weight and text stroke via tokens/currentColor. The badge is also explicitly recorded as a global-rule exception in `StudioControls.tsx`. | Source implemented; rendered parity still needs verification |
+| 4 | Square icon button must not inherit circle icon sizing | `studio-split-icon-section.css` explicitly assigns square icon buttons the shared split-rail icon box and states circle icon buttons retain their own 80% inset. | Source architecture present; verify rendered variants |
+| 5 | Square icon-group interior dividers square-cornered | The group sheets set section radii to zero, but `studio-square-icon-group-dividers.css` and `studio-split-icon-section.css` still declare black divider strokes. | Geometry present; palette contract violated |
+| 6 | Remove primary body fill and inline stroke from module bodies | The requested-refinements sheet removes body borders/outlines and pseudo-element strokes, but explicitly sets body background to white. Confirm whether white is the approved neutral body surface; do not mistake “no primary fill” for “transparent background.” | Partially implemented; surface intent needs verification |
+| 7 | Bar-toggle split-number section shares slider readout source/styling | Source has shared value-toggle families and a double-split bar-toggle implementation, but the source scan did not establish that the exact bar-toggle split-number section consumes the same readout component/style owner as the slider. | Needs targeted ownership/test trace |
+| 8 | Restore 16:9 thumbnail split-left in video dropdown | Component and CSS define a 16:9 trigger and row thumbnail track, with the row/trigger ratio derived from their dimensions. | Source implemented; rendered geometry needs verification |
+| 9 | Put two compact filters under search inside primary row | Both compact side toggles are rendered directly below the search input inside `.vt-studio-video-catalog-menu__search`; the search wrapper has primary fill. | Source implemented |
+| 10 | Three equal-width right-aligned badges; M/D/YY, HH:MM:SS and compact views | Component formats date, duration and views; CSS makes the tag column fixed-width and its children full-width/right-aligned. The formatter returns short K/M/B forms. | Source implemented; verify representative values and narrow viewport |
+| 11 | Double beta button travel from 3px to 6px | Both the dedicated beta stylesheet and requested-refinements sheet define 6px rest and 3px hover travel; press returns to zero. | Source implemented; verify runtime and transition |
+
+### Explicit VT12 no-black contract violations found
+
+The user's no-black instruction is not fully enforced in the current default-branch source. Confirmed examples:
+
+- `src/studio-ui/tokens.ts`: global border, text, glyph and focus defaults still use `#000000`; editable-field focus text/stroke and text-box text/stroke are black.
+- `src/styles/studio-control-system.css`: `--vt-field-text-focus` and `--vt-field-text-stroke-focus` resolve to black.
+- `src/styles/studio-control-fields.css`: field border is `3px solid #000`; focused text and `-webkit-text-fill-color` are black.
+- `src/styles/studio-split-icon-section.css`: square icon group outer and interior divider strokes use black.
+- `src/styles/studio-square-icon-group-dividers.css`: interior divider is explicitly black.
+- `src/styles/studio-video-catalog-dropdown.css`: menu perimeter, search-row divider, status text, row text and row dividers include black values.
+- `src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx`: the thumbnail stand-in SVG still contains black strokes and a black play glyph, notwithstanding the CSS rule that suppresses SVG strokes.
+- `src/styles/studio-control-requested-refinements-2026-12-09.css`: several legacy black legend/count/chevron declarations remain.
+
+These findings show a cross-layer token/CSS/SVG migration, not a one-line field-border fix. A safe correction requires first resolving whether the no-black rule applies to all Studio controls and their embedded artwork (as the user instruction states), then updating tokens and all consuming styles together with regression assertions. Do not add another last-loaded override sheet.
+
+### Authority conflict confirmed in source
+
+The user-requested zero-tracking instruction conflicts with older authority values that specify `-0.02em`; the default token file currently sets `letterSpacing: 0` in the global defaults and all five size tiers. Keep zero as the current source value, but reconcile the written authorities so the intended rule is unambiguous before regenerating tokens.
+
+### Test and execution constraints
+
+The repository exposes `npm run test:studio-controls`, `npm run test:studio-control-css-ownership`, `npm run test:studio-control-fill`, `npm run test:studio-input-token-ownership`, and `npm run test:studio-double-split-slider`. These were inspected in `package.json`; they have **not** been run in this session. The GitHub file connector cannot execute repository scripts or capture browser screenshots. Do not mark STUDIO-54 closed until the receipt's dependency, test, build and rendered screenshot requirements have actual evidence.
