@@ -218,7 +218,7 @@ The artifact list is a target structure. Existing reports should be reused or co
 | Workstream | Status | Next evidence required |
 |---|---|---|
 | Design inventory | In progress | Current static reconciliation: 129 public value exports, 102 required specimens, 29 explicit exclusions, 67 module titles, 107 specimen marker names, and no unresolved public exports. Finish all source/variant/state discovery. |
-| Architecture map | Initial map committed | Expand AST dependency/re-export graph and verify full component ownership. |
+| Architecture map | Initial map plus transitive Studio Hub specimen graph committed | Verify cross-directory/path-alias imports, full re-export chains, and browser ownership. |
 | Duplicate systems | Initial register committed | Validate each candidate by behavior, consumers, and variant parity before consolidating. |
 | Contradictory rules | Confirmed VT12 color-role conflict | Migrate black text/stroke/border roles to semantic palette tokens after contract and contrast tests. |
 | Overrides | PostCSS inventory committed | Classify selector/property collisions with specificity, order, media, cascade layers, and browser computed styles. |
@@ -234,7 +234,7 @@ The artifact list is a target structure. Existing reports should be reused or co
 | Accessibility | Not started | Automated and manual keyboard, semantic, focus, and contrast checks. |
 | Performance | Not started | Browser render/profile baseline and catalog cost measurement. |
 | Bug history | Initial CI/defect register committed | Reconcile historical requests, PRs, regressions, and fixes into one verified ledger. |
-| Automated tests | Expanded | Run focused and aggregate suites; verify the AST/PostCSS artifact and all catalog gates in CI. |
+| Automated tests | Expanded, execution pending | New SSR tests cover five size tiers, both tooltip states, unique component/specimen markers, and transitive specimen reachability. Run focused and aggregate suites and verify the AST/PostCSS artifact in CI. |
 | Build/runtime | Pending verification | Current-head typecheck, build, focused tests, and full suite. |
 | Documentation/governance | In progress | Reconcile the official task index and master governance docs with verified status. |
 | Simplification | Initial consolidation register and decision committed | Approve only evidence-backed reductions; implement in reviewable phases. |
