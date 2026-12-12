@@ -132,6 +132,8 @@ test("single sources are imported last by the studio entry and globally by index
   // split perimeters and the data-visual module sheet were appended after the
   // caret layer, so pin the order instead of the tail positions.
   const at = (name) => imports.indexOf(name)
+  assert.ok(at("./studio-control-requested-refinements-2026-12-09.css") >= 0, "requested refinements must remain registered")
+  assert.ok(at("./studio-control-requested-refinements-2026-12-09.css") < at("./studio-split-icon-section.css"), "canonical geometry follows correction layers")
   assert.ok(at("./studio-split-icon-section.css") >= 0, "split icon sheet must be imported by the control entry")
   assert.ok(at("./studio-split-icon-section.css") < at("./studio-split-button-geometry.css"), "split perimeters follow the icon sheet")
   assert.ok(at("./studio-split-button-geometry.css") < at("./studio-text-caret.css"), "the caret remains the final field layer")
