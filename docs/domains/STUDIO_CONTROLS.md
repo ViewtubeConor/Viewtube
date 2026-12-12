@@ -153,3 +153,10 @@ The historical Master–Studio audit package is preserved and routed through [`d
 ## Current PR #4 lineage check — 2026-12-09
 
 The active domain-registration PR is [#4](https://github.com/ViewtubeConor/viewtube/pull/4), head `agent/sovereign-domain-registration-studio-controls-beta-refresh-2026-12-09`, based on `fix/studio-controls-regression-recovery-2026-10-31`. The comparison snapshot against default-branch head `5dadc3ea068969b86bc8885eaea79b1e1d8a6c1f` was 97 commits ahead / 78 behind, status `diverged`; GitHub reports `mergeable=false`. This is branch drift, not evidence that the domain documentation is wrong. Refresh from the latest base before merge; preserve the existing domain inventory and re-check conflicts. No merge is authorized by this record.
+
+
+## Comprehensive audit — default-branch continuation
+
+The audit documentation is integrated through [PR #96](https://github.com/ViewtubeConor/Viewtube/pull/96). The current Phase 2 export/catalog/CSS reconciliation is recorded in [PHASE_2_EXPORT_CATALOG_CSS_EDGE_MATRIX.md](../studio/audit/PHASE_2_EXPORT_CATALOG_CSS_EDGE_MATRIX.md). It confirms 16 active taxonomy families, 65 module inventory records, 100 required specimen names present in both the public barrel and catalog marker set, and identifies the next AST and ordered-CSS analysis gaps.
+
+**Color-policy boundary:** the no-black rule applies to dashboard/widget CSS UI components and primitives only. It does not govern Studio Controls. The prior VT12 Studio Controls migration proposal has been superseded; do not migrate Studio Controls colors under that rule.
