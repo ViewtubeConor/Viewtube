@@ -78,9 +78,9 @@ Evidence:
 - Has its own CSS in `src/styles/studio-bar-toggle-tooltip.css`.
 - Imported by `src/studio-ui/primitives/StudioValueToggles.tsx`.
 - Rendered inside `StudioBarToggle` for the active bar cell, or in the empty-track state.
-- Not listed in `CONFIRMED_CATALOG_REQUIRED_EXPORTS`.
+- Was not listed in `CONFIRMED_CATALOG_REQUIRED_EXPORTS` on the baseline; the audit branch now includes it.
 - The baseline catalog did not import the standalone specimen module. The audit branch now mounts that module inside Direct Representatives, where the tooltip receives its own library marker and specimen.
-- The Bar Toggle family also renders the parent control; tooltip visibility in that parent remains conditional on interaction/state.
+- The Bar Toggle family also renders the parent control; tooltip visibility in that parent remains conditional on interaction/state. The audit branch now includes an independent tooltip specimen and required-export entry.
 
 **Initial classification:** The baseline had only indirect parent coverage. The audit branch now adds a standalone specimen; verify its populated/empty-track variants and keyboard/focus/hover behavior before marking coverage complete.
 
@@ -97,8 +97,7 @@ Evidence:
 
 ## Decisions deliberately deferred
 
-- Whether `StudioTagEditorBox` should be added to the catalog as a separate family item or as a nested design in the Tag Editor family.
-- Whether `StudioBarToggleTooltip` needs a separate always-visible specimen, an interactive parent specimen, or both.
+- Whether the Tag Editor Box and Bar Toggle Tooltip should ultimately be moved from Direct Representatives into their dedicated family galleries after variant coverage is completed.
 - Whether `CONFIRMED_CATALOG_MODULE_INVENTORY` should be the canonical module manifest or be replaced by a richer typed schema.
 - Whether the public export list should include internal helpers and compatibility aliases in a separate disposition model.
 - Whether the existing regex matrix should be retained as a lightweight smoke check or retired after AST-based coverage reaches parity.
@@ -109,5 +108,5 @@ Evidence:
 2. Build an AST-based inventory of all source-defined components, hooks, tokens, stylesheets, and specimen markers.
 3. Map all consumers of `StudioTagEditorBox` and `StudioBarToggleTooltip`.
 4. Compare every taxonomy record with actual catalog JSX, specimen markers, and generated library output.
-5. Reconcile all existing audit scripts/tests and identify one shared evidence model.
+5. Reconcile all existing audit scripts/tests and identify one shared evidence model. The AST registry now also records local exported declarations and component-owned stylesheet import edges; validate these additions in CI.
 6. Produce an architecture decision record before any catalog consolidation.
