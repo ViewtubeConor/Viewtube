@@ -92,7 +92,7 @@ Current audit scripts include:
 - `studio-public-export-catalog-matrix.mjs`
 - Additional CSS ownership, component-grid, split-foundation, and motion contract checks.
 
-The first and third scripts use source-text/regex parsing for overlapping public-export/specimen coverage. The primitive registry uses the TypeScript compiler API and can provide stronger import/export/JSX evidence.
+The first and third scripts use source-text/regex parsing for overlapping public-export/specimen coverage. The primitive registry uses the TypeScript compiler API and now also inventories locally exported declarations and TSX-to-stylesheet import edges. It has been extended with a PostCSS pass for CSS rules, declarations, `!important`, custom properties, variable references, `@import` edges, and exact selector/property collision candidates.
 
 **Recommendation:**
 - Make the TypeScript AST registry the shared source inventory.
@@ -112,7 +112,7 @@ Verified observations:
 **Recommendation:**
 - Trace all runtime CSS entry paths first.
 - Remove duplicate imports only after confirming the entry stylesheet is always loaded for the public barrel.
-- Build selector ownership and cascade reports.
+- Build selector ownership and cascade reports. A PostCSS AST report is now implemented in the audit registry; CI execution and interpretation are pending.
 - Move stable rules into their owning family/component sheet.
 - Retain temporary override layers only when each rule has a linked bug, owner, and removal condition.
 - Do not flatten the cascade in one pass.
@@ -154,11 +154,13 @@ Baseline issue:
 
 `StudioTagEditorBox` is a container primitive; `StudioTagInputEditor` is a higher-level composition that now uses the box as its outer container. They should not be merged.
 
-A marker-ownership issue remains:
-- `StudioTagInputEditor` passes `data-vt-library-component="StudioTagInputEditor"` to the box.
-- `StudioTagEditorBox` writes its own `data-vt-library-component="StudioTagEditorBox"` after spreading props, overriding the composite's marker.
+A marker-ownership bug was confirmed:
+- `StudioTagInputEditor` passed `data-vt-library-component="StudioTagInputEditor"` to the box.
+- `StudioTagEditorBox` then wrote its own `data-vt-library-component="StudioTagEditorBox"` after spreading props, overriding the composite's marker.
 
-**Decision needed:** Define one marker contract for composed primitives. A likely approach is to preserve the composite marker and expose the nested building block through a separate `data-vt-library-container` or equivalent provenance attribute. Confirm CPL probe behavior before changing runtime markers.
+**Branch fix:** `StudioTagEditorBox` now accepts an explicit `data-vt-library-component` prop and defaults to its own marker only when no parent marker is supplied. A focused test covers both standalone and composed usage, and the test is included in `test:studio-controls`.
+
+**Verification:** Pending CI. The fix preserves the composite's root identity while allowing the standalone box specimen to identify itself.
 
 ## 11. Layout Builder vs Component Grid
 
