@@ -59,10 +59,10 @@ The following source facts are established:
 | Export | Public barrel | Component implementation | Specimen implementation | Active confirmed catalog |
 |---|---|---|---|---|
 | `StudioBarToggleTooltip` | Yes | `StudioBarToggleTooltip.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also nested in `StudioBarToggle` | Parent Bar Toggle is rendered; standalone specimen module is not integrated |
-| `StudioTagEditorBox` | Yes | `StudioTagEditorBox.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx` | Not directly imported/rendered |
+| `StudioTagEditorBox` | Yes | `StudioTagEditorBox.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx`; also used as the outer container by `StudioTagInputEditor` | Not directly imported/rendered as an independent specimen |
 | `StudioLabeledDoubleSideToggle` | Yes | `StudioLabeledDoubleSideToggle.tsx` | In `StudioConfirmedNewDesignSpecimens.tsx` | Not directly imported/rendered |
 
-These are not automatically all defects of equal severity. The Bar Toggle tooltip has indirect parent rendering; the Tag Editor Box and Labeled Double Side Toggle are separate exported designs with their own specimen implementations. Each needs an explicit coverage decision.
+These are not automatically all defects of equal severity. The Bar Toggle tooltip has indirect parent rendering; the Tag Editor Box is already used as a building block inside the Tag Input Editor composition; and the Labeled Double Side Toggle is a separate exported design. The Tag Input Editor has its own outer catalog wrapper, but the Tag Editor Box still lacks an independent specimen in the active confirmed catalog. Each needs an explicit coverage decision.
 
 ## 4. New architectural questions
 
