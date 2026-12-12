@@ -23,6 +23,21 @@ describe("StudioChatComposerDock", () => {
     expect(html).toContain('data-vt-composer-part="field-row"')
   })
 
+
+  it("allows toolbar-actions layouts to omit the dock action when the composition owns its action inside the field", () => {
+    const html = renderToStaticMarkup(
+      <StudioChatComposerDock
+        layout="toolbar-actions"
+        field={<textarea aria-label="Message" />}
+        tray={<button type="button">Tools</button>}
+      />,
+    )
+
+    expect(html).toContain('data-vt-composer-layout="toolbar-actions"')
+    expect(html).toContain('data-vt-composer-part="bottom-row"')
+    expect(html).not.toContain('data-vt-composer-part="action"')
+  })
+
   it("supports a bottom toolbar after the message field", () => {
     const html = renderDock("toolbar-actions")
 
