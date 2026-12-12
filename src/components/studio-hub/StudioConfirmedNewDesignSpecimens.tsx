@@ -77,4 +77,4 @@ export const ConfirmedNewDesignSpecimens: React.FC = () => {
     </div>
   )
 }
-StudioConfirmedNewDesignSpecimens.displayName = "StudioConfirmedNewDesignSpecimens"
+ConfirmedNewDesignSpecimens.displayName = "ConfirmedNewDesignSpecimens"
