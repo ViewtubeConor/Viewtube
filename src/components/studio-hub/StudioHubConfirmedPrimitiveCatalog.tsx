@@ -1,6 +1,6 @@
 import React from "react"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
-import { StudioSplitTextInput, StudioSplitLeftTextInput, StudioSplitRightTextInput, StudioDoubleSplitTextInput, StudioResourceSplitButton } from "../../studio-ui"
+import { StudioSplitLeftTextInput, StudioSplitRightTextInput, StudioResourceSplitButton } from "../../studio-ui"
 import { Check, Home, Info, Search, Settings2, Sparkles } from "lucide-react"
 import { StudioSplitAccordionCatalogSpecimens } from "./StudioSplitAccordionCatalogSpecimens"
 import { MetadataEditorRecipe, SearchResultsRecipe } from "../../studio-ui/recipes"
@@ -315,10 +315,8 @@ const conciseFamilyHeaders: Record<string, string> = {
   "Studio Slider · Split Left / Split Right / Double Split · Five Sizes": "Sliders",
   "StudioSideTextCounter · Editable Text + Numeric Stepper · Five Sizes": "Side Text Counter",
   "StudioSideTextCounterIcon · Editable Text + Single Icon Rail · Five Sizes": "Side Text + Icon",
-  "StudioSplitTextInput · Left / Right / Double · Five Sizes": "Split Text Input",
   "StudioSplitLeftTextInput · Five Sizes": "Split Left Input",
   "StudioSplitRightTextInput · Five Sizes": "Split Right Input",
-  "StudioDoubleSplitTextInput · Five Sizes": "Double Split Input",
   "StudioLeftWordCounter · Four-State Cycle + Five Sizes": "Left Word Counter",
   "StudioDoubleSplitWordCounter · Two Chevron Rails + Four-State Word Cycle": "Double Word Counter",
   "Studio Double Split Side Counters · Split Action Rails + Circular Reset": "Double Split Counters",
@@ -533,10 +531,8 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="Studioarea"><span>Studioarea · EDGE-FLUSH + BLOCK CARET</span><Studioarea sizeVariant="standard" rows={2} aria-label="Studioarea compatibility specimen" placeholder="STUDIOAREA" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTextBox"><span>Text Box · STANDARD</span><StudioTextBox size="standard" aria-label="Text box standard specimen">Read-only text rendered by the production StudioTextBox primitive.</StudioTextBox></div>
         <h4 className="vt-confirmed-representative-heading">SPLIT & ICON-RAIL TEXT FIELDS</h4>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitTextInput"><span>Split Text Input · STANDARD</span><StudioSplitTextInput split="double" sizeVariant="standard" ariaLabel="Split text input standard representative" leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />} placeholder="TYPE HERE" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftTextInput"><span>Split Left Text Input · STANDARD</span><StudioSplitLeftTextInput sizeVariant="standard" ariaLabel="Split left text input standard representative" leftIcon={<Search aria-hidden="true" />} placeholder="TYPE HERE" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitRightTextInput"><span>Split Right Text Input · STANDARD</span><StudioSplitRightTextInput sizeVariant="standard" ariaLabel="Split right text input standard representative" rightIcon={<Check aria-hidden="true" />} placeholder="TYPE HERE" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitTextInput"><span>Double Split Text Input · STANDARD</span><StudioDoubleSplitTextInput sizeVariant="standard" ariaLabel="Double split text input standard representative" leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />} placeholder="TYPE HERE" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitIconSection"><span>Split Icon Section · START + END RAIL</span><span style={{ display: "inline-flex", gap: 8 }}><span style={{ display: "inline-grid", width: 44, height: 44 }}><StudioSplitIconSection side="start"><Info aria-hidden="true" /></StudioSplitIconSection></span><span style={{ display: "inline-grid", width: 44, height: 44 }}><StudioSplitIconSection side="end"><Check aria-hidden="true" /></StudioSplitIconSection></span></span></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideTextCounter"><span>Side Text Counter · STANDARD</span><StudioSideTextCounter value={sideTextCounterValue} onValueChange={setSideTextCounterValue} size="standard" ariaLabel="Standard side text counter representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSideTextCounterIcon"><span>Side Text Counter + Icon Rail · STANDARD</span><StudioSideTextCounterIcon value={sideTextCounterIconValue} onValueChange={setSideTextCounterIconValue} icon={<Search aria-hidden="true" />} size="standard" ariaLabel="Standard side text counter icon representative" /></div>
@@ -547,7 +543,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitRightButton"><span>Split Right Button · STANDARD</span><StudioSplitRightButton sizeVariant="standard" icon={<Settings2 aria-hidden="true" />} aria-label="Split right button standard specimen" onClick={() => setSplitRightPressed(value => !value)}>{splitRightPressed ? "SELECTED" : "SPLIT RIGHT"}</StudioSplitRightButton></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitButton"><span>Double Split Button · STANDARD</span><StudioDoubleSplitButton sizeVariant="standard" leftIcon={<Check aria-hidden="true" />} rightIcon={<Sparkles aria-hidden="true" />} aria-label="Double split button standard specimen" onClick={() => setDoubleSplitPressed(value => !value)}>{doubleSplitPressed ? "SELECTED" : "DOUBLE SPLIT"}</StudioDoubleSplitButton></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioTwoLineButton"><span>Two Lines Button · STANDARD</span><StudioTwoLineButton sizeVariant="standard" firstLine="TWO LINE" secondLine="BUTTON" aria-label="Two lines button standard specimen" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitTwoLineButton"><span>Two Lines Split Button · STANDARD</span><StudioSplitTwoLineButton sizeVariant="standard" icon={<Settings2 aria-hidden="true" />} firstLine="TWO LINE" secondLine="SPLIT BUTTON" aria-label="Two lines split button standard specimen" /></div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitTwoLineButton"><span>Split Two-Line Button · STANDARD</span><StudioSplitTwoLineButton sizeVariant="standard" icon={<Settings2 aria-hidden="true" />} firstLine="TWO LINE" secondLine="SPLIT BUTTON" aria-label="Split two-line button standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioPlayPauseButton"><span>Play / Pause Button · STANDARD · SELECTED / PLAYING</span><StudioPlayPauseButton defaultPlaying={true} sizeVariant="standard" aria-label="Play pause selected standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioResourceSplitButton"><span>Resource Split Button · STANDARD</span><StudioResourceSplitButton icon={<Search aria-hidden="true" />} category="GUIDE" title="CREATOR STRATEGY" time="8 MIN" level="BEGINNER" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="ResourceLibrarySplitButton"><span>Resource Library Split Button · STANDARD COMPOSITION</span><StudioSplitLeftButton type="button" sizeVariant="standard" icon={<Home aria-hidden="true" />} aria-label="Open resource guide"><span style={{display:"flex",flexDirection:"column",alignItems:"flex-start",minWidth:0}}><strong>YOUTUBE STRATEGY GUIDE</strong><small>ANALYTICS · DATA QUALITY · 8 MIN READ</small></span></StudioSplitLeftButton></div>
@@ -833,41 +829,6 @@ const ConfirmedStudioSideTextCounterIconFamily: React.FC = () => {
 const SPLIT_TEXT_INPUT_SIZE_TIERS = ["supreme", "standard", "compact", "mini", "micro"] as const
 const SPLIT_TEXT_INPUT_SIZE_LABELS = ["60px SUPREME", "44px STANDARD", "28px COMPACT", "20px MINI", "12px MICRO"]
 
-const ConfirmedStudioSplitTextInputFamily: React.FC = () => {
-  const layouts = ["left", "right", "double"] as const
-  const [values, setValues] = React.useState(Array(15).fill(""))
-  const update = (index: number, value: string) => setValues(current => current.map((old, item) => item === index ? value : old))
-  return (
-    <Family title="StudioSplitTextInput · Left / Right / Double · Five Sizes"
-      nonDefaultSettings={[
-        "Generic split input API; each of the left, right, and double rail layouts is shown at all five canonical size tiers.",
-        "The production StudioSplitShell owns the black outer perimeter and square 1×1 rails; StudioTextInput owns one persistent primary inset stroke.",
-        "All examples remain editable and left-aligned; the catalog does not recreate shell, rail, or field styling.",
-        "Text and caret are edge-flush: the field carries no right inset, so the glyph run reaches the trailing rail instead of stopping short of it.",
-      ]}
-      provenance={<Provenance primitive="StudioSplitTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · left / right / double layouts · shared SideTextCounter rail geometry." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
-    >
-      <div className="vt-confirmed-variant is-full-row">
-        {layouts.map((layout, layoutIndex) => (
-          <div className="vt-confirmed-counter-size-rows" key={layout}>
-            <strong>{layout.toUpperCase()} RAIL LAYOUT</strong>
-            {SPLIT_TEXT_INPUT_SIZE_TIERS.map((size, sizeIndex) => {
-              const index = layoutIndex * SPLIT_TEXT_INPUT_SIZE_TIERS.length + sizeIndex
-              return <div className="vt-confirmed-counter-size-row" key={size}>
-                <small>{SPLIT_TEXT_INPUT_SIZE_LABELS[sizeIndex]}</small>
-                <StudioSplitTextInput split={layout} sizeVariant={size} value={values[index]} onValueChange={next => update(index, next)}
-                  leftIcon={layout !== "right" ? <Search aria-hidden="true" /> : undefined}
-                  rightIcon={layout !== "left" ? <Check aria-hidden="true" /> : undefined}
-                  ariaLabel={layout + " split text input " + size} placeholder="TYPE TEXT" />
-              </div>
-            })}
-          </div>
-        ))}
-      </div>
-    </Family>
-  )
-}
-
 const ConfirmedStudioSplitLeftTextInputFamily: React.FC = () => {
   const [values, setValues] = React.useState(["", "", "", "", ""])
   return (
@@ -916,37 +877,6 @@ const ConfirmedStudioSplitRightTextInputFamily: React.FC = () => {
     </Family>
   )
 }
-
-const ConfirmedStudioDoubleSplitTextInputFamily: React.FC = () => {
-  const [values, setValues] = React.useState(["", "", "", "", ""])
-  const [actionCount, setActionCount] = React.useState(0)
-  return (
-    <Family title="StudioDoubleSplitTextInput · Five Sizes"
-      nonDefaultSettings={[
-        "Two square icon rails flank one editable, left-aligned field face; each rail remains a shared 1×1 side-counter rail.",
-        "The trailing icon is an action button and increments the live action count; the leading icon is decorative.",
-        "The field retains exactly one primary inset inside the black outer shell.",
-        "Both rails are fixed 1x1 squares, so neither the trailing icon section nor its primary fill can extend out of the right section.",
-        "Text is edge-flush against the trailing rail and keeps the wide block caret.",
-      ]}
-      provenance={<Provenance primitive="StudioDoubleSplitTextInput" tsx="src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-fields.css" tokens="60px / 44px / 28px / 20px / 12px · two square 1×1 rails · single primary inset." imports={["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx", "src/styles/studio-control-fields.css"]} />}
-    >
-      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitTextInput">
-        <div className="vt-confirmed-counter-size-rows">
-          {SPLIT_TEXT_INPUT_SIZE_TIERS.map((size, index) => <div className="vt-confirmed-counter-size-row" key={size}>
-            <small>{SPLIT_TEXT_INPUT_SIZE_LABELS[index]}</small>
-            <StudioDoubleSplitTextInput sizeVariant={size} value={values[index]} onValueChange={next => setValues(current => current.map((old, item) => item === index ? next : old))}
-              leftIcon={<Search aria-hidden="true" />} rightIcon={<Check aria-hidden="true" />}
-              onRightIconClick={() => setActionCount(count => count + 1)}
-              ariaLabel={"double split text input " + size} placeholder="ENTER TEXT" />
-          </div>)}
-        </div>
-        <span aria-live="polite">TRAILING ACTIONS: {actionCount}</span>
-      </div>
-    </Family>
-  )
-}
-
 
 const ConfirmedStudioLeftWordCounterFamily: React.FC = () => {
   const [variantValues, setVariantValues] = React.useState([1, 2, 3, 4])
@@ -2202,10 +2132,8 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <ConfirmedStudioCounterFamily />
     <ConfirmedStudioSideTextCounterFamily />
     <ConfirmedStudioSideTextCounterIconFamily />
-    <ConfirmedStudioSplitTextInputFamily />
     <ConfirmedStudioSplitLeftTextInputFamily />
     <ConfirmedStudioSplitRightTextInputFamily />
-    <ConfirmedStudioDoubleSplitTextInputFamily />
     <ConfirmedStudioSliderFamily />
     <ConfirmedStudioLeftWordCounterFamily />
     <ConfirmedStudioDoubleSplitSideCounterFamily />
@@ -2554,7 +2482,6 @@ CanonicalWordToggleFamily.displayName = "CanonicalWordToggleFamily"
 ConfirmedStudioButtonFamily.displayName = "ConfirmedStudioButtonFamily"
 ConfirmedStudioCounterFamily.displayName = "ConfirmedStudioCounterFamily"
 ConfirmedStudioSliderFamily.displayName = "ConfirmedStudioSliderFamily"
-ConfirmedStudioDoubleSplitTextInputFamily.displayName = "ConfirmedStudioDoubleSplitTextInputFamily"
 ConfirmedStudioDoubleSplitWordCounterFamily.displayName = "ConfirmedStudioDoubleSplitWordCounterFamily"
 ConfirmedStudioDropdownFamily.displayName = "ConfirmedStudioDropdownFamily"
 ConfirmedStudioLeftWordCounterFamily.displayName = "ConfirmedStudioLeftWordCounterFamily"
@@ -2563,5 +2490,4 @@ ConfirmedStudioSideTextCounterIconFamily.displayName = "ConfirmedStudioSideTextC
 ConfirmedStudioSplitButtonFamily.displayName = "ConfirmedStudioSplitButtonFamily"
 ConfirmedStudioSplitLeftTextInputFamily.displayName = "ConfirmedStudioSplitLeftTextInputFamily"
 ConfirmedStudioSplitRightTextInputFamily.displayName = "ConfirmedStudioSplitRightTextInputFamily"
-ConfirmedStudioSplitTextInputFamily.displayName = "ConfirmedStudioSplitTextInputFamily"
 ConfirmedStudioValueToggleFamily.displayName = "ConfirmedStudioValueToggleFamily"
