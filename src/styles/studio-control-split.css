@@ -119,13 +119,6 @@ button[data-vt-studio-play-pause="true"] [data-vt-studio-split-rail] {
 }
 
 /* Split badges use one black perimeter; interior rail fills are never pills. */
-.vt-studio-split-left-badge,
-.vt-studio-split-right-badge,
-.vt-studio-double-split-badge {
-  border: var(--vt-studio-control-stroke, 3px) solid #000;
-  border-radius: var(--vt-studio-control-radius, 6px);
-  overflow: hidden;
-}
 .vt-studio-split-left-badge__rail,
 .vt-studio-split-right-badge__rail,
 .vt-studio-double-split-badge__rail,
