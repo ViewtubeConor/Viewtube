@@ -8,7 +8,7 @@ export type StudioChatComposerDockProps = {
   chips?: React.ReactNode
   tray?: React.ReactNode
   field: React.ReactNode
-  action: React.ReactNode
+  action?: React.ReactNode
   layout?: StudioChatComposerDockLayout
   className?: string
   "aria-label"?: string
@@ -34,7 +34,7 @@ export const StudioChatComposerDock = React.forwardRef<HTMLElement, StudioChatCo
       </div>
     ) : null
 
-    const actionNode = <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div>
+    const actionNode = action ? <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div> : null
 
     return (
       <footer
