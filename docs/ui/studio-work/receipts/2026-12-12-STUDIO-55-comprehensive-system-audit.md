@@ -138,3 +138,15 @@ Follow-up branch commits corrected all four:
 - Composer Dock now requires action for inline-actions but permits no dock action for toolbar-actions; a focused test covers this case.
 
 Run #854 passed production build, local smoke, calendar contracts, Gemini governance, Brain quality loop and conversation handoff. It failed source governance, static quality, focused contracts, and the full suite as documented in CI_AND_DEFECT_BASELINE_REGISTER.md. The first three Studio findings were fixed after that run; the unrelated AI-credit/provider-usage failures remain separate. Current-head verification is still pending.
+
+
+### Additional parser and consumer-contract review
+
+- Resolved public Studio exports are now traced through intermediate named re-export modules to the implementation file, with the chain included in the JSON/Markdown report.
+- Added tests for public export chains, report rendering, and at-rule-aware CSS variants.
+- Corrected both CSS parser regexes (custom-property var() references and CSS @import URL parsing); the earlier CI run caught the first, and a subsequent source review caught the second.
+- Restored the registry's public export row builder after a report-formatting edit had targeted the wrong occurrence; a real-repository buildRegistry test and Markdown render test now cover the data path.
+- The split-badge family stylesheet no longer declares a second root perimeter; StudioSplitShell remains the single owner.
+- StudioChatComposerDock now uses a discriminated layout/action contract, and its test is included in the Studio Controls test command.
+
+No current-head test result is available yet. This receipt remains BACKFILLED and open; it must not be closed until the new source-governance, focused-contract, static-quality, and browser checks pass or are explicitly dispositioned.
