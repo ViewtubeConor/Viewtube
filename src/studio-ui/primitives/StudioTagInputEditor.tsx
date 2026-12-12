@@ -2,6 +2,7 @@ import React from "react"
 import { Plus } from "lucide-react"
 import type { StudioControlSize } from "../tokens"
 import { StudioCloseableBadge, StudioSpectrumTag, StudioSquareIconButton, StudioTextInput, type SpectrumTagSize } from "./StudioControls"
+import { StudioTagEditorBox } from "./StudioTagEditorBox"
 import "../../styles/studio-extended-primitives.css"
 
 export type StudioTagInputEditorVariant = "closeable" | "spectrum"
@@ -29,7 +30,8 @@ export interface StudioTagInputEditorProps {
 const normalize = (raw: string, max: number) => raw.trim().replace(/\s+/g, " ").toUpperCase().slice(0, max)
 
 /**
- * Tag editor composition: StudioTextInput + StudioSquareIconButton add row over a wrapping tag list.
+ * Tag editor composition built from building-block primitives: StudioTagEditorBox (container) holding
+ * StudioTextInput + StudioSquareIconButton (add row) over a wrapping list of StudioCloseableBadge / StudioSpectrumTag.
  * Every element in a row shares ONE height — the selected size bracket — so nothing is mismatched.
  * Enter or the add button commits; Backspace on an empty input removes the last tag.
  */
@@ -63,15 +65,23 @@ export const StudioTagInputEditor: React.FC<StudioTagInputEditorProps> = ({
   }
   const remove = (index: number) => commit(tags.filter((_, i) => i !== index))
 
+  const boxStyle: React.CSSProperties = {
+    flexDirection: "column",
+    flexWrap: "nowrap",
+    alignItems: "stretch",
+    ...(rowHeight ? ({ "--vt-x-row-h": rowHeight } as React.CSSProperties) : null),
+  }
+
   return (
-    <div
+    <StudioTagEditorBox
+      sizeVariant={controlSize}
       className={["vt-x vt-x-tag-editor", className].filter(Boolean).join(" ")}
       role="group"
       aria-label={ariaLabel}
       data-vt-library-component="StudioTagInputEditor"
       data-variant={variant}
       data-tag-size={variant === "spectrum" ? tagSize : undefined}
-      style={rowHeight ? ({ "--vt-x-row-h": rowHeight } as React.CSSProperties) : undefined}
+      style={boxStyle}
     >
       <div className="vt-x-tag-editor__composer" data-vt-studio-control="true" data-size={controlSize}>
         <StudioTextInput
@@ -110,7 +120,7 @@ export const StudioTagInputEditor: React.FC<StudioTagInputEditorProps> = ({
           ))}
         </ul>
       ) : null}
-    </div>
+    </StudioTagEditorBox>
   )
 }
 StudioTagInputEditor.displayName = "StudioTagInputEditor"

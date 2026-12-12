@@ -1,5 +1,5 @@
 /* StudioInteractiveChecklist body — lives inside a standard StudioTopSplitModule (module owns border + header).
-   The module body carries no side padding so rows run edge to edge. */
+   The module body and the rows carry no side padding so rows run fully edge to edge. */
 
 .vt-studio-checklist-module > .vt-studio-top-split-module__body {
   padding: 0 !important;
@@ -36,7 +36,7 @@
   width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 4px 8px;
+  padding: 4px 0;
   border-bottom: 1px solid color-mix(in srgb, #000 12%, transparent);
   background: transparent;
 }
