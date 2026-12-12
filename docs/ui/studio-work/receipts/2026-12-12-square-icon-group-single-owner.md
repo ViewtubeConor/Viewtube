@@ -3,7 +3,7 @@
 - Receipt: R-2026-12-12-02
 - Status: OPEN
 - Tasks: STUDIO-22, STUDIO-40
-- Branch/Commit: `fix/studio-square-icon-group-single-owner-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> test-first `f84bc94ccf81699e341fefbcdd1d536f8a50f83c`; implementation `a4df694cb6756a210c633399457a52649567e601`
+- Branch/Commit: `fix/studio-square-icon-group-single-owner-2026-12-12` @ `fix/studio-controls-regression-recovery-2026-10-31` -> current head `8b4ca89179e5e3a97150df117da43a4b27a324c1`; test-first `f84bc94ccf81699e341fefbcdd1d536f8a50f83c`; implementation commits `038a63924be06f2aca449c1e2e74aa7ceae7a151`, `f5f272f7c5b8a42a0a4810dc81f164aca71c80d6`, `e2cd1180940cf796465beb94638f110bb0c8e3e8`, `b0ab46a5ff66869240a82b965536725af28e879d`
 
 ## Pre-work
 
