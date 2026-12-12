@@ -3,16 +3,19 @@ import "../../styles/studio-chat-composer-dock.css"
 
 export type StudioChatComposerDockLayout = "inline-actions" | "toolbar-actions"
 
-export type StudioChatComposerDockProps = {
+type StudioChatComposerDockBaseProps = {
   status?: React.ReactNode
   chips?: React.ReactNode
   tray?: React.ReactNode
   field: React.ReactNode
-  action: React.ReactNode
-  layout?: StudioChatComposerDockLayout
   className?: string
   "aria-label"?: string
 }
+
+/** Inline layout requires its trailing action; toolbar layout may omit it when the composition owns its action inside the field. */
+export type StudioChatComposerDockProps =
+  | (StudioChatComposerDockBaseProps & { layout?: "inline-actions"; action: React.ReactNode })
+  | (StudioChatComposerDockBaseProps & { layout: "toolbar-actions"; action?: React.ReactNode })
 
 export const StudioChatComposerDock = React.forwardRef<HTMLElement, StudioChatComposerDockProps>(
   function StudioChatComposerDock(
@@ -34,7 +37,9 @@ export const StudioChatComposerDock = React.forwardRef<HTMLElement, StudioChatCo
       </div>
     ) : null
 
-    const actionNode = <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div>
+    const actionNode = action == null ? null : (
+      <div className="vt-studio-chat-composer-dock__action" data-vt-composer-part="action">{action}</div>
+    )
 
     return (
       <footer
