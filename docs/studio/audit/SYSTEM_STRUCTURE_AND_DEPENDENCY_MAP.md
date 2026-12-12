@@ -143,7 +143,7 @@ The current checks have different scopes:
 | Tool/test | Apparent scope |
 |---|---|
 | `confirmed-catalog-coverage.mjs` | Barrel, required exports, exclusions, specimen tags, inventory titles |
-| `studio-primitive-registry.mjs` | TypeScript AST imports/exports, component consumers, specimen markers, unresolved local imports |
+| `studio-primitive-registry.mjs` | TypeScript AST imports/exports, component consumers, specimen markers, unresolved local imports, source declarations, and TSX-to-stylesheet import edges |
 | `studio-public-export-catalog-matrix.mjs` | Regex-based public export → direct catalog JSX matrix |
 | `confirmedCatalogCoverage.test.ts` | Public exports and specimen markers |
 | `confirmedCatalogTaxonomy.test.ts` | Family classifier and taxonomy expectations |
