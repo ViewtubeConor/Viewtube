@@ -1,3 +1,11 @@
+/* Editable split shells expose no saturated primary backing fill.
+   Their nested [data-vt-studio-split-field] surfaces own the resting field tint;
+   the outer shell remains transparent so rounding cannot reveal a primary strip. */
+html body .vt-studio-split-text-input,
+html body .vt-studio-side-text-counter {
+  background: transparent !important;
+}
+
 /* Text fields share the Studio border/focus contract without geometry movement. */
 input[data-vt-studio-control="true"],
 textarea[data-vt-studio-control="true"],
