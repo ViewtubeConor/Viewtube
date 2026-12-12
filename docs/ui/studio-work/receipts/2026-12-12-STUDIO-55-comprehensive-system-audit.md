@@ -121,3 +121,20 @@ Fresh current-head CI and browser verification. Do not mark STUDIO-55 done until
 
 Exact next action:
 Run the source-governance, focused-contract, static-quality and build checks on the latest PR head; inspect the generated registry artifact and use its evidence to prioritize CSS conflicts and missing specimen coverage.
+
+
+## Additional progress after the first CI run
+
+A release-gate run (#854, tested commit `6c2dea94`) exposed four Studio-related defects in the audit branch:
+- Invalid regex escaping in the CSS custom-property reference parser.
+- Incorrect `displayName` identifier in the newly connected specimen module.
+- Duplicate split-badge perimeter declaration in the family stylesheet despite `StudioSplitShell` already owning it.
+- A mismatch between the Chat Composer Dock layout API and Brain's toolbar layout, which owns Send inside the field.
+
+Follow-up branch commits corrected all four:
+- CSS parser regex corrected.
+- Specimen displayName corrected.
+- Duplicate split-badge root border/radius/overflow rule removed.
+- Composer Dock now requires action for inline-actions but permits no dock action for toolbar-actions; a focused test covers this case.
+
+Run #854 passed production build, local smoke, calendar contracts, Gemini governance, Brain quality loop and conversation handoff. It failed source governance, static quality, focused contracts, and the full suite as documented in CI_AND_DEFECT_BASELINE_REGISTER.md. The first three Studio findings were fixed after that run; the unrelated AI-credit/provider-usage failures remain separate. Current-head verification is still pending.
