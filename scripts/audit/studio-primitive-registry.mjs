@@ -135,7 +135,7 @@ export function analyzeCss(source, fileName = "unknown.css") {
   let importantDeclarations = 0;
 
   root.walkAtRules("import", (rule) => {
-    const match = rule.params.match(/^(?:url\\()?\\s*["']?([^"'\\s)]+)["']?\\s*\\)?/i);
+    const match = rule.params.match(/^(?:url\()?\s*["']?([^"'\s)]+)["']?\s*\)?/i);
     if (match?.[1]) imports.push(match[1]);
   });
 
@@ -400,7 +400,7 @@ export function buildRegistry(root = process.cwd()) {
     }
   });
   const cssImportEdges = cssRows.flatMap((row) => row.imports.map((specifier) => {
-    const external = /^(?:https?:|data:|\\/\\/)/i.test(specifier);
+    const external = /^(?:https?:|data:|\/\/)/i.test(specifier);
     const resolvedPath = external ? null : path.resolve(path.dirname(path.join(root, row.file)), specifier.split("?")[0]);
     return {
       importer: row.file,
