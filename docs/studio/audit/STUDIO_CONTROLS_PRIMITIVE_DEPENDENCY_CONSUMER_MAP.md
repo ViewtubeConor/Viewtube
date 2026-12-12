@@ -195,3 +195,20 @@ The current `test:studio-controls` script already includes the ValueToggles, Con
 ## Decision
 
 Treat `StudioControls.tsx` as a compatibility aggregate pending family-by-family decomposition. Treat individual facade files as aliases, not duplicate implementations. Break the circular dependency first using the lowest-risk route: preserve `StudioSplitShell` as internal and remove the unnecessary aggregate toggle re-export only after the consumer/test check confirms no required internal import path depends on it.
+
+
+## 10. Cycle-resolution evidence update
+
+A focused consumer check was completed after the initial map:
+
+- `src/studio-ui/index.ts` exports the toggle family directly from `./primitives/StudioValueToggles`.
+- `src/studio-ui/primitives/StudioLayoutBuilder.tsx` imports `StudioArrowToggle`, `StudioBarToggle`, `StudioDoubleSideToggle`, `StudioDoubleSplitWordCounter` and `StudioSideToggle` directly from `./StudioValueToggles`.
+- `src/studio-ui/primitives/StudioLabeledDoubleSideToggle.tsx` imports `StudioSideToggle` directly from `./StudioValueToggles`.
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx` imports `StudioDoubleSplitBarToggle` and `StudioDoubleSplitWordCounter` directly from `../../studio-ui/primitives/StudioValueToggles`.
+- `src/studio-ui/primitives/StudioValueToggles.test.tsx` imports the tested toggle components directly from `./StudioValueToggles`.
+- `src/studio-ui/primitives/StudioControls.test.tsx` imports `StudioWordToggle` (the separate word-toggle component defined in `StudioControls.tsx`), not the arrow/side/bar family being re-exported from `StudioValueToggles.tsx`.
+- `src/studio-ui/primitives/StudioControls.migration.test.tsx` does not import the value-toggle family from `StudioControls.tsx`.
+
+**Updated recommendation:** the smallest cycle break is now strongly favored: remove only the value-toggle value/type re-export statements from `StudioControls.tsx`, retaining all direct public-barrel exports from `StudioValueToggles.tsx`. This keeps `StudioSplitShell` internal and avoids moving its implementation. Before implementation, run a final exact-import search over the complete branch and add a test that asserts the public barrel still exports every required toggle. Do not remove similarly named `StudioWordToggle` / `Studiotoggle` aliases; those are a separate component family.
+
+**Caveat:** GitHub code search is not a substitute for the local TypeScript registry and may not enumerate external consumers. The repository's current test source indicates that the toggle tests already use the dedicated module.
