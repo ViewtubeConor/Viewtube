@@ -1,6 +1,6 @@
 # Studio Controls CSS Cascade and Override — Initial Audit
 
-**Status:** Static source inspection; no computed-style/browser verification yet  
+**Status:** Initial static source inspection; PostCSS audit runner added; generated report and computed-style/browser verification pending  
 **Baseline:** `fix/studio-controls-regression-recovery-2026-10-31`  
 **Audit branch:** `audit/studio-controls-system-complete-2026-12-11`
 
@@ -94,7 +94,9 @@ Representative overlap candidates include:
 
 **Interpretation warning:** This was a first-pass regex scan, not a PostCSS cascade evaluator. It does not fully preserve nested `@media` / `@supports` / keyframe ancestry, selector specificity, source order, inheritance, or `!important` precedence. Some differences may be intentional responsive or reduced-motion variants. These are candidate ownership conflicts, not confirmed visual bugs.
 
-**Next step:** Replace this heuristic with a PostCSS AST report that records each declaration with selector, property, value, source file, source order, enclosing at-rules, specificity, importance, and custom-property dependencies. Then compare effective computed styles at the supported viewport/state matrix.
+**Progress:** The audit branch now includes a PostCSS parser in `scripts/audit/studio-primitive-registry.mjs`. It records rules, selectors, properties, values, source lines, `!important`, custom-property declarations/references, stylesheet `@import` edges, parse errors, and enclosing at-rule context. Exact selector/property repeats are classified as same-context overlaps or cross-context variants. The report deliberately does not claim computed cascade precedence.
+
+**Next step:** Run the generated report on the current PR head, inspect the artifact, then compare the highest-risk declarations using actual stylesheet load order, selector specificity, cascade layers, and computed browser styles at the supported viewport/state matrix.
 
 ## Other stylesheet clusters requiring ownership review
 
@@ -130,4 +132,4 @@ These clusters may contain legitimate separation of concerns. They are also the 
 - **P2 investigation:** similarly named split, field, and upload geometry sheets may overlap.
 - **P2 investigation:** source order and specificity may conceal contradictory declarations that ordinary static tests do not detect.
 
-No CSS was changed as part of this report.
+The initial source-count/regex scan did not itself change CSS. A separate narrow regression repair on the audit branch added the explicit transparent outer-shell rule to `studio-control-fields.css`; this is pending current-head CI and browser verification.
