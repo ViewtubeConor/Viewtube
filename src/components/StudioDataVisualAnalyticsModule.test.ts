@@ -16,7 +16,7 @@ const row = (
   durationSeconds: 120,
   sourceMode: "api",
   metrics: {
-    views: { value, status: value === null ? "unavailable" : "actual", source: "api", availability: "available", confidence: value === null ? "unavailable" : "raw_direct" },
+    views: { value, status: value === null ? "unavailable" : "actual", source: "api", availability: value === null ? "unavailable" : "available", confidence: value === null ? "unavailable" : "raw_direct" },
   } as CanonicalVideoRow["metrics"],
 })
 
@@ -41,6 +41,12 @@ describe("buildStudioDataVisualRows", () => {
     )
 
     expect(result).toEqual([{ videoId: "a", label: "Available", value: 4 }])
+  })
+
+  it("preserves real zero values instead of treating them as missing", () => {
+    expect(buildStudioDataVisualRows([row("zero", "Zero views", 0)], "views")).toEqual([
+      { videoId: "zero", label: "Zero views", value: 0 },
+    ])
   })
 
   it("returns no invented marks when no rows have the selected metric", () => {
