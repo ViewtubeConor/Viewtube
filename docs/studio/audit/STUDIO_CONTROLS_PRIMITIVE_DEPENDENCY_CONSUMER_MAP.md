@@ -248,3 +248,73 @@ The committed source was re-fetched and the regression contract's assertions wer
 The remaining direct imports of `StudioControls` from other primitives are consumers of shared controls, not a back-edge from the value-toggle implementation. The aggregate's own implementation dependencies inspected here are the dedicated `StudioTextInput`, `StudioTextArea`, `StudioWordCounter`, focus and menu-presence helpers. The two field modules do not import back from `StudioControls`; `StudioWordCounter.ts` has no imports. This narrows the known active primitive cycle to the removed value-toggle re-export edge.
 
 These are source-level checks performed against retrieved branch contents, **not execution of Node/Vitest**. The full TypeScript dependency graph and runtime module initialization still require local test/build verification.
+
+
+## 11. Remaining primitive-family dependency pass (2026-12-12)
+
+This pass inspected the source imports and exported declarations of the remaining implementation/helper modules in `src/studio-ui/primitives`. It is a branch-specific source inspection, not a generated TypeScript compiler graph. The full registry still requires a local run of `npm run audit:studio-primitive-registry`.
+
+### 11.1 Ownership classifications
+
+| Module | Observed role | Dependency notes |
+|---|---|---|
+| `StudioControls.tsx` | Aggregate implementation + compatibility surface | Retains shared split-shell implementation and many control families; toggle re-export cycle edge removed in this branch |
+| `StudioValueToggles.tsx` | Dedicated family implementation | Imports internal `StudioSplitShell` from aggregate; public barrel exports this module directly |
+| `StudioTextInput.tsx` | Canonical input implementation | Standalone family; imports tokens and its CSS |
+| `StudioTextArea.tsx` | Canonical textarea implementation | Standalone family; imports tokens and entry CSS |
+| `StudioSplitTextInput.tsx` | Compatibility re-export facade | Split input implementation remains in aggregate |
+| `StudioDropdown.tsx`, `StudioSimpleDropdown.tsx` | Deprecated compatibility facades | Both re-export aggregate implementations |
+| `StudioIconRailTextInput.tsx` | Deprecated naming alias facade | Maps legacy icon-rail names to split-input exports |
+| `StudioBarToggleTooltip.tsx` | Standalone leaf primitive | React + dedicated CSS only |
+| `StudioChatComposerDock.tsx`, `StudioChatResponseShell.tsx` | Standalone composition/presentation primitives | React + dedicated CSS only; no primitive-module imports observed |
+| `StudioComponentGrid.tsx` | Standalone layout primitive | React + entry CSS only |
+| `StudioDashboardPrimitives.tsx` | Standalone dashboard/icon/metric primitive family | React, Lucide, tokens and CSS; no aggregate import observed |
+| `StudioDataVisualModule.tsx` | Standalone data-visual composition | React + entry and module CSS; no primitive-module import observed |
+| `StudioIconTitleModule.tsx`, `StudioInterModule.tsx`, `StudioLedBadgeTab.tsx`, `StudioResponseMetaRow.tsx`, `StudioSpectrumSurface.tsx` | Standalone presentation/module primitives | React, tokens where needed, and dedicated CSS; no aggregate import observed |
+| `StudioSplitAccordion.tsx` | Standalone interactive/layout primitive | React + entry and module CSS; no primitive-module import observed |
+| `StudioTagEditorBox.tsx` | Standalone tag-editor field primitive | React + tokens + dedicated CSS |
+| `StudioWordCounter.ts` | Standalone utility | No imports observed |
+| `useStudioInteractionFocus.ts`, `useStudioMenuPresence.ts` | Shared hooks/helpers | Leaf helpers; no aggregate dependency observed in their own source |
+| `StudioCalendarPrimitives.tsx` | Compound primitive family | Imports closeable/spectrum tags from aggregate |
+| `StudioInteractiveChecklist.tsx` | Compound interactive primitive | Imports tags, split/text inputs, top split module and checkbox from aggregate |
+| `StudioLabeledDoubleSideToggle.tsx` | Labeled toggle composition | Imports `StudioSideToggle` directly from dedicated value-toggle module |
+| `StudioLayoutBuilder.tsx` | High-level composition/orchestration module | Imports aggregate controls, value toggles, component grid, panel module, split accordion, text input and textarea |
+| `StudioMultiSectionModule.tsx`, `StudioPanelModule.tsx` | Module compositions | Both import `StudioTextBox` from aggregate |
+| `StudioResourceSplitButton.tsx` | Compound split-button composition | Imports spectrum tag and split icon section from aggregate |
+| `StudioTagInputEditor.tsx` | Compound tag editor | Imports tags/square icon button/text input from aggregate and composes `StudioTagEditorBox` |
+| `StudioUploadFrame.tsx` | Compound upload composition | Imports internal `StudioSplitShell` and other controls from aggregate |
+| `StudioVideoCatalogDropdown.tsx` | Compound video-selection dropdown | Imports split-shell/field/tag controls from aggregate, value toggles, and menu-presence hook |
+
+### 11.2 Dependency-direction findings
+
+The inspected composition edges are predominantly one-way from compound modules toward shared primitive implementations:
+
+- `StudioLayoutBuilder` is the broadest composition hub in this pass. It consumes several independently owned primitives; this is expected composition, not evidence that those primitives should be merged into it.
+- `StudioCalendarPrimitives`, `StudioInteractiveChecklist`, `StudioMultiSectionModule`, `StudioPanelModule`, `StudioResourceSplitButton`, `StudioTagInputEditor`, `StudioUploadFrame` and `StudioVideoCatalogDropdown` depend on the aggregate for shared building blocks.
+- `StudioLabeledDoubleSideToggle` and `StudioLayoutBuilder` use the dedicated toggle module directly. This supports keeping the toggle implementation and its public barrel ownership in `StudioValueToggles.tsx`.
+- The standalone modules listed above do not import the aggregate in their own source. They should not be folded into `StudioControls.tsx` merely because they are part of the same visual system.
+- The old toggle back-edge has been removed from `StudioControls.tsx`; this pass did not identify another reciprocal import from the inspected standalone leaf modules back into the compound consumers.
+
+**Important limitation:** this is not proof that the entire TypeScript project is cycle-free. It does not resolve all re-export chains, dynamic imports, package aliases, type-only graph subtleties or transitive imports outside the inspected directory. Run the repository registry and compiler/typecheck locally to establish the complete graph.
+
+### 11.3 Consolidation and risk register
+
+| Finding | Classification | Recommended action |
+|---|---|---|
+| Aggregate remains a large shared implementation and dependency target | Architectural concentration | Extract by ownership family only after tests and CSS contracts move with it |
+| Multiple composition modules import shared aggregate controls | Expected shared dependency, with coupling cost | Preserve composition boundaries; do not duplicate shared controls into each consumer |
+| Dropdown and split-input entry files re-export aggregate implementations | Compatibility facades | Retain until consumer and external API migration is proven; later align implementation ownership with facade path |
+| Tag editor has a standalone box primitive plus compound input editor | Layered composition | Keep the lower-level box and higher-level editor distinct; do not classify as duplicate |
+| LayoutBuilder consumes multiple module families | Composition hub | Keep as orchestration; avoid moving its dependencies into the builder |
+| Standalone visual modules have dedicated CSS and no primitive imports | Independent leaf ownership | Keep separate; audit their CSS and public exports independently |
+| Aggregate exports and public barrel are not a one-to-one ownership map | API/implementation split | Continue the public-barrel matrix and classify each export as canonical, alias, wrapper or compatibility path |
+
+### 11.4 Next audit order
+
+1. Regenerate the full TypeScript registry on a local checkout of this exact branch; retain JSON output and inspect unresolved imports, export chains, cycles and consumers.
+2. Build an explicit family ownership ledger for aggregate exports: implementation file, public export path, compatibility alias, direct consumers, catalog specimen and test owner.
+3. Audit the high-coupling composition modules in this order: `StudioLayoutBuilder`, `StudioVideoCatalogDropdown`, `StudioUploadFrame`, `StudioInteractiveChecklist`, `StudioTagInputEditor`.
+4. Audit dedicated standalone families and their CSS/test ownership without merging them into the aggregate.
+5. Only then propose extractions, each as a separate test-backed change with before/after dependency and visual parity evidence.
+
+**Verification status for this update:** source import/export declarations were retrieved from the named audit branch and inspected. No local registry run, Node/Vitest test, TypeScript typecheck, production build, browser interaction or computed-style capture was performed. No source implementation or CSS was changed in this pass.
