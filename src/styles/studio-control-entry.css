@@ -54,3 +54,6 @@
 
 /* Closeable badge text contract (centring, global weight, stroke = text colour). Loaded after the refinements sheet. */
 @import "./studio-closeable-badge-text.css";
+
+/* Square icon button group: single divider system, sections sum to the group width. */
+@import "./studio-square-icon-group-dividers.css";

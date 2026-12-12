@@ -1,0 +1,64 @@
+/* Square icon button group: ONE divider system.
+   Group width (studio-split-icon-section.css section 5) = n faces + (n + 1) strokes, where a face is
+   (tier height - 2 strokes) square. Sections therefore must be: first = 1 face, every other = divider + 1 face.
+   Earlier sheets sized every section a full tier height and drew the divider twice (border-right and ::before),
+   which pushed the row past the group width: dividers looked doubled and the last icon was clipped. */
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] {
+  --vt-group-stroke: var(--vt-icon-group-stroke, var(--vt-studio-control-stroke, 3px));
+  --vt-group-face: calc(var(--vt-icon-group-size, var(--vt-studio-control-height, 44px)) - 2 * var(--vt-group-stroke));
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]) {
+  position: relative;
+  box-sizing: border-box !important;
+  flex: 0 0 var(--vt-group-face) !important;
+  width: var(--vt-group-face) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):not(:first-child) {
+  flex-basis: calc(var(--vt-group-face) + var(--vt-group-stroke)) !important;
+  width: calc(var(--vt-group-face) + var(--vt-group-stroke)) !important;
+  padding-left: var(--vt-group-stroke) !important;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]):not(:first-child)::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--vt-group-stroke);
+  background: #000;
+  pointer-events: none;
+}
+html body div.vt-studio-square-icon-button-group[data-vt-studio-square-icon-button-group="true"] > :is(button, [data-vt-studio-square-icon-button="true"]) > [data-vt-studio-button-face] {
+  display: grid;
+  place-items: center;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent;
+}
