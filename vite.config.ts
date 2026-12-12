@@ -159,6 +159,7 @@ export default defineConfig(() => ({
       'viewtube-system-convergence.onrender.com',
       'publisher-3n7h.onrender.com',
       'viewtube-em7u.onrender.com',
+      'viewtube-1-tpz3.onrender.com',
     ],
   },
   // Pre-bundle the heavy dependency graphs used on first paint so cold dev
