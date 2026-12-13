@@ -78,20 +78,29 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     expect(missing, `Public exports with no catalog specimen: ${missing.join(", ")}`).toEqual([])
   })
 
-  it("provides eleven options for each standard dropdown design and twelve video records", () => {
+  it("provides eight additional rows to every dropdown design and keeps long menus scrollable", () => {
     const catalogSource = catalog
-    expect(catalogSource.match(/value: "balanced"/g)?.length).toBeGreaterThan(0)
-    expect(catalogSource).toContain('value: "option-k"')
-    expect(catalogSource).toContain('value: "archived"')
-    expect(catalogSource).toContain('id: "catalog-12"')
+    const countObjectRows = (arrayName: string, fromIndex = 0) => {
+      const declaration = catalogSource.indexOf(arrayName, fromIndex)
+      const open = catalogSource.indexOf("[", declaration)
+      const close = catalogSource.indexOf("]", open)
+      return [...catalogSource.slice(open, close).matchAll(/\{\s*(?:value|id):/g)].length
+    }
+    const familyStart = catalogSource.indexOf("const ConfirmedStudioDropdownFamily")
+    const directLegendStart = catalogSource.indexOf('<StudioLegendMultiDropdown label="VIDEOS"')
+    const directLegendEnd = catalogSource.indexOf("/>", directLegendStart)
+    expect(countObjectRows("const dropdownOptions =")).toBe(11)
+    expect(countObjectRows("const options =", familyStart)).toBe(11)
+    expect(countObjectRows("const multiOptions =", familyStart)).toBe(11)
+    expect(countObjectRows("const CHEVRON_DROPDOWN_OPTIONS =")).toBe(11)
+    expect([...catalogSource.slice(directLegendStart, directLegendEnd).matchAll(/\{\s*value:/g)]).toHaveLength(10)
+    expect(countObjectRows("const CATALOG_DROPDOWN_VIDEOS =")).toBe(12)
     expect(catalogSource).toContain('duration: "18:42"')
     expect(catalogSource).toContain('status: "FEATURED"')
-    expect(catalogSource).toContain('value: "k", label: "OPTION K"')
     const controlStyles = read("src/styles/studio-control-system.css")
-    expect(controlStyles).toContain(".vt-studio-dropdown-menu")
     expect(controlStyles).toMatch(/\.vt-studio-dropdown-menu\s*\{[^}]*max-height:\s*min\(280px,\s*45vh\)[^}]*overflow-y:\s*auto/s)
+    expect(controlStyles).toMatch(/\.vt-studio-legend-menu\s*\{[^}]*max-height:[^}]*overflow:\s*auto/s)
     const videoStyles = read("src/styles/studio-video-catalog-dropdown.css")
-    expect(videoStyles).toContain(".vt-studio-video-catalog-menu__list")
     expect(videoStyles).toMatch(/\.vt-studio-video-catalog-menu__list\s*\{[^}]*overflow-y:\s*auto/s)
   })
 
