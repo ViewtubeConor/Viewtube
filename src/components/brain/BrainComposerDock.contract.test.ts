@@ -7,7 +7,7 @@ const source = readFileSync(new URL("./BrainComposerDock.tsx", import.meta.url),
 /** Declarations only, with comments stripped, so prose in a comment can never satisfy or break a rule. */
 const declarations = styles.replace(/\/\*[\s\S]*?\*\//g, "")
 
-describe("Brain composer Studio contract", () => {
+describe("Brain composer layout contract", () => {
   it("is layout-only: Studio Controls own fill, border, type, focus and motion", () => {
     for (const property of [
       "background",
@@ -68,8 +68,8 @@ describe("Brain composer Studio contract", () => {
 
   it("lets the tools row share the full width and never clips a focus ring", () => {
     const tray = declarations.slice(
-      declarations.indexOf(".vt-studio-chat-composer-dock__tray {"),
-      declarations.indexOf(".vt-studio-chat-composer-dock__tray > *"),
+      declarations.indexOf(".vt-brain-composer-tools {"),
+      declarations.indexOf(".vt-brain-composer-tools > *"),
     )
     expect(tray).toContain("display: flex")
     expect(tray).toContain("align-items: stretch")
@@ -96,7 +96,7 @@ describe("Brain composer Studio contract", () => {
     expect(source).toContain("StudioTextArea")
     expect(source).toContain("StudioSplitTwoLineButton")
     expect(source).toContain("StudioSquareIconButton")
-    expect(source).toContain("StudioChatComposerDock")
+    expect(source).not.toContain("StudioChatComposerDock")
     expect(source).toContain("TOOLBOX_PALETTE")
     expect(source).not.toMatch(/<textarea[\s>]/)
     expect(source).not.toMatch(/<button[\s>]/)

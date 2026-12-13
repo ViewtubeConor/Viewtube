@@ -145,7 +145,7 @@ select[data-vt-studio-control] {
   padding-right: 36px;
 }
 
-button[data-vt-studio-control]:not(.vt-studio-legend-trigger):not(.vt-studio-44-switch):not(.vt-studio-44-choice):not(.vt-studio-vertical-word-toggle):not([data-vt-studio-button="true"]):not([data-vt-studio-action-button="true"]) {
+button[data-vt-studio-control]:not(.vt-studio-legend-trigger):not(.vt-studio-44-switch):not(.vt-studio-44-choice):not(.vt-studio-vertical-word-toggle):not([data-vt-studio-button="true"]) {
   display: inline-flex;
   min-width: 0;
   min-height: var(--vt-studio-control-height);
@@ -169,7 +169,7 @@ button[data-vt-studio-control]:not(.vt-studio-legend-trigger):not(.vt-studio-44-
   
 }
 
-button[data-vt-studio-control][data-size="compact"]:not(.vt-studio-legend-trigger):not(.vt-studio-44-switch):not(.vt-studio-44-choice):not(.vt-studio-vertical-word-toggle):not([data-vt-studio-button="true"]):not([data-vt-studio-action-button="true"]) { font-size: 24px; padding: 0 8px; }
+button[data-vt-studio-control][data-size="compact"]:not(.vt-studio-legend-trigger):not(.vt-studio-44-switch):not(.vt-studio-44-choice):not(.vt-studio-vertical-word-toggle):not([data-vt-studio-button="true"]) { font-size: 24px; padding: 0 8px; }
 [data-vt-studio-button-icon] { display: grid; place-items: center; }
 
 [data-vt-studio-control][data-tone="neutral"] { --vt-studio-control-accent: #fff; }
@@ -337,7 +337,6 @@ button[data-vt-studio-control][data-dropdown-trigger="true"] {
   text-overflow: clip;
   white-space: nowrap;
 }
-
 
 .vt-studio-dropdown[data-size="compact"] {
   --vt-studio-control-height: 28px;
@@ -1267,7 +1266,6 @@ button[data-vt-studio-button="true"][data-split-left="true"] {
   
 }
 
-
 button[data-vt-studio-button="true"][data-size="standard"] {   }
 
 button[data-vt-studio-button="true"][data-size="compact"] {
@@ -1286,36 +1284,6 @@ button[data-vt-studio-button="true"][data-icon-size-variant="moderate"][data-siz
 button[data-vt-studio-button="true"][data-icon-size-variant="moderate"][data-size="compact"] { --vt-studio-control-icon-size:22px; --vt-studio-control-icon-stroke:1.35; }
 button[data-vt-studio-button="true"][data-icon-size-variant="large"][data-size="standard"] { --vt-studio-control-icon-size:38px; --vt-studio-control-icon-stroke:1.9; }
 button[data-vt-studio-button="true"][data-icon-size-variant="large"][data-size="compact"] { --vt-studio-control-icon-size:24px; --vt-studio-control-icon-stroke:2.0; }
-/* StudioActionButton defaults to Supreme and follows the shared interactive size tiers. */
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] {
-  --vt-studio-control-height: 60px; --vt-studio-control-stroke: 3px; --vt-studio-control-radius: 6px;
-  appearance: none; box-sizing: border-box; display: inline-flex; align-items: stretch; justify-content: stretch;
-  min-height: var(--vt-studio-control-height, 60px); height: var(--vt-studio-control-height, 60px); padding: 0; border: 0; border-radius: var(--vt-studio-control-radius, 6px); background: transparent;
-   overflow: visible; color: #000;
-  
-}
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"][data-size="supreme"] { --vt-studio-control-height: 60px; --vt-studio-control-stroke: 3px; --vt-studio-control-radius: 6px; --vt-studio-control-font-size: var(--vt-studio-supreme-font-size, 52px); --vt-studio-control-text-stroke: var(--vt-studio-supreme-text-stroke, 1px); --vt-studio-control-secondary-outline-width: var(--vt-studio-supreme-secondary-outline-width, var(--vt-studio-supreme-focus-outline-width, 1.95px)); }
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"][data-size="standard"] { --vt-studio-control-height: 44px; --vt-studio-control-stroke: 3px; --vt-studio-control-radius: 6px; --vt-studio-control-font-size: var(--vt-studio-standard-font-size, 38px); --vt-studio-control-text-stroke: var(--vt-studio-standard-text-stroke, 1px); --vt-studio-control-secondary-outline-width: var(--vt-studio-standard-secondary-outline-width, 1.95px); }
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"][data-size="compact"] { --vt-studio-control-height: 28px; --vt-studio-control-stroke: 2px; --vt-studio-control-radius: 4px; --vt-studio-control-font-size: var(--vt-studio-compact-font-size, 24px); --vt-studio-control-text-stroke: var(--vt-studio-compact-text-stroke, .5px); --vt-studio-control-secondary-outline-width: var(--vt-studio-compact-secondary-outline-width, 1.3px); }
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {
-  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: var(--vt-studio-space-unit, 4px);
-  width: 100%; min-width: 0; min-height: var(--vt-studio-control-height, 60px); height: var(--vt-studio-control-height, 60px); padding: 4px 8px;
-  border: var(--vt-studio-control-stroke, 3px) solid #000; border-radius: var(--vt-studio-control-radius, 6px);
-  background: var(--vt-studio-control-accent, var(--pair-a));  color: #000;
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: var(--vt-studio-control-font-size, 52px); font-weight: 1000; line-height: 1; letter-spacing: 0;
-  text-transform: uppercase; -webkit-text-stroke: var(--vt-studio-supreme-text-stroke, 1px) currentColor;
-  
-}
-
-
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:focus-visible { outline: var(--vt-studio-control-secondary-outline-width, var(--vt-studio-supreme-secondary-outline-width, 1.95px)) solid var(--vt-studio-control-secondary, var(--pair-b)); outline-offset: 0; }
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:disabled { cursor: not-allowed; opacity: .5; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  button[data-vt-studio-control="true"][data-vt-studio-action-button="true"],
-  button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {  }
-}
-
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] { position:relative; z-index:1; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; gap:var(--vt-studio-space-unit, 4px); width:100%; min-width:0; max-width:100%; height:100%; min-height:100%; flex:1 1 auto; padding:0 10px; border:var(--vt-studio-control-stroke) solid #000; border-radius:var(--vt-studio-control-radius); background:var(--vt-studio-control-accent,var(--pair-a));  color:#000; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; font-size:var(--vt-studio-control-font-size,38px); font-weight:var(--vt-studio-control-font-weight,1000); line-height:var(--vt-studio-control-line-height,1); letter-spacing:var(--vt-studio-control-letter-spacing, 0); text-transform:var(--vt-studio-control-text-transform,uppercase); -webkit-text-stroke:var(--vt-studio-control-text-stroke,1px) currentColor; transform:none;  }
 /* Compact text buttons follow the global row-fill default; square icon buttons retain their fixed geometry. */
 button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="true"]):not(.vt-studio-square-icon-button) {
@@ -1335,8 +1303,6 @@ button[data-vt-studio-button="true"][data-size="compact"]:not([data-split-left="
   padding-inline: 8px;
   font-size: 24px;
 }
-
-
 
 
 
@@ -1408,7 +1374,6 @@ button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"] > [data
 button[data-vt-studio-square-icon-button="true"][data-icon-variant="v4"] [data-vt-studio-button-icon] svg {
   stroke: currentColor;
 }
-
 
 /* Sole split-left geometry contract: rail equals control height and divider uses the shared stroke token. */
 button[data-vt-studio-button="true"][data-split-left="true"] { appearance:none; display:inline-flex; width:100%; padding:0; border:0; outline:0; background:transparent; overflow:visible; }
@@ -1552,12 +1517,10 @@ button[data-vt-studio-button="true"][data-split-left="true"] [data-vt-studio-spl
   width: calc(var(--vt-word-toggle-handle-width, 16px) * var(--vt-word-toggle-handle-width-scale, 1));
 }
 
-
 /* Single-line inputs inherit global standard/compact heights; textareas keep the multiline surface.
    Select height is governed by its existing size-token contract above. */
 select[data-vt-studio-control="true"] { height: var(--vt-studio-control-height); }
 textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"] { min-height: var(--vt-studio-textarea-min-height, 92px); }
-
 
 /* Complete Primitive Catalog word-toggle layout: three skin specimens per size.
    Standard skins stack; compact skins form a centered three-up row. */
@@ -1598,7 +1561,6 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"] { 
     overflow-x: auto !important;
   }
 }
-
 
 /* Square Icon Button interaction effects.
    Geometry, press movement, palette pairing and focus remain owned by the canonical Studio button.
@@ -1828,7 +1790,6 @@ button[data-vt-studio-square-icon-button="true"][data-success="true"] [data-vt-s
   }
 }
 
-
 /* Documented global-rule exception: donor-exact Vault Spectrum Tags.
    Keep this separate from the 44px / 28px control lattice. */
 .vt-studio-spectrum-tag {
@@ -1890,7 +1851,6 @@ button[data-vt-studio-square-icon-button="true"][data-success="true"] [data-vt-s
   .vt-studio-spectrum-tag.is-selected { animation: none; transition: none; transform: none; }
 }
 
-
 /* Play/Pause split-left variant: use the canonical split-left button and selected
    palette swap, while measuring both labels in one shared grid cell. */
 button[data-vt-studio-play-pause="true"] [data-vt-studio-play-pause-label-grid] {
@@ -1941,13 +1901,11 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
 @media (prefers-reduced-motion: reduce) {
 }
 
-
 /* Checkmark and wide-X checkbox faces follow the standard 44px control radius.
    Rectangular radios retain their separate reference-specific 7.333px geometry. */
 .vt-studio-44-choice.is-checkbox.is-rect {
   border-radius: 6px !important;
 }
-
 
 /* Closeable Badge + Tag Editor: named dense-control exceptions.
    Colors resolve from the owning --pair-a / --pair-b colorway. */
@@ -2198,7 +2156,6 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   .vt-studio-tag-editor__square-action:active:not(:disabled) { transform: none; }
 }
 
-
 /* Tag editor surface: use the canonical Studio textarea treatment rather than a loose tag row. */
 .vt-studio-tag-editor {
   box-sizing: border-box;
@@ -2248,13 +2205,11 @@ button[data-vt-studio-circle-icon-button="true"] > [data-vt-studio-button-face] 
   height: 28px;
 }
 
-
 /* Simple dropdown is a visual variant of the shared Studio dropdown family. */
 .vt-studio-dropdown.is-simple .vt-studio-dropdown-menu { background: color-mix(in srgb, var(--pair-a) 50%, white) !important; }
 .vt-studio-dropdown.is-simple .vt-studio-dropdown-option { background: white !important; }
 .vt-studio-dropdown.is-simple .vt-studio-dropdown-option[aria-selected="true"] { background: var(--pair-b) !important; }
 .vt-studio-tag-editor__square-action[data-size="compact"] { width: 28px; min-width: 28px; height: 28px; min-height: 28px; border-width: 2px; border-radius: 4px; }
-
 
 /* Studio square-button motion family — scoped to the canonical Studio Controls primitive. */
 button[data-vt-studio-square-icon-button="true"] > [data-vt-studio-button-face] {
@@ -2405,7 +2360,6 @@ button[data-vt-studio-square-icon-button="true"].is-effect-download[data-icon-ac
   42%, 82% { transform: rotate(-7deg); }
 }
 
-
 /* Canonical feature icon motions; animation stays on inner icon layers. */
 button[data-vt-studio-square-icon-button="true"].is-effect-heart-pop[data-pop="true"] [data-vt-square-icon-current],
 button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-pop="true"] [data-vt-square-icon-current] {
@@ -2540,7 +2494,6 @@ button[data-vt-studio-square-icon-button="true"] [data-vt-lock-shackle].is-unloc
   }
 }
 
-
 /* Choice controls must occupy the full 44px standard control height. */
 .vt-studio-44-choice {
   box-sizing: border-box;
@@ -2548,7 +2501,6 @@ button[data-vt-studio-square-icon-button="true"] [data-vt-lock-shackle].is-unloc
   min-height: 44px;
 }
 .vt-studio-44-choice.is-checkbox { border-radius: 44px; }
-
 
 /* Follow-up visual certification: icon geometry, fixed-label parity, and lingering heart feedback. */
 button[data-vt-studio-square-icon-button="true"][data-icon-preset="lock-unlock"] [data-vt-square-morph-face] svg { overflow: visible; }
@@ -2591,11 +2543,9 @@ button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[dat
   button[data-vt-studio-square-icon-button="true"].is-effect-pop-on-activation[data-icon-preset="heart"][data-pop="true"]::after { animation-duration: .01ms !important; }
 }
 
-
 /* Canonical Studio button defaults: the control shell and hit target remain stationary.
    Approved icon-only effects are scoped to their own inner layers. */
 button[data-vt-studio-button="true"],
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] {
   
   transform: none !important;
   
@@ -2607,31 +2557,25 @@ button[data-vt-studio-button="true"]:not([data-vt-studio-square-icon-button="tru
   display: none !important;
 }
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face],
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {
   transform: none !important;
   
 }
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button):hover:not(:disabled),
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:hover:not(:disabled) {
   transform: none !important;
 }
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button):active:not(:disabled),
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:active:not(:disabled) {
   transform: none !important;
   
 }
 button[data-vt-studio-button="true"][data-size="compact"],
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"][data-size="compact"] {
-  
-  
+
 }
 
 /* Explicit non-button exceptions: these are fields/indicators,
 not button faces.
    Preserve visible focus via outlines rather than shadow strokes. */
 [data-vt-studio-control]:is(input, textarea, select){
-  
-  
+
 }
 [data-vt-studio-control]:is(input, textarea, select):focus-visible {
   outline: var(--vt-studio-control-focus-outline-width, calc(var(--vt-studio-control-stroke, 3px) * .65)) solid
@@ -2681,7 +2625,6 @@ documented,
 and explicitly approved. */
 [data-vt-studio-control],
 [data-vt-studio-button],
-[data-vt-studio-action-button],
 .vt-studio-split-left-badge,
 .vt-studio-split-right-badge,
 .vt-studio-double-split-badge,
@@ -2689,27 +2632,22 @@ and explicitly approved. */
 .vt-studio-closeable-badge,
 .vt-studio-tag-editor,
 .vt-studio-tag-editor__square-action{
-  
-  
+
   
 }
 [data-vt-studio-control]::before,
 [data-vt-studio-control]::after,
 [data-vt-studio-button]::before,
 [data-vt-studio-button]::after,
-[data-vt-studio-action-button]::before,
-[data-vt-studio-action-button]::after,
 .vt-studio-split-left-badge::before,
 .vt-studio-split-left-badge::after,
 .vt-studio-split-right-badge::before,
 .vt-studio-split-right-badge::after,
 .vt-studio-double-split-badge::before,
 .vt-studio-double-split-badge::after {
-  
-  
+
   
 }
-
 
 /* Center split-left action labels in the same usable text region as StudioButton.
    The icon rail and its divider occupy their own column and never bias the label. */
@@ -2726,18 +2664,14 @@ button[data-vt-studio-button="true"] [data-vt-studio-split-label] > * {
   height: min(var(--vt-studio-control-icon-size, 10px), 70%);
 }
 
-
 /* Global shell policy: keep surfaces flat without suppressing inner-state motion.
    Motion belongs to control indicators/labels in studio-control-motion.css; shells stay stationary. */
 [data-vt-studio-control]:not(input):not(textarea):not(select),
 [data-vt-studio-button],
-[data-vt-studio-action-button],
 [data-vt-studio-control]::before,
 [data-vt-studio-control]::after,
 [data-vt-studio-button]::before,
 [data-vt-studio-button]::after,
-[data-vt-studio-action-button]::before,
-[data-vt-studio-action-button]::after,
 .vt-studio-split-left-badge,
 .vt-studio-split-right-badge,
 .vt-studio-double-split-badge,
@@ -2749,11 +2683,9 @@ button[data-vt-studio-button="true"] [data-vt-studio-split-label] > * {
   text-shadow: none !important;
 }
 
-
 /* Retire legacy pseudo-faces that existed only to paint offset shadow copies.
    Keep approved square-icon after-layer animation hooks intact. */
 button[data-vt-studio-button="true"]::before,
-button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::before,
 [data-vt-studio-control]:not(button[data-vt-studio-square-icon-button="true"])::before,
 .vt-studio-split-left-badge::before,
 .vt-studio-split-left-badge::after,
@@ -2767,7 +2699,6 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
   display: none !important;
 }
 
-
 /* Confirmed Primitive flat-control contract (2026-10-16).
    Global defaults: stationary geometry, no shell shadows. */
 :where([data-vt-studio-control="true"]) {
@@ -2778,7 +2709,6 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
 }
 :where(
   button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face],
-  button[data-vt-studio-control="true"][data-vt-studio-action-button="true"] > [data-vt-studio-action-face],
   .vt-studio-split-left-badge__face,
   .vt-studio-split-right-badge__face,
   .vt-studio-double-split-badge__face,
@@ -2793,8 +2723,6 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
 :where(
   button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button):hover:not(:disabled),
   button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button):active:not(:disabled),
-  button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:hover:not(:disabled),
-  button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]:active:not(:disabled)
 ) {
   box-shadow: none !important;
   transform: none !important;
@@ -2820,7 +2748,6 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
 @media (prefers-reduced-motion: reduce) {
   :where(
     button[data-vt-studio-button="true"],
-    button[data-vt-studio-control="true"][data-vt-studio-action-button="true"],
     .vt-studio-split-left-badge,
     .vt-studio-split-right-badge,
     .vt-studio-double-split-badge,
@@ -2833,7 +2760,6 @@ button[data-vt-studio-control="true"][data-vt-studio-action-button="true"]::befo
     translate: none !important;
   }
 }
-
 
 
 /* Split-badge border ownership fix (2026-10-17).
@@ -3138,7 +3064,6 @@ button[data-vt-studio-button="true"][data-size="compact"]:is([data-split-left="t
   padding-inline: 8px;
 }
 
-
 /* Canonical layout-only spacing: never apply this token as primitive padding/inset. */
 :root {
   --vt-studio-space-unit: 4px;
@@ -3173,7 +3098,6 @@ button[data-vt-studio-button="true"]:active,
 button[data-vt-studio-button="true"]:focus-visible {
   transform: none;
 }
-
 
 /* =============================================================================
    AUTHORITATIVE PRIMITIVE RESTORATION — 2026-10-17
@@ -3242,7 +3166,6 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   }
 }
 
-
 /* Default split-left state: primary fill belongs to the text/label pane;
    the icon rail remains secondary. Selected/pressed state colors stay owned
    by the existing selected-state rules above. */
@@ -3252,7 +3175,6 @@ html body button[data-vt-studio-button="true"]:is([data-split-left="true"], [dat
   -webkit-text-fill-color: #000;
   -webkit-text-stroke-color: #000;
 }
-
 
 /* Split-left face: remove the inner grid track's default minimum and make
    the text pane occupy the entire remainder after the square icon rail.
@@ -3279,7 +3201,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   justify-content: center;
   overflow: hidden;
 }
-
 
 /* Canonical StudioCounter: one primitive with left, right, and double layouts.
    Geometry comes from the global 60/44/28/12 size lattice; no legacy stepper rules. */
@@ -3743,7 +3664,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
 .vt-studio-left-counter__rail[data-rail="start"] { border-right: var(--vt-studio-control-stroke, 3px) solid #000; }
 /* Left-counter focus inherits the stable value-area fill; only the glyph changes. */
 
-
 /* Canonical Studio Upload Frame — canvas exception, pair-color driven, flat shell. */
 @property --vt-studio-upload-angle {
   syntax: "<angle>";
@@ -3952,7 +3872,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   }
 }
 
-
 /* Studio control refinement pass: keep side-counter actions truly equal-height. */
 .vt-studio-side-counter__actions {
   grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) !important;
@@ -3965,7 +3884,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   height: 100%;
   box-sizing: border-box;
 }
-
 
 /* Give slider numbers more of their available split-face width. */
 .vt-studio-double-split-slider [data-vt-studio-split-field] {
@@ -4043,13 +3961,11 @@ html body .vt-studio-44-switch:is(.is-on, .is-checked, [aria-checked="true"]) {
   background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) !important;
 }
 
-
 /* Button faces retain their component-specific default fill; only selected states are explicitly solid primary. */
 html body button[data-vt-studio-button="true"][data-selected="true"] > [data-vt-studio-button-face],
 html body button[data-vt-studio-button="true"][aria-pressed="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) !important;
 }
-
 
 /* Dropdown parity: square split rail, trailing chevron without a divider,
    and the same framed menu treatment as multi-select dropdowns. */
@@ -4158,7 +4074,6 @@ html body .vt-studio-44-choice.is-color-swap.is-on.is-checkbox svg {
 html body .vt-studio-44-choice.is-white-indicator.is-checkbox svg { stroke: #fff !important; }
 html body .vt-studio-44-choice.is-black-indicator.is-checkbox svg { stroke: #000 !important; }
 
-
 /* Canonical four-skin color contract shared by switches, radios, and checkboxes.
    The control face remains stationary; only its paired fill/indicator colors transition. */
 button[data-vt-studio-control="true"].vt-studio-44-switch,
@@ -4206,13 +4121,11 @@ button[data-vt-studio-button="true"]:is([data-split-left="true"], [data-vt-studi
 
 
 
-
 /* Toolbox header word toggles use a neutral white track in every selection state.
    The moving indicator keeps its Studio pair color; only the track is neutralized. */
 .vt-studio-44-word-toggle.vt-toolbox-header-toggle-replacement {
   background: #fff !important;
 }
-
 
 /* Shared interaction-focus tokens: values mirror STUDIO_FOCUS_INTERACTION_TOKENS. */
 :root,
@@ -4291,7 +4204,6 @@ button[data-vt-studio-button="true"]:is([data-split-left="true"], [data-vt-studi
   outline-offset: var(--vt-studio-focus-outline-offset);
   color: var(--vt-studio-number-active-color);
 }
-
 
 
 /* Canonical vertical word toggle — isolated from single-line global control geometry. */
@@ -4505,7 +4417,6 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   padding: var(--vt-studio-textarea-micro-padding-block, 4px) var(--vt-studio-textarea-micro-padding-inline, 5px);
 }
 
-
 /* Vertical toolbox header toggles: canonical Blackfill compact variant.
    Keep this scoped to vertical header toggles; ordinary vertical controls are unchanged. */
 .vt-studio-vertical-word-toggle.vt-toolbox-header-toggle-replacement {
@@ -4650,7 +4561,6 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
   .vt-studio-brain-status-badge[data-active="true"] .vt-studio-brain-status-badge__ripple { animation: none; opacity: 0; }
 }
 
-
 /* Brain status indicator primitive: LED 64 + borderless badge 45 composition.
    Rectangular geometry; centered 1px black lens ring is 65% of LED diameter with a translucent white lens. */
 .vt-studio-brain-status {
@@ -4744,7 +4654,6 @@ textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="textarea"][da
     opacity: 0;
   }
 }
-
 
 /* Global Studio Controls label containment and V1–V7 button variant contract.
    This is primitive-owned behavior; specimen/catalog styles may arrange examples
@@ -4908,7 +4817,6 @@ html body button[data-vt-studio-button="true"][data-vt-studio-button-variant="v7
   width: 100%;
 }
 
-
 /* StudioButton V1–V7 authoritative face colors.
  * Apply color to the visible face, not only the button wrapper: generic pressed
  * state rules must never turn a primary variant into the secondary palette.
@@ -5022,7 +4930,6 @@ button[data-vt-studio-button="true"][data-size="micro"] > [data-vt-studio-button
 /* Click feedback scales only the glyph; the split shell and rail geometry stay fixed. */
 /* Global single-line Studio Control text contract: clip at the face, never ellipsize or spill. */
 [data-vt-studio-control]:not(input):not(textarea):not(select) :is(
-  [data-vt-studio-button-face], [data-vt-studio-action-face], [data-vt-studio-split-label],
   .vt-studio-legend-trigger-text, .vt-studio-control-label
 ) {
   overflow: hidden; white-space: nowrap; text-overflow: clip; line-height: 1;
@@ -5031,8 +4938,6 @@ button[data-vt-studio-button="true"][data-size="micro"] > [data-vt-studio-button
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face] {
   padding-inline: 4px; overflow: hidden; text-overflow: clip;
 }
-button[data-vt-studio-action-button="true"],
-button[data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {
   overflow: hidden; text-overflow: clip; max-width: 100%;
 }
 button[data-vt-studio-circle-icon-button="true"],
@@ -5058,7 +4963,6 @@ button[data-vt-studio-circle-icon-button="true"] {
 button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-button-face] {
   background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) !important;
 }
-
 
 /* Unified floating-label typography contract. Resting labels follow their field primitive + size;
    every risen label uses the same two shared tokens, independent of size or variant. */
@@ -5221,15 +5125,12 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] > [data-vt-studio-
   cursor: not-allowed;
 }
 
-
 /* Final global single-line button-face contract: clip, never ellipsize. */
 [data-vt-studio-control]:not(input):not(textarea):not(select) :is(
   [data-vt-studio-button-face],
-  [data-vt-studio-action-face],
   [data-vt-studio-split-label]
 ),
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button) > [data-vt-studio-button-face],
-button[data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {
   box-sizing: border-box;
   overflow: hidden;
   white-space: nowrap;
@@ -5240,10 +5141,8 @@ button[data-vt-studio-action-button="true"] > [data-vt-studio-action-face] {
 }
 
 button[data-vt-studio-button="true"]:not(.vt-studio-square-icon-button),
-button[data-vt-studio-action-button="true"] {
   overflow: hidden;
 }
-
 
 /* =============================================================================
    StudioTopSplitModule — split chrome above a white content body
@@ -5394,7 +5293,6 @@ button[data-vt-studio-action-button="true"] {
   background: #ffda47;
 }
 
-
 /* Split two-line button: preserve the canonical left split rail while stacking
    both label rows inside the flexible face. Typography still comes from the
    existing standard (18px) / compact (12px) two-line button rules above. */
@@ -5421,7 +5319,6 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-vt-
   white-space: nowrap;
   line-height: 1;
 }
-
 
 /* Collapsing split module: reuses the canonical split-module geometry and palette. */
 .vt-studio-collapsing-split-module > .vt-studio-collapsing-split-module__head {
@@ -5475,7 +5372,6 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-vt-
   outline: var(--vt-top-split-stroke, 3px) solid var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   outline-offset: 0;
 }
-
 
 /* Two-line collapsing module header: canonical split rails, two clear text rows.
    The header keeps one size-bracket band and the copy inset, type scale, weight
@@ -5534,7 +5430,6 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-vt-
   text-transform: none;
 }
 
-
 /* Studio Controls shared field + family corrections.
    Keep character fill and glyph stroke sourced from the same state token. */
 [data-vt-studio-control] {
@@ -5566,7 +5461,6 @@ button[data-vt-studio-button="true"][data-vt-studio-button-lines="two"][data-vt-
   outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)) solid var(--vt-field-secondary, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)));
   outline-offset: 0;
 }
-
 
 /* Geometry invariants shared by the counter and split-control families. */
 .vt-studio-counter__value,
@@ -5706,7 +5600,6 @@ button[data-vt-studio-button="true"].vt-studio-double-split-button:is([data-sele
   background:var(--vt-studio-control-accent,var(--pair-a,#36e0f6));
 }
 
-
 /* 2026-10-27 repair: intermodules are full-bleed within their owning content
    region. Keep the 4px Studio spacing token for intentional composition gaps;
    do not apply it as an extra inset inside the intermodule anatomy. */
@@ -5761,7 +5654,6 @@ button[data-vt-studio-button="true"].vt-studio-double-split-button:is([data-sele
   box-sizing: border-box;
   flex: 0 0 auto;
 }
-
 
 /* =============================================================================
  * 2026-10-29 — Field + module geometry from HTML starter principles
@@ -6106,7 +5998,6 @@ button[data-vt-studio-play-pause="true"][aria-pressed="true"] [data-vt-studio-sp
 .vt-studio-double-split-badge > .vt-studio-double-split-badge__rail:last-child { margin-left: auto; }
 
 
-
 /* Field-state finalization: the focus fill, glyphs and perimeter share the
    master 500ms fade token. The explicit background-color rule wins over
    downstream textarea surface declarations without changing resting fill. */
@@ -6140,7 +6031,6 @@ html body textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="tex
   border-radius: max(0px, calc(var(--vt-studio-control-radius, 6px) - var(--vt-studio-control-stroke, 3px)));
   pointer-events: none;
 }
-
 
 /* Editable side counter: shell owns black perimeter; input owns only primary inset.
    No padding on the field host (that created the double-outline gap). */
@@ -6178,7 +6068,6 @@ html body textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="tex
 }
 
 
-
 /* StudioCounter interior divider ownership (2026-11-11).
    The split shell owns the perimeter. Its value face owns the two interior
    separators so the rail and panel cannot paint adjacent duplicate strokes. */
@@ -6201,7 +6090,6 @@ html body textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="tex
   min-width: 0;
   max-width: 100%;
 }
-
 
 /* Counter size-tier geometry is explicit at the shell boundary. The old
    compact/micro-only overrides left Supreme and Mini inheriting Standard
@@ -6368,7 +6256,6 @@ html body textarea[data-vt-studio-control="true"][data-vt-studio-field-kind="tex
   border-bottom-width: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px));
 }
 
-
 /* =============================================================================
    Final size-bracketed selection and icon geometry.
    The control shell owns tier metrics; these primitives only consume them.
@@ -6418,7 +6305,6 @@ button.vt-studio-44-choice.is-radio.is-round .vt-studio-44-dot,
 button.vt-studio-44-choice.is-checkbox.is-round {
   border-radius: 50%;
 }
-
 
 button.vt-studio-circle-icon-button[data-size="supreme"],
 button.vt-studio-square-icon-button[data-size="supreme"] {
@@ -6561,7 +6447,6 @@ button.vt-studio-square-icon-button:is(:hover, :focus-visible) [data-vt-square-t
     animation: none;
   }
 }
-
 
 /* Canonical circle face + horizontal five-button group geometry. */
 button.vt-studio-circle-icon-button > [data-vt-studio-button-face] {
@@ -6743,7 +6628,6 @@ button.vt-studio-resource-split-button:focus-visible {
   outline-offset: 0;
 }
 
-
 button.vt-studio-resource-split-button:hover {
   transform: translate(-1px, -1px);
   box-shadow: 3px 3px 0 #000;
@@ -6765,7 +6649,6 @@ html body button.vt-studio-resource-split-button.is-active[data-vt-studio-button
 }
 .vt-studio-resource-split-button .vt-resource-complete-tag { flex: 0 0 auto; }
 
-
 /* Expanded collapsing headers: paint one uninterrupted horizontal divider
    beneath the title and both split icon sections. */
 .vt-studio-collapsing-split-module[open] > .vt-studio-collapsing-split-module__head
@@ -6780,7 +6663,6 @@ html body button.vt-studio-resource-split-button.is-active[data-vt-studio-button
   height: var(--vt-top-split-stroke, var(--vt-studio-control-stroke, 3px));
   background: #000;
 }
-
 
 /* Check and X boxes are always square; circular geometry is reserved for radio controls. */
 button.vt-studio-44-choice.is-checkbox {
@@ -6853,7 +6735,6 @@ button.vt-studio-vertical-word-toggle[data-vt-studio-control="true"]:focus-visib
 .vt-studio-collapsing-split-module__disclosure > svg {
   margin: 0;
 }
-
 
 /* =============================================================================
    Overflow + layering contract (2026-11-30)

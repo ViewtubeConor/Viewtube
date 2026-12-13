@@ -1,6 +1,6 @@
 import React from "react"
 import "./BrainChatPrimitives.css"
-import { StudioBrainStatusBadge, StudioButton, StudioChatResponseShell } from "../../studio-ui"
+import { StudioBrainStatusBadge, StudioButton } from "../../studio-ui"
 
 export type BrainChatStatus = "ready" | "loading" | "partial" | "warning" | "error" | "unavailable"
 
@@ -70,11 +70,14 @@ export const BrainResponseLayout: React.FC<{
   bodyClassName?: string
   actionsClassName?: string
 }> = ({ title, children, header, attribution, status, headerMetadata, actions, footer, className = "", headerClassName = "", bodyClassName = "", actionsClassName = "" }) => (
-  <StudioChatResponseShell
+  <article
     data-vt-brain-component="BrainResponseLayout"
+    data-vt-brain-response-layout="true"
     aria-label={title}
-    className={`overflow-hidden ${className}`}
-    metadata={header ?? (
+    className={`vt-brain-response-layout overflow-hidden ${className}`}
+  >
+    <header data-slot="metadata">
+      {header ?? (
       <div className={`shrink-0 border-b-2 border-black px-3 py-2 ${headerClassName}`}>
         {attribution || status || headerMetadata ? (
           <div className="mb-1 flex min-w-0 flex-wrap items-center justify-between gap-1">
@@ -88,17 +91,17 @@ export const BrainResponseLayout: React.FC<{
         <BrainResponseSectionHeader title={title} />
       </div>
     )}
-    actions={(actions || footer) ? (
+    </header>
+    <div data-slot="response" data-vt-brain-part="response-layout-body" className={`flex min-w-0 flex-col gap-2 p-3 [overflow-wrap:anywhere] ${bodyClassName}`}>
+      {children}
+    </div>
+    {(actions || footer) ? (
       <>
         {actions ? <div className={`flex min-w-0 shrink-0 flex-wrap items-center gap-1 border-t-2 border-black px-3 py-1 ${actionsClassName}`}>{actions}</div> : null}
         {footer ? <div className="w-full min-w-0">{footer}</div> : null}
       </>
     ) : null}
-  >
-    <div data-vt-brain-part="response-layout-body" className={`flex min-w-0 flex-col gap-2 p-3 [overflow-wrap:anywhere] ${bodyClassName}`}>
-      {children}
-    </div>
-  </StudioChatResponseShell>
+  </article>
 )
 
 export const BrainResponseSectionHeader: React.FC<{

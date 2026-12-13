@@ -1,5 +1,5 @@
 /* Brain chat compositions — layout only; Studio owns control geometry.
- * Adjusted for StudioChatComposerDock / BrainComposerDock on current branch.
+ * Adjusted for the Brain-owned composer layout.
  */
 
 .vt-brain-chat-shell {
@@ -46,8 +46,7 @@
 }
 
 /* Dock owns border + padding — suppress shell chrome (mirrors studio-chat-composer-dock.css) */
-.vt-brain-chat-shell__composer:has([data-vt-studio-primitive="StudioChatComposerDock"]),
-.vt-brain-chat-shell__composer:has(.vt-studio-chat-composer-dock) {
+.vt-brain-chat-shell__composer:has([data-vt-brain-component="BrainComposer"]) {
   border-top: 0;
   padding: 0;
   background: transparent;

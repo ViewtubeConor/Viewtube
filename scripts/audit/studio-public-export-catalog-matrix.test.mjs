@@ -63,7 +63,7 @@ test("critical public primitives have direct representatives in the confirmed ca
     "StudioArrowToggle", "StudioSideToggle",
     "StudioDoubleSideToggle", "StudioBarToggle", "StudioSplitAccordion", "StudioPanelModule",
     "StudioDropdown", "StudioPublishingCard", "StudioLedBadgeTab",
-    "StudioChatComposerDock", "StudioChatResponseShell",
+    "StudioChatResponseShell",
     "StudioInput", "Studioarea", "Studiotoggle", "Studioswitch",
     "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow",
   ];
