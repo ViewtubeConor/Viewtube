@@ -52,12 +52,12 @@ describe("Brain composer layout contract", () => {
 
   it("makes the action rail exactly as tall as the field: stretch the row, pin Clear to the top and Send to the bottom", () => {
     const field = declarations.slice(
-      declarations.indexOf(".vt-brain-composer-dock .vt-brain-composer-field {"),
-      declarations.indexOf(".vt-brain-composer-dock .vt-brain-composer-field >"),
+      declarations.indexOf(".vt-brain-composer-field {"),
+      declarations.indexOf(".vt-brain-composer-field >"),
     )
     expect(field).toContain("align-items: stretch")
     const rail = declarations.slice(
-      declarations.indexOf(".vt-brain-composer-dock .vt-brain-composer-send-column {"),
+      declarations.indexOf(".vt-brain-composer-send-column {"),
       declarations.indexOf("/* Tools row"),
     )
     expect(rail).toContain("flex-direction: column")
