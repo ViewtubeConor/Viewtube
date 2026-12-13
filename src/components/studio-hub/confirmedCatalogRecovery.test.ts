@@ -42,7 +42,11 @@ describe("Confirmed Primitive Library recovery", () => {
   })
 
 
-  it("keeps retired chat compositions out of the active catalog", () => {\n    expect(catalogSource).not.toMatch(/StudioResponseMetaRow|StudioChatResponseShell|StudioChatComposerDock/)\n  })\n\n  it("imports every icon used by catalog specimens", () => {
+  it("keeps retired chat compositions out of the active catalog", () => {
+    expect(catalogSource).not.toMatch(/StudioResponseMetaRow|StudioChatResponseShell|StudioChatComposerDock/)
+  })
+
+  it("imports every icon used by catalog specimens", () => {
     const lucideImport = catalogSource.match(/import\s*\{([^}]+)\}\s*from\s*["']lucide-react["']/)
     const imported = (lucideImport?.[1] ?? "").split(",").map((name) => name.trim())
     for (const icon of ["Search", "Home", "Info", "Settings2", "Sparkles", "Check"]) expect(imported, icon).toContain(icon)
