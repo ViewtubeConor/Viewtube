@@ -17,7 +17,7 @@ import {
  INITIAL_CREATOR_INSIGHT_DEFINITIONS,
  buildInitialCreatorInsights,
 } from "../aiBrainInitialInsights"
-import { CHANNEL_CONTEXT_QUESTIONS } from "../../context/channelContextQuestions"
+import { CHANNEL_CONTEXT_QUESTIONS, OPENING_CHANNEL_CONTEXT_QUESTIONS, PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS } from "../../context/channelContextQuestions"
 import type { ChannelContextProfile } from "../../context/ChannelContextProfile"
 import { buildCreatorAnswerEvidenceRecords } from "../brain/CreatorAnswerEvidence"
 import {
@@ -137,7 +137,7 @@ describe("AI Brain creator intelligence rebuild", () => {
   expect(response.modules?.map((module) => module.title)).toContain("Title/Thumbnail Test")
   expect(`${response.body} ${response.modules?.map((module) => `${module.title} ${module.body}`).join(" ")}`).not.toMatch(/VT-SYNC|failed|Profile Confidence|What The Brain Learned|SEO Queue|\*\*|`/)
  })
- it("persists every canonical questionnaire answer locally and projects each answer into evidence", () => {
+ it("defines one 20-question profile with eight opening and twelve progressive questions", () => {\n  expect(CHANNEL_CONTEXT_QUESTIONS).toHaveLength(20)\n  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(8)\n  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(12)\n  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS.every((question) => question.required && question.stage === "opening")).toBe(true)\n  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS.every((question) => !question.required && question.stage === "progressive")).toBe(true)\n  expect(new Set(CHANNEL_CONTEXT_QUESTIONS.map((question) => question.contextField)).size).toBe(20)\n })\n\n it("persists every canonical questionnaire answer locally and projects each answer into evidence", () => {
   const profile: ChannelContextProfile = { identity: {}, goals: {}, audience: {}, content: {}, brand: {}, intelligence: {} }
   const mutable = profile as unknown as Record<string, Record<string, unknown>>
   const arrayFields = new Set(["subNiches", "competitors", "priorityRanking", "offers", "segments", "types", "bestFormats", "priorityThemes", "blockedThemes", "influences", "sources", "capabilities"])
