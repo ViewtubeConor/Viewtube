@@ -1,77 +1,85 @@
 # Brain Foundation Cleanup Plan
 
-**Status:** IMPLEMENTATION IN PROGRESS — Batches 1 and 2
-**Date:** 2026-12-14
-**Branch:** `feat/brain-onboarding-foundation-batch-1-2-2026-12-14`
+**Status:** Batches 1–4 implemented on linked feature branches; verification pending
+**Updated:** 2026-12-14
+**Base/default branch:** `fix/studio-controls-regression-recovery-2026-10-31`
+**Implementation PR:** [#127](https://github.com/ViewtubeConor/Viewtube/pull/127)
 **Parent authority:** [`docs/domains/BRAIN.md`](../BRAIN.md)
 **Audit baseline:** [Brain Evidence & Context](./EVIDENCE_AND_CONTEXT.md)
 
 ## Purpose
 
-Consolidate the existing creator onboarding and channel-context intake without creating another profile store, runtime, evidence store, or capability registry. Preserve working behavior and stored creator answers. Remove parallel definitions only after caller and compatibility checks.
+Consolidate creator onboarding and channel-context intake without creating another profile store, runtime, evidence store, or capability registry. Preserve working behavior and stored creator answers. Quarantine registered scaffolds instead of deleting them by filename or assumption.
 
 ## Decisions
 
 1. `src/context/channelContextQuestions.ts` is the sole canonical question registry.
-2. The canonical questionnaire contains 20 questions: 8 opening questions and 12 progressive questions.
-3. `ChannelContextProfile` remains the canonical structured creator/channel context shape.
+2. The canonical questionnaire contains 20 questions: 8 opening and 12 progressive.
+3. `ChannelContextProfile` remains the canonical structured creator/channel context.
 4. `src/services/aiBrainContext.ts` remains the existing local profile persistence and compatibility boundary for this phase.
-5. `ChannelContextSettingsSection` remains the full-profile editor and exposes the same 20 canonical questions.
-6. `CreatorIntakeWizard` in `src/views/AIBrainCommandInterface.tsx` uses only the eight opening questions. Progressive questions are completed later in settings.
-7. Legacy `AiBrainCreatorProfile` fields remain temporarily as compatibility aliases; their question definitions are retired. They are not a second question system.
+5. `ChannelContextSettingsSection` remains the full-profile editor.
+6. The first-run Brain wizard uses only the eight opening questions.
+7. Legacy profile fields remain temporarily as compatibility aliases, not a second question system.
 8. Creator-provided answers remain `USER_PROVIDED`; question relevance weights are not evidence confidence.
 9. Preferences about sources or capabilities never grant authorization.
-10. Channel-scoped profile isolation and existing migration protections must remain intact.
+10. Channel-scoped profile isolation and existing migration protections remain intact.
+11. analytics-canon remains the analytics source of truth; EvidenceIntelligenceResolver coordinates read-only projections.
+12. BrainEvidenceQuality remains the sole deterministic quality owner.
+13. Context graph and evidence-lineage graph remain distinct.
+14. Never invent evidence IDs: graph links require exact supplied canonical sourceRef matches.
 
 ## Batches
 
-### Batch 1 — inventory and documentation
+### Batch 1 — inventory and documentation — implemented
 
-- Record the current architecture, owners, question count and caller boundaries.
-- Define the canonical 20-question set and eight-question opening.
-- Document answer semantics, field mappings, migration rules, quarantine candidates and acceptance checks.
-- Explicitly distinguish verified analytics/evidence from creator-provided context.
-- Update the Brain authority index and capability map only where verified.
+- Canonical 20-question set and eight-question opening documented.
+- Answer semantics, field mappings, migration rules, quarantine candidates and acceptance checks documented.
+- Brain authority index updated.
 
-### Batch 2 — onboarding consolidation
+### Batch 2 — onboarding consolidation — implemented, verification pending
 
-- Replace the 30-entry question registry with the canonical 20-entry staged registry.
-- Make the first-run wizard render the eight opening questions only.
-- Keep all 20 questions available in Channel Context Settings.
-- Replace the legacy ten-question definition array with a field-key compatibility list.
-- Preserve legacy profile fields and current local persistence keys during this migration.
-- Add tests for question counts, stage membership, uniqueness, profile persistence, and USER_PROVIDED evidence projection.
+- One staged registry replaces duplicate question definitions.
+- First-run wizard uses eight opening questions; settings retains all twenty.
+- Legacy field keys and local storage are preserved.
+- Regression assertions added.
 
-### Batch 3 — scaffold and dead-path retirement (not included in this implementation)
+### Batch 3 — scaffold quarantine — implemented, route review pending
 
-- Search routes, imports, runtime callers, tests and feature flags for the scaffold intake API.
-- Quarantine the scaffold only after confirming no active callers.
-- Repeat for Evidence Quality Validation scaffold; connect any UI to the canonical deterministic quality implementation.
-- Regenerate capability evidence mapping.
-- Remove compatibility adapters only after a documented migration window and zero-consumer proof.
+- Confirmed Channel Context Intake is registered and had a page/hook caller; it was not safe to delete as dead code.
+- Its page no longer invokes the scaffold API and now directs users to canonical Brain onboarding/settings.
+- Its hook/API and registry metadata are retained in quarantine pending route and feature-flag disposition.
+- Evidence Quality Validation scaffold API replaced with a read-only adapter over the canonical resolver/quality owner.
 
-### Batch 4 — evidence and context quality
+### Batch 4 — evidence/context integration — implemented, production graph caller pending
 
-- Add answer-level provenance/version/freshness metadata without upgrading user claims to verified facts.
-- Improve metric identity, units, scale and timeframe checks.
-- Connect creator context projection to explicit evidence references where the evidence contract permits.
-- Keep creator context graph and evidence lineage graph semantically distinct.
+- Quality adapter returns the canonical report with channel/snapshot provenance and honors abort.
+- Quality page no longer advertises a stub API.
+- Context graph accepts optional exact-sourceRef creator-answer evidence references without inventing IDs.
+- Production caller for graph evidence references has not been found; do not claim the graph is fully evidence-connected until one is verified and wired with channel-scoped records.
 
 ### Batch 5 — durable persistence
 
 - Design authenticated, channel-scoped persistence and cross-device synchronization.
-- Migrate local-only stores with export, deletion, conflict handling and rollback.
-- Do not begin this as part of onboarding cleanup.
+- Preserve local cache/offline behavior, export, deletion, versioning, conflict handling and rollback.
+- Confirm existing server/API owner and authorization model before choosing a database.
+
+### Batch 6 — end-to-end evidence parity and learning
+
+- Verify prompt-selected records equal graded and turn-snapshot records by ordered IDs and content fingerprint.
+- Complete graph production integration with scoped CreatorAnswerEvidence.
+- Add evaluation fixtures and correction/rollback governance.
 
 ## Implementation protocol
 
-- Work on a feature branch based on the repository's actual default branch.
-- Use tests before behavior changes; preserve focused tests and run repository typecheck/build where available.
+- Work on feature branches based on the repository's actual default branch or an explicitly documented stacked PR.
+- Write regression tests before behavior changes.
 - Never delete profile keys or source records during migration.
 - Never map ambiguous legacy fields into multiple canonical fields.
-- Record each quarantine/removal with caller proof, migration impact, recovery path and commit.
-- Update this plan and the Brain authority whenever ownership or contracts change.
+- Record every quarantine/removal with caller proof, migration impact, recovery path and commit.
+- Do not update capability evidence mapping with guesses; regenerate only from verified route/caller/test/CI evidence.
 
-## Current scope boundary
+## Verification and release gates
 
-Batches 1 and 2 do not migrate localStorage to a server database, implement new evidence graph storage, delete legacy persisted data, or remove the Channel Context Intake scaffold. Those require separate verification and acceptance work.
+Repository-local tests, typecheck, production build and browser checks have not been run in this environment. Before merge, run the commands listed in `BRAIN_FOUNDATION_IMPLEMENTATION_PLAN.md`, inspect CI, verify connected-channel scope and test the actual routes.
+
+No destructive cleanup is authorized until the corresponding migration and reachability gates pass.
