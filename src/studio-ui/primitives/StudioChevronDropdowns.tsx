@@ -2,6 +2,7 @@ import React from "react"
 import { ChevronDown, Sparkles } from "lucide-react"
 import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../tokens"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
+import { StudioFloatingMenu } from "./StudioFloatingMenu"
 import "../../styles/studio-chevron-dropdowns.css"
 
 export interface StudioChevronDropdownOption {
@@ -128,18 +129,16 @@ const ChevronDropdownCore: React.FC<CoreProps> = ({
         <span className="vt-studio-chevron-dropdown__label">{selected?.label ?? placeholder}</span>
         {variant !== "chevron-left" ? chevron : null}
       </button>
-      {presence.mounted && !disabled ? (
-        <div
-          id={listId}
-          className="vt-studio-dropdown-menu"
-          role="listbox"
-          aria-label={label}
-          data-size={sizeVariant}
-          data-state={presence.state}
-          aria-hidden={open ? undefined : true}
-          onKeyDown={onMenuKeyDown}
-        >
-          {options.map(option => (
+      <StudioFloatingMenu
+        anchorRef={triggerRef}
+        open={presence.mounted && !disabled}
+        contextClassName={`vt-studio-chevron-dropdown is-${variant} ${className}`}
+        sizeVariant={sizeVariant}
+        menuClassName="vt-studio-dropdown-menu"
+        id={listId}
+        menuProps={{ role: "listbox", "aria-label": label, "data-state": presence.state, "aria-hidden": open ? undefined : true, onKeyDown: onMenuKeyDown }}
+      >
+          {presence.mounted && !disabled ? options.map(option => (
             <button
               key={option.value}
               type="button"
@@ -154,9 +153,8 @@ const ChevronDropdownCore: React.FC<CoreProps> = ({
             >
               {option.label}
             </button>
-          ))}
-        </div>
-      ) : null}
+          )) : null}
+      </StudioFloatingMenu>
     </div>
   )
 }
