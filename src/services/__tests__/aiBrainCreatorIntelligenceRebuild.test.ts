@@ -137,7 +137,16 @@ describe("AI Brain creator intelligence rebuild", () => {
   expect(response.modules?.map((module) => module.title)).toContain("Title/Thumbnail Test")
   expect(`${response.body} ${response.modules?.map((module) => `${module.title} ${module.body}`).join(" ")}`).not.toMatch(/VT-SYNC|failed|Profile Confidence|What The Brain Learned|SEO Queue|\*\*|`/)
  })
- it("defines one 20-question profile with eight opening and twelve progressive questions", () => {\n  expect(CHANNEL_CONTEXT_QUESTIONS).toHaveLength(20)\n  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(8)\n  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(12)\n  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS.every((question) => question.required && question.stage === "opening")).toBe(true)\n  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS.every((question) => !question.required && question.stage === "progressive")).toBe(true)\n  expect(new Set(CHANNEL_CONTEXT_QUESTIONS.map((question) => question.contextField)).size).toBe(20)\n })\n\n it("persists every canonical questionnaire answer locally and projects each answer into evidence", () => {
+ it("defines one 20-question profile with eight opening and twelve progressive questions", () => {
+  expect(CHANNEL_CONTEXT_QUESTIONS).toHaveLength(20)
+  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(8)
+  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS).toHaveLength(12)
+  expect(OPENING_CHANNEL_CONTEXT_QUESTIONS.every((question) => question.required && question.stage === "opening")).toBe(true)
+  expect(PROGRESSIVE_CHANNEL_CONTEXT_QUESTIONS.every((question) => !question.required && question.stage === "progressive")).toBe(true)
+  expect(new Set(CHANNEL_CONTEXT_QUESTIONS.map((question) => question.contextField)).size).toBe(20)
+ })
+
+ it("persists every canonical questionnaire answer locally and projects each answer into evidence", () => {
   const profile: ChannelContextProfile = { identity: {}, goals: {}, audience: {}, content: {}, brand: {}, intelligence: {} }
   const mutable = profile as unknown as Record<string, Record<string, unknown>>
   const arrayFields = new Set(["subNiches", "competitors", "priorityRanking", "offers", "segments", "types", "bestFormats", "priorityThemes", "blockedThemes", "influences", "sources", "capabilities"])
