@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { fallbackContext } from "../../context/GlobalDataContextTypes"
 import {
- AI_BRAIN_INTAKE_QUESTIONS,
+ LEGACY_CREATOR_PROFILE_FIELDS,
  dismissAiBrainIntake,
  hasCompletedAiBrainContext,
  loadAiBrainContext,
@@ -63,7 +63,7 @@ describe("AI Brain creator intelligence rebuild", () => {
 
   const context = loadAiBrainContext()
 
-  expect(AI_BRAIN_INTAKE_QUESTIONS).toHaveLength(10)
+  expect(LEGACY_CREATOR_PROFILE_FIELDS).toHaveLength(10)
   expect(context.version).toBe(2)
   expect(context.mainTopicFocus).toBe("military history animation")
   expect(context.successDefinition).toBe("Grow long-form views")
