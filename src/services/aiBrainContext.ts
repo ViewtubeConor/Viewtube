@@ -61,72 +61,18 @@ export type AiBrainContext = AiBrainCreatorProfile & {
 export type AiBrainContextInput = Partial<AiBrainCreatorProfile> &
  Partial<Pick<AiBrainContext, "whatNext" | "primaryGoal" | "audienceNiche" | "oneMonthGoals" | "deferredAt" | "source" | "channelContext">>
 
-export const AI_BRAIN_INTAKE_QUESTIONS: Array<{
- id: keyof AiBrainCreatorProfile
- label: string
- prompt: string
- placeholder: string
-}> = [
- {
-  id: "channelDescription",
-  label: "Channel Description",
-  prompt: "How would you describe your channel in 3 sentences?",
-  placeholder: "What do you make, who is it for, and why should viewers care?",
- },
- {
-  id: "mainTopicFocus",
-  label: "Topic Focus",
-  prompt: "What is your channel's main topic focus or niche?",
-  placeholder: "Example: cinematic military history explainers, restoration projects, creator business advice...",
- },
- {
-  id: "audienceDescription",
-  label: "Audience",
-  prompt: "How would you describe your channel's audience and subscribers?",
-  placeholder: "Who watches, what do they want, and what do they already know?",
- },
- {
-  id: "successDefinition",
-  label: "Success",
-  prompt: "How would you define success for your channel?",
-  placeholder: "Views, subscribers, watch time, revenue, output, brand deals, a community, better videos...",
- },
- {
-  id: "mainYoutubeGoal",
-  label: "Main Goal",
-  prompt: "What is your main goal on YouTube?",
-  placeholder: "Example: reach monetization, grow long-form views, make revenue steadier, publish weekly...",
- },
- {
-  id: "recurringSeriesName",
-  label: "Series Name",
-  prompt: "If you released a regular video series, what would you call it?",
-  placeholder: "Example: History in Motion, Creator Clinic, 7-Day Build...",
- },
- {
-  id: "recurringSeriesDescription",
-  label: "Series Idea",
-  prompt: "What would that recurring video series be about?",
-  placeholder: "Describe the format, viewer payoff, and why someone would return for another episode.",
- },
- {
-  id: "biggestWeakness",
-  label: "Biggest Weakness",
-  prompt: "What would you say your biggest weakness is on YouTube and why?",
-  placeholder: "Examples: consistency, titles, thumbnails, retention, speed, niche clarity, editing, monetization...",
- },
- {
-  id: "mostSuccessfulVideo",
-  label: "Best Video",
-  prompt: "What is your most successful video to date?",
-  placeholder: "Paste the title or describe it. Add why you think it worked if you know.",
- },
- {
-  id: "signupReason",
-  label: "Why ViewTube",
-  prompt: "What made you connect ViewTube?",
-  placeholder: "Example: understand analytics, plan better content, monetize, generate ideas, manage the channel...",
- },
+/** Legacy profile-field keys retained only for safe compatibility projection. */
+export const LEGACY_CREATOR_PROFILE_FIELDS: ReadonlyArray<keyof AiBrainCreatorProfile> = [
+ "channelDescription",
+ "mainTopicFocus",
+ "audienceDescription",
+ "successDefinition",
+ "mainYoutubeGoal",
+ "recurringSeriesName",
+ "recurringSeriesDescription",
+ "biggestWeakness",
+ "mostSuccessfulVideo",
+ "signupReason",
 ]
 
 const STORAGE_KEY = "vt_ai_brain_context_v1"
