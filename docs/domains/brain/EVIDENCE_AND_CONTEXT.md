@@ -925,3 +925,41 @@ This subdomain is subordinate to `docs/domains/BRAIN.md`.
 - Verification claims remain governed by `docs/governance/VERIFICATION.md`.
 
 Before implementing any recommendation, inspect current code and owners, reconcile existing tasks, define observable acceptance criteria and prove reachability. Do not create parallel stores, ledgers, registries or runtimes.
+
+
+---
+
+## Implementation update — Batches 1–4 (2026-12-14)
+
+**Implementation branch:** `feat/brain-evidence-context-integration-batches-3-4-2026-12-14`  
+**Base/default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Verification status:** Source edits and regression tests committed; repository test/typecheck/build/browser verification remains pending.
+
+### Batch 1–2 — onboarding consolidation
+
+The original 30-question registry and legacy 10-field intake definitions were consolidated into one canonical 20-question registry: eight opening questions and twelve progressive questions. The first-run Brain wizard uses the eight opening questions; Channel Context Settings retains all twenty. Legacy profile fields and local storage are preserved as compatibility data. Creator answers retain `USER_PROVIDED` semantics.
+
+### Batch 3 — scaffold quarantine
+
+The Channel Context Intake capability was confirmed to be registered and its page was an active caller of the scaffold hook. It was therefore not safe to delete as dead code. Its registered page now acts as a compatibility landing page pointing creators to canonical Brain onboarding/settings and no longer invokes the `scaffold://channel-context-intake` URI. The hook/API files and registry metadata remain retained pending route and feature-flag disposition.
+
+The Evidence Quality Validation API scaffold has been replaced by a read-only adapter over `resolveEvidenceIntelligence`. The quality report remains owned by `BrainEvidenceQuality` and canonical analytics-canon evidence. No separate evidence store or write API was added.
+
+### Batch 4 — evidence/context linkage
+
+The evidence-quality adapter returns the canonical quality report together with channel scope, source owner and source snapshot ID. The registered quality page no longer labels its action as a stub.
+
+`ChannelContextGraphBuilder` accepts optional canonical creator-answer evidence references. It attaches evidence IDs only when a supplied record's exact sourceRef matches the creator-answer field used by that graph node. It does not fabricate IDs. When no records are passed, it preserves the prior context-only behavior. This is a safe extension, not proof that a production caller currently supplies the evidence records.
+
+### Remaining integration gates
+
+1. Trace the production caller of `buildChannelContextGraph` and supply only channel-scoped records from `buildScopedCreatorAnswerEvidenceRecords` where the active channel is verified.
+2. Test the exact mapping for all creator-answer sourceRefs, including name, competitors and priority themes.
+3. Verify the evidence quality adapter against a real connected-channel analytics bundle and confirm mismatch/unscoped behavior.
+4. Verify prompt evidence, graded evidence and turn-snapshot evidence remain identical by ordered record IDs and content fingerprint.
+5. Run focused Vitest, typecheck, production build and browser route checks.
+6. Regenerate `governance/convergence/capability-evidence-map.json` only after its route/caller/test/verification references have been confirmed.
+
+### Updated interpretation
+
+The source audit's core diagnosis remains valid: the Brain has strong canonical evidence and context services, but some user-facing routes were scaffold shells and some context projections were not evidence-linked. Batches 3–4 close two of those seams at the adapter/page level. They do not yet certify full production graph integration, durable persistence, or end-to-end evidence parity.
