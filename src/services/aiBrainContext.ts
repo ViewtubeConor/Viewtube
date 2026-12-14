@@ -305,8 +305,7 @@ export const saveAiBrainContext = (next: AiBrainContextInput, channelId?: string
  const nextRecord = next as unknown as Record<string, unknown>
  const previousRecord = previous as unknown as Record<string, unknown>
  const legacyPatchRecord = legacyPatch as unknown as Record<string, unknown>
- for (const question of AI_BRAIN_INTAKE_QUESTIONS) {
-  const key = question.id
+ for (const key of LEGACY_CREATOR_PROFILE_FIELDS) {
   if (!Object.prototype.hasOwnProperty.call(next, key)) continue
   if (clean(nextRecord[key]) === clean(previousRecord[key])) continue
   legacyPatchRecord[key] = nextRecord[key]
