@@ -11,6 +11,10 @@
 **Supersedes:** docs/brain/UNIFIED_AI_SYSTEM_CANONICAL_CONSOLIDATION_CONTRACT_2026-09-17.md; docs/brain/VIEWTUBE_AI_SYSTEMS_MASTER_RESOURCE.md after Phase D migration certification  
 **Related Authorities:** docs/architecture/PRODUCT_ARCHITECTURE.md; docs/specifications/PROMPTS.md; docs/analytics/VIEWTUBE_ANALYTICS_VT_SYNC_MASTER_RESOURCE.md; docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md; docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md; docs/governance/CONVERSATION_OS.md
 
+## Subdomain authorities
+
+- **Evidence & Context:** [AI Brain Evidence & Context Subdomain](./brain/EVIDENCE_AND_CONTEXT.md) — focused audit, creator/channel evidence and context requirements, knowledge and memory lifecycle, onboarding, research references, integration priorities and verification roadmap. This is subordinate to this domain authority and does not create a separate runtime or persistence owner.
+
 ## Purpose
 
 This is the bounded Brain/AI domain authority for ViewTube.
