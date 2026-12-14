@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import "./AIBrainStudioWorkspace.css"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
-import { OPENING_OPENING_CHANNEL_CONTEXT_QUESTIONS } from "../context/channelContextQuestions"
+import { OPENING_CHANNEL_CONTEXT_QUESTIONS } from "../context/channelContextQuestions"
 import type { ChannelContextProfile } from "../context/ChannelContextProfile"
 import {
  ArrowRight,
