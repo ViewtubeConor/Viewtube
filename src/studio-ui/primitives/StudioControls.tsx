@@ -5,6 +5,7 @@ import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Downloa
 import { STUDIO_CONTROL_SIZE_CONTRACT, STUDIO_DROPDOWN_TOKENS, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize, type StudioControlInteractiveSize, type StudioIconSizeVariant } from "../tokens"
 import { useStudioInteractionFocus } from "./useStudioInteractionFocus"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
+import { StudioFloatingMenu } from "./StudioFloatingMenu"
 import { StudioTextInput, StudioInput } from "./StudioTextInput"
 import { StudioTextArea } from "./StudioTextArea"
 import { StudioBarToggleTooltip } from "./StudioBarToggleTooltip"
@@ -1874,6 +1875,7 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
   const menuPresence = useStudioMenuPresence(open && !disabled)
   const selected = value ?? uncontrolled
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const listId = React.useId()
   const setSelected = (next: string[]) => {
     if (value === undefined) setUncontrolled(next)
@@ -1912,6 +1914,7 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
       <div className="vt-studio-legend-anchor">
         <span className="vt-studio-legend-label">{label}</span>
         <button
+          ref={triggerRef}
           type="button"
           className="vt-studio-legend-trigger"
           data-vt-studio-control="true"
@@ -1940,8 +1943,16 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
           </span>
         </button>
       </div>
-      {menuPresence.mounted && !disabled && (
-        <div className="vt-studio-legend-menu" data-size={sizeVariant} data-state={menuPresence.state} aria-hidden={open ? undefined : true} style={{ maxHeight: maxMenuHeight }} id={listId} role="listbox" aria-label={menuAccessibleLabel} aria-multiselectable={selectionMode === "multiple"}>
+      <StudioFloatingMenu
+        anchorRef={triggerRef}
+        open={menuPresence.mounted && !disabled}
+        contextClassName="vt-studio-legend-multi"
+        sizeVariant={sizeVariant}
+        menuClassName="vt-studio-legend-menu"
+        menuStyle={{ maxHeight: maxMenuHeight }}
+        id={listId}
+        menuProps={{ "data-state": menuPresence.state, "aria-hidden": open ? undefined : true, role: "listbox", "aria-label": menuAccessibleLabel, "aria-multiselectable": selectionMode === "multiple" }}
+      >
           <div className="vt-studio-legend-options">
             {options.map(option => {
               const isSelected = selected.includes(option.value)
@@ -1985,8 +1996,7 @@ export const StudioLegendMultiDropdown: React.FC<StudioLegendMultiDropdownProps>
           </div>
           {selectionMode === "multiple" && <button type="button" className="vt-studio-legend-clear" onClick={() => setSelected([])} disabled={selected.length === 0}>{clearLabel}</button>}
           {name && selected.map(item => <input key={item} type="hidden" name={name} value={item} />)}
-        </div>
-      )}
+      </StudioFloatingMenu>
     </div>
   )
 }
@@ -2103,6 +2113,7 @@ export const StudioDropdown: React.FC<StudioDropdownProps> = ({
   const [activeIndex, setActiveIndex] = React.useState(-1)
   const menuPresence = useStudioMenuPresence(open && !disabled)
   const rootRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const controlled = value !== undefined
   const currentValue = controlled ? value : internalValue
   const enabledOptions = options.filter((option) => !option.disabled)
@@ -2162,6 +2173,7 @@ export const StudioDropdown: React.FC<StudioDropdownProps> = ({
   return (
     <div ref={rootRef} className={`vt-studio-dropdown ${variant === "simple" ? "is-simple" : ""} ${variant === "split-left" ? "is-split-left" : ""} ${className}`} data-vt-studio-dropdown data-vt-studio-control="true" data-vt-studio-control-family="dropdown" data-vt-studio-dropdown-variant={variant} data-size={sizeVariant} data-open={open ? "true" : "false"}>
       <button
+        ref={triggerRef}
         id={id}
         type="button"
         data-vt-studio-control="true"
@@ -2207,9 +2219,16 @@ export const StudioDropdown: React.FC<StudioDropdownProps> = ({
           </>
         )}
       </button>
-      {menuPresence.mounted && !disabled ? (
-        <div id={id ? `${id}-listbox` : undefined} role="listbox" className="vt-studio-dropdown-menu" data-size={sizeVariant} aria-label={ariaLabel} data-state={menuPresence.state} aria-hidden={open ? undefined : true}>
-          {options.map((option, index) => (
+      <StudioFloatingMenu
+        anchorRef={triggerRef}
+        open={menuPresence.mounted && !disabled}
+        contextClassName={`vt-studio-dropdown ${variant === "simple" ? "is-simple" : ""} ${variant === "split-left" ? "is-split-left" : ""} ${className}`}
+        sizeVariant={sizeVariant}
+        menuClassName={`vt-studio-dropdown-menu ${variant === "simple" ? "is-simple" : ""} ${variant === "split-left" ? "is-split-left" : ""}`}
+        id={id ? `${id}-listbox` : undefined}
+        menuProps={{ role: "listbox", "aria-label": ariaLabel, "data-state": menuPresence.state, "aria-hidden": open ? undefined : true }}
+      >
+          {menuPresence.mounted && !disabled ? options.map((option, index) => (
             <button
               key={option.value}
               type="button"
@@ -2234,9 +2253,8 @@ export const StudioDropdown: React.FC<StudioDropdownProps> = ({
                 </>
               ) : option.label}
             </button>
-          ))}
-        </div>
-      ) : null}
+          )) : null}
+      </StudioFloatingMenu>
     </div>
   )
 }
