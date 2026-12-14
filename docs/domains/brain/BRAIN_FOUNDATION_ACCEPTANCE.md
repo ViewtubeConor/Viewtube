@@ -87,3 +87,19 @@ Batch 1/2 are merge-ready only after all unchecked implementation/verification i
 - The map labels channel identity, competitor relationships and priority themes, and shows whether each node has a scoped creator evidence reference or is context-only.
 - The new tests cover channel mismatch, missing expected scope, missing record scope, wrong owner, unrelated sourceRef and empty-record fallback.
 - Verification remains pending until the branch CI runs. Do not mark the work accepted based on the source edits alone.
+
+
+## Batch 4A closure / Batch 5 readiness — 2026-12-14
+
+- [x] PR #131 merged: channel-scoped graph evidence guard and read-only Brain Controls consumer are on default.
+- [ ] Focused graph tests, typecheck, production build and browser channel-switch checks re-run against the merged default head.
+- [ ] Prompt-selected, quality-graded and turn-snapshot evidence parity verified.
+- [x] Audit canonical profile persistence owner: `aiBrainContext.ts` localStorage profile.
+- [x] Audit authenticated server owner: `/api/brain-intelligence` and `brain-intelligence-store.mjs`, with session-user and connected-channel authorization.
+- [x] Identify settings scope gap: `ChannelContextSettingsSection` currently omits explicit channelId when loading/saving.
+- [x] Define additive profile aggregate, optimistic revision/conflict behavior, migration, client sync and verification contract in `BRAIN_BATCH_5_CREATOR_PROFILE_PERSISTENCE_CONTRACT.md`.
+- [ ] Implement B5.1–B5.5 runtime code and tests.
+- [ ] Verify persistence across a fresh PostgreSQL-backed server process and two isolated channel scopes.
+- [ ] Browser-verify offline edits, retries, 401/403/409 states and channel switching.
+
+Batch 5 remains contract-prepared only. No remote profile persistence or sync is accepted until the unchecked implementation and runtime gates pass.
