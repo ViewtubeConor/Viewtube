@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import "./AIBrainStudioWorkspace.css"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
-import { CHANNEL_CONTEXT_QUESTIONS } from "../context/channelContextQuestions"
+import { OPENING_OPENING_CHANNEL_CONTEXT_QUESTIONS } from "../context/channelContextQuestions"
 import type { ChannelContextProfile } from "../context/ChannelContextProfile"
 import {
  ArrowRight,
@@ -857,7 +857,7 @@ const CreatorIntakeWizard: React.FC<{
  onDefer: () => void
 }> = ({ context, onChange, saveStatus, onSave, onDefer }) => {
  const [questionIndex, setQuestionIndex] = useState(() => {
-  const firstUnanswered = CHANNEL_CONTEXT_QUESTIONS.findIndex((item) => {
+  const firstUnanswered = OPENING_CHANNEL_CONTEXT_QUESTIONS.findIndex((item) => {
    const answer = readCreatorProfileField(context.channelContext, item.contextField)
    if (Array.isArray(answer)) return answer.length === 0
    if (item.contextField === "brand.creativity") return typeof answer !== "number" || answer < 1 || answer > 10
@@ -865,8 +865,8 @@ const CreatorIntakeWizard: React.FC<{
   })
   return firstUnanswered < 0 ? 0 : firstUnanswered
  })
- const question = CHANNEL_CONTEXT_QUESTIONS[questionIndex]
- const lastQuestion = questionIndex === CHANNEL_CONTEXT_QUESTIONS.length - 1
+ const question = OPENING_CHANNEL_CONTEXT_QUESTIONS[questionIndex]
+ const lastQuestion = questionIndex === OPENING_CHANNEL_CONTEXT_QUESTIONS.length - 1
  const rawValue = readCreatorProfileField(context.channelContext, question.contextField)
  const value = Array.isArray(rawValue) ? rawValue.join(", ") : rawValue === null || rawValue === undefined ? "" : String(rawValue)
  const update = (raw: string) => {
@@ -897,7 +897,7 @@ const CreatorIntakeWizard: React.FC<{
       <h2 data-vt-brain-part="profile-setup-title" className="mt-1 text-2xl font-[1000] uppercase leading-none sm:text-3xl">Teach the Brain your channel</h2>
      </div>
      <span className="rounded-[8px] border-[2px] border-black bg-white px-3 py-1 text-xs font-black">
-      {questionIndex + 1} / {CHANNEL_CONTEXT_QUESTIONS.length}
+      {questionIndex + 1} / {OPENING_CHANNEL_CONTEXT_QUESTIONS.length}
      </span>
     </div>
     <p className="mt-2 text-xs font-bold leading-4">One shared profile powers Creator Brain context, runtime personalization, and evidence-linked answers.</p>
@@ -948,7 +948,7 @@ const CreatorIntakeWizard: React.FC<{
     <div className="grid grid-cols-2 gap-2 sm:flex">
      <StudioButton sizeVariant="compact" tone="neutral" type="button" onClick={onDefer}>SKIP FOR NOW</StudioButton>
      <StudioSplitLeftButton sizeVariant="compact" icon={<ChevronLeft aria-hidden="true" />} type="button" onClick={() => setQuestionIndex((index) => Math.max(0, index - 1))} disabled={questionIndex === 0}>PREVIOUS</StudioSplitLeftButton>
-     <StudioSplitLeftButton sizeVariant="standard" icon={<ArrowRight aria-hidden="true" />} type="button" onClick={() => lastQuestion ? onSave() : setQuestionIndex((index) => Math.min(CHANNEL_CONTEXT_QUESTIONS.length - 1, index + 1))}>{lastQuestion ? "SAVE UNIFIED PROFILE" : "NEXT QUESTION"}</StudioSplitLeftButton>
+     <StudioSplitLeftButton sizeVariant="standard" icon={<ArrowRight aria-hidden="true" />} type="button" onClick={() => lastQuestion ? onSave() : setQuestionIndex((index) => Math.min(OPENING_CHANNEL_CONTEXT_QUESTIONS.length - 1, index + 1))}>{lastQuestion ? "SAVE UNIFIED PROFILE" : "NEXT QUESTION"}</StudioSplitLeftButton>
     </div>
    </div>
   </section>
