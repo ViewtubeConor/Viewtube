@@ -1,0 +1,27 @@
+/* One top-level layer for all custom Studio dropdown and open-menu surfaces.
+   Portalling menus to body removes ancestor clipping and stacking-context limits. */
+html body .vt-studio-floating-menu-layer {
+  position: fixed;
+  z-index: 2147483647;
+  display: block;
+  max-width: calc(100vw - 16px);
+  pointer-events: none;
+  isolation: isolate;
+}
+html body .vt-studio-floating-menu-layer > .vt-studio-floating-menu-context {
+  position: static;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  pointer-events: none;
+}
+html body .vt-studio-floating-menu-layer .vt-studio-dropdown-menu,
+html body .vt-studio-floating-menu-layer .vt-studio-legend-menu,
+html body .vt-studio-floating-menu-layer .vt-studio-video-catalog-menu {
+  position: relative !important;
+  z-index: auto !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: calc(100vw - 16px);
+  pointer-events: auto;
+}
