@@ -103,6 +103,7 @@ import { resolveVaultKeyboardCommand, resolveVaultTagHotkey } from "../services/
 import { SubToolboxMediaInspector, SubToolboxMediaPlayer } from "../components/subtoolbox/SubToolboxMediaPrimitives"
 import { VaultAssetModule, type VaultAssetModuleKind, type VaultAssetModuleVariant } from "../components/subtoolbox/VaultAssetModule"
 import { useBrain } from "../context/useBrain"
+import { StudioSplitBadgeChoiceGroup } from "../studio-ui"
 import { initializeProjectContentIdentity } from "../services/projects/ProjectContentIdentityService"
 import {
  attachAssetToContentBuild,
@@ -1781,20 +1782,18 @@ const CreatorVaultOS: React.FC = () => {
         />
        </div>
        <div className="flex flex-wrap gap-2">
-        <SubToolboxSegmentedToggle
-         level="l1"
+        <StudioSplitBadgeChoiceGroup
          ariaLabel="Vault media type"
          value={filterKind}
          onValueChange={(value) => setFilterKind(value as "all" | VaultAssetKind)}
          options={[
-          { value: "all", label: "ALL" },
-          { value: "video", label: "VIDEO" },
-          { value: "image", label: "IMAGE" },
-          { value: "audio", label: "AUDIO" },
-          { value: "document", label: "DOCS" },
+          { value: "all", label: "ALL", icon: <Database aria-hidden="true" /> },
+          { value: "video", label: "VIDEO", icon: <Video aria-hidden="true" /> },
+          { value: "image", label: "IMAGE", icon: <FileImage aria-hidden="true" /> },
+          { value: "audio", label: "AUDIO", icon: <FileAudio aria-hidden="true" /> },
+          { value: "document", label: "DOCS", icon: <FileText aria-hidden="true" /> },
          ]}
-        />
-       </div>
+        />       </div>
       </section>
 
       {selectedTag || source !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
