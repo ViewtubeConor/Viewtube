@@ -64,7 +64,7 @@ button.vt-studio-split-badge-choice[data-vt-studio-control="true"] {
   align-items: center;
   justify-content: center;
   padding-inline: 12px;
-  color: color-mix(in srgb, #fff 50%, var(--vt-studio-control-primary, var(--pair-a, #36e0f6)));
+  color: color-mix(in srgb, #fff 50%, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)));
   font-size: var(--vt-studio-control-font-size, 14px);
   font-weight: var(--vt-studio-control-font-weight, 1000);
   line-height: var(--vt-studio-control-line-height, .86);
