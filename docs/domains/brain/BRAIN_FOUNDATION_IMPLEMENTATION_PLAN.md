@@ -94,3 +94,13 @@ The current default-branch source search confirms two different facts that must 
 The producer's sourceRef convention matches the graph's three current mappings for `channelContext.identity.name`, `channelContext.identity.competitors`, and `channelContext.content.priorityThemes`. This confirms a plausible mapping, not a completed graph integration. Before wiring, the graph input must require and enforce exact active-channel scope for every supplied record; the current graph-reference type alone does not carry a channelId, so a channel-isolation guard is still required.
 
 Do not add a second creator-answer evidence producer. Reuse the existing scoped producer and existing Brain evidence pack. Implement graph wiring only alongside a real graph consumer, with explicit expectedChannelId, per-record channelId checks, sourceRef mapping tests and mismatch rejection.
+
+
+## Batch 4A closure and Batch 5 persistence preparation — 2026-12-14
+
+- PR #131 (channel-scoped graph evidence and Brain Controls read-only consumer) is merged to the default branch. This supersedes the earlier production-caller trace above; the graph now has a real read-only consumer in `BrainControlsPage`.
+- Batch 4A code is merged, but full acceptance remains gated on focused tests, typecheck/build, browser channel-switch verification and prompt/quality/turn-snapshot evidence parity. Do not mark those runtime checks complete from source inspection alone.
+- Batch 5 audit found the canonical creator profile is still stored through `aiBrainContext.ts` in browser localStorage. `ChannelContextSettingsSection` currently calls load/save without passing an explicit active channel ID, even though the service supports channel-scoped keys. This scope gap must be fixed before remote sync.
+- The authenticated `/api/brain-intelligence` endpoint already enforces session user and connected channel ownership and persists events, lifecycle observations and typed learning records. Creator profile is a separate aggregate; do not add it to the learning-record type union.
+- The detailed additive persistence, revision/conflict, migration, UI-state and test contract is documented in `BRAIN_BATCH_5_CREATOR_PROFILE_PERSISTENCE_CONTRACT.md`.
+- No Batch 5 runtime code is claimed complete. Next sequence: explicit channel scope in settings/onboarding; dedicated profile aggregate in the existing store; authenticated GET/PUT; client sync queue and conflict handling; migration and real PostgreSQL/browser verification.
