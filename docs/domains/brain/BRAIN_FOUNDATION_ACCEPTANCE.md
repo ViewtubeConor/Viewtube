@@ -1,42 +1,51 @@
 # Brain Foundation Acceptance Criteria
 
-**Status:** Batch 1–2 verification checklist
-**Date:** 2026-12-14
+**Status:** Batches 1–4 implementation checklist; repository verification pending
+**Updated:** 2026-12-14
 
 ## Batch 1 — documentation and inventory
-
 - [x] Canonical 20-question design documented.
-- [x] Eight-question opening set documented.
-- [x] Twelve progressive questions documented.
-- [x] Canonical owner and UI/persistence boundaries documented.
-- [x] Legacy field mapping documented.
-- [x] Evidence semantics and quarantine gates documented.
-- [ ] Full route/import/runtime reachability audit for scaffold candidates.
-- [ ] Capability evidence map regenerated from verified current code.
+- [x] Eight-question opening and twelve-question progressive stages documented.
+- [x] Canonical owner, field mappings, evidence semantics and quarantine gates documented.
+- [ ] Regenerate capability evidence map from verified current code.
 
 ## Batch 2 — onboarding consolidation
-
 - [x] Single canonical registry contains 20 questions.
-- [x] Opening stage contains eight required questions.
-- [x] Progressive stage contains twelve optional questions.
-- [x] First-run wizard uses opening-stage registry.
-- [x] Settings continues to use the full registry.
-- [x] Legacy question-definition array replaced with compatibility field-key list.
-- [x] Regression test covers stage counts, uniqueness and evidence projection.
-- [ ] Run focused Vitest test.
-- [ ] Run TypeScript typecheck.
-- [ ] Run production build.
-- [ ] Verify rendered onboarding and settings flows in browser.
-- [ ] Confirm all pre-existing saved profile migration scenarios on actual runtime.
+- [x] First-run wizard uses eight opening questions.
+- [x] Settings retains all 20 questions.
+- [x] Duplicate legacy question definitions retired; compatibility field keys retained.
+- [x] Regression assertions added.
+- [ ] Run focused Vitest tests, typecheck and production build.
+- [ ] Browser-check onboarding/settings and saved-profile migration.
+
+## Batch 3 — scaffold quarantine and route consolidation
+- [x] Confirmed Channel Context Intake is registered; it was not safe to delete as dead code.
+- [x] Removed its page's active call to the `scaffold://channel-context-intake` API.
+- [x] Replaced the page with a compatibility landing page directing creators to canonical Brain onboarding/settings.
+- [x] Retained API/hook/registry files for recovery; no destructive deletion.
+- [ ] Confirm whether the legacy route can be retired after canonical settings deep-link and feature-flag review.
+- [ ] Run route smoke tests and verify the canonical settings destination.
+- [x] Replaced Evidence Quality Validation scaffold API with a read-only adapter over the canonical EvidenceIntelligenceResolver/BrainEvidenceQuality path.
+- [x] Removed misleading “stub API” UI label.
+- [ ] Verify real connected-channel data and browser rendering.
+
+## Batch 4 — evidence/context integration
+- [x] Evidence quality adapter returns canonical report, channel scope, source owner and snapshot ID.
+- [x] Added abort handling to the read-only adapter.
+- [x] Channel context graph accepts optional canonical creator-answer evidence references.
+- [x] Graph attaches evidence IDs only for exact matching sourceRef values; no IDs are fabricated.
+- [x] Context-only graph behavior remains unchanged when no evidence records are supplied.
+- [ ] Add full integration proof that the graph receives channel-scoped CreatorAnswerEvidence at its production caller.
+- [ ] Verify sourceRef matching against all creator-answer question mappings.
+- [ ] Confirm evidence used in prompts matches evidence graded and stored in turn snapshots.
 
 ## Semantic acceptance
-
-- Creator answers remain USER_PROVIDED.
-- Completion score represents opening required-field completion only.
-- User preferences never grant tool permissions.
-- Creator statements about audience/performance are not presented as independently verified analytics.
-- Existing profile keys and channel isolation behavior remain intact.
+- Creator answers remain USER_PROVIDED, not observed analytics.
+- Missing analytics remain missing, never zero.
+- Scope mismatch/unscoped data fails closed.
+- No user preference becomes an authorization grant.
+- Context graph and evidence lineage remain separate graph types.
+- No duplicate evidence store, profile store, or quality formula is introduced.
 
 ## Release gate
-
-Do not merge until focused tests, typecheck and build pass, or the PR explicitly records a justified external blocker. Do not remove the scaffold APIs or persistence compatibility fields as part of this batch.
+Do not merge until focused tests, typecheck, build and route/runtime checks pass, or a specific external blocker is recorded. No stored profile data, compatibility fields, or registered route metadata may be deleted as part of these batches.
