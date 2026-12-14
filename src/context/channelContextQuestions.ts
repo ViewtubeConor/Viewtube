@@ -22,7 +22,7 @@ export interface ChannelContextQuestion {
  */
 export const CHANNEL_CONTEXT_QUESTIONS: ChannelContextQuestion[] = [
   { id: "channel_name", category: "identity", title: "What is your channel name?", description: "Use the exact display name of the channel currently active in Brain.", required: true, stage: "opening", contextField: "identity.name", evidenceWeight: 1, answerProvenance: "creator_provided" },
-  { id: "channel_description", category: "identity", title: "What does your channel make, and what is it about?", required: true, stage: "opening", contextField: "identity.description", evidenceWeight: 1, answerProvenance: "creator_provided" },
+  { id: "channel_description", category: "identity", title: "Describe your channel in one sentence.", required: true, stage: "opening", contextField: "identity.description", evidenceWeight: 1, answerProvenance: "creator_provided" },
   { id: "primary_niche", category: "identity", title: "What is your channel's main topic or niche?", required: true, stage: "opening", contextField: "identity.niche", evidenceWeight: 1, answerProvenance: "creator_provided" },
   { id: "ideal_viewer", category: "audience", title: "Who is your ideal viewer?", required: true, stage: "opening", contextField: "audience.idealViewer", evidenceWeight: 1, answerProvenance: "creator_provided" },
   { id: "viewer_problem", category: "audience", title: "What does that viewer come to your channel to learn, experience, or accomplish?", required: true, stage: "opening", contextField: "audience.problem", evidenceWeight: 1, answerProvenance: "creator_provided" },
