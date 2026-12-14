@@ -1,5 +1,6 @@
 import React from "react"
 import { createPortal } from "react-dom"
+import "../../styles/studio-floating-menu.css"
 
 type FloatingMenuPosition = {
   top: number
