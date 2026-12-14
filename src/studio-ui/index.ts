@@ -1,5 +1,6 @@
 import "../styles/toolbox-entry.css"
 import "../styles/studio-control-system.css"
+import "../styles/studio-split-badge-choice-group.css"
 
 export { STUDIO_TOKENS } from "./tokens"
 export type { StudioControlSize, StudioHierarchyLevel } from "./tokens"
@@ -56,3 +57,6 @@ export type {
   VideoSelectorRecipeProps,
 } from "./recipes"
 export { StudioHubCertification } from "./StudioHubCertification"
+
+export { StudioSplitBadgeChoiceGroup } from "./primitives/StudioSplitBadgeChoiceGroup"
+export type { StudioSplitBadgeChoiceGroupProps, StudioSplitBadgeChoiceOption } from "./primitives/StudioSplitBadgeChoiceGroup"
