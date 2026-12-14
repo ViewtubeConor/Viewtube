@@ -6,6 +6,8 @@ import {
   upsertPersistedBrainEvents,
   upsertPersistedLifecycleObservations,
   upsertPersistedBrainLearningRecords,
+  getPersistedBrainChannelProfile,
+  savePersistedBrainChannelProfile,
 } from "../server/brain-intelligence-store.mjs";
 
 const SESSION_COOKIE = "vt_session";
@@ -60,12 +62,13 @@ export default async function handler(req, res) {
     await requireConnectedChannel(userId, channelId);
 
     if (method === "GET") {
-      const [events, observations, learningRecords] = await Promise.all([
+      const [events, observations, learningRecords, profile] = await Promise.all([
         listPersistedBrainEvents({ userId, channelId }),
         listPersistedLifecycleObservations({ userId, channelId }),
         listPersistedBrainLearningRecords({ userId, channelId }),
+        getPersistedBrainChannelProfile({ userId, channelId }),
       ]);
-      return res.status(200).json({ channelId, events, observations, learningRecords });
+      return res.status(200).json({ channelId, events, observations, learningRecords, profile });
     }
 
     if (method === "PUT") {
@@ -75,14 +78,14 @@ export default async function handler(req, res) {
         upsertPersistedLifecycleObservations({ userId, channelId, observations: body.observations || [] }),
         upsertPersistedBrainLearningRecords({ userId, channelId, records: body.learningRecords || [] }),
       ]);
-      return res.status(200).json({ ok: true, channelId, eventCount, observationCount, learningRecordCount });
+      const profileResult = body.profile === undefined ? null : await savePersistedBrainChannelProfile({\n        userId, channelId, profile: body.profile,\n        profileVersion: body.profileVersion, expectedRevision: body.expectedRevision,\n      });\n      return res.status(200).json({ ok: true, channelId, eventCount, observationCount, learningRecordCount, profile: profileResult });
     }
 
     res.setHeader("Allow", "GET, PUT");
     return res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
   } catch (error) {
     return res.status(Number(error?.statusCode) || 500).json({
-      error: error instanceof Error ? error.message : "Brain intelligence persistence failed.",
+      error: error instanceof Error ? error.message : "Brain intelligence persistence failed.",\n      ...(error?.code ? { code: error.code } : {}),\n      ...(error?.expectedRevision !== undefined ? { expectedRevision: error.expectedRevision } : {}),\n      ...(error?.actualRevision !== undefined ? { actualRevision: error.actualRevision } : {}),
     });
   }
 }
