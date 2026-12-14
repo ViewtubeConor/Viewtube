@@ -23,11 +23,12 @@ export interface EvidenceQualityValidationData {
 export async function fetchEvidenceQualityValidation(
   request: EvidenceQualityValidationRequest = {},
   signal?: AbortSignal,
+  resolve = resolveEvidenceIntelligence,
 ): Promise<EvidenceQualityValidationData> {
   if (signal?.aborted) {
     throw new DOMException("The operation was aborted.", "AbortError")
   }
-  const envelope = resolveEvidenceIntelligence({
+  const envelope = resolve({
     channelId: request.channelId,
     sectionIds: request.sectionIds,
   })
