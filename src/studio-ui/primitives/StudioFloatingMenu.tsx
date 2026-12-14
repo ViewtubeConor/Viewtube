@@ -17,6 +17,7 @@ export interface StudioFloatingMenuProps {
   menuStyle?: React.CSSProperties
   children: React.ReactNode
   id?: string
+  menuProps?: Omit<React.HTMLAttributes<HTMLDivElement>, "style" | "className" | "id">
 }
 
 /**
@@ -33,6 +34,7 @@ export const StudioFloatingMenu: React.FC<StudioFloatingMenuProps> = ({
   menuStyle,
   children,
   id,
+  menuProps,
 }) => {
   const menuRef = React.useRef<HTMLDivElement>(null)
   const [position, setPosition] = React.useState<FloatingMenuPosition | null>(null)
@@ -112,9 +114,9 @@ export const StudioFloatingMenu: React.FC<StudioFloatingMenuProps> = ({
     bottom: "auto",
     left: "auto",
     width: "100%",
+    ...menuStyle,
     maxHeight: position ? `${position.maxHeight}px` : menuStyle?.maxHeight,
     pointerEvents: "auto",
-    ...menuStyle,
   }
 
   return createPortal(
@@ -132,7 +134,7 @@ export const StudioFloatingMenu: React.FC<StudioFloatingMenuProps> = ({
         className={`vt-studio-floating-menu-context ${contextClassName}`.trim()}
         data-size={sizeVariant}
       >
-        <div ref={menuRef} id={id} className={menuClassName} style={menuPositionStyle}>
+        <div ref={menuRef} id={id} className={menuClassName} style={menuPositionStyle} {...menuProps}>
           {children}
         </div>
       </div>
