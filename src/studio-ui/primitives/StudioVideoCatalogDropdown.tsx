@@ -5,6 +5,7 @@ import { STUDIO_DROPDOWN_TOKENS, type StudioControlInteractiveSize } from "../to
 import { StudioDoubleSplitTextInput, StudioSplitShell, StudioSpectrumTag } from "./StudioControls"
 import { StudioLabeledDoubleSideToggle } from "./StudioLabeledDoubleSideToggle"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
+import { StudioFloatingMenu } from "./StudioFloatingMenu"
 import "../../styles/studio-video-catalog-dropdown.css"
 
 /** Catalog record shown by StudioVideoCatalogDropdown. */
@@ -276,8 +277,14 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
           <span ref={titleRef} className="vt-studio-video-catalog-trigger-title">{triggerTitle}</span>
         </StudioSplitShell>
       </button>
-      {menuPresence.mounted && !disabled ? (
-        <div className="vt-studio-video-catalog-menu" data-size={sizeVariant} data-state={menuPresence.state} aria-hidden={open ? undefined : true} onKeyDown={onMenuKeyDown}>
+      <StudioFloatingMenu
+        anchorRef={triggerRef}
+        open={menuPresence.mounted && !disabled}
+        contextClassName={`vt-studio-dropdown is-split-left vt-studio-video-catalog-dropdown ${className}`}
+        sizeVariant={sizeVariant}
+        menuClassName="vt-studio-video-catalog-menu"
+        menuProps={{ "data-state": menuPresence.state, "aria-hidden": open ? undefined : true, onKeyDown: onMenuKeyDown }}
+      >
           <div className="vt-studio-video-catalog-menu__search">
             <StudioDoubleSplitTextInput
               ref={searchRef}
@@ -331,8 +338,7 @@ export const StudioVideoCatalogDropdown: React.FC<StudioVideoCatalogDropdownProp
               <div className="vt-studio-video-catalog-menu__status" role="status">{emptyMessage}</div>
             )}
           </div>
-        </div>
-      ) : null}
+      </StudioFloatingMenu>
     </div>
   )
 }
