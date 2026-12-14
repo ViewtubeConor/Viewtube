@@ -73,19 +73,35 @@ export default async function handler(req, res) {
 
     if (method === "PUT") {
       const body = await readJson(req);
+      if (body.profile !== undefined) {
+        if (body.channelId !== channelId) {
+          return res.status(400).json({ error: "PROFILE_CHANNEL_ID_MISMATCH" });
+        }
+        const profile = await savePersistedBrainChannelProfile({
+          userId,
+          channelId,
+          profile: body.profile,
+          profileVersion: body.profileVersion,
+          expectedRevision: body.expectedRevision,
+        });
+        return res.status(200).json({ ok: true, channelId, profile });
+      }
       const [eventCount, observationCount, learningRecordCount] = await Promise.all([
         upsertPersistedBrainEvents({ userId, channelId, events: body.events || [] }),
         upsertPersistedLifecycleObservations({ userId, channelId, observations: body.observations || [] }),
         upsertPersistedBrainLearningRecords({ userId, channelId, records: body.learningRecords || [] }),
       ]);
-      const profileResult = body.profile === undefined ? null : await savePersistedBrainChannelProfile({\n        userId, channelId, profile: body.profile,\n        profileVersion: body.profileVersion, expectedRevision: body.expectedRevision,\n      });\n      return res.status(200).json({ ok: true, channelId, eventCount, observationCount, learningRecordCount, profile: profileResult });
+      return res.status(200).json({ ok: true, channelId, eventCount, observationCount, learningRecordCount });
     }
 
     res.setHeader("Allow", "GET, PUT");
     return res.status(405).json({ error: "METHOD_NOT_ALLOWED" });
   } catch (error) {
     return res.status(Number(error?.statusCode) || 500).json({
-      error: error instanceof Error ? error.message : "Brain intelligence persistence failed.",\n      ...(error?.code ? { code: error.code } : {}),\n      ...(error?.expectedRevision !== undefined ? { expectedRevision: error.expectedRevision } : {}),\n      ...(error?.actualRevision !== undefined ? { actualRevision: error.actualRevision } : {}),
+      error: error instanceof Error ? error.message : "Brain intelligence persistence failed.",
+      ...(error?.code ? { code: error.code } : {}),
+      ...(error?.expectedRevision !== undefined ? { expectedRevision: error.expectedRevision } : {}),
+      ...(error?.actualRevision !== undefined ? { actualRevision: error.actualRevision } : {}),
     });
   }
 }
