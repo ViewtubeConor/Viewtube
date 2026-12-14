@@ -183,4 +183,14 @@ describe("AI Brain creator intelligence rebuild", () => {
   expect(updated.channelContext.content.priorityThemes).toEqual(["Research"])
  })
 
+ it("projects a changed legacy profile field through the compatibility key list", () => {
+  saveChannelContextProfile({
+   identity: { name: "My Channel", niche: "Old niche" },
+   goals: {}, audience: {}, content: {}, brand: {}, intelligence: {},
+  })
+  const updated = saveAiBrainContext({ mainTopicFocus: "Updated niche" })
+  expect(updated.channelContext.identity.niche).toBe("Updated niche")
+  expect(updated.mainTopicFocus).toBe("Updated niche")
+ })
+
 })
