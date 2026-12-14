@@ -1,3 +1,6 @@
+/* Global body-level portal layer for every open custom dropdown menu. */
+@import "./studio-floating-menu.css";
+
 /* Load generated size-tier variables before global control defaults and family styles. */
 @import "./studio-control-vars.generated.css";
 @import "./studio-control-shared-focus-contract.css";
