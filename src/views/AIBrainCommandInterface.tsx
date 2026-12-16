@@ -1077,18 +1077,13 @@ const AIBrainCommandInterface: React.FC = () => {
      Array.isArray(value) ? value.length > 0 : typeof value === "number" ? Number.isFinite(value) : String(value || "").trim().length > 0,
     ),
    )
-   const localUpdatedAt = Date.parse(local.updatedAt || "")
-   const serverUpdatedAt = Date.parse(result.envelope.updatedAt || "")
    const profilesMatch = JSON.stringify(local.channelContext) === JSON.stringify(result.envelope.profile)
-   const timestampsKnown = Number.isFinite(localUpdatedAt) && Number.isFinite(serverUpdatedAt)
-   const localIsNewer = localHasAnswers && !profilesMatch && timestampsKnown && localUpdatedAt > serverUpdatedAt
-   const timestampsAmbiguous = localHasAnswers && !profilesMatch && (!timestampsKnown || localUpdatedAt === serverUpdatedAt)
-   if (timestampsAmbiguous) {
+   if (localHasAnswers && !profilesMatch) {
     intakeServerConflictRef.current = true
-    setIntakeSaveStatus("Local and server profiles differ, and their timestamps cannot establish which is newer. Open Settings to review both versions before syncing.")
+    setIntakeSaveStatus("Your local and server profiles differ. Open Settings to choose which version to keep; neither copy was overwritten.")
     return
    }
-   if (!localHasAnswers || !localIsNewer) {
+   if (!localHasAnswers || profilesMatch) {
     const saved = saveChannelContextProfile(result.envelope.profile, channelId)
     setIntakeContext(saved)
     setIntakeSaveStatus("Loaded the latest server-synced profile for this connected channel.")
