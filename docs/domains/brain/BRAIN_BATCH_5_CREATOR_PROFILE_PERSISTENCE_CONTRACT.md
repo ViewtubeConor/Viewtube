@@ -232,3 +232,13 @@ The previous status notes above that described B5.3–B5.5 as branch-only or not
 Current CI on default run `49734980539`: production build and Brain quality loop pass; typecheck fails because a Settings test mock is missing the complete `Response` shape; the focused-contract job stops on an unrelated Studio split-button contract; source governance stops because `StudioBarToggleTooltip` is imported without a recognized representative; full suite fails. Do not attribute the entire full-suite failure to Brain without reviewing its detailed logs.
 
 **Remaining B5.6:** fix the test mock typing; run the sync and Settings suites directly; prove idempotent verified-channel migration, PostgreSQL restart durability, user/channel authorization isolation, and browser offline/retry/conflict/channel-switch behavior. Keep local cache and legacy keys until migration and zero-reader proof are complete. The UI wizard currently routes conflicts to Settings rather than offering conflict controls inline; that is a known UX limitation, not a reason to duplicate the profile editor.
+
+
+## 15. B5.6 audit findings — migration identity and durability acknowledgement
+
+Two additional acceptance constraints were confirmed during the default-branch review:
+
+1. **Legacy global migration is label-matched, not channel-ID-proven.** `loadAiBrainContext` can copy a legacy global record into a channel-scoped key when the saved channel name matches the active channel label. This is useful local recovery, but a display-name match is not proof of YouTube channel identity (names can collide or change). B5.6 must not automatically upload that legacy-derived profile to the server solely because the active account has a connected channel. Require stable channel provenance from the original record or an explicit creator confirmation that associates the recovered profile with the connected channel. Keep the source record untouched.
+2. **A successful HTTP response is not sufficient proof of durable storage.** The store intentionally returns `durable: false` when it uses its in-memory fallback. The client previously cleared the queued mutation after an exact mutation acknowledgement even if that envelope was non-durable. PR #158 adds regression tests and changes the client to retain the queue unless the response envelope explicitly reports `durable: true`, including the lost-response 409 exact-profile reconciliation path. This fix is pending CI and must be verified before merging.
+
+These constraints strengthen the migration and durability contract; they do not justify a second profile store or destructive local-data cleanup.
