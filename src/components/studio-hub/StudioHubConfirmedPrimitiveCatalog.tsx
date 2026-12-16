@@ -2156,7 +2156,6 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       </div>
     </Family>
     <Family
-      <Family
       title="Shared Chevron Stepper Composition · Counter / Arrow / Bar"
       nonDefaultSettings={[
         "One shared chevron glyph owner governs counters, stacked side rails, arrow toggles, and bar toggles.",
@@ -2170,6 +2169,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
         <StudioChevronStepperComposition />
       </div>
     </Family>
+    <Family
       title="Studio Recipes · Metadata Editor / Search Results"
       nonDefaultSettings={[
         "Recipes are compositions of production primitives, not new primitives; each keeps its own props contract.",
