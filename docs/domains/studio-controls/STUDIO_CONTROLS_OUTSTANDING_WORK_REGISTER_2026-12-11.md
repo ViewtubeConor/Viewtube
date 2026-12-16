@@ -242,3 +242,19 @@ The user-requested zero-tracking instruction conflicts with older authority valu
 ### Test and execution constraints
 
 The repository exposes `npm run test:studio-controls`, `npm run test:studio-control-css-ownership`, `npm run test:studio-control-fill`, `npm run test:studio-input-token-ownership`, and `npm run test:studio-double-split-slider`. These were inspected in `package.json`; they have **not** been run in this session. The GitHub file connector cannot execute repository scripts or capture browser screenshots. Do not mark STUDIO-54 closed until the receipt's dependency, test, build and rendered screenshot requirements have actual evidence.
+
+
+## 13. Segmented-control visual refinements and icon-only composition — December 15
+
+Follow-up refinements to the segmented-control family are implemented on `feat/studio-segmented-controls-family`:
+
+- Unselected split-left icons use secondary pair mixed 50% with white, matching the lighter primary text tint; selected icons remain black.
+- Segmented text now consumes the global size-tier `textStroke` token and weight 1000.
+- Pointer focus and keyboard focus both retain the secondary-pair outline until focus leaves, using the global `secondaryFocusOutlineWidth` token.
+- Added `StudioSegmentedIconButtonGroup`: exactly five square icon-only faces, content width, single-select; icons stay black, unselected faces use primary fill, selected face uses secondary fill.
+- Added its direct production representative to the Confirmed Primitive Library.
+
+The focused test file now covers the fifth component. Runtime tests, full Studio Controls suite, typecheck, build and desktop/mobile visual certification remain pending. Do not mark certified based on source-only evidence.
+
+---
+
