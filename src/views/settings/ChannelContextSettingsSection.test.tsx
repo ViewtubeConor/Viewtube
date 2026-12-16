@@ -181,7 +181,7 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
 
     const queued = JSON.parse(storage.getItem("vt_brain_creator_profile_sync_queue_v1") || "{}")
     expect(queued["channel-a"]?.profile.identity.name).toBe("Local while signed out")
-    expect(host.textContent).toMatch(/sign in to sync/i)
+    expect(host.textContent).toMatch(/queued until the server profile can be checked/i)
   })
 
   it("ignores a late hydration response after the active channel changes", async () => {
