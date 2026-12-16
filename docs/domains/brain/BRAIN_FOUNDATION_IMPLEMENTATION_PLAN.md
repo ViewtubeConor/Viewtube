@@ -126,7 +126,7 @@ The channel isolation guard is explicit: expectedChannelId is required, every re
 
 ## Batch 5.5 Settings and onboarding integration — 2026-12-16
 
-- Settings now hydrates the canonical profile from the authenticated server endpoint for the explicit active channel ID. It compares local/server timestamps before choosing which profile to present; local corrections are queued rather than silently replaced.
+- Settings now hydrates the canonical profile from the authenticated server endpoint for the explicit active channel ID. It compares canonical profile content before choosing a hydration source; if local and server copies differ, require an explicit choice rather than trusting device timestamps.
 - Every Settings edit is first saved through the existing local `saveChannelContextProfile` owner. If the server revision is known, the edit is queued and synchronized; if hydration is unavailable, the local edit is still queued against revision 0 for later reconciliation.
 - Settings reports device-local, checking, pending, synced, offline, sign-in-required, channel-unavailable and conflict states. Conflict UI offers explicit keep-local and use-server choices. Retry is available without discarding local data.
 - Settings ignores responses from a prior channel after the active channel changes.
