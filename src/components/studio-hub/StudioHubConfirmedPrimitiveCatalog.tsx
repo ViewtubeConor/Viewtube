@@ -355,6 +355,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioTagEditor · Tokenized Actions": "Tag Editor",
   "Upload Frame · Standard + Compact": "Upload Frame",
   "Publishing Card · 5:7 Compound Composition": "Publishing Card",
+  "Shared Chevron Stepper Composition · Counter / Arrow / Bar": "Chevron Stepper",
   "Split Accordion · Train Motion": "Split Accordion",
   "Collapsing Split Module · Standard + Compact": "Collapsing Module",
   "Collapsing Two-Line Module · Standard": "Two-Line Module",
