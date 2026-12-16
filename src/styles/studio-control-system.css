@@ -3448,10 +3448,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
 }
 .vt-studio-side-counter__actions[data-size="compact"] button svg { width: 30px; height: 30px; stroke-width: 3; }
 .vt-studio-side-counter__actions[data-size="micro"] button svg { width: 15px; height: 15px; stroke-width: 2.25; }
-.vt-studio-counter__button:active svg,
-.vt-studio-side-counter__actions button:active svg { animation: vt-studio-counter-pop 180ms cubic-bezier(.2,.8,.2,1); }
-.vt-studio-counter__button.is-holding svg,
-.vt-studio-side-counter__actions button.is-holding svg { animation: vt-studio-counter-hold-pulse 1.15s ease-in-out infinite; }
 .vt-studio-counter__button:is(:active, :focus-visible, .is-holding, [data-press-holding="true"]),
 .vt-studio-side-counter__actions button:is(:active, :focus-visible, .is-holding, [data-press-holding="true"]) {
   outline: none;
@@ -3465,15 +3461,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   color: #000;
   stroke: #000;
 }
-@keyframes vt-studio-counter-pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.24); }
-  100% { transform: scale(1); }
-}
-@keyframes vt-studio-counter-hold-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
 /* Center the side-counter horizontal separator precisely between its two cells. */
 .vt-studio-side-counter__actions {
   align-self: stretch;
@@ -3485,13 +3472,6 @@ html body button[data-vt-studio-button="true"][data-split-left="true"] > [data-v
   min-height: 0;
   height: 100%;
   box-sizing: border-box;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vt-studio-counter__button:active svg,
-  .vt-studio-side-counter__actions button:active svg,
-  .vt-studio-counter__button.is-holding svg,
-  .vt-studio-side-counter__actions button.is-holding svg { animation: none; }
 }
 
 .vt-studio-counter button:disabled,

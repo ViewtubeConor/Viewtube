@@ -6,6 +6,7 @@ const component = readFileSync("src/studio-ui/primitives/StudioControls.tsx", "u
 const valueToggles = readFileSync("src/studio-ui/primitives/StudioValueToggles.tsx", "utf8")
 const styles = readFileSync("src/styles/studio-control-system.css", "utf8")
 const valueToggleStyles = readFileSync("src/styles/studio-control-value-toggles.css", "utf8")
+const chevronButtons = readFileSync("src/styles/studio-chevron-button.css", "utf8")
 const distill = readFileSync("src/styles/studio-control-distill-overrides.css", "utf8")
 const recovery = readFileSync("src/styles/studio-control-recovery-overrides.css", "utf8")
 const wordCounter = readFileSync("src/styles/studio-control-word-counter.css", "utf8")
@@ -28,8 +29,9 @@ test("StudioCounter is the shared button-only primitive for all three split layo
   // Counter action buttons import the double-split word-counter chevron design
   // from studio-control-value-toggles.css; the numeric counter keeps no
   // private 24px / 36px icon box of its own.
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button,\s*\n?\.vt-studio-counter__button\s*\{[^}]*background:\s*transparent;/s)
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button svg,\s*\n?\.vt-studio-counter__button svg\s*\{[^}]*width:\s*var\(--vt-studio-stepper-icon-size\);[^}]*height:\s*var\(--vt-studio-stepper-icon-size\);/s)
+  assert.match(chevronButtons, /\.vt-studio-word-counter__button/)
+  assert.match(chevronButtons, /\.vt-studio-counter__button/)
+  assert.match(chevronButtons, /\) svg\s*\{[^}]*width:\s*var\(--vt-studio-stepper-icon-size\);[^}]*height:\s*var\(--vt-studio-stepper-icon-size\);/s)
   assert.doesNotMatch(styles, /\.vt-studio-counter__button svg\s*\{[^}]*width:\s*(?:24|36)px;/s)
   assert.doesNotMatch(styles, /\.vt-studio-counter\[data-vt-studio-split="double"\][^}]*2fr/)
   for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
@@ -41,9 +43,9 @@ test("counter affordances have hold-repeat, enlarged icons, activation motion, a
   assert.match(component, /data-press-holding/);
   // One chevron box: 82% of the control height with the 3.75 stroke, owned by
   // the word-counter design and imported by the counter.
-  assert.match(valueToggleStyles, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
-  assert.match(styles, /vt-studio-counter-pop/);
-  assert.match(styles, /vt-studio-counter-hold-pulse/);
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
+  assert.match(chevronButtons, /vt-studio-counter-pop/);
+  assert.match(chevronButtons, /vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
   assert.match(styles, /\.vt-studio-side-counter__actions button\.is-holding svg/);
 });
@@ -176,8 +178,8 @@ test("all counter chevrons use one token-backed button class and shared click/ho
   assert.match(component, /className=\{\`vt-studio-stepper-button vt-studio-counter__button/);
   assert.match(valueToggles, /className="vt-studio-stepper-button vt-studio-value-toggle__arrow"/);
   assert.match(valueToggles, /className="vt-studio-stepper-button vt-studio-word-counter__button"/);
-  assert.match(styles, /\.vt-studio-stepper-button:active:not\(:disabled\) svg[\s\S]*?vt-studio-counter-pop/);
-  assert.match(styles, /\.vt-studio-stepper-button\.is-holding svg[\s\S]*?vt-studio-counter-hold-pulse/);
+  assert.match(chevronButtons, /:active:not\(:disabled\) svg[\s\S]*?vt-studio-counter-pop/);
+  assert.match(chevronButtons, /\.is-holding, \[data-press-holding="true"\]\) svg[\s\S]*?vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-stepper-button:focus-visible[\s\S]*?--vt-studio-focus-outline-width-ratio[\s\S]*?--vt-studio-control-secondary/);
 });
 
@@ -188,7 +190,7 @@ test("StudioDoubleSplitWordCounter is exported as a double-rail word primitive w
   assert.match(valueToggles, /data-vt-studio-control-kind": "studio-double-split-word-counter"/);
   assert.match(valueToggles, /STUDIO_LEFT_WORD_OPTIONS/);
   assert.match(valueToggles, /vt-studio-word-counter__value/);
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button\s*\{[^}]*display:\s*grid/);
+  assert.match(chevronButtons, /\.vt-studio-word-counter__button/);
   assert.match(valueToggleStyles, /\.vt-studio-value-toggle:focus-within\s*\{[^}]*outline:/s);
 });
 
@@ -300,3 +302,34 @@ test("top representative grid displays all six counter and slider layouts as liv
   assert.equal((overview.match(/<StudioCounter\b/g) || []).length >= 3, true);
   assert.equal((overview.match(/<StudioSlider\b/g) || []).length >= 3, true);
 });
+
+
+const sideRails = readFileSync("src/styles/studio-side-rail-unify.css", "utf8")
+const confirmedSpecimens = readFileSync("src/components/studio-hub/StudioChevronStepperComposition.tsx", "utf8")
+const confirmedCatalog = readFileSync("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx", "utf8")
+const taxonomy = readFileSync("src/components/studio-hub/confirmedCatalogTaxonomy.ts", "utf8")
+
+test("stacked side chevrons share canonical 3.75 stroke, restored 53% glyph, and click-growth motion", () => {
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-stroke:\s*3\.75/)
+  assert.match(tokens, /chevronStroke:\s*\{ supreme: 3\.75, standard: 3\.75, compact: 3\.75, mini: 3\.75, micro: 3\.75 \}/)
+  assert.match(tokens, /clickDurationMs:\s*240/)
+  assert.match(chevronButtons, /\.vt-studio-side-counter__actions\s*>\s*button/)
+  assert.match(chevronButtons, /:active:not\(:disabled\)[\s\S]*?animation:\s*vt-studio-counter-pop/)
+  assert.match(chevronButtons, /vt-studio-counter-pop[\s\S]*?scale\(1\.28\)/)
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.53\)/)
+  assert.doesNotMatch(sideRails, /@keyframes\s+vt-studio-counter-pop/)
+  assert.doesNotMatch(sideRails, /:active:not\(:disabled\)[\s\S]*?animation:/)
+  assert.doesNotMatch(sideRails, /width:\s*min\(calc\(var\(--vt-studio-control-height, 44px\) \* 0\.62\)/)
+  assert.doesNotMatch(sideRails, /stroke-width:\s*var\(--vt-studio-control-icon-stroke, 2\.5\)/)
+})
+
+test("confirmed primitive library includes an interactive shared chevron composition across counter, arrow, and bar controls", () => {
+  assert.match(confirmedSpecimens, /data-vt-library-component="StudioChevronStepperComposition"/)
+  assert.match(confirmedSpecimens, /StudioCounter/)
+  assert.match(confirmedSpecimens, /StudioArrowToggle/)
+  assert.match(confirmedSpecimens, /StudioBarToggle/)
+  assert.match(confirmedSpecimens, /StudioSideToggle/)
+  assert.match(confirmedCatalog, /Shared Chevron Stepper Composition · Counter \/ Arrow \/ Bar/)
+  assert.match(confirmedCatalog, /<StudioChevronStepperComposition \/>/)
+  assert.match(taxonomy, /Shared Chevron Stepper Composition · Counter \/ Arrow \/ Bar.*family: "compositions"/)
+})

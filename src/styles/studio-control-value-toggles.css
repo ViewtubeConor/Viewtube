@@ -28,8 +28,6 @@
   display: grid; place-items: center; width: 100%; min-width: 0; height: 100%; padding: 0;
   border: 0; border-radius: 0; color: var(--vt-toggle-icon); background: var(--vt-toggle-icon-fill); cursor: pointer;
 }
-.vt-studio-value-toggle__arrow { --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .82); --vt-studio-stepper-icon-stroke: 3.75; }
-.vt-studio-value-toggle__arrow svg { display: block; width: var(--vt-studio-stepper-icon-size); height: var(--vt-studio-stepper-icon-size); max-width: 100%; max-height: 100%; }
 .vt-studio-value-toggle__arrow:disabled { opacity: .35; cursor: not-allowed; }
 /* The outer shell alone owns the secondary focus outline (:focus-within); a rail
    button must not add the browser's default dark focus ring on top of it. */
@@ -259,38 +257,7 @@
   -webkit-text-fill-color: var(--vt-studio-number-rest-color);
   -webkit-text-stroke: var(--vt-studio-control-text-stroke, 1px) var(--vt-studio-number-rest-color);
 }
-/* SINGLE SOURCE: the double-split chevron action design.
-   The word counter owns it and the numeric double-split counter imports it, so
-   both families share one button face, one chevron box (82% of the control
-   height) and one stroke. Rails are transparent; the centre panel paints the
-   two dividers, which keeps every join a single stroke wide. */
-.vt-studio-word-counter__button,
-.vt-studio-counter__button {
-  --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .82);
-  --vt-studio-stepper-icon-stroke: 3.75;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #000;
-}
-.vt-studio-word-counter__button svg,
-.vt-studio-counter__button svg {
-  display: block;
-  flex: 0 0 auto;
-  width: var(--vt-studio-stepper-icon-size);
-  height: var(--vt-studio-stepper-icon-size);
-  min-width: 0;
-  min-height: 0;
-  max-width: 100%;
-  max-height: 100%;
-  stroke-width: var(--vt-studio-stepper-icon-stroke);
-  transform-origin: center;
-}
+/* Shared chevron button geometry is owned by studio-chevron-button.css. */
 /* Double-split counter rails are borderless; its value panel owns both joins. */
 .vt-studio-counter__rail {
   border: 0;
@@ -299,10 +266,6 @@
   border-left: var(--vt-studio-control-stroke, 3px) solid #000;
   border-right: var(--vt-studio-control-stroke, 3px) solid #000;
 }
-@media (prefers-reduced-motion: reduce) {
-  .vt-studio-value-toggle__arrow svg { animation: none; transition: none; }
-}
-
 /* Shared focus contract: the perimeter and glyph transition use one timing token.
    Double-side controls keep one outer outline; only the side containing focus changes glyph color. */
 .vt-studio-value-toggle .vt-studio-value-toggle__face,

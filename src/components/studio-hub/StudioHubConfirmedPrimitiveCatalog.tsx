@@ -84,6 +84,7 @@ import { StudioInterModule, StudioTwoLineInterModule } from "../../studio-ui/pri
 import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { ConfirmedNewDesignSpecimens } from "./StudioConfirmedNewDesignSpecimens"
+import { StudioChevronStepperComposition } from "./StudioChevronStepperComposition"
 import { StudioDataVisualModule } from "../../studio-ui/primitives/StudioDataVisualModule"
 import { StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, StudioToastStack, useStudioToasts } from "../../studio-ui/primitives/StudioOverlays"
 import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
@@ -354,6 +355,7 @@ const conciseFamilyHeaders: Record<string, string> = {
   "StudioTagEditor · Tokenized Actions": "Tag Editor",
   "Upload Frame · Standard + Compact": "Upload Frame",
   "Publishing Card · 5:7 Compound Composition": "Publishing Card",
+  "Shared Chevron Stepper Composition · Counter / Arrow / Bar": "Chevron Stepper",
   "Split Accordion · Train Motion": "Split Accordion",
   "Collapsing Split Module · Standard + Compact": "Collapsing Module",
   "Collapsing Two-Line Module · Standard": "Two-Line Module",
@@ -2152,6 +2154,20 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
             />
           </div>
         </div>)}
+      </div>
+    </Family>
+    <Family
+      title="Shared Chevron Stepper Composition · Counter / Arrow / Bar"
+      nonDefaultSettings={[
+        "One shared chevron glyph owner governs counters, stacked side rails, arrow toggles, and bar toggles.",
+        "Full-height action cells use an 82% glyph-to-control-height ratio; stacked half-height side-counter cells use a 53% control-height glyph so the mark remains visually balanced in the shorter cell.",
+        "All chevrons use a 3.75 stroke and the same 240ms click-growth animation; reduced-motion preferences disable the animation.",
+        "The specimen is interactive and compares stacked and full-height rails side by side.",
+      ]}
+      provenance={<Provenance primitive="StudioChevronStepperComposition" tsx="src/components/studio-hub/StudioChevronStepperComposition.tsx" css="src/styles/studio-chevron-button.css + src/styles/studio-side-rail-unify.css" tokens="3.75 chevron stroke · 82% full-height glyph · 53% stacked glyph · 240ms press-pop · shared counter / arrow / bar family" imports={["src/components/studio-hub/StudioChevronStepperComposition.tsx", "src/styles/studio-chevron-button.css"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioChevronStepperComposition">
+        <StudioChevronStepperComposition />
       </div>
     </Family>
     <Family

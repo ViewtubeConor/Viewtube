@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/styles/studio-control-system.css", "utf8");
 const toggleCss = readFileSync("src/styles/studio-control-value-toggles.css", "utf8");
+const chevronCss = readFileSync("src/styles/studio-chevron-button.css", "utf8");
 const sideRailCss = readFileSync("src/styles/studio-side-rail-unify.css", "utf8");
 const toggles = readFileSync("src/studio-ui/primitives/StudioValueToggles.tsx", "utf8");
 const area = readFileSync("src/studio-ui/primitives/StudioTextArea.tsx", "utf8");
@@ -42,9 +43,11 @@ test("side-toggle stack uses a centered overlay divider, not a half-cell border"
 });
 
 test("toggle chevrons use control-height proportional icon sizing", () => {
-  assert.match(toggleCss, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
-  assert.match(sideRailCss, /width:\s*min\(calc\(var\(--vt-studio-control-height, 44px\) \* 0\.62\), 100%\)/);
-  assert.match(sideRailCss, /stroke-width:\s*var\(--vt-studio-control-icon-stroke, 2\.5\)/);
+  assert.match(chevronCss, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
+  assert.match(chevronCss, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.53\)/);
+  assert.match(chevronCss, /--vt-studio-stepper-icon-stroke:\s*3\.75/);
+  assert.doesNotMatch(sideRailCss, /width:\s*min\(calc\(var\(--vt-studio-control-height, 44px\) \* 0\.62\), 100%\)/);
+  assert.doesNotMatch(sideRailCss, /stroke-width:\s*var\(--vt-studio-control-icon-stroke, 2\.5\)/);
 });
 
 test("textarea focus uses primary 15-percent fill and secondary proportional outline", () => {
