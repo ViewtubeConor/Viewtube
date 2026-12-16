@@ -300,3 +300,29 @@ test("top representative grid displays all six counter and slider layouts as liv
   assert.equal((overview.match(/<StudioCounter\b/g) || []).length >= 3, true);
   assert.equal((overview.match(/<StudioSlider\b/g) || []).length >= 3, true);
 });
+
+
+test("recovered Studio compositions are exported, rendered in Compositions, and excluded from Direct Primitives", () => {
+  const badgeSwitch = readFileSync("src/studio-ui/compositions/StudioSplitLeftBadgeSwitch.tsx", "utf8");
+  const interactiveBadge = readFileSync("src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx", "utf8");
+  const chevronStepper = readFileSync("src/components/studio-hub/StudioChevronStepperComposition.tsx", "utf8");
+  const catalogSource = catalog;
+  const directStart = catalogSource.indexOf("const ConfirmedDirectPrimitiveRows");
+  const directEnd = catalogSource.indexOf("\\nconst ", directStart + 1);
+  const direct = catalogSource.slice(directStart, directEnd);
+  const compositions = catalogSource.slice(catalogSource.indexOf('title="StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch"'));
+  assert.match(badgeSwitch, /sizeVariant="standard">\\{label\\}/);
+  assert.match(badgeSwitch, /sizeVariant="compact"/);
+  assert.match(badgeSwitch, /skin=\\{skin\\}/);
+  assert.match(badgeSwitch, /shape="round"/);
+  assert.match(badgeSwitch, /color-swap/);
+  assert.match(interactiveBadge, /aria-pressed=\\{selected\\}/);
+  assert.match(chevronStepper, /StudioCounter/);
+  assert.match(chevronStepper, /StudioBarToggle/);
+  for (const name of ["StudioSplitLeftBadgeSwitch", "StudioSplitLeftBadgeSwitchComposition", "StudioChevronStepperComposition", "StudioCounterSideToggleDesign"]) {
+    assert.match(compositions, new RegExp(name));
+  }
+  assert.doesNotMatch(direct, /StudioCounterSideToggleDesign/);
+  assert.doesNotMatch(direct, /StudioSplitLeftBadgeSwitchComposition/);
+  assert.match(catalogSource, /<StudioSplitLeftBadgeSwitch label="NOTIFICATIONS"/);
+});
