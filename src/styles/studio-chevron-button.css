@@ -18,7 +18,9 @@ html body :is(
   .vt-studio-stepper-button,
   .vt-studio-counter__button,
   .vt-studio-word-counter__button,
-  .vt-studio-value-toggle__arrow
+  .vt-studio-value-toggle__arrow,
+  .vt-studio-side-counter__action-button,
+  .vt-studio-side-counter__actions > button
 ) {
   --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .82);
   --vt-studio-stepper-icon-stroke: 3.75;
@@ -59,7 +61,7 @@ html body :is(
   .vt-studio-word-counter__button,
   .vt-studio-value-toggle__arrow
 ):active:not(:disabled) svg {
-  animation: vt-studio-counter-pop 180ms cubic-bezier(.2, .8, .2, 1);
+  animation: vt-studio-counter-pop 240ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 html body :is(
@@ -90,4 +92,17 @@ html body :is(
   ) svg {
     animation: none !important;
   }
+}
+
+
+/* Shared press-pop keyframes live with the single chevron owner. */
+@keyframes vt-studio-counter-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+@keyframes vt-studio-counter-hold-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
 }
