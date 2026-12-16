@@ -213,8 +213,10 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
 
   const retryProfileSync = async () => {
     if (!channelId) return
+    const generation = generationRef.current
     setSyncStatus("Checking server profile…")
     const hydrated = await syncClient.hydrate(channelId)
+    if (generation !== generationRef.current) return
     if (hydrated.revision !== undefined) setServerRevision(hydrated.revision)
     if (hydrated.status === "sign-in-required" || hydrated.status === "channel-unavailable" || hydrated.status === "offline" || hydrated.status === "error") {
       setSyncStatus(syncStatusLabel(hydrated))
@@ -228,6 +230,7 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
     const pending = syncClient.getPending(channelId)
     if (pending) {
       const result = await syncClient.sync(channelId)
+      if (generation !== generationRef.current) return
       if (result.revision !== undefined) setServerRevision(result.revision)
       setConflictEnvelope(result.envelope || null)
       setSyncStatus(syncStatusLabel(result))
@@ -242,6 +245,7 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
 
   const resolveProfileConflict = (resolution: "keep-local" | "use-server") => {
     if (!channelId || !conflictEnvelope) return
+    const generation = generationRef.current
     try {
       const resolved = syncClient.resolveConflict(channelId, resolution, conflictEnvelope)
       setServerRevision(conflictEnvelope.revision)
@@ -254,6 +258,7 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
       }
       setSyncStatus("Keeping your local profile · syncing…")
       void syncClient.sync(channelId).then((result) => {
+        if (generation !== generationRef.current) return
         if (result.revision !== undefined) setServerRevision(result.revision)
         setConflictEnvelope(result.envelope || null)
         setSyncStatus(syncStatusLabel(result))
