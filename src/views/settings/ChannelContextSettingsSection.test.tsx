@@ -156,6 +156,35 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
   })
 
 
+
+  it("requires an explicit choice when local and server creator profiles differ", async () => {
+    storage.setItem("vt_ai_brain_context_v1:channel:channel-a", JSON.stringify({
+      version: 2,
+      updatedAt: null,
+      channelContext: serverProfile("Local correction"),
+    }))
+    const request = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({ creatorProfile: serverEnvelope("channel-a", "Server version", 8) }),
+    })
+    vi.stubGlobal("fetch", request)
+
+    await act(async () => {
+      root.render(<ChannelContextSettingsSection channelId="channel-a" />)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+
+    const nameField = Array.from(host.querySelectorAll("label"))
+      .find((item) => item.textContent?.includes("What is your channel name?"))
+      ?.querySelector("input") as HTMLInputElement | null
+    expect(nameField?.value).toBe("Local correction")
+    expect(host.textContent).toMatch(/neither copy was overwritten/i)
+    expect(host.textContent).toContain("Keep my edits")
+    expect(host.textContent).toContain("Use server version")
+    expect(request).toHaveBeenCalledTimes(1)
+  })
+
   it("queues a local edit when the server requires sign-in", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
       ok: false,
