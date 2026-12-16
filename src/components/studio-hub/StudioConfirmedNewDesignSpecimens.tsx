@@ -4,6 +4,7 @@ import { StudioCloseableBadge, StudioSquareIconButton, StudioTextInput } from ".
 import { StudioLabeledDoubleSideToggle } from "../../studio-ui/primitives/StudioLabeledDoubleSideToggle"
 import { StudioBarToggleTooltip } from "../../studio-ui/primitives/StudioBarToggleTooltip"
 import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBox"
+import { StudioChevronStepperComposition } from "./StudioChevronStepperComposition"
 
 const FORMAT_OPTIONS = ["ALL VIDEOS", "SHORTS ONLY", "LONG FORM ONLY"] as const
 const SORT_OPTIONS = ["DATE", "VIEWS", "LENGTH", "TITLE"] as const
@@ -36,6 +37,7 @@ export const ConfirmedNewDesignSpecimens: React.FC = () => {
 
   return (
     <div className="vt-confirmed-new-design-specimens" style={{ display: "grid", gap: 16 }}>
+      <StudioChevronStepperComposition />
       <div data-vt-library-specimen="StudioLabeledDoubleSideToggle">
         <small>LABELED DOUBLE SIDE TOGGLE · FIVE SIZE TIERS</small>
         {SIZE_TIERS.map(size => (
