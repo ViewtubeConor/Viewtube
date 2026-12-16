@@ -155,6 +155,35 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
     )
   })
 
+
+  it("queues a local edit when the server requires sign-in", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({
+      ok: false,
+      status: 401,
+      json: async () => ({}),
+    }))
+
+    await act(async () => {
+      root.render(<ChannelContextSettingsSection channelId="channel-a" />)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    })
+
+    const label = Array.from(host.querySelectorAll("label"))
+      .find((item) => item.textContent?.includes("What is your channel name?"))
+    const field = label?.querySelector("input") as HTMLInputElement | null
+    if (!field) throw new Error("Could not find the channel name field.")
+    const setter = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), "value")?.set
+    setter?.call(field, "Local while signed out")
+    await act(async () => {
+      field.dispatchEvent(new Event("input", { bubbles: true }))
+      field.dispatchEvent(new Event("change", { bubbles: true }))
+    })
+
+    const queued = JSON.parse(storage.getItem("vt_brain_creator_profile_sync_queue_v1") || "{}")
+    expect(queued["channel-a"]?.profile.identity.name).toBe("Local while signed out")
+    expect(host.textContent).toMatch(/sign in to sync/i)
+  })
+
   it("ignores a late hydration response after the active channel changes", async () => {
     let resolveA: ((value: unknown) => void) | undefined
     const request = vi.fn((input: RequestInfo | URL) => {
