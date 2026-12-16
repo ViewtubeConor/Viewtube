@@ -1,5 +1,6 @@
 import React from "react"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
+import { StudioSplitLeftBadgeSwitch } from "../../studio-ui/compositions/StudioSplitLeftBadgeSwitch"
 import { StudioSplitLeftTextInput, StudioSplitRightTextInput, StudioResourceSplitButton } from "../../studio-ui"
 import { Check, Home, Info, Search, Settings2, Sparkles } from "lucide-react"
 import { StudioSplitAccordionCatalogSpecimens } from "./StudioSplitAccordionCatalogSpecimens"
@@ -1271,6 +1272,20 @@ const useConfirmedAdditionalPrimitiveSections = (): React.ReactNode[] => {
   ]
   const content = (
     <>
+      <Family
+        title="StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch"
+        nonDefaultSettings={[
+          "Composition of the standard 44px split-left text badge and the compact 28px round StudioSwitch.",
+          "The switch uses the canonical color-swap skin and owns its own checked state; the badge remains informational.",
+        ]}
+        provenance={<Provenance primitive="StudioSplitLeftBadgeSwitch composition" tsx="src/studio-ui/compositions/StudioSplitLeftBadgeSwitch.tsx" css="src/styles/studio-control-system.css" tokens="44px standard split-left badge + 28px compact round switch · color-swap skin · shared Studio pair tokens" imports={["src/studio-ui/compositions/StudioSplitLeftBadgeSwitch.tsx", "src/studio-ui/primitives/StudioControls.tsx"]} />}
+      >
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadgeSwitch">
+          <StudioSplitLeftBadgeSwitch label="AUTO SAVE" defaultChecked />
+          <StudioSplitLeftBadgeSwitch label="SYNC" />
+          <StudioSplitLeftBadgeSwitch label="NOTIFICATIONS" defaultChecked />
+        </div>
+      </Family>
       <Family title="StudioChatComposerDock · Message Composer Layout" nonDefaultSettings={[
         "The dock owns responsive placement only; field state, tool state, and message submission remain caller-owned.",
         "The inline-actions variant puts tools before the field row; toolbar-actions moves tools and actions below the field.",

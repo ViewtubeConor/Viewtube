@@ -111,6 +111,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Module Layout Builder · Compose with Confirmed Components", family: "compositions" },
   { title: "Layout Builder · Module + Tool", family: "compositions" },
   { title: "Publishing Card · 5:7 Compound Composition", family: "compositions" },
+  { title: "StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch", family: "compositions" },
   { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
   { title: "Studio Recipes · Metadata Editor / Search Results", family: "compositions" },
   // 16 Overlays & Feedback
@@ -134,7 +135,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist",
   "StudioSplitIconSection", "StudioSpectrumSurface", "StudioToneIconTitleModule",
   "StudioSplitLeftTextInput", "StudioSplitRightTextInput",
-  "StudioPublishingCard", "StudioLedBadgeTab",
+  "StudioPublishingCard", "StudioSplitLeftBadgeSwitch", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
   "StudioVideoCatalogDropdown", "StudioTagInputEditor",
   "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton", "StudioResponseMetaRow", "StudioChatResponseShell", "StudioChatComposerDock", "MetadataEditorRecipe", "SearchResultsRecipe",
