@@ -47,7 +47,7 @@ test("counter affordances have hold-repeat, enlarged icons, activation motion, a
   assert.match(chevronButtons, /vt-studio-counter-pop/);
   assert.match(chevronButtons, /vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
-  assert.match(styles, /\.vt-studio-side-counter__actions button\.is-holding svg/);
+  assert.match(chevronButtons, /\.is-holding, \[data-press-holding="true"\]\) svg[\s\S]*?vt-studio-counter-hold-pulse/);
 });
 
 test("counter palette variants use centered per-size pairs, tokenized numeral tint, and 0–100", () => {
