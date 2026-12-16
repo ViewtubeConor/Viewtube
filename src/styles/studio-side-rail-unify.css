@@ -66,10 +66,9 @@
 .vt-studio-side-counter__actions svg,
 .vt-studio-value-toggle__arrow-stack svg {
   display: block;
-  width: min(calc(var(--vt-studio-control-height, 44px) * 0.62), 100%);
-  height: min(calc(var(--vt-studio-control-height, 44px) * 0.62), 100%);
+  width: min(calc(var(--vt-studio-control-height, 44px) * 0.53), 100%);
+  height: min(calc(var(--vt-studio-control-height, 44px) * 0.53), 100%);
   stroke: #000;
-  stroke-width: var(--vt-studio-control-icon-stroke, 2.5);
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
@@ -80,7 +79,7 @@
 [data-vt-studio-side-rail="true"] > button:active:not(:disabled) svg,
 .vt-studio-side-counter__actions > button:active:not(:disabled) svg,
 .vt-studio-value-toggle__arrow-stack > button:active:not(:disabled) svg {
-  animation: vt-studio-counter-pop 180ms cubic-bezier(.2, .8, .2, 1);
+  animation: vt-studio-counter-pop 240ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 [data-vt-studio-side-rail="true"] > button.is-holding svg,
