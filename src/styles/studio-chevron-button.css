@@ -30,6 +30,15 @@ html body :is(
   cursor: pointer;
 }
 
+/* The two stacked half-cell actions use the same stroke but their own
+   restored 53% control-height glyph box; the other rails remain 82%. */
+html body :is(
+  .vt-studio-side-counter__action-button,
+  .vt-studio-side-counter__actions > button
+) {
+  --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .53);
+}
+
 html body :is(
   .vt-studio-stepper-button,
   .vt-studio-counter__button,
