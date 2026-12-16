@@ -44,8 +44,8 @@ test("counter affordances have hold-repeat, enlarged icons, activation motion, a
   // One chevron box: 82% of the control height with the 3.75 stroke, owned by
   // the word-counter design and imported by the counter.
   assert.match(chevronButtons, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
-  assert.match(styles, /vt-studio-counter-pop/);
-  assert.match(styles, /vt-studio-counter-hold-pulse/);
+  assert.match(chevronButtons, /vt-studio-counter-pop/);
+  assert.match(chevronButtons, /vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
   assert.match(styles, /\.vt-studio-side-counter__actions button\.is-holding svg/);
 });
@@ -178,8 +178,8 @@ test("all counter chevrons use one token-backed button class and shared click/ho
   assert.match(component, /className=\{\`vt-studio-stepper-button vt-studio-counter__button/);
   assert.match(valueToggles, /className="vt-studio-stepper-button vt-studio-value-toggle__arrow"/);
   assert.match(valueToggles, /className="vt-studio-stepper-button vt-studio-word-counter__button"/);
-  assert.match(styles, /\.vt-studio-stepper-button:active:not\(:disabled\) svg[\s\S]*?vt-studio-counter-pop/);
-  assert.match(styles, /\.vt-studio-stepper-button\.is-holding svg[\s\S]*?vt-studio-counter-hold-pulse/);
+  assert.match(chevronButtons, /:active:not\(:disabled\) svg[\s\S]*?vt-studio-counter-pop/);
+  assert.match(chevronButtons, /\.is-holding, \[data-press-holding="true"\]\) svg[\s\S]*?vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-stepper-button:focus-visible[\s\S]*?--vt-studio-focus-outline-width-ratio[\s\S]*?--vt-studio-control-secondary/);
 });
 
