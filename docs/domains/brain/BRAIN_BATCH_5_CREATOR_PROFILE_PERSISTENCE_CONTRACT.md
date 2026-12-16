@@ -79,7 +79,7 @@ Keep existing localStorage keys and values as recoverable cache/migration source
 Introduce a small profile-sync adapter alongside `aiBrainContext.ts`:
 - Read the profile for the explicit active channel ID.
 - If no server profile exists, offer the channel's local profile as a migration candidate.
-- If a server profile exists, compare revisions and profile timestamps; do not blindly overwrite newer server data with an old browser cache.
+- If a server profile exists and the local profile differs, preserve both and require an explicit choice. Client timestamps are advisory only and must not decide which profile overwrites the other.
 - Queue local edits with channel ID, base revision, schema version, and a stable mutation ID.
 - Send credentials with the existing session cookie.
 - Remove a queued mutation only after the server acknowledges that exact mutation and revision.
