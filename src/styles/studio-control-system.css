@@ -6755,3 +6755,24 @@ html body .vt-studio-floating-field > :is(input, textarea):is(:focus, :focus-vis
   border-radius: 4.5px 4.5px 0 0 !important;
   transform: none !important;
 }
+
+
+/* Standard split-left text badge paired with a compact round color-swap switch. */
+.vt-studio-split-left-badge-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.vt-studio-split-left-badge-switch > .vt-studio-split-left-badge {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.vt-studio-split-left-badge-switch > .vt-studio-44-switch[data-size="compact"] {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
