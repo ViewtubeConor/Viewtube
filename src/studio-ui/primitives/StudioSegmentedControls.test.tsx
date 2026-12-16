@@ -61,6 +61,7 @@ describe("Studio segmented controls", () => {
     expect((html.match(/data-vt-studio-segmented-icon-option=/g) ?? []).length).toBe(5)
     expect(html).toContain('aria-pressed="true"')
     expect(html).toContain('data-width="content"')
+    expect(html).toContain('width:max-content')
   })
 
 })
