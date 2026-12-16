@@ -5883,49 +5883,13 @@ details.vt-studio-two-line-module > :not(summary) {
   flex: 1 1 auto;
 }
 
-/* Canonical shared stepper family: one token source for counter, bar, and word-counter rails. */
-.vt-studio-stepper-button {
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  width: 100%;
-  min-width: 0;
-  height: 100%;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
-  color: #000;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-.vt-studio-stepper-button svg {
-  display: block;
-  flex: 0 0 auto;
-  width: min(var(--vt-stepper-chevron-size, var(--vt-studio-stepper-standard-chevron-size, 36px)), 100%);
-  height: min(var(--vt-stepper-chevron-size, var(--vt-studio-stepper-standard-chevron-size, 36px)), 100%);
-  max-width: 100%;
-  max-height: 100%;
-  stroke-width: var(--vt-stepper-chevron-stroke, var(--vt-studio-stepper-standard-chevron-stroke, 2.5));
-  color: currentColor;
-  stroke: currentColor;
-  transform-origin: center;
-}
-.vt-studio-stepper-button:active:not(:disabled) svg {
-  animation: vt-studio-counter-pop 180ms cubic-bezier(.2,.8,.2,1);
-}
-.vt-studio-stepper-button.is-holding svg,
-.vt-studio-stepper-button[data-press-holding="true"] svg {
-  animation: vt-studio-counter-hold-pulse 1.15s ease-in-out infinite;
-}
+/* Chevron glyph geometry and motion are owned by studio-chevron-button.css. */
 .vt-studio-stepper-button:focus-visible {
   outline: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65))
     solid var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
   outline-offset: 0;
   z-index: 5;
 }
-.vt-studio-stepper-button:disabled { opacity: .4; cursor: not-allowed; }
 /* Global dropdown menu contract: active primary/secondary pair, symmetric menu corners,
    full-width option rows, and trigger text centered independently of the chevron rail. */
 .vt-studio-dropdown-menu {
