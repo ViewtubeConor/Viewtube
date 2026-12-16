@@ -210,7 +210,7 @@ The stacked client implementation adds `src/services/brain/creatorProfileSync.ts
 Settings now consumes the sync adapter as part of the canonical profile editor:
 
 - The active connected channel ID is passed to local load/save and remote GET/PUT. No handle-only or public ingestion channel is treated as an authenticated connected channel.
-- Server hydration compares the existing local profile's `updatedAt` with the server envelope's `updatedAt`. A newer server profile hydrates the local cache; a newer local profile becomes a pending mutation.
+- Server hydration compares canonical profile content. If local and server profiles differ, Settings preserves both versions and requires an explicit keep-local/use-server choice. Device timestamps do not decide authority.
 - Local edits remain immediate. They are queued per channel and synchronized against the latest known server revision; if the initial read is unavailable, they are retained in the queue at revision 0 for later conflict-safe reconciliation.
 - Status text distinguishes device-local, checking, queued/pending, synced, offline, sign-in-required, channel-unavailable and conflict states. Conflict resolution is explicit; the UI does not silently merge arrays or discard creator corrections.
 - The Settings effect ignores late responses after channel switching. A retry action rechecks the server and resumes queued sync.
