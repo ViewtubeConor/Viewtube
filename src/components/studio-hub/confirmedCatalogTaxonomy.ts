@@ -204,7 +204,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
   { family: "dropdowns", title: /Video Stand-In/ },
-  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module/ },
+  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module|StudioSplitLeftBadgeSwitch|Split-left Badge Switch Composition|Chevron Stepper Composition|Counter \+ Side Toggle.*Composition/ },
 ]
 
 export const classifyConfirmedCatalogTitle = (title: string, componentName = ""): ConfirmedCatalogFamilyId => {
