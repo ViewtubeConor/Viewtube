@@ -113,6 +113,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Publishing Card · 5:7 Compound Composition", family: "compositions" },
   { title: "StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch", family: "compositions" },
   { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
+  { title: "Shared Chevron Stepper Composition · Counter / Arrow / Bar", family: "compositions" },
   { title: "Studio Recipes · Metadata Editor / Search Results", family: "compositions" },
   // 16 Overlays & Feedback
   { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
@@ -205,7 +206,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
   { family: "dropdowns", title: /Video Stand-In/ },
-  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module|Recipes/ },
+  { family: "compositions", title: /Publishing Card|Layout Builder|Data Visual Module|Chevron Stepper Composition|Recipes/ },
 ]
 
 export const classifyConfirmedCatalogTitle = (title: string, componentName = ""): ConfirmedCatalogFamilyId => {
