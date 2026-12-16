@@ -1,6 +1,6 @@
 # Brain Foundation Implementation Plan
 
-**Status:** Batches 1–4 merged; B5.1–5.2 merged; B5.3–5.5 implementation in stacked review  
+**Status:** Batches 1–4 and B5.1–B5.5 code merged; B5.6 migration and runtime acceptance remain open  
 **Date:** 2026-12-14  
 **Repository:** `ViewtubeConor/Viewtube`  
 **Actual default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
@@ -55,14 +55,11 @@ Use the existing authenticated Brain intelligence endpoint/store and the existin
 
 - **B5.1 — active-channel scope (merged in PR #135):** Settings resolves the active connected channel ID, passes it to the canonical profile loader/editor and reloads when the channel changes. Onboarding caller parity remains part of B5.5 acceptance.
 - **B5.2 — profile aggregate/store (merged in PR #136):** dedicated `viewtube_brain_channel_profiles` table, user+channel key, validated canonical sections, revision compare-and-swap, serialized first writes and explicitly non-durable memory fallback. Focused store tests were added; real PostgreSQL restart proof remains open.
-- **B5.3 — authenticated profile API (initial support merged in PR #136; contract hardening in this branch):** GET/PUT profile support on `/api/brain-intelligence?channelId=...`; require a versioned schema envelope, exact channel match, session-derived user identity, stable conflict code and latest server profile on 409. Keep the legacy `profile` response alias while adding `creatorProfile`.
-- **B5.4 — client synchronization (implementation in stacked PR #148):** channel-keyed local mutation queue, stable mutation IDs, server hydration, exact acknowledgement, offline preservation, 401/403 states, explicit conflict resolution and revision-safe handling of edits queued while a prior save is in flight. UI wiring and active-channel stale-response guards remain B5.5 acceptance.
-- **B5.5 — Settings/onboarding UI integration (implementation in stacked PR #151):** Settings hydrates the active channel profile, queues local changes, reports device-local/pending/synced/sign-in/ownership/conflict states, offers explicit conflict choices and disregards stale hydration after channel switches. The guided first-run wizard debounces profile edits and syncs only when a stable connected channel ID exists; local-only/public-handle profiles remain local. UI/browser runtime verification remains open.
+- **B5.3 — authenticated profile API (initial support merged in PR #136; contract hardening merged in PR #147, merge `4df3830`):** GET/PUT profile support on `/api/brain-intelligence?channelId=...`; require a versioned schema envelope, exact channel match, session-derived user identity, stable conflict code and latest server profile on 409. Keep the legacy `profile` response alias while adding `creatorProfile`.
+- **B5.4 — client synchronization (merged in PR #150, merge `bf2a592`):** channel-keyed local mutation queue, stable mutation IDs, server hydration, exact acknowledgement, offline preservation, 401/403 states, explicit conflict resolution and revision-safe handling of edits queued while a prior save is in flight. UI wiring and active-channel stale-response guards remain B5.5 acceptance.
+- **B5.5 — Settings/onboarding UI integration (included in the stacked PR #150 implementation and merged to default):** Settings hydrates the active channel profile, queues local changes, reports device-local/pending/synced/sign-in/ownership/conflict states, offers explicit conflict choices and disregards stale hydration after channel switches. The guided first-run wizard debounces profile edits and syncs only when a stable connected channel ID exists; local-only/public-handle profiles remain local. UI/browser runtime verification remains open.
 - **B5.6 — migration and runtime proof:** idempotent channel-verified local migration, real PostgreSQL round trip, cross-channel isolation, offline/retry/conflict browser tests.
 - **B5.7 — governance closeout:** update acceptance, capability-evidence map and cleanup register only after runtime evidence exists.
-
-### Batch 6 — governed learning
-Connect creator corrections, explicit preferences, communication evidence, analytics and post-publication outcomes through current canonical owners. Preserve evidence classes and require review/promotion before durable knowledge changes.
 
 ### Batch 6 — governed learning
 Connect creator corrections, explicit preferences, communication evidence, analytics and post-publication outcomes through current canonical owners. Preserve evidence classes and require review/promotion before durable knowledge changes.
@@ -133,3 +130,36 @@ The channel isolation guard is explicit: expectedChannelId is required, every re
 - The guided first-run wizard now debounces profile edits and uses the same queue/service for the stable connected channel ID only. A handle-only/public profile is never sent as if it were a verified channel ID.
 - This remains a UI integration implementation, not a production-sync certification. Browser verification, explicit onboarding conflict resolution UI, cross-channel migration proof and PostgreSQL-backed end-to-end checks remain open.
 - New Settings hydration/channel-switch tests are included in the focused test command. CI results are pending for this branch.
+
+
+## Batch 5 merge reconciliation and default-branch verification — 2026-12-16
+
+The actual default branch is `fix/studio-controls-regression-recovery-2026-10-31`. The PR history and current source were checked after the earlier checklist became stale:
+
+- PR #147 is **merged** to the default branch at `4df3830423226cacfb104689d225a300420baab7` (API contract hardening).
+- PR #150 is **merged** to the default branch at `bf2a592ed73b24a2ecd8e321f21a4690a72b915b` (client sync foundation; its branch also includes the Settings/onboarding integration code previously tracked as B5.5).
+- The default branch head at verification was `1d2a49e0c0dddbc219bdcb1104f802036c550582`. Both merge commits are ancestors of that head; no cherry-pick or duplicate PR is required.
+- Current source confirms `src/services/brain/creatorProfileSync.ts`, its focused tests, Settings integration and onboarding integration are present on default.
+
+### CI run on the default head
+
+GitHub Actions run [49734980539](https://github.com/ViewtubeConor/Viewtube/actions/runs/49734980539) was triggered by push on the default head. Results:
+
+- Production build: **passed**.
+- Brain quality loop: **passed**.
+- Typecheck: **failed** at `src/views/settings/ChannelContextSettingsSection.test.tsx:239`; the deferred mocked fetch response is not typed as a complete `Response`. This is a concrete current-default type error and must be fixed before claiming typecheck green.
+- Focused contracts: stopped at the Studio split-button perimeter/field-surface contract before later focused suites could run.
+- Source governance: stopped at the Studio primitive registry; `StudioBarToggleTooltip` is classified as `public-imported-without-representative` rather than `public-represented`.
+- Full suite: failed. The available job summary does not establish whether all failures are pre-existing or whether Brain-related failures are included; inspect its logs before attribution.
+
+### B5.6 remaining acceptance
+
+1. Fix the typed Response mock in the Settings channel-switch test and rerun typecheck.
+2. Run the focused client sync and Settings suites directly; the aggregate focused-contract workflow currently stops earlier on Studio contracts.
+3. Add/complete idempotent migration from only exact verified channel-scoped local records; do not upload an unscoped legacy profile to the currently active channel.
+4. Verify durable PostgreSQL round trips across a fresh process and explicit non-durable fallback behavior.
+5. Prove user+channel isolation and rejection of a channel not owned by the authenticated account.
+6. Browser-test offline edits, reconnect/retry, server/local conflict choices, channel switching, and late response suppression.
+7. Reconcile the evidence map and acceptance register only after these checks pass.
+
+Do not mark B5.6 complete based on merged code or documentation. No multi-device durability certification is claimed yet.
