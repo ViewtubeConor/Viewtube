@@ -1,5 +1,6 @@
 import React from "react"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
+import { StudioSplitLeftBadgeSwitch } from "../../studio-ui/compositions/StudioSplitLeftBadgeSwitch"
 import { StudioSplitLeftTextInput, StudioSplitRightTextInput, StudioResourceSplitButton } from "../../studio-ui"
 import { Check, Home, Info, Search, Settings2, Sparkles } from "lucide-react"
 import { StudioSplitAccordionCatalogSpecimens } from "./StudioSplitAccordionCatalogSpecimens"
