@@ -109,6 +109,10 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Module Layout Builder · Compose with Confirmed Components", family: "compositions" },
   { title: "Layout Builder · Module + Tool", family: "compositions" },
   { title: "Publishing Card · 5:7 Compound Composition", family: "compositions" },
+  { title: "StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch", family: "compositions" },
+  { title: "Interactive Split-left Badge Switch Composition · PIN / PINNED", family: "compositions" },
+  { title: "Shared Chevron Stepper Composition · Counter / Side / Arrow / Bar", family: "compositions" },
+  { title: "Counter + Side Toggle · Double-Split Composition", family: "compositions" },
   { title: "Studio Data Visual Module · Split-Left Header + Controller Grid + Stats Bar", family: "compositions" },
   { title: "Studio Recipes · Metadata Editor / Search Results", family: "compositions" },
   // 15 Overlays & Feedback
