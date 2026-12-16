@@ -45,6 +45,7 @@ import {
  type AiBrainContext,
 } from "../services/aiBrainContext"
 import { getLatestBrainOnboardingSnapshot, type BrainOnboardingSnapshot } from "../services/brain"
+import { createCreatorProfileSyncClient } from "../services/brain/creatorProfileSync"
 import {
  buildAIBrainContextSnapshot,
  buildAIBrainSystemPrompt,
@@ -1020,6 +1021,9 @@ const AIBrainCommandInterface: React.FC = () => {
  const [intakeOpen, setIntakeOpen] = useState(false)
  const [intakeContext, setIntakeContext] = useState<AiBrainContext>(() => loadAiBrainContext(authState.channelId || authState.channelHandle || null, authState.channelName || null, [authState.channelHandle]))
  const [intakeSaveStatus, setIntakeSaveStatus] = useState("Answers save locally as you type.")
+ const intakeSyncClient = useMemo(() => createCreatorProfileSyncClient(), [])
+ const intakeEditVersionRef = useRef(0)
+ const intakeSyncSequenceRef = useRef(0)
  const [promptRailOpen, setPromptRailOpen] = useState(false)
  const [launcherMode, setLauncherMode] = useState<"prompts" | "capabilities">("prompts")
 
@@ -1055,6 +1059,36 @@ const AIBrainCommandInterface: React.FC = () => {
  const promptCards = useMemo(() => buildCreatorBrainPromptCards(), [])
 
  const channelId = authState.channelId || authState.channelHandle || null
+ useEffect(() => {
+  if (!authState.channelId || intakeEditVersionRef.current === 0) return
+  const editVersion = intakeEditVersionRef.current
+  const sequence = ++intakeSyncSequenceRef.current
+  const profile = intakeContext.channelContext
+  const timeout = window.setTimeout(() => {
+   void (async () => {
+    const hydrated = await intakeSyncClient.hydrate(authState.channelId as string)
+    if (sequence !== intakeSyncSequenceRef.current || editVersion !== intakeEditVersionRef.current) return
+    try {
+     intakeSyncClient.queueProfile(authState.channelId as string, profile, hydrated.revision ?? 0)
+     const result = await intakeSyncClient.sync(authState.channelId as string)
+     if (sequence !== intakeSyncSequenceRef.current || editVersion !== intakeEditVersionRef.current) return
+     if (result.status === "synced") setIntakeSaveStatus("Creator profile synced securely for this connected channel.")
+     else if (result.status === "conflict") setIntakeSaveStatus("A newer server profile exists. Your answers are preserved locally; review the conflict in Settings.")
+     else if (result.status === "sign-in-required") setIntakeSaveStatus("Sign in to sync this channel. Your answers remain saved locally.")
+     else if (result.status === "channel-unavailable") setIntakeSaveStatus("This channel is not available to this account. Your answers remain saved locally.")
+     else if (result.status === "offline") setIntakeSaveStatus("Offline. Your answers remain saved locally and queued for sync.")
+     else if (result.status === "queued" || result.status === "pending") setIntakeSaveStatus("Your latest answers are saved locally and queued for server sync.")
+     else setIntakeSaveStatus(result.message || "Your answers are saved locally; server sync needs attention.")
+    } catch (error) {
+     setIntakeSaveStatus(error instanceof Error ? `Saved locally · sync pending: ${error.message}` : "Saved locally · sync pending.")
+    }
+   })()
+  }, 650)
+  return () => {
+   window.clearTimeout(timeout)
+   intakeSyncSequenceRef.current += 1
+  }
+ }, [authState.channelId, intakeContext.channelContext, intakeSyncClient])
  useEffect(() => {
   const requestedDraft = initialRequestedDraftRef.current
   initialRequestedDraftRef.current = null
@@ -1182,6 +1216,8 @@ const AIBrainCommandInterface: React.FC = () => {
   [brain, authState, channelConnection, onboardingSnapshot, recentTurns, initialBootstrapSnapshot?.manifestId],
  )
  useEffect(() => {
+  intakeEditVersionRef.current = 0
+  intakeSyncSequenceRef.current += 1
   setIntakeContext(loadAiBrainContext(channelId, snapshot.channel.label, [authState.channelHandle]))
   setIntakeSaveStatus("Loaded this channel's locally saved profile.")
  }, [channelId, snapshot.channel.label, authState.channelHandle])
@@ -1923,20 +1959,22 @@ const AIBrainCommandInterface: React.FC = () => {
  }
 
  const handleIntakeContextChange = (next: AiBrainContext) => {
+  intakeEditVersionRef.current += 1
   setIntakeContext(next)
   try {
    const saved = saveChannelContextProfile(next.channelContext, channelId)
    setIntakeContext(saved)
-   setIntakeSaveStatus("Saved locally in this browser.")
+   setIntakeSaveStatus(authState.channelId ? "Saved locally · syncing to the connected channel…" : "Saved locally in this browser. Connect a channel to sync across devices.")
   } catch {
    setIntakeSaveStatus("Local save failed. Check browser storage availability.")
   }
  }
 
  const handleSaveIntake = () => {
+  intakeEditVersionRef.current += 1
   const saved = saveAiBrainContext({ ...intakeContext, source: "wizard" }, channelId)
   setIntakeContext(saved)
-  setIntakeSaveStatus("Unified creator profile saved locally.")
+  setIntakeSaveStatus(authState.channelId ? "Unified creator profile saved locally · syncing to the connected channel…" : "Unified creator profile saved locally. Connect a channel to sync across devices.")
   const intakeEvidenceRecords = buildScopedCreatorAnswerEvidenceRecords(saved, channelId, snapshot.channel.label)
   updateBrain({
    creatorPreferences: {
