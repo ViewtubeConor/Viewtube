@@ -1025,6 +1025,7 @@ const AIBrainCommandInterface: React.FC = () => {
  const intakeEditVersionRef = useRef(0)
  const intakeSyncSequenceRef = useRef(0)
  const intakeServerRevisionRef = useRef<number | null>(null)
+ const intakeServerConflictRef = useRef(false)
  const [promptRailOpen, setPromptRailOpen] = useState(false)
  const [launcherMode, setLauncherMode] = useState<"prompts" | "capabilities">("prompts")
 
@@ -1062,6 +1063,7 @@ const AIBrainCommandInterface: React.FC = () => {
  const channelId = authState.channelId || authState.channelHandle || null
  useEffect(() => {
   intakeServerRevisionRef.current = null
+  intakeServerConflictRef.current = false
   if (!authState.channelId) return
   let active = true
   const connectedChannelId = authState.channelId
@@ -1077,7 +1079,16 @@ const AIBrainCommandInterface: React.FC = () => {
    )
    const localUpdatedAt = Date.parse(local.updatedAt || "")
    const serverUpdatedAt = Date.parse(result.envelope.updatedAt || "")
-   if (!localHasAnswers || !Number.isFinite(localUpdatedAt) || serverUpdatedAt > localUpdatedAt) {
+   const profilesMatch = JSON.stringify(local.channelContext) === JSON.stringify(result.envelope.profile)
+   const timestampsKnown = Number.isFinite(localUpdatedAt) && Number.isFinite(serverUpdatedAt)
+   const localIsNewer = localHasAnswers && !profilesMatch && timestampsKnown && localUpdatedAt > serverUpdatedAt
+   const timestampsAmbiguous = localHasAnswers && !profilesMatch && (!timestampsKnown || localUpdatedAt === serverUpdatedAt)
+   if (timestampsAmbiguous) {
+    intakeServerConflictRef.current = true
+    setIntakeSaveStatus("Local and server profiles differ, and their timestamps cannot establish which is newer. Open Settings to review both versions before syncing.")
+    return
+   }
+   if (!localHasAnswers || !localIsNewer) {
     const saved = saveChannelContextProfile(result.envelope.profile, channelId)
     setIntakeContext(saved)
     setIntakeSaveStatus("Loaded the latest server-synced profile for this connected channel.")
@@ -1097,6 +1108,10 @@ const AIBrainCommandInterface: React.FC = () => {
    void (async () => {
     const hydrated = await intakeSyncClient.hydrate(authState.channelId as string)
     if (sequence !== intakeSyncSequenceRef.current || editVersion !== intakeEditVersionRef.current) return
+    if (intakeServerConflictRef.current) {
+     setIntakeSaveStatus("Your local and server profiles need review. Open Settings to choose which version to keep; the wizard will not overwrite either version.")
+     return
+    }
     if (hydrated.revision !== undefined && intakeServerRevisionRef.current !== null && hydrated.revision > intakeServerRevisionRef.current) {
      setIntakeSaveStatus("The server profile changed while this wizard was open. Your local answers are preserved; review the conflict in Settings before syncing.")
      return
