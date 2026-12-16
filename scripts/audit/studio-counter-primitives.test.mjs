@@ -333,3 +333,15 @@ test("confirmed primitive library includes an interactive shared chevron composi
   assert.match(confirmedCatalog, /<StudioChevronStepperComposition \/>/)
   assert.match(taxonomy, /Shared Chevron Stepper Composition · Counter \/ Arrow \/ Bar.*family: "compositions"/)
 })
+
+
+test("interactive split-left badge switch is represented as a distinct confirmed composition", () => {
+  const switchComposition = readFileSync("src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx", "utf8");
+  assert.match(switchComposition, /StudioSplitLeftButton/);
+  assert.match(switchComposition, /useState/);
+  assert.match(switchComposition, /aria-pressed=\{selected\}/);
+  assert.match(switchComposition, /onClick=\{\(\) => setSelected\(!selected\)\}/);
+  assert.match(switchComposition, /data-vt-library-component="StudioSplitLeftBadgeSwitchComposition"/);
+  assert.match(catalog, /StudioSplitLeftBadgeSwitchComposition/);
+  assert.match(catalog, /Split-left Badge Switch Composition/);
+});
