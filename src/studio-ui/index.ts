@@ -244,5 +244,8 @@ export type { StudioDataVisualModuleProps, StudioDataVisualStat, StudioDataVisua
 export { StudioSegmentedButton, StudioSegmentedMultiSelect, StudioSplitLeftSegmentedButton, StudioSplitLeftSegmentedMultiSelect } from "./primitives/StudioSegmentedControls"
 export type { StudioSegmentedOption, StudioSegmentedButtonProps, StudioSegmentedMultiSelectProps } from "./primitives/StudioSegmentedControls"
 
+export { StudioSplitLeftBadgeSwitch } from "./compositions/StudioSplitLeftBadgeSwitch"
+export type { StudioSplitLeftBadgeSwitchProps } from "./compositions/StudioSplitLeftBadgeSwitch"
+
 export { StudioSegmentedIconButtonGroup } from "./primitives/StudioSegmentedIconButtonGroup"
 export type { StudioSegmentedIconButtonGroupProps, StudioSegmentedIconOption } from "./primitives/StudioSegmentedIconButtonGroup"
