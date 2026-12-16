@@ -85,6 +85,7 @@ import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVid
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { ConfirmedNewDesignSpecimens } from "./StudioConfirmedNewDesignSpecimens"
 import { StudioChevronStepperComposition } from "./StudioChevronStepperComposition"
+import { StudioSplitLeftBadgeSwitchComposition } from "./StudioSplitLeftBadgeSwitchComposition"
 import { StudioDataVisualModule } from "../../studio-ui/primitives/StudioDataVisualModule"
 import { StudioTooltip, StudioPopover, StudioModal, StudioDrawer, StudioAlert, StudioToastStack, useStudioToasts } from "../../studio-ui/primitives/StudioOverlays"
 import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
@@ -316,6 +317,7 @@ const Provenance: React.FC<{ primitive: string; tsx: string; css: string; tokens
 const conciseFamilyHeaders: Record<string, string> = {
   "Primitive Representatives": "Primitive Samples",
   "Split-left Badge · Standard + Compact + Micro": "Split Badge",
+  "Split-left Badge Switch Composition": "Split Badge Switch",
   "Word Toggle · Five Sizes × Four Skins": "Word Toggle",
   "Vertical Word Toggle · Five Sizes × Four Variants": "Vertical Toggle",
   "Direct Imported Primitive Representatives · Standard": "Direct Primitives",
@@ -2168,6 +2170,19 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     >
       <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioChevronStepperComposition">
         <StudioChevronStepperComposition />
+      </div>
+    </Family>
+    <Family
+      title="Split-left Badge Switch Composition"
+      nonDefaultSettings={[
+        "This is the interactive action variant of StudioSplitLeftBadge; the existing badge specimen remains informational and non-interactive.",
+        "Uses the canonical StudioSplitLeftButton split-left shell so the left icon rail and selected/unselected face treatment follow the shared split-control contract.",
+        "Click or keyboard-activate the control to toggle its selected state; aria-pressed exposes the state to assistive technology.",
+      ]}
+      provenance={<Provenance primitive="StudioSplitLeftBadgeSwitchComposition · StudioSplitLeftButton" tsx="src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx + src/studio-ui/primitives/StudioControls.tsx" css="src/styles/studio-control-system.css + src/styles/studio-split-foundation.css + src/styles/studio-control-split.css" tokens="canonical split-left geometry · selected/unselected face and rail treatment · accessible pressed state" imports={["src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx", "src/studio-ui/primitives/StudioControls.tsx"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadgeSwitchComposition">
+        <StudioSplitLeftBadgeSwitchComposition />
       </div>
     </Family>
     <Family
