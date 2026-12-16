@@ -1327,16 +1327,26 @@ describe("confirmed counter + side toggle composition", () => {
 
 
 describe("confirmed direct primitive placement and closeable badge alignment", () => {
-  it("places the counter-side toggle composition inside the direct primitive counter section", () => {
+  it("places the counter-side toggle composition in Compositions, never Direct Primitives", () => {
     const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
     const directStart = source.indexOf("const ConfirmedDirectPrimitiveRows")
     const directEnd = source.indexOf("\nconst ", directStart + 1)
     const direct = source.slice(directStart, directEnd)
-    const compositionIndex = direct.indexOf('data-vt-library-design="StudioCounterSideToggle"')
-    const counterIndex = direct.indexOf("STUDIO COUNTERS · THREE LAYOUTS")
     expect(directStart).toBeGreaterThanOrEqual(0)
-    expect(compositionIndex).toBeGreaterThan(counterIndex)
-    expect(source.slice(source.indexOf("const ConfirmedStudioValueToggleFamily"), source.indexOf("const ConfirmedStudioValueToggleFamily") + 10000)).not.toContain('data-vt-library-design="StudioCounterSideToggle"')
+    expect(direct).not.toContain('data-vt-library-design="StudioCounterSideToggle"')
+    const composition = source.slice(source.indexOf('title="Counter + Side Toggle · Double-Split Composition"'))
+    expect(composition).toContain('data-vt-library-component="StudioCounterSideToggleDesign"')
+    expect(composition).toContain("<StudioCounterSideToggleDesign />")
+  })
+
+  it("renders the three recovered production compositions in the Compositions module", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"), "utf8")
+    const compositions = source.slice(source.indexOf('title="StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch"'))
+    for (const name of ["StudioSplitLeftBadgeSwitch", "StudioSplitLeftBadgeSwitchComposition", "StudioChevronStepperComposition", "StudioCounterSideToggleDesign"]) {
+      expect(compositions).toContain(name)
+    }
+    expect(source).toContain('title="Interactive Split-left Badge Switch Composition · PIN / PINNED"')
+    expect(source).toContain('title="Shared Chevron Stepper Composition · Counter / Side / Arrow / Bar"')
   })
 
   it("centers closeable badge labels within the pill body independently of the close control", () => {
