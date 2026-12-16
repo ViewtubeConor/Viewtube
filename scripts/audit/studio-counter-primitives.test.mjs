@@ -300,3 +300,26 @@ test("top representative grid displays all six counter and slider layouts as liv
   assert.equal((overview.match(/<StudioCounter\b/g) || []).length >= 3, true);
   assert.equal((overview.match(/<StudioSlider\b/g) || []).length >= 3, true);
 });
+
+
+const chevronButtons = readFileSync("src/styles/studio-chevron-button.css", "utf8")
+const sideRails = readFileSync("src/styles/studio-side-rail-unify.css", "utf8")
+const confirmedSpecimens = readFileSync("src/components/studio-hub/StudioConfirmedNewDesignSpecimens.tsx", "utf8")
+
+test("stacked side chevrons share canonical 3.75 stroke, restored 53% glyph, and click-growth motion", () => {
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-stroke:\\s*3\\.75/)
+  assert.match(chevronButtons, /\\.vt-studio-side-counter__actions\\s*>\\s*button/)
+  assert.match(chevronButtons, /:active:not\\(:disabled\\)[\\s\\S]*?animation:\\s*vt-studio-counter-pop/)
+  assert.match(chevronButtons, /vt-studio-counter-pop[\\s\\S]*?scale\\(1\\.28\\)/)
+  assert.match(sideRails, /width:\\s*calc\\(var\\(--vt-studio-control-height, 44px\\) \\* \\.53\\)/)
+  assert.doesNotMatch(sideRails, /width:\\s*min\\(calc\\(var\\(--vt-studio-control-height, 44px\\) \\* 0\\.62\\)/)
+  assert.doesNotMatch(sideRails, /stroke-width:\\s*var\\(--vt-studio-control-icon-stroke, 2\\.5\\)/)
+})
+
+test("confirmed primitive library includes an interactive shared chevron composition across counter, arrow, and bar controls", () => {
+  assert.match(confirmedSpecimens, /StudioChevronStepperComposition/)
+  assert.match(confirmedSpecimens, /data-vt-library-component="StudioChevronStepperComposition"/)
+  assert.match(confirmedSpecimens, /StudioCounter/)
+  assert.match(confirmedSpecimens, /StudioArrowToggle/)
+  assert.match(confirmedSpecimens, /StudioBarToggle/)
+})
