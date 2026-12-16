@@ -1,8 +1,8 @@
 # Brain Batch 5 — Canonical Creator Profile Durability and Sync Contract
 
 **Date:** 2026-12-14  
-**Status:** Active implementation contract · B5.1–B5.2 merged · B5.3–B5.5 in stacked review  
-**Current implementation branches:** `feat/brain-profile-api-contract-b5-3-2026-12-16` (PR #147) and `feat/brain-profile-client-sync-b5-4-2026-12-16` (PR #150) and `feat/brain-profile-settings-sync-b5-5-2026-12-16` (stacked PR #151)  
+**Status:** Active acceptance contract · B5.1–B5.5 code merged · B5.6 verification/migration remains open  
+**Merged implementation:** PR #147 (`4df3830423226cacfb104689d225a300420baab7`) and PR #150 (`bf2a592ed73b24a2ecd8e321f21a4690a72b915b`) on `fix/studio-controls-regression-recovery-2026-10-31`  
 **Parent:** Brain foundation Batches 1–4A  
 **Canonical UI:** `ChannelContextSettingsSection` and the existing Brain onboarding flow  
 **Current local owner:** `src/services/aiBrainContext.ts`  
@@ -174,7 +174,7 @@ Do not merge the implementation until:
 **B5.6** Add migration, PostgreSQL, channel-isolation and browser verification.  
 **B5.7** Update Brain acceptance register, capability evidence map and cleanup plan only after the implementation is verified.
 
-**Current completion (2026-12-16):** B5.1 active-channel Settings scope was merged in PR #135. B5.2 profile aggregate table/store and optimistic revision contract were merged in PR #136. Initial profile GET/PUT support was also merged in PR #136. This branch hardens B5.3 with explicit schema-version envelopes, strict write-envelope validation, a canonical `creatorProfile` response while retaining the legacy `profile` alias, and latest-profile data on revision conflicts. B5.3 remains pending CI and integration verification. B5.4 client synchronization has not started.
+**Current completion (verified 2026-12-16):** B5.1 active-channel scope merged in PR #135; B5.2 profile aggregate/store and optimistic revision contract plus initial GET/PUT support merged in PR #136; B5.3 envelope hardening merged in PR #147; B5.4 client sync service and B5.5 Settings/onboarding integration merged in PR #150. The current default head is `1d2a49e0c0dddbc219bdcb1104f802036c550582`. Production build and Brain quality loop pass on that head, but typecheck, aggregate focused contracts, source governance and full suite remain red as detailed in `BRAIN_FOUNDATION_IMPLEMENTATION_PLAN.md`. B5.6 migration and PostgreSQL/browser acceptance remain open.
 
 
 ## Reconciliation note — 2026-12-15
@@ -186,7 +186,7 @@ This contract is carried forward from PR #134 as a design/acceptance artifact on
 
 The current source was re-read after PR #136 merged. The server store already owns the dedicated profile aggregate and revision checks; the authenticated endpoint already has profile GET/PUT branches. The remaining B5.3 gap addressed in the current branch is the public API envelope contract and conflict payload, not the creation of a second endpoint or store.
 
-The current client still writes the canonical profile to channel-scoped localStorage through `aiBrainContext.ts`. It does not yet hydrate from or synchronize to the server profile aggregate. That is the next B5.4 work. Do not describe profile persistence as multi-device synchronized until B5.4–B5.6 are implemented and verified.
+The client now hydrates and synchronizes through `creatorProfileSync.ts`, with Settings and guided onboarding integration. Do not describe profile persistence as production-certified multi-device durability until B5.6 migration, PostgreSQL, cross-channel and browser verification pass.
 
 
 ## 12. Batch 5.4 client synchronization implementation — 2026-12-16
@@ -218,3 +218,17 @@ Settings now consumes the sync adapter as part of the canonical profile editor:
 The guided first-run wizard debounces profile edits and sends them through the same sync client only when `authState.channelId` (the stable connected channel ID) is available. The wizard's local profile behavior remains intact for anonymous/handle-only contexts.
 
 **Remaining acceptance:** focused tests and CI; browser checks for active-channel switching, offline recovery and conflict resolution; PostgreSQL-backed cross-account/channel isolation; and a migration review proving no unscoped legacy profile is uploaded to the wrong channel. The wizard currently reports conflict state and directs the user to Settings for explicit resolution; dedicated conflict controls inside the wizard are not yet implemented.
+
+
+## 14. Merge-state correction and current acceptance — 2026-12-16
+
+The previous status notes above that described B5.3–B5.5 as branch-only or not yet wired are historical snapshots and are superseded by the verified merge record:
+
+- PR #147 merged API envelope hardening to the default branch at `4df3830423226cacfb104689d225a300420baab7`.
+- PR #150 merged the channel-keyed client queue and the Settings/onboarding integration code to the default branch at `bf2a592ed73b24a2ecd8e321f21a4690a72b915b`.
+- Both merge commits are ancestors of default head `1d2a49e0c0dddbc219bdcb1104f802036c550582`.
+- Source inspection confirms the sync adapter, its focused tests, Settings hydration/conflict/retry UI and first-run wizard sync are present on default.
+
+Current CI on default run `49734980539`: production build and Brain quality loop pass; typecheck fails because a Settings test mock is missing the complete `Response` shape; the focused-contract job stops on an unrelated Studio split-button contract; source governance stops because `StudioBarToggleTooltip` is imported without a recognized representative; full suite fails. Do not attribute the entire full-suite failure to Brain without reviewing its detailed logs.
+
+**Remaining B5.6:** fix the test mock typing; run the sync and Settings suites directly; prove idempotent verified-channel migration, PostgreSQL restart durability, user/channel authorization isolation, and browser offline/retry/conflict/channel-switch behavior. Keep local cache and legacy keys until migration and zero-reader proof are complete. The UI wizard currently routes conflicts to Settings rather than offering conflict controls inline; that is a known UX limitation, not a reason to duplicate the profile editor.
