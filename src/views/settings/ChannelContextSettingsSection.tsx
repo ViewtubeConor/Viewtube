@@ -47,6 +47,8 @@ const profileHasAnswers = (profile: ChannelContextProfile): boolean =>
     ),
   )
 
+const profilesMatch = (left: ChannelContextProfile, right: ChannelContextProfile): boolean => JSON.stringify(left) === JSON.stringify(right)
+
 const syncStatusLabel = (result: CreatorProfileSyncResult): string => {
   switch (result.status) {
     case "idle": return "No pending server changes."
@@ -118,7 +120,7 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
       const serverHasAnswers = Boolean(envelope.profile && profileHasAnswers(envelope.profile))
       const localUpdatedAt = Date.parse(localContext.updatedAt || "")
       const serverUpdatedAt = Date.parse(envelope.updatedAt || "")
-      const localIsNewer = localHasAnswers && (!serverHasAnswers || (Number.isFinite(localUpdatedAt) && localUpdatedAt > serverUpdatedAt))
+      const localIsNewer = localHasAnswers && (!serverHasAnswers || (!profilesMatch(localContext.channelContext, envelope.profile as ChannelContextProfile) && Number.isFinite(localUpdatedAt) && localUpdatedAt > serverUpdatedAt))
 
       if (serverHasAnswers && !localIsNewer && envelope.profile) {
         setProfile(envelope.profile)
