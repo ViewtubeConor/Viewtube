@@ -125,9 +125,24 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
 
       const localHasAnswers = profileHasAnswers(localContext.channelContext)
       const serverHasAnswers = Boolean(envelope.profile && profileHasAnswers(envelope.profile))
+      const sameProfile = Boolean(envelope.profile && profilesMatch(localContext.channelContext, envelope.profile))
       const localUpdatedAt = Date.parse(localContext.updatedAt || "")
       const serverUpdatedAt = Date.parse(envelope.updatedAt || "")
-      const localIsNewer = localHasAnswers && (!serverHasAnswers || (!profilesMatch(localContext.channelContext, envelope.profile as ChannelContextProfile) && Number.isFinite(localUpdatedAt) && localUpdatedAt > serverUpdatedAt))
+      const timestampsKnown = Number.isFinite(localUpdatedAt) && Number.isFinite(serverUpdatedAt)
+      const localIsNewer = localHasAnswers && (!serverHasAnswers || (timestampsKnown && localUpdatedAt > serverUpdatedAt))
+      const timestampsAmbiguous = localHasAnswers && serverHasAnswers && !sameProfile
+        && (!timestampsKnown || localUpdatedAt === serverUpdatedAt)
+
+      if (timestampsAmbiguous && envelope.profile) {
+        try {
+          syncClient.queueProfile(channelId, localContext.channelContext, Math.max(0, envelope.revision - 1))
+          setConflictEnvelope(envelope)
+          setSyncStatus("Local and server profiles differ, but their timestamps cannot establish which is newer. Choose which version to keep.")
+        } catch (error) {
+          setSyncStatus(error instanceof Error ? error.message : "Both profile versions need review; local data remains intact.")
+        }
+        return
+      }
 
       if (serverHasAnswers && !localIsNewer && envelope.profile) {
         setProfile(envelope.profile)
