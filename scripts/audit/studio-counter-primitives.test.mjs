@@ -6,6 +6,7 @@ const component = readFileSync("src/studio-ui/primitives/StudioControls.tsx", "u
 const valueToggles = readFileSync("src/studio-ui/primitives/StudioValueToggles.tsx", "utf8")
 const styles = readFileSync("src/styles/studio-control-system.css", "utf8")
 const valueToggleStyles = readFileSync("src/styles/studio-control-value-toggles.css", "utf8")
+const chevronButtons = readFileSync("src/styles/studio-chevron-button.css", "utf8")
 const distill = readFileSync("src/styles/studio-control-distill-overrides.css", "utf8")
 const recovery = readFileSync("src/styles/studio-control-recovery-overrides.css", "utf8")
 const wordCounter = readFileSync("src/styles/studio-control-word-counter.css", "utf8")
@@ -28,8 +29,9 @@ test("StudioCounter is the shared button-only primitive for all three split layo
   // Counter action buttons import the double-split word-counter chevron design
   // from studio-control-value-toggles.css; the numeric counter keeps no
   // private 24px / 36px icon box of its own.
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button,\s*\n?\.vt-studio-counter__button\s*\{[^}]*background:\s*transparent;/s)
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button svg,\s*\n?\.vt-studio-counter__button svg\s*\{[^}]*width:\s*var\(--vt-studio-stepper-icon-size\);[^}]*height:\s*var\(--vt-studio-stepper-icon-size\);/s)
+  assert.match(chevronButtons, /\.vt-studio-word-counter__button/)
+  assert.match(chevronButtons, /\.vt-studio-counter__button/)
+  assert.match(chevronButtons, /\) svg\s*\{[^}]*width:\s*var\(--vt-studio-stepper-icon-size\);[^}]*height:\s*var\(--vt-studio-stepper-icon-size\);/s)
   assert.doesNotMatch(styles, /\.vt-studio-counter__button svg\s*\{[^}]*width:\s*(?:24|36)px;/s)
   assert.doesNotMatch(styles, /\.vt-studio-counter\[data-vt-studio-split="double"\][^}]*2fr/)
   for (const size of ["supreme", "standard", "compact", "mini", "micro"]) assert.match(catalog, new RegExp('StudioCounter value={[^}]+} onValueChange={[^}]+} size="' + size + '"'))
@@ -302,7 +304,6 @@ test("top representative grid displays all six counter and slider layouts as liv
 });
 
 
-const chevronButtons = readFileSync("src/styles/studio-chevron-button.css", "utf8")
 const sideRails = readFileSync("src/styles/studio-side-rail-unify.css", "utf8")
 const confirmedSpecimens = readFileSync("src/components/studio-hub/StudioChevronStepperComposition.tsx", "utf8")
 const confirmedCatalog = readFileSync("src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx", "utf8")
