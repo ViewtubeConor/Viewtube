@@ -7,6 +7,7 @@ import {
   StudioSplitLeftSegmentedButton,
   StudioSplitLeftSegmentedMultiSelect,
 } from "./StudioSegmentedControls"
+import { StudioSegmentedIconButtonGroup } from "./StudioSegmentedIconButtonGroup"
 
 const options = [
   { value: "all", label: "ALL", icon: <span>◉</span> },
