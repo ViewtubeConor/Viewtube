@@ -71,11 +71,18 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
   const [conflictEnvelope, setConflictEnvelope] = useState<CreatorProfileEnvelope | null>(null)
   const [serverRevision, setServerRevision] = useState<number | null>(null)
   const generationRef = useRef(0)
+  const syncTimerRef = useRef<ReturnType<typeof window.setTimeout> | null>(null)
   const syncClient = useMemo(() => createCreatorProfileSyncClient(), [])
   const score = useMemo(() => scoreContext(profile), [profile])
 
+  useEffect(() => () => {
+    if (syncTimerRef.current !== null) window.clearTimeout(syncTimerRef.current)
+  }, [])
+
   useEffect(() => {
     const generation = ++generationRef.current
+    if (syncTimerRef.current !== null) window.clearTimeout(syncTimerRef.current)
+    syncTimerRef.current = null
     let active = true
     const localContext = loadAiBrainContext(channelId)
     setProfile(localContext.channelContext)
@@ -156,27 +163,36 @@ export const ChannelContextSettingsSection: React.FC<{ channelId?: string | null
       saveChannelContextProfile(nextProfile, channelId)
       setSaved(true)
       setSaveError(null)
-      setConflictEnvelope(null)
-      if (!channelId) {
-        setSyncStatus("Device-local only · connect a channel to sync.")
-        return
-      }
+    } catch (error) {
+      setSaved(false)
+      setSaveError(error instanceof Error ? error.message : "Local save failed. Check browser storage availability and try again.")
+      return
+    }
+    setConflictEnvelope(null)
+    if (!channelId) {
+      setSyncStatus("Device-local only · connect a channel to sync.")
+      return
+    }
+    try {
       const generation = generationRef.current
       syncClient.queueProfile(channelId, nextProfile, serverRevision ?? 0)
       if (serverRevision === null) {
         setSyncStatus("Saved locally · queued until the server profile can be checked.")
         return
       }
-      setSyncStatus("Saved locally · syncing…")
-      void syncClient.sync(channelId).then((result) => {
-        if (generation !== generationRef.current) return
-        if (result.revision !== undefined) setServerRevision(result.revision)
-        setConflictEnvelope(result.envelope || null)
-        setSyncStatus(syncStatusLabel(result))
-      })
+      if (syncTimerRef.current !== null) window.clearTimeout(syncTimerRef.current)
+      setSyncStatus("Saved locally · sync queued…")
+      syncTimerRef.current = window.setTimeout(() => {
+        syncTimerRef.current = null
+        void syncClient.sync(channelId).then((result) => {
+          if (generation !== generationRef.current) return
+          if (result.revision !== undefined) setServerRevision(result.revision)
+          setConflictEnvelope(result.envelope || null)
+          setSyncStatus(syncStatusLabel(result))
+        })
+      }, 650)
     } catch (error) {
-      setSaved(false)
-      setSaveError(error instanceof Error ? error.message : "Local save failed. Check browser storage availability and try again.")
+      setSyncStatus(error instanceof Error ? `Saved locally · sync queue unavailable: ${error instanceof Error ? error.message : "unknown error"}` : "Saved locally · sync queue unavailable.")
     }
   }
 
