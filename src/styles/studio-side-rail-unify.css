@@ -59,45 +59,12 @@
   color: #000;
   cursor: pointer;
   touch-action: manipulation;
+  --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .53);
+  --vt-studio-stepper-icon-stroke: 3.75;
 }
 
-/* Unified chevron icon sizing */
-[data-vt-studio-side-rail="true"] svg,
-.vt-studio-side-counter__actions svg,
-.vt-studio-value-toggle__arrow-stack svg {
-  display: block;
-  width: min(calc(var(--vt-studio-control-height, 44px) * 0.53), 100%);
-  height: min(calc(var(--vt-studio-control-height, 44px) * 0.53), 100%);
-  stroke: #000;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  fill: none;
-  transform-origin: center;
-}
-
-/* Interaction feedback */
-[data-vt-studio-side-rail="true"] > button:active:not(:disabled) svg,
-.vt-studio-side-counter__actions > button:active:not(:disabled) svg,
-.vt-studio-value-toggle__arrow-stack > button:active:not(:disabled) svg {
-  animation: vt-studio-counter-pop 240ms cubic-bezier(.2, .8, .2, 1) both;
-}
-
-[data-vt-studio-side-rail="true"] > button.is-holding svg,
-.vt-studio-side-counter__actions > button.is-holding svg,
-.vt-studio-value-toggle__arrow-stack > button.is-holding svg {
-  animation: vt-studio-counter-hold-pulse 1.15s ease-in-out infinite;
-}
-
-@keyframes vt-studio-counter-pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.24); }
-  100% { transform: scale(1); }
-}
-
-@keyframes vt-studio-counter-hold-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.1); }
-}
+/* Glyph dimensions, stroke, press-pop and hold motion are owned by
+   studio-chevron-button.css; this sheet owns only the stacked rail geometry. */
 
 /* Focus state */
 [data-vt-studio-side-rail="true"] > button:focus-visible,
