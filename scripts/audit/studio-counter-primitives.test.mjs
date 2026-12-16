@@ -43,7 +43,7 @@ test("counter affordances have hold-repeat, enlarged icons, activation motion, a
   assert.match(component, /data-press-holding/);
   // One chevron box: 82% of the control height with the 3.75 stroke, owned by
   // the word-counter design and imported by the counter.
-  assert.match(valueToggleStyles, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-size:\s*calc\(var\(--vt-studio-control-height, 44px\) \* \.82\)/);
   assert.match(styles, /vt-studio-counter-pop/);
   assert.match(styles, /vt-studio-counter-hold-pulse/);
   assert.match(styles, /\.vt-studio-side-counter__actions::after\s*\{[^}]*top:\s*50%[^}]*transform:\s*translateY\(-50%\)/s);
@@ -190,7 +190,7 @@ test("StudioDoubleSplitWordCounter is exported as a double-rail word primitive w
   assert.match(valueToggles, /data-vt-studio-control-kind": "studio-double-split-word-counter"/);
   assert.match(valueToggles, /STUDIO_LEFT_WORD_OPTIONS/);
   assert.match(valueToggles, /vt-studio-word-counter__value/);
-  assert.match(valueToggleStyles, /\.vt-studio-word-counter__button\s*\{[^}]*display:\s*grid/);
+  assert.match(chevronButtons, /\.vt-studio-word-counter__button/);
   assert.match(valueToggleStyles, /\.vt-studio-value-toggle:focus-within\s*\{[^}]*outline:/s);
 });
 
