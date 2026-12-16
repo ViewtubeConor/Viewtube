@@ -59,8 +59,6 @@
   color: #000;
   cursor: pointer;
   touch-action: manipulation;
-  --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .53);
-  --vt-studio-stepper-icon-stroke: 3.75;
 }
 
 /* Glyph dimensions, stroke, press-pop and hold motion are owned by
@@ -83,11 +81,4 @@
   cursor: not-allowed;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-vt-studio-side-rail="true"] svg,
-  .vt-studio-side-counter__actions svg,
-  .vt-studio-value-toggle__arrow-stack svg {
-    animation: none !important;
-  }
-}
 
