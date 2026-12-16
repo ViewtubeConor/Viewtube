@@ -1024,6 +1024,7 @@ const AIBrainCommandInterface: React.FC = () => {
  const intakeSyncClient = useMemo(() => createCreatorProfileSyncClient(), [])
  const intakeEditVersionRef = useRef(0)
  const intakeSyncSequenceRef = useRef(0)
+ const intakeServerRevisionRef = useRef<number | null>(null)
  const [promptRailOpen, setPromptRailOpen] = useState(false)
  const [launcherMode, setLauncherMode] = useState<"prompts" | "capabilities">("prompts")
 
@@ -1060,6 +1061,34 @@ const AIBrainCommandInterface: React.FC = () => {
 
  const channelId = authState.channelId || authState.channelHandle || null
  useEffect(() => {
+  intakeServerRevisionRef.current = null
+  if (!authState.channelId) return
+  let active = true
+  const connectedChannelId = authState.channelId
+  void intakeSyncClient.hydrate(connectedChannelId).then((result) => {
+   if (!active || result.revision === undefined) return
+   intakeServerRevisionRef.current = result.revision
+   if (!result.envelope?.profile) return
+   const local = loadAiBrainContext(channelId, authState.channelName || null, [authState.channelHandle])
+   const localHasAnswers = Object.values(local.channelContext).some((section) =>
+    section && typeof section === "object" && Object.values(section).some((value) =>
+     Array.isArray(value) ? value.length > 0 : typeof value === "number" ? Number.isFinite(value) : String(value || "").trim().length > 0,
+    ),
+   )
+   const localUpdatedAt = Date.parse(local.updatedAt || "")
+   const serverUpdatedAt = Date.parse(result.envelope.updatedAt || "")
+   if (!localHasAnswers || !Number.isFinite(localUpdatedAt) || serverUpdatedAt > localUpdatedAt) {
+    const saved = saveChannelContextProfile(result.envelope.profile, channelId)
+    setIntakeContext(saved)
+    setIntakeSaveStatus("Loaded the latest server-synced profile for this connected channel.")
+   }
+  }).catch(() => {
+   // Keep the existing local profile available when the server cannot be reached.
+  })
+  return () => { active = false }
+ }, [authState.channelId, authState.channelName, authState.channelHandle, channelId, intakeSyncClient])
+
+ useEffect(() => {
   if (!authState.channelId || intakeEditVersionRef.current === 0) return
   const editVersion = intakeEditVersionRef.current
   const sequence = ++intakeSyncSequenceRef.current
@@ -1068,10 +1097,19 @@ const AIBrainCommandInterface: React.FC = () => {
    void (async () => {
     const hydrated = await intakeSyncClient.hydrate(authState.channelId as string)
     if (sequence !== intakeSyncSequenceRef.current || editVersion !== intakeEditVersionRef.current) return
+    if (hydrated.revision !== undefined && intakeServerRevisionRef.current !== null && hydrated.revision > intakeServerRevisionRef.current) {
+     setIntakeSaveStatus("The server profile changed while this wizard was open. Your local answers are preserved; review the conflict in Settings before syncing.")
+     return
+    }
+    if (hydrated.revision !== undefined && intakeServerRevisionRef.current === null && hydrated.envelope?.profile) {
+     setIntakeSaveStatus("A server profile already exists. Your local answers are preserved; open Settings to review both versions before syncing.")
+     return
+    }
     try {
-     intakeSyncClient.queueProfile(authState.channelId as string, profile, hydrated.revision ?? 0)
+     intakeSyncClient.queueProfile(authState.channelId as string, profile, hydrated.revision ?? intakeServerRevisionRef.current ?? 0)
      const result = await intakeSyncClient.sync(authState.channelId as string)
      if (sequence !== intakeSyncSequenceRef.current || editVersion !== intakeEditVersionRef.current) return
+     if (result.revision !== undefined) intakeServerRevisionRef.current = result.revision
      if (result.status === "synced") setIntakeSaveStatus("Creator profile synced securely for this connected channel.")
      else if (result.status === "conflict") setIntakeSaveStatus("A newer server profile exists. Your answers are preserved locally; review the conflict in Settings.")
      else if (result.status === "sign-in-required") setIntakeSaveStatus("Sign in to sync this channel. Your answers remain saved locally.")
@@ -1218,6 +1256,7 @@ const AIBrainCommandInterface: React.FC = () => {
  useEffect(() => {
   intakeEditVersionRef.current = 0
   intakeSyncSequenceRef.current += 1
+  intakeServerRevisionRef.current = null
   setIntakeContext(loadAiBrainContext(channelId, snapshot.channel.label, [authState.channelHandle]))
   setIntakeSaveStatus("Loaded this channel's locally saved profile.")
  }, [channelId, snapshot.channel.label, authState.channelHandle])
