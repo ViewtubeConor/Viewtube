@@ -74,6 +74,9 @@ import { StudioDoubleSplitBarToggle, StudioDoubleSplitWordCounter, StudioDoubleS
 import { StudioLabeledDoubleSideToggle } from "../../studio-ui/primitives/StudioLabeledDoubleSideToggle"
 import { StudioBarToggleTooltip } from "../../studio-ui/primitives/StudioBarToggleTooltip"
 import { StudioCounterSideToggleDesign } from "./StudioCounterSideToggleDesign"
+import { StudioChevronStepperComposition } from "./StudioChevronStepperComposition"
+import { StudioSplitLeftBadgeSwitchComposition } from "./StudioSplitLeftBadgeSwitchComposition"
+import { StudioSplitLeftBadgeSwitch } from "../../studio-ui"
 import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBox"
 import { StudioSplitAccordion } from "../../studio-ui/primitives/StudioSplitAccordion"
 import { StudioCalendarEventChip, StudioCalendarMultiDayBar, StudioCalendarThumbnailEventChip, StudioCalendarMediaRail } from "../../studio-ui/primitives/StudioCalendarPrimitives"
@@ -650,7 +653,7 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-left"><span>Studio Counters · SPLIT LEFT · STANDARD</span><StudioCounter layout="left" size="standard" value={leftCounterRepValue} onValueChange={setLeftCounterRepValue} min={0} max={100} ariaLabel="Studio counter split-left representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="split-right"><span>Studio Counters · SPLIT RIGHT · STANDARD</span><StudioCounter layout="right" size="standard" value={sideCounterValue} onValueChange={setSideCounterValue} min={0} max={100} ariaLabel="Studio counter split-right representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounter" data-vt-counter-layout="double-split"><span>Studio Counters · DOUBLE SPLIT · STANDARD</span><StudioCounter size="standard" value={counterValue} onValueChange={setCounterValue} min={0} max={100} ariaLabel="Studio counter double-split representative" /></div>
-        <div className="vt-confirmed-variant is-full-row" data-vt-library-design="StudioCounterSideToggle"><span>Split-left Counter + Right Side Toggle · STANDARD</span><StudioCounterSideToggleDesign /></div>
+        
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioLeftWordCounter"><span>Left Word Counter · STANDARD</span><StudioLeftWordCounter size="standard" value={leftWordValue} onValueChange={setLeftWordValue} ariaLabel="Studio left word counter standard specimen" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitWordCounter"><span>Double-Split Word Counter · STANDARD</span><StudioDoubleSplitWordCounter size="standard" value={doubleWordCounterValue} onValueChange={setDoubleWordCounterValue} ariaLabel="Double-split word counter standard representative" /></div>
         <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioDoubleSplitSideTextCounter"><span>Double Split Side Text Counter · STANDARD</span><StudioDoubleSplitSideTextCounter size="standard" actionSide="left" value={doubleSplitSideTextValue} onValueChange={setDoubleSplitSideTextValue} resetValue="42" ariaLabel="Double split side text counter standard representative" /></div>
@@ -2195,6 +2198,56 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
       </div>
     </Family>
     
+    <Family
+      title="StudioSplitLeftBadgeSwitch · Standard Badge + Compact Color-Swap Switch"
+      nonDefaultSettings={[
+        "Production composition: standard split-left text badge paired with a compact round color-swap switch.",
+        "The badge is informational; the switch owns the interactive checked state and can be controlled or uncontrolled.",
+        "The switch is keyboard accessible and uses the canonical StudioSwitch implementation.",
+      ]}
+      provenance={<Provenance primitive="StudioSplitLeftBadgeSwitch" tsx="src/studio-ui/compositions/StudioSplitLeftBadgeSwitch.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-split.css" tokens="standard split-left badge · compact round switch · color-swap skin" imports={["src/studio-ui/compositions/StudioSplitLeftBadgeSwitch.tsx", "src/studio-ui/primitives/StudioControls.tsx"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadgeSwitch">
+        <StudioSplitLeftBadgeSwitch label="NOTIFICATIONS" defaultChecked />
+        <StudioSplitLeftBadgeSwitch label="AUTO-PUBLISH" />
+      </div>
+    </Family>
+    <Family
+      title="Interactive Split-left Badge Switch Composition · PIN / PINNED"
+      nonDefaultSettings={[
+        "Distinct interactive action variant; the informational badge and switch composition above remains a separate production design.",
+        "Uses the canonical StudioSplitLeftButton shell and exposes selected state with aria-pressed.",
+      ]}
+      provenance={<Provenance primitive="StudioSplitLeftBadgeSwitchComposition · StudioSplitLeftButton" tsx="src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx" css="src/styles/studio-control-system.css + src/styles/studio-control-split.css" tokens="canonical split-left geometry · selected/unselected treatment · accessible pressed state" imports={["src/components/studio-hub/StudioSplitLeftBadgeSwitchComposition.tsx", "src/studio-ui/primitives/StudioControls.tsx"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitLeftBadgeSwitchComposition">
+        <StudioSplitLeftBadgeSwitchComposition />
+      </div>
+    </Family>
+    <Family
+      title="Shared Chevron Stepper Composition · Counter / Side / Arrow / Bar"
+      nonDefaultSettings={[
+        "Interactive composition proving the shared chevron glyph, stroke weight, sizing and press-growth treatment across counter, side toggle, arrow toggle and bar toggle.",
+        "All controls use their canonical production primitives.",
+      ]}
+      provenance={<Provenance primitive="StudioChevronStepperComposition" tsx="src/components/studio-hub/StudioChevronStepperComposition.tsx" css="src/styles/studio-chevron-button.css + src/styles/studio-control-value-toggles.css" tokens="shared 3.75 chevron stroke · proportional icon sizing · press-growth motion" imports={["src/components/studio-hub/StudioChevronStepperComposition.tsx", "src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioChevronStepperComposition">
+        <StudioChevronStepperComposition />
+      </div>
+    </Family>
+    <Family
+      title="Counter + Side Toggle · Double-Split Composition"
+      nonDefaultSettings={[
+        "A numeric split-left counter and a right-side toggle composed inside one shared double-split shell.",
+        "This is a compound design and belongs in Compositions, not Direct Primitives.",
+      ]}
+      provenance={<Provenance primitive="StudioCounterSideToggleDesign" tsx="src/components/studio-hub/StudioCounterSideToggleDesign.tsx" css="canonical split-control styles" tokens="double-split shared shell · counter left · side toggle right" imports={["src/components/studio-hub/StudioCounterSideToggleDesign.tsx", "src/studio-ui/primitives/StudioControls.tsx", "src/studio-ui/primitives/StudioValueToggles.tsx"]} />}
+    >
+      <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioCounterSideToggleDesign">
+        <StudioCounterSideToggleDesign />
+      </div>
+    </Family>
     <ConfirmedStudioValueToggleFamily />
     <ConfirmedStudioCounterFamily />
     <ConfirmedStudioSideTextCounterFamily />
