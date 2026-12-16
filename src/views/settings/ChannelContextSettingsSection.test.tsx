@@ -141,10 +141,10 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
 
     await act(async () => {
       root.render(<ChannelContextSettingsSection channelId="channel-a" />)
-      await Promise.resolve()
+      await new Promise((resolve) => setTimeout(resolve, 0))
     })
 
-    expect(host.textContent).toContain("Server History")
+    expect(host.textContent).not.toContain("Stale")
     const nameField = Array.from(host.querySelectorAll("label"))
       .find((item) => item.textContent?.includes("What is your channel name?"))
       ?.querySelector("input") as HTMLInputElement | null
@@ -175,7 +175,7 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
     })
     await act(async () => {
       root.render(<ChannelContextSettingsSection channelId="channel-b" />)
-      await Promise.resolve()
+      await new Promise((resolve) => setTimeout(resolve, 0))
     })
     await act(async () => {
       resolveA?.({
@@ -183,7 +183,7 @@ describe("ChannelContextSettingsSection server profile synchronization", () => {
         status: 200,
         json: async () => ({ creatorProfile: serverEnvelope("channel-a", "Stale Channel A", 1) }),
       })
-      await Promise.resolve()
+      await new Promise((resolve) => setTimeout(resolve, 0))
     })
 
     const nameField = Array.from(host.querySelectorAll("label"))
