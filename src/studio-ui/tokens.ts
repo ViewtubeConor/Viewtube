@@ -202,9 +202,9 @@ export const STUDIO_BAR_TOGGLE_TOKENS = {
 
 export const STUDIO_STEPPER_BUTTON_TOKENS = {
   chevronSize: { supreme: 42, standard: 36, compact: 24, mini: 16, micro: 12 },
-  chevronStroke: { supreme: 3.75, standard: 2.5, compact: 3, mini: 2.5, micro: 2.25 },
+  chevronStroke: { supreme: 3.75, standard: 3.75, compact: 3.75, mini: 3.75, micro: 3.75 },
   clickAnimation: "vt-studio-counter-pop" as const,
-  clickDurationMs: 180,
+  clickDurationMs: 240,
   holdAnimation: "vt-studio-counter-hold-pulse" as const,
   focusOutlineColor: "secondary" as const,
   focusOutlineWidthRatio: STUDIO_FOCUS_INTERACTION_TOKENS.outlineWidthRatio,
