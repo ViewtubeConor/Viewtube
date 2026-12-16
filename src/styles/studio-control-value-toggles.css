@@ -28,8 +28,6 @@
   display: grid; place-items: center; width: 100%; min-width: 0; height: 100%; padding: 0;
   border: 0; border-radius: 0; color: var(--vt-toggle-icon); background: var(--vt-toggle-icon-fill); cursor: pointer;
 }
-.vt-studio-value-toggle__arrow { --vt-studio-stepper-icon-size: calc(var(--vt-studio-control-height, 44px) * .82); --vt-studio-stepper-icon-stroke: 3.75; }
-.vt-studio-value-toggle__arrow svg { display: block; width: var(--vt-studio-stepper-icon-size); height: var(--vt-studio-stepper-icon-size); max-width: 100%; max-height: 100%; }
 .vt-studio-value-toggle__arrow:disabled { opacity: .35; cursor: not-allowed; }
 /* The outer shell alone owns the secondary focus outline (:focus-within); a rail
    button must not add the browser's default dark focus ring on top of it. */
