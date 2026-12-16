@@ -309,7 +309,9 @@ const confirmedCatalog = readFileSync("src/components/studio-hub/StudioHubConfir
 const taxonomy = readFileSync("src/components/studio-hub/confirmedCatalogTaxonomy.ts", "utf8")
 
 test("stacked side chevrons share canonical 3.75 stroke, restored 53% glyph, and click-growth motion", () => {
-  assert.match(chevronButtons, /--vt-studio-stepper-icon-stroke:\s*3\.75/)\n  assert.match(tokens, /chevronStroke:\s*\\{ supreme: 3\\.75, standard: 3\\.75, compact: 3\\.75, mini: 3\\.75, micro: 3\\.75 \\}/)\n  assert.match(tokens, /clickDurationMs:\\s*240/)
+  assert.match(chevronButtons, /--vt-studio-stepper-icon-stroke:\s*3\.75/)
+  assert.match(tokens, /chevronStroke:\s*\{ supreme: 3\.75, standard: 3\.75, compact: 3\.75, mini: 3\.75, micro: 3\.75 \}/)
+  assert.match(tokens, /clickDurationMs:\s*240/)
   assert.match(chevronButtons, /\.vt-studio-side-counter__actions\s*>\s*button/)
   assert.match(chevronButtons, /:active:not\(:disabled\)[\s\S]*?animation:\s*vt-studio-counter-pop/)
   assert.match(chevronButtons, /vt-studio-counter-pop[\s\S]*?scale\(1\.28\)/)
