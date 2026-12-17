@@ -17,6 +17,7 @@ import { buildAlgorithmIntelligenceContext, type AlgorithmIntelligencePortfolio 
 import { resolveBrainContextSections } from "./BrainContextResolution"
 import type { BrainEvidenceClaim, BrainEvidenceHealth } from "./BrainEvidenceContract"
 import { formatEvidenceRecordForPrompt, type EvidenceRecord } from "./EvidenceRecord"
+import { brainContextSection } from "./BrainContextSectionCatalog"
 import { fingerprintBrainEvidenceRecords, isBrainEvidenceRecordQualityInSync, type BrainEvidenceRecordQualityReport } from "./BrainEvidenceQuality"
 
 const clip = (value: string, maximum: number): string => value.slice(0, Math.max(0, maximum))
@@ -317,25 +318,25 @@ export const buildBrainContextPack = (input: {
  const sections = [
   system,
   controlInstruction,
-  "\nCHANNEL EVIDENCE\n" + evidence,
-  channelProfile ? "\nCHANNEL PROFILE CONTEXT\n" + channelProfile : "",
-  evidenceGaps ? "\nEVIDENCE GAPS\n" + evidenceGaps : "",
-  evidenceQuality ? "\nEVIDENCE QUALITY\n" + evidenceQuality : "",
-  evidenceRecordQuality ? "\nPROMPT EVIDENCE RECORD QUALITY\n" + evidenceRecordQuality : "",
-  sharedEvidenceContract ? "\nSHARED EVIDENCE CONTRACT\n" + sharedEvidenceContract : "",
-  statistics ? "\nDETERMINISTIC STATISTICS INTELLIGENCE\n" + statistics : "",
-  analyticsFindings ? "\nDETERMINISTIC ANALYTICS FINDINGS\n" + analyticsFindings : "",
-  audience ? "\nAUDIENCE INTELLIGENCE\n" + audience : "",
-  algorithm ? "\nALGORITHM / CHANNEL / OPPORTUNITY INTELLIGENCE\n" + algorithm : "",
-  channelKnowledge ? "\nCHANNEL KNOWLEDGE\n" + channelKnowledge : "",
-  projectContext ? "\nACTIVE PROJECT CONTEXT\n" + projectContext : "",
-  creatorStyle ? "\nCREATOR STYLE\n" + creatorStyle : "",
-  memory ? "\nCONFIRMED CREATOR CONTEXT\n" + memory : "",
-  channelContext ? "\nCREATOR-PROVIDED CHANNEL CONTEXT\n" + channelContext : "",
-  creatorAnswerEvidence ? "\nCREATOR ANSWER EVIDENCE (USER_PROVIDED; NOT INDEPENDENTLY VERIFIED)\n" + creatorAnswerEvidence : "",
-  clippedConversation ? "\nRECENT CONVERSATION\n" + clippedConversation : "",
-  knowledge ? "\nPUBLIC NICHE KNOWLEDGE\n" + knowledge : "",
-  research ? "\nCURRENT PUBLIC RESEARCH\n" + research : "",
+  brainContextSection("channelEvidence", evidence),
+  channelProfile ? brainContextSection("channelProfileContext", channelProfile) : "",
+  evidenceGaps ? brainContextSection("evidenceGaps", evidenceGaps) : "",
+  evidenceQuality ? brainContextSection("evidenceQuality", evidenceQuality) : "",
+  evidenceRecordQuality ? brainContextSection("promptEvidenceRecordQuality", evidenceRecordQuality) : "",
+  sharedEvidenceContract ? brainContextSection("sharedEvidenceContract", sharedEvidenceContract) : "",
+  statistics ? brainContextSection("deterministicStatisticsIntelligence", statistics) : "",
+  analyticsFindings ? brainContextSection("deterministicAnalyticsFindings", analyticsFindings) : "",
+  audience ? brainContextSection("audienceIntelligence", audience) : "",
+  algorithm ? brainContextSection("algorithmChannelOpportunityIntelligence", algorithm) : "",
+  channelKnowledge ? brainContextSection("channelKnowledge", channelKnowledge) : "",
+  projectContext ? brainContextSection("activeProjectContext", projectContext) : "",
+  creatorStyle ? brainContextSection("creatorStyle", creatorStyle) : "",
+  memory ? brainContextSection("confirmedCreatorContext", memory) : "",
+  channelContext ? brainContextSection("creatorProvidedChannelContext", channelContext) : "",
+  creatorAnswerEvidence ? brainContextSection("creatorAnswerEvidence", creatorAnswerEvidence) : "",
+  clippedConversation ? brainContextSection("recentConversation", clippedConversation) : "",
+  knowledge ? brainContextSection("publicNicheKnowledge", knowledge) : "",
+  research ? brainContextSection("currentPublicResearch", research) : "",
   taskInstruction ? `\n${taskInstruction}` : "",
  ].filter(Boolean)
  const resolvedContext = resolveBrainContextSections(sections, {
@@ -363,6 +364,7 @@ export const buildBrainContextPack = (input: {
    knowledgeCharacters: knowledge.length + research.length,
    conversationCharacters: clippedConversation.length,
    omittedSections,
+   missingEvidenceByCapability: resolvedContext.missingEvidenceByCapability,
   },
  }
 }

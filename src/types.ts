@@ -1637,6 +1637,11 @@ export interface BrainContextBudget {
  modelContextWindowTokens?: number | null
  reservedOutputTokens?: number
  contextBudgetSource?: "explicit_model_window" | "character_fallback"
+ /**
+  * Required evidence sections per selected capability that did not reach the
+  * prompt. Keyed by capability id; present only for capabilities with gaps.
+  */
+ missingEvidenceByCapability?: Record<string, string[]>
 }
 
 export interface BrainCapabilityDefinition {

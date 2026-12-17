@@ -42,9 +42,14 @@ const quality = (scopeMatch: "exact" | "mismatch" | "unscoped") => ({
  limitations: scopeMatch === "exact" ? [] : ["Scope is not safe for channel-specific claims."],
 } as any)
 
-const build = (scopeMatch: "exact" | "mismatch" | "unscoped", project: Record<string, unknown> | null = null) => buildBrainContextPack({
+const build = (
+ scopeMatch: "exact" | "mismatch" | "unscoped",
+ project: Record<string, unknown> | null = null,
+ capabilityIds?: string[],
+) => buildBrainContextPack({
  channelId: "channel-1",
  systemPrompt: "Use evidence carefully.",
+ capabilityIds,
  snapshot,
  recentTurns: [],
  userText: "Analyze channel performance",
@@ -95,6 +100,12 @@ describe("BrainContextBroker canonical evidence health", () => {
   expect(result.systemInstruction).not.toContain("DETERMINISTIC STATISTICS INTELLIGENCE")
   expect(result.systemInstruction).not.toContain("ALGORITHM / CHANNEL / OPPORTUNITY INTELLIGENCE")
   expect(result.budget.omittedSections).toContain("analytics_scope_blocked")
+ })
+
+ it("reports which selected capability is missing which required section", () => {
+  const result = build("mismatch", null, ["statistics-intelligence"])
+  expect(result.budget.missingEvidenceByCapability?.["statistics-intelligence"])
+   .toContain("deterministic_statistics_intelligence")
  })
 
  it("injects the canonical ContentBuild phase and phase-relevant capabilities into Brain context", () => {

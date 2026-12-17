@@ -8,6 +8,12 @@ export interface BrainContextSectionResolution {
  text: string
  selectedSectionIds: string[]
  omittedSectionIds: string[]
+ /**
+  * Per-capability list of required evidence/context sections that were not
+  * present in the sections finally selected for the prompt. Absent key means the
+  * capability was not requested, or every required section reached the prompt.
+  */
+ missingEvidenceByCapability: Record<string, string[]>
  characterCount: number
  maximumCharacters: number
  modelContextWindowTokens: number | null
@@ -178,10 +184,19 @@ export const resolveBrainContextSections = (
   }
  }
  const selected = [...chosen.entries()].sort(([left], [right]) => left - right).map(([, value]) => value)
+ const selectedSectionIdSet = new Set(selected.map((entry) => entry.id))
+ const missingEvidenceByCapability: Record<string, string[]> = {}
+ for (const capabilityId of Array.from(new Set(options.capabilityIds || []))) {
+  const required = BRAIN_CAPABILITY_EVIDENCE_REQUIREMENTS[capabilityId] || []
+  if (!required.length) continue
+  const missing = required.filter((id) => !selectedSectionIdSet.has(id))
+  if (missing.length) missingEvidenceByCapability[capabilityId] = missing
+ }
  return {
   text: selected.map((entry) => entry.text).join("\n"),
   selectedSectionIds: selected.map((entry) => entry.id),
   omittedSectionIds: [...new Set(omittedSectionIds)],
+  missingEvidenceByCapability,
   characterCount: selected.reduce((sum, entry) => sum + entry.text.length, 0) + Math.max(0, selected.length - 1),
   maximumCharacters,
   modelContextWindowTokens,
