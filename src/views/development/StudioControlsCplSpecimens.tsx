@@ -29,22 +29,28 @@ const BINARY_SKINS = [
   { skin: "white-indicator", label: "WHITE" },
 ] as const
 
-export const StudioCplTextFieldsSpecimen: React.FC = () => (
-  <div className="grid min-w-0 gap-3" data-vt-cpl-live-family="text-fields">
-    <div data-vt-library-specimen="StudioTextInput" data-vt-library-component="StudioTextInput">
-      <StudioTextInput sizeVariant="standard" aria-label="Text input specimen" placeholder="TYPE HERE" />
+export const StudioCplTextFieldsSpecimen: React.FC<{ module: "Text Inputs" | "Text Areas" | "Text Boxes" }> = ({ module }) => {
+  if (module === "Text Inputs") return (
+    <div className="grid min-w-0 gap-2" data-vt-cpl-live-family="text-inputs">
+      <div data-vt-library-specimen="StudioTextInput" data-vt-library-component="StudioTextInput">
+        <StudioTextInput sizeVariant="standard" aria-label="Text input specimen" placeholder="TYPE HERE" />
+      </div>
+      <div data-vt-library-specimen="StudioNumberInput" data-vt-library-component="StudioNumberInput">
+        <StudioNumberInput sizeVariant="standard" defaultValue={12} aria-label="Number input specimen" />
+      </div>
     </div>
-    <div data-vt-library-specimen="StudioTextArea" data-vt-library-component="StudioTextArea">
+  )
+  if (module === "Text Areas") return (
+    <div data-vt-library-specimen="StudioTextArea" data-vt-library-component="StudioTextArea" data-vt-cpl-live-family="text-areas">
       <StudioTextArea sizeVariant="standard" rows={2} aria-label="Text area specimen" placeholder="TYPE HERE" />
     </div>
-    <div data-vt-library-specimen="StudioNumberInput" data-vt-library-component="StudioNumberInput">
-      <StudioNumberInput sizeVariant="standard" defaultValue={12} aria-label="Number input specimen" />
-    </div>
-    <div data-vt-library-specimen="StudioTextBox" data-vt-library-component="StudioTextBox">
+  )
+  return (
+    <div data-vt-library-specimen="StudioTextBox" data-vt-library-component="StudioTextBox" data-vt-cpl-live-family="text-boxes">
       <StudioTextBox size="standard">TEXT BOX CONTENT</StudioTextBox>
     </div>
-  </div>
-)
+  )
+}
 
 export const StudioCplButtonsSpecimen: React.FC = () => (
   <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2" data-vt-cpl-live-family="buttons">
