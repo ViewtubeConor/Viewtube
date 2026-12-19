@@ -245,32 +245,34 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
             {group.subsections.map((subsection) => {
               const designs = PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id && design.module === subsection)
               return (
-                <section
+                <StudioCollapsingSplitModule
                   key={subsection}
+                  title={subsection}
+                  split="double"
+                  sizeVariant="compact"
+                  defaultOpen={subsection === "Binary Controls"}
+                  data-vt-cpl-inner-module={subsection.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
                   data-vt-cpl-subsection={subsection.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-                  aria-label={subsection}
-                  className="space-y-2 border-2 border-black bg-white p-2"
                 >
-                  <h3 className="border-b border-black pb-2 text-[10px] font-black uppercase">{subsection}</h3>
-                  {group.id === "controls" && subsection === "Binary Controls" ? (
-                    <p className="border border-black bg-[#CCFF00] px-2 py-2 text-[9px] font-black uppercase">
-                      Locked target: 5 canonical designs · 20 specimens · Solid / Color Swap / Black / White
-                    </p>
-                  ) : null}
-                  {designs.length ? designs.map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />) : (
-                    <p className="border border-dashed border-black/50 px-2 py-2 text-[9px] font-bold uppercase text-black/50">Production designs to be inventoried</p>
-                  )}
-                  {group.id === "text-fields" ? <StudioCplTextFieldsSpecimen module={subsection as "Text Inputs" | "Text Areas" | "Text Boxes"} /> : null}
-                  {group.id === "controls" && subsection === "Binary Controls" ? <StudioCplBinaryControlsSpecimen /> : null}
-                  {group.id === "controls" && subsection === "Toggles" ? <><StudioCplLabeledToggleSpecimen /><StudioCplSplitSwitchRowSpecimen /><StudioCplCounterSideToggleDesignSpecimen /></> : null}
-                  {group.id === "controls" && subsection === "Sliders" ? <><StudioCplMeterRowSpecimen /><StudioCplProgressBarSpecimen /></> : null}
-                  {group.id === "compositions" && subsection === "Publishing Cards" ? <StudioCplPublishingCardSpecimen /> : null}
-                  {group.id === "compositions" && subsection === "Tag Editors" ? <><StudioCplTagEditorBoxSpecimen /><StudioCplTagInputEditorSpecimen /></> : null}
-                  {group.id === "modules" && subsection === "Button Groups" ? <StudioCplLayoutEntrySpecimen entryId="square-icon-button-group" /> : null}
-                  {group.id === "modules" && subsection === "Segmented Controls" ? <StudioCplSegmentedControlsSpecimen /> : null}
-                  {group.id === "modules" && subsection === "Split Accordions" ? <StudioCplLayoutEntrySpecimen entryId="split-accordion" /> : null}
-                  {group.id === "experiments" && subsection === "Beta Button Group" ? <StudioCplBetaButtonSpecimen /> : null}
-                </section>
+                  <div className="space-y-2 p-2" data-vt-cpl-group-body={group.id}>
+                    {designs.length ? designs.map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />) : (
+                      <p className="border border-dashed border-black/50 px-2 py-2 text-[9px] font-bold uppercase text-black/50">Production designs to be inventoried</p>
+                    )}
+                    {group.id === "text-fields" ? <StudioCplTextFieldsSpecimen module={subsection as "Text Inputs" | "Text Areas" | "Text Boxes"} /> : null}
+                    {group.id === "buttons" && subsection === "Buttons" ? <StudioCplButtonsSpecimen /> : null}
+                    {group.id === "controls" && subsection === "Binary Controls" ? <StudioCplBinaryControlsSpecimen /> : null}
+                    {group.id === "controls" && subsection === "Toggles" ? <><StudioCplLabeledToggleSpecimen /><StudioCplSplitSwitchRowSpecimen /><StudioCplCounterSideToggleDesignSpecimen /></> : null}
+                    {group.id === "controls" && subsection === "Sliders" ? <><StudioCplMeterRowSpecimen /><StudioCplProgressBarSpecimen /></> : null}
+                    {group.id === "compositions" && subsection === "Publishing Cards" ? <StudioCplPublishingCardSpecimen /> : null}
+                    {group.id === "compositions" && subsection === "Tag Editors" ? <><StudioCplTagEditorBoxSpecimen /><StudioCplTagInputEditorSpecimen /></> : null}
+                    {group.id === "modules" && subsection === "Button Groups" ? <StudioCplLayoutEntrySpecimen entryId="square-icon-button-group" /> : null}
+                    {group.id === "modules" && subsection === "Segmented Controls" ? <StudioCplSegmentedControlsSpecimen /> : null}
+                    {group.id === "modules" && subsection === "Split Accordions" ? <StudioCplLayoutEntrySpecimen entryId="split-accordion" /> : null}
+                    {group.id === "elements" && subsection === "Elements" ? <><StudioCplBarToggleTooltipSpecimen /><StudioCplSpectrumTagSpecimen /></> : null}
+                    {group.id === "compounds" && subsection === "Compounds" ? <><StudioCplBadgeSwitchSpecimen /><StudioCplCheckboxCardSpecimen /></> : null}
+                    {group.id === "experiments" && subsection === "Beta Button Group" ? <StudioCplBetaButtonSpecimen /> : null}
+                  </div>
+                </StudioCollapsingSplitModule>
               )
             })}
             {group.subsections.length === 0 ? (
