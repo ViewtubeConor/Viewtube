@@ -15,6 +15,7 @@ import {
   StudioSplitRightButton,
   StudioSquareIconButton,
   StudioSwitch,
+  StudioWordToggle,
   StudioTextBox,
   StudioTextInput,
   StudioXCheckbox,
@@ -276,6 +277,7 @@ export const StudioCplBetaButtonSpecimen: React.FC = () => (
 )
 
 export const StudioCplWordTogglesSpecimen: React.FC = () => {
+  const [wordToggle, setWordToggle] = React.useState(false)
   const [arrow, setArrow] = React.useState("ASC")
   const [side, setSide] = React.useState("LEFT")
   const [left, setLeft] = React.useState("IN")
@@ -283,7 +285,11 @@ export const StudioCplWordTogglesSpecimen: React.FC = () => {
   const [bar, setBar] = React.useState(2)
   return (
     <div className="space-y-3" data-vt-library-specimen="StudioValueToggles" data-vt-library-component="StudioArrowToggle">
-      <div className="grid gap-2 md:grid-cols-2">
+      <div data-vt-library-component="StudioWordToggle" className="border border-black p-2">
+        <p className="mb-1 text-[8px] font-black uppercase">Word Toggle</p>
+        <StudioWordToggle value={wordToggle} onValueChange={setWordToggle} words={["OFF", "ON"]} size="44" skin="solid" />
+      </div>
+      <div className="grid gap-2 md:grid-cols-2>
         <StudioArrowToggle options={["ASC", "DESC"]} value={arrow} onValueChange={setArrow} ariaLabel="Sort direction" />
         <StudioSideToggle options={["LEFT", "RIGHT"]} value={side} onValueChange={setSide} ariaLabel="Side selection" />
         <StudioDoubleSideToggle
