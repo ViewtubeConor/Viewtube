@@ -151,7 +151,7 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
     collapsible={true}
     isOpenInitial={false}
     persistenceId="development-studio-controls-reconstruction-library"
-    helpText="Incremental Studio Controls library. Family modules are populated with production-backed designs as the inventory and dependency map is completed."
+    helpText="Incremental Studio Controls CPL. Each record shows the production export disposition, implementation owner, CSS import roots and architectural kind. Full direct/transitive source and CSS dependencies plus exact production/test consumer paths are generated in reports/studio-controls-stage2/studio-controls-inventory.json."
   >
     <section
       className="space-y-3 bg-[#f3f4f6] p-3 sm:p-4"
