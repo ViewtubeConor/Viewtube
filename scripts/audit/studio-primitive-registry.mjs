@@ -312,7 +312,8 @@ export function buildRegistry(root = process.cwd()) {
     const resolved = item.source.startsWith(".")
       ? ts.resolveModuleName(item.source, path.join(root, file), options, ts.sys).resolvedModule?.resolvedFileName
       : null;
-    if (!resolved || !isStudioModule(resolved)) return [];
+    const resolvedRelative = resolved ? relative(root, resolved) : "";
+    if (!resolved || (!isStudioModule(resolved) && !resolvedRelative.startsWith("src/components/studio-hub/"))) return [];
     return item.bindings.filter((binding) => /^Studio/.test(binding.imported) && !binding.typeOnly)
       .map((binding) => ({ ...binding, module: relative(root, resolved), importer: file }));
   }));
