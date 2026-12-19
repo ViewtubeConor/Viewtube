@@ -18,6 +18,12 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("Studiotoggle"), {
     group: "Controls", module: "Word Toggles", kind: "primitive", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioResourceSplitButton"), {
+    group: "Buttons", module: "Buttons", kind: "combination", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioVideoCatalogDropdown"), {
+    group: "Controls", module: "Dropdowns", kind: "composition", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioTextInput"), {
     group: "Text Fields", module: "Text Inputs", kind: "primitive", status: "classified",
   });
