@@ -113,6 +113,8 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   const split = inventory.designs.find((item) => item.name === "StudioSplitLeftButton");
   assert.equal(split.kind, "combination");
   assert.deepEqual(split.productionConsumers, ["src/components/Consumer.tsx"]);
+  assert.ok(split.directSourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
+  assert.ok(split.sourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
   assert.ok(inventory.summary.publicExports === 2);
   assert.ok(inventory.summary.classifiedDesigns === 2);
 });
