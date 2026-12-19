@@ -79,9 +79,9 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
   const [switches, setSwitches] = React.useState<Record<string, boolean>>({ "rect-solid": true })
   const [choices, setChoices] = React.useState<Record<string, boolean>>({ "radio-solid": true, "checkbox-solid": true, "x-checkbox-solid": true })
   const choiceRows = [
-    { id: "radio", label: "RADIO", Control: StudioRadio },
-    { id: "checkbox", label: "CHECKMARK CHECKBOX", Control: StudioCheckbox },
-    { id: "x-checkbox", label: "X CHECKBOX", Control: StudioXCheckbox },
+    { id: "radio", label: "RADIO" },
+    { id: "checkbox", label: "CHECKMARK CHECKBOX" },
+    { id: "x-checkbox", label: "X CHECKBOX" },
   ]
   return (
     <div className="space-y-3" data-vt-cpl-live-family="binary-controls">
@@ -112,7 +112,13 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
               return (
                 <div key={key} className="flex flex-col items-center gap-1">
                   <span className="text-[8px] font-black uppercase">{skin.label}</span>
-                  <Control skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
+                  {id === "radio" ? (
+                    <StudioRadio skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
+                  ) : id === "checkbox" ? (
+                    <StudioCheckbox skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
+                  ) : (
+                    <StudioXCheckbox skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
+                  )}
                 </div>
               )
             })}
@@ -194,7 +200,7 @@ export const StudioCplTagEditorBoxSpecimen: React.FC = () => {
   )
 }
 
-const LAYOUT_ENTRIES = new Map(STUDIO_LAYOUT_BUILDER_ENTRIES.map((entry) => [entry.id, entry]))
+const LAYOUT_ENTRIES = new Map<string, (typeof STUDIO_LAYOUT_BUILDER_ENTRIES)[number]>(STUDIO_LAYOUT_BUILDER_ENTRIES.map((entry) => [entry.id, entry] as const))
 
 export const StudioCplLayoutEntrySpecimen: React.FC<{ entryId: string }> = ({ entryId }) => {
   const entry = LAYOUT_ENTRIES.get(entryId)
