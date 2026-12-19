@@ -323,9 +323,17 @@ ${groupRows}
 
 ## Public design inventory
 
-| Public export | CPL group / module | Architectural kind | Implementation source | CSS dependencies | Production consumers | Test consumers | CPL status |
-|---|---|---|---|---:|---:|---:|---|
+| Public export | CPL group / module | Architectural kind | Implementation source | Source deps | CSS deps | Production consumers | Test consumers | CPL status | Migration decision |
+|---|---|---|---|---:|---:|---:|---:|---|---|
 ${rows}
+
+## Internal Studio designs and catalog-only dependencies
+
+These source-defined Studio exports are not public-barrel exports. They remain inventoried because they may be internal production designs or migration dependencies.
+
+| Internal design | CPL group / module | Architectural kind | Source | Source deps | CSS deps | Catalog disposition |
+|---|---|---|---|---:|---:|---|
+${internalRows}
 
 ## Support declarations
 
