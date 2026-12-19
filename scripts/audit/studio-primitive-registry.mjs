@@ -462,7 +462,7 @@ export function buildRegistry(root = process.cwd()) {
   }));
 
   return {
-    target: "Studio Hub catalog + Development Studio Controls Reconstruction Library",
+    target: "src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx",
     catalogRoots: catalogRootPaths.map((filePath) => relative(root, filePath)),
     summary: {
       scannedSourceFiles: sourceFiles.length,
