@@ -309,7 +309,7 @@ export function buildRegistry(root = process.cwd()) {
   const catalogSpecimens = catalogModuleRecords.flatMap((item) => [
     ...item.parsed.librarySpecimens,
     ...item.parsed.librarySpecimenWrappers,
-  ]);
+  ].map((specimen) => ({ ...specimen, file: item.file })));
   const catalogBindings = catalogModuleRecords.flatMap(({ file, parsed }) => parsed.imports.flatMap((item) => {
     const resolved = item.source.startsWith(".")
       ? ts.resolveModuleName(item.source, path.join(root, file), options, ts.sys).resolvedModule?.resolvedFileName
@@ -496,6 +496,8 @@ export function buildRegistry(root = process.cwd()) {
     },
     publicExports: publicRows,
     catalogModules: catalogModuleRecords.map((item) => item.file).sort(),
+    catalogSpecimens,
+    catalogBindings: catalogBindings.map(({ imported, local, module, importer }) => ({ imported, local, module, importer })),
     sourceDeclarations,
     stylesheetImports,
     sourceImportEdges,
