@@ -27,6 +27,10 @@ import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputE
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
 import { StudioSegmentedButton } from "../../studio-ui/primitives/StudioSegmentedControls"
 import { STUDIO_LAYOUT_BUILDER_ENTRIES } from "../../studio-ui/primitives/StudioLayoutBuilder"
+import { StudioSplitSwitchRow } from "../../studio-ui/compositions/StudioSplitSwitchRow"
+import { StudioMeterRow } from "../../studio-ui/compositions/StudioMeterRow"
+import { StudioProgressBar } from "../../studio-ui/primitives/StudioProgressBar"
+import { StudioCounterSideToggleDesign } from "../../components/studio-hub/StudioCounterSideToggleDesign"
 
 const BINARY_SKINS = [
   { skin: "solid", label: "SOLID" },
@@ -252,6 +256,30 @@ export const StudioCplBadgeSwitchSpecimen: React.FC = () => (
 export const StudioCplBetaButtonSpecimen: React.FC = () => (
   <div data-vt-library-specimen="StudioBetaButtonDesignModule" data-vt-library-component="StudioBetaButtonDesignModule">
     <StudioBetaButtonDesignModule />
+  </div>
+)
+
+export const StudioCplSplitSwitchRowSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioSplitSwitchRow" data-vt-library-component="StudioSplitSwitchRow">
+    <StudioSplitSwitchRow label="ENABLE AUTOMATIC MODE" defaultChecked />
+  </div>
+)
+
+export const StudioCplCounterSideToggleDesignSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioCounterSideToggleDesign" data-vt-library-component="StudioCounterSideToggleDesign">
+    <StudioCounterSideToggleDesign />
+  </div>
+)
+
+export const StudioCplMeterRowSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioMeterRow" data-vt-library-component="StudioMeterRow">
+    <StudioMeterRow label="RENDER COMPLETION" value={68} detail="68%" sizeVariant="standard" />
+  </div>
+)
+
+export const StudioCplProgressBarSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioProgressBar" data-vt-library-component="StudioProgressBar">
+    <StudioProgressBar label="UPLOAD" value={68} sizeVariant="standard" />
   </div>
 )
 
