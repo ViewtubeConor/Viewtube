@@ -40,7 +40,7 @@ test("family modules list real production designs with export, source, CSS and c
     "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
     "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
     "StudioPublishingCard", "StudioTagEditorBox", "StudioTagInputEditor",
-    "StudioSquareIconButtonGroup", "StudioSegmentedControls", "StudioSplitAccordion",
+    "StudioSquareIconButtonGroup", "StudioSegmentedButton", "StudioSplitAccordion",
     "StudioSplitIconSection", "StudioBarToggleTooltip",
     "StudioSplitLeftBadgeSwitch", "StudioCheckboxCard", "StudioBetaButtonDesignModule",
   ]) {
