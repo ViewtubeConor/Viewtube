@@ -257,7 +257,8 @@ export function buildRegistry(root = process.cwd()) {
         resolved: relative(root, resolved),
         bindings: item.bindings,
       });
-      if (!isStudioModule(resolved)) continue;
+      const resolvedRelative = relative(root, resolved);
+      if (!isStudioModule(resolved) && !resolvedRelative.startsWith("src/components/studio-hub/")) continue;
       for (const binding of item.bindings.filter((entry) => /^Studio/.test(entry.imported) && entry.imported !== "default")) {
         const list = consumers.get(binding.imported) ?? [];
         list.push({
