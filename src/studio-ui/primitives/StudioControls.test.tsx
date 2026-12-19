@@ -31,6 +31,18 @@ const canonicalTail = (css: string) => {
 };
 
 
+describe("split-left segmented selected label contrast", () => {
+  it("forces selected split-left option text and its text stroke to black while preserving selected rail glyphs", () => {
+    const css = readStudioControlCss();
+    const selectedTextRule = css.slice(
+      css.indexOf('.vt-studio-segmented-control[data-vt-studio-segmented-layout="split-left"] .vt-studio-segmented-control__option[data-selected="true"]'),
+    );
+    expect(selectedTextRule).toContain("color: #000;");
+    expect(selectedTextRule).toContain("-webkit-text-stroke-color: #000;");
+    expect(css).toContain('.vt-studio-segmented-control__option[data-selected="true"] .vt-studio-segmented-control__rail');
+  });
+});
+
 describe("Studio split-left badge switch composition", () => {
   it("keeps the switch inside the secondary badge and adjacent to its label", () => {
     const html = renderToStaticMarkup(<StudioSplitLeftBadgeSwitch label="NOTIFICATIONS" defaultChecked />);
