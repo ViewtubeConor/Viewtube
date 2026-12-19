@@ -3,6 +3,15 @@ import assert from "node:assert/strict";
 import { buildStage2Inventory, classifyStudioDesign } from "./studio-controls-stage2-inventory.mjs";
 
 test("classifies production exports into the requested CPL groups and architectural kinds", () => {
+  assert.deepEqual(classifyStudioDesign("StudioTextArea"), {
+    group: "Text Fields", module: "Text Areas", kind: "primitive", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioTextBox"), {
+    group: "Text Fields", module: "Text Boxes", kind: "primitive", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioTagEditorBox"), {
+    group: "Compositions", module: "Tag Editors", kind: "composition", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioTextInput"), {
     group: "Text Fields", module: "Text Inputs", kind: "primitive", status: "classified",
   });
