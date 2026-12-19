@@ -57,7 +57,8 @@ const PRODUCTION_DESIGNS: ProductionDesignSeed[] = [
   { groupId: "buttons", module: "Buttons", name: "StudioSquareIconButton", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
   { groupId: "buttons", module: "Buttons", name: "StudioResourceSplitButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioResourceSplitButton.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph" },
 
-  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Canonical switch design; round and rectangular shapes share one primitive." },
+  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Round switch specimen. Shared variants: Solid, Color Swap, Black, White." },
+  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Rectangular switch specimen. Shared variants: Solid, Color Swap, Black, White." },
   { groupId: "controls", module: "Binary Controls", name: "StudioRadio", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
   { groupId: "controls", module: "Binary Controls", name: "StudioCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
   { groupId: "controls", module: "Binary Controls", name: "StudioXCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
@@ -151,7 +152,12 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
                   className="space-y-2 border-2 border-black bg-white p-2"
                 >
                   <h3 className="border-b border-black pb-2 text-[10px] font-black uppercase">{subsection}</h3>
-                  {designs.length ? designs.map((design) => <ProductionDesignRecord key={design.name} design={design} />) : (
+                  {group.id === "controls" && subsection === "Binary Controls" ? (
+                    <p className="border border-black bg-[#CCFF00] px-2 py-2 text-[9px] font-black uppercase">
+                      Locked target: 5 canonical designs · 20 specimens · Solid / Color Swap / Black / White
+                    </p>
+                  ) : null}
+                  {designs.length ? designs.map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />) : (
                     <p className="border border-dashed border-black/50 px-2 py-2 text-[9px] font-bold uppercase text-black/50">Production designs to be inventoried</p>
                   )}
                   {group.id === "controls" && subsection === "Toggles" ? <StudioCplLabeledToggleSpecimen /> : null}
