@@ -12,7 +12,7 @@ describe("StudioScriptAssemblyModule", () => {
   })
   it("supports controlled section state and chapter/assemble actions", () => {
     const onSectionOpenChange = vi.fn(), onChapterClick = vi.fn(), onAssemble = vi.fn()
-    render(<StudioScriptAssemblyModule sectionOpen={false} onSectionOpenChange={onSectionOpenChange}
+    render(<StudioScriptAssemblyModule defaultSectionOpen={false} onSectionOpenChange={onSectionOpenChange}
       chapters={[{ id: "hook", label: "HOOK", durationSec: 30 }]} onChapterClick={onChapterClick} onAssemble={onAssemble} />)
     fireEvent.click(screen.getByRole("button", { name: "Expand section" }))
     expect(onSectionOpenChange).toHaveBeenCalledWith(true)
