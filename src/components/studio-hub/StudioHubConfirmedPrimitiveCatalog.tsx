@@ -94,6 +94,7 @@ import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalo
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
+import { StudioScriptAssemblyModuleCatalogSpecimen } from "./StudioScriptAssemblyModuleCatalogSpecimen"
 import { StudioLedBadgeTab } from "../../studio-ui/primitives/StudioLedBadgeTab"
 import {
   StudioSpectrumIcon,
@@ -1732,6 +1733,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <div className="vt-confirmed-catalog vt-confirmed-catalog--representatives" data-vt-representatives="true">
       <ConfirmedPrimitiveGridOverview />
       <ConfirmedDirectPrimitiveRows />
+      <StudioScriptAssemblyModuleCatalogSpecimen />
       <ConfirmedActionChecklistFamily />
     </div>
     <ConfirmedCatalogFamilyGroups>

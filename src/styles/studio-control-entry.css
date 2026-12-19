@@ -81,3 +81,6 @@
 @import "./studio-closeable-badge-unified.css";
 @import "./studio-chevron-pop.css";
 @import "./studio-multi-section-module-header.css";
+
+/* Four-band Script Architect assembly module. */
+@import "./studio-script-assembly-module.css";
