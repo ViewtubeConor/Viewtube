@@ -31,11 +31,31 @@ test("classifies production exports into the requested CPL groups and architectu
     group: "Controls", module: "Toggles", kind: "combination", status: "classified",
   });
   assert.deepEqual(classifyStudioDesign("StudioCounterSideToggleDesign"), {
-    group: "Compositions", module: "Counter + Side Toggle", kind: "combination", status: "classified",
+    group: "Controls", module: "Toggles", kind: "combination", status: "classified",
   });
   assert.deepEqual(classifyStudioDesign("StudioConfirmedModuleLayoutBuilder"), {
     group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioMeterRow"), {
+    group: "Controls", module: "Sliders", kind: "composition", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioProgressBar"), {
+    group: "Controls", module: "Sliders", kind: "primitive", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioLayoutBuilder"), {
+    group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioHubConfirmedPrimitiveCatalog"), {
+    group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioSplitLeftSpectrumTag"), {
+    group: "Elements", module: "Elements", kind: "combination", status: "classified",
+  });
+  for (const name of ["StudioSegmentedButton", "StudioSegmentedMultiSelect", "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect"]) {
+    assert.deepEqual(classifyStudioDesign(name), {
+      group: "Modules", module: "Segmented Controls", kind: "combination", status: "classified",
+    });
+  }
   assert.deepEqual(classifyStudioDesign("StudioSplitSwitchRow"), {
     group: "Controls", module: "Toggles", kind: "combination", status: "classified",
   });
@@ -102,6 +122,40 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   assert.ok(split.sourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
   assert.ok(inventory.summary.publicExports === 2);
   assert.ok(inventory.summary.classifiedDesigns === 2);
+});
+
+test("includes internal Studio declarations, transitive source dependencies and migration decisions without duplicating export origins", () => {
+  const report = {
+    summary: { publicStudioValueExports: 1, studioExportedDeclarations: 1 },
+    publicExports: [
+      { name: "StudioSplitLeftBadgeSwitch", origin: "StudioBadgeSwitch", implementationFile: "src/studio-ui/compositions/StudioBadgeSwitch.tsx", exportChain: ["src/studio-ui/index.ts", "src/studio-ui/compositions/StudioBadgeSwitch.tsx"], representativeMarker: true, rendered: true, status: "public-represented" },
+    ],
+    sourceDeclarations: [
+      { name: "StudioBadgeSwitch", kind: "function", typeOnly: false, file: "src/studio-ui/compositions/StudioBadgeSwitch.tsx" },
+      { name: "StudioCounterSideToggleDesign", kind: "function", typeOnly: false, file: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx" },
+    ],
+    sourceImportEdges: [
+      { importer: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx", resolved: "src/studio-ui/primitives/StudioControls.tsx", specifier: "../../studio-ui/primitives/StudioControls", bindings: [{ imported: "StudioCounter", local: "StudioCounter", typeOnly: false }] },
+    ],
+    stylesheetImports: [],
+    cssImportEdges: [],
+    consumers: [
+      { name: "StudioCounterSideToggleDesign", consumerCount: 1, productionConsumers: ["src/views/development/StudioControlsCplSpecimens.tsx"], testConsumers: [] },
+    ],
+    catalogModules: ["src/views/development/StudioControlsReconstructionLibrary.tsx", "src/views/development/StudioControlsCplSpecimens.tsx"],
+    catalogOnlyUnexportedSymbols: [
+      { name: "StudioCounterSideToggleDesign", source: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx", representativeMarker: true, rendered: true },
+    ],
+    unresolvedLocalImports: [],
+  };
+  const inventory = buildStage2Inventory(report);
+  const internal = inventory.internalDesigns.find((item) => item.name === "StudioCounterSideToggleDesign");
+  assert.equal(internal.group, "Controls");
+  assert.equal(internal.module, "Toggles");
+  assert.equal(internal.catalog.representativeMarker, true);
+  assert.ok(internal.sourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioControls.tsx"));
+  assert.match(internal.migrationDecision, /parameterized StudioSplitShell/);
+  assert.equal(inventory.internalDesigns.some((item) => item.name === "StudioBadgeSwitch"), false);
 });
 
 test("retains unresolved ownership and dependency edges as explicit review findings", () => {
