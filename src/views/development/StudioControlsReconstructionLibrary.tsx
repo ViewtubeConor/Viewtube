@@ -275,14 +275,6 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
                 </StudioCollapsingSplitModule>
               )
             })}
-            {group.subsections.length === 0 ? (
-              <div className="space-y-2">
-                {PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id).map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />)}
-                {group.id === "buttons" ? <StudioCplButtonsSpecimen /> : null}
-                {group.id === "elements" ? <><StudioCplBarToggleTooltipSpecimen /><StudioCplSpectrumTagSpecimen /></> : null}
-                {group.id === "compounds" ? <><StudioCplBadgeSwitchSpecimen /><StudioCplCheckboxCardSpecimen /></> : null}
-              </div>
-            ) : null}
           </div>
         </StudioCollapsingSplitModule>
       ))}
