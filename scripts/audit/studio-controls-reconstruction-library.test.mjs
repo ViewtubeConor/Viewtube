@@ -50,6 +50,10 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /source: "src\/studio-ui\//);
   assert.match(library, /css: \[/);
   assert.match(library, /consumerEvidence:/);
+  assert.match(library, /StudioCplTextFieldsSpecimen/);
+  assert.match(library, /StudioCplButtonsSpecimen/);
+  assert.match(library, /StudioCplBinaryControlsSpecimen/);
+  assert.match(library, /StudioCplCheckboxCardSpecimen/);
   assert.match(library, /StudioCplLabeledToggleSpecimen/);
   assert.match(library, /StudioCplBarToggleTooltipSpecimen/);
   assert.match(library, /StudioCplTagEditorBoxSpecimen/);
