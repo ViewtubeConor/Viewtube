@@ -84,6 +84,42 @@ test("CPL family modules render actual production specimen components", () => {
   }
 });
 
+test("requested CPL inner sections use compact collapsing Studio modules", () => {
+  assert.match(library, /<StudioCollapsingSplitModule[\\s\\S]*?sizeVariant="compact"/);
+  assert.match(library, /data-vt-cpl-inner-module/);
+  assert.doesNotMatch(library, /<h3 className="border-b border-black pb-2 text-\[10px\] font-black uppercase">\\{subsection\\}<\\/h3>/);
+});
+
+test("Binary Controls combines the five 44px designs into one aligned variant matrix", () => {
+  const binary = specimens.slice(
+    specimens.indexOf("export const StudioCplBinaryControlsSpecimen"),
+    specimens.indexOf("export const StudioCplCheckboxCardSpecimen"),
+  );
+  for (const label of ["ROUND", "RECTANGULAR", "RADIO", "CHECK", "XBOX", "SOLID", "COLOR SWAP", "BLACK", "WHITE"]) {
+    assert.ok(binary.includes(label), `missing Binary Controls label: ${label}`);
+  }
+  assert.match(binary, /44PX STUDIOSWITCH/);
+  assert.match(binary, /44PX STUDIORADIO/);
+  assert.match(binary, /grid-cols-4/);
+  assert.match(binary, /BINARY_SKINS/);
+  assert.match(binary, /sizeVariant="standard"/);
+  assert.equal((binary.match(/skin\.label/g) ?? []).length, 1, "skin labels should be declared once, not repeated per design row");
+  assert.match(binary, /data-vt-cpl-binary-design="round"/);
+  assert.match(binary, /data-vt-cpl-binary-design="rectangular"/);
+  assert.match(binary, /data-vt-cpl-binary-design="radio"/);
+  assert.match(binary, /data-vt-cpl-binary-design="check"/);
+  assert.match(binary, /data-vt-cpl-binary-design="xbox"/);
+});
+
+test("settings and source panels disclose true import provenance and global-default compliance", () => {
+  assert.match(library, /TRUE IMPORT REPRESENTATIVE/);
+  assert.match(library, /Production render entry/);
+  assert.match(library, /Global defaults followed/);
+  assert.match(library, /Global defaults broken/);
+  assert.match(library, /data-vt-cpl-settings-source/);
+  assert.match(library, /data-vt-cpl-global-default-status/);
+});
+
 test("each CPL family module is a standard collapsing split module", () => {
   assert.match(library, /CPL_GROUPS\.map\(\(group\) =>/);
   assert.match(library, /<StudioCollapsingSplitModule[\s\S]*?sizeVariant="standard"/);
