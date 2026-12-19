@@ -175,7 +175,7 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
             </div>
             <div>
               <p className="text-[7px] font-black uppercase text-black/50">Representative type</p>
-              <p className="text-[8px] font-bold">{trueImport ? "Direct production component import" : hasRenderEntry ? "Production layout-builder render entry" : "Source inventory record; no live specimen"}</p>
+              <p className="text-[8px] font-bold">{trueImport ? "Production component rendered directly; no catalog geometry wrapper" : hasRenderEntry ? "Production layout-builder render entry" : "Source inventory record; no live specimen"}</p>
             </div>
           </div>
           <div>
