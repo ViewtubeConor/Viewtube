@@ -9,10 +9,14 @@ import {
   StudioCplBinaryControlsSpecimen,
   StudioCplButtonsSpecimen,
   StudioCplCheckboxCardSpecimen,
+  StudioCplCounterSideToggleDesignSpecimen,
   StudioCplLayoutEntrySpecimen,
+  StudioCplMeterRowSpecimen,
+  StudioCplProgressBarSpecimen,
   StudioCplLabeledToggleSpecimen,
   StudioCplPublishingCardSpecimen,
   StudioCplSegmentedControlsSpecimen,
+  StudioCplSplitSwitchRowSpecimen,
   StudioCplTagInputEditorSpecimen,
   StudioCplTextFieldsSpecimen,
   StudioCplSpectrumTagSpecimen,
@@ -195,7 +199,8 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
                   )}
                   {group.id === "text-fields" ? <StudioCplTextFieldsSpecimen module={subsection as "Text Inputs" | "Text Areas" | "Text Boxes"} /> : null}
                   {group.id === "controls" && subsection === "Binary Controls" ? <StudioCplBinaryControlsSpecimen /> : null}
-                  {group.id === "controls" && subsection === "Toggles" ? <StudioCplLabeledToggleSpecimen /> : null}
+                  {group.id === "controls" && subsection === "Toggles" ? <><StudioCplLabeledToggleSpecimen /><StudioCplSplitSwitchRowSpecimen /><StudioCplCounterSideToggleDesignSpecimen /></> : null}
+                  {group.id === "controls" && subsection === "Sliders" ? <><StudioCplMeterRowSpecimen /><StudioCplProgressBarSpecimen /></> : null}
                   {group.id === "compositions" && subsection === "Publishing Cards" ? <StudioCplPublishingCardSpecimen /> : null}
                   {group.id === "compositions" && subsection === "Tag Editors" ? <><StudioCplTagEditorBoxSpecimen /><StudioCplTagInputEditorSpecimen /></> : null}
                   {group.id === "modules" && subsection === "Button Groups" ? <StudioCplLayoutEntrySpecimen entryId="square-icon-button-group" /> : null}
