@@ -538,8 +538,6 @@ const ConfirmedActionChecklistFamily: React.FC = () => (
   </Family>
 )
 
-<StudioScriptAssemblyModuleCatalogSpecimen />
-
 const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [splitLeftPressed, setSplitLeftPressed] = React.useState(false)
   const [splitRightPressed, setSplitRightPressed] = React.useState(false)
@@ -1735,6 +1733,7 @@ export const StudioHubConfirmedPrimitiveCatalog: React.FC = () => {
     <div className="vt-confirmed-catalog vt-confirmed-catalog--representatives" data-vt-representatives="true">
       <ConfirmedPrimitiveGridOverview />
       <ConfirmedDirectPrimitiveRows />
+      <StudioScriptAssemblyModuleCatalogSpecimen />
       <ConfirmedActionChecklistFamily />
     </div>
     <ConfirmedCatalogFamilyGroups>
