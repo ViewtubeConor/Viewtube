@@ -217,7 +217,8 @@ export function buildStage2Inventory(report) {
   }
   for (const declaration of report.sourceDeclarations ?? []) {
     if (declaration.typeOnly || publicNames.has(declaration.name)) continue;
-    internalCandidates.set(declaration.name + "::" + declaration.file, {
+    const key = declaration.name + "::" + declaration.file;
+    if (!internalCandidates.has(key)) internalCandidates.set(key, {
       name: declaration.name, source: declaration.file, declarationKind: declaration.kind,
       catalogStatus: "source-export-not-public", representativeMarker: false, rendered: false,
     });
