@@ -109,13 +109,13 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
     <div className="space-y-3" data-vt-cpl-live-family="binary-controls" data-vt-cpl-binary-module="44px-binary-controls">
       <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH · 44PX STUDIORADIO · 44PX STUDIOCHECKBOX · 44PX STUDIOXCHECKBOX</h4>
       <p className="text-[8px] font-black uppercase tracking-wide">ROUND • RECTANGULAR • RADIO • CHECK • XBOX</p>
-      <div className="grid grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {BINARY_SKINS.map((skin) => (
           <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
             <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
             {designs.map((design) => {
               const key = `${design.id}-${skin.skin}`
-              return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
+              return <div key={key} data-vt-cpl-binary-design={design.id} className={`flex h-11 ${design.id === "round" || design.id === "rectangular" ? "w-[76px]" : "w-11"} items-center justify-center`}>{design.render(skin.skin, key)}</div>
             })}
           </div>
         ))}
