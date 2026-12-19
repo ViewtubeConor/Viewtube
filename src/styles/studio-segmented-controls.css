@@ -102,6 +102,13 @@
   color: color-mix(in srgb, var(--vt-studio-control-secondary, var(--pair-b)) 50%, white) !important;
   stroke: currentColor !important;
 }
+/* Selected split-left labels must use black text just like the selected rail glyphs.
+   Keep this scoped to the text-bearing option face; the rail keeps its own styling. */
+.vt-studio-segmented-control[data-vt-studio-segmented-layout="split-left"] .vt-studio-segmented-control__option[data-selected="true"],
+.vt-studio-segmented-control[data-vt-studio-segmented-layout="split-left"] .vt-studio-segmented-control__option[data-selected="true"] .vt-studio-segmented-control__label {
+  color: #000;
+  -webkit-text-stroke-color: #000;
+}
 .vt-studio-segmented-control__option[data-selected="true"] .vt-studio-segmented-control__rail {
   color: #000;
 }
