@@ -92,6 +92,7 @@ test("CPL family modules render actual production specimen components", () => {
   ]) {
     assert.match(library, new RegExp(component));
     assert.match(specimens, new RegExp(`export const ${component}`));
+    assert.ok(specimens.includes(`data-vt-library-component="${name}"`), `${name} has no stable specimen marker`);
     assert.match(specimens, new RegExp(`data-vt-library-component="${productionName}"`));
     assert.match(specimens, new RegExp(`<${productionName}\\b`));
   }
