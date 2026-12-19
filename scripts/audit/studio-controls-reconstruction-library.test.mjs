@@ -54,6 +54,12 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /StudioCplButtonsSpecimen/);
   assert.match(library, /StudioCplBinaryControlsSpecimen/);
   assert.match(library, /StudioCplCheckboxCardSpecimen/);
+  assert.match(library, /StudioCplPublishingCardSpecimen/);
+  assert.match(library, /StudioCplTagInputEditorSpecimen/);
+  assert.match(library, /StudioCplSegmentedControlsSpecimen/);
+  assert.match(library, /StudioCplBadgeSwitchSpecimen/);
+  assert.match(library, /StudioCplBetaButtonSpecimen/);
+  assert.match(library, /StudioCplLayoutEntrySpecimen/);
   assert.match(library, /StudioCplLabeledToggleSpecimen/);
   assert.match(library, /StudioCplBarToggleTooltipSpecimen/);
   assert.match(library, /StudioCplTagEditorBoxSpecimen/);
