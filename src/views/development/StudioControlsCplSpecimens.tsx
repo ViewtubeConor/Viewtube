@@ -75,9 +75,9 @@ export const StudioCplButtonsSpecimen: React.FC = () => (
     </div>
     <div data-vt-library-specimen="StudioDoubleSplitButton" data-vt-library-component="StudioDoubleSplitButton">
       <StudioDoubleSplitButton sizeVariant="standard" leftIcon={<Check aria-hidden="true" />} rightIcon={<Plus aria-hidden="true" />}>DOUBLE</StudioDoubleSplitButton>
+    </div>
     <div data-vt-library-specimen="StudioSquareIconButton" data-vt-library-component="StudioSquareIconButton">
       <StudioSquareIconButton sizeVariant="standard" label="Settings" icon={<Settings2 aria-hidden="true" />} />
-    </div>
     </div>
   </div>
 )
