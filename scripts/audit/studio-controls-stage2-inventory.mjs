@@ -14,7 +14,7 @@ const GROUP_RULES = [
   // More specific structural groups must precede broad name-family matches.
   { test: (name) => name === "StudioSplitLeftBadgeSwitch" || name === "StudioCheckboxCard", group: "Compounds", module: "Compounds", kind: () => "compound" },
   { test: (name) => name === "StudioBetaButtonDesignModule" || name === "StudioBetaButtonGroup", group: "Experiments", module: "Beta Button Group", kind: () => "tool" },
-  { test: (name) => /Studio(SquareIconButtonGroup|SegmentedControls|SegmentedToggle)/.test(name), group: "Modules", module: (name) => /Segmented/.test(name) ? "Segmented Controls" : "Button Groups", kind: () => "combination" },
+  { test: (name) => /Studio(SquareIconButtonGroup|SegmentedButton|SegmentedMultiSelect|SplitLeftSegmentedButton|SplitLeftSegmentedMultiSelect)/.test(name), group: "Modules", module: (name) => /Segmented/.test(name) ? "Segmented Controls" : "Button Groups", kind: () => "combination" },
   { test: (name) => /Studio(SplitAccordion|SnapAccordion)/.test(name), group: "Modules", module: "Split Accordions", kind: () => "combination" },
   { test: (name) => /Studio(SplitIconSection|BarToggleTooltip|Tooltip|Popover|Modal|Drawer|Alert|ToastStack|SpectrumIcon|IconBadge|MetricIcon|BrainStatusBadge|BrainStatusIndicator|LedBadgeTab)/.test(name), group: "Elements", module: "Elements", kind: () => "element" },
   { test: (name) => name === "StudioChoice", group: "Elements", module: "Elements", kind: () => "element" },
