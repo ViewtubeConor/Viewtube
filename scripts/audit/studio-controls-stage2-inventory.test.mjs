@@ -42,6 +42,21 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("StudioSplitIconSection"), {
     group: "Elements", module: "Elements", kind: "element", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioBadgeSwitch"), {
+    group: "Compounds", module: "Compounds", kind: "compound", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioSplitSwitchRow"), {
+    group: "Controls", module: "Toggles", kind: "combination", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioCounterSideToggleDesign"), {
+    group: "Compositions", module: "Counter + Side Toggle", kind: "combination", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioLayoutBuilder"), {
+    group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioConfirmedModuleLayoutBuilder"), {
+    group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioSplitLeftBadgeSwitch"), {
     group: "Compounds", module: "Compounds", kind: "compound", status: "classified",
   });
