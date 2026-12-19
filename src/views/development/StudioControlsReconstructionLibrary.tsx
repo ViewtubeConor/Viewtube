@@ -172,22 +172,26 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
           </span>
         </summary>
         <div className="space-y-2 border-t border-black px-2 py-2">
-          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
+            <div>
+              <p className="text-[7px] font-black uppercase text-black/50">Export name</p>
+              <p className="text-[8px] font-bold">{design.name}</p>
+            </div>
             <div>
               <p className="text-[7px] font-black uppercase text-black/50">Export status</p>
               <p className="text-[8px] font-bold uppercase">{design.exportStatus}</p>
             </div>
             <div>
               <p className="text-[7px] font-black uppercase text-black/50">Representative type</p>
-              <p className="text-[8px] font-bold">{trueImport ? "Production component rendered directly; no catalog geometry wrapper" : hasRenderEntry ? "Production layout-builder render entry" : "Source inventory record; no live specimen"}</p>
+              <p className="text-[8px] font-bold">{trueImport ? "Direct production component import; no catalog geometry wrapper" : hasRenderEntry ? "Production layout-builder render entry" : "Source inventory record; no live specimen"}</p>
             </div>
           </div>
           <div>
-            <p className="text-[7px] font-black uppercase text-black/50">Implementation source</p>
+            <p className="text-[7px] font-black uppercase text-black/50">Implementation owner</p>
             <p className="break-all font-mono text-[8px]">{design.source}</p>
           </div>
           <div>
-            <p className="text-[7px] font-black uppercase text-black/50">CSS import roots (entry points)</p>
+            <p className="text-[7px] font-black uppercase text-black/50">CSS dependencies (entry roots)</p>
             <p className="break-all font-mono text-[8px]">{design.css.join(" · ")}</p>
           </div>
           <div>
@@ -232,7 +236,7 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
     collapsible={true}
     isOpenInitial={false}
     persistenceId="development-studio-controls-reconstruction-library"
-    helpText="Incremental Studio Controls CPL. Each record shows the production export disposition, implementation owner, CSS import roots and architectural kind. Full direct/transitive source and CSS dependencies plus exact production/test consumer paths are generated in reports/studio-controls-stage2/studio-controls-inventory.json."
+    helpText="Incremental Studio Controls CPL. Each record shows the export name and disposition, implementation owner, CSS dependency entry points and generated dependency/consumer map. The Stage 2 report includes production and test consumers, export chains, direct and transitive source dependencies, CSS edges and unresolved imports."
   >
     <section
       className="space-y-3 bg-[#f3f4f6] p-3 sm:p-4"
