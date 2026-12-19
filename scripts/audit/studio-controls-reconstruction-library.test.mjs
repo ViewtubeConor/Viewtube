@@ -42,6 +42,9 @@ test("CPL starts with the requested group modules and nested design families", (
   }
   assert.match(library, /data-vt-cpl-group/);
   assert.match(library, /data-vt-cpl-module/);
+  assert.match(library, /data-vt-cpl-module-section/);
+  const seededNames = [...library.matchAll(/name: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(seededNames.length, new Set(seededNames).size, "a production design must appear in exactly one CPL group");
 });
 
 test("CPL group modules contain source-backed production designs and stylesheet ownership", () => {
