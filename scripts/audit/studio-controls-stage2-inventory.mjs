@@ -207,7 +207,7 @@ export function buildStage2Inventory(report) {
     };
   });
 
-  const publicNames = new Set(designs.map((row) => row.name));
+  const publicNames = new Set(designs.flatMap((row) => [row.name, row.origin]));
   const internalCandidates = new Map();
   for (const entry of report.catalogOnlyUnexportedSymbols ?? []) {
     internalCandidates.set(entry.name + "::" + entry.source, {
