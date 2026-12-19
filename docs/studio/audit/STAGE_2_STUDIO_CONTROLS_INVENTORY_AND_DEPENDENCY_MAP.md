@@ -149,7 +149,7 @@ The existing dependency/consumer audit identifies primitive-to-primitive and app
 ### Important alias and classification decisions to preserve
 
 - `StudioInput` → `StudioTextInput` and `Studioarea` → `StudioTextArea` are retained in the inventory as aliases until the planned duplicate-removal migration is performed.
-- `StudioSwitch` / `Studioswitch` and `StudioWordToggle` / `Studiotoggle` are kept distinct from similarly named word-toggle and binary-control families until the exact export/consumer graph confirms their contracts.
+- `StudioWordToggle` is confirmed as a public alias of the source export `Studiotoggle`; retain both export names and consumer edges in the report, but show one canonical Word Toggle specimen. `StudioSwitch` / `Studioswitch` remain separate until their exact export/consumer graph confirms the contract.
 - `StudioSplitLeftBadgeSwitch` is a public compatibility name resolving to `StudioBadgeSwitch`; classify the design as a compound based on its host perimeter, not the old file namespace.
 - `StudioCheckboxCard` is a compound, not an additional canonical binary checkbox design.
 - Split shells are combinations unless a contained primitive is fully hosted inside a separate outer perimeter, in which case the design is a compound.
