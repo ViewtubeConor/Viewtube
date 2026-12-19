@@ -137,7 +137,7 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
   assert.match(binary, /BINARY_SKINS/);
   for (const name of ["StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox"]) {
     assert.match(binary, new RegExp(`data-vt-library-component="${name}"`));
-    assert.match(binary, new RegExp(`<${name}\\\\b`));
+    assert.match(binary, new RegExp(`<${name}\\b`));
   }
   assert.match(binary, /designs\.map\(\(design\) =>/);
   assert.equal((binary.match(/id: "(?:round|rectangular|radio|check|xbox)"/g) ?? []).length, 5);
