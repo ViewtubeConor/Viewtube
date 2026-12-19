@@ -105,6 +105,14 @@ The fourth library now records production source entries across the requested gr
 
 The in-library source-backed seed is intentionally a readable first slice. The generated Stage 2 inventory is the exhaustive export/dependency record and will expose additional designs and internal catalog-only dependencies.
 
+The grouped CPL is also a specimen root in the registry. `src/views/development/StudioControlsCplSpecimens.tsx` renders real production controls inside their corresponding family modules, including Text Fields, Buttons, all 20 Binary Controls specimens (two switch shapes plus radio/checkmark/X checkbox across four skins), the separate Checkbox Card compound, labeled toggles, tag editors, segmented controls, split accordions, publishing card and beta button design. The family modules also reuse the production render entries from `STUDIO_LAYOUT_BUILDER_ENTRIES` for counters, sliders, dropdowns, word toggles, icon-button groups and accordion previews.
+
+The registry now follows both catalog roots:
+- `src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx`
+- `src/views/development/StudioControlsReconstructionLibrary.tsx`
+
+It follows nested specimen modules in both `src/components/studio-hub/` and `src/views/development/`. A design is counted as represented only when a static library-component marker and a rendered production component are both found. Metadata-only records remain visible in the inventory without being falsely certified as visual specimens.
+
 ## Confirmed architecture and dependency observations
 
 ### Public barrel and aggregate implementation
