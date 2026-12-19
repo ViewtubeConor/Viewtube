@@ -30,7 +30,7 @@ import { StudioSplitLeftBadgeSwitch } from "../../studio-ui"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
-import { StudioSegmentedButton } from "../../studio-ui/primitives/StudioSegmentedControls"
+import { StudioSegmentedButton, StudioSegmentedMultiSelect, StudioSplitLeftSegmentedButton, StudioSplitLeftSegmentedMultiSelect } from "../../studio-ui/primitives/StudioSegmentedControls"
 import { STUDIO_LAYOUT_BUILDER_ENTRIES } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioSplitSwitchRow } from "../../studio-ui/compositions/StudioSplitSwitchRow"
 import { StudioMeterRow } from "../../studio-ui/compositions/StudioMeterRow"
@@ -231,19 +231,34 @@ export const StudioCplTagInputEditorSpecimen: React.FC = () => (
 
 export const StudioCplSegmentedControlsSpecimen: React.FC = () => {
   const [value, setValue] = React.useState("all")
+  const [values, setValues] = React.useState<string[]>(["all"])
+  const [splitValue, setSplitValue] = React.useState("all")
+  const [splitValues, setSplitValues] = React.useState<string[]>(["all"])
+  const options = [
+    { value: "all", label: "ALL" },
+    { value: "shorts", label: "SHORTS" },
+    { value: "long", label: "LONG FORM" },
+  ]
   return (
-    <div data-vt-library-specimen="StudioSegmentedButton" data-vt-library-component="StudioSegmentedButton">
-      <StudioSegmentedButton
-        sizeVariant="standard"
-        ariaLabel="Segmented control specimen"
-        value={value}
-        onValueChange={setValue}
-        options={[
-          { value: "all", label: "ALL" },
-          { value: "shorts", label: "SHORTS" },
-          { value: "long", label: "LONG FORM" },
-        ]}
-      />
+    <div className="space-y-3" data-vt-library-specimen="StudioSegmentedButton" data-vt-library-component="StudioSegmentedButton">
+      <div className="grid gap-3 lg:grid-cols-2">
+        <div data-vt-library-component="StudioSegmentedButton">
+          <p className="mb-1 text-[8px] font-black uppercase">Segmented Button</p>
+          <StudioSegmentedButton sizeVariant="standard" ariaLabel="Segmented button specimen" value={value} onValueChange={setValue} options={options} />
+        </div>
+        <div data-vt-library-component="StudioSegmentedMultiSelect">
+          <p className="mb-1 text-[8px] font-black uppercase">Segmented Multi-Select</p>
+          <StudioSegmentedMultiSelect sizeVariant="standard" ariaLabel="Segmented multi-select specimen" values={values} onValuesChange={setValues} options={options} />
+        </div>
+        <div data-vt-library-component="StudioSplitLeftSegmentedButton">
+          <p className="mb-1 text-[8px] font-black uppercase">Split-Left Segmented Button</p>
+          <StudioSplitLeftSegmentedButton sizeVariant="standard" ariaLabel="Split-left segmented button specimen" value={splitValue} onValueChange={setSplitValue} options={options} />
+        </div>
+        <div data-vt-library-component="StudioSplitLeftSegmentedMultiSelect">
+          <p className="mb-1 text-[8px] font-black uppercase">Split-Left Segmented Multi-Select</p>
+          <StudioSplitLeftSegmentedMultiSelect sizeVariant="standard" ariaLabel="Split-left segmented multi-select specimen" values={splitValues} onValuesChange={setSplitValues} options={options} />
+        </div>
+      </div>
     </div>
   )
 }
