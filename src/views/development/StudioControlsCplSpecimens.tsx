@@ -107,7 +107,7 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
 
   return (
     <div className="space-y-3" data-vt-cpl-live-family="binary-controls" data-vt-cpl-binary-module="44px-binary-controls">
-      <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH · STUDIORADIO · STUDIOCHECKBOX · STUDIOXCHECKBOX</h4>
+      <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH · 44PX STUDIORADIO · 44PX STUDIOCHECKBOX · 44PX STUDIOXCHECKBOX</h4>
       <p className="text-[8px] font-black uppercase tracking-wide">ROUND • RECTANGULAR • RADIO • CHECK • XBOX</p>
       <div className="grid grid-cols-4 gap-2">
         {BINARY_SKINS.map((skin) => (
