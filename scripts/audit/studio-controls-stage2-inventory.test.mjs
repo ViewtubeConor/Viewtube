@@ -27,6 +27,9 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("StudioSplitIconSection"), {
     group: "Elements", module: "Elements", kind: "element", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioBadgeSwitch"), {
+    group: "Compounds", module: "Compounds", kind: "compound", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioSplitLeftBadgeSwitch"), {
     group: "Compounds", module: "Compounds", kind: "compound", status: "classified",
   });
@@ -74,6 +77,8 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   const split = inventory.designs.find((item) => item.name === "StudioSplitLeftButton");
   assert.equal(split.kind, "combination");
   assert.deepEqual(split.productionConsumers, ["src/components/Consumer.tsx"]);
+  assert.ok(split.directSourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
+  assert.ok(split.sourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
   assert.ok(inventory.summary.publicExports === 2);
   assert.ok(inventory.summary.classifiedDesigns === 2);
 });
