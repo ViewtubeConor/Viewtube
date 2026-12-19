@@ -94,6 +94,7 @@ import { StudioVideoStandIn } from "../../studio-ui/primitives/StudioVideoCatalo
 import { StudioLayoutBuilder } from "../../studio-ui/primitives/StudioLayoutBuilder"
 import { StudioMultiSectionModule } from "../../studio-ui/primitives/StudioMultiSectionModule"
 import { StudioMultiSectionModuleCatalogSpecimen } from "./StudioMultiSectionModuleCatalogSpecimen"
+import { StudioScriptAssemblyModuleCatalogSpecimen } from "./StudioScriptAssemblyModuleCatalogSpecimen"
 import { StudioLedBadgeTab } from "../../studio-ui/primitives/StudioLedBadgeTab"
 import {
   StudioSpectrumIcon,
@@ -536,6 +537,8 @@ const ConfirmedActionChecklistFamily: React.FC = () => (
     </div>
   </Family>
 )
+
+<StudioScriptAssemblyModuleCatalogSpecimen />
 
 const ConfirmedDirectPrimitiveRows: React.FC = () => {
   const [splitLeftPressed, setSplitLeftPressed] = React.useState(false)
