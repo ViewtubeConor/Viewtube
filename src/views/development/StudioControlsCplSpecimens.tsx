@@ -2,6 +2,10 @@ import React from "react"
 import { Calendar, Check, Clock, Eye, Plus, Settings2, Sparkles } from "lucide-react"
 import {
   StudioButton,
+  StudioCounter,
+  StudioDropdown,
+  StudioSideTextCounter,
+  StudioSlider,
   StudioCheckbox,
   StudioCloseableBadge,
   StudioDoubleSplitButton,
@@ -16,6 +20,7 @@ import {
   StudioXCheckbox,
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioLabeledDoubleSideToggle } from "../../studio-ui/primitives/StudioLabeledDoubleSideToggle"
+import { StudioArrowToggle, StudioBarToggle, StudioDoubleSideToggle, StudioSideToggle } from "../../studio-ui/primitives/StudioValueToggles"
 import { StudioBarToggleTooltip } from "../../studio-ui/primitives/StudioBarToggleTooltip"
 import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBox"
 import { StudioSplitLeftSpectrumTag } from "../../studio-ui/primitives/StudioSplitLeftSpectrumTag"
@@ -253,6 +258,83 @@ export const StudioCplBetaButtonSpecimen: React.FC = () => (
     <StudioBetaButtonDesignModule />
   </div>
 )
+
+export const StudioCplWordTogglesSpecimen: React.FC = () => {
+  const [arrow, setArrow] = React.useState("ASC")
+  const [side, setSide] = React.useState("LEFT")
+  const [left, setLeft] = React.useState("IN")
+  const [right, setRight] = React.useState("OUT")
+  const [bar, setBar] = React.useState(2)
+  return (
+    <div className="space-y-3" data-vt-library-specimen="StudioValueToggles" data-vt-library-component="StudioArrowToggle">
+      <div className="grid gap-2 md:grid-cols-2">
+        <StudioArrowToggle options={["ASC", "DESC"]} value={arrow} onValueChange={setArrow} ariaLabel="Sort direction" />
+        <StudioSideToggle options={["LEFT", "RIGHT"]} value={side} onValueChange={setSide} ariaLabel="Side selection" />
+        <StudioDoubleSideToggle
+          left={{ options: ["IN", "OUT"], value: left, onValueChange: setLeft, ariaLabel: "Input direction" }}
+          right={{ options: ["ON", "OFF"], value: right, onValueChange: setRight, ariaLabel: "Output direction" }}
+        />
+        <StudioBarToggle value={bar} onValueChange={setBar} ariaLabel="Bar level" barCount={5} />
+      </div>
+    </div>
+  )
+}
+
+export const StudioCplCountersSpecimen: React.FC = () => {
+  const [count, setCount] = React.useState(12)
+  const [sideCount, setSideCount] = React.useState("24")
+  return (
+    <div className="grid gap-2 md:grid-cols-2" data-vt-library-specimen="StudioCounter" data-vt-library-component="StudioCounter">
+      <StudioCounter value={count} onValueChange={setCount} min={0} max={99} ariaLabel="Quantity" />
+      <div data-vt-library-component="StudioSideTextCounter">
+        <StudioSideTextCounter value={sideCount} onValueChange={setSideCount} min={0} max={99} ariaLabel="Side quantity" />
+      </div>
+    </div>
+  )
+}
+
+export const StudioCplSlidersSpecimen: React.FC = () => {
+  const [value, setValue] = React.useState(68)
+  return (
+    <div className="space-y-3" data-vt-library-specimen="StudioSlider" data-vt-library-component="StudioSlider">
+      <StudioSlider value={value} onValueChange={setValue} min={0} max={100} resetValue={50} ariaLabel="Preview slider" />
+      <div data-vt-library-component="StudioDoubleSplitSlider">
+        <StudioSlider value={value} onValueChange={setValue} min={0} max={100} layout="double" ariaLabel="Double split slider" />
+      </div>
+    </div>
+  )
+}
+
+export const StudioCplDropdownsSpecimen: React.FC = () => {
+  const [selection, setSelection] = React.useState("recent")
+  return (
+    <div className="grid gap-2 md:grid-cols-2" data-vt-library-specimen="StudioDropdown" data-vt-library-component="StudioDropdown">
+      <StudioDropdown
+        value={selection}
+        onChange={setSelection}
+        ariaLabel="Sort videos"
+        options={[
+          { value: "recent", label: "MOST RECENT" },
+          { value: "popular", label: "MOST POPULAR" },
+          { value: "oldest", label: "OLDEST" },
+        ]}
+      />
+      <div data-vt-library-component="StudioVideoCatalogDropdown">
+        <StudioDropdown
+          defaultValue="all"
+          sizeVariant="compact"
+          variant="split-left"
+          ariaLabel="Catalog filter"
+          options={[
+            { value: "all", label: "ALL VIDEOS" },
+            { value: "published", label: "PUBLISHED" },
+            { value: "drafts", label: "DRAFTS" },
+          ]}
+        />
+      </div>
+    </div>
+  )
+}
 
 export const StudioCplSplitSwitchRowSpecimen: React.FC = () => (
   <div data-vt-library-specimen="StudioSplitSwitchRow" data-vt-library-component="StudioSplitSwitchRow">
