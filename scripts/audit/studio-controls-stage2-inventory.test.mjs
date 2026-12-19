@@ -190,7 +190,7 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   assert.equal(legacyComposition.catalog.representativeMarker, true);
   assert.match(legacyComposition.migrationDecision, /parameterized StudioSplitShell/);
   assert.ok(inventory.summary.publicExports === 3);
-  assert.ok(inventory.summary.classifiedDesigns === 3);
+  assert.ok(inventory.summary.classifiedDesigns === 4);
   assert.equal(inventory.internalDesigns.some((item) => item.name === "StudioBadgeSwitch"), false, "public alias implementation owner must not appear as a second design");
 });
 
