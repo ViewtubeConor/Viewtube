@@ -144,9 +144,6 @@ export function buildStage2Inventory(report) {
     };
   });
 
-  const supportDeclarations = (report.sourceDeclarations ?? [])\n    .filter((row) => row.typeOnly || ![...designs, ...internalDesigns].some((design) => design.name === row.name && design.sourceFile === row.file))
-    .map((row) => ({ ...row, role: row.typeOnly ? "type-contract" : "support-or-internal-export" }));
-
   const publicNames = new Set(designs.map((row) => row.name));
   const internalCandidates = new Map();
   for (const entry of report.catalogOnlyUnexportedSymbols ?? []) {
@@ -187,6 +184,10 @@ export function buildStage2Inventory(report) {
       classificationEvidence: classification.status === "classified" ? "Internal source/catalog dependency; architecture kind inferred by explicit name-family rule." : "Internal source/catalog dependency requiring human classification.",
     };
   });
+
+  const supportDeclarations = (report.sourceDeclarations ?? [])
+    .filter((row) => row.typeOnly || ![...designs, ...internalDesigns].some((design) => design.name === row.name && design.sourceFile === row.file))
+    .map((row) => ({ ...row, role: row.typeOnly ? "type-contract" : "support-or-internal-export" }));
 
   const findings = [];
   for (const row of [...designs, ...internalDesigns]) {
