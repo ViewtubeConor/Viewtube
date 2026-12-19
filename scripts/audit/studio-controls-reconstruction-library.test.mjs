@@ -103,7 +103,7 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
   assert.match(binary, /grid-cols-4/);
   assert.match(binary, /BINARY_SKINS/);
   assert.match(binary, /sizeVariant="standard"/);
-  assert.equal((binary.match(/skin\.label/g) ?? []).length, 1, "skin labels should be declared once, not repeated per design row");
+  assert.equal((binary.match(/skin\.label/g) ?? []).length, 1, "skin labels should be declared once above the four columns");
   assert.match(binary, /data-vt-cpl-binary-design="round"/);
   assert.match(binary, /data-vt-cpl-binary-design="rectangular"/);
   assert.match(binary, /data-vt-cpl-binary-design="radio"/);
@@ -113,7 +113,7 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
 
 test("settings and source panels disclose true import provenance and global-default compliance", () => {
   assert.match(library, /TRUE IMPORT REPRESENTATIVE/);
-  assert.match(library, /Production render entry/);
+  assert.match(library, /PRODUCTION RENDER ENTRY/);
   assert.match(library, /Global defaults followed/);
   assert.match(library, /Global defaults broken/);
   assert.match(library, /data-vt-cpl-settings-source/);
