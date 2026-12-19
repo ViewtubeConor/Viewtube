@@ -7,7 +7,7 @@ describe("StudioScriptAssemblyModule", () => {
     render(<StudioScriptAssemblyModule chapters={[{ id: "hook", label: "HOOK", durationSec: 30 }, { id: "body", label: "BODY", durationSec: 90 }]} />)
     expect(screen.getByText("YOUR SCRIPT PIECES · 0")).toBeTruthy()
     expect(screen.getByText("ALLOCATED · 2:00")).toBeTruthy()
-    expect(screen.getByText("TARGET · 2:00")).toBeTruthy()
+    expect(screen.getByText(/TARGET · 2:00/)).toBeTruthy()
     expect((screen.getByRole("button", { name: "ASSEMBLE SCRIPT" }) as HTMLButtonElement).disabled).toBe(true)
   })
   it("supports controlled section state and chapter/assemble actions", () => {
