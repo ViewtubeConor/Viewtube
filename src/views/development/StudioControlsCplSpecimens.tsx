@@ -36,6 +36,7 @@ import { StudioSplitSwitchRow } from "../../studio-ui/compositions/StudioSplitSw
 import { StudioMeterRow } from "../../studio-ui/compositions/StudioMeterRow"
 import { StudioProgressBar } from "../../studio-ui/primitives/StudioProgressBar"
 import { StudioCounterSideToggleDesign } from "../../components/studio-hub/StudioCounterSideToggleDesign"
+import { StudioVideoCatalogDropdown } from "../../studio-ui/primitives/StudioVideoCatalogDropdown"
 
 const BINARY_SKINS = [
   { skin: "solid", label: "SOLID" },
@@ -320,15 +321,14 @@ export const StudioCplDropdownsSpecimen: React.FC = () => {
         ]}
       />
       <div data-vt-library-component="StudioVideoCatalogDropdown">
-        <StudioDropdown
-          defaultValue="all"
-          sizeVariant="compact"
-          variant="split-left"
-          ariaLabel="Catalog filter"
+        <StudioVideoCatalogDropdown
+          label="VIDEO CATALOG"
+          defaultValue="video-01"
+          sizeVariant="standard"
           options={[
-            { value: "all", label: "ALL VIDEOS" },
-            { value: "published", label: "PUBLISHED" },
-            { value: "drafts", label: "DRAFTS" },
+            { id: "video-01", title: "THE NAPOLEONIC CAMPAIGN — AN OVERVIEW", duration: "12:48", metadata: "PUBLISHED", viewCount: "12.4K", publishedAt: "2026-12-01", format: "long" },
+            { id: "video-02", title: "THE ART OF THE GRAND ARMÉE", duration: "08:16", metadata: "DRAFT", viewCount: "4.8K", publishedAt: "2026-11-21", format: "short" },
+            { id: "video-03", title: "MAPS AND MOVEMENTS", duration: "18:32", metadata: "PUBLISHED", viewCount: "21.1K", publishedAt: "2026-10-18", format: "long" },
           ]}
         />
       </div>
