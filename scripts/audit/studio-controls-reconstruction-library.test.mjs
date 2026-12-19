@@ -91,6 +91,26 @@ test("CPL family modules render actual production specimen components", () => {
   }
 });
 
+test("all remaining Controls modules render live production specimens", () => {
+  for (const component of [
+    "StudioCplWordTogglesSpecimen",
+    "StudioCplCountersSpecimen",
+    "StudioCplSlidersSpecimen",
+    "StudioCplDropdownsSpecimen",
+  ]) {
+    assert.match(specimens, new RegExp(`export const ${component}`));
+    assert.match(library, new RegExp(component));
+  }
+  for (const [subsection, component] of [
+    ["Word Toggles", "StudioCplWordTogglesSpecimen"],
+    ["Counters", "StudioCplCountersSpecimen"],
+    ["Sliders", "StudioCplSlidersSpecimen"],
+    ["Dropdowns", "StudioCplDropdownsSpecimen"],
+  ]) {
+    assert.match(library, new RegExp(`subsection === "${subsection}"[\\s\\S]*${component}`));
+  }
+});
+
 test("requested CPL inner sections use compact collapsing Studio modules", () => {
   assert.match(library, /<StudioCollapsingSplitModule[\\s\\S]*?sizeVariant="compact"/);
   assert.match(library, /data-vt-cpl-inner-module/);
