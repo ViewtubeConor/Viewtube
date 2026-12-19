@@ -80,14 +80,16 @@ test("classifies production exports into the requested CPL groups and architectu
 
 test("builds a complete export inventory with implementation, CSS, consumer and catalog edges", () => {
   const report = {
-    summary: { publicStudioValueExports: 2, studioExportedDeclarations: 2 },
+    summary: { publicStudioValueExports: 3, studioExportedDeclarations: 3 },
     publicExports: [
       { name: "StudioTextInput", origin: "StudioTextInput", source: "./primitives/StudioTextInput", implementationFile: "src/studio-ui/primitives/StudioTextInput.tsx", exportChain: ["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioTextInput.tsx"], representativeMarker: true, rendered: true, status: "public-represented" },
       { name: "StudioSplitLeftButton", origin: "StudioSplitLeftButton", source: "./primitives/StudioControls", implementationFile: "src/studio-ui/primitives/StudioControls.tsx", exportChain: ["src/studio-ui/index.ts", "src/studio-ui/primitives/StudioControls.tsx"], representativeMarker: false, rendered: true, status: "public-imported-without-representative" },
+      { name: "StudioSplitLeftBadgeSwitch", origin: "StudioBadgeSwitch", source: "./compositions/StudioBadgeSwitch", implementationFile: "src/studio-ui/compositions/StudioBadgeSwitch.tsx", exportChain: ["src/studio-ui/index.ts", "src/studio-ui/compositions/StudioBadgeSwitch.tsx"], representativeMarker: true, rendered: true, status: "public-represented" },
     ],
     sourceDeclarations: [
       { name: "StudioTextInput", kind: "function", typeOnly: false, file: "src/studio-ui/primitives/StudioTextInput.tsx" },
       { name: "StudioSplitLeftButton", kind: "variable", typeOnly: false, file: "src/studio-ui/primitives/StudioControls.tsx" },
+      { name: "StudioBadgeSwitch", kind: "function", typeOnly: false, file: "src/studio-ui/compositions/StudioBadgeSwitch.tsx" },
       { name: "StudioCounterSideToggleDesign", kind: "function", typeOnly: false, file: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx" },
     ],
     sourceImportEdges: [
@@ -102,6 +104,7 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
     consumers: [
       { name: "StudioTextInput", consumerCount: 1, productionConsumers: ["src/views/Consumer.tsx"], testConsumers: ["src/views/Consumer.test.tsx"] },
       { name: "StudioSplitLeftButton", consumerCount: 1, productionConsumers: ["src/components/Consumer.tsx"], testConsumers: [] },
+      { name: "StudioSplitLeftBadgeSwitch", consumerCount: 1, productionConsumers: ["src/views/Consumer.tsx"], testConsumers: [] },
     ],
     catalogModules: ["src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"],
     catalogOnlyUnexportedSymbols: [
@@ -126,8 +129,9 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   assert.equal(legacyComposition.module, "Toggles");
   assert.equal(legacyComposition.catalog.representativeMarker, true);
   assert.match(legacyComposition.migrationDecision, /parameterized StudioSplitShell/);
-  assert.ok(inventory.summary.publicExports === 2);
-  assert.ok(inventory.summary.classifiedDesigns === 2);
+  assert.ok(inventory.summary.publicExports === 3);
+  assert.ok(inventory.summary.classifiedDesigns === 3);
+  assert.equal(inventory.internalDesigns.some((item) => item.name === "StudioBadgeSwitch"), false, "public alias implementation owner must not appear as a second design");
 });
 
 test("retains unresolved ownership and dependency edges as explicit review findings", () => {
