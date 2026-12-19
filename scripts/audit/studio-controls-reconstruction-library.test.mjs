@@ -44,7 +44,7 @@ test("family modules list real production designs with export, source, CSS and c
     "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioSplitSwitchRow", "StudioCounterSideToggleDesign", "StudioMeterRow", "StudioProgressBar",
     "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
     "StudioPublishingCard", "StudioTagEditorBox", "StudioTagInputEditor",
-    "StudioSquareIconButtonGroup", "StudioSegmentedButton", "StudioSplitAccordion",
+    "StudioSquareIconButtonGroup", "StudioSegmentedButton", "StudioSegmentedMultiSelect", "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect", "StudioSplitAccordion",
     "StudioSplitIconSection", "StudioBarToggleTooltip",
     "StudioSplitLeftBadgeSwitch", "StudioCheckboxCard", "StudioBetaButtonDesignModule",
   ]) {
@@ -54,6 +54,9 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /source: "src\/studio-ui\//);
   assert.match(library, /css: \[/);
   assert.match(library, /consumerEvidence:/);
+  assert.match(library, /name: "StudioTagEditorBox", kind: "composition"/);
+  assert.match(library, /name: "StudioSplitLeftSpectrumTag", kind: "combination"/);
+  assert.match(library, /name: "StudioCounterSideToggleDesign", kind: "combination"/);
   assert.match(library, /StudioCplTextFieldsSpecimen/);
   assert.match(library, /StudioCplButtonsSpecimen/);
   assert.match(specimens, /data-vt-library-component="StudioSquareIconButton"/);
