@@ -111,6 +111,12 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
     assert.match(binary, new RegExp(`<${name}\\\\b`));
   }
   assert.match(binary, /designs\.map\(\(design\) =>/);
+  assert.equal((binary.match(/id: "(?:round|rectangular|radio|check|xbox)"/g) ?? []).length, 5);
+  assert.match(specimens, /skin: "solid"/);
+  assert.match(specimens, /skin: "color-swap"/);
+  assert.match(specimens, /skin: "black-indicator"/);
+  assert.match(specimens, /skin: "white-indicator"/);
+
 
   assert.match(binary, /sizeVariant="standard"/);
   assert.equal((binary.match(/skin\.label/g) ?? []).length, 1, "skin labels should be declared once above the four columns");
@@ -129,7 +135,7 @@ test("settings and source panels disclose true import provenance and global-defa
   assert.match(library, /data-vt-cpl-settings-source/);
   assert.match(library, /data-vt-cpl-global-default-status/);
   assert.match(library, /DIRECT_IMPORT_REPRESENTATIVES/);
-  assert.match(library, /Direct production component import/);
+  assert.match(library, /Production component rendered directly; no catalog geometry wrapper/);
   assert.match(library, /Not yet verified for this design/);
   assert.match(library, /Approved variant overrides/);
   assert.match(library, /DEFAULTS PARTIAL/);
