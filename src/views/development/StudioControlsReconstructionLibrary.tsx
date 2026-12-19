@@ -183,11 +183,11 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
             <p className="break-all font-mono text-[8px]">{design.source}</p>
           </div>
           <div>
-            <p className="text-[7px] font-black uppercase text-black/50">CSS import roots</p>
+            <p className="text-[7px] font-black uppercase text-black/50">CSS import roots (entry points)</p>
             <p className="break-all font-mono text-[8px]">{design.css.join(" · ")}</p>
           </div>
           <div>
-            <p className="text-[7px] font-black uppercase text-black/50">Consumer map</p>
+            <p className="text-[7px] font-black uppercase text-black/50">Full dependency &amp; consumer map</p>
             <p className="break-all font-mono text-[8px]">{design.consumerEvidence}</p>
           </div>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
