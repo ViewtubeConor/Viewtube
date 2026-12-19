@@ -204,7 +204,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "steppers-sliders", title: /StudioSlider|StudioDoubleSplitSlider|Double Split Slider|Slider/, componentNames: ["ConfirmedStudioSliderFamily"] },
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
-  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule/ },
+  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule|Script Assembly Module|StudioScriptAssemblyModule/ },
   { family: "accordions-layout", title: /Split Accordion|Snap Accordion|Panel Module|StudioPanelModule|Component Grid|Beta Button Design|StudioBetaButtonDesignModule/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
