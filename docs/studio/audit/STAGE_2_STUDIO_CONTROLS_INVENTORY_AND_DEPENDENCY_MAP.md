@@ -95,7 +95,7 @@ The fourth library now records **53 source-backed family records across the eigh
 | Buttons | `StudioButton`, split-left/right/double-split buttons, resource split button | `StudioControls.tsx`, `StudioResourceSplitButton.tsx` |
 | Buttons · migration candidates | `StudioActionButton`, `StudioPlayPauseButton`, `StudioTwoLineButton`, `StudioSplitTwoLineButton` | Aggregate StudioControls implementation; consumer migration required before removal |
 | Controls / Binary Controls | Round and rectangular `StudioSwitch`, `StudioRadio`, `StudioCheckbox`, `StudioXCheckbox` | `StudioControls.tsx` |
-| Controls / Word Toggles | Word, arrow, side, double-side and bar toggles | `StudioControls.tsx`, `StudioValueToggles.tsx` |
+| Controls / Word Toggles | `StudioWordToggle` (public alias of `Studiotoggle`), arrow, side, double-side and bar toggles | `StudioControls.tsx`, `StudioValueToggles.tsx` |
 | Controls / Counters | `StudioCounter`, `StudioSideTextCounter` | `StudioControls.tsx` |
 | Controls / Sliders | `StudioSlider`, `StudioDoubleSplitSlider`, `StudioProgressBar`, `StudioMeterRow` | `StudioControls.tsx`, `StudioProgressBar.tsx`, `StudioMeterRow.tsx` |
 | Controls / Dropdowns | `StudioDropdown`, `StudioVideoCatalogDropdown` | `StudioControls.tsx`, `StudioVideoCatalogDropdown.tsx` |
