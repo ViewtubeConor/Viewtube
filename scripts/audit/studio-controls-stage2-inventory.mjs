@@ -22,6 +22,11 @@ const DECISION_NOTES = {
   StudioWordToggle: "Reconcile legacy naming/export alias against the canonical word-toggle family.",
   StudioLayoutBuilder: "Design-authoring tool; do not classify or render as a product primitive.",
   StudioSplitLeftBadgeSwitch: "User decision: compound; the switch is contained within the badge host perimeter.",
+  StudioBadgeSwitch: "User decision: compound; this is the implementation owner of the Split-Left Badge Switch public name.",
+  StudioActionButton: "User decision: StudioButton is canonical; migrate consumers before removing this duplicate design.",
+  StudioCounterSideToggleDesign: "User decision: replace this bespoke design with the parameterized StudioSplitShell combination; do not delete until consumers are mapped.",
+  StudioThreePositionSwitch: "Disposition unresolved: inventory it separately, but do not silently add it to the five-design Binary Controls target.",
+
 };
 
 const GROUP_RULES = [
@@ -36,10 +41,13 @@ const GROUP_RULES = [
   { test: (name) => /Studio(Button|SplitLeftButton|SplitRightButton|DoubleSplitButton|TwoLineButton|SplitTwoLineButton|PlayPauseButton|ActionButton|ResourceSplitButton|SquareIconButton|CircleIconButton)/.test(name), group: "Buttons", module: "Buttons", kind: (name) => /Split|Group/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(Switch|switch|Radio|Checkbox|XCheckbox|Choice|ThreePositionSwitch)/.test(name), group: "Controls", module: "Binary Controls", kind: () => "primitive" },
   { test: (name) => name === "StudioLabeledDoubleSideToggle", group: "Controls", module: "Toggles", kind: () => "combination" },
+  { test: (name) => name === "StudioSplitSwitchRow", group: "Controls", module: "Toggles", kind: () => "combination" },
   { test: (name) => /Studio(WordToggle|VerticalWordToggle|toggle|ArrowToggle|SideToggle|DoubleSideToggle|LabeledDoubleSideToggle|BarToggle|DoubleSplitBarToggle)/.test(name), group: "Controls", module: "Word Toggles", kind: (name) => /Labeled|DoubleSplit/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(Counter|SideTextCounter|SideTextCounterIcon|DoubleSideTextCounter|LeftWordCounter|DoubleSplitWordCounter|DoubleSplitSideTextCounter|DoubleSplitSideCounter)/.test(name), group: "Controls", module: "Counters", kind: (name) => /Side|DoubleSplit/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(Slider|DoubleSplitSlider)/.test(name), group: "Controls", module: "Sliders", kind: (name) => /DoubleSplit/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(Dropdown|SplitLeftDropdown|LegendMultiDropdown|ChevronLeftDropdown|ChevronRightDropdown|IconChevronDropdown|VideoCatalogDropdown|VideoStandIn)/.test(name), group: "Controls", module: "Dropdowns", kind: (name) => /VideoCatalog/.test(name) ? "composition" : /SplitLeft/.test(name) ? "combination" : "primitive" },
+  { test: (name) => /Studio(ConfirmedModuleLayoutBuilder|SubToolboxMaker)/.test(name), group: "Modules", module: "Design Tools", kind: () => "tool" },
+  { test: (name) => name === "StudioCounterSideToggleDesign", group: "Compositions", module: "Counter + Side Toggle", kind: () => "combination" },
   { test: (name) => name === "StudioPublishingCard", group: "Compositions", module: "Publishing Cards", kind: () => "composition" },
   { test: (name) => /Studio(TagEditor|TagEditorBox|TagInputEditor|SpectrumTag|SplitLeftSpectrumTag|CloseableBadge|EditableCloseableBadge)/.test(name), group: "Compositions", module: "Tag Editors", kind: (name) => name === "StudioTagInputEditor" ? "composition" : /SplitLeft/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(InteractiveChecklist|DataVisualModule|ComponentGrid|ComponentGridCell|ComponentGridRow|MultiSectionModule|ScriptAssemblyModule|TopSplitModule|CollapsingSplitModule|CollapsingTwoLineModule|InterModule|DailyOracleModule|SpectrumSurface|ToneIconTitleModule|PanelModule|UploadFrame|LayoutBuilder|ResourceChecklist|Calendar)/.test(name), group: "Compositions", module: "Compositions", kind: (name) => /LayoutBuilder/.test(name) ? "tool" : "composition" },
