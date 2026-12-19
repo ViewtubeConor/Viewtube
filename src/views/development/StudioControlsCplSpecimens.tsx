@@ -106,37 +106,21 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
   ] as const
 
   return (
-    <div className="space-y-3" data-vt-cpl-live-family="binary-controls">
-      <section data-vt-cpl-binary-module="44px-studioswitch" className="space-y-2">
-        <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH</h4>
-        <p className="text-[8px] font-black uppercase tracking-wide">ROUND • RECTANGULAR • RADIO • CHECK • XBOX</p>
-        <div className="grid grid-cols-4 gap-2">
-          {BINARY_SKINS.map((skin) => (
-            <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
-              <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
-              {designs.slice(0, 2).map((design) => {
-                const key = `${design.id}-${skin.skin}`
-                return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
-      <section data-vt-cpl-binary-module="44px-studio-choice-controls" className="space-y-2 border-t border-black pt-2">
-        <h4 className="text-[9px] font-black uppercase">44PX STUDIORADIO, STUDIOCHECKBOX &amp; STUDIOXCHECKBOX</h4>
-        <div className="grid grid-cols-4 gap-2">
-          {BINARY_SKINS.map((skin) => (
-            <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
-              <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
-              {designs.slice(2).map((design) => {
-                const key = `${design.id}-${skin.skin}`
-                return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
-      <p className="text-[8px] font-semibold leading-relaxed text-black/60">All controls use the production 44px Standard size bracket. Skin labels appear once per module above their columns; design order is stated once above the columns.</p>
+    <div className="space-y-3" data-vt-cpl-live-family="binary-controls" data-vt-cpl-binary-module="44px-binary-controls">
+      <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH · STUDIORADIO · STUDIOCHECKBOX · STUDIOXCHECKBOX</h4>
+      <p className="text-[8px] font-black uppercase tracking-wide">ROUND • RECTANGULAR • RADIO • CHECK • XBOX</p>
+      <div className="grid grid-cols-4 gap-2">
+        {BINARY_SKINS.map((skin) => (
+          <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
+            <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
+            {designs.map((design) => {
+              const key = `${design.id}-${skin.skin}`
+              return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
+            })}
+          </div>
+        ))}
+      </div>
+      <p className="text-[8px] font-semibold leading-relaxed text-black/60">All twenty specimens use the production 44px Standard size bracket. Variant labels appear once above their four columns; the five design types are listed once above the matrix.</p>
     </div>
   )
 }
