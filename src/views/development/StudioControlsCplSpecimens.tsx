@@ -285,8 +285,8 @@ export const StudioCplProgressBarSpecimen: React.FC = () => (
 
 export const StudioCplSpectrumTagSpecimen: React.FC = () => (
   <div data-vt-library-specimen="StudioSplitLeftSpectrumTag" data-vt-library-component="StudioSplitLeftSpectrumTag" className="flex flex-wrap items-center gap-2">
-    <StudioSplitLeftSpectrumTag size="16px" icon={<Eye />} label="1.2K" spectrumKey="views-cpl" ariaLabel="1.2K views" />
-    <StudioSplitLeftSpectrumTag size="16px" icon={<Clock />} label="1:30" spectrumKey="length-cpl" ariaLabel="Length 1:30" />
-    <StudioSplitLeftSpectrumTag size="16px" icon={<Calendar />} label="12/4/26" spectrumKey="date-cpl" ariaLabel="Published 12/4/26" />
+    <StudioSplitLeftSpectrumTag size="16px" icon={<Eye />} label="1.2K" spectrumKey="views" ariaLabel="1.2K views" />
+    <StudioSplitLeftSpectrumTag size="16px" icon={<Clock />} label="1:30" spectrumKey="length" ariaLabel="Length 1:30" />
+    <StudioSplitLeftSpectrumTag size="16px" icon={<Calendar />} label="12/4/26" spectrumKey="date" ariaLabel="Published 12/4/26" />
   </div>
 )
