@@ -21,6 +21,12 @@ import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBo
 import { StudioSplitLeftSpectrumTag } from "../../studio-ui/primitives/StudioSplitLeftSpectrumTag"
 import { StudioTextArea } from "../../studio-ui/primitives/StudioTextArea"
 import { StudioCheckboxCard } from "../../studio-ui/primitives/StudioCheckboxCard"
+import { StudioBadgeSwitch } from "../../studio-ui/compositions/StudioBadgeSwitch"
+import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
+import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
+import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
+import { StudioSegmentedButton } from "../../studio-ui/primitives/StudioSegmentedControls"
+import { STUDIO_LAYOUT_BUILDER_ENTRIES } from "../../studio-ui/primitives/StudioLayoutBuilder"
 
 const BINARY_SKINS = [
   { skin: "solid", label: "SOLID" },
@@ -187,6 +193,61 @@ export const StudioCplTagEditorBoxSpecimen: React.FC = () => {
     </div>
   )
 }
+
+const LAYOUT_ENTRIES = new Map(STUDIO_LAYOUT_BUILDER_ENTRIES.map((entry) => [entry.id, entry]))
+
+export const StudioCplLayoutEntrySpecimen: React.FC<{ entryId: string }> = ({ entryId }) => {
+  const entry = LAYOUT_ENTRIES.get(entryId)
+  if (!entry) return null
+  return (
+    <div data-vt-cpl-live-preview={entryId} className="min-w-0">
+      {entry.render("standard")}
+    </div>
+  )
+}
+
+export const StudioCplPublishingCardSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioPublishingCard" data-vt-library-component="StudioPublishingCard" className="max-w-full">
+    <StudioPublishingCard title="A new video" description="A short production-backed publishing card specimen." />
+  </div>
+)
+
+export const StudioCplTagInputEditorSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioTagInputEditor" data-vt-library-component="StudioTagInputEditor">
+    <StudioTagInputEditor defaultValue={["CREATOR", "HISTORY"]} ariaLabel="Tag input editor specimen" />
+  </div>
+)
+
+export const StudioCplSegmentedControlsSpecimen: React.FC = () => {
+  const [value, setValue] = React.useState("all")
+  return (
+    <div data-vt-library-specimen="StudioSegmentedButton" data-vt-library-component="StudioSegmentedButton">
+      <StudioSegmentedButton
+        sizeVariant="standard"
+        ariaLabel="Segmented control specimen"
+        value={value}
+        onValueChange={setValue}
+        options={[
+          { value: "all", label: "ALL" },
+          { value: "shorts", label: "SHORTS" },
+          { value: "long", label: "LONG FORM" },
+        ]}
+      />
+    </div>
+  )
+}
+
+export const StudioCplBadgeSwitchSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioSplitLeftBadgeSwitch" data-vt-library-component="StudioSplitLeftBadgeSwitch">
+    <StudioBadgeSwitch label="FEATURED" variant="split-left" defaultChecked />
+  </div>
+)
+
+export const StudioCplBetaButtonSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioBetaButtonDesignModule" data-vt-library-component="StudioBetaButtonDesignModule">
+    <StudioBetaButtonDesignModule />
+  </div>
+)
 
 export const StudioCplSpectrumTagSpecimen: React.FC = () => (
   <div data-vt-library-specimen="StudioSplitLeftSpectrumTag" data-vt-library-component="StudioSplitLeftSpectrumTag" className="flex flex-wrap items-center gap-2">
