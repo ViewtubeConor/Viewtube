@@ -97,6 +97,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "InterModule · Standard", family: "modules-frames" },
   { title: "Collapsing Split Module · Standard + Compact", family: "modules-frames" },
   { title: "Multi Section Module", family: "modules-frames" },
+  { title: "Script Assembly Module · Four Bands", family: "modules-frames" },
   { title: "Collapsing Two-Line Module · Standard", family: "modules-frames" },
   // 12 Accordions & Layout
   { title: "Component Grid · Grid / Cell / Row", family: "accordions-layout" },
@@ -137,7 +138,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioDropdown", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown", "StudioChevronLeftDropdown", "StudioChevronRightDropdown", "StudioIconChevronDropdown",
   "StudioPanelModule", "StudioBetaButtonDesignModule", "StudioSplitAccordion", "StudioSnapAccordion", "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow", "StudioLayoutBuilder",
   "StudioInterModule", "StudioTwoLineInterModule", "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule",
-  "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist",
+  "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist", "StudioScriptAssemblyModule",
   "StudioSplitIconSection", "StudioSpectrumSurface", "StudioToneIconTitleModule",
   "StudioSplitLeftTextInput", "StudioSplitRightTextInput",
   "StudioPublishingCard", "StudioSplitLeftBadgeSwitch", "StudioLedBadgeTab",
