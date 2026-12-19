@@ -18,7 +18,7 @@ const DECISION_NOTES = {
   StudioSplitTwoLineButton: "User decision: fold behavior into automatic text-fit behavior of the canonical split-button family.",
   StudioChoice: "Shared choice-face foundation; not a separate standalone gallery design.",
   StudioSwitch: "Reconcile legacy naming/export alias against the locked canonical StudioSwitch shape=round|rect contract.",
-  StudioWordToggle: "Reconcile legacy naming/export alias against the canonical word-toggle family.",
+  StudioWordToggle: "Confirmed public alias of the source export Studiotoggle; retain both export names and their consumer edges, but show one canonical Word Toggle specimen.",
   StudioLayoutBuilder: "Design-authoring tool; do not classify or render as a product primitive.",
   StudioSplitLeftBadgeSwitch: "User decision: compound; the switch is contained within the badge host perimeter.",
   StudioBadgeSwitch: "User decision: compound; this is the implementation owner of the Split-Left Badge Switch public name.",
