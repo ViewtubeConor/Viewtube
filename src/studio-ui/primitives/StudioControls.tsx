@@ -95,27 +95,6 @@ export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
     compactFontSize: 14,
     rationale: "Multiline reading/writing surface uses a dedicated type scale while retaining canonical field geometry.",
   },
-  splitSwitchRail: {
-    owner: "StudioSplitSwitchRow",
-    globalRuleException: true,
-    widthRatio: "1.72 × selected tier height",
-    heightRatio: "1 × selected tier height",
-    allowedGeometry: "width / flex-basis only on .vt-studio-split-switch-row [data-vt-studio-split-rail]",
-    rationale: "The rectangular switch occupies a wider start/end rail; every other split icon rail remains square.",
-  },
-  progressCells: {
-    owner: "StudioProgressBar",
-    globalRuleException: true,
-    width: "content",
-    cells: "label and value",
-    rationale: "The progress track flexes; the leading label and trailing value remain content-sized.",
-  },
-  moduleTitleCount: {
-    owner: "StudioAssetModule",
-    globalRuleException: true,
-    width: "content",
-    rationale: "The title count badge remains content-width instead of stretching with the module title.",
-  },
 } as const
 
 
@@ -152,7 +131,7 @@ export const STUDIO_COMPONENT_GLOBAL_DEFAULTS = {
   globalSizeLattice: "supreme 60px / 3px border / 6px radius / 52px type and icon; standard 44px / 3px border / 6px radius / 38px type and icon; compact 28px / 2px border / 4px radius / 24px type and icon; mini 20px / 1.5px border / 3px radius / 17.5px type and icon; micro 12px / 1px border / 2px radius / 10px type and icon",
   globalTextWeight: 1000,
   globalTextAlignment: "center for buttons, badges, split labels, icon faces, and side-text-counter/input value panels; standalone single-line text inputs and text areas align left",
-  textContainment: "Global rule for single-line text-bearing Studio primitives: split-left, split-right, and double-split labels center against the full component outer border box, independent of rail placement; side-text-counter and side-text-counter-icon value panels center within the text panel; standalone single-line text inputs remain left-aligned. Allow centered labels to wrap automatically to a maximum of two lines using normal whitespace and anywhere word-breaking; clip only beyond the second line (never ellipsize or overlap adjacent controls). Editable input values and multiline textareas retain their native editing and scrolling behavior.",
+  textContainment: "Global rule for single-line text-bearing Studio primitives: split-left, split-right, and double-split labels center against the full component outer border box, independent of rail placement; side-text-counter and side-text-counter-icon value panels center within the text panel; standalone single-line text inputs remain left-aligned. Use overflow hidden, nowrap, and clip (never ellipsis); never overlap adjacent controls. Multiline textareas are excluded.",
   buttonVariantContract: {
     v1: "primary fill / black text",
     v2: "secondary fill / black text",

@@ -20,8 +20,6 @@ export interface VaultImageTransform {
   brightness?: number
   contrast?: number
   saturation?: number
-  /** Hue shift (-100 → -180°, +100 → +180°). */
-  hue?: number
   /** Cool (-100) to warm (+100) colour temperature. */
   warmth?: number
   /** Green (-100) to magenta (+100) tint. */
@@ -32,7 +30,7 @@ export interface VaultImageTransform {
   noise?: number
 }
 
-export const VAULT_IMAGE_ADJUSTMENT_KEYS = ["brightness", "contrast", "saturation", "hue", "warmth", "tint", "sharpness", "noise"] as const
+export const VAULT_IMAGE_ADJUSTMENT_KEYS = ["brightness", "contrast", "saturation", "warmth", "tint", "sharpness", "noise"] as const
 export type VaultImageAdjustmentKey = typeof VAULT_IMAGE_ADJUSTMENT_KEYS[number]
 export type VaultImageAdjustments = Record<VaultImageAdjustmentKey, number>
 
@@ -119,7 +117,6 @@ export const vaultImageAdjustmentsOf = (transform: Partial<Pick<VaultImageTransf
   brightness: clampAdjustment(transform.brightness),
   contrast: clampAdjustment(transform.contrast),
   saturation: clampAdjustment(transform.saturation),
-  hue: clampAdjustment(transform.hue),
   warmth: clampAdjustment(transform.warmth),
   tint: clampAdjustment(transform.tint),
   sharpness: clampAdjustment(transform.sharpness),
@@ -193,6 +190,7 @@ export const transformVaultImage = async (
     const cropped = createCanvas(crop.width, crop.height)
     cropped.context.drawImage(bitmap, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height)
     if (hasVaultImageAdjustments(transform)) {
+      // Pixel adjustments (not ctx.filter) so the output matches the live preview and works in every browser.
       const image = cropped.context.getImageData(0, 0, crop.width, crop.height)
       applyVaultImageAdjustments(image.data, crop.width, crop.height, vaultImageAdjustmentsOf(transform), vaultImageDetailRadius(bitmap.width, bitmap.height))
       cropped.context.putImageData(image, 0, 0)
@@ -247,18 +245,26 @@ export const DEFAULT_VAULT_IMAGE_TRANSFORM: VaultImageTransform = {
   brightness: 0,
   contrast: 0,
   saturation: 0,
-  hue: 0,
   warmth: 0,
   tint: 0,
   sharpness: 0,
   noise: 0,
 }
 
+// ---------------------------------------------------------------------------
+// Pixel adjustments (shared by the live preview and the exported output)
+// ---------------------------------------------------------------------------
+
+/**
+ * Blur / grain scale in source pixels. Large photos use a proportionally larger
+ * radius so sharpness, denoise and grain look the same at any resolution.
+ */
 export const vaultImageDetailRadius = (sourceWidth: number, sourceHeight: number): number =>
   Math.max(1, Math.min(8, Math.round(Math.max(sourceWidth, sourceHeight) / 1600)))
 
 const clamp255 = (value: number): number => value < 0 ? 0 : value > 255 ? 255 : value
 
+/** Separable box blur of the RGB channels with edge clamping; alpha is copied unchanged. */
 const boxBlurRgb = (source: Uint8ClampedArray, width: number, height: number, radius: number): Uint8ClampedArray => {
   const size = radius * 2 + 1
   const temp = new Uint8ClampedArray(source.length)
@@ -290,6 +296,7 @@ const boxBlurRgb = (source: Uint8ClampedArray, width: number, height: number, ra
   return output
 }
 
+/** Deterministic 0..1 hash so grain is stable between renders and slider moves. */
 const grainHash = (x: number, y: number): number => {
   let h = Math.imul(x, 374761393) + Math.imul(y, 668265263)
   h = Math.imul(h ^ (h >>> 13), 1274126177)
@@ -298,9 +305,8 @@ const grainHash = (x: number, y: number): number => {
 
 /**
  * Applies the vault image adjustments to RGBA pixel data in place.
- * Order: brightness, contrast, saturation, hue, warmth, tint, denoise, sharpness, grain.
+ * Order: brightness, contrast, saturation, warmth, tint, denoise, sharpness, grain.
  * Brightness, contrast and saturation use the same formulas as the CSS filter functions.
- * Hue uses a CSS hue-rotate–equivalent matrix (-100 → -180°, +100 → +180°).
  */
 export const applyVaultImageAdjustments = (
   data: Uint8ClampedArray,
@@ -314,12 +320,9 @@ export const applyVaultImageAdjustments = (
   const brightness = 1 + adj.brightness / 100
   const contrast = 1 + adj.contrast / 100
   const saturation = 1 + adj.saturation / 100
-  const hueRad = (adj.hue / 100) * Math.PI
-  const cosH = Math.cos(hueRad)
-  const sinH = Math.sin(hueRad)
   const warm = adj.warmth * 0.4
   const tint = adj.tint * 0.3
-  const hasColor = adj.brightness !== 0 || adj.contrast !== 0 || adj.saturation !== 0 || adj.hue !== 0 || adj.warmth !== 0 || adj.tint !== 0
+  const hasColor = adj.brightness !== 0 || adj.contrast !== 0 || adj.saturation !== 0 || adj.warmth !== 0 || adj.tint !== 0
 
   if (hasColor) {
     const lr = 0.2126
@@ -328,15 +331,6 @@ export const applyVaultImageAdjustments = (
     const m00 = lr + (1 - lr) * saturation; const m01 = lg - lg * saturation; const m02 = lb - lb * saturation
     const m10 = lr - lr * saturation; const m11 = lg + (1 - lg) * saturation; const m12 = lb - lb * saturation
     const m20 = lr - lr * saturation; const m21 = lg - lg * saturation; const m22 = lb + (1 - lb) * saturation
-    const h00 = lr + cosH * (1 - lr) + sinH * (-lr)
-    const h01 = lg + cosH * (-lg) + sinH * (-lg)
-    const h02 = lb + cosH * (-lb) + sinH * (1 - lb)
-    const h10 = lr + cosH * (-lr) + sinH * 0.143
-    const h11 = lg + cosH * (1 - lg) + sinH * 0.140
-    const h12 = lb + cosH * (-lb) + sinH * (-0.283)
-    const h20 = lr + cosH * (-lr) + sinH * (-(1 - lr))
-    const h21 = lg + cosH * (-lg) + sinH * lg
-    const h22 = lb + cosH * (1 - lb) + sinH * lb
     for (let index = 0; index < data.length; index += 4) {
       let r = clamp255(data[index] * brightness)
       let g = clamp255(data[index + 1] * brightness)
@@ -344,15 +338,9 @@ export const applyVaultImageAdjustments = (
       r = clamp255((r - 127.5) * contrast + 127.5)
       g = clamp255((g - 127.5) * contrast + 127.5)
       b = clamp255((b - 127.5) * contrast + 127.5)
-      let sr = clamp255(m00 * r + m01 * g + m02 * b)
-      let sg = clamp255(m10 * r + m11 * g + m12 * b)
-      let sb = clamp255(m20 * r + m21 * g + m22 * b)
-      if (adj.hue !== 0) {
-        const hr = clamp255(h00 * sr + h01 * sg + h02 * sb)
-        const hg = clamp255(h10 * sr + h11 * sg + h12 * sb)
-        const hb = clamp255(h20 * sr + h21 * sg + h22 * sb)
-        sr = hr; sg = hg; sb = hb
-      }
+      const sr = clamp255(m00 * r + m01 * g + m02 * b)
+      const sg = clamp255(m10 * r + m11 * g + m12 * b)
+      const sb = clamp255(m20 * r + m21 * g + m22 * b)
       data[index] = sr + warm + tint * 0.35
       data[index + 1] = sg - tint
       data[index + 2] = sb - warm + tint * 0.35
@@ -360,6 +348,7 @@ export const applyVaultImageAdjustments = (
   }
 
   if (adj.noise < 0) {
+    // Edge-aware denoise: blend toward the blur only where the local difference is small.
     const amount = -adj.noise / 100
     const blurred = boxBlurRgb(data, width, height, blurRadius)
     for (let index = 0; index < data.length; index += 4) {
@@ -408,10 +397,16 @@ export const applyVaultImageAdjustments = (
   }
 }
 
+// ---------------------------------------------------------------------------
+// Source <-> preview coordinate mapping (crop lives in source pixels; the
+// preview shows the image after rotation and flips)
+// ---------------------------------------------------------------------------
+
 export interface VaultImagePoint { x: number; y: number }
 
 type VaultImageOrientation = Pick<VaultImageTransform, "rotation" | "flipHorizontal" | "flipVertical">
 
+/** Dimensions of the image after rotation (flips never change them). */
 export const vaultImageViewSize = (sourceWidth: number, sourceHeight: number, rotation: number): VaultImageDimensions => {
   const turn = normalizeRotation(rotation)
   return turn === 90 || turn === 270
@@ -419,6 +414,7 @@ export const vaultImageViewSize = (sourceWidth: number, sourceHeight: number, ro
     : { width: sourceWidth, height: sourceHeight }
 }
 
+/** Maps a source-pixel point to the rotated/flipped view; matches the canvas order used by transformVaultImage. */
 export const mapVaultImagePointToView = (
   point: VaultImagePoint,
   sourceWidth: number,
@@ -435,6 +431,7 @@ export const mapVaultImagePointToView = (
   }
 }
 
+/** Inverse of mapVaultImagePointToView. */
 export const mapVaultImagePointFromView = (
   point: VaultImagePoint,
   sourceWidth: number,
@@ -482,36 +479,46 @@ export const mapVaultImageRectFromView = (
   mapVaultImagePointFromView({ x: rect.x + rect.width, y: rect.y + rect.height }, sourceWidth, sourceHeight, orientation),
 )
 
+// ---------------------------------------------------------------------------
+// Live preview rendering (browser canvas)
+// ---------------------------------------------------------------------------
+
 export interface VaultImagePreviewProxy {
   canvas: HTMLCanvasElement
   sourceWidth: number
   sourceHeight: number
 }
 
-export interface VaultImagePreviewOptions {
-  original?: boolean
-  applyResize?: boolean
-}
+export const VAULT_IMAGE_PREVIEW_MAX_SIZE = 1600
 
-export const createVaultImagePreviewProxy = async (source: Blob): Promise<VaultImagePreviewProxy> => {
+/** Decodes the source once and keeps a downscaled copy that the live preview is rendered from. */
+export const createVaultImagePreviewProxy = async (
+  source: Blob,
+  maxSize = VAULT_IMAGE_PREVIEW_MAX_SIZE,
+): Promise<VaultImagePreviewProxy> => {
+  if (typeof document === "undefined") throw new Error("Image editing requires a browser environment.")
   const bitmap = await createImageBitmap(source)
   try {
-    const maxEdge = 1280
-    const scale = Math.min(1, maxEdge / Math.max(bitmap.width, bitmap.height))
-    const width = Math.max(1, Math.round(bitmap.width * scale))
-    const height = Math.max(1, Math.round(bitmap.height * scale))
-    const canvas = document.createElement("canvas")
-    canvas.width = width
-    canvas.height = height
-    const context = canvas.getContext("2d")
-    if (!context) throw new Error("Canvas rendering is unavailable in this browser.")
-    context.drawImage(bitmap, 0, 0, width, height)
+    const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height))
+    const { canvas, context } = createCanvas(Math.max(1, Math.round(bitmap.width * scale)), Math.max(1, Math.round(bitmap.height * scale)))
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
     return { canvas, sourceWidth: bitmap.width, sourceHeight: bitmap.height }
   } finally {
     bitmap.close()
   }
 }
 
+export interface VaultImagePreviewOptions {
+  /** Draw the untouched source (no adjustments, rotation, flips or resize). */
+  original?: boolean
+  /** Reflect the requested resize aspect ratio. Off while the crop area is being edited. */
+  applyResize?: boolean
+}
+
+/**
+ * Draws the live preview into `target` and returns the size of the shown image
+ * in source pixels (after rotation), which is the coordinate space for the crop overlay.
+ */
 export const renderVaultImagePreview = (
   target: HTMLCanvasElement,
   proxy: VaultImagePreviewProxy,
