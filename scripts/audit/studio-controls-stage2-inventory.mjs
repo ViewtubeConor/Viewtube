@@ -121,7 +121,8 @@ export function buildStage2Inventory(report) {
     return {
       name: entry.name,
       origin: entry.origin,
-      aliasOf: ALIASES[entry.name] ?? null,\n      migrationDecision: DECISION_NOTES[entry.name] ?? null,
+      aliasOf: ALIASES[entry.name] ?? null,
+      migrationDecision: DECISION_NOTES[entry.name] ?? null,
       ...classification,
       status,
       sourceFile: implementation,
