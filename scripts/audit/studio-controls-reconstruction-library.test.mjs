@@ -156,6 +156,19 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
   assert.match(binary, /id: "xbox"/);
 });
 
+test("every true-import representative is imported and rendered as its real production component", () => {
+  const start = library.indexOf("DIRECT_IMPORT_REPRESENTATIVES = new Set([");
+  const end = library.indexOf("])", start);
+  const directNames = [...library.slice(start, end).matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+  const importNames = new Set([...specimens.matchAll(/import\s*\{([^}]+)\}\s*from/g)]
+    .flatMap((match) => match[1].split(",").map((name) => name.trim().split(/\s+as\s+/)[0])));
+  assert.ok(directNames.length >= 40);
+  for (const name of directNames) {
+    assert.ok(importNames.has(name), `${name} is marked direct-import but is not imported by the specimen module`);
+    assert.match(specimens, new RegExp(`<${name}\\\\b`), `${name} is not rendered by the specimen module`);
+  }
+});
+
 test("settings and source panels disclose true import provenance and global-default compliance", () => {
   assert.match(library, /TRUE IMPORT REPRESENTATIVE/);
   assert.match(library, /PRODUCTION RENDER ENTRY/);
