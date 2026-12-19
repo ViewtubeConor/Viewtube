@@ -42,7 +42,7 @@ test("family modules list real production designs with export, source, CSS and c
     "StudioTextInput", "StudioTextArea", "StudioTextBox",
     "StudioButton", "StudioSplitLeftButton", "StudioSquareIconButton",
     "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioSplitSwitchRow", "StudioCounterSideToggleDesign", "StudioMeterRow", "StudioProgressBar",
-    "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
+    "StudioWordToggle", "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
     "StudioPublishingCard", "StudioTagEditorBox", "StudioTagInputEditor",
     "StudioSquareIconButtonGroup", "StudioSegmentedButton", "StudioSegmentedMultiSelect", "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect", "StudioSplitAccordion",
     "StudioSplitIconSection", "StudioBarToggleTooltip",
