@@ -9,6 +9,7 @@ import {
   StudioCheckbox,
   StudioCloseableBadge,
   StudioDoubleSplitButton,
+  StudioDoubleSplitSlider,
   StudioNumberInput,
   StudioRadio,
   StudioSplitLeftButton,
@@ -293,14 +294,22 @@ export const StudioCplWordTogglesSpecimen: React.FC = () => {
         <p className="mb-1 text-[8px] font-black uppercase">Word Toggle</p>
         <StudioWordToggle value={wordToggle} onValueChange={setWordToggle} words={["OFF", "ON"]} size="44" skin="solid" />
       </div>
-      <div className="grid gap-2 md:grid-cols-2>
-        <StudioArrowToggle options={["ASC", "DESC"]} value={arrow} onValueChange={setArrow} ariaLabel="Sort direction" />
-        <StudioSideToggle options={["LEFT", "RIGHT"]} value={side} onValueChange={setSide} ariaLabel="Side selection" />
-        <StudioDoubleSideToggle
-          left={{ options: ["IN", "OUT"], value: left, onValueChange: setLeft, ariaLabel: "Input direction" }}
-          right={{ options: ["ON", "OFF"], value: right, onValueChange: setRight, ariaLabel: "Output direction" }}
-        />
-        <StudioBarToggle value={bar} onValueChange={setBar} ariaLabel="Bar level" barCount={5} />
+      <div className="grid gap-2 md:grid-cols-2">
+        <div data-vt-library-component="StudioArrowToggle">
+          <StudioArrowToggle options={["ASC", "DESC"]} value={arrow} onValueChange={setArrow} ariaLabel="Sort direction" />
+        </div>
+        <div data-vt-library-component="StudioSideToggle">
+          <StudioSideToggle options={["LEFT", "RIGHT"]} value={side} onValueChange={setSide} ariaLabel="Side selection" />
+        </div>
+        <div data-vt-library-component="StudioDoubleSideToggle">
+          <StudioDoubleSideToggle
+            left={{ options: ["IN", "OUT"], value: left, onValueChange: setLeft, ariaLabel: "Input direction" }}
+            right={{ options: ["ON", "OFF"], value: right, onValueChange: setRight, ariaLabel: "Output direction" }}
+          />
+        </div>
+        <div data-vt-library-component="StudioBarToggle">
+          <StudioBarToggle value={bar} onValueChange={setBar} ariaLabel="Bar level" barCount={5} />
+        </div>
       </div>
     </div>
   )
@@ -325,7 +334,7 @@ export const StudioCplSlidersSpecimen: React.FC = () => {
     <div className="space-y-3" data-vt-library-specimen="StudioSlider" data-vt-library-component="StudioSlider">
       <StudioSlider value={value} onValueChange={setValue} min={0} max={100} resetValue={50} ariaLabel="Preview slider" />
       <div data-vt-library-component="StudioDoubleSplitSlider">
-        <StudioSlider value={value} onValueChange={setValue} min={0} max={100} layout="double" ariaLabel="Double split slider" />
+        <StudioDoubleSplitSlider value={value} onValueChange={setValue} min={0} max={100} layout="double" ariaLabel="Double split slider" />
       </div>
     </div>
   )
