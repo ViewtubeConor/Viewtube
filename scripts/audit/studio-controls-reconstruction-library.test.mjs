@@ -40,7 +40,7 @@ test("reconstruction toolbox interior contains only the requested CPL group modu
 test("family modules list real production designs with export, source, CSS and consumer evidence", () => {
   for (const design of [
     "StudioTextInput", "StudioTextArea", "StudioTextBox",
-    "StudioButton", "StudioSplitLeftButton",
+    "StudioButton", "StudioSplitLeftButton", "StudioSquareIconButton",
     "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioSplitSwitchRow", "StudioCounterSideToggleDesign", "StudioMeterRow", "StudioProgressBar",
     "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
     "StudioPublishingCard", "StudioTagEditorBox", "StudioTagInputEditor",
@@ -56,6 +56,9 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /consumerEvidence:/);
   assert.match(library, /StudioCplTextFieldsSpecimen/);
   assert.match(library, /StudioCplButtonsSpecimen/);
+  assert.match(specimens, /data-vt-library-component="StudioSquareIconButton"/);
+  assert.match(specimens, /<StudioSquareIconButton\\b/);
+
   assert.match(library, /StudioCplBinaryControlsSpecimen/);
   assert.match(library, /StudioCplCheckboxCardSpecimen/);
   assert.match(library, /StudioCplPublishingCardSpecimen/);
