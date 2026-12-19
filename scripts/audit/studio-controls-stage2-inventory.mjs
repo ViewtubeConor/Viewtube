@@ -10,6 +10,20 @@ const ALIASES = {
   StudioWordToggle: "Studiotoggle",
 };
 
+const DECISION_NOTES = {
+  StudioInput: "Known compatibility alias for StudioTextInput; retain in the inventory, but do not treat as a second field implementation.",
+  Studioarea: "Known compatibility alias for StudioTextArea; retain in the inventory, but do not treat as a second field implementation.",
+  StudioActionButton: "User decision: StudioButton is canonical; migrate consumers before removing this duplicate design.",
+  StudioPlayPauseButton: "User decision: this is a StudioSplitLeftButton variant, not a separate component design.",
+  StudioTwoLineButton: "User decision: fold behavior into automatic text-fit behavior of the canonical button.",
+  StudioSplitTwoLineButton: "User decision: fold behavior into automatic text-fit behavior of the canonical split-button family.",
+  StudioChoice: "Shared choice-face foundation; not a separate standalone gallery design.",
+  StudioSwitch: "Reconcile legacy naming/export alias against the locked canonical StudioSwitch shape=round|rect contract.",
+  StudioWordToggle: "Reconcile legacy naming/export alias against the canonical word-toggle family.",
+  StudioLayoutBuilder: "Design-authoring tool; do not classify or render as a product primitive.",
+  StudioSplitLeftBadgeSwitch: "User decision: compound; the switch is contained within the badge host perimeter.",
+};
+
 const GROUP_RULES = [
   // More specific structural groups must precede broad name-family matches.
   { test: (name) => name === "StudioSplitLeftBadgeSwitch" || name === "StudioCheckboxCard", group: "Compounds", module: "Compounds", kind: () => "compound" },
@@ -107,7 +121,7 @@ export function buildStage2Inventory(report) {
     return {
       name: entry.name,
       origin: entry.origin,
-      aliasOf: ALIASES[entry.name] ?? null,
+      aliasOf: ALIASES[entry.name] ?? null,\n      migrationDecision: DECISION_NOTES[entry.name] ?? null,
       ...classification,
       status,
       sourceFile: implementation,
@@ -130,22 +144,38 @@ export function buildStage2Inventory(report) {
     };
   });
 
-  const supportDeclarations = (report.sourceDeclarations ?? [])
-    .filter((row) => !designs.some((design) => design.name === row.name || design.origin === row.name))
+  const supportDeclarations = (report.sourceDeclarations ?? [])\n    .filter((row) => row.typeOnly || ![...designs, ...internalDesigns].some((design) => design.name === row.name && design.sourceFile === row.file))
     .map((row) => ({ ...row, role: row.typeOnly ? "type-contract" : "support-or-internal-export" }));
 
-  const internalDesigns = (report.catalogOnlyUnexportedSymbols ?? []).map((entry) => {
+  const publicNames = new Set(designs.map((row) => row.name));
+  const internalCandidates = new Map();
+  for (const entry of report.catalogOnlyUnexportedSymbols ?? []) {
+    internalCandidates.set(entry.name + "::" + entry.source, {
+      name: entry.name, source: entry.source, catalogStatus: "catalog-only-internal",
+      representativeMarker: Boolean(entry.representativeMarker), rendered: Boolean(entry.rendered),
+    });
+  }
+  for (const declaration of report.sourceDeclarations ?? []) {
+    if (declaration.typeOnly || publicNames.has(declaration.name)) continue;
+    internalCandidates.set(declaration.name + "::" + declaration.file, {
+      name: declaration.name, source: declaration.file, declarationKind: declaration.kind,
+      catalogStatus: "source-export-not-public", representativeMarker: false, rendered: false,
+    });
+  }
+  const internalDesigns = [...internalCandidates.values()].map((entry) => {
     const classification = classifyStudioDesign(entry.name);
     const sourceFile = entry.source;
+    const declaration = (declarationsByName.get(entry.name) ?? []).find((row) => row.file === sourceFile) ?? null;
     const consumer = consumersByName.get(entry.name) ?? { productionConsumers: [], testConsumers: [], consumerCount: 0 };
     return {
       name: entry.name,
       origin: entry.name,
-      aliasOf: null,
+      aliasOf: ALIASES[entry.name] ?? null,
+      migrationDecision: DECISION_NOTES[entry.name] ?? null,
       ...classification,
-      status: sourceFile ? "internal-inventory" : "review-required",
+      status: classification.status === "classified" ? "internal-inventory" : "review-required",
       sourceFile,
-      declarationKind: (declarationsByName.get(entry.name) ?? []).find((row) => row.file === sourceFile)?.kind ?? null,
+      declarationKind: entry.declarationKind ?? declaration?.kind ?? null,
       exportChain: [],
       directCssDependencies: (report.stylesheetImports ?? []).filter((edge) => edge.importer === sourceFile && edge.exists).map((edge) => edge.resolved).sort(),
       cssDependencies: transitiveStyles(sourceFile, report.sourceImportEdges, report.stylesheetImports, report.cssImportEdges),
@@ -153,8 +183,8 @@ export function buildStage2Inventory(report) {
       productionConsumers: consumer.productionConsumers ?? [],
       testConsumers: consumer.testConsumers ?? [],
       consumerImportCount: consumer.consumerCount ?? 0,
-      catalog: { status: "catalog-only-internal", representativeMarker: Boolean(entry.representativeMarker), rendered: Boolean(entry.rendered) },
-      classificationEvidence: classification.status === "classified" ? "Internal catalog dependency; architecture kind inferred by explicit name-family rule." : "Internal catalog dependency requiring human classification.",
+      catalog: { status: entry.catalogStatus, representativeMarker: entry.representativeMarker, rendered: entry.rendered },
+      classificationEvidence: classification.status === "classified" ? "Internal source/catalog dependency; architecture kind inferred by explicit name-family rule." : "Internal source/catalog dependency requiring human classification.",
     };
   });
 
@@ -171,7 +201,9 @@ export function buildStage2Inventory(report) {
   }
 
   const allDesigns = [...designs, ...internalDesigns];
-  const groups = [...new Set(allDesigns.map((row) => row.group))].sort().map((group) => ({
+  const groupOrder = ["Text Fields", "Buttons", "Controls", "Compositions", "Modules", "Elements", "Compounds", "Experiments", "Unclassified"];
+  const groups = [...new Set(allDesigns.map((row) => row.group))]
+    .sort((a, b) => groupOrder.indexOf(a) - groupOrder.indexOf(b)).map((group) => ({
     name: group,
     designs: allDesigns.filter((row) => row.group === group).map((row) => row.name),
   }));
