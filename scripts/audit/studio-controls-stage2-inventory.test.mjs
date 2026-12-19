@@ -85,6 +85,7 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
     sourceDeclarations: [
       { name: "StudioTextInput", kind: "function", typeOnly: false, file: "src/studio-ui/primitives/StudioTextInput.tsx" },
       { name: "StudioSplitLeftButton", kind: "variable", typeOnly: false, file: "src/studio-ui/primitives/StudioControls.tsx" },
+      { name: "StudioCounterSideToggleDesign", kind: "function", typeOnly: false, file: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx" },
     ],
     sourceImportEdges: [
       { importer: "src/studio-ui/primitives/StudioControls.tsx", resolved: "src/studio-ui/primitives/StudioTextInput.tsx", specifier: "./StudioTextInput", bindings: [{ imported: "StudioTextInput", local: "StudioTextInput", typeOnly: false }] },
@@ -100,7 +101,9 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
       { name: "StudioSplitLeftButton", consumerCount: 1, productionConsumers: ["src/components/Consumer.tsx"], testConsumers: [] },
     ],
     catalogModules: ["src/components/studio-hub/StudioHubConfirmedPrimitiveCatalog.tsx"],
-    catalogOnlyUnexportedSymbols: [],
+    catalogOnlyUnexportedSymbols: [
+      { name: "StudioCounterSideToggleDesign", source: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx", representativeMarker: true, rendered: true },
+    ],
     unresolvedLocalImports: [],
   };
   const inventory = buildStage2Inventory(report);
@@ -115,6 +118,11 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
   assert.deepEqual(split.productionConsumers, ["src/components/Consumer.tsx"]);
   assert.ok(split.directSourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
   assert.ok(split.sourceDependencies.some((edge) => edge.module === "src/studio-ui/primitives/StudioTextInput.tsx"));
+  const legacyComposition = inventory.internalDesigns.find((item) => item.name === "StudioCounterSideToggleDesign");
+  assert.equal(legacyComposition.group, "Controls");
+  assert.equal(legacyComposition.module, "Toggles");
+  assert.equal(legacyComposition.catalog.representativeMarker, true);
+  assert.match(legacyComposition.migrationDecision, /parameterized StudioSplitShell/);
   assert.ok(inventory.summary.publicExports === 2);
   assert.ok(inventory.summary.classifiedDesigns === 2);
 });
