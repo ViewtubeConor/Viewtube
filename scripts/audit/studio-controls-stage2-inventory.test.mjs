@@ -39,6 +39,9 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("StudioSplitAccordion"), {
     group: "Modules", module: "Split Accordions", kind: "combination", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioSplitLeftSpectrumTag"), {
+    group: "Elements", module: "Elements", kind: "combination", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioSplitIconSection"), {
     group: "Elements", module: "Elements", kind: "element", status: "classified",
   });
