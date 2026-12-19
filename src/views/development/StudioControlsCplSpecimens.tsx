@@ -103,7 +103,7 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
           </section>
         ))}
       </div>
-      {choiceRows.map(({ id, label, Control }) => (
+      {choiceRows.map(({ id, label }) => (
         <section key={id} data-vt-library-specimen={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} data-vt-library-component={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} className="space-y-2">
           <h4 className="text-[9px] font-black uppercase">{label}</h4>
           <div className="flex flex-wrap items-center gap-4">
