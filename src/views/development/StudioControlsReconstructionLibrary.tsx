@@ -138,7 +138,7 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
     </div>
     <p className="mt-1 text-[8px] font-black uppercase text-black/55">Export: {design.exportStatus}</p>
     <p className="mt-1 break-all font-mono text-[8px] text-black/65">{design.source}</p>
-    <p className="mt-1 text-[8px] font-semibold text-black/55">CSS import roots: {design.css.map((file) => file.split("/").pop()).join(" · ")}</p>
+    <p className="mt-1 text-[8px] font-semibold text-black/55">CSS dependencies (entry roots): {design.css.map((file) => file.split("/").pop()).join(" · ")}</p>
     <p className="mt-1 text-[8px] font-black uppercase text-black/45">Consumers: {design.consumerEvidence}</p>
     {design.note ? <p className="mt-1 text-[8px] font-semibold leading-relaxed text-black/65">{design.note}</p> : null}
     {PREVIEW_ENTRY_IDS[design.name] ? <StudioCplLayoutEntrySpecimen entryId={PREVIEW_ENTRY_IDS[design.name]} /> : null}
