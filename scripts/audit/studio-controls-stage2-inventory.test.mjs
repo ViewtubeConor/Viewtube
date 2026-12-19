@@ -52,7 +52,13 @@ test("classifies production exports into the requested CPL groups and architectu
     group: "Controls", module: "Toggles", kind: "combination", status: "classified",
   });
   assert.deepEqual(classifyStudioDesign("StudioCounterSideToggleDesign"), {
-    group: "Compositions", module: "Counter + Side Toggle", kind: "combination", status: "classified",
+    group: "Controls", module: "Toggles", kind: "combination", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioMeterRow"), {
+    group: "Controls", module: "Sliders", kind: "composition", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("StudioProgressBar"), {
+    group: "Controls", module: "Sliders", kind: "primitive", status: "classified",
   });
   assert.deepEqual(classifyStudioDesign("StudioLayoutBuilder"), {
     group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
