@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import { render, screen, fireEvent } from "@testing-library/react"
 import { StudioScriptAssemblyModule } from "./StudioScriptAssemblyModule"
 
@@ -8,7 +8,7 @@ describe("StudioScriptAssemblyModule", () => {
     expect(screen.getByText("YOUR SCRIPT PIECES · 0")).toBeTruthy()
     expect(screen.getByText("ALLOCATED · 2:00")).toBeTruthy()
     expect(screen.getByText("TARGET · 2:00")).toBeTruthy()
-    expect(screen.getByRole("button", { name: "ASSEMBLE SCRIPT" })).toBeDisabled()
+    expect((screen.getByRole("button", { name: "ASSEMBLE SCRIPT" }) as HTMLButtonElement).disabled).toBe(true)
   })
   it("supports controlled section state and chapter/assemble actions", () => {
     const onSectionOpenChange = vi.fn(), onChapterClick = vi.fn(), onAssemble = vi.fn()
