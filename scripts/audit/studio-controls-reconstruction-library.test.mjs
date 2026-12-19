@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const page = readFileSync("src/views/DevelopmentPage.tsx", "utf8");
 const libraryPath = "src/views/development/StudioControlsReconstructionLibrary.tsx";
 const library = readFileSync(libraryPath, "utf8");
+const specimens = readFileSync("src/views/development/StudioControlsCplSpecimens.tsx", "utf8");
 
 test("Development page mounts the fourth Studio Controls reconstruction library", () => {
   assert.match(page, /StudioControlsReconstructionLibrary/);
@@ -53,6 +54,20 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /StudioCplBarToggleTooltipSpecimen/);
   assert.match(library, /StudioCplTagEditorBoxSpecimen/);
   assert.match(library, /StudioCplSpectrumTagSpecimen/);
+});
+
+test("CPL family modules render actual production specimen components", () => {
+  for (const [component, productionName] of [
+    ["StudioCplLabeledToggleSpecimen", "StudioLabeledDoubleSideToggle"],
+    ["StudioCplBarToggleTooltipSpecimen", "StudioBarToggleTooltip"],
+    ["StudioCplTagEditorBoxSpecimen", "StudioTagEditorBox"],
+    ["StudioCplSpectrumTagSpecimen", "StudioSplitLeftSpectrumTag"],
+  ]) {
+    assert.match(library, new RegExp(component));
+    assert.match(specimens, new RegExp(`export const ${component}`));
+    assert.match(specimens, new RegExp(`data-vt-library-component="${productionName}"`));
+    assert.match(specimens, new RegExp(`<${productionName}\\b`));
+  }
 });
 
 test("each CPL family module is a standard collapsing split module", () => {
