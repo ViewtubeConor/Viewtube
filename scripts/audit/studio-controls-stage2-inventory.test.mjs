@@ -63,6 +63,9 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("StudioLayoutBuilder"), {
     group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioHubConfirmedPrimitiveCatalog"), {
+    group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioConfirmedModuleLayoutBuilder"), {
     group: "Modules", module: "Design Tools", kind: "tool", status: "classified",
   });
