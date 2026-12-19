@@ -89,19 +89,19 @@ export const StudioCplBinaryControlsSpecimen: React.FC = () => {
 
   const designs = [
     { id: "round", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
-      <StudioSwitch shape="round" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Round switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+      <div data-vt-library-specimen="StudioSwitch" data-vt-library-component="StudioSwitch"><StudioSwitch shape="round" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Round switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} /></div>
     ) },
     { id: "rectangular", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
-      <StudioSwitch shape="rect" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Rectangular switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+      <div data-vt-library-specimen="StudioSwitch" data-vt-library-component="StudioSwitch"><StudioSwitch shape="rect" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Rectangular switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} /></div>
     ) },
     { id: "radio", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
-      <StudioRadio skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Radio ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+      <div data-vt-library-specimen="StudioRadio" data-vt-library-component="StudioRadio"><StudioRadio skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Radio ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} /></div>
     ) },
     { id: "check", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
-      <StudioCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Checkmark checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+      <div data-vt-library-specimen="StudioCheckbox" data-vt-library-component="StudioCheckbox"><StudioCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Checkmark checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} /></div>
     ) },
     { id: "xbox", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
-      <StudioXCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`X checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+      <div data-vt-library-specimen="StudioXCheckbox" data-vt-library-component="StudioXCheckbox"><StudioXCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`X checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} /></div>
     ) },
   ] as const
 
