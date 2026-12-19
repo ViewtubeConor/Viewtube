@@ -12,6 +12,12 @@ test("classifies production exports into the requested CPL groups and architectu
   assert.deepEqual(classifyStudioDesign("StudioTagEditorBox"), {
     group: "Compositions", module: "Tag Editors", kind: "composition", status: "classified",
   });
+  assert.deepEqual(classifyStudioDesign("StudioWordToggle"), {
+    group: "Controls", module: "Word Toggles", kind: "primitive", status: "classified",
+  });
+  assert.deepEqual(classifyStudioDesign("Studiotoggle"), {
+    group: "Controls", module: "Word Toggles", kind: "primitive", status: "classified",
+  });
   assert.deepEqual(classifyStudioDesign("StudioTextInput"), {
     group: "Text Fields", module: "Text Inputs", kind: "primitive", status: "classified",
   });
@@ -126,12 +132,13 @@ test("builds a complete export inventory with implementation, CSS, consumer and 
 
 test("includes internal Studio declarations, transitive source dependencies and migration decisions without duplicating export origins", () => {
   const report = {
-    summary: { publicStudioValueExports: 1, studioExportedDeclarations: 1 },
+    summary: { publicStudioValueExports: 2, studioExportedDeclarations: 2 },
     publicExports: [
       { name: "StudioSplitLeftBadgeSwitch", origin: "StudioBadgeSwitch", implementationFile: "src/studio-ui/compositions/StudioBadgeSwitch.tsx", exportChain: ["src/studio-ui/index.ts", "src/studio-ui/compositions/StudioBadgeSwitch.tsx"], representativeMarker: true, rendered: true, status: "public-represented" },
     ],
     sourceDeclarations: [
       { name: "StudioBadgeSwitch", kind: "function", typeOnly: false, file: "src/studio-ui/compositions/StudioBadgeSwitch.tsx" },
+      { name: "Studiotoggle", kind: "variable", typeOnly: false, file: "src/studio-ui/primitives/StudioControls.tsx" },
       { name: "StudioCounterSideToggleDesign", kind: "function", typeOnly: false, file: "src/components/studio-hub/StudioCounterSideToggleDesign.tsx" },
     ],
     sourceImportEdges: [
