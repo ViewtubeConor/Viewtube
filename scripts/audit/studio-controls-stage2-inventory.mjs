@@ -13,7 +13,6 @@ const ALIASES = {
 const DECISION_NOTES = {
   StudioInput: "Known compatibility alias for StudioTextInput; retain in the inventory, but do not treat as a second field implementation.",
   Studioarea: "Known compatibility alias for StudioTextArea; retain in the inventory, but do not treat as a second field implementation.",
-  StudioActionButton: "User decision: StudioButton is canonical; migrate consumers before removing this duplicate design.",
   StudioPlayPauseButton: "User decision: this is a StudioSplitLeftButton variant, not a separate component design.",
   StudioTwoLineButton: "User decision: fold behavior into automatic text-fit behavior of the canonical button.",
   StudioSplitTwoLineButton: "User decision: fold behavior into automatic text-fit behavior of the canonical split-button family.",
