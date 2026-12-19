@@ -133,6 +133,11 @@ test("real repository registry includes source declarations and CSS ownership ed
   assert.ok(report.catalogModules.includes("src/views/development/StudioControlsReconstructionLibrary.tsx"));
   assert.ok(report.catalogRoots.includes("src/views/development/StudioControlsReconstructionLibrary.tsx"));
   assert.ok(report.catalogModules.includes("src/views/development/StudioControlsCplSpecimens.tsx"));
+  const developmentSource = fs.readFileSync(path.join(process.cwd(), "src/views/development/StudioControlsCplSpecimens.tsx"), "utf8");
+  const parsedDevelopment = analyzeSource(developmentSource, "src/views/development/StudioControlsCplSpecimens.tsx");
+  const directBarTooltip = parsedDevelopment.librarySpecimens.find((item) => item.component === "StudioBarToggleTooltip");
+  assert.ok(directBarTooltip, JSON.stringify(parsedDevelopment.librarySpecimens));
+  assert.ok(directBarTooltip.tags.includes("StudioBarToggleTooltip"), JSON.stringify(directBarTooltip));
   const developmentSpecimens = report.catalogSpecimens.filter((item) => item.file === "src/views/development/StudioControlsCplSpecimens.tsx");
   assert.ok(developmentSpecimens.length > 0, JSON.stringify({ catalogModules: report.catalogModules, developmentSpecimens }));
   const barTooltipSpecimens = report.catalogSpecimens.filter((item) => item.component === "StudioBarToggleTooltip");
