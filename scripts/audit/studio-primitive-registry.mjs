@@ -24,9 +24,16 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   };
 
   const collectDescendantTags = (node, result = []) => {
-    if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+    if (ts.isJsxElement(node)) {
+      const name = jsxTagName(node.openingElement.tagName);
+      if (name) result.push(name);
+      for (const child of node.children) collectDescendantTags(child, result);
+      return result;
+    }
+    if (ts.isJsxSelfClosingElement(node)) {
       const name = jsxTagName(node.tagName);
       if (name) result.push(name);
+      return result;
     }
     ts.forEachChild(node, (child) => collectDescendantTags(child, result));
     return result;
