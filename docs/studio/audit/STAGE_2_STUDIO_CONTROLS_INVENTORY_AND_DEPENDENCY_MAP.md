@@ -106,6 +106,8 @@ The fourth library now records production source entries across the requested gr
 | Compounds | `StudioSplitLeftBadgeSwitch`, `StudioCheckboxCard` | `StudioBadgeSwitch.tsx`, `StudioCheckboxCard.tsx` |
 | Experiments / Beta Button Group | `StudioBetaButtonDesignModule` | `StudioBetaButtonDesignModule.tsx`
 
+Additional production compositions such as `StudioInteractiveChecklist` and `StudioDataVisualModule` remain in the exhaustive source inventory but are not inserted into the initial CPL module list. They will be assigned to a family only when the group structure is explicitly expanded.
+
 The Binary Controls module renders five canonical designs and twenty specimens: two switch shapes plus radio, checkmark checkbox and X checkbox, each across Solid, Color Swap, Black and White skins. Checkbox Card remains a separate compound.
 
 `StudioCounterSideToggleDesign` is inventoried as a migration candidate under Controls / Toggles because it is a counter + side-toggle combination slated for replacement by the parameterized split-shell foundation. `StudioMeterRow` and `StudioProgressBar` are included as current production designs; their requested border and size-bracket conformance remains a later visual correction and certification item.
