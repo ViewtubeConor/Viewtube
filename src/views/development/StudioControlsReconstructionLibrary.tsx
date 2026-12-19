@@ -4,7 +4,17 @@ import { ToolboxScaffold } from "../../components/Toolbox"
 import { StudioCollapsingSplitModule } from "../../studio-ui"
 import {
   StudioCplBarToggleTooltipSpecimen,
+  StudioCplBadgeSwitchSpecimen,
+  StudioCplBetaButtonSpecimen,
+  StudioCplBinaryControlsSpecimen,
+  StudioCplButtonsSpecimen,
+  StudioCplCheckboxCardSpecimen,
+  StudioCplLayoutEntrySpecimen,
   StudioCplLabeledToggleSpecimen,
+  StudioCplPublishingCardSpecimen,
+  StudioCplSegmentedControlsSpecimen,
+  StudioCplTagInputEditorSpecimen,
+  StudioCplTextFieldsSpecimen,
   StudioCplSpectrumTagSpecimen,
   StudioCplTagEditorBoxSpecimen,
 } from "./StudioControlsCplSpecimens"
@@ -97,6 +107,21 @@ const PRODUCTION_DESIGNS: ProductionDesignSeed[] = [
   { groupId: "experiments", module: "Beta Button Group", name: "StudioBetaButtonDesignModule", kind: "tool", exportStatus: "public", source: "src/studio-ui/primitives/StudioBetaButtonDesignModule.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-beta-button-design.css", "src/styles/studio-beta-button-design-module.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
 ]
 
+const PREVIEW_ENTRY_IDS: Record<string, string> = {
+  StudioWordToggle: "word-toggle",
+  StudioArrowToggle: "arrow-toggle",
+  StudioSideToggle: "side-toggle",
+  StudioDoubleSideToggle: "double-side-toggle",
+  StudioBarToggle: "bar-toggle",
+  StudioCounter: "counter-split-left",
+  StudioSideTextCounter: "side-text-counter",
+  StudioSlider: "slider-split-left",
+  StudioDoubleSplitSlider: "slider-double-split",
+  StudioDropdown: "dropdown",
+  StudioSquareIconButtonGroup: "square-icon-button-group",
+  StudioSplitAccordion: "split-accordion",
+}
+
 const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ design }) => (
   <article data-vt-cpl-production-design={design.name} className="border border-black bg-white p-2">
     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -108,6 +133,7 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
     <p className="mt-1 text-[8px] font-semibold text-black/55">CSS import roots: {design.css.map((file) => file.split("/").pop()).join(" · ")}</p>
     <p className="mt-1 text-[8px] font-black uppercase text-black/45">Consumers: {design.consumerEvidence}</p>
     {design.note ? <p className="mt-1 text-[8px] font-semibold leading-relaxed text-black/65">{design.note}</p> : null}
+    {PREVIEW_ENTRY_IDS[design.name] ? <StudioCplLayoutEntrySpecimen entryId={PREVIEW_ENTRY_IDS[design.name]} /> : null}
   </article>
 )
 
@@ -163,15 +189,24 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
                   {designs.length ? designs.map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />) : (
                     <p className="border border-dashed border-black/50 px-2 py-2 text-[9px] font-bold uppercase text-black/50">Production designs to be inventoried</p>
                   )}
+                  {group.id === "text-fields" ? <StudioCplTextFieldsSpecimen module={subsection as "Text Inputs" | "Text Areas" | "Text Boxes"} /> : null}
+                  {group.id === "controls" && subsection === "Binary Controls" ? <StudioCplBinaryControlsSpecimen /> : null}
                   {group.id === "controls" && subsection === "Toggles" ? <StudioCplLabeledToggleSpecimen /> : null}
-                  {group.id === "compositions" && subsection === "Tag Editors" ? <StudioCplTagEditorBoxSpecimen /> : null}
+                  {group.id === "compositions" && subsection === "Publishing Cards" ? <StudioCplPublishingCardSpecimen /> : null}
+                  {group.id === "compositions" && subsection === "Tag Editors" ? <><StudioCplTagEditorBoxSpecimen /><StudioCplTagInputEditorSpecimen /></> : null}
+                  {group.id === "modules" && subsection === "Button Groups" ? <StudioCplLayoutEntrySpecimen entryId="square-icon-button-group" /> : null}
+                  {group.id === "modules" && subsection === "Segmented Controls" ? <StudioCplSegmentedControlsSpecimen /> : null}
+                  {group.id === "modules" && subsection === "Split Accordions" ? <StudioCplLayoutEntrySpecimen entryId="split-accordion" /> : null}
+                  {group.id === "experiments" && subsection === "Beta Button Group" ? <StudioCplBetaButtonSpecimen /> : null}
                 </section>
               )
             })}
             {group.subsections.length === 0 ? (
               <div className="space-y-2">
-                {PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id).map((design) => <ProductionDesignRecord key={design.name} design={design} />)}
+                {PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id).map((design) => <ProductionDesignRecord key={`${design.name}-${design.note ?? "base"}`} design={design} />)}
+                {group.id === "buttons" ? <StudioCplButtonsSpecimen /> : null}
                 {group.id === "elements" ? <><StudioCplBarToggleTooltipSpecimen /><StudioCplSpectrumTagSpecimen /></> : null}
+                {group.id === "compounds" ? <><StudioCplBadgeSwitchSpecimen /><StudioCplCheckboxCardSpecimen /></> : null}
               </div>
             ) : null}
           </div>
