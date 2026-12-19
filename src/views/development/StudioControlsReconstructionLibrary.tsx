@@ -139,7 +139,7 @@ const PREVIEW_ENTRY_IDS: Record<string, string> = {
 
 const DIRECT_IMPORT_REPRESENTATIVES = new Set([
   "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioNumberInput",
-  "StudioButton", "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
+  "StudioButton", "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton", "StudioResourceSplitButton",
   "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioWordToggle", "StudioVideoCatalogDropdown",
   "StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox",
   "StudioSplitLeftSpectrumTag", "StudioCheckboxCard", "StudioSplitLeftBadgeSwitch", "StudioSegmentedButton", "StudioSegmentedMultiSelect", "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect", "StudioSquareIconButton",
