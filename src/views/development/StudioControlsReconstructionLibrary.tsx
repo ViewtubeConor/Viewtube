@@ -2,6 +2,12 @@ import React from "react"
 import { Layers3 } from "lucide-react"
 import { ToolboxScaffold } from "../../components/Toolbox"
 import { StudioCollapsingSplitModule } from "../../studio-ui"
+import {
+  StudioCplBarToggleTooltipSpecimen,
+  StudioCplLabeledToggleSpecimen,
+  StudioCplSpectrumTagSpecimen,
+  StudioCplTagEditorBoxSpecimen,
+} from "./StudioControlsCplSpecimens"
 
 type CplGroup = {
   id: string
@@ -19,6 +25,87 @@ const CPL_GROUPS: CplGroup[] = [
   { id: "compounds", title: "Compounds", subsections: [] },
   { id: "experiments", title: "Experiments", subsections: ["Beta Button Group"] },
 ]
+
+type ProductionDesignSeed = {
+  groupId: string
+  module: string
+  name: string
+  kind: "primitive" | "element" | "combination" | "compound" | "composition" | "tool"
+  exportStatus: "public" | "compatibility" | "internal" | "migration-candidate"
+  source: string
+  css: string[]
+  consumerEvidence: string
+  note?: string
+}
+
+const PRODUCTION_DESIGNS: ProductionDesignSeed[] = [
+  { groupId: "text-fields", module: "Text Inputs", name: "StudioTextInput", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioTextInput.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-text-input.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "text-fields", module: "Text Inputs", name: "StudioInput", kind: "primitive", exportStatus: "compatibility", source: "src/studio-ui/primitives/StudioTextInput.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-text-input.css"], consumerEvidence: "AST consumer graph", note: "Compatibility alias of StudioTextInput; not a second implementation." },
+  { groupId: "text-fields", module: "Text Areas", name: "StudioTextArea", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioTextArea.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "text-fields", module: "Text Fields", name: "Studioarea", kind: "primitive", exportStatus: "compatibility", source: "src/studio-ui/primitives/StudioTextArea.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph", note: "Compatibility alias of StudioTextArea; not a second implementation." },
+  { groupId: "text-fields", module: "Text Boxes", name: "StudioTextBox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Owned by the shared StudioControls implementation module." },
+  { groupId: "text-fields", module: "Text Inputs", name: "StudioNumberInput", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Numeric wrapper over StudioTextInput." },
+
+  { groupId: "buttons", module: "Buttons", name: "StudioButton", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "buttons", module: "Buttons", name: "StudioActionButton", kind: "primitive", exportStatus: "migration-candidate", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Known duplicate candidate; StudioButton is canonical. Migrate consumers before removal." },
+  { groupId: "buttons", module: "Buttons", name: "StudioSplitLeftButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "buttons", module: "Buttons", name: "StudioSplitRightButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "buttons", module: "Buttons", name: "StudioDoubleSplitButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "buttons", module: "Buttons", name: "StudioPlayPauseButton", kind: "primitive", exportStatus: "migration-candidate", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "User decision: fold into a StudioSplitLeftButton variant." },
+  { groupId: "buttons", module: "Buttons", name: "StudioTwoLineButton", kind: "primitive", exportStatus: "migration-candidate", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "User decision: fold into automatic text-fit behavior." },
+  { groupId: "buttons", module: "Buttons", name: "StudioSplitTwoLineButton", kind: "combination", exportStatus: "migration-candidate", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "User decision: fold into automatic text-fit behavior of split buttons." },
+  { groupId: "buttons", module: "Buttons", name: "StudioSquareIconButton", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "buttons", module: "Buttons", name: "StudioResourceSplitButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioResourceSplitButton.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Canonical switch design; round and rectangular shapes share one primitive." },
+  { groupId: "controls", module: "Binary Controls", name: "StudioRadio", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Binary Controls", name: "StudioCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Binary Controls", name: "StudioXCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Word Toggles", name: "StudioWordToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Word Toggles", name: "StudioArrowToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Word Toggles", name: "StudioSideToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Word Toggles", name: "StudioDoubleSideToggle", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Word Toggles", name: "StudioBarToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Toggles", name: "StudioLabeledDoubleSideToggle", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioLabeledDoubleSideToggle.tsx", css: ["src/styles/studio-labeled-double-side-toggle.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Counters", name: "StudioCounter", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Counters", name: "StudioSideTextCounter", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Sliders", name: "StudioSlider", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Sliders", name: "StudioDoubleSplitSlider", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Dropdowns", name: "StudioDropdown", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "controls", module: "Dropdowns", name: "StudioVideoCatalogDropdown", kind: "composition", exportStatus: "public", source: "src/studio-ui/primitives/StudioVideoCatalogDropdown.tsx", css: ["src/styles/studio-video-catalog-dropdown.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "compositions", module: "Publishing Cards", name: "StudioPublishingCard", kind: "composition", exportStatus: "public", source: "src/studio-ui/compositions/StudioPublishingCard.tsx", css: ["src/styles/studio-publishing-card.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "compositions", module: "Tag Editors", name: "StudioTagEditorBox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioTagEditorBox.tsx", css: ["src/styles/studio-tag-editor-box.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "compositions", module: "Tag Editors", name: "StudioTagInputEditor", kind: "composition", exportStatus: "public", source: "src/studio-ui/primitives/StudioTagInputEditor.tsx", css: ["src/styles/studio-extended-primitives.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "modules", module: "Button Groups", name: "StudioSquareIconButtonGroup", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "modules", module: "Segmented Controls", name: "StudioSegmentedControls", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioSegmentedControls.tsx", css: ["src/styles/studio-segmented-controls.css", "src/styles/studio-segmented-controls-autofit.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "modules", module: "Split Accordions", name: "StudioSplitAccordion", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioSplitAccordion.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-split-accordion.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "elements", module: "Elements", name: "StudioSplitIconSection", kind: "element", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "elements", module: "Elements", name: "StudioChoice", kind: "element", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "AST consumer graph", note: "Shared choice-face foundation, not an additional standalone gallery design." },
+  { groupId: "elements", module: "Elements", name: "StudioBarToggleTooltip", kind: "element", exportStatus: "public", source: "src/studio-ui/primitives/StudioBarToggleTooltip.tsx", css: ["src/styles/studio-bar-toggle-tooltip.css"], consumerEvidence: "AST consumer graph" },
+  { groupId: "elements", module: "Elements", name: "StudioSplitLeftSpectrumTag", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioSplitLeftSpectrumTag.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "compounds", module: "Compounds", name: "StudioSplitLeftBadgeSwitch", kind: "compound", exportStatus: "compatibility", source: "src/studio-ui/compositions/StudioBadgeSwitch.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "AST consumer graph", note: "Public compatibility name resolves to StudioBadgeSwitch; the actual host design is a compound." },
+  { groupId: "compounds", module: "Compounds", name: "StudioCheckboxCard", kind: "compound", exportStatus: "internal", source: "src/studio-ui/primitives/StudioCheckboxCard.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-checkbox-card.css"], consumerEvidence: "AST consumer graph" },
+
+  { groupId: "experiments", module: "Beta Button Group", name: "StudioBetaButtonDesignModule", kind: "tool", exportStatus: "public", source: "src/studio-ui/primitives/StudioBetaButtonDesignModule.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-beta-button-design.css", "src/styles/studio-beta-button-design-module.css"], consumerEvidence: "AST consumer graph" },
+]
+
+const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ design }) => (
+  <article data-vt-cpl-production-design={design.name} className="border border-black bg-white p-2">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <p className="text-[10px] font-black">{design.name}</p>
+      <span className="border border-black bg-[#CCFF00] px-1.5 py-0.5 text-[8px] font-black uppercase">{design.kind}</span>
+    </div>
+    <p className="mt-1 text-[8px] font-black uppercase text-black/55">Export: {design.exportStatus}</p>
+    <p className="mt-1 break-all font-mono text-[8px] text-black/65">{design.source}</p>
+    <p className="mt-1 text-[8px] font-semibold text-black/55">CSS import roots: {design.css.map((file) => file.split("/").pop()).join(" · ")}</p>
+    <p className="mt-1 text-[8px] font-black uppercase text-black/45">Consumers: {design.consumerEvidence}</p>
+    {design.note ? <p className="mt-1 text-[8px] font-semibold leading-relaxed text-black/65">{design.note}</p> : null}
+  </article>
+)
 
 /**
  * Fourth Development library module.
@@ -53,20 +140,32 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
           data-vt-cpl-group={group.id}
           data-vt-cpl-group-title={group.title}
         >
-          {group.subsections.length > 0 ? (
-            <div className="space-y-2 p-2" data-vt-cpl-group-body={group.id}>
-              {group.subsections.map((subsection) => (
+          <div className="space-y-2 p-2" data-vt-cpl-group-body={group.id}>
+            {group.subsections.map((subsection) => {
+              const designs = PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id && design.module === subsection)
+              return (
                 <section
                   key={subsection}
                   data-vt-cpl-subsection={subsection.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
                   aria-label={subsection}
-                  className="min-h-10 border-2 border-black bg-white px-3 py-2 text-[10px] font-black uppercase"
+                  className="space-y-2 border-2 border-black bg-white p-2"
                 >
-                  {subsection}
+                  <h3 className="border-b border-black pb-2 text-[10px] font-black uppercase">{subsection}</h3>
+                  {designs.length ? designs.map((design) => <ProductionDesignRecord key={design.name} design={design} />) : (
+                    <p className="border border-dashed border-black/50 px-2 py-2 text-[9px] font-bold uppercase text-black/50">Production designs to be inventoried</p>
+                  )}
+                  {group.id === "controls" && subsection === "Toggles" ? <StudioCplLabeledToggleSpecimen /> : null}
+                  {group.id === "compositions" && subsection === "Tag Editors" ? <StudioCplTagEditorBoxSpecimen /> : null}
                 </section>
-              ))}
-            </div>
-          ) : null}
+              )
+            })}
+            {group.subsections.length === 0 ? (
+              <div className="space-y-2">
+                {PRODUCTION_DESIGNS.filter((design) => design.groupId === group.id).map((design) => <ProductionDesignRecord key={design.name} design={design} />)}
+                {group.id === "elements" ? <><StudioCplBarToggleTooltipSpecimen /><StudioCplSpectrumTagSpecimen /></> : null}
+              </div>
+            ) : null}
+          </div>
         </StudioCollapsingSplitModule>
       ))}
     </section>
