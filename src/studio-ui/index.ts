@@ -262,3 +262,7 @@ export type { StudioSegmentedOption, StudioSegmentedButtonProps, StudioSegmented
 
 export { StudioSegmentedIconButtonGroup } from "./primitives/StudioSegmentedIconButtonGroup"
 export type { StudioSegmentedIconButtonGroupProps, StudioSegmentedIconOption } from "./primitives/StudioSegmentedIconButtonGroup"
+
+
+export { StudioScriptAssemblyModule } from "./primitives/StudioScriptAssemblyModule"
+export type { StudioScriptAssemblyModuleProps, StudioScriptChapter, StudioScriptChapterTone, StudioScriptAssemblyModuleSize } from "./primitives/StudioScriptAssemblyModule"
