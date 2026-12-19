@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 const page = readFileSync("src/views/DevelopmentPage.tsx", "utf8");
 const libraryPath = "src/views/development/StudioControlsReconstructionLibrary.tsx";
@@ -166,6 +166,28 @@ test("settings and source panels disclose true import provenance and global-defa
   assert.match(library, /border: 0/);
 
 
+});
+
+test("each source-backed CPL record resolves to a real implementation and CSS dependency", () => {
+  const seed = library.slice(library.indexOf("const PRODUCTION_DESIGNS"), library.indexOf("const PREVIEW_ENTRY_IDS"));
+  const records = [...seed.matchAll(/\{ groupId: "([^"]+)", module: "([^"]+)", name: "([^"]+)", kind: "([^"]+)", exportStatus: "[^"]+", source: "([^"]+)", css: \[([^\]]*)\]/g)];
+  assert.ok(records.length >= 50, "expected the complete first source-backed CPL population");
+  for (const record of records) {
+    const [, group, module, name, kind, source, cssList] = record;
+    assert.ok(existsSync(source), `${name} (${group} / ${module} / ${kind}) source is missing: ${source}`);
+    const cssFiles = [...cssList.matchAll(/"(src\/styles\/[^"]+\.css)"/g)].map((match) => match[1]);
+    assert.ok(cssFiles.length > 0, `${name} has no recorded stylesheet dependency`);
+    for (const css of cssFiles) assert.ok(existsSync(css), `${name} stylesheet is missing: ${css}`);
+  }
+});
+
+test("the only repeated CPL implementation name is the two-shape StudioSwitch specimen", () => {
+  const seed = library.slice(library.indexOf("const PRODUCTION_DESIGNS"), library.indexOf("const PREVIEW_ENTRY_IDS"));
+  const names = [...seed.matchAll(/name: "([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(names.length, 53);
+  assert.equal(new Set(names).size, 52);
+  assert.equal(names.filter((name) => name === "StudioSwitch").length, 2);
+  assert.equal(names.filter((name) => name !== "StudioSwitch").length, new Set(names.filter((name) => name !== "StudioSwitch")).size);
 });
 
 test("each CPL family module is a standard collapsing split module", () => {
