@@ -354,10 +354,14 @@ export function buildRegistry(root = process.cwd()) {
   const publicExports = barrel.exports.filter((entry) => /^Studio/.test(entry.exported) && !entry.typeOnly);
   const publicRows = publicExports.map((entry) => {
     const bindings = catalogBindings.filter((item) => item.imported === entry.exported);
-    // A named specimen wrapper is itself the catalog's explicit identity contract.
-    // Do not require its nested JSX tag list to repeat the import's local alias: wrappers
-    // can contain fragments, helper components or aliased imports.
-    const marker = catalogSpecimens.some((specimen) => specimen.component === entry.exported);
+    // A specimen marker counts only when the matching imported production component
+    // is actually rendered inside that marked wrapper. A marker elsewhere in the catalog
+    // must not certify an unrelated JSX instance.
+    const marker = bindings.some((binding) =>
+      catalogSpecimens.some((specimen) =>
+        specimen.component === entry.exported && specimen.tags.includes(binding.local)
+      )
+    );
     const rendered = bindings.some((binding) => catalogJsxTags.has(binding.local))
       || marker;
     const implementation = resolveExportSource(barrelPath, entry.exported);
