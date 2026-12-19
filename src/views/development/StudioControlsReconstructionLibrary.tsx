@@ -8,6 +8,10 @@ import {
   StudioCplBetaButtonSpecimen,
   StudioCplBinaryControlsSpecimen,
   StudioCplButtonsSpecimen,
+  StudioCplCountersSpecimen,
+  StudioCplDropdownsSpecimen,
+  StudioCplSlidersSpecimen,
+  StudioCplWordTogglesSpecimen,
   StudioCplCheckboxCardSpecimen,
   StudioCplCounterSideToggleDesignSpecimen,
   StudioCplLayoutEntrySpecimen,
@@ -267,8 +271,11 @@ export const StudioControlsReconstructionLibrary: React.FC = () => (
                     {group.id === "text-fields" ? <StudioCplTextFieldsSpecimen module={subsection as "Text Inputs" | "Text Areas" | "Text Boxes"} /> : null}
                     {group.id === "buttons" && subsection === "Buttons" ? <StudioCplButtonsSpecimen /> : null}
                     {group.id === "controls" && subsection === "Binary Controls" ? <StudioCplBinaryControlsSpecimen /> : null}
+                    {group.id === "controls" && subsection === "Word Toggles" ? <StudioCplWordTogglesSpecimen /> : null}
+                    {group.id === "controls" && subsection === "Counters" ? <StudioCplCountersSpecimen /> : null}
+                    {group.id === "controls" && subsection === "Sliders" ? <><StudioCplSlidersSpecimen /><StudioCplMeterRowSpecimen /><StudioCplProgressBarSpecimen /></> : null}
+                    {group.id === "controls" && subsection === "Dropdowns" ? <StudioCplDropdownsSpecimen /> : null}
                     {group.id === "controls" && subsection === "Toggles" ? <><StudioCplLabeledToggleSpecimen /><StudioCplSplitSwitchRowSpecimen /><StudioCplCounterSideToggleDesignSpecimen /></> : null}
-                    {group.id === "controls" && subsection === "Sliders" ? <><StudioCplMeterRowSpecimen /><StudioCplProgressBarSpecimen /></> : null}
                     {group.id === "compositions" && subsection === "Publishing Cards" ? <StudioCplPublishingCardSpecimen /> : null}
                     {group.id === "compositions" && subsection === "Tag Editors" ? <><StudioCplTagEditorBoxSpecimen /><StudioCplTagInputEditorSpecimen /></> : null}
                     {group.id === "modules" && subsection === "Button Groups" ? <StudioCplLayoutEntrySpecimen entryId="square-icon-button-group" /> : null}
