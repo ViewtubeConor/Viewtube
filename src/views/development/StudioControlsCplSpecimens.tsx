@@ -177,7 +177,7 @@ export const StudioCplTagEditorBoxSpecimen: React.FC = () => {
     <div data-vt-library-specimen="StudioTagEditorBox" data-vt-library-component="StudioTagEditorBox">
       <StudioTagEditorBox sizeVariant="standard" role="group" aria-label="Tag editor box specimen">
         {tags.map((tag) => (
-          <StudioCloseableBadge key={tag} sizeVariant="standard" label={tag} entering={false} onClose={() => setTags((current) => current.filter((item) => item !== tag))} />
+          <StudioCloseableBadge key={tag} sizeVariant="compact" label={tag} entering={false} onClose={() => setTags((current) => current.filter((item) => item !== tag))} />
         ))}
         <StudioTextInput
           sizeVariant="standard"
