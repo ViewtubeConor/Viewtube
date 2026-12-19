@@ -26,7 +26,7 @@ const DECISION_NOTES = {
 
 const GROUP_RULES = [
   // More specific structural groups must precede broad name-family matches.
-  { test: (name) => name === "StudioSplitLeftBadgeSwitch" || name === "StudioCheckboxCard", group: "Compounds", module: "Compounds", kind: () => "compound" },
+  { test: (name) => name === "StudioSplitLeftBadgeSwitch" || name === "StudioBadgeSwitch" || name === "StudioCheckboxCard", group: "Compounds", module: "Compounds", kind: () => "compound" },
   { test: (name) => name === "StudioBetaButtonDesignModule" || name === "StudioBetaButtonGroup", group: "Experiments", module: "Beta Button Group", kind: () => "tool" },
   { test: (name) => /Studio(SquareIconButtonGroup|SegmentedControls|SegmentedToggle)/.test(name), group: "Modules", module: (name) => /Segmented/.test(name) ? "Segmented Controls" : "Button Groups", kind: () => "combination" },
   { test: (name) => /Studio(SplitAccordion|SnapAccordion)/.test(name), group: "Modules", module: "Split Accordions", kind: () => "combination" },
@@ -54,6 +54,52 @@ export function classifyStudioDesign(name) {
     kind: rule.kind(name),
     status: "classified",
   };
+}
+
+function sourceDependencyClosure(sourceFile, sourceImportEdges) {
+  if (!sourceFile) return { direct: [], transitive: [] };
+  const byImporter = new Map();
+  for (const edge of sourceImportEdges ?? []) {
+    const rows = byImporter.get(edge.importer) ?? [];
+    rows.push(edge);
+    byImporter.set(edge.importer, rows);
+  }
+  const directEdges = byImporter.get(sourceFile) ?? [];
+  const visited = new Set([sourceFile]);
+  const queue = [sourceFile];
+  const transitive = [];
+  while (queue.length) {
+    const current = queue.shift();
+    for (const edge of byImporter.get(current) ?? []) {
+      if (!edge.resolved) continue;
+      transitive.push({
+        importer: edge.importer,
+        module: edge.resolved,
+        specifier: edge.specifier,
+        importedSymbols: (edge.bindings ?? []).map((binding) => ({
+          imported: binding.imported,
+          local: binding.local,
+          typeOnly: binding.typeOnly,
+        })),
+      });
+      if (!visited.has(edge.resolved)) {
+        visited.add(edge.resolved);
+        queue.push(edge.resolved);
+      }
+    }
+  }
+  const direct = directEdges.filter((edge) => edge.resolved).map((edge) => ({
+    module: edge.resolved,
+    specifier: edge.specifier,
+    importedSymbols: (edge.bindings ?? []).map((binding) => ({
+      imported: binding.imported,
+      local: binding.local,
+      typeOnly: binding.typeOnly,
+    })),
+  }));
+  const unique = new Map();
+  for (const edge of transitive) unique.set(edge.importer + "::" + edge.module + "::" + edge.specifier, edge);
+  return { direct, transitive: [...unique.values()] };
 }
 
 function transitiveStyles(sourceFile, sourceImportEdges, stylesheetImports, cssImportEdges) {
@@ -118,6 +164,7 @@ export function buildStage2Inventory(report) {
       .find((row) => row.file === implementation) ?? null;
     const consumer = consumersByName.get(entry.name) ?? { productionConsumers: [], testConsumers: [], consumerCount: 0 };
     const status = classification.status === "classified" && implementation ? "inventoried" : "review-required";
+    const sourceDependencies = sourceDependencyClosure(implementation, report.sourceImportEdges);
     return {
       name: entry.name,
       origin: entry.origin,
@@ -128,6 +175,9 @@ export function buildStage2Inventory(report) {
       sourceFile: implementation,
       declarationKind: declaration?.kind ?? null,
       exportChain: entry.exportChain ?? [],
+      directSourceDependencies: sourceDependencies.direct,
+      sourceDependencies: sourceDependencies.transitive,
+      sourceDependencyScope: "transitive source-module graph; aggregate implementation files may include sibling-family imports",
       directCssDependencies: (report.stylesheetImports ?? []).filter((edge) => edge.importer === implementation && edge.exists).map((edge) => edge.resolved).sort(),
       cssDependencies: transitiveStyles(implementation, report.sourceImportEdges, report.stylesheetImports, report.cssImportEdges),
       cssDependencyScope: "transitive source-module graph; aggregate implementation files may include shared styles used by sibling exports",
@@ -165,6 +215,7 @@ export function buildStage2Inventory(report) {
     const sourceFile = entry.source;
     const declaration = (declarationsByName.get(entry.name) ?? []).find((row) => row.file === sourceFile) ?? null;
     const consumer = consumersByName.get(entry.name) ?? { productionConsumers: [], testConsumers: [], consumerCount: 0 };
+    const sourceDependencies = sourceDependencyClosure(sourceFile, report.sourceImportEdges);
     return {
       name: entry.name,
       origin: entry.name,
@@ -175,6 +226,9 @@ export function buildStage2Inventory(report) {
       sourceFile,
       declarationKind: entry.declarationKind ?? declaration?.kind ?? null,
       exportChain: [],
+      directSourceDependencies: sourceDependencies.direct,
+      sourceDependencies: sourceDependencies.transitive,
+      sourceDependencyScope: "transitive source-module graph; aggregate implementation files may include sibling-family imports",
       directCssDependencies: (report.stylesheetImports ?? []).filter((edge) => edge.importer === sourceFile && edge.exists).map((edge) => edge.resolved).sort(),
       cssDependencies: transitiveStyles(sourceFile, report.sourceImportEdges, report.stylesheetImports, report.cssImportEdges),
       cssDependencyScope: "transitive source-module graph; aggregate implementation files may include shared styles used by sibling exports",
@@ -226,7 +280,7 @@ export function buildStage2Inventory(report) {
       supportDeclarations: supportDeclarations.length,
       unresolvedLocalImports: studioUnresolvedImports.length,
       scannedSourceFiles: report.summary?.scannedSourceFiles ?? null,
-      sourceImportEdges: (report.sourceImportEdges ?? []).length,
+      sourceImportEdges: (report.sourceImportEdges ?? []).length,\n      sourceDependencyModules: new Set(allDesigns.flatMap((row) => row.sourceDependencies.map((edge) => edge.module))).size,
       stylesheetImportEdges: report.summary?.stylesheetImportEdges ?? (report.stylesheetImports ?? []).length,
       unresolvedStylesheetImports: report.summary?.unresolvedStylesheetImports ?? (report.stylesheetImports ?? []).filter((edge) => !edge.exists).length,
       cssFiles: report.summary?.cssFiles ?? (report.cssRows ?? []).length,
