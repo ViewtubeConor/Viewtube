@@ -102,6 +102,12 @@ test("Binary Controls combines the five 44px designs into one aligned variant ma
   assert.match(binary, /44PX STUDIORADIO/);
   assert.match(binary, /grid-cols-4/);
   assert.match(binary, /BINARY_SKINS/);
+  for (const name of ["StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox"]) {
+    assert.match(binary, new RegExp(`data-vt-library-component="${name}"`));
+    assert.match(binary, new RegExp(`<${name}\\\\b`));
+  }
+  assert.match(binary, /designs\.map\(\(design\) =>/);
+
   assert.match(binary, /sizeVariant="standard"/);
   assert.equal((binary.match(/skin\.label/g) ?? []).length, 1, "skin labels should be declared once above the four columns");
   assert.match(binary, /id: "round"/);
