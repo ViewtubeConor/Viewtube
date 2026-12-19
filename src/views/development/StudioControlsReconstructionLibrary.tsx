@@ -31,12 +31,12 @@ type CplGroup = {
 
 const CPL_GROUPS: CplGroup[] = [
   { id: "text-fields", title: "Text Fields", subsections: ["Text Inputs", "Text Areas", "Text Boxes"] },
-  { id: "buttons", title: "Buttons", subsections: [] },
+  { id: "buttons", title: "Buttons", subsections: ["Buttons"] },
   { id: "controls", title: "Controls", subsections: ["Binary Controls", "Word Toggles", "Counters", "Sliders", "Dropdowns", "Toggles"] },
   { id: "compositions", title: "Compositions", subsections: ["Publishing Cards", "Tag Editors"] },
   { id: "modules", title: "Modules", subsections: ["Button Groups", "Segmented Controls", "Split Accordions"] },
-  { id: "elements", title: "Elements", subsections: [] },
-  { id: "compounds", title: "Compounds", subsections: [] },
+  { id: "elements", title: "Elements", subsections: ["Elements"] },
+  { id: "compounds", title: "Compounds", subsections: ["Compounds"] },
   { id: "experiments", title: "Experiments", subsections: ["Beta Button Group"] },
 ]
 
@@ -50,6 +50,9 @@ type ProductionDesignSeed = {
   css: string[]
   consumerEvidence: string
   note?: string
+  globalDefaultsFollowed?: string[]
+  globalDefaultsBroken?: string[]
+  approvedOverrides?: string[]
 }
 
 const PRODUCTION_DESIGNS: ProductionDesignSeed[] = [
@@ -71,11 +74,11 @@ const PRODUCTION_DESIGNS: ProductionDesignSeed[] = [
   { groupId: "buttons", module: "Buttons", name: "StudioSquareIconButton", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
   { groupId: "buttons", module: "Buttons", name: "StudioResourceSplitButton", kind: "combination", exportStatus: "public", source: "src/studio-ui/primitives/StudioResourceSplitButton.tsx", css: ["src/styles/studio-control-entry.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
 
-  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Round switch specimen. Shared variants: Solid, Color Swap, Black, White." },
-  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Rectangular switch specimen. Shared variants: Solid, Color Swap, Black, White." },
-  { groupId: "controls", module: "Binary Controls", name: "StudioRadio", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
-  { groupId: "controls", module: "Binary Controls", name: "StudioCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
-  { groupId: "controls", module: "Binary Controls", name: "StudioXCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
+  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Round switch specimen in the shared five-design matrix.", globalDefaultsFollowed: ["44px Standard bracket", "3px standard stroke and 6px standard radius", "1:1 control footprint with centered indicator", "flat primitive shell with no shadow"], globalDefaultsBroken: [], approvedOverrides: ["Four explicit skin treatments override the base primary/secondary fill: Solid, Color Swap, Black and White."] },
+  { groupId: "controls", module: "Binary Controls", name: "StudioSwitch", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Rectangular switch specimen in the shared five-design matrix.", globalDefaultsFollowed: ["44px Standard bracket", "3px standard stroke and 6px standard radius", "1:1 control footprint with centered indicator", "flat primitive shell with no shadow"], globalDefaultsBroken: [], approvedOverrides: ["Four explicit skin treatments override the base primary/secondary fill: Solid, Color Swap, Black and White."] },
+  { groupId: "controls", module: "Binary Controls", name: "StudioRadio", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Radio specimen in the shared five-design matrix.", globalDefaultsFollowed: ["44px Standard bracket", "3px standard stroke and 6px standard radius", "1:1 control footprint with centered indicator", "flat primitive shell with no shadow"], globalDefaultsBroken: [], approvedOverrides: ["Four explicit skin treatments override the base primary/secondary fill: Solid, Color Swap, Black and White."] },
+  { groupId: "controls", module: "Binary Controls", name: "StudioCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "Checkmark specimen in the shared five-design matrix.", globalDefaultsFollowed: ["44px Standard bracket", "3px standard stroke and 6px standard radius", "1:1 control footprint with centered indicator", "flat primitive shell with no shadow"], globalDefaultsBroken: [], approvedOverrides: ["Four explicit skin treatments override the base primary/secondary fill: Solid, Color Swap, Black and White."] },
+  { groupId: "controls", module: "Binary Controls", name: "StudioXCheckbox", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json", note: "X checkbox specimen in the shared five-design matrix.", globalDefaultsFollowed: ["44px Standard bracket", "3px standard stroke and 6px standard radius", "1:1 control footprint with centered indicator", "flat primitive shell with no shadow"], globalDefaultsBroken: [], approvedOverrides: ["Four explicit skin treatments override the base primary/secondary fill: Solid, Color Swap, Black and White."] },
   { groupId: "controls", module: "Word Toggles", name: "StudioWordToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioControls.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-upload-frame-thumbnails.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
   { groupId: "controls", module: "Word Toggles", name: "StudioArrowToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
   { groupId: "controls", module: "Word Toggles", name: "StudioSideToggle", kind: "primitive", exportStatus: "public", source: "src/studio-ui/primitives/StudioValueToggles.tsx", css: ["src/styles/studio-control-entry.css", "src/styles/studio-control-value-toggles.css"], consumerEvidence: "reports/studio-controls-stage2/studio-controls-inventory.json" },
@@ -130,20 +133,80 @@ const PREVIEW_ENTRY_IDS: Record<string, string> = {
   StudioSplitAccordion: "split-accordion",
 }
 
-const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ design }) => (
-  <article data-vt-cpl-production-design={design.name} className="border border-black bg-white p-2">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <p className="text-[10px] font-black">{design.name}</p>
-      <span className="border border-black bg-[#CCFF00] px-1.5 py-0.5 text-[8px] font-black uppercase">{design.kind}</span>
-    </div>
-    <p className="mt-1 text-[8px] font-black uppercase text-black/55">Export: {design.exportStatus}</p>
-    <p className="mt-1 break-all font-mono text-[8px] text-black/65">{design.source}</p>
-    <p className="mt-1 text-[8px] font-semibold text-black/55">CSS dependencies (entry roots): {design.css.map((file) => file.split("/").pop()).join(" · ")}</p>
-    <p className="mt-1 text-[8px] font-black uppercase text-black/45">Consumers: {design.consumerEvidence}</p>
-    {design.note ? <p className="mt-1 text-[8px] font-semibold leading-relaxed text-black/65">{design.note}</p> : null}
-    {PREVIEW_ENTRY_IDS[design.name] ? <StudioCplLayoutEntrySpecimen entryId={PREVIEW_ENTRY_IDS[design.name]} /> : null}
-  </article>
-)
+const DIRECT_IMPORT_REPRESENTATIVES = new Set([
+  "StudioTextInput", "StudioTextArea", "StudioTextBox", "StudioNumberInput",
+  "StudioButton", "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
+  "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
+  "StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox",
+  "StudioSplitLeftSpectrumTag", "StudioCheckboxCard", "StudioSplitLeftBadgeSwitch",
+  "StudioPublishingCard", "StudioTagInputEditor", "StudioBetaButtonDesignModule",
+  "StudioSplitSwitchRow", "StudioMeterRow", "StudioProgressBar", "StudioCounterSideToggleDesign",
+])
+
+const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ design }) => {
+  const trueImport = DIRECT_IMPORT_REPRESENTATIVES.has(design.name)
+  const hasRenderEntry = Boolean(PREVIEW_ENTRY_IDS[design.name])
+  const followed = design.globalDefaultsFollowed ?? []
+  const broken = design.globalDefaultsBroken ?? []
+  return (
+    <article data-vt-cpl-production-design={design.name} className="border border-black bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black bg-[#f3f4f6] px-2 py-1.5">
+        <p className="text-[10px] font-black">{design.name}</p>
+        <span className="border border-black bg-[#CCFF00] px-1.5 py-0.5 text-[8px] font-black uppercase">{design.kind}</span>
+      </div>
+      <details className="group" data-vt-cpl-settings-source>
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-2 py-1.5 text-[8px] font-black uppercase">
+          <span>Settings &amp; Source</span>
+          <span className={`border px-1.5 py-0.5 ${trueImport ? "border-black bg-[#CCFF00]" : "border-black bg-white"}`}>
+            {trueImport ? "TRUE IMPORT REPRESENTATIVE" : hasRenderEntry ? "PRODUCTION RENDER ENTRY" : "INVENTORY ONLY"}
+          </span>
+        </summary>
+        <div className="space-y-2 border-t border-black px-2 py-2">
+          <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+            <div>
+              <p className="text-[7px] font-black uppercase text-black/50">Export status</p>
+              <p className="text-[8px] font-bold uppercase">{design.exportStatus}</p>
+            </div>
+            <div>
+              <p className="text-[7px] font-black uppercase text-black/50">Representative type</p>
+              <p className="text-[8px] font-bold">{trueImport ? "Direct production component import" : hasRenderEntry ? "Production layout-builder render entry" : "Source inventory record; no live specimen"}</p>
+            </div>
+          </div>
+          <div>
+            <p className="text-[7px] font-black uppercase text-black/50">Implementation source</p>
+            <p className="break-all font-mono text-[8px]">{design.source}</p>
+          </div>
+          <div>
+            <p className="text-[7px] font-black uppercase text-black/50">CSS import roots</p>
+            <p className="break-all font-mono text-[8px]">{design.css.join(" · ")}</p>
+          </div>
+          <div>
+            <p className="text-[7px] font-black uppercase text-black/50">Consumer map</p>
+            <p className="break-all font-mono text-[8px]">{design.consumerEvidence}</p>
+          </div>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div className="border border-black p-1.5" data-vt-cpl-global-default-status="followed">
+              <p className="text-[7px] font-black uppercase">Global defaults followed</p>
+              {followed.length ? <ul className="mt-1 list-disc pl-3 text-[8px] leading-relaxed">{followed.map((rule) => <li key={rule}>{rule}</li>)}</ul> : <p className="mt-1 text-[8px]">Not yet verified for this design.</p>}
+            </div>
+            <div className="border border-black p-1.5" data-vt-cpl-global-default-status="broken">
+              <p className="text-[7px] font-black uppercase">Global defaults broken</p>
+              {broken.length ? <ul className="mt-1 list-disc pl-3 text-[8px] leading-relaxed">{broken.map((rule) => <li key={rule}>{rule}</li>)}</ul> : <p className="mt-1 text-[8px]">No confirmed break recorded{followed.length ? "." : "; verification pending."}</p>}
+            </div>
+          </div>
+          {design.approvedOverrides?.length ? (
+            <div className="border border-black bg-[#fff7cc] p-1.5">
+              <p className="text-[7px] font-black uppercase">Approved variant overrides · not global-default failures</p>
+              <ul className="mt-1 list-disc pl-3 text-[8px] leading-relaxed">{design.approvedOverrides.map((rule) => <li key={rule}>{rule}</li>)}</ul>
+            </div>
+          ) : null}
+          {design.note ? <p className="text-[8px] font-semibold leading-relaxed text-black/65">{design.note}</p> : null}
+        </div>
+      </details>
+      {PREVIEW_ENTRY_IDS[design.name] ? <div className="border-t border-black p-2"><StudioCplLayoutEntrySpecimen entryId={PREVIEW_ENTRY_IDS[design.name]} /></div> : null}
+    </article>
+  )
+}
 
 /**
  * Fourth Development library module.
