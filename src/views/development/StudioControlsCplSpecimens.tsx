@@ -1,14 +1,122 @@
 import React from "react"
-import { Calendar, Clock, Eye, Plus } from "lucide-react"
+import { Calendar, Check, Clock, Eye, Plus, Settings2, Sparkles } from "lucide-react"
 import {
+  StudioButton,
+  StudioCheckbox,
   StudioCloseableBadge,
+  StudioDoubleSplitButton,
+  StudioNumberInput,
+  StudioRadio,
+  StudioSplitLeftButton,
+  StudioSplitRightButton,
   StudioSquareIconButton,
+  StudioSwitch,
+  StudioTextBox,
   StudioTextInput,
+  StudioXCheckbox,
 } from "../../studio-ui/primitives/StudioControls"
 import { StudioLabeledDoubleSideToggle } from "../../studio-ui/primitives/StudioLabeledDoubleSideToggle"
 import { StudioBarToggleTooltip } from "../../studio-ui/primitives/StudioBarToggleTooltip"
 import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBox"
 import { StudioSplitLeftSpectrumTag } from "../../studio-ui/primitives/StudioSplitLeftSpectrumTag"
+import { StudioTextArea } from "../../studio-ui/primitives/StudioTextArea"
+import { StudioCheckboxCard } from "../../studio-ui/primitives/StudioCheckboxCard"
+
+const BINARY_SKINS = [
+  { skin: "solid", label: "SOLID" },
+  { skin: "color-swap", label: "COLOR SWAP" },
+  { skin: "black-indicator", label: "BLACK" },
+  { skin: "white-indicator", label: "WHITE" },
+] as const
+
+export const StudioCplTextFieldsSpecimen: React.FC = () => (
+  <div className="grid min-w-0 gap-3" data-vt-cpl-live-family="text-fields">
+    <div data-vt-library-specimen="StudioTextInput" data-vt-library-component="StudioTextInput">
+      <StudioTextInput sizeVariant="standard" aria-label="Text input specimen" placeholder="TYPE HERE" />
+    </div>
+    <div data-vt-library-specimen="StudioTextArea" data-vt-library-component="StudioTextArea">
+      <StudioTextArea sizeVariant="standard" rows={2} aria-label="Text area specimen" placeholder="TYPE HERE" />
+    </div>
+    <div data-vt-library-specimen="StudioNumberInput" data-vt-library-component="StudioNumberInput">
+      <StudioNumberInput sizeVariant="standard" defaultValue={12} aria-label="Number input specimen" />
+    </div>
+    <div data-vt-library-specimen="StudioTextBox" data-vt-library-component="StudioTextBox">
+      <StudioTextBox size="standard">TEXT BOX CONTENT</StudioTextBox>
+    </div>
+  </div>
+)
+
+export const StudioCplButtonsSpecimen: React.FC = () => (
+  <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2" data-vt-cpl-live-family="buttons">
+    <div data-vt-library-specimen="StudioButton" data-vt-library-component="StudioButton">
+      <StudioButton sizeVariant="standard" type="button">BUTTON</StudioButton>
+    </div>
+    <div data-vt-library-specimen="StudioSplitLeftButton" data-vt-library-component="StudioSplitLeftButton">
+      <StudioSplitLeftButton sizeVariant="standard" icon={<Sparkles aria-hidden="true" />}>SPLIT LEFT</StudioSplitLeftButton>
+    </div>
+    <div data-vt-library-specimen="StudioSplitRightButton" data-vt-library-component="StudioSplitRightButton">
+      <StudioSplitRightButton sizeVariant="standard" icon={<Settings2 aria-hidden="true" />}>SPLIT RIGHT</StudioSplitRightButton>
+    </div>
+    <div data-vt-library-specimen="StudioDoubleSplitButton" data-vt-library-component="StudioDoubleSplitButton">
+      <StudioDoubleSplitButton sizeVariant="standard" leftIcon={<Check aria-hidden="true" />} rightIcon={<Plus aria-hidden="true" />}>DOUBLE</StudioDoubleSplitButton>
+    </div>
+  </div>
+)
+
+export const StudioCplBinaryControlsSpecimen: React.FC = () => {
+  const [switches, setSwitches] = React.useState<Record<string, boolean>>({ "rect-solid": true })
+  const [choices, setChoices] = React.useState<Record<string, boolean>>({ "radio-solid": true, "checkbox-solid": true, "x-checkbox-solid": true })
+  const choiceRows = [
+    { id: "radio", label: "RADIO", Control: StudioRadio },
+    { id: "checkbox", label: "CHECKMARK CHECKBOX", Control: StudioCheckbox },
+    { id: "x-checkbox", label: "X CHECKBOX", Control: StudioXCheckbox },
+  ]
+  return (
+    <div className="space-y-3" data-vt-cpl-live-family="binary-controls">
+      <div data-vt-library-specimen="StudioSwitch" data-vt-library-component="StudioSwitch" className="space-y-2">
+        {([{ shape: "round", label: "ROUND" }, { shape: "rect", label: "RECTANGULAR" }] as const).map((shape) => (
+          <section key={shape.shape} className="space-y-2">
+            <h4 className="text-[9px] font-black uppercase">{shape.label} SWITCH</h4>
+            <div className="flex flex-wrap items-center gap-4">
+              {BINARY_SKINS.map((skin) => {
+                const key = `${shape.shape}-${skin.skin}`
+                return (
+                  <div key={key} className="flex flex-col items-center gap-1">
+                    <span className="text-[8px] font-black uppercase">{skin.label}</span>
+                    <StudioSwitch shape={shape.shape} skin={skin.skin} checked={Boolean(switches[key])} sizeVariant="standard" aria-label={`${shape.label} switch ${skin.label}`} onClick={() => setSwitches((current) => ({ ...current, [key]: !current[key] }))} />
+                  </div>
+                )
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+      {choiceRows.map(({ id, label, Control }) => (
+        <section key={id} data-vt-library-specimen={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} data-vt-library-component={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} className="space-y-2">
+          <h4 className="text-[9px] font-black uppercase">{label}</h4>
+          <div className="flex flex-wrap items-center gap-4">
+            {BINARY_SKINS.map((skin) => {
+              const key = `${id}-${skin.skin}`
+              return (
+                <div key={key} className="flex flex-col items-center gap-1">
+                  <span className="text-[8px] font-black uppercase">{skin.label}</span>
+                  <Control skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
+                </div>
+              )
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  )
+}
+
+export const StudioCplCheckboxCardSpecimen: React.FC = () => (
+  <div data-vt-library-specimen="StudioCheckboxCard" data-vt-library-component="StudioCheckboxCard" className="grid gap-2">
+    <StudioCheckboxCard label="Check traffic sources" />
+    <StudioCheckboxCard label="Compare CTR by source, not only channel-wide" defaultChecked />
+  </div>
+)
 
 const FORMAT_OPTIONS = ["ALL VIDEOS", "SHORTS ONLY", "LONG FORM ONLY"] as const
 const SORT_OPTIONS = ["DATE", "VIEWS", "LENGTH", "TITLE"] as const
