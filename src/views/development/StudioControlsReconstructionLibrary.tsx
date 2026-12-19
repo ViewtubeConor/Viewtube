@@ -142,7 +142,7 @@ const DIRECT_IMPORT_REPRESENTATIVES = new Set([
   "StudioButton", "StudioSplitLeftButton", "StudioSplitRightButton", "StudioDoubleSplitButton",
   "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
   "StudioLabeledDoubleSideToggle", "StudioBarToggleTooltip", "StudioTagEditorBox",
-  "StudioSplitLeftSpectrumTag", "StudioCheckboxCard", "StudioSplitLeftBadgeSwitch", "StudioSegmentedButton", "StudioSquareIconButton",
+  "StudioSplitLeftSpectrumTag", "StudioCheckboxCard", "StudioSplitLeftBadgeSwitch", "StudioSegmentedButton", "StudioSegmentedMultiSelect", "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect", "StudioSquareIconButton",
   "StudioPublishingCard", "StudioTagInputEditor", "StudioBetaButtonDesignModule",
   "StudioSplitSwitchRow", "StudioMeterRow", "StudioProgressBar", "StudioCounterSideToggleDesign",
 ])
