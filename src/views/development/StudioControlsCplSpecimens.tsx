@@ -80,55 +80,63 @@ export const StudioCplButtonsSpecimen: React.FC = () => (
 )
 
 export const StudioCplBinaryControlsSpecimen: React.FC = () => {
-  const [switches, setSwitches] = React.useState<Record<string, boolean>>({ "rect-solid": true })
-  const [choices, setChoices] = React.useState<Record<string, boolean>>({ "radio-solid": true, "checkbox-solid": true, "x-checkbox-solid": true })
-  const choiceRows = [
-    { id: "radio", label: "RADIO" },
-    { id: "checkbox", label: "CHECKMARK CHECKBOX" },
-    { id: "x-checkbox", label: "X CHECKBOX" },
-  ]
+  const [checked, setChecked] = React.useState<Record<string, boolean>>({
+    "rectangular-solid": true,
+    "radio-solid": true,
+    "check-solid": true,
+    "xbox-solid": true,
+  })
+
+  const designs = [
+    { id: "round", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
+      <StudioSwitch shape="round" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Round switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+    ) },
+    { id: "rectangular", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
+      <StudioSwitch shape="rect" skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Rectangular switch ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+    ) },
+    { id: "radio", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
+      <StudioRadio skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Radio ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+    ) },
+    { id: "check", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
+      <StudioCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`Checkmark checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+    ) },
+    { id: "xbox", render: (skin: (typeof BINARY_SKINS)[number]["skin"], key: string) => (
+      <StudioXCheckbox skin={skin} checked={Boolean(checked[key])} sizeVariant="standard" aria-label={`X checkbox ${skin}`} onClick={() => setChecked((current) => ({ ...current, [key]: !current[key] }))} />
+    ) },
+  ] as const
+
   return (
     <div className="space-y-3" data-vt-cpl-live-family="binary-controls">
-      <div data-vt-library-specimen="StudioSwitch" data-vt-library-component="StudioSwitch" className="space-y-2">
-        {([{ shape: "round", label: "ROUND" }, { shape: "rect", label: "RECTANGULAR" }] as const).map((shape) => (
-          <section key={shape.shape} className="space-y-2">
-            <h4 className="text-[9px] font-black uppercase">{shape.label} SWITCH</h4>
-            <div className="flex flex-wrap items-center gap-4">
-              {BINARY_SKINS.map((skin) => {
-                const key = `${shape.shape}-${skin.skin}`
-                return (
-                  <div key={key} className="flex flex-col items-center gap-1">
-                    <span className="text-[8px] font-black uppercase">{skin.label}</span>
-                    <StudioSwitch shape={shape.shape} skin={skin.skin} checked={Boolean(switches[key])} sizeVariant="standard" aria-label={`${shape.label} switch ${skin.label}`} onClick={() => setSwitches((current) => ({ ...current, [key]: !current[key] }))} />
-                  </div>
-                )
+      <section data-vt-cpl-binary-module="44px-studioswitch" className="space-y-2">
+        <h4 className="text-[9px] font-black uppercase">44PX STUDIOSWITCH</h4>
+        <p className="text-[8px] font-black uppercase tracking-wide">ROUND • RECTANGULAR • RADIO • CHECK • XBOX</p>
+        <div className="grid grid-cols-4 gap-2">
+          {BINARY_SKINS.map((skin) => (
+            <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
+              <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
+              {designs.slice(0, 2).map((design) => {
+                const key = `${design.id}-${skin.skin}`
+                return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
               })}
             </div>
-          </section>
-        ))}
-      </div>
-      {choiceRows.map(({ id, label }) => (
-        <section key={id} data-vt-library-specimen={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} data-vt-library-component={id === "radio" ? "StudioRadio" : id === "checkbox" ? "StudioCheckbox" : "StudioXCheckbox"} className="space-y-2">
-          <h4 className="text-[9px] font-black uppercase">{label}</h4>
-          <div className="flex flex-wrap items-center gap-4">
-            {BINARY_SKINS.map((skin) => {
-              const key = `${id}-${skin.skin}`
-              return (
-                <div key={key} className="flex flex-col items-center gap-1">
-                  <span className="text-[8px] font-black uppercase">{skin.label}</span>
-                  {id === "radio" ? (
-                    <StudioRadio skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
-                  ) : id === "checkbox" ? (
-                    <StudioCheckbox skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
-                  ) : (
-                    <StudioXCheckbox skin={skin.skin} checked={Boolean(choices[key])} sizeVariant="standard" aria-label={`${label} ${skin.label}`} onClick={() => setChoices((current) => ({ ...current, [key]: !current[key] }))} />
-                  )}
-                </div>
-              )
-            })}
-          </div>
-        </section>
-      ))}
+          ))}
+        </div>
+      </section>
+      <section data-vt-cpl-binary-module="44px-studio-choice-controls" className="space-y-2 border-t border-black pt-2">
+        <h4 className="text-[9px] font-black uppercase">44PX STUDIORADIO, STUDIOCHECKBOX &amp; STUDIOXCHECKBOX</h4>
+        <div className="grid grid-cols-4 gap-2">
+          {BINARY_SKINS.map((skin) => (
+            <div key={skin.skin} className="flex min-w-0 flex-col items-center gap-2" data-vt-cpl-binary-variant={skin.skin}>
+              <span className="text-center text-[8px] font-black uppercase">{skin.label}</span>
+              {designs.slice(2).map((design) => {
+                const key = `${design.id}-${skin.skin}`
+                return <div key={key} data-vt-cpl-binary-design={design.id} className="flex min-h-11 items-center justify-center">{design.render(skin.skin, key)}</div>
+              })}
+            </div>
+          ))}
+        </div>
+      </section>
+      <p className="text-[8px] font-semibold leading-relaxed text-black/60">All controls use the production 44px Standard size bracket. Skin labels appear once per module above their columns; design order is stated once above the columns.</p>
     </div>
   )
 }
