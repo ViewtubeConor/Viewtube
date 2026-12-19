@@ -301,8 +301,11 @@ export function buildStage2Inventory(report) {
 export function renderStage2Markdown(inventory) {
   const summary = Object.entries(inventory.summary).map(([key, value]) => `- ${key}: ${value}`).join("\n");
   const rows = inventory.designs.map((row) =>
-    `| ${row.name} | ${row.group} / ${row.module} | ${row.kind} | ${row.sourceFile ?? "UNRESOLVED"} | ${row.cssDependencies.length} | ${row.productionConsumers.length} | ${row.testConsumers.length} | ${row.catalog.status} |`
+    `| ${row.name} | ${row.group} / ${row.module} | ${row.kind} | ${row.sourceFile ?? "UNRESOLVED"} | ${row.sourceDependencies.length} | ${row.cssDependencies.length} | ${row.productionConsumers.length} | ${row.testConsumers.length} | ${row.catalog.status} | ${row.migrationDecision ?? "—"} |`
   ).join("\n");
+  const internalRows = inventory.internalDesigns.map((row) =>
+    `| ${row.name} | ${row.group} / ${row.module} | ${row.kind} | ${row.sourceFile ?? "UNRESOLVED"} | ${row.sourceDependencies.length} | ${row.cssDependencies.length} | ${row.catalog.status} |`
+  ).join("\n") || "| — | — | — | — | — | — | None |";
   const groupRows = inventory.groups.map((group) => `### ${group.name} ( ${group.designs.length} )\n\n${group.designs.map((name) => `- ${name}`).join("\n")}`).join("\n\n");
   const findings = inventory.findings.map((row) => `- ${row.type}: ${row.name ?? row.importer ?? "unknown"} ${row.specifier ?? ""}`).join("\n") || "- None";
   return `# Stage 2 — Studio Controls Production Inventory & Dependency Map
