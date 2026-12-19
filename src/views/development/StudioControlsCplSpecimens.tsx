@@ -21,7 +21,7 @@ import { StudioTagEditorBox } from "../../studio-ui/primitives/StudioTagEditorBo
 import { StudioSplitLeftSpectrumTag } from "../../studio-ui/primitives/StudioSplitLeftSpectrumTag"
 import { StudioTextArea } from "../../studio-ui/primitives/StudioTextArea"
 import { StudioCheckboxCard } from "../../studio-ui/primitives/StudioCheckboxCard"
-import { StudioBadgeSwitch } from "../../studio-ui/compositions/StudioBadgeSwitch"
+import { StudioSplitLeftBadgeSwitch } from "../../studio-ui"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
@@ -239,7 +239,7 @@ export const StudioCplSegmentedControlsSpecimen: React.FC = () => {
 
 export const StudioCplBadgeSwitchSpecimen: React.FC = () => (
   <div data-vt-library-specimen="StudioSplitLeftBadgeSwitch" data-vt-library-component="StudioSplitLeftBadgeSwitch">
-    <StudioBadgeSwitch label="FEATURED" variant="split-left" defaultChecked />
+    <StudioSplitLeftBadgeSwitch label="FEATURED" variant="split-left" defaultChecked />
   </div>
 )
 
