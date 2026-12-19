@@ -32,9 +32,10 @@ const GROUP_RULES = [
   // More specific structural groups must precede broad name-family matches.
   { test: (name) => name === "StudioSplitLeftBadgeSwitch" || name === "StudioBadgeSwitch" || name === "StudioCheckboxCard", group: "Compounds", module: "Compounds", kind: () => "compound" },
   { test: (name) => name === "StudioBetaButtonDesignModule" || name === "StudioBetaButtonGroup", group: "Experiments", module: "Beta Button Group", kind: () => "tool" },
-  { test: (name) => /Studio(SquareIconButtonGroup|SegmentedControls|SegmentedToggle)/.test(name), group: "Modules", module: (name) => /Segmented/.test(name) ? "Segmented Controls" : "Button Groups", kind: () => "combination" },
+  { test: (name) => /Studio(SquareIconButtonGroup|SegmentedButton|SegmentedMultiSelect|SplitLeftSegmentedButton|SplitLeftSegmentedMultiSelect)/.test(name), group: "Modules", module: (name) => /Segmented/.test(name) ? "Segmented Controls" : "Button Groups", kind: () => "combination" },
   { test: (name) => /Studio(SplitAccordion|SnapAccordion)/.test(name), group: "Modules", module: "Split Accordions", kind: () => "combination" },
   { test: (name) => /Studio(SplitIconSection|BarToggleTooltip|Tooltip|Popover|Modal|Drawer|Alert|ToastStack|SpectrumIcon|IconBadge|MetricIcon|BrainStatusBadge|BrainStatusIndicator|LedBadgeTab)/.test(name), group: "Elements", module: "Elements", kind: () => "element" },
+  { test: (name) => name === "StudioSplitLeftSpectrumTag", group: "Elements", module: "Elements", kind: () => "combination" },
   { test: (name) => name === "StudioChoice", group: "Elements", module: "Elements", kind: () => "element" },
   { test: (name) => /^(StudioTextArea|Studioarea)/.test(name), group: "Text Fields", module: "Text Areas", kind: () => "primitive" },
   { test: (name) => /^StudioTextBox/.test(name), group: "Text Fields", module: "Text Boxes", kind: () => "primitive" },
@@ -45,14 +46,16 @@ const GROUP_RULES = [
   { test: (name) => name === "StudioLabeledDoubleSideToggle", group: "Controls", module: "Toggles", kind: () => "combination" },
   { test: (name) => name === "StudioSplitSwitchRow", group: "Controls", module: "Toggles", kind: () => "combination" },
   { test: (name) => /Studio(WordToggle|VerticalWordToggle|toggle|ArrowToggle|SideToggle|DoubleSideToggle|LabeledDoubleSideToggle|BarToggle|DoubleSplitBarToggle)/.test(name), group: "Controls", module: "Word Toggles", kind: (name) => /Labeled|DoubleSplit/.test(name) ? "combination" : "primitive" },
+  { test: (name) => name === "StudioCounterSideToggleDesign", group: "Controls", module: "Toggles", kind: () => "combination" },
   { test: (name) => /Studio(Counter|SideTextCounter|SideTextCounterIcon|DoubleSideTextCounter|LeftWordCounter|DoubleSplitWordCounter|DoubleSplitSideTextCounter|DoubleSplitSideCounter)/.test(name), group: "Controls", module: "Counters", kind: (name) => /Side|DoubleSplit/.test(name) ? "combination" : "primitive" },
+  { test: (name) => name === "StudioMeterRow", group: "Controls", module: "Sliders", kind: () => "composition" },
+  { test: (name) => name === "StudioProgressBar", group: "Controls", module: "Sliders", kind: () => "primitive" },
   { test: (name) => /Studio(Slider|DoubleSplitSlider)/.test(name), group: "Controls", module: "Sliders", kind: (name) => /DoubleSplit/.test(name) ? "combination" : "primitive" },
   { test: (name) => /Studio(Dropdown|SplitLeftDropdown|LegendMultiDropdown|ChevronLeftDropdown|ChevronRightDropdown|IconChevronDropdown|VideoCatalogDropdown|VideoStandIn)/.test(name), group: "Controls", module: "Dropdowns", kind: (name) => /VideoCatalog/.test(name) ? "composition" : /SplitLeft/.test(name) ? "combination" : "primitive" },
-  { test: (name) => /Studio(ConfirmedModuleLayoutBuilder|SubToolboxMaker)/.test(name), group: "Modules", module: "Design Tools", kind: () => "tool" },
-  { test: (name) => name === "StudioCounterSideToggleDesign", group: "Compositions", module: "Counter + Side Toggle", kind: () => "combination" },
+  { test: (name) => /Studio(ConfirmedModuleLayoutBuilder|LayoutBuilder|SubToolboxMaker|Hub.*Catalog)/.test(name), group: "Modules", module: "Design Tools", kind: () => "tool" },
   { test: (name) => name === "StudioPublishingCard", group: "Compositions", module: "Publishing Cards", kind: () => "composition" },
-  { test: (name) => /Studio(TagEditor|TagEditorBox|TagInputEditor|SpectrumTag|SplitLeftSpectrumTag|CloseableBadge|EditableCloseableBadge)/.test(name), group: "Compositions", module: "Tag Editors", kind: (name) => name === "StudioTagInputEditor" ? "composition" : /SplitLeft/.test(name) ? "combination" : "primitive" },
-  { test: (name) => /Studio(InteractiveChecklist|DataVisualModule|ComponentGrid|ComponentGridCell|ComponentGridRow|MultiSectionModule|ScriptAssemblyModule|TopSplitModule|CollapsingSplitModule|CollapsingTwoLineModule|InterModule|DailyOracleModule|SpectrumSurface|ToneIconTitleModule|PanelModule|UploadFrame|LayoutBuilder|ResourceChecklist|Calendar)/.test(name), group: "Compositions", module: "Compositions", kind: (name) => /LayoutBuilder/.test(name) ? "tool" : "composition" },
+  { test: (name) => /Studio(TagEditor|TagEditorBox|TagInputEditor|SpectrumTag|SplitLeftSpectrumTag|CloseableBadge|EditableCloseableBadge)/.test(name), group: "Compositions", module: "Tag Editors", kind: (name) => name === "StudioTagInputEditor" || name === "StudioTagEditorBox" ? "composition" : /SplitLeft/.test(name) ? "combination" : "primitive" },
+  { test: (name) => /Studio(InteractiveChecklist|DataVisualModule|ComponentGrid|ComponentGridCell|ComponentGridRow|MultiSectionModule|ScriptAssemblyModule|TopSplitModule|CollapsingSplitModule|CollapsingTwoLineModule|InterModule|DailyOracleModule|SpectrumSurface|ToneIconTitleModule|PanelModule|UploadFrame|ResourceChecklist|Calendar)/.test(name), group: "Compositions", module: "Compositions", kind: (name) => /LayoutBuilder/.test(name) ? "tool" : "composition" },
 ];
 
 export function classifyStudioDesign(name) {
@@ -205,7 +208,7 @@ export function buildStage2Inventory(report) {
     };
   });
 
-  const publicNames = new Set(designs.map((row) => row.name));
+  const publicNames = new Set(designs.flatMap((row) => [row.name, row.origin]));
   const internalCandidates = new Map();
   for (const entry of report.catalogOnlyUnexportedSymbols ?? []) {
     internalCandidates.set(entry.name + "::" + entry.source, {
@@ -215,7 +218,8 @@ export function buildStage2Inventory(report) {
   }
   for (const declaration of report.sourceDeclarations ?? []) {
     if (declaration.typeOnly || publicNames.has(declaration.name)) continue;
-    internalCandidates.set(declaration.name + "::" + declaration.file, {
+    const key = declaration.name + "::" + declaration.file;
+    if (!internalCandidates.has(key)) internalCandidates.set(key, {
       name: declaration.name, source: declaration.file, declarationKind: declaration.kind,
       catalogStatus: "source-export-not-public", representativeMarker: false, rendered: false,
     });
