@@ -1,5 +1,5 @@
 import React from "react"
-import { Calendar, Check, Clock, Eye, Plus, Settings2, Sparkles } from "lucide-react"
+import { BookOpen, Calendar, Check, Clock, Eye, Plus, Settings2, Sparkles } from "lucide-react"
 import {
   StudioButton,
   StudioCounter,
@@ -28,6 +28,7 @@ import { StudioSplitLeftSpectrumTag } from "../../studio-ui/primitives/StudioSpl
 import { StudioTextArea } from "../../studio-ui/primitives/StudioTextArea"
 import { StudioCheckboxCard } from "../../studio-ui/primitives/StudioCheckboxCard"
 import { StudioSplitLeftBadgeSwitch } from "../../studio-ui"
+import { StudioResourceSplitButton } from "../../studio-ui/primitives/StudioResourceSplitButton"
 import { StudioPublishingCard } from "../../studio-ui/compositions/StudioPublishingCard"
 import { StudioTagInputEditor } from "../../studio-ui/primitives/StudioTagInputEditor"
 import { StudioBetaButtonDesignModule } from "../../studio-ui/primitives/StudioBetaButtonDesignModule"
@@ -85,6 +86,9 @@ export const StudioCplButtonsSpecimen: React.FC = () => (
     </div>
     <div data-vt-library-specimen="StudioSquareIconButton" data-vt-library-component="StudioSquareIconButton">
       <StudioSquareIconButton sizeVariant="standard" label="Settings" icon={<Settings2 aria-hidden="true" />} />
+    </div>
+    <div data-vt-library-specimen="StudioResourceSplitButton" data-vt-library-component="StudioResourceSplitButton">
+      <StudioResourceSplitButton icon={<BookOpen aria-hidden="true" />} category="MILITARY HISTORY" title="THE GRAND ARMÉE" time="8–10 MIN" level="ADVANCED" />
     </div>
   </div>
 )
