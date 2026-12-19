@@ -157,8 +157,14 @@ const ProductionDesignRecord: React.FC<{ design: ProductionDesignSeed }> = ({ de
       <details className="group" data-vt-cpl-settings-source>
         <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 px-2 py-1.5 text-[8px] font-black uppercase">
           <span>Settings &amp; Source</span>
-          <span className={`border px-1.5 py-0.5 ${trueImport ? "border-black bg-[#CCFF00]" : "border-black bg-white"}`}>
-            {trueImport ? "TRUE IMPORT REPRESENTATIVE" : hasRenderEntry ? "PRODUCTION RENDER ENTRY" : "INVENTORY ONLY"}
+          <span className="flex flex-wrap items-center gap-1">
+            <span className={`border px-1.5 py-0.5 ${trueImport ? "border-black bg-[#CCFF00]" : "border-black bg-white"}`}>
+              {trueImport ? "TRUE IMPORT REPRESENTATIVE" : hasRenderEntry ? "PRODUCTION RENDER ENTRY" : "INVENTORY ONLY"}
+            </span>
+            <span className="border border-black px-1.5 py-0.5">{followed.length ? "DEFAULTS VERIFIED" : "DEFAULTS PENDING"}</span>
+            <span className={`border border-black px-1.5 py-0.5 ${broken.length ? "bg-[#ffb3b3]" : "bg-white"}`}>
+              {broken.length ? `${broken.length} DEFAULT BREAKS` : "NO CONFIRMED BREAKS"}
+            </span>
           </span>
         </summary>
         <div className="space-y-2 border-t border-black px-2 py-2">
