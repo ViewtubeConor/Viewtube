@@ -37,7 +37,7 @@ test("family modules list real production designs with export, source, CSS and c
   for (const design of [
     "StudioTextInput", "StudioTextArea", "StudioTextBox",
     "StudioButton", "StudioSplitLeftButton",
-    "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox",
+    "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioSplitSwitchRow", "StudioCounterSideToggleDesign", "StudioMeterRow", "StudioProgressBar",
     "StudioLabeledDoubleSideToggle", "StudioCounter", "StudioSlider", "StudioDropdown",
     "StudioPublishingCard", "StudioTagEditorBox", "StudioTagInputEditor",
     "StudioSquareIconButtonGroup", "StudioSegmentedButton", "StudioSplitAccordion",
@@ -60,6 +60,10 @@ test("family modules list real production designs with export, source, CSS and c
   assert.match(library, /StudioCplBadgeSwitchSpecimen/);
   assert.match(library, /StudioCplBetaButtonSpecimen/);
   assert.match(library, /StudioCplLayoutEntrySpecimen/);
+  assert.match(library, /StudioCplSplitSwitchRowSpecimen/);
+  assert.match(library, /StudioCplCounterSideToggleDesignSpecimen/);
+  assert.match(library, /StudioCplMeterRowSpecimen/);
+  assert.match(library, /StudioCplProgressBarSpecimen/);
   assert.match(library, /StudioCplLabeledToggleSpecimen/);
   assert.match(library, /StudioCplBarToggleTooltipSpecimen/);
   assert.match(library, /StudioCplTagEditorBoxSpecimen/);
