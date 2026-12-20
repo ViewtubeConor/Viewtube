@@ -1,0 +1,62 @@
+/* StudioAssetModule: Vault asset card on StudioTopSplitModule (split="double").
+   Head geometry (rails, divider, tier) is owned by the top-split-module sheets; this sheet only
+   arranges the BODY, places the select button over the end rail, and re-anchors the head for the tall layout.
+   No transform, no shadow. Radii and strokes read the control tokens, never fixed pixels. */
+.vt-studio-asset-module { position: relative; width: 100%; min-width: 0; }
+.vt-studio-asset-module[data-selected="true"] { outline: var(--vt-studio-control-stroke, 3px) solid #000; outline-offset: 2px; }
+.vt-studio-asset-module .vt-studio-top-split-module__body {
+  display: flex; flex-direction: column; gap: 0; padding: 0; background: #fff;
+}
+/* Editable title face: sits in the head title slot, inherits control type. */
+.vt-studio-asset-module__title {
+  width: 100%; min-width: 0; height: 100%; border: 0; border-radius: 0; background: transparent; color: #000;
+  font: inherit; text-transform: uppercase; letter-spacing: inherit; padding: 0 .3em; outline: none;
+  -webkit-text-stroke: inherit;
+}
+.vt-studio-asset-module__title:focus { box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px) #000; }
+/* Select button overlays the decorative end rail (one control height square, top right). */
+.vt-studio-asset-module__select {
+  position: absolute; top: 0; right: 0; z-index: 3;
+  width: var(--vt-studio-control-height, 44px); height: var(--vt-studio-control-height, 44px);
+  padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.vt-studio-asset-module__select:focus-visible {
+  outline: calc(var(--vt-studio-control-stroke, 3px) * .65) solid var(--vt-studio-control-secondary, var(--pair-b));
+  outline-offset: calc(var(--vt-studio-control-stroke, 3px) * -1);
+}
+/* Media */
+.vt-studio-asset-module__media {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  background: color-mix(in srgb, white 50%, var(--vt-studio-control-accent, var(--pair-a)) 50%);
+}
+.vt-studio-asset-module__media[data-ratio="16:9"] { aspect-ratio: 16 / 9; }
+.vt-studio-asset-module__media[data-ratio="1:1"] { aspect-ratio: 1; }
+.vt-studio-asset-module__media > img, .vt-studio-asset-module__media > video, .vt-studio-asset-module__media > canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.vt-studio-asset-module__placeholder svg { width: 28%; min-width: 24px; height: auto; stroke-width: 1.9; color: #000; }
+.vt-studio-asset-module__ribbon { position: absolute; bottom: 4px; z-index: 2; }
+.vt-studio-asset-module__ribbon[data-side="start"] { left: 4px; }
+.vt-studio-asset-module__ribbon[data-side="end"] { right: 4px; }
+/* Tag box and note: black dividers between stacked sections. */
+.vt-studio-asset-module__tags { border-top: var(--vt-studio-control-stroke, 3px) solid #000; width: 100%; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px; align-items: flex-start; }
+.vt-studio-asset-module__note { position: relative; border-top: var(--vt-studio-control-stroke, 3px) solid #000; }
+.vt-studio-asset-module__save { position: absolute; right: 4px; bottom: 4px; z-index: 2; }
+.vt-studio-asset-module__chips { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-top: var(--vt-studio-control-stroke, 3px) solid #000; background: #fff; }
+/* Tall: controls, tags and note left; square media right; title head BELOW the body. */
+.vt-studio-asset-module[data-asset-layout="tall"] { display: flex; flex-direction: column-reverse; }
+.vt-studio-asset-module[data-asset-layout="tall"] .vt-studio-top-split-module__head { border-top: var(--vt-studio-control-stroke, 3px) solid #000; border-bottom: 0; }
+.vt-studio-asset-module__tall { display: grid; grid-template-columns: minmax(0, 1fr) 38%; }
+.vt-studio-asset-module__tall > .vt-studio-asset-module__media { border-left: var(--vt-studio-control-stroke, 3px) solid #000; }
+.vt-studio-asset-module__tall-left { display: flex; flex-direction: column; min-width: 0; }
+.vt-studio-asset-module__tall-left > .vt-studio-asset-module__tags:first-child { border-top: 0; }
+/* Half: tags and note left, narrow preview column right (audio, doc, script, archive). */
+.vt-studio-asset-module__half { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--vt-studio-control-height, 44px) * 2.4); }
+.vt-studio-asset-module__half-left { display: flex; flex-direction: column; min-width: 0; }
+.vt-studio-asset-module__half-left > .vt-studio-asset-module__tags:first-child { border-top: 0; }
+.vt-studio-asset-module__half-preview {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px;
+  border-left: var(--vt-studio-control-stroke, 3px) solid #000; background: var(--vt-studio-control-accent, var(--pair-a));
+}
+.vt-studio-asset-module__half-preview > svg:not(.vt-studio-asset-module__wave) { width: 50%; height: auto; stroke-width: 1.9; color: #000; }
+.vt-studio-asset-module__wave { width: 80%; height: calc(var(--vt-studio-control-height, 44px) * .7); }

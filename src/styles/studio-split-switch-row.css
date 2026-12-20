@@ -1,0 +1,64 @@
+/* StudioSplitSwitchRow: a split-geometry switch.
+   Anatomy: [switch rail] [label face] [optional icon rail] (switch left), or mirrored (switch right).
+   - The shell perimeter, face, dividers and icon rails come from studio-split-foundation.css and
+     studio-split-icon-section.css. Nothing here sets rail icon size, stroke or alignment.
+   - The ONE registered exception: the switch rail is a rectangle, 1.72 x control height (the same
+     ratio as .vt-studio-44-switch). Only the grid track and the rail fill are overridden.
+   - Flat: no transform. The handle moves by flex-end alignment, never by translate.
+   - Off: secondary at 50% white mix. On: secondary 100%. Handle: primary with a black stroke. */
+.vt-studio-split-switch-row {
+  --vt-switch-rail-w: calc(var(--vt-studio-control-height, 44px) * 1.72);
+  --vt-switch-icon-w: var(--vt-studio-control-height, 44px);
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.vt-studio-split-switch-row[data-vt-switch-layout="left"] .vt-studio-split-face {
+  grid-template-columns: var(--vt-switch-rail-w) minmax(0, 1fr);
+}
+.vt-studio-split-switch-row[data-vt-switch-layout="right"] .vt-studio-split-face {
+  grid-template-columns: minmax(0, 1fr) var(--vt-switch-rail-w);
+}
+.vt-studio-split-switch-row[data-vt-switch-layout="double"][data-vt-switch-side="left"] .vt-studio-split-face {
+  grid-template-columns: var(--vt-switch-rail-w) minmax(0, 1fr) var(--vt-switch-icon-w);
+}
+.vt-studio-split-switch-row[data-vt-switch-layout="double"][data-vt-switch-side="right"] .vt-studio-split-face {
+  grid-template-columns: var(--vt-switch-icon-w) minmax(0, 1fr) var(--vt-switch-rail-w);
+}
+
+/* The switch rail: fills its grid track, holds the handle. */
+.vt-studio-split-switch-row [data-vt-switch-rail] {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: calc(var(--vt-studio-control-stroke, 3px) * .7);
+  background: color-mix(in srgb, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) 50%, white);
+}
+.vt-studio-split-switch-row[aria-checked="true"] [data-vt-switch-rail] {
+  justify-content: flex-end;
+  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
+}
+.vt-studio-split-switch-row__handle {
+  display: block;
+  height: 100%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
+  border: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000;
+  border-radius: calc(var(--vt-studio-control-radius, 6px) * .5);
+}
+.vt-studio-split-switch-row:disabled { cursor: not-allowed; }
+.vt-studio-split-switch-row:disabled [data-vt-switch-rail] {
+  background: color-mix(in srgb, var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b)) 15%, white);
+}
+/* Label face: left-aligned copy, single line, clip. */
+.vt-studio-split-switch-row [data-vt-studio-split-label] {
+  justify-content: flex-start;
+  padding-inline: .3em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
