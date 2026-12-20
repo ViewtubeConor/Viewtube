@@ -216,7 +216,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
       "Studio Sub-Toolbox Maker · Palette Builder",
     ]
     for (const title of familyModules) {
-      expect(catalog, title).toContain(`title="${title.replace("&", "&amp;")}"`)
+      expect(catalog, title).toContain(`title="${title}"`)
       expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
     }
     expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
