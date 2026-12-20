@@ -122,6 +122,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "Studio Asset Module · Media / Square / Tall / Half", family: "modules-frames" },
   { title: "Studio Storyboard Reel · Story Sequence", family: "compositions" },
     { title: "Studio Sub-Toolbox Maker · Palette Builder", family: "compositions" },
+  { title: "Script Assembly Module · Four-Band Timeline", family: "compositions" },
   // 15 Overlays & Feedback
   { title: "Studio Overlays & Feedback · Tooltip, Popover, Modal, Drawer, Alert, Toast", family: "overlays-feedback" },
 ]
@@ -217,7 +218,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
   { family: "dropdowns", title: /Video Stand-In/ },
-  { family: "compositions", title: /Storyboard Reel|Sub-Toolbox Maker|Publishing Card|Layout Builder|Data Visual Module|Counter \\+ Side Toggle|StudioSplitLeftBadgeSwitch|Split-left Badge Switch Composition|Shared Chevron Stepper/ },
+  { family: "compositions", title: /Script Assembly Module|Storyboard Reel|Sub-Toolbox Maker|Publishing Card|Layout Builder|Data Visual Module|Counter \\+ Side Toggle|StudioSplitLeftBadgeSwitch|Split-left Badge Switch Composition|Shared Chevron Stepper/ },
 ]
 
 export const classifyConfirmedCatalogTitle = (title: string, componentName = ""): ConfirmedCatalogFamilyId => {
