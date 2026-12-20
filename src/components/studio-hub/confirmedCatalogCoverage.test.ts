@@ -236,4 +236,28 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     }
   })
 
+  it("preserves the existing Script Assembly specimen alongside the new Vault specimens", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    expect(representatives).toContain("<StudioScriptAssemblyModuleCatalogSpecimen />")
+    const title = "Script Assembly Module · Four-Band Timeline"
+    expect(catalog).toContain(`title="${title}"`)
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
+  })
+
+  it("retains the five canonical media choices in all four direct segmented-control specimens", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    for (const name of [
+      "StudioSegmentedButton", "StudioSegmentedMultiSelect",
+      "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect",
+    ]) {
+      const rowStart = representatives.indexOf(`data-vt-library-component="${name}"`)
+      const rowEnd = representatives.indexOf("</div>", rowStart)
+      const row = representatives.slice(rowStart, rowEnd)
+      expect(row, name).toContain('label: "AUDIO"')
+      expect(row, name).toContain('label: "DOCS"')
+    }
+  })
+
 })
