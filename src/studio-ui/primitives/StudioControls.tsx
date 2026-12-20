@@ -6,7 +6,7 @@ import { Bell, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Downloa
 import { STUDIO_CONTROL_SIZE_CONTRACT, STUDIO_DROPDOWN_TOKENS, STUDIO_FOCUS_INTERACTION_TOKENS, type StudioControlSize, type StudioControlInteractiveSize, type StudioIconSizeVariant } from "../tokens"
 import { useStudioInteractionFocus } from "./useStudioInteractionFocus"
 import { useStudioMenuPresence } from "./useStudioMenuPresence"
-import { StudioTextInput } from "./StudioTextInput"
+import { StudioTextInput, StudioInput } from "./StudioTextInput"
 import { StudioTextArea } from "./StudioTextArea"
 import { StudioBarToggleTooltip } from "./StudioBarToggleTooltip"
 
@@ -29,6 +29,9 @@ export type StudioControlTone = "accent" | "neutral" | "danger" | "warning" | "s
  * normalized by generic control selectors.
  */
 export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
+  splitSwitchRail: { owner: "StudioSplitSwitchRow", globalRuleException: true, rail: "1.72 x tier height (rectangle switch, not 1:1)", reason: "a rectangle switch needs a wider rail than a square icon rail" },
+  progressCells: { owner: "StudioProgressBar / StudioMeterRow", globalRuleException: true, cells: "label 3 x height, value 1.6 x height", reason: "content cells, not 1:1 rails" },
+  moduleCountBadge: { owner: "StudioSettingsPanel / StudioAssetModule", globalRuleException: true, reason: "content-width count chip in a module title" },
   vaultSpectrumTag: {
     owner: "VaultAssetModule / StudioSpectrumTag",
     globalRuleException: true,
@@ -95,27 +98,6 @@ export const STUDIO_CONTROL_GLOBAL_RULE_EXCEPTIONS = {
     compactFontSize: 14,
     rationale: "Multiline reading/writing surface uses a dedicated type scale while retaining canonical field geometry.",
   },
-  splitSwitchRail: {
-    owner: "StudioSplitSwitchRow",
-    globalRuleException: true,
-    widthRatio: "1.72 × selected tier height",
-    heightRatio: "1 × selected tier height",
-    allowedGeometry: "width / flex-basis only on .vt-studio-split-switch-row [data-vt-studio-split-rail]",
-    rationale: "The rectangular switch occupies a wider start/end rail; every other split icon rail remains square.",
-  },
-  progressCells: {
-    owner: "StudioProgressBar",
-    globalRuleException: true,
-    width: "content",
-    cells: "label and value",
-    rationale: "The progress track flexes; the leading label and trailing value remain content-sized.",
-  },
-  moduleTitleCount: {
-    owner: "StudioAssetModule",
-    globalRuleException: true,
-    width: "content",
-    rationale: "The title count badge remains content-width instead of stretching with the module title.",
-  },
 } as const
 
 
@@ -152,7 +134,7 @@ export const STUDIO_COMPONENT_GLOBAL_DEFAULTS = {
   globalSizeLattice: "supreme 60px / 3px border / 6px radius / 52px type and icon; standard 44px / 3px border / 6px radius / 38px type and icon; compact 28px / 2px border / 4px radius / 24px type and icon; mini 20px / 1.5px border / 3px radius / 17.5px type and icon; micro 12px / 1px border / 2px radius / 10px type and icon",
   globalTextWeight: 1000,
   globalTextAlignment: "center for buttons, badges, split labels, icon faces, and side-text-counter/input value panels; standalone single-line text inputs and text areas align left",
-  textContainment: "Global rule for single-line text-bearing Studio primitives: split-left, split-right, and double-split labels center against the full component outer border box, independent of rail placement; side-text-counter and side-text-counter-icon value panels center within the text panel; standalone single-line text inputs remain left-aligned. Allow centered labels to wrap automatically to a maximum of two lines using normal whitespace and anywhere word-breaking; clip only beyond the second line (never ellipsize or overlap adjacent controls). Editable input values and multiline textareas retain their native editing and scrolling behavior.",
+  textContainment: "Global rule for single-line text-bearing Studio primitives: split-left, split-right, and double-split labels center against the full component outer border box, independent of rail placement; side-text-counter and side-text-counter-icon value panels center within the text panel; standalone single-line text inputs remain left-aligned. Use overflow hidden, nowrap, and clip (never ellipsis); never overlap adjacent controls. Multiline textareas are excluded.",
   buttonVariantContract: {
     v1: "primary fill / black text",
     v2: "secondary fill / black text",
@@ -254,7 +236,7 @@ const withStudioAttrs = (size: StudioControlSize, tone?: StudioControlTone) => (
   ...(tone ? { "data-tone": tone } : {}),
 })
 
-export { StudioTextInput }
+export { StudioTextInput, StudioInput }
 export type { StudioTextInputProps } from "./StudioTextInput"
 
 export { StudioTextArea }
@@ -1082,6 +1064,7 @@ export const StudioCheckbox: React.FC<StudioCheckboxProps> = ({ shape = "rect", 
 StudioCheckbox.displayName = "StudioCheckbox"
 export const StudioXCheckbox: React.FC<StudioCheckboxProps> = ({ shape = "rect", ...props }) => <StudioChoice {...props} shape={shape} kind="checkbox" mark="xwide" />
 StudioXCheckbox.displayName = "StudioXCheckbox"
+export const Studioarea = StudioTextArea
 
 /** Canonical public names; lowercase legacy exports remain compatibility aliases. */
 export const StudioSwitch = Studioswitch

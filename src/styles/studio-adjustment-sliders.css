@@ -1,0 +1,6 @@
+/* StudioAdjustmentSliders: layout only (label column + slider column). Slider, badge, button and
+   segmented geometry stay with their primitives. External gaps are multiples of 4px. */
+.vt-studio-adjustments { display: grid; gap: 4px; width: 100%; min-width: 0; }
+.vt-studio-adjustments__row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px; align-items: center; }
+.vt-studio-adjustments__actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+@media (max-width: 520px) { .vt-studio-adjustments__row { grid-template-columns: minmax(0, 1fr); } }

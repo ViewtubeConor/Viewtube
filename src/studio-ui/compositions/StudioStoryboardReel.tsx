@@ -1,34 +1,66 @@
 import React from "react"
-import { Clapperboard, Plus } from "lucide-react"
-import { StudioComponentGrid, StudioComponentGridCell } from "../primitives/StudioComponentGrid"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { StudioSplitLeftBadge, StudioSquareIconButton } from "../primitives/StudioControls"
+import { StudioComponentGrid, StudioComponentGridCell } from "../primitives/StudioComponentGrid"
+import type { StudioControlSize } from "../tokens"
+import "../../styles/studio-storyboard-reel.css"
 
-export interface StudioStoryboardShot { id: string; title: string; preview?: React.ReactNode; selected?: boolean }
-export interface StudioStoryboardReelProps {
-  shots: StudioStoryboardShot[]
-  columns?: 2 | 3 | 4
-  onAdd?: () => void
-  onSelect?: (id: string) => void
-  className?: string
+export interface StudioStoryBeat {
+  id: string
+  title: string
+  media?: React.ReactNode
 }
 
-/** Thumbnail storyboard grid with split badge labels and square action buttons. */
-export function StudioStoryboardReel({ shots, columns = 4, onAdd, onSelect, className }: StudioStoryboardReelProps) {
-  const rows = Math.max(1, Math.ceil(Math.max(1, shots.length) / columns))
+export interface StudioStoryboardReelProps {
+  beats: readonly StudioStoryBeat[]
+  onReorder: (from: number, to: number) => void
+  sizeVariant?: StudioControlSize
+}
+
+const chunk = <T,>(list: readonly T[], size: number): T[][] => {
+  const out: T[][] = []
+  for (let i = 0; i < list.length; i += size) out.push(list.slice(i, i + size))
+  return out
+}
+
+/**
+ * Storyboard: numbered beat cells in StudioComponentGrid (shared borders, gap = stroke, 5 columns max).
+ * Each cell = split-left badge (beat number + title), 16:9 media, and two square icon buttons to move it.
+ * Reorder by the buttons or by dragging a cell onto another cell.
+ */
+export const StudioStoryboardReel: React.FC<StudioStoryboardReelProps> = ({ beats, onReorder, sizeVariant = "compact" }) => {
+  const [dragFrom, setDragFrom] = React.useState<number | null>(null)
+  const rows = chunk(beats, 5)
   return (
-    <section className={["vt-studio-storyboard-reel", className].filter(Boolean).join(" ")} data-vt-library-component="StudioStoryboardReel">
-      <div className="vt-studio-storyboard-reel__head"><StudioSplitLeftBadge icon={<Clapperboard size={14} />}>STORYBOARD · {shots.length} SHOTS</StudioSplitLeftBadge><StudioSquareIconButton label="Add storyboard shot" icon={<Plus size={16} />} sizeVariant="compact" onClick={onAdd} /></div>
-      <StudioComponentGrid cols={columns} rows={Math.min(3, rows) as 1 | 2 | 3} size="standard" aria-label="Storyboard reel">
-        {shots.slice(0, columns * 3).map((shot, index) => (
-          <StudioComponentGridCell key={shot.id} col={index % columns + 1} row={Math.floor(index / columns) + 1}>
-            <button type="button" className="vt-studio-storyboard-reel__shot" data-selected={shot.selected ? "true" : "false"} onClick={() => onSelect?.(shot.id)}>
-              <span className="vt-studio-storyboard-reel__preview">{shot.preview ?? <span>{String(index + 1).padStart(2, "0")}</span>}</span>
-              <span className="vt-studio-storyboard-reel__label">{shot.title}</span>
-            </button>
-          </StudioComponentGridCell>
-        ))}
-      </StudioComponentGrid>
-    </section>
+    <div className="vt-studio-storyboard-reel" data-vt-library-component="StudioStoryboardReel">
+      {chunk(rows, 3).map((gridRows, g) => (
+        <StudioComponentGrid key={g} cols={Math.max(1, Math.min(5, gridRows[0].length)) as 1 | 2 | 3 | 4 | 5} rows={gridRows.length as 1 | 2 | 3} size={sizeVariant} aria-label="Storyboard beats">
+          {gridRows.flatMap((row, r) => row.map((beat, c) => {
+            const index = (g * 3 + r) * 5 + c
+            return (
+              <StudioComponentGridCell key={beat.id} row={r + 1} col={c + 1}>
+                <div
+                  className="vt-studio-storyboard-reel__beat"
+                  draggable
+                  data-dragging={dragFrom === index ? "true" : "false"}
+                  onDragStart={event => { setDragFrom(index); event.dataTransfer.setData("text/plain", String(index)) }}
+                  onDragOver={event => event.preventDefault()}
+                  onDrop={event => { event.preventDefault(); if (dragFrom != null && dragFrom !== index) onReorder(dragFrom, index); setDragFrom(null) }}
+                  onDragEnd={() => setDragFrom(null)}
+                >
+                  <StudioSplitLeftBadge icon={<span aria-hidden="true">{index + 1}</span>} sizeVariant={sizeVariant}>{beat.title}</StudioSplitLeftBadge>
+                  <div className="vt-studio-storyboard-reel__media">{beat.media}</div>
+                  <div className="vt-studio-storyboard-reel__moves">
+                    <StudioSquareIconButton label={`Move ${beat.title} earlier`} icon={<ChevronLeft aria-hidden="true" />} sizeVariant={sizeVariant} disabled={index === 0} onClick={() => onReorder(index, index - 1)} />
+                    <StudioSquareIconButton label={`Move ${beat.title} later`} icon={<ChevronRight aria-hidden="true" />} sizeVariant={sizeVariant} disabled={index === beats.length - 1} onClick={() => onReorder(index, index + 1)} />
+                  </div>
+                </div>
+              </StudioComponentGridCell>
+            )
+          }))}
+        </StudioComponentGrid>
+      ))}
+    </div>
   )
 }
 StudioStoryboardReel.displayName = "StudioStoryboardReel"

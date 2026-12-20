@@ -1,0 +1,14 @@
+/* Count badge slot inside a split module title (EXTENDED: StudioTopSplitModule / StudioCollapsingSplitModule).
+   The head and rails are untouched; the badge is title content, content-width (registered exception). */
+.vt-studio-module-title { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.vt-studio-module-count {
+  display: inline-flex; align-items: center; flex: none;
+  height: calc(var(--vt-studio-control-height, 44px) * .5);
+  padding-inline: .35em; box-sizing: border-box;
+  border: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000;
+  border-radius: calc(var(--vt-studio-control-radius, 6px) * .5);
+  background: #fff; color: #000;
+  font-size: calc(var(--vt-studio-control-font-size, 38px) * .4); -webkit-text-stroke: 0;
+}
+/* Closed collapsing modules lose the head's bottom stroke (the body is not rendered). */
+.vt-studio-collapsing-split-module:not([open]) > .vt-studio-top-split-module__head { border-bottom: 0; }

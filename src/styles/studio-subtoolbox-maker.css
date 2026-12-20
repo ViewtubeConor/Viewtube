@@ -1,0 +1,8 @@
+/* StudioSubToolboxMaker: arrangement + the swatch cell. Swatches are spectrum colors (the palette is
+   the content here, like StudioSpectrumTag), so the cell may show a hue other than the active pair.
+   The corner chip previews the secondary hue (opposite on the wheel). No transform; selection = inset black stroke. */
+.vt-studio-subtoolbox-maker { display: grid; gap: 4px; width: 100%; min-width: 0; }
+.vt-studio-subtoolbox-maker__swatch { position: relative; display: block; width: 100%; height: 100%; min-height: calc(var(--vt-studio-control-height, 44px) * .8); padding: 0; border: 0; border-radius: 0; cursor: pointer; }
+.vt-studio-subtoolbox-maker__swatch-b { position: absolute; right: 0; bottom: 0; width: 34%; height: 34%; border-top: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000; border-left: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000; box-sizing: border-box; }
+.vt-studio-subtoolbox-maker__swatch[data-selected="true"] { box-shadow: inset 0 0 0 var(--vt-studio-control-stroke, 3px) #000; }
+.vt-studio-subtoolbox-maker__swatch:focus-visible { outline: calc(var(--vt-studio-control-stroke, 3px) * .65) solid #000; outline-offset: calc(var(--vt-studio-control-stroke, 3px) * -1.6); }

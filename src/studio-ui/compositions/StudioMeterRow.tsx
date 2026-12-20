@@ -1,23 +1,42 @@
 import React from "react"
-import { Activity } from "lucide-react"
 import { StudioProgressBar } from "../primitives/StudioProgressBar"
+import type { StudioControlSize } from "../tokens"
 
 export interface StudioMeterRowProps {
-  label: React.ReactNode
+  label: string
   value: number
-  detail?: React.ReactNode
-  sizeVariant?: "supreme" | "standard" | "compact" | "mini" | "micro"
+  total: number
+  /** Pass state="attention" when the metric needs work; the LED rail flips to the secondary fill. */
+  state?: "ok" | "attention"
+  /** Bars in the meter. Default 10. */
+  segments?: number
+  sizeVariant?: StudioControlSize
   className?: string
 }
 
-/** Meter row: LED-style lead, progress track and optional trailing detail. */
-export function StudioMeterRow({ label, value, detail, sizeVariant = "standard", className }: StudioMeterRowProps) {
+/**
+ * One health metric per row: LED rail, label cell, segmented bars, count cell.
+ * Parts: StudioProgressBar (segments + labelPlacement="cell") with a square LED lamp as the start rail glyph.
+ */
+export const StudioMeterRow: React.FC<StudioMeterRowProps> = ({
+  label, value, total, state, segments = 10, sizeVariant = "compact", className,
+}) => {
+  const resolved = state ?? (value / (total || 1) >= 0.7 ? "ok" : "attention")
   return (
-    <div className={["vt-studio-meter-row", className].filter(Boolean).join(" ")} data-size={sizeVariant}>
-      <span className="vt-studio-meter-row__led" aria-hidden="true"><Activity size={14} /></span>
-      <StudioProgressBar label={label} value={value} sizeVariant={sizeVariant} showValue />
-      {detail != null ? <span className="vt-studio-meter-row__detail">{detail}</span> : null}
-    </div>
+    <StudioProgressBar
+      aria-label={`${label}: ${value} of ${total}`}
+      value={value}
+      max={total}
+      segments={segments}
+      label={label}
+      labelPlacement="cell"
+      valueLabel={`${value}/${total}`}
+      icon={<span className="vt-studio-led" data-state={resolved} />}
+      sizeVariant={sizeVariant}
+      className={className}
+      data-vt-library-component="StudioMeterRow"
+      data-vt-meter-state={resolved}
+    />
   )
 }
 StudioMeterRow.displayName = "StudioMeterRow"

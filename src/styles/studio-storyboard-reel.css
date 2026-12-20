@@ -1,0 +1,9 @@
+/* StudioStoryboardReel: arrangement only. Grid borders, cell sizing and corner modes belong to
+   studio-component-grid.css; badges and icon buttons belong to their primitives. */
+.vt-studio-storyboard-reel { display: grid; gap: 4px; width: 100%; min-width: 0; }
+.vt-studio-storyboard-reel__beat { display: flex; flex-direction: column; min-width: 0; height: 100%; background: #fff; cursor: grab; }
+.vt-studio-storyboard-reel__beat[data-dragging="true"] { background: color-mix(in srgb, white 85%, var(--pair-a) 15%); }
+.vt-studio-storyboard-reel__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: color-mix(in srgb, white 50%, var(--pair-a) 50%); }
+.vt-studio-storyboard-reel__media > img, .vt-studio-storyboard-reel__media > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vt-studio-storyboard-reel__moves { display: flex; gap: 0; }
+.vt-studio-storyboard-reel__moves > * { flex: 1 1 0; }

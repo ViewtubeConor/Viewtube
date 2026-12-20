@@ -1,0 +1,103 @@
+/* StudioProgressBar (read-only). Anatomy: [icon rail] [label cell] [track] [value cell].
+   - Shell perimeter and the optional start rail come from the split foundation
+     (data-vt-studio-split="left" is set only when a rail exists).
+   - Track: primary at 50% white mix. Fill: secondary with a black end divider.
+   - Segmented mode: N bars, bar-toggle logic (empty = 50% mix with a border, full = #000).
+   - Registered exception: the label and value cells are content cells, not 1:1 rails
+     (data-vt-studio-exception="progress-cells"). No transform, no motion on the shell. */
+.vt-studio-progress {
+  --vt-progress-value-w: calc(var(--vt-studio-control-height, 44px) * 1.6);
+  --vt-progress-label-w: calc(var(--vt-studio-control-height, 44px) * 3);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: var(--vt-studio-control-height, 44px);
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--vt-studio-control-stroke, 3px) solid #000;
+  border-radius: var(--vt-studio-control-radius, 6px);
+  background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6));
+  color: #000;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 1000;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1;
+}
+.vt-studio-progress__label,
+.vt-studio-progress__value {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: .3em;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+  font-size: calc(var(--vt-studio-control-font-size, 38px) * .6);
+  -webkit-text-stroke: calc(var(--vt-studio-control-text-stroke, 1px) * .6) currentColor;
+}
+.vt-studio-progress__label { background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)); border-right: var(--vt-studio-control-stroke, 3px) solid #000; }
+.vt-studio-progress__value {
+  justify-content: center;
+  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
+  border-left: var(--vt-studio-control-stroke, 3px) solid #000;
+}
+.vt-studio-progress__track {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  background: color-mix(in srgb, white 50%, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) 50%);
+}
+.vt-studio-progress__fill {
+  display: block;
+  height: 100%;
+  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
+  border-right: var(--vt-studio-control-stroke, 3px) solid #000;
+  box-sizing: border-box;
+}
+.vt-studio-progress__fill[data-edge="empty"],
+.vt-studio-progress__fill[data-edge="full"] { border-right: 0; }
+/* Label drawn over the track (labelPlacement="inside"). */
+.vt-studio-progress__inside-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-inline: .3em;
+  pointer-events: none;
+  font-size: calc(var(--vt-studio-control-font-size, 38px) * .6);
+  -webkit-text-stroke: calc(var(--vt-studio-control-text-stroke, 1px) * .6) currentColor;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+/* Segmented bars. */
+.vt-studio-progress__bars {
+  display: flex;
+  flex: 1 1 0;
+  gap: 4px;
+  min-width: 0;
+  padding: var(--vt-studio-control-stroke, 3px);
+  box-sizing: border-box;
+}
+.vt-studio-progress__bar {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  border: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000;
+  border-radius: 2px;
+  background: color-mix(in srgb, white 50%, var(--vt-studio-control-accent, var(--pair-a, #36e0f6)) 50%);
+}
+.vt-studio-progress__bar[data-on="true"] { background: #000; }
+/* LED lamp for the meter lead (square, never round). */
+.vt-studio-led {
+  display: block;
+  width: 46%;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: calc(var(--vt-studio-control-stroke, 3px) * .66) solid #000;
+  background: var(--vt-studio-control-secondary, var(--pair-b, #ff7f6b));
+}
+.vt-studio-led[data-state="ok"] { background: var(--vt-studio-control-accent, var(--pair-a, #36e0f6)); }

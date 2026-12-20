@@ -194,4 +194,78 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     const duplicated = rows.filter((row, index) => rows.indexOf(row) !== index)
     expect(duplicated, `Identical representative rows: ${duplicated.length}`).toEqual([])
   })
+  it("registers every PR 257 Vault specimen as an individual Direct Primitive representative", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    for (const name of [
+      "StudioSplitSwitchRow", "StudioProgressBar", "StudioMeterRow", "StudioSettingsPanel",
+      "StudioAssetModule", "StudioStoryboardReel", "StudioAdjustmentSliders", "StudioSubToolboxMaker",
+    ]) {
+      expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
+    }
+  })
+
+  it("places every PR 257 Vault specimen in a classified family or group module", () => {
+    const familyModules = [
+      "Studio Split Switch Row · Left / Right Rail",
+      "Progress & Health · Progress Bar + Meter Row",
+      "Studio Adjustment Sliders · Image Controls",
+      "Studio Settings Panel · Vault Settings",
+      "Studio Asset Module · Media / Square / Tall / Half",
+      "Studio Storyboard Reel · Story Sequence",
+      "Studio Sub-Toolbox Maker · Palette Builder",
+    ]
+    for (const title of familyModules) {
+      expect(catalog, title).toContain(`title="${title}"`)
+      expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
+    }
+    expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
+    expect(catalog).toContain('data-vt-library-component="StudioMeterRow"')
+    for (const name of ["StudioInput", "Studioarea"]) {
+      expect(representatives, name + " direct compatibility specimen").toContain(`data-vt-library-component="${name}"`)
+    }
+    const compatibilityFields = "Compatibility Field Exports · Standard"
+    expect(catalog).toContain(`title="${compatibilityFields}"`)
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === compatibilityFields), compatibilityFields).toBe(true)
+    expect(catalog).toContain('<StudioInput sizeVariant="standard"')
+    expect(catalog).toContain('<Studioarea sizeVariant="standard"')
+    const groupedSpecimens = [
+      ["StudioSplitSwitchRow", 'only={["StudioSplitSwitchRow"]}'],
+      ["StudioProgressBar", 'only={["StudioProgressBar"]}'],
+      ["StudioMeterRow", 'only={["StudioMeterRow"]}'],
+      ["StudioAdjustmentSliders", 'only={["StudioAdjustmentSliders"]}'],
+      ["StudioSettingsPanel", 'only={["StudioSettingsPanel"]}'],
+      ["StudioAssetModule", 'only={["StudioAssetModule"]}'],
+      ["StudioStoryboardReel", 'only={["StudioStoryboardReel"]}'],
+      ["StudioSubToolboxMaker", 'only={["StudioSubToolboxMaker"]}'],
+    ]
+    for (const [name, selector] of groupedSpecimens) {
+      expect(catalog, name + " family placement").toContain(selector)
+    }
+  })
+
+  it("preserves the existing Script Assembly specimen alongside the new Vault specimens", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    expect(representatives).toContain("<StudioScriptAssemblyModuleCatalogSpecimen />")
+    const title = "Script Assembly Module · Four-Band Timeline"
+    expect(catalog).toContain(`title="${title}"`)
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
+  })
+
+  it("retains the five canonical media choices in all four direct segmented-control specimens", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    for (const name of [
+      "StudioSegmentedButton", "StudioSegmentedMultiSelect",
+      "StudioSplitLeftSegmentedButton", "StudioSplitLeftSegmentedMultiSelect",
+    ]) {
+      const rowStart = representatives.indexOf(`data-vt-library-component="${name}"`)
+      const rowEnd = representatives.indexOf("</div>", rowStart)
+      const row = representatives.slice(rowStart, rowEnd)
+      expect(row, name).toContain('label: "AUDIO"')
+      expect(row, name).toContain('label: "DOCS"')
+    }
+  })
+
 })
