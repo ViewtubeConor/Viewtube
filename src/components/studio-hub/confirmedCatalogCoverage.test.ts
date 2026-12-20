@@ -205,42 +205,34 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     }
   })
 
-  it("places every PR 257 Vault specimen in a classified family or group module", () => {
-    const familyModules = [
-      "Studio Split Switch Row · Left / Right Rail",
-      "Progress & Health · Progress Bar + Meter Row",
-      "Studio Adjustment Sliders · Image Controls",
-      "Studio Settings Panel · Vault Settings",
-      "Studio Asset Module · Media / Square / Tall / Half",
-      "Studio Storyboard Reel · Story Sequence",
-      "Studio Sub-Toolbox Maker · Palette Builder",
+  it("places every PR 257 Vault specimen in its classified family or group module", () => {
+    const groupedSpecimens: Array<{ title: string; names: string[] }> = [
+      { title: "Studio Split Switch Row · Left / Right Rail", names: ["StudioSplitSwitchRow"] },
+      { title: "Progress & Health · Progress Bar + Meter Row", names: ["StudioProgressBar", "StudioMeterRow"] },
+      { title: "Studio Adjustment Sliders · Image Controls", names: ["StudioAdjustmentSliders"] },
+      { title: "Studio Settings Panel · Vault Settings", names: ["StudioSettingsPanel"] },
+      { title: "Studio Asset Module · Media / Square / Tall / Half", names: ["StudioAssetModule"] },
+      { title: "Studio Storyboard Reel · Story Sequence", names: ["StudioStoryboardReel"] },
+      { title: "Studio Sub-Toolbox Maker · Palette Builder", names: ["StudioSubToolboxMaker"] },
     ]
-    for (const title of familyModules) {
-      expect(catalog, title).toContain(`title="${title}"`)
+    for (const { title, names } of groupedSpecimens) {
       expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
+      const titleIndex = catalog.indexOf(`title="${title}"`)
+      expect(titleIndex, title + " module render").toBeGreaterThanOrEqual(0)
+      const familyEnd = catalog.indexOf("</Family>", titleIndex)
+      const familyMarkup = catalog.slice(titleIndex, familyEnd)
+      for (const name of names) {
+        expect(familyMarkup, title + " / " + name).toContain(`data-vt-library-component="${name}"`)
+        expect(familyMarkup, title + " / " + name).toContain(`only={["${name}"]}`)
+      }
     }
-    expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
-    expect(catalog).toContain('data-vt-library-component="StudioMeterRow"')
+    const compatibilityTitle = "Compatibility Field Exports · Standard"
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === compatibilityTitle), compatibilityTitle).toBe(true)
+    const compatibilityStart = catalog.indexOf(`title="${compatibilityTitle}"`)
+    const compatibilityEnd = catalog.indexOf("</Family>", compatibilityStart)
+    const compatibilityMarkup = catalog.slice(compatibilityStart, compatibilityEnd)
     for (const name of ["StudioInput", "Studioarea"]) {
-      expect(representatives, name + " direct compatibility specimen").toContain(`data-vt-library-component="${name}"`)
-    }
-    const compatibilityFields = "Compatibility Field Exports · Standard"
-    expect(catalog).toContain(`title="${compatibilityFields}"`)
-    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === compatibilityFields), compatibilityFields).toBe(true)
-    expect(catalog).toContain('<StudioInput sizeVariant="standard"')
-    expect(catalog).toContain('<Studioarea sizeVariant="standard"')
-    const groupedSpecimens = [
-      ["StudioSplitSwitchRow", 'only={["StudioSplitSwitchRow"]}'],
-      ["StudioProgressBar", 'only={["StudioProgressBar"]}'],
-      ["StudioMeterRow", 'only={["StudioMeterRow"]}'],
-      ["StudioAdjustmentSliders", 'only={["StudioAdjustmentSliders"]}'],
-      ["StudioSettingsPanel", 'only={["StudioSettingsPanel"]}'],
-      ["StudioAssetModule", 'only={["StudioAssetModule"]}'],
-      ["StudioStoryboardReel", 'only={["StudioStoryboardReel"]}'],
-      ["StudioSubToolboxMaker", 'only={["StudioSubToolboxMaker"]}'],
-    ]
-    for (const [name, selector] of groupedSpecimens) {
-      expect(catalog, name + " family placement").toContain(selector)
+      expect(compatibilityMarkup, name + " family placement").toContain(`data-vt-library-component="${name}"`)
     }
   })
 
