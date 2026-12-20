@@ -35,6 +35,7 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   // Representatives (rendered once, above the family grid)
   { title: "Direct Imported Primitive Representatives · Standard", family: "representatives" },
   // 1 Text Fields
+  { title: "Compatibility Field Exports · Standard", family: "text-fields" },
   { title: "Studio Text Input · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
   { title: "Studio Text Area · Standalone + Simple + Floating + Fixed Label", family: "text-fields" },
   { title: "Studio Text Box · Supreme + Standard + Compact + Mini + Micro", family: "text-fields" },
@@ -96,7 +97,6 @@ export const CONFIRMED_CATALOG_MODULE_INVENTORY: ReadonlyArray<{ title: string; 
   { title: "InterModule · Standard", family: "modules-frames" },
   { title: "Collapsing Split Module · Standard + Compact", family: "modules-frames" },
   { title: "Multi Section Module", family: "modules-frames" },
-  { title: "Script Assembly Module · Four Bands", family: "modules-frames" },
   { title: "Collapsing Two-Line Module · Standard", family: "modules-frames" },
   // 12 Accordions & Layout
   { title: "Component Grid · Grid / Cell / Row", family: "accordions-layout" },
@@ -124,8 +124,8 @@ export const CONFIRMED_CATALOG_COMPOSITION_EXPORTS: readonly string[] = [
 ] as const
 
 export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
-  "StudioButton", "StudioNumberInput", "StudioTextInput", "StudioTextArea", "StudioTextBox",
-  "Studiotoggle", "Studioswitch",
+  "StudioButton", "StudioNumberInput", "StudioInput", "StudioTextInput", "StudioTextArea", "StudioTextBox",
+  "Studioarea", "Studiotoggle", "Studioswitch",
   "StudioWordToggle", "StudioVerticalWordToggle", "StudioSwitch", "StudioRadio", "StudioCheckbox", "StudioXCheckbox", "StudioChoice",
   "StudioCounter", "StudioSideTextCounter", "StudioSideTextCounterIcon", "StudioDoubleSideTextCounter",
   "StudioLeftWordCounter", "StudioDoubleSplitSlider", "StudioSlider",
@@ -137,13 +137,14 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
   "StudioDropdown", "StudioSplitLeftDropdown", "StudioLegendMultiDropdown", "StudioChevronLeftDropdown", "StudioChevronRightDropdown", "StudioIconChevronDropdown",
   "StudioPanelModule", "StudioBetaButtonDesignModule", "StudioSplitAccordion", "StudioSnapAccordion", "StudioComponentGrid", "StudioComponentGridCell", "StudioComponentGridRow", "StudioLayoutBuilder",
   "StudioInterModule", "StudioTwoLineInterModule", "StudioTopSplitModule", "StudioCollapsingSplitModule", "StudioCollapsingTwoLineModule",
-  "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist", "StudioScriptAssemblyModule",
+  "StudioMultiSectionModule", "StudioDailyOracleModule", "StudioInteractiveChecklist",
   "StudioSplitIconSection", "StudioSpectrumSurface", "StudioToneIconTitleModule",
   "StudioSplitLeftTextInput", "StudioSplitRightTextInput",
   "StudioPublishingCard", "StudioSplitLeftBadgeSwitch", "StudioLedBadgeTab",
   "StudioSpectrumIcon", "StudioIconBadge", "StudioMetricIcon",
   "StudioVideoCatalogDropdown", "StudioTagInputEditor",
   "StudioDataVisualModule", "StudioTooltip", "StudioPopover", "StudioModal", "StudioDrawer", "StudioAlert", "StudioToastStack", "StudioVideoStandIn", "StudioResourceSplitButton",
+  "StudioSplitSwitchRow", "StudioProgressBar", "StudioMeterRow", "StudioSettingsPanel", "StudioAssetModule", "StudioStoryboardReel", "StudioAdjustmentSliders", "StudioSubToolboxMaker",
   "StudioCalendarEventChip", "StudioCalendarMultiDayBar", "StudioCalendarThumbnailEventChip", "StudioCalendarMediaRail",
 ] as const
 
@@ -156,6 +157,7 @@ export const CONFIRMED_CATALOG_REQUIRED_EXPORTS: readonly string[] = [
 export const CONFIRMED_CATALOG_NON_SPECIMEN_EXPORTS: Readonly<Record<string, string>> = {
   // Token + palette vocabulary (documented by the Global Defaults module, not a control)
   STUDIO_TOKENS: "token contract, documented in Global Defaults",
+  STUDIO_ADJUSTMENTS: "registry data used by StudioAdjustmentSliders",
   STUDIO_PALETTE: "token contract, documented in Global Defaults",
   STUDIO_COMPONENT_GLOBAL_DEFAULTS: "token contract, documented in Global Defaults",
   STUDIO_COMPONENT_SIZE_DEFAULTS: "token contract, documented in Global Defaults",
@@ -195,7 +197,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "representatives", title: /Direct Imported Primitive Representatives|Primitive Representatives · Standard/ },
   { family: "choice-toggles", title: /44px StudioSwitch|44px StudioRadio|Switches, Radios & Checkboxes|Word Toggles?|Arrow \/ Side \/ Double Side \/ Bar Toggles|Arrow Toggle|Side Toggle|Double Side Toggle|Bar Toggle|StudioSwitch|StudioRadio|StudioCheckbox|StudioXCheckbox|StudioWordToggle|StudioVerticalWordToggle|StudioArrowToggle|StudioSideToggle|StudioDoubleSideToggle|StudioBarToggle|StudioChoice|Compatibility Control Exports/, componentNames: ["CanonicalControlFamilies", "CanonicalWordToggleFamily", "ConfirmedStudioValueToggleFamily"] },
   { family: "split-text-fields", title: /StudioSideTextCounterIcon|Icon Rail Text Inputs|Icon Button Rail Text Inputs|SplitLeftTextInput|SplitRightTextInput|SplitLeftInput|SearchInput|SideTextCounter/, componentNames: ["ConfirmedStudioSideTextCounterFamily", "ConfirmedStudioSideTextCounterIconFamily", "ConfirmedStudioSplitLeftTextInputFamily", "ConfirmedStudioSplitRightTextInputFamily"] },
-  { family: "text-fields", title: /Studio Text Input|Studio Text Area|Studio Text Box|StudioTextInput|StudioTextArea|StudioTextBox|UsernameInput|NumberInput/ },
+  { family: "text-fields", title: /Studio Text Input|Studio Text Area|Studio Text Box|StudioTextInput|StudioTextArea|StudioTextBox|UsernameInput|NumberInput|Compatibility Field Exports/ },
   { family: "icon-buttons", title: /Square Icon Button|Circle Icon Button|Icon Button ·/ },
   { family: "badges", title: /Split-left Badge|Split-right Badge|Double-split Badge|StudioSplitLeftBadge|StudioSplitRightBadge|StudioDoubleSplitBadge|Closeable Badge|StudioCloseableBadge|StudioEditableCloseableBadge/, componentNames: ["CanonicalSplitBadgeFamily"] },
   { family: "tags-status", title: /SpectrumTag|TagEditor|Tag Editor|Tag Input Editor|Spectrum Tags|Ranked Metadata Tag|Brain Status|StudioBrainStatusBadge|StudioBrainStatusIndicator|StudioLedBadgeTab|Status \/ navigation|LED|StudioSpectrumIcon|StudioIconBadge|StudioMetricIcon|Spectrum \+ Metric Icons|Metric Icons|Semantic Icon/ },
@@ -203,7 +205,7 @@ const CLASSIFIERS: Matcher[] = [
   { family: "steppers-sliders", title: /StudioSlider|StudioDoubleSplitSlider|Double Split Slider|Slider/, componentNames: ["ConfirmedStudioSliderFamily"] },
   { family: "dropdowns", title: /Dropdown/, componentNames: ["ConfirmedStudioDropdownFamily"] },
   { family: "buttons", title: /Button ·|Resource Button|Two-Line Button|Split-left Button|Split Button Family|Play\/Pause|StudioSplitLeftButton|StudioDoubleSplitButton|StudioSplitRightButton|StudioTwoLineButton|StudioSplitTwoLineButton/, componentNames: ["ConfirmedStudioButtonFamily", "ConfirmedStudioSplitButtonFamily"] },
-  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule|Script Assembly Module|StudioScriptAssemblyModule/ },
+  { family: "modules-frames", title: /Top Split Module|Collapsing|InterModule|Upload Frame|StudioUploadFrame|Two-Line InterModule|Collapsing Two-Line|Icon Title|StudioToneIconTitleModule|Daily Oracle|Interactive Checklist|Spectrum Surface|Multi Section Module|StudioMultiSectionModule/ },
   { family: "accordions-layout", title: /Split Accordion|Snap Accordion|Panel Module|StudioPanelModule|Component Grid|Beta Button Design|StudioBetaButtonDesignModule/ },
   { family: "calendar", title: /Calendar Event|Multi-day|Thumbnail Event|Media Rail|StudioCalendar/ },
   { family: "overlays-feedback", title: /Overlays & Feedback/ },
