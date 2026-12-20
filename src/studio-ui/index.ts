@@ -26,9 +26,11 @@ export {
   StudioSlider,
   StudioTwoLineButton,
   StudioSplitTwoLineButton,
+  StudioInput,
   StudioTextInput,
   StudioTextArea,
   StudioTextBox,
+  Studioarea,
   Studiotoggle,
   Studioswitch,
   StudioChoice,
@@ -260,24 +262,19 @@ export type { StudioSegmentedOption, StudioSegmentedButtonProps, StudioSegmented
 
 export { StudioSegmentedIconButtonGroup } from "./primitives/StudioSegmentedIconButtonGroup"
 export type { StudioSegmentedIconButtonGroupProps, StudioSegmentedIconOption } from "./primitives/StudioSegmentedIconButtonGroup"
-
-
-export { StudioScriptAssemblyModule } from "./primitives/StudioScriptAssemblyModule"
-export type { StudioScriptAssemblyModuleProps, StudioScriptChapter, StudioScriptChapterTone, StudioScriptAssemblyModuleSize } from "./primitives/StudioScriptAssemblyModule"
-
-export { StudioSplitSwitchRow } from "./compositions/StudioSplitSwitchRow"
-export type { StudioSplitSwitchRowProps } from "./compositions/StudioSplitSwitchRow"
-export { StudioMeterRow } from "./compositions/StudioMeterRow"
-export type { StudioMeterRowProps } from "./compositions/StudioMeterRow"
 export { StudioProgressBar } from "./primitives/StudioProgressBar"
 export type { StudioProgressBarProps } from "./primitives/StudioProgressBar"
+export { StudioSplitSwitchRow } from "./compositions/StudioSplitSwitchRow"
+export type { StudioSplitSwitchRowProps, StudioSplitSwitchSide } from "./compositions/StudioSplitSwitchRow"
+export { StudioMeterRow } from "./compositions/StudioMeterRow"
+export type { StudioMeterRowProps } from "./compositions/StudioMeterRow"
 export { StudioSettingsPanel } from "./compositions/StudioSettingsPanel"
-export type { StudioSettingsPanelProps } from "./compositions/StudioSettingsPanel"
+export type { StudioSettingsPanelProps, StudioVaultSettings } from "./compositions/StudioSettingsPanel"
 export { StudioAssetModule } from "./compositions/StudioAssetModule"
-export type { StudioAssetModuleProps, StudioAssetModuleKind, StudioAssetModuleLayout } from "./compositions/StudioAssetModule"
+export type { StudioAssetModuleProps, StudioAssetModel, StudioAssetLayout, StudioAssetType } from "./compositions/StudioAssetModule"
 export { StudioStoryboardReel } from "./compositions/StudioStoryboardReel"
-export type { StudioStoryboardReelProps, StudioStoryboardShot } from "./compositions/StudioStoryboardReel"
-export { StudioAdjustmentSliders } from "./compositions/StudioAdjustmentSliders"
-export type { StudioAdjustmentSlidersProps } from "./compositions/StudioAdjustmentSliders"
+export type { StudioStoryboardReelProps, StudioStoryBeat } from "./compositions/StudioStoryboardReel"
+export { StudioAdjustmentSliders, STUDIO_ADJUSTMENTS } from "./compositions/StudioAdjustmentSliders"
+export type { StudioAdjustmentSlidersProps, StudioAdjustmentKey, StudioAdjustmentValues, StudioCropPreset } from "./compositions/StudioAdjustmentSliders"
 export { StudioSubToolboxMaker } from "./compositions/StudioSubToolboxMaker"
-export type { StudioSubToolboxMakerProps } from "./compositions/StudioSubToolboxMaker"
+export type { StudioSubToolboxMakerProps, StudioSubToolboxConfig } from "./compositions/StudioSubToolboxMaker"
