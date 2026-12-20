@@ -194,4 +194,33 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     const duplicated = rows.filter((row, index) => rows.indexOf(row) !== index)
     expect(duplicated, `Identical representative rows: ${duplicated.length}`).toEqual([])
   })
+  it("registers every PR 257 Vault specimen as an individual Direct Primitive representative", () => {
+    const start = catalog.indexOf('data-vt-confirmed-representatives="true"')
+    const representatives = catalog.slice(start, catalog.indexOf("</Family>", start))
+    for (const name of [
+      "StudioSplitSwitchRow", "StudioProgressBar", "StudioMeterRow", "StudioSettingsPanel",
+      "StudioAssetModule", "StudioStoryboardReel", "StudioAdjustmentSliders", "StudioSubToolboxMaker",
+    ]) {
+      expect(representatives, name).toContain(`data-vt-library-component="${name}"`)
+    }
+  })
+
+  it("places every PR 257 Vault specimen in a classified family or group module", () => {
+    const familyModules = [
+      "Studio Split Switch Row · Left / Right Rail",
+      "Progress & Health · Progress Bar + Meter Row",
+      "Studio Adjustment Sliders · Image Controls",
+      "Studio Settings Panel · Vault Settings",
+      "Studio Asset Module · Media / Square / Tall / Half",
+      "Studio Storyboard Reel · Story Sequence",
+      "Studio Sub-Toolbox Maker · Palette Builder",
+    ]
+    for (const title of familyModules) {
+      expect(catalog, title).toContain(`title="${title}"`)
+      expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
+    }
+    expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
+    expect(catalog).toContain('data-vt-library-component="StudioMeterRow"')
+  })
+
 })
