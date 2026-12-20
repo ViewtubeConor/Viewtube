@@ -208,7 +208,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
   it("places every PR 257 Vault specimen in a classified family or group module", () => {
     const familyModules = [
       "Studio Split Switch Row · Left / Right Rail",
-      "Progress & Health · Progress Bar + Meter Row",
+      "Progress &amp; Health · Progress Bar + Meter Row",
       "Studio Adjustment Sliders · Image Controls",
       "Studio Settings Panel · Vault Settings",
       "Studio Asset Module · Media / Square / Tall / Half",
@@ -221,6 +221,19 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     }
     expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
     expect(catalog).toContain('data-vt-library-component="StudioMeterRow"')
+    const groupedSpecimens = [
+      ["StudioSplitSwitchRow", 'only={["StudioSplitSwitchRow"]}'],
+      ["StudioProgressBar", 'only={["StudioProgressBar"]}'],
+      ["StudioMeterRow", 'only={["StudioMeterRow"]}'],
+      ["StudioAdjustmentSliders", 'only={["StudioAdjustmentSliders"]}'],
+      ["StudioSettingsPanel", 'only={["StudioSettingsPanel"]}'],
+      ["StudioAssetModule", 'only={["StudioAssetModule"]}'],
+      ["StudioStoryboardReel", 'only={["StudioStoryboardReel"]}'],
+      ["StudioSubToolboxMaker", 'only={["StudioSubToolboxMaker"]}'],
+    ]
+    for (const [name, selector] of groupedSpecimens) {
+      expect(catalog, name + " family placement").toContain(selector)
+    }
   })
 
 })
