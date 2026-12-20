@@ -225,3 +225,7 @@ export const StudioTextInput = React.forwardRef<HTMLInputElement, StudioTextInpu
 
 StudioTextInput.displayName = "StudioTextInput"
 
+/** Backward-compatible public name used by the Vault specimen catalog. */
+export const StudioInput = StudioTextInput
+export type StudioInputProps = StudioTextInputProps
+
