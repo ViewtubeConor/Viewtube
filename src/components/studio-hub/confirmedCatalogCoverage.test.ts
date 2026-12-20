@@ -208,7 +208,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
   it("places every PR 257 Vault specimen in a classified family or group module", () => {
     const familyModules = [
       "Studio Split Switch Row · Left / Right Rail",
-      "Progress &amp; Health · Progress Bar + Meter Row",
+      "Progress & Health · Progress Bar + Meter Row",
       "Studio Adjustment Sliders · Image Controls",
       "Studio Settings Panel · Vault Settings",
       "Studio Asset Module · Media / Square / Tall / Half",
@@ -216,7 +216,7 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
       "Studio Sub-Toolbox Maker · Palette Builder",
     ]
     for (const title of familyModules) {
-      expect(catalog, title).toContain(`title="${title}"`)
+      expect(catalog, title).toContain(`title="${title.replace("&", "&amp;")}"`)
       expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === title), title).toBe(true)
     }
     expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
