@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Component Library — L0 draft</title>
+<style>
+:root{--bg:#0f1016;--surface:#181a24;--ink:#14141c;--text:#eceef5;--muted:#8d92a6;--primary:#ff4d6d;--secondary:#ffffff;--line:#2a2d3c;
+--h:44px;--stroke:3px;--radius:6px;--fs:18px;--div:3px;--pad:.7em}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,sans-serif}
+header{padding:20px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}.chip{font-size:11px;padding:2px 8px;border-radius:99px;background:#2a2d3c;color:var(--muted)}
+.chip.ok{background:#173a2a;color:#6fe3a5}.chip.bad{background:#451b25;color:#ff8da3}.chip.prop{background:#3a3217;color:#f0cf6a}
+nav{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}nav button,.tierbar button{background:var(--surface);color:var(--text);border:1px solid var(--line);padding:5px 10px;border-radius:6px;cursor:pointer}
+.tierbar button.on{border-color:var(--primary);color:var(--primary)}
+main{padding:24px 28px;max-width:1200px;margin:auto}section{margin:0 0 36px}h2{font-size:16px;margin:0 0 4px}p.d{color:var(--muted);margin:0 0 14px}
+.grid{display:grid;gap:14px}.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h3{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.lbl{font-size:11px;color:var(--muted);min-width:70px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;font-size:13px;vertical-align:top}th{color:var(--muted);font-weight:600}
+code{background:#0b0c12;padding:1px 5px;border-radius:4px;font-size:12px}pre{background:#0b0c12;padding:12px;border-radius:8px;overflow:auto;font-size:12px;margin:0}
+/* split shell */
+.sb{display:inline-flex;align-items:stretch;height:var(--h);border:var(--stroke) solid var(--primary);border-radius:var(--radius);background:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--text);font-size:var(--fs);font-weight:700;cursor:pointer;user-select:none;overflow:hidden;max-width:100%}
+.sb:hover{background:color-mix(in srgb,var(--primary) 15%,transparent);color:#000;background:var(--primary)}
+.sb .cell{display:flex;align-items:center;justify-content:center;min-width:var(--h);aspect-ratio:1;padding:0 4px}
+.sb .dv{width:var(--div);background:var(--primary);flex:none}.sb:hover .dv{background:#000}
+.sb .lab{display:flex;align-items:center;padding:0 var(--pad);white-space:nowrap}
+.sb[data-split=double] .lab{flex:1;justify-content:center;text-align:center}
+.sb.two .lab{white-space:normal;line-height:1.05;font-size:.7em;max-width:9em}.sb.two{height:calc(var(--h) * 1)}
+.zone{display:inline-flex;gap:6px;font-size:10px;color:var(--muted);margin-top:4px}
+/* binary */
+.bc{--on:var(--primary);--mk:var(--ink);--bgon:var(--primary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;border:var(--stroke) solid var(--primary);width:var(--h);height:var(--h);border-radius:var(--radius);background:transparent;position:relative;color:var(--mk)}
+.bc.sw{width:calc(var(--h)*1.7);justify-content:flex-start;padding:3px}.bc.sw.round{border-radius:99px}.bc.sw.rect{border-radius:var(--radius)}
+.bc.sw i{display:block;height:100%;aspect-ratio:1;background:var(--primary);border-radius:inherit;transition:transform .15s}
+.bc.sw[aria-checked=true] i{transform:translateX(calc(var(--h)*.7))}
+.bc.rd{border-radius:50%}.bc .mk{font-weight:900;font-size:calc(var(--h)*.55);line-height:1;opacity:0}.bc[aria-checked=true] .mk{opacity:1}
+.bc.rd .mk{width:50%;height:50%;border-radius:50%;background:currentColor}
+.bc[aria-checked=true]{background:color-mix(in srgb,var(--primary) 50%,transparent);color:var(--primary)}
+.bc[data-skin=color-swap][aria-checked=true]{background:var(--primary);color:var(--ink)}
+.bc[data-skin=black][aria-checked=true]{background:var(--primary);color:#000}
+.bc[data-skin=white][aria-checked=true]{background:var(--primary);color:#fff}
+.bc.sw[data-skin=color-swap][aria-checked=true] i{background:var(--ink)}.bc.sw[data-skin=black][aria-checked=true] i{background:#000}.bc.sw[data-skin=white][aria-checked=true] i{background:#fff}
+.bc.sw[aria-checked=true][data-skin=solid] i{background:var(--primary)}
+/* badge switch compound */
+.badge{display:inline-flex;align-items:center;border:var(--stroke) solid var(--primary);border-radius:var(--radius);height:var(--h);overflow:hidden;font-weight:700;font-size:var(--fs);background:color-mix(in srgb,var(--primary) 50%,transparent)}
+.badge .host{display:flex;align-items:center;padding:0 var(--pad)}.badge.r{flex-direction:row-reverse}
+.badge .sl{padding:0 10px;display:flex;align-items:center;border-right:var(--div) solid var(--primary);height:100%}.badge.r .sl{border-right:0;border-left:var(--div) solid var(--primary)}
+.kind{display:inline-block;padding:1px 7px;border-radius:99px;font-size:11px}
+.k-primitive{background:#1d3550;color:#7db8ff}.k-element{background:#3d3550;color:#c4a8ff}.k-combination{background:#173a2a;color:#6fe3a5}.k-compound{background:#3a3217;color:#f0cf6a}.k-composition{background:#4a2b1a;color:#ffae78}.k-tool{background:#333;color:#ccc}
+.stage{display:flex;gap:6px;flex-wrap:wrap}.stage label{background:var(--surface);border:1px solid var(--line);padding:4px 10px;border-radius:6px;font-size:12px;cursor:pointer}
+</style></head><body>
+<header><h1>Studio Component Library</h1><span class="chip prop">L0 draft · placeholders</span><span id="auditSummary" class="chip">audits…</span>
+<div class="tierbar" id="tierbar"></div>
+<nav><button onclick="go('s-split')">Split</button><button onclick="go('s-binary')">Binary</button><button onclick="go('s-compound')">Compound</button><button onclick="go('s-registry')">Registry</button><button onclick="go('s-stage')">Stages</button></nav></header>
+<main>
+<section id="s-stage"><h2>Rollout stages</h2><p class="d">Tick a stage when its phase gate passes and the designs shown here are approved. Saved in this browser.</p><div class="stage" id="stages"></div></section>
+
+<section id="s-split"><h2>StudioSplitButton — one source, four versions</h2>
+<p class="d"><code>split: none | left | right | double</code>. Absorbs <code>StudioButton</code>, <code>StudioSplitLeftButton</code>, <code>StudioDoubleSplitButton</code>. Hover shows the focus fill. Click the play-pause cell to toggle.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(340px,1fr))">
+<div class="card"><h3>Versions</h3><div id="splitVersions"></div></div>
+<div class="card"><h3>Variant: play-pause</h3><div id="playpause"></div></div>
+<div class="card"><h3>Double split zones (D8)</h3><div id="zones"></div><p class="d" style="margin-top:8px">Text in the center zone aligns to the center divider ± margin tokens, instead of global centering.</p></div>
+<div class="card"><h3>Overflow → two-line (global rule)</h3><div id="overflow"></div><p class="d" style="margin-top:8px">Single-row text that no longer fits reformats to two lines. Demo uses JS; production should prefer CSS-only detection.</p></div>
+<div class="card"><h3>StudioSplitWordCounter / StudioDoubleSplitWordCounter</h3><div id="counters"></div></div>
+<div class="card"><h3>StudioSplitModule header: none / left / right / double</h3><div id="modules"></div></div>
+</div></section>
+
+<section id="s-binary"><h2>Binary Controls — 5 forms × 4 skins = 20</h2><p class="d">Switch round, Switch rect, Checkbox, X Checkbox, Radio. Skins: solid, color-swap, black, white. Click any specimen to toggle.</p>
+<div class="card"><table id="binTable"></table></div></section>
+
+<section id="s-compound"><h2>Compound: StudioSplitBadgeSwitch</h2><p class="d">A split badge hosting a round toggle. <code>side</code> selects left or right; it keeps the compound kind and lives under <code>compounds/</code>.</p>
+<div class="card"><div class="row"><span class="lbl">side=left</span><span id="bsL"></span></div><div class="row"><span class="lbl">side=right</span><span id="bsR"></span></div></div></section>
+
+<section id="s-kinds"><h2>Kinds</h2><p class="d">Kind is a per-version field. Audits only require that every entry declares one.</p>
+<div class="card"><table><tr><th>Kind</th><th>Meaning</th><th>Direct entry</th></tr>
+<tr><td><span class="kind k-primitive">primitive</span></td><td>One control, one anatomy, own states and size contract</td><td>Yes</td></tr>
+<tr><td><span class="kind k-element">element</span></td><td>Building block, never standalone</td><td>No</td></tr>
+<tr><td><span class="kind k-combination">combination</span></td><td>Shared perimeter, no mixed size brackets (split versions)</td><td>Yes</td></tr>
+<tr><td><span class="kind k-compound">compound</span></td><td>Fully inside a host primitive, may mix brackets</td><td>Yes</td></tr>
+<tr><td><span class="kind k-composition">composition</span></td><td>New layout with mixed brackets</td><td>Yes</td></tr>
+<tr><td><span class="kind k-tool">tool</span></td><td>Design or test surface</td><td>No</td></tr></table></div></section>
+
+<section id="s-registry"><h2>Registry and live audits</h2><p class="d">Entries below drive the audit checks. In later stages this panel reads the real <code>defineStudio()</code> output.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))"><div class="card"><h3>Sample entries</h3><pre id="reg"></pre></div><div class="card"><h3>Audits</h3><table id="aud"></table></div></div></section>
+
+<section><h2>Retired (planned deletions)</h2><div class="card"><p class="d" style="margin:0">StudioButton · StudioSplitLeftButton · StudioDoubleSplitButton · Action Button · StudioPlayPauseButton · ResourceLibrarySplitButton · StudioTwoLineButton · StudioSplitTwoLineButton · StudioInput · Studioarea · StudioTextBox · StudioCounterSideToggleDesign · TripleStateSwitch · TokyoPopSwitch · BrainSettingsSwitch · Studiotoggle · Studioswitch · Studioradio · Studiocheck · Studioxbox · SubToolbox toggle/switch/radio/checkbox duplicates</p></div></section>
+</main>
+<script>
+const TIERS={supreme:[60,3,6],standard:[44,3,6],compact:[28,2,4],mini:[20,1.5,3],micro:[12,1,2]};
+const $=id=>document.getElementById(id), root=document.documentElement.style;
+function setTier(n){const [h,s,r]=TIERS[n];root.setProperty('--h',h+'px');root.setProperty('--stroke',s+'px');root.setProperty('--radius',r+'px');root.setProperty('--fs',Math.max(9,Math.round(h*.42))+'px');root.setProperty('--div',s+'px');
+ document.querySelectorAll('#tierbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===n));}
+$('tierbar').innerHTML=Object.keys(TIERS).map(t=>`<button data-t="${t}" onclick="setTier('${t}')">${t} ${TIERS[t][0]}</button>`).join('');
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+function sb(split,label,icon,extra=''){const c=i=>`<span class="cell">${i}</span>`,d='<span class="dv"></span>',l=`<span class="lab">${label}</span>`;
+ const parts={none:l,left:c(icon)+d+l,right:l+d+c(icon),double:c(icon)+d+l+d+c('›')}[split];return `<div class="sb ${extra}" data-split="${split}">${parts}</div>`}
+$('splitVersions').innerHTML=['none','left','right','double'].map(s=>`<div class="row"><span class="lbl">${s}</span>${sb(s,'Publish','★')}</div>`).join('');
+$('playpause').innerHTML=`<div class="row"><span class="lbl">left</span><div class="sb" data-split="left" id="pp"><span class="cell" id="ppc">▶</span><span class="dv"></span><span class="lab">Preview</span></div></div>`;
+$('pp').onclick=()=>{const c=$('ppc');c.textContent=c.textContent==='▶'?'⏸':'▶'};
+$('zones').innerHTML=sb('double','24 / 60','‹')+`<div class="zone"><span>[left cell]</span><span>[center content]</span><span>[right cell]</span></div>`;
+$('overflow').innerHTML=['Short','Schedule this upload for later','Schedule this video upload for a later date and time'].map(t=>`<div class="row"><div class="ovw" style="width:200px">${sb('left',t,'⏱')}</div></div>`).join('');
+function fit(){document.querySelectorAll('.ovw .sb').forEach(b=>{b.classList.remove('two');const lab=b.querySelector('.lab');if(b.scrollWidth>b.parentElement.clientWidth+1||b.getBoundingClientRect().width>b.parentElement.clientWidth)b.classList.add('two')})}
+$('counters').innerHTML=`<div class="row"><span class="lbl">split</span><div class="sb" data-split="left"><span class="cell">−</span><span class="dv"></span><span class="lab">128 words</span></div></div>
+<div class="row"><span class="lbl">doublesplit</span><div class="sb" data-split="double"><span class="cell">−</span><span class="dv"></span><span class="lab">128</span><span class="dv"></span><span class="cell">+</span></div></div>`;
+$('modules').innerHTML=['none','left','right','double'].map(s=>`<div class="row"><span class="lbl">${s}</span>${sb(s,'Module title','▾')}</div>`).join('');
+const SKINS=['solid','color-swap','black','white'];
+const FORMS=[['Switch · round','sw round','sw'],['Switch · rect','sw rect','sw'],['Checkbox','ck','ck'],['X Checkbox','xc','ck'],['Radio','rd','rd']];
+function bc(cls,skin,on){const inner=cls.startsWith('sw')?'<i></i>':cls==='xc'?'<span class="mk">✕</span>':cls==='ck'?'<span class="mk">✓</span>':'<span class="mk"></span>';
+ return `<span class="bc ${cls}" data-skin="${skin}" data-form="${cls}" role="checkbox" aria-checked="${on}" onclick="this.setAttribute('aria-checked',this.getAttribute('aria-checked')!=='true')">${inner}</span>`}
+$('binTable').innerHTML='<tr><th>Form</th>'+SKINS.map(s=>`<th>${s}</th>`).join('')+'</tr>'+FORMS.map(f=>`<tr><td>${f[0]}</td>`+SKINS.map(s=>`<td>${bc(f[1],s,true)} ${bc(f[1],s,false)}</td>`).join('')+'</tr>').join('');
+function bs(side){return `<div class="badge ${side==='right'?'r':''}"><span class="sl">${bc('sw round','solid',true).replace('width:','w:')}</span><span class="host">Auto-publish</span></div>`}
+$('bsL').innerHTML=bs('left');$('bsR').innerHTML=bs('right');
+const REG=[
+{name:'StudioSplitButton',faces:'button',split:['none','left','right','double'],variants:['play-pause'],kind:{none:'primitive',left:'combination',right:'combination',double:'combination'}},
+{name:'StudioSplitWordCounter',faces:'counter',split:['left','right'],kind:{left:'combination',right:'combination'}},
+{name:'StudioDoubleSplitWordCounter',faces:'counter',split:['double'],kind:{double:'combination'}},
+{name:'StudioSplitModule',faces:'module',split:['none','left','right','double'],kind:{none:'primitive',left:'combination',right:'combination',double:'combination'}},
+{name:'StudioSplitBadgeSwitch',faces:'badge+choice',split:['left','right'],kind:{left:'compound',right:'compound'}},
+{name:'StudioSwitch',faces:'choice',shapes:['round','rect'],skins:SKINS,kind:{round:'primitive',rect:'primitive'}},
+{name:'StudioCheckbox',faces:'choice',skins:SKINS,kind:{default:'primitive'}},
+{name:'StudioXCheckbox',faces:'choice',skins:SKINS,kind:{default:'primitive'}},
+{name:'StudioRadio',faces:'choice',skins:SKINS,kind:{default:'primitive'}}];
+$('reg').textContent=JSON.stringify(REG,null,1);
+function audit(){const out=[];const bins=[...document.querySelectorAll('#binTable td .bc')].filter((_,i)=>i%2===0);
+ const cnt=k=>bins.filter(b=>b.dataset.form.startsWith(k)).length;
+ const t=(n,ok,d)=>out.push([n,ok,d]);
+ t('Binary specimens (one per form×skin)',bins.length===20,bins.length+' / 20');
+ t('Switch 8 (2 shapes×4)',cnt('sw')===8,cnt('sw')+' / 8');
+ t('Checkbox family 8 (check + X)',(cnt('ck')+cnt('xc'))===8,(cnt('ck')+cnt('xc'))+' / 8');
+ t('Radio 4',cnt('rd')===4,cnt('rd')+' / 4');
+ t('Four skins on every form',FORMS.every(f=>SKINS.every(s=>bins.some(b=>b.dataset.form===f[1]&&b.dataset.skin===s))),'5 × 4');
+ t('SplitButton renders none/left/right/double',['none','left','right','double'].every(s=>document.querySelector('#splitVersions [data-split='+s+']')),'4 versions');
+ t('Every registry entry declares a kind',REG.every(r=>r.kind&&Object.keys(r.kind).length),REG.length+' entries');
+ t('No retired name in registry',!REG.some(r=>/^(StudioButton|StudioSplitLeftButton|StudioDoubleSplitButton|StudioInput|Studioarea|StudioTextBox|TripleStateSwitch)$/.test(r.name)),'ok');
+ $('aud').innerHTML=out.map(o=>`<tr><td>${o[0]}</td><td>${o[2]}</td><td><span class="chip ${o[1]?'ok':'bad'}">${o[1]?'pass':'fail'}</span></td></tr>`).join('');
+ const p=out.filter(o=>o[1]).length;$('auditSummary').textContent=`audits ${p}/${out.length}`;$('auditSummary').className='chip '+(p===out.length?'ok':'bad');}
+const STG=['L0 baseline + tokens','L1 registry + audits','L2 layered CSS','L3 shell + split + binary','L4 compounds + compositions','L5 overflow + elements','L6 deletions','L7 generated + frozen'];
+const saved=JSON.parse(localStorage.getItem('stg')||'{}');
+$('stages').innerHTML=STG.map((s,i)=>`<label><input type="checkbox" ${saved[i]?'checked':''} onchange="const o=JSON.parse(localStorage.getItem('stg')||'{}');o[${i}]=this.checked;localStorage.setItem('stg',JSON.stringify(o))"> ${s}</label>`).join('');
+setTier('standard');audit();fit();addEventListener('resize',fit);
+document.addEventListener('click',()=>setTimeout(audit,0));
+</script></body></html>
