@@ -3804,7 +3804,6 @@ const CreatorVaultOS: React.FC = () => {
             organize: () => { setAssetOperationsMode("groups"); scrollToVaultSurface(assetLibraryRef.current) },
             lineage: () => { setViewMode("lineage"); scrollToVaultSurface(assetLibraryRef.current) },
             "send-to": () => { setAssetOperationsMode("tools"); scrollToVaultSurface(assetLibraryRef.current) },
-            archive: archiveSelection,
             delete: permanentlyDeleteSelection,
             compare: () => revealAndOpenModule("compare-versions", compareVersionsRef.current),
             "image-edit": () => revealAndOpenModule("image-workbench", imageWorkbenchRef.current),
