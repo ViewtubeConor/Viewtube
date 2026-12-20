@@ -806,9 +806,37 @@ const ConfirmedDirectPrimitiveRows: React.FC = () => {
           <span>NEW PRIMITIVE BUILDING BLOCKS · STANDARD</span>
           <ConfirmedNewDesignSpecimens />
         </div>
-        <div className="vt-confirmed-variant is-full-row">
-          <span>VAULT PRIMITIVES · STANDARD</span>
-          <ConfirmedVaultSpecimens />
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSplitSwitchRow">
+          <span>SPLIT SWITCH ROW · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioSplitSwitchRow"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioProgressBar">
+          <span>PROGRESS BAR · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioProgressBar"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioMeterRow">
+          <span>METER ROW · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioMeterRow"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSettingsPanel">
+          <span>SETTINGS PANEL · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioSettingsPanel"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAssetModule">
+          <span>ASSET MODULE · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioAssetModule"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioStoryboardReel">
+          <span>STORYBOARD REEL · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioStoryboardReel"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioAdjustmentSliders">
+          <span>ADJUSTMENT SLIDERS · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioAdjustmentSliders"]} />
+        </div>
+        <div className="vt-confirmed-variant is-full-row" data-vt-library-component="StudioSubToolboxMaker">
+          <span>SUB-TOOLBOX MAKER · STANDARD</span>
+          <ConfirmedVaultSpecimens only={["StudioSubToolboxMaker"]} />
         </div>
       </div>
     </Family>
@@ -1725,6 +1753,43 @@ const OverlaySpecimens: React.FC = () => {
         <StudioButton sizeVariant="compact" onClick={() => push({ tone: "success", title: "Saved", message: "Project updated", durationMs: 4000 })}>PUSH TOAST</StudioButton>
         <StudioToastStack toasts={toasts} onDismiss={dismiss} inline />
       </div>
+
+      <Family title="Studio Split Switch Row · Left / Right Rail" nonDefaultSettings={[
+        "The canonical standard-size row is shown with the switch rail on both the leading and trailing edge; these are two supported arrangements of one primitive."
+      ]}>
+        <div data-vt-library-component="StudioSplitSwitchRow"><ConfirmedVaultSpecimens only={["StudioSplitSwitchRow"]} /></div>
+      </Family>
+      <Family title="Progress &amp; Health · Progress Bar + Meter Row" nonDefaultSettings={[
+        "Progress and health indicators are grouped as status/progress controls; each specimen retains its production primitive and independent value state."
+      ]}>
+        <div data-vt-library-component="StudioProgressBar"><ConfirmedVaultSpecimens only={["StudioProgressBar"]} /></div>
+        <div data-vt-library-component="StudioMeterRow"><ConfirmedVaultSpecimens only={["StudioMeterRow"]} /></div>
+      </Family>
+      <Family title="Studio Adjustment Sliders · Image Controls" nonDefaultSettings={[
+        "Image adjustment sliders are a dedicated five-size control composition with crop, rotate, flip, and reset affordances."
+      ]}>
+        <div data-vt-library-component="StudioAdjustmentSliders"><ConfirmedVaultSpecimens only={["StudioAdjustmentSliders"]} /></div>
+      </Family>
+      <Family title="Studio Settings Panel · Vault Settings" nonDefaultSettings={[
+        "Settings panel composition with explicit settings state and patch-based updates."
+      ]}>
+        <div data-vt-library-component="StudioSettingsPanel"><ConfirmedVaultSpecimens only={["StudioSettingsPanel"]} /></div>
+      </Family>
+      <Family title="Studio Asset Module · Media / Square / Tall / Half" nonDefaultSettings={[
+        "Asset module layout specimens for media, square, tall, and half-width arrangements."
+      ]}>
+        <div data-vt-library-component="StudioAssetModule"><ConfirmedVaultSpecimens only={["StudioAssetModule"]} /></div>
+      </Family>
+      <Family title="Studio Storyboard Reel · Story Sequence" nonDefaultSettings={[
+        "Storyboard reel with independently reorderable story beats, rendered through the production component-grid composition."
+      ]}>
+        <div data-vt-library-component="StudioStoryboardReel"><ConfirmedVaultSpecimens only={["StudioStoryboardReel"]} /></div>
+      </Family>
+      <Family title="Studio Sub-Toolbox Maker · Palette Builder" nonDefaultSettings={[
+        "Sub-toolbox maker with palette selection and create callback state."
+      ]}>
+        <div data-vt-library-component="StudioSubToolboxMaker"><ConfirmedVaultSpecimens only={["StudioSubToolboxMaker"]} /></div>
+      </Family>
     </>
   )
 }
