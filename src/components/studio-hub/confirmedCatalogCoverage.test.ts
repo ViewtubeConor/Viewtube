@@ -221,6 +221,14 @@ describe("Confirmed Primitive Library coverage of the real Studio barrel", () =>
     }
     expect(catalog).toContain('data-vt-library-component="StudioProgressBar"')
     expect(catalog).toContain('data-vt-library-component="StudioMeterRow"')
+    for (const name of ["StudioInput", "Studioarea"]) {
+      expect(representatives, name + " direct compatibility specimen").toContain(`data-vt-library-component="${name}"`)
+    }
+    const compatibilityFields = "Compatibility Field Exports · Standard"
+    expect(catalog).toContain(`title="${compatibilityFields}"`)
+    expect(CONFIRMED_CATALOG_MODULE_INVENTORY.some((item) => item.title === compatibilityFields), compatibilityFields).toBe(true)
+    expect(catalog).toContain('<StudioInput sizeVariant="standard"')
+    expect(catalog).toContain('<Studioarea sizeVariant="standard"')
     const groupedSpecimens = [
       ["StudioSplitSwitchRow", 'only={["StudioSplitSwitchRow"]}'],
       ["StudioProgressBar", 'only={["StudioProgressBar"]}'],
