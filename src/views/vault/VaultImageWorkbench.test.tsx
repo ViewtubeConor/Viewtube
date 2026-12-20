@@ -46,7 +46,7 @@ describe("VaultImageWorkbench rendering", () => {
     const html = renderToStaticMarkup(<VaultImageWorkbench asset={selectedImage} />)
 
     expect(html).toContain('data-vault-image-adjustment-selector')
-    expect(html).toContain('data-vt-dropdown-variant="split-left"')
+    expect(html).toContain('data-vt-studio-dropdown-variant="split-left"')
     expect(html).toContain('data-vault-image-adjustment-active="brightness"')
     for (const label of ["BRIGHTNESS", "CONTRAST", "SATURATION", "HUE", "WARMTH", "TINT", "SHARPNESS", "NOISE"]) {
       expect(html).toContain(label)
