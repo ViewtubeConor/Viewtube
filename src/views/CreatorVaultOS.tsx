@@ -1838,20 +1838,6 @@ const CreatorVaultOS: React.FC = () => {
   URL.revokeObjectURL(url)
  }
 
- const toggleFavoriteSelection = () => {
-  if (!selectedAssetIds.length) return
-  const selected = allAssets.filter((asset) => selectedAssetIds.includes(asset.id))
-  const shouldFavorite = selected.some((asset) => asset.metadata?.favorite !== true)
-  selected.forEach((asset) => setVaultAssetState(asset.id, { favorite: shouldFavorite }))
-  setRefreshTick((value) => value + 1)
- }
-
- const archiveSelection = () => {
-  selectedAssetIds.forEach((id) => setVaultAssetState(id, { archived: true, trashed: false }))
-  setSelectedAssetIds([])
-  setRefreshTick((value) => value + 1)
- }
-
  const permanentlyDeleteSelection = () => {
   const deletable = allAssets.filter((asset) => selectedAssetIds.includes(asset.id) && canMutateVaultAsset(asset, "permanent-delete"))
   if (!deletable.length || typeof window === "undefined") return
@@ -1865,17 +1851,6 @@ const CreatorVaultOS: React.FC = () => {
  const scrollToVaultSurface = (node: HTMLElement | null) => {
   node?.scrollIntoView({ behavior: "smooth", block: "start" })
   node?.focus({ preventScroll: true })
- }
-
- const trashSelection = () => {
-  selectedAssetIds.forEach((id) => setVaultAssetState(id, { trashed: true, archived: false }))
-  setSelectedAssetIds([])
-  setRefreshTick((value) => value + 1)
- }
-
- const restoreSelection = () => {
-  selectedAssetIds.forEach((id) => setVaultAssetState(id, { archived: false, trashed: false }))
-  setRefreshTick((value) => value + 1)
  }
 
  const detachSelectedVersion = () => {
