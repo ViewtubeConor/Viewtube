@@ -1759,7 +1759,7 @@ const OverlaySpecimens: React.FC = () => {
       ]}>
         <div data-vt-library-component="StudioSplitSwitchRow"><ConfirmedVaultSpecimens only={["StudioSplitSwitchRow"]} /></div>
       </Family>
-      <Family title="Progress &amp; Health · Progress Bar + Meter Row" nonDefaultSettings={[
+      <Family title="Progress & Health · Progress Bar + Meter Row" nonDefaultSettings={[
         "Progress and health indicators are grouped as status/progress controls; each specimen retains its production primitive and independent value state."
       ]}>
         <div data-vt-library-component="StudioProgressBar"><ConfirmedVaultSpecimens only={["StudioProgressBar"]} /></div>
