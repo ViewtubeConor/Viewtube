@@ -24,6 +24,9 @@ export function resolveStudioSliderInputValue(raw: string, bounds: StudioSliderI
   return Math.min(bounds.max, Math.max(bounds.min, Number(snapped.toFixed(precision))))
 }
 
+/** Accessible name of the number field: the slider label without a trailing "value", plus "number input". */
+export const studioSliderInputFieldLabel = (ariaLabel: string) => `${ariaLabel.replace(/\s+value$/i, "")} number input`
+
 export interface StudioSliderInputProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "onChange"> {
   value: number
   onValueChange: (value: number) => void
@@ -38,7 +41,7 @@ export interface StudioSliderInputProps extends Omit<React.HTMLAttributes<HTMLDi
 
 /**
  * Unified Studio slider + exact numeric editor. The slider owns the reset-left
- * and divided up/down-chevron rails; the fixed-width field edits the same value.
+ * and divided up/down-chevron rails; the connected field edits the same value.
  */
 export const StudioSliderInput: React.FC<StudioSliderInputProps> = ({
   value, onValueChange, min = 0, max = 100, step = 1, resetValue,
@@ -50,13 +53,19 @@ export const StudioSliderInput: React.FC<StudioSliderInputProps> = ({
   const current = Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min
   const display = String(Number(current.toFixed(precision)))
   const [draft, setDraft] = React.useState<string | null>(null)
+  // Escape blurs the field; that blur must not commit the text being discarded.
+  const skipBlurCommit = React.useRef(false)
 
   const commit = (raw: string) => {
     const next = resolveStudioSliderInputValue(raw, bounds)
     setDraft(null)
     if (next !== null && next !== current) onValueChange(next)
   }
-  const nudge = (direction: -1 | 1) => commit(String(current + direction * safeStep))
+  // Step from the typed number when there is one, otherwise from the committed value.
+  const nudge = (direction: -1 | 1) => {
+    const typed = draft !== null ? resolveStudioSliderInputValue(draft, bounds) : null
+    commit(String((typed ?? current) + direction * safeStep))
+  }
 
   return (
     <div
@@ -86,15 +95,18 @@ export const StudioSliderInput: React.FC<StudioSliderInputProps> = ({
         inputMode="decimal"
         autoComplete="off"
         spellCheck={false}
-        aria-label={`${ariaLabel} value`}
+        aria-label={studioSliderInputFieldLabel(ariaLabel)}
         disabled={disabled}
         value={draft ?? display}
-        onFocus={(event) => event.currentTarget.select()}
+        onFocus={(event) => { skipBlurCommit.current = false; event.currentTarget.select() }}
         onChange={(event) => { if (/^-?\d*[.,]?\d*$/.test(event.target.value)) setDraft(event.target.value) }}
-        onBlur={(event) => commit(event.currentTarget.value)}
+        onBlur={(event) => {
+          if (skipBlurCommit.current) { skipBlurCommit.current = false; return }
+          commit(event.currentTarget.value)
+        }}
         onKeyDown={(event) => {
           if (event.key === "Enter") { event.preventDefault(); commit(event.currentTarget.value) }
-          else if (event.key === "Escape") { event.preventDefault(); setDraft(null); event.currentTarget.blur() }
+          else if (event.key === "Escape") { event.preventDefault(); skipBlurCommit.current = true; setDraft(null); event.currentTarget.blur() }
           else if (event.key === "ArrowUp") { event.preventDefault(); nudge(1) }
           else if (event.key === "ArrowDown") { event.preventDefault(); nudge(-1) }
         }}
