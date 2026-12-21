@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import type { Project } from "../../types"
+import { projectScriptArchitectPath } from "../../features/script-architect/scriptProjectHandoff"
 import { getContentBuild } from "../../services/asset-engine/ContentBuildRepository"
 import type { ContentBuildSnapshot } from "../../services/asset-engine/contracts"
 import { SubToolboxGrid, SubToolboxSection, SubToolboxStack } from "../subtoolbox/SubToolboxLayouts"
@@ -104,7 +105,7 @@ const ProjectAssetEngineSimple: React.FC<{ project: Project }> = ({ project }) =
         size="compact"
         tone={ready ? "neutral" : "accent"}
         icon={ready ? <Sparkles size={14} /> : <Icon size={14} />}
-        onClick={() => navigate(stage.route)}
+        onClick={() => navigate(stage.id === "script" ? projectScriptArchitectPath(project.id) : stage.route)}
        >
         {ready ? "Review / Continue" : "Open Stage"}
        </SubToolboxButton>
