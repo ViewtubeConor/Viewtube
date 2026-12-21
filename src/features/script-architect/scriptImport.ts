@@ -6,7 +6,11 @@ const IMPORTED_SCRIPT_SECTION_ID = 'imported-script';
  * Represent an imported text document as one editable Script Architect section.
  * This deliberately does not infer scenes, captions, or timestamped segments.
  */
-export function buildImportedScript(source: string, fileName = 'Imported Script'): GeneratedScript | null {
+export function buildImportedScript(
+  source: string,
+  fileName = 'Imported Script',
+  assumption = 'Imported from a local text file; no AI generation or timestamp inference was performed.',
+): GeneratedScript | null {
   const fullScript = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (!fullScript.trim()) return null;
 
@@ -34,7 +38,7 @@ export function buildImportedScript(source: string, fileName = 'Imported Script'
     preserveSectionHeadings: false,
     visualSuggestions: [],
     shortsIdeas: [],
-    assumptions: ['Imported from a local text file; no AI generation or timestamp inference was performed.'],
+    assumptions: [assumption],
     groundingNotes: [],
   };
 }
