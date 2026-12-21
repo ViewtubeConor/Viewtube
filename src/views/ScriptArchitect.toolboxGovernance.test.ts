@@ -14,7 +14,7 @@ describe("Script Architect canonical field migration", () => {
   })
 
   it("preserves Script Architect domain wiring", () => {
-    expect(source).toContain("useScriptArchitect()")
+    expect(source).toContain("useScriptArchitect(sourceProject, draftScope)")
     expect(source).toContain('architect.setField("topic"')
     expect(source).toContain("architect.updateReference")
     expect(source).toContain("architect.updateFragment")
