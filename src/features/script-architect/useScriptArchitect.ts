@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { generateScript } from "../../services/gemini"
 import { runBrainJsonTask } from "../../services/brain/runtime/BrainRuntime"
 import { buildScriptArchitectBrainTaskRequest } from "./scriptBrainRuntime"
 import { toScriptExportFilename } from "./scriptExport"
 import { formatScriptMarkdown, toScriptMarkdownFilename } from "./scriptMarkdownExport"
 import { buildImportedScript } from "./scriptImport"
+import { seedProjectScript } from "./scriptProjectHandoff"
 import { createSuperToolActionPacket } from "../../services/superToolActionPackets"
 import { resolveWorkspaceContentBuildToolContext } from "../../services/asset-engine/ToolContext"
 import {
@@ -42,6 +43,7 @@ import type {
  ChapterInput,
  FragmentMode,
  GeneratedScript,
+ Project,
  ReferenceLink,
  ScriptFragment,
  ScriptPacing,
@@ -121,18 +123,20 @@ export interface ScriptArchitectController {
  startNewDraft: () => void
 }
 
-export const useScriptArchitect = (): ScriptArchitectController => {
+export const useScriptArchitect = (source?: Project, scope?: string): ScriptArchitectController => {
  const { brain, emitSignal } = useBrain()
+ const toolBrain = useMemo(() => source ? { ...brain, activeProjectId: source.id } : brain, [brain, source?.id])
 
- // Restore the autosaved draft on first render so a reload never costs a brief.
- const restored = useRef(readScriptProjectState())
+ // The routed editor is keyed by scope, so drafts never follow a different project.
+ const [restored] = useState(() => readScriptProjectState(scope))
+ const [seed] = useState(() => !restored && source ? seedProjectScript(source) : null)
  const [project, setProject] = useState<ScriptProject>(
-  () => restored.current?.project || emptyScriptProject(),
+  () => restored?.project || seed?.project || emptyScriptProject(),
  )
- const [result, setResult] = useState<GeneratedScript | null>(() => restored.current?.result || null)
- const [restoredFromDraft] = useState(() => Boolean(restored.current))
- const [drafts, setDrafts] = useState<ScriptDraftV1[]>(() => readScriptVault())
- const [draftName, setDraftName] = useState(() => restored.current?.name || "")
+ const [result, setResult] = useState<GeneratedScript | null>(() => restored?.result || seed?.result || null)
+ const restoredFromDraft = Boolean(restored)
+ const [drafts, setDrafts] = useState<ScriptDraftV1[]>(() => readScriptVault(scope))
+ const [draftName, setDraftName] = useState(() => restored?.name || "")
  const [loading, setLoading] = useState(false)
  const [error, setError] = useState<string | null>(null)
  const [status, setStatus] = useState<string | null>(null)
@@ -152,11 +156,11 @@ export const useScriptArchitect = (): ScriptArchitectController => {
  // Debounced autosave: every keystroke would thrash localStorage.
  useEffect(() => {
   const timer = window.setTimeout(
-   () => writeScriptProjectState(project, result),
+   () => writeScriptProjectState(project, result, scope),
    AUTOSAVE_DEBOUNCE_MS,
   )
   return () => window.clearTimeout(timer)
- }, [project, result])
+ }, [project, result, scope])
 
  const sectionPinOptions = useMemo<SectionPinOption[]>(() => {
   const options: SectionPinOption[] = [{ id: "", label: "Unpinned" }]
@@ -257,13 +261,13 @@ export const useScriptArchitect = (): ScriptArchitectController => {
   setError(null)
   setStatus(null)
   try {
-   const contentContext = resolveWorkspaceContentBuildToolContext(brain, "creator-canvas-os", ["script"])
-   const generated = await generateScript(project, budget, brain, async ({ userText, systemInstruction, responseSchema }) => {
+   const contentContext = resolveWorkspaceContentBuildToolContext(toolBrain, "creator-canvas-os", ["script"])
+   const generated = await generateScript(project, budget, toolBrain, async ({ userText, systemInstruction, responseSchema }) => {
     const task = buildScriptArchitectBrainTaskRequest({
      userText,
      systemInstruction,
      responseSchema,
-     projectId: brain.activeProjectId || null,
+     projectId: toolBrain.activeProjectId || null,
      contentBuildId: contentContext?.contentBuildId || null,
      visibleContext: {
       tool: "script-architect",
@@ -292,7 +296,7 @@ export const useScriptArchitect = (): ScriptArchitectController => {
   } finally {
    setLoading(false)
   }
- }, [project, budget, brain])
+ }, [project, budget, toolBrain])
 
  /** Edits to the delivered script are the creator's; counts and checks follow them. */
  const updateSectionScript = useCallback((sectionId: string, script: string) => {
@@ -406,10 +410,10 @@ export const useScriptArchitect = (): ScriptArchitectController => {
  }, [])
 
  const saveDraft = useCallback(() => {
-  const next = saveScriptDraft(draftName, project, result)
+  const next = saveScriptDraft(draftName, project, result, scope)
   setDrafts(next)
   setStatus(`Saved "${next[0]?.name || draftName}" to the script vault.`)
- }, [draftName, project, result])
+ }, [draftName, project, result, scope])
 
  const loadDraft = useCallback(
   (id: string) => {
@@ -424,22 +428,22 @@ export const useScriptArchitect = (): ScriptArchitectController => {
  )
 
  const deleteDraft = useCallback((id: string) => {
-  setDrafts(removeScriptDraft(id))
- }, [])
+  setDrafts(removeScriptDraft(id, scope))
+ }, [scope])
 
  const startNewDraft = useCallback(() => {
-  setProject(emptyScriptProject())
+  setProject(source ? seedProjectScript(source).project : emptyScriptProject())
   setResult(null)
   setDraftName("")
   setError(null)
-  clearScriptProjectState()
+  clearScriptProjectState(scope)
   setStatus("Started a new script. Saved drafts are untouched.")
- }, [])
+ }, [scope, source])
 
  const savePacket = useCallback(async () => {
   if (!result) return
   const title = project.topic.trim() || "Untitled script"
-  const contentContext = resolveWorkspaceContentBuildToolContext(brain, "creator-canvas-os", ["script"])
+  const contentContext = resolveWorkspaceContentBuildToolContext(toolBrain, "creator-canvas-os", ["script"])
   const locked = lockSummary
   const confidence =
    locked.altered === 0 && result.groundingNotes.length === 0 && result.assumptions.length <= 1
@@ -532,7 +536,7 @@ export const useScriptArchitect = (): ScriptArchitectController => {
 
   await emitSignal("SCRIPT_ARCHITECT", "SCRIPT_PACKET_CREATED", packet)
   setStatus("Script packet saved with Vault artifact, workflow chain, and Brain signal.")
- }, [result, project, budget, reconciliation, lockSummary, emitSignal, brain])
+ }, [result, project, budget, reconciliation, lockSummary, emitSignal, toolBrain])
 
  return {
   project,
