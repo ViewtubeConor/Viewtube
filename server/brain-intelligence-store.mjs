@@ -119,6 +119,7 @@ export const initBrainIntelligenceStore = async () => {
     });
     let client;
     let transactionStarted = false;
+    let initializationSucceeded = false;
     try {
       client = await candidate.connect();
       await client.query("BEGIN");
@@ -134,12 +135,13 @@ export const initBrainIntelligenceStore = async () => {
       transactionStarted = false;
       pool = candidate;
       initialized = true;
+      initializationSucceeded = true;
     } catch (error) {
       if (transactionStarted && client) await client.query("ROLLBACK").catch(() => undefined);
-      await candidate.end().catch(() => undefined);
       throw error;
     } finally {
       client?.release();
+      if (!initializationSucceeded) await candidate.end().catch(() => undefined);
     }
   })();
   try {
