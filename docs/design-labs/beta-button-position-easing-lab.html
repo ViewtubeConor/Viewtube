@@ -50,7 +50,10 @@
   .btn:focus-visible { outline: 2px solid white; outline-offset: 4px; }
   .btn.secondary { background: #e8edf2; color: #171a1e; }
   .btn.dark { background: #343b44; color: #f5f7f9; border-color: #69737f; }
-  .split { display: inline-flex; align-items: stretch; gap: 0; }
+  .split { --tx: 0px; --ty: 0px; display: inline-flex; align-items: stretch; gap: 0; transform: translate(var(--tx), var(--ty)); transition-property: transform; transition-duration: var(--return-time); transition-timing-function: var(--return-ease); }
+  .split:hover { --tx: -2.5px; --ty: -2.5px; transition-duration: var(--hover-time); transition-timing-function: var(--hover-ease); }
+  .split:active { --tx: -5px; --ty: -5px; transition-duration: var(--press-time); transition-timing-function: var(--press-ease); }
+  .split .btn { transform: none; transition: none; }
   .split .btn:first-child { border-radius: 4px 0 0 4px; }
   .split .btn:last-child { border-radius: 0 4px 4px 0; border-left: 1px solid rgb(14 17 20 / 35%); padding-inline: 12px; }
   .icon-btn { width: 42px; min-width: 42px; height: 42px; min-height: 42px; padding: 0; display: inline-grid; place-items: center; font-size: 18px; }
