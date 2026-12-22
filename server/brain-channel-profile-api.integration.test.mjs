@@ -9,6 +9,7 @@ const DATABASE_URL = String(process.env.DATABASE_URL || "").trim();
 const enabled = Boolean(DATABASE_URL);
 const STORE_MODULE_URL = new URL("./brain-intelligence-store.mjs", import.meta.url).href;
 const API_MODULE_URL = new URL("../api/brain-intelligence.mjs", import.meta.url).href;
+const ACCOUNT_MODULE_URL = new URL("./account-store.mjs", import.meta.url).href;
 const createdUserIds = new Set();
 let pool;
 
@@ -20,6 +21,7 @@ const runChild = (source, envValues = {}) => new Promise((resolve, reject) => {
       DATABASE_SSL: "false",
       BRAIN_STORE_MODULE_URL: STORE_MODULE_URL,
       BRAIN_API_MODULE_URL: API_MODULE_URL,
+      BRAIN_ACCOUNT_MODULE_URL: ACCOUNT_MODULE_URL,
       ...envValues,
     },
     stdio: ["ignore", "pipe", "pipe"],
@@ -52,8 +54,8 @@ const ensureDatabase = async () => {
 
 const seedConnectedAccount = async (channelId) => {
   const seeded = await runChild(`
-    const account = await import("../server/account-store.mjs");
-    const suffix = crypto.randomUUID().replace(/-/g, "");
+    const account = await import(process.env.BRAIN_ACCOUNT_MODULE_URL);
+    const suffix = process.env.BRAIN_TEST_SUFFIX;
     const googleSubject = "brain-api-it-" + suffix;
     const userId = await account.resolveGoogleAccount({
       googleSubject,
@@ -68,7 +70,7 @@ const seedConnectedAccount = async (channelId) => {
     });
     const session = await account.createAccountSession(userId);
     process.stdout.write(JSON.stringify({ userId, token: session.token }));
-  `, { BRAIN_TEST_CHANNEL_ID: channelId });
+  `, { BRAIN_TEST_CHANNEL_ID: channelId, BRAIN_TEST_SUFFIX: randomUUID().replace(/-/g, "") });
   createdUserIds.add(seeded.userId);
   return seeded;
 };
