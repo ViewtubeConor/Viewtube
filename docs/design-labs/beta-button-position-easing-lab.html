@@ -193,7 +193,8 @@ footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--studio
     if (!surface || event.button !== 0 || surface.querySelector(":disabled")) return;
     const previous = releaseTimers.get(surface);
     if (previous) clearTimeout(previous);
-    if (event.pointerType === "touch") surface.setAttribute("data-touch-input", "true");\n    else surface.removeAttribute("data-touch-input");\n    surface.setAttribute("data-press-holding", "true");
+    if (event.pointerType === "touch") surface.setAttribute("data-touch-input", "true");
+    else surface.removeAttribute("data-touch-input");\n    surface.setAttribute("data-press-holding", "true");
   });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
     lab.addEventListener(name, event => {
