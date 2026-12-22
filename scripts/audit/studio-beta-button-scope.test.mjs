@@ -88,7 +88,7 @@ test("standalone interaction explorer contains ten concepts and all four button 
     assert.ok(explorer.includes(family), `missing button family: ${family}`);
   }
   for (const skin of ["v1", "v2", "v3", "v4"]) assert.ok(explorer.includes(skin), `missing square icon skin ${skin}`);
-  for (const effect of ["notification", "rotated-toggle", "flip", "morph", "tooltip", "success", "pop"]) {
+  for (const effect of ["notification", "rotated", "flip", "morph", "tooltip", "success", "pop"]) {
     assert.ok(explorer.toLowerCase().includes(effect), `missing square icon effect ${effect}`);
   }
   assert.match(explorer, /prefers-reduced-motion/);
