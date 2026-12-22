@@ -97,7 +97,8 @@
     "test:gemini-sdk": "node --test scripts/audit/gemini-sdk-compat.test.mjs",
     "test:task-index-backup": "node --test scripts/audit/task-index-backup-contract.test.mjs",
     "test:studio-value-toggle-cycle": "node --test scripts/audit/studio-value-toggle-cycle.test.mjs",
-    "audit:prompt-registry-governance": "node scripts/audit/prompt-registry-governance.mjs"
+    "audit:prompt-registry-governance": "node scripts/audit/prompt-registry-governance.mjs",
+    "test:beta-button-position-lab": "node --test scripts/audit/beta-button-position-easing-lab.test.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
