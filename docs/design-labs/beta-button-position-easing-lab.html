@@ -52,7 +52,7 @@ h2 { margin: 0; font-size: 16px; font-weight: 1000; letter-spacing: -.02em; text
 }
 .motion-surface:is(:hover, [data-press-holding="true"]) { transition-duration: var(--hover-duration); transition-timing-function: var(--hover-curve); }
 .motion-surface:is(:active, [data-press-holding="true"]) { translate: -5px -5px; transition-duration: var(--press-duration); transition-timing-function: var(--press-curve); }
-.motion-surface:hover:not(:active):not([data-press-holding="true"]) { translate: -2.5px -2.5px; }
+.motion-surface:hover:not(:active):not([data-press-holding="true"]):not([data-touch-input="true"]) { translate: -2.5px -2.5px; }
 .studio-button {
   display: inline-flex;
   align-items: center;
@@ -193,7 +193,7 @@ footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--studio
     if (!surface || event.button !== 0 || surface.querySelector(":disabled")) return;
     const previous = releaseTimers.get(surface);
     if (previous) clearTimeout(previous);
-    surface.setAttribute("data-press-holding", "true");
+    if (event.pointerType === "touch") surface.setAttribute("data-touch-input", "true");\n    else surface.removeAttribute("data-touch-input");\n    surface.setAttribute("data-press-holding", "true");
   });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
     lab.addEventListener(name, event => {
