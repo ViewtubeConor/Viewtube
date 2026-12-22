@@ -72,3 +72,24 @@ test("the beta sheet is imported without displacing the final geometry owners", 
   assert.ok(at("./studio-split-icon-section.css") < at("./studio-split-button-geometry.css"), "icon sections must precede split perimeters")
   assert.ok(at("./studio-split-button-geometry.css") < at("./studio-text-caret.css"), "the caret stays the final control layer")
 })
+
+
+test("beta button geometry uses the approved five-pixel rest and 2.5-pixel hover", () => {
+  const beta = sheets.find((sheet) => sheet.name === BETA);
+  assert.match(beta.css, /--vt-beta-button-lift:\s*5px/);
+  assert.match(beta.css, /--vt-beta-button-hover-lift:\s*2\.5px/);
+  assert.match(beta.css, /--vt-beta-button-timing:\s*120ms cubic-bezier\(\.2, \.8, \.2, 1\)/);
+});
+
+test("standalone interaction explorer contains ten concepts and all four button families", () => {
+  const explorer = fs.readFileSync(path.join(root, "docs", "design-labs", "beta-button-spring-lab.html"), "utf8");
+  assert.equal((explorer.match(/\['0[1-9]'|\['10'/g) ?? []).length, 10);
+  for (const family of ["Primary button", "Split action", "Square icon", "Circle icon"]) {
+    assert.ok(explorer.includes(family), `missing button family: ${family}`);
+  }
+  for (const skin of ["v1", "v2", "v3", "v4"]) assert.ok(explorer.includes(skin), `missing square icon skin ${skin}`);
+  for (const effect of ["notification", "rotated-toggle", "flip", "morph", "tooltip", "success", "pop"]) {
+    assert.ok(explorer.toLowerCase().includes(effect), `missing square icon effect ${effect}`);
+  }
+  assert.match(explorer, /prefers-reduced-motion/);
+});
