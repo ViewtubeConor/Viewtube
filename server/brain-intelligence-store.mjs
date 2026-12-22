@@ -117,13 +117,29 @@ export const initBrainIntelligenceStore = async () => {
       ssl: process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false" },
       max: Math.max(2, Number(process.env.DATABASE_POOL_SIZE || 8)),
     });
+    let client;
+    let transactionStarted = false;
     try {
-      await candidate.query(schemaSql);
+      client = await candidate.connect();
+      await client.query("BEGIN");
+      transactionStarted = true;
+      // Serialize schema bootstrap across separate Node processes, not only
+      // concurrent requests sharing this module instance.
+      await client.query(
+        "SELECT pg_advisory_xact_lock(hashtext($1))",
+        ["viewtube-brain-intelligence-schema-v1"],
+      );
+      await client.query(schemaSql);
+      await client.query("COMMIT");
+      transactionStarted = false;
       pool = candidate;
       initialized = true;
     } catch (error) {
+      if (transactionStarted && client) await client.query("ROLLBACK").catch(() => undefined);
       await candidate.end().catch(() => undefined);
       throw error;
+    } finally {
+      client?.release();
     }
   })();
   try {
