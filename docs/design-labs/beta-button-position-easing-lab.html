@@ -194,7 +194,8 @@ footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--studio
     const previous = releaseTimers.get(surface);
     if (previous) clearTimeout(previous);
     if (event.pointerType === "touch") surface.setAttribute("data-touch-input", "true");
-    else surface.removeAttribute("data-touch-input");\n    surface.setAttribute("data-press-holding", "true");
+    else surface.removeAttribute("data-touch-input");
+    surface.setAttribute("data-press-holding", "true");
   });
   for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
     lab.addEventListener(name, event => {
