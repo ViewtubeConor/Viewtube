@@ -53,7 +53,7 @@ import {
  type VaultWorkspaceSort,
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
-import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
+import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, setProjectsOnPending, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
 import { buildVaultGroupTree, getVaultGroupPath, listVaultGroups } from "../services/vaultGroups"
@@ -294,7 +294,7 @@ const CreatorVaultOS: React.FC = () => {
  const [pending, setPending] = useState<PendingVaultImport[]>([])
  const [importTrayOpen, setImportTrayOpen] = useState(false)
  const [skipReview, setSkipReview] = useState(false)
- const [importProjectId, setImportProjectId] = useState("")
+ const [importProjectIds, setImportProjectIds] = useState<string[]>([])
  const [importTags, setImportTags] = useState<string[]>(["imported"])
  const [importGroupIds, setImportGroupIds] = useState<string[]>([])
  const [importTagDraft, setImportTagDraft] = useState("")
@@ -303,6 +303,7 @@ const CreatorVaultOS: React.FC = () => {
  const [tagEditMode, setTagEditMode] = useState(false)
  const [editingTagKey, setEditingTagKey] = useState<string | null>(null)
  const [bulkGroupIds, setBulkGroupIds] = useState<string[]>([])
+ const [bulkProjectIds, setBulkProjectIds] = useState<string[]>([])
  const [pendingSelectedIds, setPendingSelectedIds] = useState<string[]>([])
  const [importSummary, setImportSummary] = useState<string | null>(null)
  const pendingSourceFilesRef = useRef<Map<string, File>>(new Map())
@@ -1104,13 +1105,14 @@ const CreatorVaultOS: React.FC = () => {
  const stageFiles = async (
   files: FileList | File[] | null,
   forcedTags: string[] = [],
-  overrides: { tags?: string[]; groupIds?: string[]; projectId?: string | null; projectName?: string | null } = {},
+  overrides: { tags?: string[]; groupIds?: string[]; projectId?: string | null; projectIds?: string[]; projectName?: string | null } = {},
  ) => {
   if (!files?.length) return
   const filesToStage = Array.from(files)
   const initialTags = Array.from(new Set([...(overrides.tags ?? importTags), ...forcedTags]))
   const groupsForStage = overrides.groupIds ?? importGroupIds
-  const projectForStageId = overrides.projectId ?? (importProjectId || null)
+  const projectForStageIds = overrides.projectIds ?? (overrides.projectId ? [overrides.projectId] : importProjectIds)
+  const projectForStageId = overrides.projectId ?? projectForStageIds[0] ?? null
   const projectForStage = overrides.projectName ?? brain.projects.find((project) => project.id === projectForStageId)?.name ?? null
   setImportSummary(null)
   const prepared = await Promise.all(filesToStage.map(async (file) => {
@@ -1200,7 +1202,7 @@ const CreatorVaultOS: React.FC = () => {
       groupId: groupsForStage[0] || null,
       projectId: projectForStageId,
       projectName: projectForStage,
-      projectIds: projectForStageId ? [projectForStageId] : [],
+      projectIds: projectForStageIds,
      },
     )
     return { ...pendingItem, groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
@@ -1224,7 +1226,7 @@ const CreatorVaultOS: React.FC = () => {
         groupId: groupsForStage[0] || null,
         projectId: projectForStageId,
         projectName: projectForStage,
-        projectIds: projectForStageId ? [projectForStageId] : [],
+        projectIds: projectForStageIds,
        },
       ),
       groupId: groupsForStage[0] || null,
@@ -1899,14 +1901,21 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const applyPendingTagsAndGroups = (ids: string[] | null) => {
-  if (!bulkTagDraft.trim() && !bulkGroupIds.length) return
-  setPending((current) => addGroupsToPending(
-   addTagsToPending(current, ids, bulkTagDraft.trim() ? [bulkTagDraft.trim()] : []),
+  if (!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length) return
+  const projectName = brain.projects.find((project) => project.id === bulkProjectIds[0])?.name || null
+  setPending((current) => setProjectsOnPending(
+   addGroupsToPending(
+    addTagsToPending(current, ids, bulkTagDraft.trim() ? [bulkTagDraft.trim()] : []),
+    ids,
+    bulkGroupIds,
+   ),
    ids,
-   bulkGroupIds,
+   bulkProjectIds,
+   projectName,
   ))
   if (ids) setPendingSelectedIds([])
   setBulkTagDraft("")
+  setBulkProjectIds([])
  }
 
  const rejectPending = (id: string) => {
@@ -2095,8 +2104,8 @@ const CreatorVaultOS: React.FC = () => {
      pendingSelectedIds={pendingSelectedIds}
      onPendingSelectedIdsChange={setPendingSelectedIds}
      stageFiles={stageFiles}
-     importProjectId={importProjectId}
-     onImportProjectIdChange={setImportProjectId}
+     importProjectIds={importProjectIds}
+     onImportProjectIdsChange={setImportProjectIds}
      importGroupIds={importGroupIds}
      onImportGroupIdsChange={setImportGroupIds}
      skipReview={skipReview}
@@ -2112,6 +2121,8 @@ const CreatorVaultOS: React.FC = () => {
      onBulkTagDraftChange={setBulkTagDraft}
      bulkGroupIds={bulkGroupIds}
      onBulkGroupIdsChange={setBulkGroupIds}
+     bulkProjectIds={bulkProjectIds}
+     onBulkProjectIdsChange={setBulkProjectIds}
      applyPendingTagsAndGroups={applyPendingTagsAndGroups}
      patchPending={patchPending}
      togglePendingTag={togglePendingTag}
