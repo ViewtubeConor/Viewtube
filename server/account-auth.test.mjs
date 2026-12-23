@@ -162,7 +162,7 @@ test("Simple Auth compatibility aliases are not claimed by Account Auth", async 
     });
     assert.equal(sessionHandled, false, "session compatibility route belongs to Simple Auth");
 
-    const startHandled = await (await import("./account-auth.mjs")).handleAccountRoute({
+    const startHandled = await handleAccountRoute({
       req: { headers: {} },
       res: makeResponse(),
       method: "POST",
@@ -173,7 +173,7 @@ test("Simple Auth compatibility aliases are not claimed by Account Auth", async 
     });
     assert.equal(startHandled, false, "Google start compatibility route belongs to Simple Auth");
 
-    const logoutHandled = await (await import("./account-auth.mjs")).handleAccountRoute({
+    const logoutHandled = await handleAccountRoute({
       req: { headers: { cookie: "" } },
       res: makeResponse(),
       method: "POST",
