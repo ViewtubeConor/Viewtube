@@ -59,6 +59,6 @@
 - [src/services/youtube/apiCapabilityRegistry.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/youtube/apiCapabilityRegistry.ts)
 - [api/youtube/_route.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/api/youtube/_route.mjs)
 - [server/simple-youtube.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-youtube.mjs)
-- [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2427973d8f9f31a0a06e15f67a2/server/simple-analytics.mjs)
+- [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/4a50faf067a05d6d77d6c230fcaa7e20cf94a42a/server/simple-analytics.mjs)
 - [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2427973d8f9f31a0a06e15f67a2/server/simple-reporting.mjs)
 - [public/privacy.html](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/public/privacy.html)
