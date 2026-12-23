@@ -27,10 +27,13 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
 
   const allCollections = listVaultCollections()
   const brandKitIds = new Set(allCollections.filter((collection) => collection.role === "brand-kit").map((collection) => collection.id))
-  for (const asset of listVaultAssets()) {
-    if (asset.groupId && brandKitIds.has(asset.groupId)) updateVaultAsset(asset.id, { groupId: null })
+  const removedBrandKitGroupIds = new Set<string>()
+  for (const id of brandKitIds) {
+    deleteVaultGroupTree(id).forEach((removedId) => removedBrandKitGroupIds.add(removedId))
   }
-  for (const id of brandKitIds) deleteVaultGroupTree(id)
+  for (const asset of listVaultAssets()) {
+    if (asset.groupId && removedBrandKitGroupIds.has(asset.groupId)) updateVaultAsset(asset.id, { groupId: null })
+  }
 
   const collections = allCollections.filter((collection) => collection.role === "standard")
   const seeded = seedGroupsFromManualCollections(
