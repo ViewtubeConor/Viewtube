@@ -116,6 +116,7 @@ export interface VaultWorkspaceState {
 }
 
 const STORAGE_KEY = "vt_creator_vault_workspace_v1"
+const IMPORT_MODULE_RESTORE_FLAG_KEY = "vt_creator_vault_import_module_restore_v1"
 
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
@@ -203,15 +204,17 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
     ? [...items.slice(0, libraryIndex + 1), "import-tags", ...items.slice(libraryIndex + 1)]
     : ["asset-library", "import-tags", ...items]
   }
-  visibleModules = placeImportAfterLibrary(visibleModules)
+  const restoreImportModule = localStorage.getItem(IMPORT_MODULE_RESTORE_FLAG_KEY) !== "done"
+  if (restoreImportModule) visibleModules = placeImportAfterLibrary(visibleModules)
   const storedOrder = normalizeModules(orderSeed)
   const moduleOrderRaw = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
    ? storedOrder
    : [...DEFAULT_VAULT_MODULE_ORDER]
   const strippedOrder = stripRetired(moduleOrderRaw)
-  const moduleOrder = placeImportAfterLibrary(
-   strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER],
-  )
+  const moduleOrder = restoreImportModule
+   ? placeImportAfterLibrary(strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
+   : (strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
+  if (restoreImportModule) localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
 
   const rawOperationsMode = String(parsed.assetOperationsMode || "")
   const assetOperationsMode: VaultAssetOperationsMode = (
@@ -259,6 +262,7 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
 export const writeVaultWorkspaceState = (state: VaultWorkspaceState): void => {
  if (!canUseStorage()) return
  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+ localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
 }
 
 /** Add a contextual module to the current visible set without reordering or duplicating existing entries. */
