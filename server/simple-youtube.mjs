@@ -221,16 +221,15 @@ export const listOwnedVideos = async ({ req }) => {
     pageToken = page.nextPageToken || "";
   } while (pageToken);
 
-  const items = [];
-  for (const ids of chunk(videoIds, 50)) {
+  const detailPages = await mapWithConcurrency(chunk(videoIds, 50), 3, async (ids) => {
     const params = new URLSearchParams({
       part: "snippet,statistics,contentDetails,status",
       id: ids.join(","),
       maxResults: "50",
     });
-    const page = await googleJson(userId, `${BASE}/videos?${params.toString()}`);
-    items.push(...(page.items || []));
-  }
+    return googleJson(userId, `${BASE}/videos?${params.toString()}`);
+  });
+  const items = detailPages.flatMap((page) => page?.items || []);
 
   const rank = new Map(videoIds.map((id, index) => [id, index]));
   items.sort((a, b) => (rank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
