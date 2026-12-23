@@ -34,6 +34,8 @@ The work extends the existing Asset Engine, Generation Store, Vault and ContentB
 - Existing task references from the feature reconciliation: FTR-007 references `vt-1661`, `vt-1668`, `vt-1689`, `vt-2588`; FTR-009 references `vt-2804`, `vt-2807`, `vt-1682`, `vt-1683`, `vt-1689`. These are leads for reconciliation, not a declaration of current task status or a complete task mapping.
 - Existing prior art: `ideas/MASTER_IDEAS.md` includes the consolidated target `SYSTEM:ASSET-ENGINE-VAULT-IDENTITY-LINEAGE-CONTRACT`, marked UNREVIEWED / CONSOLIDATED. Do not create a duplicate idea.
 - Existing generation migration work: `tasks/p1-canonical-system-integration/workstreams/gemini-governance/plan.md` records multiple remaining producer families and incomplete ingestion/provenance parity.
+- Open PR #312 (`fix/gemini-modality-aware-generation-routing-2026-12-23`, base `fix/studio-controls-regression-recovery-2026-10-31`) adds bounded in-memory diagnostic receipts for completed Gemini calls and modality-aware routing. It is not merged at this review point and its receipts are not durable assets, GenerationRecords or OperationRecords; reconcile its final state before migrating affected producers.
+- Open PR #257, **Vault Primitives**, is explicitly not an integration dependency and must not be merged as part of this work. Treat any relevant content only as donor material after exact source comparison; do not wholesale merge it.
 - Current source anchors: `src/services/assetEngine.ts`, `src/services/generationStore.ts`, `src/services/vaultAdapter.ts`, `src/services/asset-engine/ContentBuildRepository.ts`, `src/types.ts`.
 
 ### Convergence decision
