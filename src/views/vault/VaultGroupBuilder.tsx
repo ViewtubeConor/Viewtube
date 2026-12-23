@@ -148,10 +148,10 @@ export const VaultGroupBuilder: React.FC<Props> = ({
     <div className="text-[10px] font-black uppercase opacity-60">{tree.length} folders</div>
    </div>
    <div className="mt-2 flex flex-col gap-1">
-    <StudioButton className="w-full" sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} onClick={() => selectGroup([])}>
+    <StudioButton className="w-full" sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} aria-pressed={!selectedGroupIds.length} onClick={() => selectGroup([])}>
      <span className="flex w-full items-center justify-between gap-2"><span>All Assets</span><span>{assets.length}</span></span>
     </StudioButton>
-    <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} onClick={() => selectGroup(["ungrouped"])}>
+    <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} aria-pressed={selectedGroupIds.includes("ungrouped")} onClick={() => selectGroup(["ungrouped"])}>
      <span className="flex w-full items-center justify-between gap-2"><span>Ungrouped</span><span>{counts.get("ungrouped") || 0}</span></span>
     </StudioButton>
     {tree.map((group) => (
@@ -160,6 +160,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
       className="w-full"
       sizeVariant="compact"
       tone={selectedGroupIds.includes(group.id) ? "accent" : "neutral"}
+      aria-pressed={selectedGroupIds.includes(group.id)}
       onClick={() => toggleGroup(group.id)}
      >
       <span className="flex w-full min-w-0 items-center justify-between gap-2">
