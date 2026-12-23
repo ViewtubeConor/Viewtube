@@ -152,3 +152,64 @@ The new submission is **not ready** until all are true:
 ## Evidence provenance
 
 This disposition is based on the full text of the Google reviewer notices pasted by the user in the conversation on 2026-12-23. No email headers, timestamps, attachments, or Console screenshots were supplied; do not invent them.
+
+
+## Source-grounded recording shot map — 2026-12-23
+
+This is a preparation checklist, not approval of the final scope set. It reflects the source currently present on default branch head `c06ba8a3a484a56b17422ceec65bbcd9a5d9e3c7`. Record only features enabled in the exact build submitted for review.
+
+### OAuth flow A — Simple Auth public browser flow
+
+Source: `server/simple-auth.mjs` `CORE_SCOPES`; public flat and compatibility routes are owned by Simple Auth after PR #309.
+
+The flow requests identity scopes (`openid`, `profile`, `email`) plus:
+- `youtube.readonly`
+- `youtube.force-ssl`
+- `yt-analytics.readonly`
+- `yt-analytics-monetary.readonly`
+
+Record:
+1. ViewTube homepage and the account state before connection.
+2. Start the Simple Auth sign-in flow.
+3. Set Google's consent UI language to English; show the entire consent screen and every requested permission.
+4. Grant access and return to ViewTube.
+5. Show the connected channel and owned video/playlist inventory (read-only YouTube access).
+6. Show comment threads and comments, then one real creator-initiated comment action if safe (reply, moderate or mark spam). Comment read methods also require `youtube.force-ssl`, not merely `youtube.readonly`.
+7. Show an actual playlist add/remove or video metadata update only if that operation is enabled in the submitted build; these are force-SSL operations.
+8. Show standard Analytics metrics (views/watch time/engagement) separately from monetary/revenue metrics. Revenue calls require both Analytics read and monetary Analytics grants.
+9. Show the disconnect/revoke action and the post-disconnect state.
+
+### OAuth flow B — Account-intent connection flow
+
+Source: `server/account-auth.mjs` `GOOGLE_SCOPES`; frontend callers include account-intent start and channel connection. This is distinct from Simple Auth and must not be silently merged in the demo if it remains reachable in production.
+
+The flow requests identity scopes plus:
+- `youtube.readonly`
+- `youtube.force-ssl`
+- `youtube.upload`
+- `yt-analytics.readonly`
+- `yt-analytics-monetary.readonly`
+- `youtubepartner` only when `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED === "true"`
+
+Record the full consent workflow separately using a clean test account or a carefully reset grant state so previously granted permissions do not hide the consent list. Then demonstrate:
+1. The account-intent reason (sign-up, log-in, connect or reconnect) and the full English consent screen.
+2. Upload Manager only if upload remains requested and is production-ready: select a harmless test video, show metadata and upload completion. This is the feature tied to `youtube.upload`.
+3. Partner/content-owner discovery only if the production flag is enabled and the feature is reachable: show the content-owner selection/use flow. Do not record or request `youtubepartner` if the feature is disabled or not part of the final approved build.
+4. The same channel/video, comment, Analytics, monetary Analytics and disconnect evidence as relevant to this flow's actual enabled UI.
+
+### Shared recording rules
+
+- Capture the full consent screen, not a cropped permission summary; the language selector must visibly be English.
+- Do not expose OAuth codes, access/refresh tokens, secrets, private channel data, or personal information belonging to unrelated users.
+- Use a dedicated test Google account and test channel with harmless content; prepare a safe upload file and reversible test edits.
+- Show each requested scope being used by the actual feature. Do not show a feature as proof of a scope if the call is not actually executed in the recording.
+- If both flows remain active, show both. If the final architecture removes one flow, update this script and the exact-scope evidence before recording.
+- The historical six-scope list in Google's prior email is not the final approved set. The demo must reflect the exact final production authorization requests and the matching live Cloud Console Data Access list.
+
+### Preconditions still requiring external evidence
+
+- Confirm which OAuth client ID each flow uses in production and the deployed commit SHA.
+- Confirm the production value of `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED`.
+- Confirm the exact granted scopes returned by each production OAuth token exchange.
+- Confirm the live Data Access scope list and Google classifications for that exact project/client.
+- Complete the method-level scope policy tests and route audit before claiming every feature/scope mapping is certified.

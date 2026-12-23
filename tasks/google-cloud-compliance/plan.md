@@ -406,3 +406,29 @@ The prior Google review correspondence has now been supplied and recorded in `GO
 **Phase 6 — demo requirements clarified:** show each active consent flow; complete consent screen with language set to English; exact final scope list; real app use of every retained scope. The six scopes listed in Google's historical demo request are not automatically the final scope set. Least privilege takes precedence; any scope removed from the final submission must no longer be requested or configured for that OAuth client.
 
 **Next execution order:** (1) exhaustive route/client/scope tracing and production flow selection; (2) tests and canonical scope-policy design; (3) verified privacy data-protection audit and policy revision; (4) staging test and new demo; (5) live Console exact-match reconciliation; (6) new verification submission. Do not change production scopes or Console settings until the feature audit and client mapping are complete.
+
+
+---
+
+## Current-head reconciliation update — 2026-12-23
+
+- PR #308 (compliance domain and evidence package) is merged.
+- PR #309 (Simple Auth compatibility alias ownership) is merged. The public compatibility aliases now resolve to Simple Auth in the monolithic server as they already did through Vercel rewrites. The separate account-intent endpoint remains active.
+- Current default-branch source inspection at `c06ba8a3a484a56b17422ceec65bbcd9a5d9e3c7` confirms shared scope enforcement in `simple-google-client.mjs` / `google-scope-policy.mjs`, explicit guards in Account Auth, and a separate monetary Analytics scope check. This supersedes the earlier claim that the typed API route family had no application-side scope enforcement.
+- The enforcement map is not yet a final certification: the generic YouTube method classifier, direct-fetch Account Auth operations, content-owner context and all endpoint-to-feature links still require exhaustive method-level verification.
+- PR #309 release-gates run 51439191569 failed overall on existing Studio Controls / Brain / Vault / TypeScript failures. The `account:test` step was skipped after an earlier focused-contract failure, so the newly added alias test has not been proven by that run. Dedicated account tests and green release gates remain open.
+- The server-side token storage implementation provides source evidence for AES-256-GCM ciphertext and production encryption-key requirement, but the privacy policy still describes localStorage token storage. The legacy implicit transport is explicitly opt-in/non-production in source; the actual deployed transport selection still needs environment/deployment evidence.
+
+**Updated status:** Phase 0 and Phase 1 remain PARTIAL. The source-level route and scope enforcement picture is more complete, but live Cloud Console state, production client/transport, exact granted scopes, final privacy policy and recording remain blocked by external evidence/access.
+
+No production scopes, Google Cloud settings, OAuth credentials, public privacy policy, deployment, demo recording or verification submission were changed.
+
+
+### Privacy-policy correction prepared — 2026-12-23
+
+The draft policy in this branch now corrects two source-confirmed inaccuracies:
+
+- Production builds cannot select the browser implicit-grant transport: `resolveAuthTransport` permits it only when explicitly opted into and `production === false`. Production Google OAuth tokens are therefore server-held, not browser-localStorage tokens.
+- Analytics results are cached in browser `localStorage`; the auth logout/disconnect path does not clear `yt_analytics_cache`. The policy now says that disconnect/logout does not delete this cache and discloses that the cache is not separately encrypted by ViewTube.
+
+The policy also explains the server-side AES-256-GCM token ciphertext and production encryption-key requirement, plus existing session and request protections. These statements are grounded in the current source. This is a proposed policy file change only: it has not been published or deployed, and must be checked against the actual production build, environment and public URL before submission.

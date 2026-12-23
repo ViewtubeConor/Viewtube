@@ -188,3 +188,69 @@ The flat routes are the explicit Simple Auth contract. The compatibility aliases
 6. Reconcile privacy disclosures only after deployed runtime selection and every remaining browser-storage consumer are verified.
 
 **Status:** source topology finding confirmed; no runtime behavior changed. No OAuth client, scope, production deployment, Cloud Console setting or privacy policy was modified.
+
+
+## 11. Post-merge current-head reconciliation — 2026-12-23
+
+**Repository default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Exact source head inspected:** `c06ba8a3a484a56b17422ceec65bbcd9a5d9e3c7`  
+**Merged compliance documentation:** PR [#308](https://github.com/ViewtubeConor/Viewtube/pull/308), merge commit `5809219a1db7a81d40ad1c0e3da9b437d937febb`.  
+**Merged route ownership fix:** PR [#309](https://github.com/ViewtubeConor/Viewtube/pull/309), merge commit `83dcac0ffd36009e05c89f7cbb27f4c2778a461a`.
+
+This section supersedes the earlier statements in Section 10 that PR #308 was open and that the public compatibility aliases were still intercepted by Account Auth. Both PRs are now merged.
+
+### Route ownership after PR #309
+
+The Account Auth alias map no longer claims:
+- `/api/auth/google/start`
+- `/api/auth/session`
+- `/api/auth/logout`
+
+Simple Auth owns these compatibility aliases in the monolithic server, matching the existing Vercel rewrites. The distinct `POST /api/account/auth/start` account-intent flow remains owned by Account Auth. The two OAuth builders and scope arrays remain separate; PR #309 did not consolidate them or change scope requests.
+
+### Current source evidence for scope enforcement
+
+The earlier Section 8 finding that the typed API path had no application-side scope enforcement is stale and must not be repeated as a current finding. On the inspected head:
+
+- `server/simple-google-client.mjs` refuses to obtain a Google access token unless a non-empty scope requirement is supplied, checks the stored granted scopes with `assertGoogleScopes`, and applies the check before both cached-token use and refresh.
+- `googleJson` derives a requirement from the destination URL and HTTP method through `resolveGoogleScopeRequirement` before sending the upstream request.
+- `server/google-scope-policy.mjs` maps YouTube Data API read/write/upload operations, thumbnail upload alternatives, YouTube Analytics reports, and YouTube Reporting API routes; unknown Google API destinations fail closed.
+- `server/simple-youtube.mjs` uses the shared guard for its direct-fetch playlist removal and thumbnail upload paths by passing explicit requirements to `getServerGoogleAccessToken`.
+- `server/simple-analytics.mjs` additionally checks both Analytics read and monetary Analytics scopes when requested metrics are monetary. The shared Google client independently checks the Analytics read scope before the API call.
+- `server/simple-reporting.mjs` uses `googleJson` for Reporting API calls and passes an explicit Analytics-read requirement for direct report downloads and job deletion.
+- Older `/api/account/youtube/*` handlers use `requireGoogleScope` before direct Google fetches. The generic account Google proxy validates its destination and checks a resolved scope requirement before forwarding.
+- `server/google-scope-policy.test.mjs` contains unit tests for read, write, upload, thumbnail alternatives, Analytics, Reporting, missing-scope rejection and unknown-route fail-closed behavior.
+
+**Remaining scope-policy review:** this is meaningful enforcement evidence, but it is not yet a complete scope-to-method certification. The generic policy classifies YouTube Data API calls by HTTP verb (GET → `youtube.readonly`; non-GET → `youtube.force-ssl`) except the explicit video-upload and thumbnail-upload paths. The capability registry in `src/services/youtube/apiCapabilityRegistry.ts` remains a separate metadata registry and is not directly consumed by every route. The older Account Auth routes retain their own explicit guards. Exhaustively reconcile every direct fetch, API method, route and actual feature before treating this as a final scope matrix.
+
+### Current privacy-policy/source evidence
+
+- Server OAuth credential records store encrypted token ciphertext; the server auth implementations use AES-256-GCM helpers and require `ACCOUNT_TOKEN_ENCRYPTION_KEY` in production.
+- Server OAuth uses Authorization Code + PKCE, state/nonce validation, and HttpOnly session cookies with Secure in production and SameSite=Lax.
+- The browser legacy implicit-grant code still exists, but `authSession.ts` describes it as an opt-in non-production escape hatch. When server transport is active, legacy credential keys are purged. The exact production environment/transport selection is still not independently verified.
+- `public/privacy.html` still describes browser localStorage access-token storage and cached analytics. This may describe the legacy opt-in path, but it must be reconciled with the exact production transport and any active browser-side API consumers before the policy is rewritten. Do not remove those statements or claim the legacy path is unreachable without deployment evidence.
+
+### CI evidence for PR #309
+
+The release-gates run for PR #309 head `33cde3f189ef12ae41e23258526489e98d19c1f2` (run 51439191569) completed with overall **failure**. The production build and local-smoke jobs passed. The source-governance, focused-contracts, full-suite and static-quality jobs failed on unrelated existing Studio Controls, Brain/Vault contract and TypeScript issues. Importantly, the `npm run account:test` step was skipped because an earlier focused-contract step failed; therefore the new alias regression test was not executed by that run. Do not claim PR #309's new test passed. A targeted account-test run and green release gates remain required.
+
+### Current exit status
+
+- PR #308 and PR #309 are merged.
+- Public compatibility alias ownership is now unified for Simple Auth.
+- Source-level scope enforcement exists across the inspected typed and account route families, with the above reconciliation gaps remaining.
+- The production OAuth client ID, actual deployed commit, live Cloud Console Data Access list/classifications, redirect/origin configuration, active production transport, and token-granted scope set remain unverified.
+- Privacy policy remains unreconciled against confirmed production runtime.
+- No production configuration, OAuth scope request, Google Cloud setting, privacy policy, deployment, demo recording or verification submission was changed by this audit.
+
+**Phase 0 remains PARTIAL. Phase 1 remains PARTIAL.**
+
+
+### Privacy-policy correction prepared — 2026-12-23
+
+The draft policy in this branch now corrects two source-confirmed inaccuracies:
+
+- Production builds cannot select the browser implicit-grant transport: `resolveAuthTransport` permits it only when explicitly opted into and `production === false`. Production Google OAuth tokens are therefore server-held, not browser-localStorage tokens.
+- Analytics results are cached in browser `localStorage`; the auth logout/disconnect path does not clear `yt_analytics_cache`. The policy now says that disconnect/logout does not delete this cache and discloses that the cache is not separately encrypted by ViewTube.
+
+The policy also explains the server-side AES-256-GCM token ciphertext and production encryption-key requirement, plus existing session and request protections. These statements are grounded in the current source. This is a proposed policy file change only: it has not been published or deployed, and must be checked against the actual production build, environment and public URL before submission.
