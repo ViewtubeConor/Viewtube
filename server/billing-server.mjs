@@ -753,13 +753,6 @@ const handleCheckout = async (req, res) => {
   const userId = await getAuthenticatedViewtubeUserId(req);
   if (!userId) return json(res, 401, { error: "Authentication required for billing." });
 
-  // Keep existing webhook processing and customer-portal access alive, but stop
-  // creation of new paid checkout sessions when the operator kill switch is set.
-  const billingGate = checkBillingKillSwitches({ mode, env: process.env });
-  if (!billingGate.ok) {
-    return json(res, 503, { error: "Billing checkout is temporarily disabled.", reason: billingGate.reason });
-  }
-
   const allowedOrigin = BILLING_ORIGIN === "*" ? String(process.env.ACCOUNT_PUBLIC_ORIGIN || "http://localhost:5173") : BILLING_ORIGIN;
   for (const candidate of [successUrl, cancelUrl]) {
     try {
@@ -779,6 +772,12 @@ const handleCheckout = async (req, res) => {
         provider: "complimentary",
         complimentary: true,
       });
+    }
+    // Complimentary accounts do not create paid sessions and remain available
+    // even when the operator has paused paid checkout.
+    const billingGate = checkBillingKillSwitches({ mode, env: process.env });
+    if (!billingGate.ok) {
+      return json(res, 503, { error: "Billing checkout is temporarily disabled.", reason: billingGate.reason });
     }
     const session = await createCheckoutSession({
       planId,
