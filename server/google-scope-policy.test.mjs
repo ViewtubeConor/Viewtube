@@ -29,7 +29,7 @@ test("YouTube video uploads require the upload scope", () => {
   );
 });
 
-test("thumbnail writes accept either documented upload or force-ssl capability", () => {
+test("thumbnail writes accept either legacy force-ssl or upload capability", () => {
   assert.deepEqual(
     resolveGoogleScopeRequirement("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=abc", "POST"),
     { allOf: [], anyOf: [scope.youtubeUpload, scope.youtubeForceSsl] },
@@ -62,6 +62,13 @@ test("scope assertion accepts one of the anyOf scopes", () => {
     [scope.youtubeForceSsl],
     { allOf: [], anyOf: [scope.youtubeUpload, scope.youtubeForceSsl] },
   ));
+});
+
+test("scope assertion rejects when no alternative scope was granted", () => {
+  assert.throws(
+    () => assertGoogleScopes([], { allOf: [], anyOf: [scope.youtubeUpload, scope.youtubeForceSsl] }),
+    (error) => error.statusCode === 403 && error.code === "MISSING_GOOGLE_SCOPE",
+  );
 });
 
 test("unknown Google API routes fail closed instead of bypassing scope policy", () => {
