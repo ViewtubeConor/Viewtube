@@ -2222,6 +2222,39 @@ const CreatorVaultOS: React.FC = () => {
         </section>
        </div>
 
+    <section data-vault-project-filters aria-label="Project filters" className="mb-3 flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
+     <div className="text-xs font-black uppercase">Projects</div>
+     <div className="flex flex-wrap gap-1">
+      <button type="button" aria-pressed={explorerProject === "all"} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject("all")}>
+       All Projects · {allAssets.length}
+      </button>
+      <button type="button" aria-pressed={explorerProject === "unassigned"} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject("unassigned")}>
+       No Project · {explorerGroups.unassignedCount}
+      </button>
+      {explorerGroups.projects.map((project) => (
+       <button key={project.name} type="button" aria-pressed={explorerProject === project.name} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject(project.name)}>
+        {project.name} · {project.count}
+       </button>
+      ))}
+     </div>
+     <div data-vault-media-type-filter className="vault-media-type-filter-row">
+      <StudioSegmentedButton
+       className="vault-media-type-filter"
+       sizeVariant="standard"
+       ariaLabel="Vault media type"
+       value={filterKind}
+       onValueChange={(value) => setFilterKind(value as "all" | VaultAssetKind)}
+       options={[
+        { value: "all", label: "ALL" },
+        { value: "video", label: "VIDEO" },
+        { value: "image", label: "IMAGE" },
+        { value: "audio", label: "AUDIO" },
+        { value: "document", label: "DOCS" },
+       ]}
+      />
+     </div>
+    </section>
+
     {importTrayOpen ? (
      <section data-vault-import-tray aria-label="Import assets" className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]">
       <div className="flex items-center justify-between gap-2">
@@ -2660,22 +2693,7 @@ const CreatorVaultOS: React.FC = () => {
         />
         </div>
        </div>
-       <div className="vault-media-type-filter-row" data-vault-media-type-filter>
-        <StudioSegmentedButton
-         className="vault-media-type-filter"
-         sizeVariant="standard"
-         ariaLabel="Vault media type"
-         value={filterKind}
-         onValueChange={(value) => setFilterKind(value as "all" | VaultAssetKind)}
-         options={[
-          { value: "all", label: "ALL" },
-          { value: "video", label: "VIDEO" },
-          { value: "image", label: "IMAGE" },
-          { value: "audio", label: "AUDIO" },
-          { value: "document", label: "DOCS" },
-         ]}
-        />
-       </div>
+
       </section>
 
       {selectedTags.length > 0 || effectiveGroupIds.length > 0 || source !== "all" || filterKind !== "all" || special !== "active" || healthIssue !== null || explorerProject !== "all" || filterLifecycle !== "all" || filterOrientation !== "all" || filterMimeType.trim() || advancedFilterCount ? (
