@@ -85,7 +85,7 @@ export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces
       </div>
       <div className="border-2 border-black p-2">
        <span className="block text-[9px] font-black uppercase">Evidence assessment</span>
-       <strong className="text-xl font-[1000] uppercase">{selectedTrace ? assessment.verdict : "—"}</strong>
+       <strong className="text-xl font-[1000] uppercase">{selectedTrace ? (records.length ? assessment.verdict : "NOT ASSESSED") : "—"}</strong>
       </div>
      </div>
 
@@ -157,9 +157,16 @@ export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces
          </div>
 
          <div className="grid min-w-0 gap-2 border-t-2 border-black pt-2">
-          <h4 className="text-[10px] font-[1000] uppercase">Canonical evidence assessment</h4>
-          <p className="text-[10px] font-bold">{assessment.value}</p>
-          {assessment.meaning.length ? assessment.meaning.map((meaning) => <p key={meaning} className="break-words border border-black/30 p-2 text-[9px] font-bold">{meaning}</p>) : <p className="text-[9px] font-bold text-black/55">No assessment caveats were emitted for this packet.</p>}
+          <h4 className="text-[10px] font-[1000] uppercase">Assessment of captured typed records</h4>
+          {records.length ? (
+           <>
+            <p className="text-[10px] font-bold">{assessment.value}</p>
+            <p className="text-[9px] font-bold text-black/65">This verdict covers only the typed records captured on this trace; it does not account for missing references.</p>
+            {assessment.meaning.length ? assessment.meaning.map((meaning) => <p key={meaning} className="break-words border border-black/30 p-2 text-[9px] font-bold">{meaning}</p>) : <p className="text-[9px] font-bold text-black/55">No assessment caveats were emitted for this packet.</p>}
+           </>
+          ) : (
+           <p className="text-[10px] font-bold">Not assessed: no typed records were captured on this trace. An absent packet does not establish an empty source.</p>
+          )}
           {assessment.byOwner.length ? (
            <div className="grid min-w-0 gap-1">
             {assessment.byOwner.map((dossier) => (
