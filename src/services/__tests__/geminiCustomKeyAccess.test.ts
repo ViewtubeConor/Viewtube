@@ -81,11 +81,16 @@ describe("Gemini custom-key access", () => {
   expect(recentGenerationReceipts()[0]).toMatchObject({
    modality: "text",
    requestedModel: "gemini-3.1-flash",
-   servedModel: "gemini-3.1-flash",
+   servedModel: "gemini-3.1-flash-lite",
   })
  })
 
  it("records the actual image modality for BYOK image generation receipts", async () => {
+  providerGenerateContent.mockResolvedValueOnce({
+   text: "image generated",
+   modelVersion: "gemini-3.1-flash-image-preview",
+   usageMetadata: { promptTokenCount: 20, candidatesTokenCount: 10 },
+  })
   const client = getAiClient()
 
   await client.models.generateContent({
