@@ -8,6 +8,7 @@ import {
  listVaultCollections,
  removeAssetFromVaultCollection,
  removeAssetFromVaultCollections,
+ setVaultCollectionRole,
 } from "../vaultManualCollections"
 import { addVaultAsset, listVaultAssets } from "../vaultAdapter"
 
@@ -50,7 +51,6 @@ describe("Vault manual collections", () => {
  it("does not turn Brand Kit membership into a Group placement", () => {
   const asset = makeAsset("Brand mark")
   const kit = createVaultCollection("Brand Kit")
-  const { setVaultCollectionRole } = require("../vaultManualCollections") as typeof import("../vaultManualCollections")
   setVaultCollectionRole(kit.id, "brand-kit")
   addAssetsToVaultCollection(kit.id, [asset.id])
   expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
