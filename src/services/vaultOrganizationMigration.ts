@@ -3,7 +3,7 @@
  * Safe to call repeatedly (idempotent once the migration flag is set).
  */
 import { listVaultAssets, updateVaultAsset } from "./vaultAdapter"
-import { listVaultCollections } from "./vaultManualCollections"
+import { assignVaultAssetsToGroups, listVaultCollections } from "./vaultManualCollections"
 import {
   deleteVaultGroupTree,
   listVaultGroups,
@@ -41,12 +41,18 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
   const exclusive = resolveExclusiveGroupIdsFromMemberships(memberships)
 
   let assetsAssigned = 0
+  const validGroupIds = new Set(collections.map((collection) => collection.id))
+  const assignmentsByGroup = new Map<string, string[]>()
   for (const asset of listVaultAssets()) {
-    if (asset.groupId) continue
-    const gid = exclusive.get(asset.id)
-    if (!gid) continue
-    if (updateVaultAsset(asset.id, { groupId: gid })) assetsAssigned += 1
+    const canonicalId = asset.groupId && validGroupIds.has(asset.groupId) ? asset.groupId : null
+    const groupId = canonicalId || exclusive.get(asset.id) || null
+    if (!groupId) continue
+    if (asset.groupId !== groupId && updateVaultAsset(asset.id, { groupId })) assetsAssigned += 1
+    const ids = assignmentsByGroup.get(groupId) || []
+    ids.push(asset.id)
+    assignmentsByGroup.set(groupId, ids)
   }
+  assignVaultAssetsToGroups([...assignmentsByGroup].map(([groupId, assetIds]) => ({ groupId, assetIds })))
 
   for (const asset of listVaultAssets()) {
     const ids = Array.isArray(asset.projectIds) ? asset.projectIds : []
