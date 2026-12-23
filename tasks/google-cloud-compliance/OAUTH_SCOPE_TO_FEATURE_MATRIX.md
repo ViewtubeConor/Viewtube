@@ -153,3 +153,15 @@ The earlier section titled “Additional route enforcement finding” is histori
 ### Test execution status
 
 PR #309 was merged, but its release-gates run (51439191569) failed overall. The new `account:test` step was skipped after an earlier Studio Controls focused-contract job failed. The dedicated `server/google-scope-policy.test.mjs` suite is present in `npm run account:test`, but this run does not establish that it passed. A dedicated run of `npm run account:test` and route-level negative tests is still required.
+
+
+### Google method-reference cross-check — 2026-12-23
+
+A targeted check of Google's current YouTube Data API method documentation found a concrete exception to the generic HTTP-verb policy:
+
+- `comments.list` requires `youtube.force-ssl`, including GET requests: https://developers.google.com/youtube/data/reference/rest/v3/comments/list
+- `commentThreads.list` requires `youtube.force-ssl`, including GET requests: https://developers.google.com/youtube/data/reference/rest/v3/commentThreads/list
+- `captions.list` requires either `youtube.force-ssl` or `youtubepartner`: https://developers.google.com/youtube/data/reference/rest/v3/captions/list
+- Google's authentication guide says to request the narrowest scope that supports the feature: https://developers.google.com/youtube/data/guides/authentication
+
+The current generic GET → `youtube.readonly` rule therefore misclassifies comment reads, and also does not express the documented captions alternatives. PR [#316](https://github.com/ViewtubeConor/Viewtube/pull/316) adds regression tests and a path-specific correction for comments, comment threads and captions. That PR remains draft/unmerged and its tests have not yet been executed in CI; treat it as a proposed fix until verified.
