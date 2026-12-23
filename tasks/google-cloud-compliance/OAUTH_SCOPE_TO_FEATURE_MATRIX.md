@@ -75,3 +75,17 @@ The typed route family has inconsistent local scope enforcement:
 - `src/services/youtube/apiCapabilityRegistry.ts` contains required-scope/account-context metadata, but the inspected route files do not import/use it.
 
 Therefore the registry is not yet evidence that each route enforces its declared permission. Google upstream authorization errors may reject requests, but they do not replace application-side least-privilege authorization. This is a code-level finding requiring focused tests and a route-to-policy reconciliation before final scope approval.
+
+
+## Historical Google reviewer snapshots — 2026-12-23
+
+See [GOOGLE_REVIEW_FINDING_DISPOSITION.md](./GOOGLE_REVIEW_FINDING_DISPOSITION.md) for full reviewer text mapping and remediation.
+
+| Historical snapshot | Code scopes reported by Google | Console scopes reported by Google |
+|---|---|---|
+| A | `youtube.force-ssl`, `youtube.readonly`, `yt-analytics-monetary.readonly`, `yt-analytics.readonly` | `yt-analytics-monetary.readonly`, `youtube.upload`, `youtube.readonly`, `youtubepartner`, `youtube`, `youtube.force-ssl`, `youtube.third-party-link.creator`, `youtube.channel-memberships.creator` |
+| B | `youtube.force-ssl`, `yt-analytics-monetary.readonly`, `youtube.readonly` | `youtube.force-ssl`, `yt-analytics-monetary.readonly`, `youtube.readonly`, `youtube.upload`, `youtubepartner`, `youtube` |
+
+These are historical review snapshots, not verified current state. Snapshot A includes `yt-analytics.readonly` in code; Snapshot B does not. This variation is consistent with the multiple OAuth scope arrays and flows identified in source, but does not by itself prove which path Google inspected.
+
+The final submission must use one verified production scope set (or separate, clearly documented client-specific sets if Google supports and the product genuinely needs them), with exact URI matching between all active authorization requests and the Data Access configuration for each relevant client/project. Remove unneeded scopes only after a complete feature/endpoint audit and deployment validation.
