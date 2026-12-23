@@ -69,7 +69,7 @@ export const materializePendingVaultImports = (
         metadata: {
           ...item.metadata,
           byteSize: item.size,
-          ingestSource: "vault-import",
+          ingestSource: "vault-import-station",
           importMode: mode,
           importedAt: Date.now(),
         },
