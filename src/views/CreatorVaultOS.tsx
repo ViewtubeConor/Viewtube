@@ -1016,6 +1016,7 @@ const CreatorVaultOS: React.FC = () => {
   if (activeCollectionId && removedGroupIds.includes(activeCollectionId)) setActiveCollectionId(null)
   setSelectedGroupIds((current) => current.filter((groupId) => !removedGroupIds.includes(groupId)))
   if (removedGroupIds.includes(targetCollectionId)) setTargetCollectionId("")
+  if (removedGroupIds.includes(groupParentId)) setGroupParentId("")
   setManualCollectionRefresh((value) => value + 1)
  }
 
