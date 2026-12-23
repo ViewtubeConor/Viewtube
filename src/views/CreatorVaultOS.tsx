@@ -2132,7 +2132,7 @@ const CreatorVaultOS: React.FC = () => {
           setLibraryFiltersOpen((open) => !open)
          }}
         >
-         Filters
+         More Filters
         </button>
         </div>
         <VaultGroupBuilder
