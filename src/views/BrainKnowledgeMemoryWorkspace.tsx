@@ -120,7 +120,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     } catch {
       if (activeChannelRef.current === channelId) setStatus("Approval did not finish cleanly. Reload your Brain memory before retrying so you can check whether the change was applied.")
     } finally {
-      setBusyId("")
+      if (activeChannelRef.current === channelId) setBusyId("")
     }
   }
 
@@ -141,7 +141,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     } catch {
       if (activeChannelRef.current === channelId) setStatus("That suggestion could not be dismissed.")
     } finally {
-      setBusyId("")
+      if (activeChannelRef.current === channelId) setBusyId("")
     }
   }
 
@@ -164,7 +164,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     } catch {
       if (activeChannelRef.current === channelId) setStatus("Memory removal or its context refresh did not finish cleanly. Reload your Brain memory before retrying to check the current state.")
     } finally {
-      setBusyId("")
+      if (activeChannelRef.current === channelId) setBusyId("")
     }
   }
 
