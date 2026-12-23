@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapWithConcurrency } from "./simple-youtube.mjs";
+import { mapWithConcurrency } from "./async-utils.mjs";
 
 describe("YouTube membership request concurrency", () => {
   it("runs independent lookups concurrently within the configured bound and preserves order", async () => {
