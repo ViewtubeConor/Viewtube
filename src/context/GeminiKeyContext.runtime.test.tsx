@@ -14,7 +14,7 @@ vi.mock("@google/genai", () => ({
 vi.mock("../services/diagnostics", () => ({ reportDiagnostic }))
 
 import { GeminiKeyProvider, useGeminiKey } from "./GeminiKeyContext"
-import { getVaultKey } from "../services/keyVault"
+import { getVaultKey, setVaultKey } from "../services/keyVault"
 
 let exposed: ReturnType<typeof useGeminiKey> | null = null
 const Probe = () => {
@@ -89,6 +89,17 @@ describe("Gemini key validation runtime", () => {
   expect(getVaultKey("gemini")).toBe("saved-despite-verification-key")
   expect(exposed?.validationError).toMatch(message)
   expect(JSON.stringify(reportDiagnostic.mock.calls)).not.toContain("saved-despite-verification-key")
+ })
+
+ it("refreshes the mounted Brain credential when Settings changes the shared key vault", async () => {
+  await mount()
+  await act(async () => { setVaultKey("gemini", "saved-in-settings") })
+  expect(exposed?.apiKey).toBe("saved-in-settings")
+  expect(exposed?.keyStatus.hasStoredKey).toBe(true)
+
+  await act(async () => { setVaultKey("gemini", "") })
+  expect(exposed?.apiKey).toBeNull()
+  expect(exposed?.keyStatus).toMatchObject({ state: "empty", hasStoredKey: false })
  })
 
  it("does not expose an unvalidated credential setter to provider consumers", async () => {
