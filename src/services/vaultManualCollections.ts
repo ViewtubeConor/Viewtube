@@ -97,6 +97,19 @@ export const deleteVaultCollection = (id: string): void => {
  writeCollections(listVaultCollections().filter((item) => item.id !== id))
 }
 
+/** Remove deleted asset references from retained Brand Kit records and any legacy leftovers. */
+export const removeAssetFromVaultCollections = (assetId: string): void => {
+ if (!assetId) return
+ const items = listVaultCollections()
+ let changed = false
+ const updated = items.map((item) => {
+  if (!item.assetIds.includes(assetId)) return item
+  changed = true
+  return { ...item, assetIds: item.assetIds.filter((value) => value !== assetId), updatedAt: Date.now() }
+ })
+ if (changed) writeCollections(updated)
+}
+
 
 export const getVaultBrandKit = (): VaultManualCollection | null =>
  listVaultCollections().find((item) => item.role === "brand-kit") || null
