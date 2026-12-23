@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { StudioButton } from "../../studio-ui"
 import { StudioCheckbox, StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextBox, StudioUploadFrame } from "../../studio-ui/primitives/StudioControls"
 import { StandardInput, SubToolboxInnerActionButton } from "../../components/Toolbox"
@@ -89,6 +89,7 @@ export const VaultImportTray: React.FC<Props> = ({
 }) => {
  const [collectingCount, setCollectingCount] = useState<number | null>(null)
  const [collectionError, setCollectionError] = useState<string | null>(null)
+ const uploadDropCapturedRef = useRef(false)
  const collectDroppedFiles = async (dataTransfer: DataTransfer, tags: string[] = []) => {
   setCollectionError(null)
   setCollectingCount(0)
@@ -110,10 +111,14 @@ export const VaultImportTray: React.FC<Props> = ({
    aria-label="Import assets"
    className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]"
    onDragOver={(event) => { if (event.dataTransfer?.types?.includes("Files")) event.preventDefault() }}
+   onDropCapture={(event) => {
+    const target = event.target as HTMLElement | null
+    if (target?.closest?.("[data-vt-studio-upload-frame]")) uploadDropCapturedRef.current = true
+   }}
    onDrop={(event) => {
     if (!event.dataTransfer?.types?.includes("Files")) return
     event.preventDefault()
-    void collectDroppedFiles(event.dataTransfer)
+    void collectDroppedFiles(event.dataTransfer).finally(() => { uploadDropCapturedRef.current = false })
    }}
   >
    <div className="flex items-center justify-between gap-2">
@@ -130,7 +135,10 @@ export const VaultImportTray: React.FC<Props> = ({
       multiple
       aria-label="Vault asset import"
       prompt="Drop or choose files · file types are detected automatically"
-      onFilesChange={(files) => { void stageFiles(files) }}
+      onFilesChange={(files) => {
+       if (uploadDropCapturedRef.current) return
+       void stageFiles(files)
+      }}
      />
      <div className="flex min-w-0 flex-col gap-3">
       <StudioLegendMultiDropdown
