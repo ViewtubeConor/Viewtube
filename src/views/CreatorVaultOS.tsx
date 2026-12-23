@@ -2803,33 +2803,10 @@ const CreatorVaultOS: React.FC = () => {
         className="fixed inset-x-2 bottom-2 z-50 max-h-[70vh] overflow-y-auto rounded-lg border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor] xl:static xl:max-h-none xl:overflow-visible"
        >
         <div className="mb-2 flex items-center justify-between gap-2">
-         <div className="text-xs font-black uppercase">Projects & Smart Collections</div>
+         <div className="text-xs font-black uppercase">Smart Collections</div>
          <button type="button" aria-label="Close library navigation" className="min-h-11 rounded-md border-2 border-current px-3 text-xs font-black uppercase xl:hidden" onClick={() => setLibraryNavigationOpen(false)}>Done</button>
         </div>
         <div className="flex flex-wrap gap-2">
-         <SubToolboxInnerActionButton
-          label={`All Assets · ${allAssets.length}`}
-          iconName="collection"
-          tone={explorerProject === "all" && !activeCollectionId ? "pink" : "cyan"}
-          onClick={() => { setActiveCollectionId(null); setSelectedGroupIds([]); setExplorerProject("all") }}
-         />
-         {explorerGroups.unassignedCount ? (
-          <SubToolboxInnerActionButton
-           label={`Unassigned · ${explorerGroups.unassignedCount}`}
-           iconName="collection"
-           tone={explorerProject === "unassigned" ? "pink" : "cyan"}
-           onClick={() => { setActiveCollectionId(null); setSelectedGroupIds([]); setExplorerProject("unassigned") }}
-          />
-         ) : null}
-         {explorerGroups.projects.map((project) => (
-          <SubToolboxInnerActionButton
-           key={project.name}
-           label={`${project.name} · ${project.count}`}
-           iconName="collection"
-           tone={explorerProject === project.name ? "pink" : "cyan"}
-           onClick={() => { setActiveCollectionId(null); setSelectedGroupIds([]); setExplorerProject(project.name) }}
-          />
-         ))}
          {smartCollections.map((collection) => (
           <SubToolboxInnerActionButton
            key={collection.id}
