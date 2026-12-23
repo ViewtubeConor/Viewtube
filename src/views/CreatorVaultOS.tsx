@@ -57,7 +57,7 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
-import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, getVaultGroupPath, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
+import { buildVaultGroupTree, getVaultGroupPath, listVaultGroups } from "../services/vaultGroups"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
