@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { BookOpen, Check, CircleHelp, RotateCcw, Sparkles, Trash2 } from "lucide-react"
 import { useBrain } from "../context/useBrain"
@@ -14,6 +14,7 @@ import type { AIBrainLearningEntry, BrainMemoryClaim } from "../types"
 import { StudioButton, StudioInterModule, StudioTextInput } from "../studio-ui"
 
 const readable = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase())
+const sourceLabel = (value: AIBrainLearningEntry["source"]) => ({ copilot: "Brain conversation", feedback: "Your feedback", journal: "You taught Brain", micro_poll: "Quick question", vt_sync: "Channel data update", generation: "Content creation", daily_oracle: "Daily priority", command_handoff: "Brain task", system: "Brain activity" })[value]
 const dateLabel = (value: string) => {
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleDateString()
