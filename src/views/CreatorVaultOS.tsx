@@ -392,11 +392,15 @@ const CreatorVaultOS: React.FC = () => {
  }, [manualCollectionRefresh])
  const organizationGroups = useMemo(() => {
   const tree = buildVaultGroupTree(listVaultGroups())
-  const treeIndex = new Map(tree.map((group, index) => [group.id, { index, depth: group.depth }]))
+  const treeIndex = new Map(tree.map((group, index) => [group.id, { index, depth: group.depth, parentId: group.parentId }]))
   return manualCollections
    .filter((group) => group.role === "standard")
    .sort((a, b) => (treeIndex.get(a.id)?.index ?? Number.MAX_SAFE_INTEGER) - (treeIndex.get(b.id)?.index ?? Number.MAX_SAFE_INTEGER))
-   .map((group) => ({ ...group, depth: treeIndex.get(group.id)?.depth ?? 0 }))
+   .map((group) => ({
+    ...group,
+    depth: treeIndex.get(group.id)?.depth ?? 0,
+    parentId: treeIndex.get(group.id)?.parentId ?? null,
+   }))
  }, [manualCollections])
  const groupLegendOptions = useMemo(() => {
   const counts = countAssetsPerGroup(organizationGroups, allAssets)
