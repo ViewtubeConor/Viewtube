@@ -6,6 +6,7 @@ import {
  classifyAIBrainLearningEvent,
  listAIBrainLearningEntries,
  listAIBrainSkillResources,
+ forgetAIBrainClaim,
  promoteAIBrainLearning,
  scoreAIBrainAnswerUsefulness,
 } from "../aiBrainSelfImprovement"
@@ -106,6 +107,28 @@ describe("aiBrainSelfImprovement", () => {
 
   const undone = await undoBrainMemoryClaim(promoted.claim!.id)
   expect(undone?.status).toBe("undone")
+  expect(await listActiveBrainMemoryClaims(channelId)).toHaveLength(0)
+ })
+
+ it("rebuilds the affected Brain context after removing an active memory claim", async () => {
+  const channelId = `channel-${Date.now()}-forget-rebuild`
+  const entry = await captureAIBrainLearningEvent({
+   channelId,
+   source: "journal",
+   summary: "Creator prefers concise documentary narration",
+   detail: "Keep explanations direct and grounded in source material.",
+   category: "content_style",
+   confidence: "high",
+   evidence: ["Creator explicitly taught this"],
+  })
+  const candidate = await promoteAIBrainLearning(entry)
+  expect(candidate.allowed).toBe(true)
+
+  const claims = await listActiveBrainMemoryClaims(channelId)
+  expect(claims).toHaveLength(1)
+
+  const forgotten = await forgetAIBrainClaim(claims[0].id)
+  expect(forgotten?.status).toBe("undone")
   expect(await listActiveBrainMemoryClaims(channelId)).toHaveLength(0)
  })
 
