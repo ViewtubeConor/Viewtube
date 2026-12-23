@@ -24,14 +24,6 @@ const recordSearchText = (record: EvidenceRecord): string => [
  record.missingness?.join(" ") || "",
 ].join(" ").toLocaleLowerCase()
 
-const statusTone: Record<string, string> = {
- usable: "bg-[#CCFF00]",
- thin: "bg-[#FFDD00]",
- stale: "bg-[#FFB158]",
- conflicting: "bg-[#FF7497]",
- missing: "bg-white",
-}
-
 export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces }) => {
  const [traceQuery, setTraceQuery] = React.useState("")
  const [recordQuery, setRecordQuery] = React.useState("")
@@ -66,7 +58,6 @@ export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces
   if (stateFilter !== "all" && record.epistemicState !== stateFilter) return false
   return !query || recordSearchText(record).includes(query)
  })
- const selectedRecord = visibleRecords[0] || null
 
  return (
   <section data-vt-brain-evidence-explorer="true" aria-label="Brain Evidence Explorer" className="grid min-w-0 gap-3">
