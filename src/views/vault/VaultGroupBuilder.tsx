@@ -151,7 +151,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
     <StudioButton className="w-full" sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} aria-pressed={!selectedGroupIds.length} onClick={() => selectGroup([])}>
      <span className="flex w-full items-center justify-between gap-2"><span>All Assets</span><span>{assets.length}</span></span>
     </StudioButton>
-    <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} aria-pressed={selectedGroupIds.includes("ungrouped")} onClick={() => selectGroup(["ungrouped"])}>
+    <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} aria-pressed={selectedGroupIds.includes("ungrouped")} onClick={() => toggleGroup("ungrouped")}>
      <span className="flex w-full items-center justify-between gap-2"><span>Ungrouped</span><span>{counts.get("ungrouped") || 0}</span></span>
     </StudioButton>
     {tree.map((group) => (
