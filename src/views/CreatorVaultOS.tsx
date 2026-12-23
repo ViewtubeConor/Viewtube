@@ -56,7 +56,7 @@ import {
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
-import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
+import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -94,7 +94,6 @@ import {
 } from "../services/vaultCollections"
 import {
  addAssetsToVaultCollection,
- assignVaultAssetsToGroups,
  createVaultBrandKit,
  createVaultCollection,
  deleteVaultCollection,
@@ -384,14 +383,13 @@ const CreatorVaultOS: React.FC = () => {
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
  const groupLegendOptions = useMemo(() => {
-  const liveIds = new Set(allAssets.map((asset) => asset.id))
-  const groupedIds = new Set(manualCollections.flatMap((group) => group.assetIds.filter((id) => liveIds.has(id))))
+  const counts = countAssetsPerGroup(manualCollections, allAssets)
   return [
    ...manualCollections.map((group) => ({
     value: group.id,
-    label: `${group.name.toUpperCase()} · ${group.assetIds.filter((id) => liveIds.has(id)).length}`,
+    label: `${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
    })),
-   { value: "ungrouped", label: `UNGROUPED · ${allAssets.filter((asset) => !groupedIds.has(asset.id)).length}` },
+   { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
  }, [manualCollections, allAssets])
  const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
@@ -1159,6 +1157,8 @@ const CreatorVaultOS: React.FC = () => {
    source: "imported" as const,
    projectId: typeof item.metadata.projectId === "string" && brain.projects.some((project) => project.id === item.metadata.projectId) ? item.metadata.projectId : null,
    projectName: brain.projects.find((project) => project.id === item.metadata.projectId)?.name || null,
+   projectIds: Array.isArray(item.projectIds) ? item.projectIds : [],
+   groupId: item.groupId || item.groupIds?.[0] || null,
    toolId: "creator-vault-os",
    generationId: null,
    driveFileId: null,
@@ -1174,16 +1174,6 @@ const CreatorVaultOS: React.FC = () => {
     importMode: mode,
    },
   })))
-  const groupAssignments = new Map<string, string[]>()
-  items.forEach((item, index) => {
-   for (const groupId of item.groupIds || []) {
-    const ids = groupAssignments.get(groupId) || []
-    ids.push(created[index].id)
-    groupAssignments.set(groupId, ids)
-   }
-  })
-  assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
-  if (groupAssignments.size) setManualCollectionRefresh((value) => value + 1)
   return created
  }
 
