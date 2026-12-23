@@ -296,4 +296,20 @@ Screenshots should exclude private channel information, account identifiers, and
 
 ---
 
-**Current phase outcome:** Specification drafted. No live publisher, API integration, or CPL component changes have been made. Next deliverable is the standalone HTML reproduction, after the field inventory and API distinctions are reviewed.
+## 11. Prototype deliverable
+
+The first standalone reproduction is now available at [docs/prototypes/youtube-studio-publisher.html](../prototypes/youtube-studio-publisher.html).
+
+It includes the four-step upload flow, metadata and advanced settings, conditional Education and paid-promotion sections, searchable playlist selection, local-only video and thumbnail previews, video elements, demonstration check states, and private/unlisted/public/scheduled visibility choices. It is responsive and has keyboard focus styling and reduced-motion handling.
+
+The prototype is intentionally disconnected from YouTube. Its upload, checks, save, and finish states are demonstrations only. It does not connect an account, call an API, upload media, or persist metadata.
+
+Run its static contract tests with:
+
+```sh
+node --test scripts/audit/youtube-studio-publisher-prototype.test.mjs
+```
+
+The HTML contract checks and inline JavaScript syntax compilation passed when the committed file was retrieved from GitHub. A real-browser visual and interaction review remains outstanding.
+
+**Current phase outcome:** Specification and first standalone HTML prototype created. No live publisher, API integration, or CPL component changes have been made. Next gate is visual review against current YouTube Studio screenshots before CPL mapping.
