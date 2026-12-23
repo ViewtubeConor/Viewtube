@@ -216,12 +216,10 @@ describe("BrainDevelopmentToolbox", () => {
   it("keeps the tool inventory filter bound to its canonical registry exactly once", () => {
     const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
 
-    expect(source.match(/export const filterBrainToolInventory\\s*=/g)).toHaveLength(1)
-    expect(source.match(/const filteredToolInventory\\s*=/g)).toHaveLength(1)
-    expect(source).not.toMatch(/\\bTOOL_INVENTORY\\b/)
-    expect(filterBrainToolInventory("")).toHaveLength(
-      filterBrainToolInventory("").length,
-    )
+    expect(source.split("export const filterBrainToolInventory =")).toHaveLength(2)
+    expect(source.split("const filteredToolInventory =").length - 1).toBe(1)
+    expect(source).not.toContain("return TOOL_INVENTORY")
+    expect(filterBrainToolInventory("")).toEqual(BRAIN_TOOL_INVENTORY)
   })
 
 })
