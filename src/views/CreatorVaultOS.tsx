@@ -329,7 +329,6 @@ const CreatorVaultOS: React.FC = () => {
  const [groupRenameDraft, setGroupRenameDraft] = useState("")
  const [targetGroupId, setTargetGroupId] = useState("")
  const [groupRefresh, setGroupRefresh] = useState(0)
- const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
  const [taskRefresh, setTaskRefresh] = useState(0)
  const [showVaultTaskHistory, setShowVaultTaskHistory] = useState(false)
  const [inspectedTaskId, setInspectedTaskId] = useState<string | null>(null)
@@ -2769,7 +2768,6 @@ const CreatorVaultOS: React.FC = () => {
           setSelectedTags([])
           setSelectedGroupIds([])
           setTagMatch("any")
-          setActiveCollectionId(null)
           setSource("all")
           setFilterKind("all")
           setSpecial("active")
@@ -2830,7 +2828,7 @@ const CreatorVaultOS: React.FC = () => {
         className="fixed inset-x-2 bottom-2 z-50 max-h-[70vh] overflow-y-auto rounded-lg border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor] xl:static xl:max-h-none xl:overflow-visible"
        >
         <div className="mb-2 flex items-center justify-between gap-2">
-         <div className="text-xs font-black uppercase">Filters</div>
+         <div className="text-xs font-black uppercase">More Filters</div>
          <button type="button" aria-label="Close Vault filters" className="min-h-11 rounded-md border-2 border-current px-3 text-xs font-black uppercase xl:hidden" onClick={() => setLibraryFiltersOpen(false)}>Done</button>
         </div>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
