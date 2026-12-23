@@ -56,6 +56,7 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, setProjectsOnPending, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
+import { materializePendingVaultImports } from "../services/vaultImportCommit"
 import { buildVaultGroupTree, getVaultGroupPath, listVaultGroups } from "../services/vaultGroups"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
@@ -1060,45 +1061,24 @@ const CreatorVaultOS: React.FC = () => {
 
  const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
   if (!items.length) return []
-  const created = createImportedVaultAssets(items.map((item) => {
+  const normalizedItems = items.map((item) => {
    const metadataProjectCandidate = item.metadata.projectId
    const metadataProjectId = typeof metadataProjectCandidate === "string"
     && brain.projects.some((project) => project.id === metadataProjectCandidate)
     ? metadataProjectCandidate
     : null
+   const projectIds = Array.from(new Set((item.projectIds || []).filter((id) => brain.projects.some((project) => project.id === id))))
    const projectId = item.projectId && brain.projects.some((project) => project.id === item.projectId)
     ? item.projectId
-    : metadataProjectId
-   const projectName = item.projectName
-    || brain.projects.find((project) => project.id === projectId)?.name
-    || null
-   return {
-    name: item.name,
-    kind: item.kind,
-    source: "imported" as const,
-    projectId,
-    projectName,
-    projectIds: Array.from(new Set([...(item.projectIds || []), projectId].filter(Boolean).map(String))),
-    groupId: item.groupId || item.groupIds?.[0] || null,
-    toolId: "creator-vault-os",
-    generationId: null,
-    driveFileId: null,
-    folderId: null,
-    url: null,
-    previewUrl: item.previewUrl,
-    mimeType: item.mimeType,
-    tags: item.tags,
-    metadata: {
-     ...item.metadata,
-     byteSize: item.size,
-     ingestSource: "vault-import-station",
-     importMode: mode,
-    },
-   }
-  }))
-  return created
+    : metadataProjectId || projectIds[0] || null
+   const normalizedProjectIds = Array.from(new Set([...projectIds, projectId].filter(Boolean).map(String)))
+   const projectName = brain.projects.find((project) => project.id === projectId)?.name || item.projectName || null
+   return { ...item, projectId, projectIds: normalizedProjectIds, projectName }
+  })
+  return materializePendingVaultImports(normalizedItems, mode, {
+   resolveProjectName: (id) => brain.projects.find((project) => project.id === id)?.name || null,
+  }).created
  }
-
  const createImportedRecord = (item: PendingVaultImport, mode: "direct" | "staged") =>
   createImportedRecords([item], mode)[0]
 
