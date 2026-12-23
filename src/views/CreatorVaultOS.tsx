@@ -2349,6 +2349,34 @@ const CreatorVaultOS: React.FC = () => {
           clearLabel="SHOW ALL"
           options={groupLegendOptions}
          />
+         <div data-vault-group-create className="grid min-w-0 grid-cols-1 gap-1">
+          <StudioTextInput
+           sizeVariant="compact"
+           value={manualCollectionName}
+           onChange={(event) => setManualCollectionName(event.target.value)}
+           placeholder="NEW GROUP NAME"
+           aria-label="New Group name"
+          />
+          <SubToolboxSelect
+           value={groupParentId}
+           onChange={(event) => setGroupParentId(event.target.value)}
+           aria-label="Parent Group"
+          >
+           <option value="">TOP LEVEL GROUP</option>
+           {organizationGroups.map((group) => (
+            <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
+           ))}
+          </SubToolboxSelect>
+          <StudioButton
+           type="button"
+           sizeVariant="compact"
+           tone="accent"
+           onClick={createManualCollection}
+           disabled={!manualCollectionName.trim()}
+          >
+           Create Group
+          </StudioButton>
+         </div>
         </div>
         <div data-vault-sort-state-view-stack className="grid min-w-0 grid-cols-1 gap-2">
         <StudioLegendMultiDropdown
@@ -3121,7 +3149,7 @@ const CreatorVaultOS: React.FC = () => {
            clearLabel="CLEAR GROUPS"
            options={organizationGroups.map((group) => ({
             value: group.id,
-            label: group.name.toUpperCase(),
+            label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}`,
            }))}
           />
           <label className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
@@ -3203,7 +3231,7 @@ const CreatorVaultOS: React.FC = () => {
             onChange={(values) => setBulkGroupIds(values.slice(0, 1))}
             placeholder="NO GROUP"
             clearLabel="CLEAR GROUP"
-            options={organizationGroups.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+            options={organizationGroups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
            />
            <SubToolboxInnerActionButton
             label="Apply to all"
