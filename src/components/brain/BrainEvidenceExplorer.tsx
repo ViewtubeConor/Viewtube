@@ -156,6 +156,22 @@ export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces
           ) : null}
          </div>
 
+         <div className="grid min-w-0 gap-2 border-t-2 border-black pt-2">
+          <h4 className="text-[10px] font-[1000] uppercase">Canonical evidence assessment</h4>
+          <p className="text-[10px] font-bold">{assessment.value}</p>
+          {assessment.meaning.length ? assessment.meaning.map((meaning) => <p key={meaning} className="break-words border border-black/30 p-2 text-[9px] font-bold">{meaning}</p>) : <p className="text-[9px] font-bold text-black/55">No assessment caveats were emitted for this packet.</p>}
+          {assessment.byOwner.length ? (
+           <div className="grid min-w-0 gap-1">
+            {assessment.byOwner.map((dossier) => (
+             <div key={dossier.owner} className="flex min-w-0 flex-wrap items-center justify-between gap-2 border border-black px-2 py-1 text-[9px] font-bold">
+              <span>{dossier.owner}</span>
+              <span>{dossier.usability.toUpperCase()} · {dossier.usableCount}/{dossier.recordCount} usable</span>
+             </div>
+            ))}
+           </div>
+          ) : null}
+         </div>
+
          <div className="grid min-w-0 gap-2">
           <h4 className="text-[10px] font-[1000] uppercase">Evidence record filters</h4>
           <label className="grid gap-1 text-[9px] font-black uppercase">
@@ -203,7 +219,13 @@ export const BrainEvidenceExplorer: React.FC<Props> = ({ activeChannelId, traces
               <p>PROJECT: {record.projectId || "Not recorded"}</p>
               <p>CONTENT BUILD: {record.contentBuildId || "Not recorded"}</p>
               <p>VIDEO: {record.videoId || "Not recorded"}</p>
-              <p>WINDOW: {record.window?.kind || "Not recorded"}</p>
+              <p>WINDOW: {record.window?.kind || "Not recorded"}{record.window?.start || record.window?.end ? ` · ${record.window.start || "?"} → ${record.window.end || "?"}` : ""}</p>
+              <p>DATASET: {record.datasetId || "Not recorded"}</p>
+              <p>ENTITY: {record.entityType || "Not recorded"} · {record.entityId || "Not recorded"}</p>
+              <p>POPULATION: {record.population || "Not recorded"}</p>
+              <p>FORMAT: {record.format || "Not recorded"}</p>
+              <p>GEOGRAPHY: {record.geography || "Not recorded"}</p>
+              <p>AGGREGATION: {record.aggregation || "Not recorded"}</p>
               <p>AVAILABILITY: {record.availability || "Not recorded"}</p>
               {typeof record.confidence === "number" ? <p>RECORDED CONFIDENCE: {record.confidence}</p> : null}
               {dossier ? <p>OWNER ASSESSMENT: {dossier.usability}</p> : null}
