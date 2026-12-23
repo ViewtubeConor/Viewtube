@@ -1,5 +1,5 @@
 import type { VaultAssetKind } from "@/types"
-import { listVaultCollections } from "./vaultManualCollections"
+import { listVaultGroups } from "./vaultGroups"
 import { migrateSelectedTags } from "./vaultLibraryFilters"
 import { migrateVaultOrganizationExclusiveGroups } from "./vaultOrganizationMigration"
 
@@ -24,11 +24,10 @@ export type VaultWorkspaceModuleId =
  | "relationship-review"
  | "inspector"
 
-// The Asset Library and Import are the two core creator workflows.
+// The Asset Library is the only library chrome; import is integrated into it.
 // Specialist workbenches remain contextual/optional.
 export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
  "asset-library",
- "import-tags",
  "image-workbench",
  "video-workbench",
  "compare-versions",
@@ -38,6 +37,7 @@ export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
 
 /** Modules removed from Vault chrome (typed for migration of saved workspaces). */
 export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
+ "import-tags",
  "health-center",
  "relationship-review",
  "inspector",
@@ -49,7 +49,6 @@ export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
 
 export const DEFAULT_VAULT_VISIBLE_MODULES: VaultWorkspaceModuleId[] = [
  "asset-library",
- "import-tags",
  "text-editor",
 ]
 
@@ -116,7 +115,6 @@ export interface VaultWorkspaceState {
 }
 
 const STORAGE_KEY = "vt_creator_vault_workspace_v1"
-const IMPORT_MODULE_RESTORE_FLAG_KEY = "vt_creator_vault_import_module_restore_v1"
 
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
@@ -194,27 +192,12 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
     : normalizeModules(visibleSeed),
   )
   if (!visibleModules.includes("asset-library")) visibleModules = ["asset-library", ...visibleModules]
-  // Import was temporarily retired from the workspace chrome. Restore it for
-  // existing saved workspaces as well as fresh installs so file intake remains
-  // discoverable from the core Asset Library experience.
-  const placeImportAfterLibrary = (items: VaultWorkspaceModuleId[]): VaultWorkspaceModuleId[] => {
-   if (items.includes("import-tags")) return items
-   const libraryIndex = items.indexOf("asset-library")
-   return libraryIndex >= 0
-    ? [...items.slice(0, libraryIndex + 1), "import-tags", ...items.slice(libraryIndex + 1)]
-    : ["asset-library", "import-tags", ...items]
-  }
-  const restoreImportModule = localStorage.getItem(IMPORT_MODULE_RESTORE_FLAG_KEY) !== "done"
-  if (restoreImportModule) visibleModules = placeImportAfterLibrary(visibleModules)
-  const storedOrder = normalizeModules(orderSeed)
-  const moduleOrderRaw = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
-   ? storedOrder
-   : [...DEFAULT_VAULT_MODULE_ORDER]
-  const strippedOrder = stripRetired(moduleOrderRaw)
-  const moduleOrder = restoreImportModule
-   ? placeImportAfterLibrary(strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
-   : (strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
-  if (restoreImportModule) localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
+   const storedOrder = normalizeModules(orderSeed)
+   const moduleOrderRaw = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
+    ? storedOrder
+    : [...DEFAULT_VAULT_MODULE_ORDER]
+   const strippedOrder = stripRetired(moduleOrderRaw)
+   const moduleOrder = strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER]
 
   const rawOperationsMode = String(parsed.assetOperationsMode || "")
   const assetOperationsMode: VaultAssetOperationsMode = (
@@ -233,7 +216,7 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
   const tagRenames = parsed.tagRenames && typeof parsed.tagRenames === "object" && !Array.isArray(parsed.tagRenames)
    ? Object.fromEntries(Object.entries(parsed.tagRenames).map(([key, value]) => [String(key), String(value).trim()]).filter(([, value]) => value))
    : {}
-  const availableGroupIds = new Set(listVaultCollections().map((group) => group.id))
+  const availableGroupIds = new Set(listVaultGroups().map((group) => group.id))
   const selectedGroupIds = Array.from(new Set(
    (Array.isArray(parsed.selectedGroupIds) ? parsed.selectedGroupIds : [])
     .map((id) => String(id))
@@ -262,7 +245,6 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
 export const writeVaultWorkspaceState = (state: VaultWorkspaceState): void => {
  if (!canUseStorage()) return
  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
- localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
 }
 
 /** Add a contextual module to the current visible set without reordering or duplicating existing entries. */
