@@ -56,67 +56,54 @@ export const migrateSelectedTags = (
  * Null means no group filter is active.
  */
 export const resolveGroupAllowList = (
-  groups: LegacyGroupRecord[],
-  selectedGroupIds: string[],
-  assets: Array<{ id: string; groupId?: string | null }>,
+ groups: LegacyGroupRecord[],
+ selectedGroupIds: string[],
+ assets: Array<{ id: string; groupId?: string | null }>,
 ): string[] | null => {
-  if (!selectedGroupIds.length) return null
-  const selected = new Set(selectedGroupIds)
-  const includeUngrouped = selected.has("ungrouped")
-  const usesExclusive = assets.some((asset) => asset.groupId != null && String(asset.groupId).length > 0)
-
-  if (usesExclusive) {
-    const membership = new Set<string>()
-    for (const asset of assets) {
-      const gid = asset.groupId ? String(asset.groupId) : ""
-      if (gid && selected.has(gid)) membership.add(asset.id)
-      else if (includeUngrouped && !gid) membership.add(asset.id)
-    }
-    return [...membership]
+ if (!selectedGroupIds.length) return null
+ const selected = new Set(selectedGroupIds)
+ const liveGroupIds = new Set(groups.map((group) => group.id))
+ const legacyGroupByAsset = new Map<string, string>()
+ for (const group of groups) {
+  for (const id of group.assetIds || []) {
+   if (id && !legacyGroupByAsset.has(id)) legacyGroupByAsset.set(id, group.id)
   }
-
-  const liveAssetIds = new Set(assets.map((asset) => asset.id))
-  const membership = new Set<string>()
-  for (const group of groups) {
-    if (!selected.has(group.id)) continue
-    for (const id of group.assetIds || []) {
-      if (liveAssetIds.has(id)) membership.add(id)
-    }
-  }
-  if (includeUngrouped) {
-    const groupedIds = new Set(groups.flatMap((group) => group.assetIds || []))
-    for (const asset of assets) if (!groupedIds.has(asset.id)) membership.add(asset.id)
-  }
-  return [...membership]
+ }
+ const membership = new Set<string>()
+ for (const asset of assets) {
+  const canonicalId = asset.groupId ? String(asset.groupId) : ""
+  const groupId = canonicalId && liveGroupIds.has(canonicalId)
+   ? canonicalId
+   : legacyGroupByAsset.get(asset.id) || ""
+  if (groupId && selected.has(groupId)) membership.add(asset.id)
+  else if (!groupId && selected.has("ungrouped")) membership.add(asset.id)
+ }
+ return [...membership]
 }
 
 /** Live counts for exclusive groupId assets (preferred) or legacy membership. */
 export const countAssetsPerGroup = (
-  groups: Array<{ id: string; assetIds?: string[] }>,
-  assets: ExclusiveGroupedAsset[],
+ groups: Array<{ id: string; assetIds?: string[] }>,
+ assets: ExclusiveGroupedAsset[],
 ): Map<string, number> => {
-  const counts = new Map<string, number>()
-  for (const g of groups) counts.set(g.id, 0)
-  let ungrouped = 0
-  const usesExclusive = assets.some((a) => a.groupId != null && String(a.groupId).length > 0)
-  if (usesExclusive) {
-    for (const asset of assets) {
-      const gid = asset.groupId ? String(asset.groupId) : ""
-      if (!gid) {
-        ungrouped += 1
-        continue
-      }
-      counts.set(gid, (counts.get(gid) || 0) + 1)
-    }
-  } else {
-    const live = new Set(assets.map((a) => a.id))
-    for (const g of groups) {
-      const n = (g.assetIds || []).filter((id) => live.has(id)).length
-      counts.set(g.id, n)
-    }
-    const grouped = new Set(groups.flatMap((g) => g.assetIds || []))
-    ungrouped = assets.filter((a) => !grouped.has(a.id)).length
+ const counts = new Map<string, number>()
+ const liveGroupIds = new Set(groups.map((group) => group.id))
+ for (const group of groups) counts.set(group.id, 0)
+ const legacyGroupByAsset = new Map<string, string>()
+ for (const group of groups) {
+  for (const id of group.assetIds || []) {
+   if (id && !legacyGroupByAsset.has(id)) legacyGroupByAsset.set(id, group.id)
   }
-  counts.set("ungrouped", ungrouped)
-  return counts
+ }
+ let ungrouped = 0
+ for (const asset of assets) {
+  const canonicalId = asset.groupId ? String(asset.groupId) : ""
+  const groupId = canonicalId && liveGroupIds.has(canonicalId)
+   ? canonicalId
+   : legacyGroupByAsset.get(asset.id) || ""
+  if (groupId) counts.set(groupId, (counts.get(groupId) || 0) + 1)
+  else ungrouped += 1
+ }
+ counts.set("ungrouped", ungrouped)
+ return counts
 }
