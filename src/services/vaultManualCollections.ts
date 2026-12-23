@@ -39,6 +39,13 @@ export const listVaultCollections = (): VaultManualCollection[] => {
  }
 }
 
+export const removeStandardVaultCollections = (): VaultManualCollection[] => {
+ const items = listVaultCollections()
+ const remaining = items.filter((item) => item.role !== "standard")
+ if (remaining.length !== items.length) writeCollections(remaining)
+ return remaining
+}
+
 export const createVaultCollection = (name: string): VaultManualCollection => {
  const now = Date.now()
  const collection: VaultManualCollection = {
