@@ -59,6 +59,17 @@ describe("PromptEvidenceIntegrity", () => {
   expect(readProducerEvidenceRecords(metadata)).toBeUndefined()
  })
 
+
+ it("keeps historical turns without a producer manifest readable", () => {
+  const metadata = metadataFor([record()])
+  delete (metadata as any).producerEvidenceRecords
+  delete (metadata as any).producerEvidenceRecordIds
+  delete (metadata as any).producerEvidenceFingerprint
+
+  expect(getPromptEvidenceIntegrityStatus(metadata)).toBe("verified")
+  expect(readProducerEvidenceRecords(metadata)).toEqual([])
+ })
+
  it("rejects changed record content even when the record ID is unchanged", () => {
   const original = record()
   const metadata = metadataFor([original])
