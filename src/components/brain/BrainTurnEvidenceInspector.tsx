@@ -39,8 +39,8 @@ const receiptFor = (turn: AIBrainConversationTurn): SavedModelInputReceipt | nul
  )
  const event = matching.at(-1)
  if (!event) return null
- const detail = asObject(event.detail)
- const snapshot = asObject(detail.modelInputSnapshot)
+ // recordAIBrainTurnInteraction spreads detail fields directly onto the saved event.
+ const snapshot = asObject(event.modelInputSnapshot)
  return {
   at: typeof event.at === "string" ? event.at : undefined,
   modelInputSnapshot: {
@@ -49,10 +49,10 @@ const receiptFor = (turn: AIBrainConversationTurn): SavedModelInputReceipt | nul
    producerEvidenceRecords: asArray(snapshot.producerEvidenceRecords),
    evidenceSourceReads: asArray(snapshot.evidenceSourceReads),
   },
-  evidenceAssessment: detail.evidenceAssessment,
-  evidenceQuestionPlan: detail.evidenceQuestionPlan,
-  retryEvidenceMode: typeof detail.retryEvidenceMode === "string" ? detail.retryEvidenceMode : undefined,
-  retryContextContinuity: typeof detail.retryContextContinuity === "string" ? detail.retryContextContinuity : undefined,
+  evidenceAssessment: event.evidenceAssessment,
+  evidenceQuestionPlan: event.evidenceQuestionPlan,
+  retryEvidenceMode: typeof event.retryEvidenceMode === "string" ? event.retryEvidenceMode : undefined,
+  retryContextContinuity: typeof event.retryContextContinuity === "string" ? event.retryContextContinuity : undefined,
  }
 }
 

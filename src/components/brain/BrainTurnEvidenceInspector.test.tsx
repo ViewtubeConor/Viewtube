@@ -21,14 +21,14 @@ const turn = (overrides: Partial<AIBrainConversationTurn> = {}): AIBrainConversa
    type: "model_input_snapshot",
    direction: "outbound",
    at: "2026-12-22T10:00:30.000Z",
-   detail: {
-    modelInputSnapshot: {
-     evidenceRecords: [{ id: "ev-1", owner: "analytics-canon", metric: "views", value: 120 }],
-     evidenceSourceReads: [{ sourceId: "youtube-analytics", status: "read", recordCount: 1 }],
-    },
-    evidenceAssessment: { verdict: "thin", usableRecordCount: 1 },
-    evidenceQuestionPlan: { questions: [{ id: "q-1", question: "Which videos changed?" }] },
+   modelInputSnapshot: {
+    evidenceRecords: [{ id: "ev-1", owner: "analytics-canon", metric: "views", value: 120 }],
+    evidenceSourceReads: [{ sourceId: "youtube-analytics", status: "read", recordCount: 1 }],
    },
+   evidenceAssessment: { verdict: "thin", usableRecordCount: 1 },
+   evidenceQuestionPlan: { questions: [{ id: "q-1", question: "Which videos changed?" }] },
+   retryEvidenceMode: "saved",
+   retryContextContinuity: "original_input_restored",
   }],
  },
  ...overrides,
@@ -43,6 +43,10 @@ describe("BrainTurnEvidenceInspector", () => {
   expect(html).toContain("youtube-analytics")
   expect(html).toContain("thin")
   expect(html).toContain("Which videos changed?")
+  expect(html).toContain("MODEL-VISIBLE ANALYTICS EVIDENCE · 1")
+  expect(html).toContain("SOURCE READ RECEIPTS · 1")
+  expect(html).toContain("RETRY MODE: saved")
+  expect(html).toContain("original_input_restored")
  })
 
  it("fails closed without an active channel and excludes other channels", () => {
