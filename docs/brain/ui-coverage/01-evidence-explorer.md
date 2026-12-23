@@ -1,6 +1,6 @@
 # Evidence Explorer & Evidence Health
 
-**Status:** In progress — trace-bound explorer in draft PR #295; saved-turn evidence inspector in draft PR #296; dataset health and navigation remain pending  
+**Status:** In progress — trace explorer in draft PR #295; saved-turn inspector in draft PR #296; canonical VT-SYNC dataset health explorer in draft PR #297; direct chat navigation and richer source diagnostics remain pending  
 **Priority:** P1  
 **Destination:** Existing Brain Hub; exact route to verify
 
@@ -35,6 +35,23 @@ Implemented in this slice:
 - Regression coverage for channel isolation, exact receipt display and missing-receipt semantics.
 
 Still pending: direct navigation from a selected creator chat message to its saved turn; dataset-level live health/manifests; server-backed trace retention. Legacy turns without the model-input checkpoint remain visibly incomplete rather than being reconstructed or inferred.
+
+## Dataset health progress (2026-12-23)
+
+Draft PR #297 adds a read-only VT-SYNC Dataset Health Explorer in the same Evidence Center. It reads `getCurrentCanonicalIntelligenceEvidence` from the public `analytics-canon` API and refreshes its projection when the canonical VT-SYNC snapshot update event fires.
+
+Implemented in this slice:
+- All 34 datasets from the canonical visible-table registry, with manifest status, row count, column count, source categories, update timestamp, missing metrics, aggregate metric summaries and canonical evidence references.
+- Coverage totals for available, partial, stale, failed and unavailable datasets, plus search and status filtering.
+- Snapshot ID, channel identity, capture time and selected analytics window.
+- Strict active-channel matching: a missing or different snapshot channel identity fails closed and hides dataset details.
+- Unavailable/zero-visible-row state explicitly does not claim a successful empty upstream source read.
+- Explicit disclosure that this is the current canonical manifest, not a live upstream connectivity check; upstream refresh remains owned by VT-SYNC.
+
+Boundaries:
+- `updatedAt` is displayed as supplied by the canonical manifest. The existing manifest may fall back to snapshot capture time when no dataset-specific update timestamp exists; the UI does not relabel this as an upstream observation time.
+- No new registry, health score, source poll, refresh action, confidence formula or evidence store is introduced.
+- Dataset status remains the existing canonical five-state contract: available, partial, stale, failed and unavailable.
 
 ## 1. Creator outcome
 Help creators inspect exactly what evidence powers Brain answers: available and missing datasets, freshness, scope, provenance, limitations and turn-specific records.
