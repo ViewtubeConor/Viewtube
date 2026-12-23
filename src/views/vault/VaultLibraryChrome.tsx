@@ -1,6 +1,7 @@
 import React from "react"
 import { Search, UploadCloud, X } from "lucide-react"
-import { StudioButton, StudioSegmentedButton, StudioSpectrumTag, StudioTextInput, StudioDoubleSplitTextInput } from "../../studio-ui"
+import { StudioButton, StudioSegmentedButton } from "../../studio-ui"
+import { StudioDoubleSplitTextInput, StudioSpectrumTag, StudioTextInput } from "../../studio-ui/primitives/StudioControls"
 import { SubToolboxSegmentedToggle } from "../../components/subtoolbox/SubToolboxPrimitives"
 import { normalizeVaultTag } from "../../services/vaultImport"
 import type { VaultAssetKind } from "../../types"
