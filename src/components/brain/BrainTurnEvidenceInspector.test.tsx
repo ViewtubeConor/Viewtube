@@ -21,14 +21,12 @@ const turn = (overrides: Partial<AIBrainConversationTurn> = {}): AIBrainConversa
    type: "model_input_snapshot",
    direction: "outbound",
    at: "2026-12-22T10:00:30.000Z",
-   detail: {
-    modelInputSnapshot: {
-     evidenceRecords: [{ id: "ev-1", owner: "analytics-canon", metric: "views", value: 120 }],
-     evidenceSourceReads: [{ sourceId: "youtube-analytics", status: "read", recordCount: 1 }],
-    },
-    evidenceAssessment: { verdict: "thin", usableRecordCount: 1 },
-    evidenceQuestionPlan: { questions: [{ id: "q-1", question: "Which videos changed?" }] },
+   modelInputSnapshot: {
+    evidenceRecords: [{ id: "ev-1", owner: "analytics-canon", metric: "views", value: 120 }],
+    evidenceSourceReads: [{ sourceId: "youtube-analytics", status: "read", recordCount: 1 }],
    },
+   evidenceAssessment: { verdict: "thin", usableRecordCount: 1 },
+   evidenceQuestionPlan: { questions: [{ id: "q-1", question: "Which videos changed?" }] },
   }],
  },
  ...overrides,

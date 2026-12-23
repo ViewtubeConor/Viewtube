@@ -39,7 +39,8 @@ const receiptFor = (turn: AIBrainConversationTurn): SavedModelInputReceipt | nul
  )
  const event = matching.at(-1)
  if (!event) return null
- const detail = asObject(event.detail)
+ // recordAIBrainTurnInteraction spreads detail fields onto the saved event itself.
+ const detail = event
  const snapshot = asObject(detail.modelInputSnapshot)
  return {
   at: typeof event.at === "string" ? event.at : undefined,
