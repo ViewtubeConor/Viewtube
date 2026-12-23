@@ -1,9 +1,10 @@
 /**
- * One-time migration: multi-membership manual collections → exclusive groupId on assets.
- * Safe to call repeatedly (idempotent once the migration flag is set).
+ * v3 organization migration: legacy standard manual collections → canonical vaultGroups
+ * and exclusive asset.groupId. Brand Kit remains a separate legacy collection and
+ * is never promoted into the Group tree. Safe to call repeatedly.
  */
 import { listVaultAssets, updateVaultAsset } from "./vaultAdapter"
-import { assignVaultAssetsToGroups, listVaultCollections } from "./vaultManualCollections"
+import { listVaultCollections, removeStandardVaultCollections } from "./vaultManualCollections"
 import {
   deleteVaultGroupTree,
   listVaultGroups,
@@ -11,7 +12,7 @@ import {
   seedGroupsFromManualCollections,
 } from "./vaultGroups"
 
-const FLAG_KEY = "vt_creator_vault_org_migration_v2"
+const FLAG_KEY = "vt_creator_vault_org_migration_v3"
 
 const canUseStorage = () => typeof window !== "undefined" && typeof localStorage !== "undefined"
 
@@ -45,18 +46,16 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
   const exclusive = resolveExclusiveGroupIdsFromMemberships(memberships)
 
   let assetsAssigned = 0
-  const validGroupIds = new Set(collections.map((collection) => collection.id))
-  const assignmentsByGroup = new Map<string, string[]>()
+  const validGroupIds = new Set(listVaultGroups().map((group) => group.id))
   for (const asset of listVaultAssets()) {
     const canonicalId = asset.groupId && validGroupIds.has(asset.groupId) ? asset.groupId : null
     const groupId = canonicalId || exclusive.get(asset.id) || null
-    if (!groupId) continue
     if (asset.groupId !== groupId && updateVaultAsset(asset.id, { groupId })) assetsAssigned += 1
-    const ids = assignmentsByGroup.get(groupId) || []
-    ids.push(asset.id)
-    assignmentsByGroup.set(groupId, ids)
   }
-  assignVaultAssetsToGroups([...assignmentsByGroup].map(([groupId, assetIds]) => ({ groupId, assetIds })))
+
+  // Group identity now lives only in vaultGroups; keep manual collections for
+  // non-Group legacy data (for example Brand Kit) and remove standard entries.
+  removeStandardVaultCollections()
 
   for (const asset of listVaultAssets()) {
     const ids = Array.isArray(asset.projectIds) ? asset.projectIds : []
@@ -70,15 +69,4 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
   return { seededGroups: seeded.length, assetsAssigned, skipped: false }
 }
 
-export const syncVaultGroupsFromManualCollections = () => {
-  const collections = listVaultCollections().filter((collection) => collection.role === "standard")
-  return seedGroupsFromManualCollections(collections.map((collection) => ({
-    id: collection.id,
-    name: collection.name,
-  })))
-}
-
-export const listOrganizationGroupsForLibrary = () => {
-  syncVaultGroupsFromManualCollections()
-  return listVaultGroups()
-}
+export const listOrganizationGroupsForLibrary = () => listVaultGroups()
