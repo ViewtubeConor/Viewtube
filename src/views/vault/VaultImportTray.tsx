@@ -84,7 +84,9 @@ export const VaultImportTray: React.FC<Props> = ({
  rejectPending,
 }) => {
  const [collectingCount, setCollectingCount] = useState<number | null>(null)
+ const [collectionError, setCollectionError] = useState<string | null>(null)
  const collectDroppedFiles = async (dataTransfer: DataTransfer, tags: string[] = []) => {
+  setCollectionError(null)
   setCollectingCount(0)
   try {
    const files = await collectFilesFromDataTransfer(dataTransfer, setCollectingCount)
@@ -92,6 +94,7 @@ export const VaultImportTray: React.FC<Props> = ({
    await stageFiles(files, tags)
   } catch {
    setCollectingCount(null)
+   setCollectionError("Could not read this dropped folder. Try selecting the folder or files directly.")
   }
  }
 
@@ -115,6 +118,7 @@ export const VaultImportTray: React.FC<Props> = ({
    </div>
    <div className="flex flex-col gap-4">
     {collectingCount !== null ? <StudioTextBox size="standard" role="status" aria-live="polite">Collecting folder contents · {collectingCount} files found</StudioTextBox> : null}
+    {collectionError ? <StudioTextBox size="standard" role="alert">{collectionError}</StudioTextBox> : null}
     <div className="text-xs font-black uppercase opacity-60">Import Station</div>
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)]">
      <StudioUploadFrame
