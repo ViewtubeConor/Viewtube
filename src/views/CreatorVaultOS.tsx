@@ -2210,6 +2210,20 @@ const CreatorVaultOS: React.FC = () => {
         onRightIconClick={() => setQuery("")}
        />
       </div>
+      <StudioButton
+       type="button"
+       sizeVariant="compact"
+       tone="green"
+       aria-label="Open asset import"
+       onClick={() => {
+        setVisibleModules((current) => revealVaultWorkspaceModule(current, "import-tags"))
+        window.setTimeout(() => {
+         document.querySelector<HTMLElement>("[data-vault-import-module]")?.scrollIntoView({ behavior: "smooth", block: "start" })
+        }, 0)
+       }}
+      >
+       <UploadCloud size={14} aria-hidden="true" /> Import
+      </StudioButton>
       <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
        <Filter size={14} aria-hidden="true" /> Settings
       </StudioButton>
