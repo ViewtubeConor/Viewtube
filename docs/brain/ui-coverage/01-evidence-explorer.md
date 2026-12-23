@@ -1,6 +1,6 @@
 # Evidence Explorer & Evidence Health
 
-**Status:** In progress — trace-bound explorer implemented in draft PR #295; broader dataset and stored-turn inspection remain pending  
+**Status:** In progress — trace-bound explorer in draft PR #295; saved-turn evidence inspector in draft PR #296; dataset health and navigation remain pending  
 **Priority:** P1  
 **Destination:** Existing Brain Hub; exact route to verify
 
@@ -22,6 +22,19 @@ Still pending:
 - Server-backed trace retention. The current trace sink remains browser-local and capped at 200 records.
 
 The current implementation does not refresh sources, create evidence, claim server durability, or substitute a trace's requested/returned/missing reference lists for a full source-read receipt.
+
+## Saved-turn inspection progress (2026-12-23)
+
+Draft PR #296 adds a read-only Saved Turn Evidence Inspector in the same Development Toolbox Evidence Center. It loads the active channel's canonical saved turns through `listAIBrainConversationTurns` and reads the persisted `interactionLog` receipt created by the orchestrator.
+
+Implemented in this slice:
+- Newest-first channel-scoped saved turn list, capped at 20 turns.
+- Exact captured model-input analytics, creator-answer and producer evidence arrays.
+- Source-read receipts, canonical evidence assessment and evidence question plan from the same saved interaction receipt.
+- Explicit absence state when no model-input receipt was saved; absence is not represented as a successful empty source read.
+- Regression coverage for channel isolation, exact receipt display and missing-receipt semantics.
+
+Still pending: direct navigation from a selected creator chat message to its saved turn; dataset-level live health/manifests; server-backed trace retention. Legacy turns without the model-input checkpoint remain visibly incomplete rather than being reconstructed or inferred.
 
 ## 1. Creator outcome
 Help creators inspect exactly what evidence powers Brain answers: available and missing datasets, freshness, scope, provenance, limitations and turn-specific records.
