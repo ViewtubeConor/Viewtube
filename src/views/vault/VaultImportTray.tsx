@@ -157,10 +157,10 @@ export const VaultImportTray: React.FC<Props> = ({
        clearLabel="CLEAR GROUP"
        options={groups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
       />
-      <label className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
+      <div className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
        <StudioCheckbox sizeVariant="compact" checked={skipReview} aria-label="Skip review for unique files" onClick={() => onSkipReviewChange(!skipReview)} />
-       Skip review for unique files
-      </label>
+       <span>Skip review for unique files</span>
+      </div>
       <div>
        <div className="mb-2 text-xs font-black uppercase tracking-wide">Default import tags</div>
        <div className="flex flex-wrap gap-2">
@@ -230,10 +230,10 @@ export const VaultImportTray: React.FC<Props> = ({
       return (
        <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border border-current/30 p-3">
         <div className="min-w-0 flex flex-col gap-2">
-         <label className="flex items-center gap-2 text-[10px] font-black uppercase">
+         <div className="flex items-center gap-2 text-[10px] font-black uppercase">
           <StudioCheckbox sizeVariant="compact" checked={selected} aria-label={`Select ${item.name}`} onClick={() => onPendingSelectedIdsChange((current) => current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id])} />
-          Select this asset
-         </label>
+          <span>Select this asset</span>
+         </div>
          {item.previewUrl ? <SubToolboxMediaInspector level="l1" title="Staged Preview" poster={item.previewUrl} items={[{ label: "TYPE", value: item.kind.toUpperCase() }, { label: "STATUS", value: item.metadata.preflightError ? "FAILED" : item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" }]} /> : null}
          <StandardInput value={item.name} onChange={(event) => patchPending(item.id, { name: event.target.value })} aria-label={`Pending asset name ${item.name}`} />
          <div className="flex flex-wrap items-center gap-2">
