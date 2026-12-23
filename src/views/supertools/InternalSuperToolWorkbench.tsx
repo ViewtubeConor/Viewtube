@@ -76,7 +76,17 @@ const InternalSuperToolWorkbench:React.FC<InternalSuperToolWorkbenchProps>=({con
   const p=payload as any
   setSource(String(p.source??p.concept??p.title??p.project??p.script??source))
   setObjective(String(p.objective??p.goal??p.summary??p.intent??objective))
-  const context=[p.notes,p.analysis,p.strategicAnalysis,p.description,p.evidence,p.provenance].flat().filter(Boolean).join("\n")
+  const metrics:Record<string,any>=p.metrics&&typeof p.metrics==="object"?p.metrics:{}
+  const pkg:Record<string,any>=p.package&&typeof p.package==="object"?p.package:{}
+  const assessment=[
+   p.diagnosis?`Diagnosis: ${String(p.diagnosis)}`:null,
+   p.headline?String(p.headline):null,
+   p.rationale?String(p.rationale):null,
+   p.metrics?`Metrics: impressions ${metrics.impressions??"n/a"}, CTR ${metrics.ctr??"n/a"}, AVP ${metrics.avp??"n/a"}, views ${metrics.views??"n/a"}`:null,
+   p.package?`Package: ${pkg.titleVariants??0} titles (selected: ${pkg.selectedTitleLabel||"none"}), ${pkg.thumbnailVariants??0} thumbnails (selected: ${pkg.selectedThumbnailLabel||"none"}), ${pkg.openBlockers??0} open blockers`:null,
+   Array.isArray(p.missingEvidence)&&p.missingEvidence.length?`Missing evidence: ${p.missingEvidence.map(String).join(", ")}`:null,
+  ].filter(Boolean).join("\n")
+  const context=[p.notes,p.analysis,p.strategicAnalysis,p.description,p.evidence,p.provenance,assessment].flat().filter(Boolean).join("\n")
   if(context)setNotes(prev=>[prev,context].filter(Boolean).join("\n\n"))
   if(p.mode&&config.modes.some(m=>m.id===p.mode))setSelectedModeId(p.mode)
   setIncomingScope({
@@ -248,6 +258,7 @@ const InternalSuperToolWorkbench:React.FC<InternalSuperToolWorkbenchProps>=({con
 
    <div className="flex w-full flex-col gap-6">
     <AssistantCommandContextBanner targetToolId={config.toolId}/>
+    <ViewTubeHandoffReceiver targetToolId={config.toolId} onPacket={handleIncomingPacket}/>
     <BrainLiveToolInbox destinationToolId={config.toolId} onPrefill={applyIncoming}/>
 
     <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
@@ -365,6 +376,24 @@ const InternalSuperToolWorkbench:React.FC<InternalSuperToolWorkbenchProps>=({con
          {tools.map(tool=>(
           <article key={tool.id} className="rounded-[12px] border-[3px] border-black bg-white px-3 py-2">
            <div className="text-[9px] font-black uppercase tracking-[0.18em] text-black/50">{tool.category} · {tool.surface}</div>
+           <div className="mt-1 text-sm font-[1000] uppercase leading-tight tracking-[-0.02em]">{tool.title}</div>
+           <p className="mt-1 text-xs font-bold leading-5 text-black/70">{tool.summary}</p>
+          </article>
+         ))}
+        </div>
+       </SubToolbox>
+      ):null}
+     </div>
+    </div>
+
+    {config.prototype?<SuperToolPrototypeWorkspace config={config.prototype}/>:null}
+    {children}
+   </div>
+  </ToolboxScaffold>
+ )
+}
+export default InternalSuperToolWorkbench
+-black/50">{tool.category} · {tool.surface}</div>
            <div className="mt-1 text-sm font-[1000] uppercase leading-tight tracking-[-0.02em]">{tool.title}</div>
            <p className="mt-1 text-xs font-bold leading-5 text-black/70">{tool.summary}</p>
           </article>
