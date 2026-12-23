@@ -79,10 +79,15 @@ export const createVaultGroup = (
   if (parentId && !groups.some((g) => g.id === parentId)) {
     throw new Error("Parent group does not exist.")
   }
+  const normalizedName = name.trim() || "Untitled Group"
+  const duplicate = groups.some((group) => (
+    group.parentId === parentId && group.name.toLowerCase() === normalizedName.toLowerCase()
+  ))
+  if (duplicate) throw new Error("A Group with that name already exists under this parent.")
   const now = Date.now()
   const group: VaultGroup = {
     id,
-    name: name.trim() || "Untitled Group",
+    name: normalizedName,
     parentId,
     createdAt: now,
     updatedAt: now,
