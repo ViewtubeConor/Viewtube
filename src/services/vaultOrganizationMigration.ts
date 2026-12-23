@@ -24,7 +24,7 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
     return { seededGroups: 0, assetsAssigned: 0, skipped: true }
   }
 
-  const collections = listVaultCollections()
+  const collections = listVaultCollections().filter((collection) => collection.role === "standard")
   const seeded = seedGroupsFromManualCollections(
     collections.map((c) => ({ id: c.id, name: c.name })),
   )
@@ -52,10 +52,15 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
   return { seededGroups: seeded.length, assetsAssigned, skipped: false }
 }
 
+export const syncVaultGroupsFromManualCollections = () => {
+  const collections = listVaultCollections().filter((collection) => collection.role === "standard")
+  return seedGroupsFromManualCollections(collections.map((collection) => ({
+    id: collection.id,
+    name: collection.name,
+  })))
+}
+
 export const listOrganizationGroupsForLibrary = () => {
-  const groups = listVaultGroups()
-  if (groups.length) return groups
-  const collections = listVaultCollections()
-  if (!collections.length) return []
-  return seedGroupsFromManualCollections(collections.map((c) => ({ id: c.id, name: c.name })))
+  syncVaultGroupsFromManualCollections()
+  return listVaultGroups()
 }
