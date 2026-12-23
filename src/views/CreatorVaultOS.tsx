@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react"
 import { useLocation, useNavigate } from "react-router-dom"
-import { StudioDoubleSplitTextInput, StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextArea, StudioTextBox, StudioTextInput, StudioUploadFrame } from "../studio-ui/primitives/StudioControls"
-import { StudioButton, StudioSegmentedButton } from "../studio-ui"
+import { StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextArea, StudioTextBox } from "../studio-ui/primitives/StudioControls"
+import { StudioButton } from "../studio-ui"
 import {
  Archive,
  Database,
@@ -11,7 +11,6 @@ import {
  Filter,
  Search,
  X,
- UploadCloud,
  Video,
 } from "lucide-react"
 import {
