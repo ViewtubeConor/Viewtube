@@ -68,14 +68,20 @@ export const wouldCreateGroupCycle = (groupId: string, nextParentId: string | nu
   return false
 }
 
-export const createVaultGroup = (name: string, parentId: string | null = null): VaultGroup => {
+export const createVaultGroup = (
+  name: string,
+  parentId: string | null = null,
+  id: string = crypto.randomUUID(),
+): VaultGroup => {
   const groups = listVaultGroups()
+  const existing = groups.find((group) => group.id === id)
+  if (existing) return existing
   if (parentId && !groups.some((g) => g.id === parentId)) {
     throw new Error("Parent group does not exist.")
   }
   const now = Date.now()
   const group: VaultGroup = {
-    id: crypto.randomUUID(),
+    id,
     name: name.trim() || "Untitled Group",
     parentId,
     createdAt: now,
