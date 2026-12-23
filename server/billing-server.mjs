@@ -460,7 +460,9 @@ const applyComplimentaryBillingEntitlement = async (userId) => {
 
   // Stop any existing recurring Stripe charge at the end of the already-paid
   // period. Do not issue refunds or create/pretend to create payment events.
-  if (shouldCancelExistingStripeSubscription(subscription) && !current.complimentaryStripeCancelRequestedAt) {
+  const cancellationAlreadyRequested =
+    current.complimentaryStripeCancelRequestedSubscriptionId === subscription?.stripeSubscriptionId;
+  if (shouldCancelExistingStripeSubscription(subscription) && !cancellationAlreadyRequested) {
     if (!STRIPE_SECRET_KEY) throw new Error("Complimentary billing cannot be activated until the existing Stripe subscription can be safely cancelled.");
     const response = await fetch(STRIPE_API_BASE + "/subscriptions/" + encodeURIComponent(subscription.stripeSubscriptionId), {
       method: "POST",
@@ -474,6 +476,7 @@ const applyComplimentaryBillingEntitlement = async (userId) => {
       throw new Error("Could not schedule the existing Stripe subscription to stop renewing; complimentary billing was not activated.");
     }
     current.complimentaryStripeCancelRequestedAt = nowIso();
+    current.complimentaryStripeCancelRequestedSubscriptionId = subscription.stripeSubscriptionId;
   }
 
   await setServerSubscription(userId, {
