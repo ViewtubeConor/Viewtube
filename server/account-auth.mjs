@@ -549,10 +549,9 @@ const popupCompletionHtml = (payload, fallbackUrl) => {
 
 export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl, json, readBody }) => {
   const aliases = new Map([
-    ["/api/auth/session", "/api/account/snapshot"],
-    ["/api/auth/google/start", "/api/account/auth/start"],
+    // Simple Auth owns the public compatibility aliases in every deployment.
+    // Account lifecycle operations remain available under /api/account/*.
     ["/oauth/google/callback", "/api/account/auth/callback"],
-    ["/api/auth/logout", "/api/account/sign-out"],
     ["/api/auth/revoke", "/api/account/revoke"],
     ["/api/account/capabilities", "/api/account/capabilities"],
     ["/api/plans", "/api/plans"],
