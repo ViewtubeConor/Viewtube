@@ -325,6 +325,7 @@ const CreatorVaultOS: React.FC = () => {
  const [collectionRefresh, setCollectionRefresh] = useState(0)
  const [groupNameDraft, setGroupNameDraft] = useState("")
  const [groupParentId, setGroupParentId] = useState("")
+ const [reparentParentId, setReparentParentId] = useState("")
  const [groupRenameDraft, setGroupRenameDraft] = useState("")
  const [targetGroupId, setTargetGroupId] = useState("")
  const [groupRefresh, setGroupRefresh] = useState(0)
@@ -386,7 +387,8 @@ const CreatorVaultOS: React.FC = () => {
  }, [selectedAsset?.id, selectedAsset?.groupId])
  useEffect(() => {
   setGroupRenameDraft(selectedGroup?.name || "")
-  setGroupParentId(selectedGroup?.parentId || "")
+  setGroupParentId(selectedGroup?.id || "")
+  setReparentParentId(selectedGroup?.parentId || "")
  }, [selectedGroup?.id, selectedGroup?.name, selectedGroup?.parentId])
  const effectiveGroupIds = selectedGroupIds
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
@@ -907,8 +909,8 @@ const CreatorVaultOS: React.FC = () => {
 
  const reparentSelectedGroup = () => {
   if (!selectedGroup) return
-  if (reparentVaultGroup(selectedGroup.id, groupParentId || null)) {
-   setGroupParentId("")
+  if (reparentVaultGroup(selectedGroup.id, reparentParentId || null)) {
+   setReparentParentId("")
    setGroupRefresh((value) => value + 1)
   }
  }
@@ -2596,8 +2598,8 @@ const CreatorVaultOS: React.FC = () => {
             aria-label="Rename selected Group"
            />
            <SubToolboxSelect
-            value={groupParentId}
-            onChange={(event) => setGroupParentId(event.target.value)}
+            value={reparentParentId}
+            onChange={(event) => setReparentParentId(event.target.value)}
             aria-label="Move selected Group under"
            >
             <option value="">TOP LEVEL</option>
