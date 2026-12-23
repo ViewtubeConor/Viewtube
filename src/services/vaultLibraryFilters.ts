@@ -6,7 +6,7 @@ export type VaultLibraryTagOption = {
 
 type TaggedAsset = { id: string; tags?: string[] }
 /** Legacy multi-membership collections (assetIds on the group). */
-type LegacyGroupRecord = { id: string; assetIds: string[] }
+type LegacyGroupRecord = { id: string; assetIds: string[]; parentId?: string | null }
 /** Exclusive-location assets (groupId on the asset). */
 type ExclusiveGroupedAsset = { id: string; groupId?: string | null }
 
@@ -63,6 +63,17 @@ export const resolveGroupAllowList = (
  if (!selectedGroupIds.length) return null
  const selected = new Set(selectedGroupIds)
  const liveGroupIds = new Set(groups.map((group) => group.id))
+ const parentByGroup = new Map(groups.map((group) => [group.id, group.parentId || null]))
+ const isWithinSelectedGroup = (groupId: string) => {
+  let cursor: string | null = groupId
+  const seen = new Set<string>()
+  while (cursor && !seen.has(cursor)) {
+   if (selected.has(cursor)) return true
+   seen.add(cursor)
+   cursor = parentByGroup.get(cursor) || null
+  }
+  return false
+ }
  const legacyGroupByAsset = new Map<string, string>()
  for (const group of groups) {
   for (const id of group.assetIds || []) {
@@ -75,7 +86,7 @@ export const resolveGroupAllowList = (
   const groupId = canonicalId && liveGroupIds.has(canonicalId)
    ? canonicalId
    : legacyGroupByAsset.get(asset.id) || ""
-  if (groupId && selected.has(groupId)) membership.add(asset.id)
+  if (groupId && isWithinSelectedGroup(groupId)) membership.add(asset.id)
   else if (!groupId && selected.has("ungrouped")) membership.add(asset.id)
  }
  return [...membership]
@@ -83,11 +94,12 @@ export const resolveGroupAllowList = (
 
 /** Live counts across canonical and legacy Group records without double-counting assets. */
 export const countAssetsPerGroup = (
- groups: Array<{ id: string; assetIds?: string[] }>,
+ groups: Array<{ id: string; assetIds?: string[]; parentId?: string | null }>,
  assets: ExclusiveGroupedAsset[],
 ): Map<string, number> => {
  const counts = new Map<string, number>()
  const liveGroupIds = new Set(groups.map((group) => group.id))
+ const parentByGroup = new Map(groups.map((group) => [group.id, group.parentId || null]))
  for (const group of groups) counts.set(group.id, 0)
  const legacyGroupByAsset = new Map<string, string>()
  for (const group of groups) {
@@ -101,8 +113,15 @@ export const countAssetsPerGroup = (
   const groupId = canonicalId && liveGroupIds.has(canonicalId)
    ? canonicalId
    : legacyGroupByAsset.get(asset.id) || ""
-  if (groupId) counts.set(groupId, (counts.get(groupId) || 0) + 1)
-  else ungrouped += 1
+  if (groupId) {
+   let cursor: string | null = groupId
+   const seen = new Set<string>()
+   while (cursor && !seen.has(cursor)) {
+    seen.add(cursor)
+    counts.set(cursor, (counts.get(cursor) || 0) + 1)
+    cursor = parentByGroup.get(cursor) || null
+   }
+  } else ungrouped += 1
  }
  counts.set("ungrouped", ungrouped)
  return counts
