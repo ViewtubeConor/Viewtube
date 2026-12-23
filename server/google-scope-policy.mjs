@@ -2,6 +2,7 @@ export const GOOGLE_API_SCOPES = Object.freeze({
   youtubeReadonly: "https://www.googleapis.com/auth/youtube.readonly",
   youtubeForceSsl: "https://www.googleapis.com/auth/youtube.force-ssl",
   youtubeUpload: "https://www.googleapis.com/auth/youtube.upload",
+  youtubePartner: "https://www.googleapis.com/auth/youtubepartner",
   analyticsReadonly: "https://www.googleapis.com/auth/yt-analytics.readonly",
   analyticsMonetary: "https://www.googleapis.com/auth/yt-analytics-monetary.readonly",
 });
@@ -28,6 +29,12 @@ export const resolveGoogleScopeRequirement = (input, method = "GET") => {
     }
     if (url.pathname.startsWith("/upload/youtube/v3/thumbnails/set")) {
       return requirement([], [GOOGLE_API_SCOPES.youtubeUpload, GOOGLE_API_SCOPES.youtubeForceSsl]);
+    }
+    if (url.pathname === "/youtube/v3/comments" || url.pathname === "/youtube/v3/commentThreads") {
+      return requirement([GOOGLE_API_SCOPES.youtubeForceSsl]);
+    }
+    if (url.pathname === "/youtube/v3/captions") {
+      return requirement([], [GOOGLE_API_SCOPES.youtubeForceSsl, GOOGLE_API_SCOPES.youtubePartner]);
     }
     if (url.pathname.startsWith("/youtube/v3/")) {
       return verb === "GET"
