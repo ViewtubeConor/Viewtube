@@ -6,6 +6,7 @@ import {
  createVaultCollection,
  listVaultCollections,
  removeAssetFromVaultCollection,
+ removeAssetFromVaultCollections,
  removeStandardVaultCollections,
 } from "../vaultManualCollections"
 
@@ -30,6 +31,12 @@ describe("Vault legacy manual collections", () => {
   const brandKit = createVaultBrandKit(["asset-1", "asset-2"])
   const updated = removeAssetFromVaultCollection(brandKit.id, "asset-1")
   expect(updated?.assetIds).toEqual(["asset-2"])
+ })
+
+ it("cleans deleted asset references from the retained Brand Kit record", () => {
+  const brandKit = createVaultBrandKit(["asset-1", "asset-2"])
+  removeAssetFromVaultCollections("asset-1")
+  expect(listVaultCollections().find((item) => item.id === brandKit.id)?.assetIds).toEqual(["asset-2"])
  })
 
  it("removes legacy standard collections after Group migration while retaining Brand Kit data", () => {
