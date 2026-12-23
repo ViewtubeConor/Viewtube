@@ -31,6 +31,7 @@ describe("Vault workspace customization", () => {
  it("keeps all core modules visible by default", () => {
   expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("asset-library")
   expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).not.toContain("import-tags")
+  expect(VAULT_WORKSPACE_PICKER_MODULES).not.toContain("import-tags")
  })
 })
 
