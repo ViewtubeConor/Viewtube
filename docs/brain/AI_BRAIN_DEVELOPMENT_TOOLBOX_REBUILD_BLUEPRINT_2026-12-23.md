@@ -1,6 +1,6 @@
 # AI Brain Development Toolbox — Frontend Reconstruction Blueprint
 
-**Status:** Implementation blueprint; Wave 1 audit substantially complete, implementation not yet started  
+**Status:** Implementation blueprint; Wave 1 audit substantially complete; first overview shell is in draft PR #290; remaining workbenches are pending  
 **Date:** 2026-12-23  
 **Target surface:** /development  
 **Creator workspace:** /ai-brain  
