@@ -1,0 +1,94 @@
+# Phase 0 — Production and Review Baseline
+
+**Class:** EVIDENCE / AUDIT REPORT  
+**Status:** PARTIAL — repository and source facts inspected; Google Console and external reviewer evidence still required  
+**Audit date:** 2026-12-23  
+**Repository:** https://github.com/ViewtubeConor/Viewtube  
+**Default branch:** `fix/studio-controls-regression-recovery-2026-10-31`  
+**Default-branch HEAD inspected:** `08170d714d0b2422107973e90c569669696abff7`  
+**Audit branch:** `feat/google-cloud-api-compliance-domain`  
+**Related PR:** https://github.com/ViewtubeConor/Viewtube/pull/308
+
+## 1. Verified repository baseline
+
+- GitHub reports the repository default branch as `fix/studio-controls-regression-recovery-2026-10-31` in the preceding domain setup record; the inspected tip is `08170d7`, the merge commit for PR #306.
+- PR #308 is open, draft, unmerged, and currently reported mergeable. Its base is the default branch and its head is `eeeba5cc3579bec069139ae7e9923d4773a60786`.
+- PR #308 has no issue comments and no submitted review records at audit time. Therefore, no prior Google verification feedback was found in this PR.
+- A repository-wide GitHub code search for Google OAuth verification/rejection reviewer feedback returned no matching source documents. This does not establish that no email or Verification Center feedback exists externally.
+
+## 2. Production facts — user-reported, not independently verified
+
+- Production URL: https://viewtube.live
+- Google sign-in/authorization: reported working.
+- Branding: reported verified and shown to users.
+- Data-access verification: reported not approved.
+- Previous rejection reason, reviewer message, submission date, submitted scope snapshot, and prior demo URL: **UNKNOWN — external evidence not present in repository search or PR #308 comments/reviews**.
+- The scope classification discrepancy supplied by the user remains unresolved: `yt-analytics.readonly` was listed in both the non-sensitive and sensitive groups.
+- Production Gemini 403 and slow YouTube video request are recorded as cross-domain operational observations. The Gemini issue remains owned by AI Platform & Monetization.
+
+## 3. Source-confirmed authorization paths
+
+### A. Account server OAuth
+
+File: [server/account-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/account-auth.mjs)
+
+- Exports `GOOGLE_SCOPES` containing `openid`, `profile`, `email`, `youtube.readonly`, `youtube.force-ssl`, `youtube.upload`, `yt-analytics.readonly`, and `yt-analytics-monetary.readonly`.
+- Adds `youtubepartner` when `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED === "true"`.
+- Builds authorization URL at `POST /api/account/auth/start`; callback is `GET /api/account/auth/callback`.
+- Uses `GOOGLE_OAUTH_CLIENT_ID`, `GOOGLE_OAUTH_CLIENT_SECRET`, and `GOOGLE_OAUTH_REDIRECT_URI` (default callback path `/api/account/auth/callback`).
+- Callback persists the actual returned `token.scope` list and invokes channel discovery; partner content-owner discovery is conditional on the partner scope and feature flag.
+
+### B. Simple-auth OAuth
+
+File: [server/simple-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-auth.mjs)
+
+- Exports a separate `CORE_SCOPES` list: `openid`, `profile`, `email`, `youtube.readonly`, `youtube.force-ssl`, `yt-analytics.readonly`, and `yt-analytics-monetary.readonly`.
+- It does **not** include `youtube.upload` or conditional `youtubepartner`.
+- Builds a separate authorization URL using the same `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` environment variable names, but its production callback is `/api/auth-callback`.
+- The actual project/client assignment and active route selection must be verified in deployment configuration. Shared environment-variable names do not prove which flow is active or whether the clients are identical.
+
+### C. Legacy browser OAuth
+
+File: [src/services/auth/authSession.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/auth/authSession.ts)
+
+- Retains a legacy implicit OAuth transport path and a browser authorization scope list that includes YouTube read, force-SSL, upload, Analytics read, and monetary Analytics.
+- Contains localStorage credential read/write and cleanup code; comments describe legacy implicit flow as an opt-in, non-production escape hatch, but source still contains the path.
+- The same file contains cleanup of old localStorage credential keys on the account-server transport, so the existence of legacy code does not by itself prove that production currently uses it.
+- Runtime transport selection and deployed bundle behavior remain to be tested.
+
+## 4. Privacy-policy discrepancy — confirmed source issue
+
+File: [public/privacy.html](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/public/privacy.html)
+
+The public policy currently makes conflicting architectural statements:
+- Section 1.B says OAuth access tokens are stored in browser localStorage.
+- Sections 1.C and 5 describe server-side Authorization Code + PKCE and encrypted persisted server credentials.
+- Section 5 says short-lived browser-side OAuth access tokens are stored in localStorage.
+- Section 7 repeats localStorage token retention and cached analytics behavior.
+
+The current repository contains server-side OAuth flows and an auth-session module that removes legacy credential keys when the account-server transport is active. The policy must be reconciled against the actual production-selected flow and all surviving feature paths. Do not simply delete the browser-storage disclosure until the legacy path and all consumers are proven inactive/removed.
+
+## 5. API and capability evidence found
+
+- `src/services/youtube/apiCapabilityRegistry.ts` maps channel/video/playlist reads to `youtube.readonly`, comment writes and upload/thumbnail actions to `youtube.force-ssl` / `youtube.upload`, Analytics reports to `yt-analytics.readonly`, monetary metrics to both Analytics scopes, and bulk Reporting jobs to content-owner context.
+- `api/youtube/_route.mjs` implements typed routes for Analytics query, Reporting jobs/reports, videos, playlists, and comments.
+- `server/account-auth.mjs` also retains older account-scoped routes for comments, captions, playlist mutations, video edits, thumbnails, and resumable video uploads.
+- The generic `/api/account/google-proxy` route remains in `server/account-auth.mjs`; `src/services/youtube/googleReadTransport.ts` and VT Sync local adapter still reference it. A separate architecture plan describes its retirement only after parity tests. This is an unresolved legacy transport path, not proof that all API calls use the typed routes.
+
+## 6. Phase 0 unknowns / blockers
+
+1. Previous Google Verification Center reviewer feedback and rejection reason.
+2. Exact Google Cloud project ID and current OAuth app audience/publishing status.
+3. Every OAuth client ID in the project and which deployed route/host uses each (record IDs only; never secrets).
+4. Actual production deployed commit SHA and Vercel/hosting environment variable selection.
+5. Current live Data Access scope list and Google classification for each exact URI.
+6. Current redirect URIs, JavaScript origins, authorized domains, API enablement, quota, billing and key restrictions.
+7. Whether the legacy browser OAuth path is reachable in the production build.
+8. Whether the separate simple-auth and account-auth routes share one OAuth client or represent different clients.
+9. Live feature reachability and staging test account availability.
+
+## 7. Next evidence required
+
+Obtain the original Google rejection email and/or Verification Center finding text, plus screenshots/exports of the live Google Auth Platform Branding, Audience, Data Access, Clients and Verification pages. Redact secrets and personal data; OAuth client IDs and project ID may be recorded as identifiers. Do not change settings during evidence collection.
+
+**Phase 0 exit status: NOT MET.** External Google project/client/reviewer facts remain unknown.
