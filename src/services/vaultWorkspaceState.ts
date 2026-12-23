@@ -24,10 +24,11 @@ export type VaultWorkspaceModuleId =
  | "relationship-review"
  | "inspector"
 
-// Organization simplification 2026-12-23: library + specialist workbenches.
-// Retired from default order: import-tags, health-center, relationship-review, inspector, workspace-notes.
+// The Asset Library and Import are the two core creator workflows.
+// Specialist workbenches remain contextual/optional.
 export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
  "asset-library",
+ "import-tags",
  "image-workbench",
  "video-workbench",
  "compare-versions",
@@ -37,7 +38,6 @@ export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
 
 /** Modules removed from Vault chrome (typed for migration of saved workspaces). */
 export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
- "import-tags",
  "health-center",
  "relationship-review",
  "inspector",
@@ -49,6 +49,7 @@ export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
 
 export const DEFAULT_VAULT_VISIBLE_MODULES: VaultWorkspaceModuleId[] = [
  "asset-library",
+ "import-tags",
  "text-editor",
 ]
 
