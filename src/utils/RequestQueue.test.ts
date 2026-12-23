@@ -27,6 +27,16 @@ describe("RequestQueue provider throttling", () => {
   expect(task).toHaveBeenCalledTimes(1)
  })
 
+ it("treats provider RESOURCE_EXHAUSTED codes as terminal even without a numeric status", async () => {
+  const queue = new RequestQueue({ concurrency: 1, delayMs: 0, maxRetries: 4 })
+  const exhausted = Object.assign(new Error("RESOURCE_EXHAUSTED"), { code: "RESOURCE_EXHAUSTED" })
+  const task = vi.fn().mockRejectedValue(exhausted)
+
+  await expect(queue.add(task)).rejects.toBe(exhausted)
+
+  expect(task).toHaveBeenCalledTimes(1)
+ })
+
  it("continues to retry transient server failures within the configured bound", async () => {
   vi.useFakeTimers()
   const queue = new RequestQueue({ concurrency: 1, delayMs: 10, maxRetries: 1 })
