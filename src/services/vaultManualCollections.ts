@@ -57,12 +57,16 @@ export const addAssetsToVaultCollection = (
  id: string,
  assetIds: string[],
 ): VaultManualCollection | null => {
- const items = listVaultCollections()
- const current = items.find((item) => item.id === id)
+ const current = listVaultCollections().find((item) => item.id === id)
  if (!current) return null
+ if (current.role === "standard") {
+  assignVaultAssetsToGroups([{ groupId: id, assetIds }])
+  return listVaultCollections().find((item) => item.id === id) || null
+ }
+ const items = listVaultCollections()
  const updated = {
   ...current,
-  assetIds: Array.from(new Set([...current.assetIds, ...assetIds])),
+  assetIds: Array.from(new Set([...current.assetIds, ...assetIds.filter(Boolean)])),
   updatedAt: Date.now(),
  }
  writeCollections(items.map((item) => item.id === id ? updated : item))
@@ -73,40 +77,48 @@ export const addAssetsToVaultCollections = (
  groupIds: string[],
  assetIds: string[],
 ): VaultManualCollection[] => {
- const ids = new Set(groupIds.filter(Boolean))
- const additions = Array.from(new Set(assetIds.filter(Boolean)))
- if (!ids.size || !additions.length) return listVaultCollections()
- const items = listVaultCollections()
- const now = Date.now()
- const updated = items.map((item) => ids.has(item.id)
-  ? { ...item, assetIds: Array.from(new Set([...item.assetIds, ...additions])), updatedAt: now }
-  : item)
- writeCollections(updated)
- return updated.filter((item) => ids.has(item.id))
+ const firstGroupId = groupIds.find((id) => listVaultCollections().some((item) => item.id === id && item.role === "standard"))
+ if (!firstGroupId || !assetIds.length) return []
+ const updated = addAssetsToVaultCollection(firstGroupId, assetIds)
+ return updated ? [updated] : []
 }
 
 export const assignVaultAssetsToGroups = (
  assignments: Array<{ groupId: string; assetIds: string[] }>,
 ): VaultManualCollection[] => {
- const byGroup = new Map<string, Set<string>>()
+ const firstGroupByAsset = new Map<string, string>()
  for (const assignment of assignments) {
   if (!assignment.groupId) continue
-  const ids = byGroup.get(assignment.groupId) || new Set<string>()
-  for (const id of assignment.assetIds) if (id) ids.add(id)
-  byGroup.set(assignment.groupId, ids)
+  for (const assetId of assignment.assetIds) {
+   if (assetId && !firstGroupByAsset.has(assetId)) firstGroupByAsset.set(assetId, assignment.groupId)
+  }
  }
- if (!byGroup.size) return []
+ if (!firstGroupByAsset.size) return []
  const items = listVaultCollections()
+ const validGroupIds = new Set(items.filter((item) => item.role === "standard").map((item) => item.id))
+ const assignedIds = new Set(firstGroupByAsset.keys())
+ const additionsByGroup = new Map<string, string[]>()
+ for (const [assetId, groupId] of firstGroupByAsset) {
+  if (!validGroupIds.has(groupId)) continue
+  const additions = additionsByGroup.get(groupId) || []
+  additions.push(assetId)
+  additionsByGroup.set(groupId, additions)
+ }
  const now = Date.now()
  let changed = false
  const updated = items.map((item) => {
-  const additions = byGroup.get(item.id)
-  if (!additions?.size) return item
+  if (item.role !== "standard") return item
+  const additions = additionsByGroup.get(item.id) || []
+  const nextIds = Array.from(new Set([
+   ...item.assetIds.filter((assetId) => !assignedIds.has(assetId)),
+   ...additions,
+  ]))
+  if (nextIds.length === item.assetIds.length && nextIds.every((value, index) => value === item.assetIds[index])) return item
   changed = true
-  return { ...item, assetIds: Array.from(new Set([...item.assetIds, ...additions])), updatedAt: now }
+  return { ...item, assetIds: nextIds, updatedAt: now }
  })
  if (changed) writeCollections(updated)
- return updated.filter((item) => byGroup.has(item.id))
+ return updated.filter((item) => additionsByGroup.has(item.id))
 }
 
 export const removeAssetFromVaultCollections = (assetId: string): void => {
