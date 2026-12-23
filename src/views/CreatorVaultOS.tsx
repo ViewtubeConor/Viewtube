@@ -2276,7 +2276,7 @@ const CreatorVaultOS: React.FC = () => {
           label="Groups"
           accessibleLabel="Filter assets by groups"
           selectionMode="multiple"
-          value={selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []}
+          value={effectiveGroupIds}
           onChange={(values) => { setActiveCollectionId(null); setSelectedGroupIds(values) }}
           placeholder="ALL GROUPS"
           clearLabel="SHOW ALL"
@@ -3044,12 +3044,12 @@ const CreatorVaultOS: React.FC = () => {
           <StudioLegendMultiDropdown
            className="vault-sort-state-view-dropdown"
            sizeVariant="compact"
-           label="Default groups"
-           accessibleLabel="Groups assigned to newly staged assets"
-           selectionMode="multiple"
-           value={importGroupIds}
-           onChange={setImportGroupIds}
-           placeholder="NO GROUPS"
+           label="Default Group"
+           accessibleLabel="Group assigned to newly staged assets"
+           selectionMode="single"
+           value={importGroupIds.slice(0, 1)}
+           onChange={(values) => setImportGroupIds(values.slice(0, 1))}
+           placeholder="NO GROUP"
            clearLabel="CLEAR GROUPS"
            options={manualCollections.map((group) => ({
             value: group.id,
