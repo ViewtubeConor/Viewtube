@@ -10,8 +10,8 @@ describe("BrainKnowledgeMemoryWorkspace", () => {
       <MemoryRouter><BrainKnowledgeMemoryWorkspace /></MemoryRouter>,
     )
     expect(html).toContain("What should Brain know about your work?")
-    expect(html).toContain("What Brain remembers")
-    expect(html).toContain("Learning to review")
+    expect(html).toContain("WHAT BRAIN REMEMBERS")
+    expect(html).toContain("LEARNING TO REVIEW")
     expect(html).not.toContain("IndexedDB")
     expect(html).not.toContain("BrainMemoryClaim")
     expect(html).not.toContain("reflectionTrace")
