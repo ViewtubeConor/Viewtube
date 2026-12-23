@@ -113,3 +113,23 @@ Source files:
 - [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-reporting.mjs)
 - [server/simple-google-client.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-google-client.mjs)
 - [src/services/youtube/apiCapabilityRegistry.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/youtube/apiCapabilityRegistry.ts)
+
+
+## 9. External Google reviewer evidence recovered (2026-12-23)
+
+The user supplied multiple Google Third-Party Data Safety Team notices. The full finding-by-finding analysis is recorded in [GOOGLE_REVIEW_FINDING_DISPOSITION.md](./GOOGLE_REVIEW_FINDING_DISPOSITION.md).
+
+Confirmed historical project identifiers:
+- Project number: `365513395077`
+- Project ID: `gen-lang-client-0764666713`
+
+Google's substantive blockers:
+1. Privacy policy did not specify data-protection mechanisms for sensitive data.
+2. Active app OAuth scopes and Cloud Console Data Access scopes did not strictly match.
+3. Updated demo video must show every OAuth flow, complete consent screen with language set to English, and real app functionality for each retained scope.
+
+Google supplied two different historical scope snapshots. Snapshot A reported four code scopes (including `yt-analytics.readonly`) versus eight Console scopes. Snapshot B reported three code scopes (no `yt-analytics.readonly`) versus six Console scopes. The scope set therefore changed across review cycles or authorization paths; these must be treated as separate historical observations, not a current inventory.
+
+A later notice says the old request was closed after 90 days without an update and must be resubmitted in Cloud Console. The prior ticket is closed; it is not awaiting an email reply.
+
+**Phase 0 reviewer-feedback recovery: COMPLETE.** The external findings are now known. Phase 0 overall remains partial until the live Cloud project/client/configuration and production deployment facts are verified.
