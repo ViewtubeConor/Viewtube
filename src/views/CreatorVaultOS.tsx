@@ -3087,7 +3087,7 @@ const CreatorVaultOS: React.FC = () => {
            onChange={(values) => setImportGroupIds(values.slice(0, 1))}
            placeholder="NO GROUP"
            clearLabel="CLEAR GROUPS"
-           options={manualCollections.map((group) => ({
+           options={organizationGroups.map((group) => ({
             value: group.id,
             label: group.name.toUpperCase(),
            }))}
