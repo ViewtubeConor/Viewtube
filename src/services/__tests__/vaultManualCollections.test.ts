@@ -29,11 +29,21 @@ describe("Vault manual collections", () => {
   expect(updated?.assetIds).toEqual(["b"])
  })
 
- it("adds assets to several groups in one consistent membership operation", () => {
+ it("assigns assets to only one selected Group when multiple Group IDs are supplied", () => {
   const first = createVaultCollection("First")
   const second = createVaultCollection("Second")
   const updated = addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2", "asset-1"])
-  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"], ["asset-1", "asset-2"]])
+  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"]])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual([])
+ })
+
+ it("moves an asset out of its previous Group instead of leaving duplicate membership", () => {
+  const first = createVaultCollection("First")
+  const second = createVaultCollection("Second")
+  addAssetsToVaultCollection(first.id, ["asset-1"])
+  addAssetsToVaultCollection(second.id, ["asset-1"])
+  expect(listVaultCollections().find((group) => group.id === first.id)?.assetIds).toEqual([])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-1"])
  })
 
  it("assigns different imported asset batches to multiple groups with one write", () => {
@@ -47,7 +57,7 @@ describe("Vault manual collections", () => {
   ])
 
   expect(listVaultCollections().find((group) => group.id === first.id)?.assetIds).toEqual(["asset-a", "asset-b"])
-  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-b", "asset-c"])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-c"])
   expect(setItem).toHaveBeenCalledTimes(1)
  })
 
@@ -56,6 +66,6 @@ describe("Vault manual collections", () => {
   const second = createVaultCollection("Second")
   addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2"])
   removeAssetFromVaultCollections("asset-1")
-  expect(listVaultCollections().map((group) => group.assetIds)).toEqual([["asset-2"], ["asset-2"]])
+  expect(listVaultCollections().map((group) => group.assetIds)).toEqual([["asset-2"], []])
  })
 })
