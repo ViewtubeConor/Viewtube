@@ -52,5 +52,5 @@ test("uses the canonical Studio Controls visual contract", () => {
   }
   assert.match(html, /\.layout\{display:block;width:100%\}/)
   assert.match(html, /\.aside\{position:static/)
-  assert.doesNotMatch(html, /--bg:#0f0f0f/)
+  assert.ok(html.includes("color-scheme:light"))
 })
