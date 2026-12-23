@@ -108,6 +108,6 @@ describe("BrainDatasetHealthExplorer", () => {
   const html = renderToStaticMarkup(<BrainDatasetHealthExplorer activeChannelId="channel-a" bundle={unavailable} />)
   expect(html).toContain("UNAVAILABLE")
   expect(html).toContain("zero visible rows")
-  expect(html).not.toContain("source read succeeded")
+  expect(html).not.toContain("successfully returned an empty result")
  })
 })
