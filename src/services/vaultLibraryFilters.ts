@@ -6,7 +6,7 @@ export type VaultLibraryTagOption = {
 
 type TaggedAsset = { id: string; tags?: string[] }
 /** Legacy multi-membership collections (assetIds on the group). */
-type LegacyGroupRecord = { id: string; assetIds: string[]; parentId?: string | null }
+type LegacyGroupRecord = { id: string; assetIds?: string[]; parentId?: string | null }
 /** Exclusive-location assets (groupId on the asset). */
 type ExclusiveGroupedAsset = { id: string; groupId?: string | null }
 
