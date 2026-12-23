@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import {
  DEFAULT_VAULT_WORKSPACE_STATE,
+ RETIRED_VAULT_MODULES,
  readVaultWorkspaceState,
  writeVaultWorkspaceState,
 } from "../vaultWorkspaceState"
@@ -79,11 +80,12 @@ describe("Vault workspace memory", () => {
   expect(migrated.moduleOrder).not.toContain("explorer")
   expect(migrated.moduleOrder).not.toContain("asset-operations")
   expect(migrated.visibleModules).toEqual(expect.arrayContaining([
-   "import-tags",
    "text-editor",
    "asset-library",
    "task-center",
   ]))
+  expect(migrated.visibleModules).not.toContain("import-tags")
+  expect(migrated.moduleOrder).not.toContain("import-tags")
   expect(migrated.visibleModules).not.toContain("inspector")
  })
 
@@ -114,38 +116,23 @@ describe("Vault workspace filter migration", () => {
 })
 
 
-describe("Vault core import workflow restoration", () => {
+describe("Integrated Vault import tray", () => {
  beforeEach(() => localStorage.clear())
 
- it("keeps Import available beside the Asset Library by default", () => {
-  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder).toContain("import-tags")
-  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder.indexOf("import-tags"))
-   .toBeGreaterThan(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder.indexOf("asset-library"))
-  expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("import-tags")
+ it("retires Import & Tags as a workspace module while preserving the library surface", () => {
+  expect(RETIRED_VAULT_MODULES).toContain("import-tags")
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder).not.toContain("import-tags")
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).not.toContain("import-tags")
  })
 
- it("restores Import for saved workspaces written while the module was retired", () => {
+ it("removes the retired Import module from saved workspace layouts", () => {
   localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
    ...DEFAULT_VAULT_WORKSPACE_STATE,
-   visibleModules: ["asset-library", "text-editor"],
-   moduleOrder: ["asset-library", "image-workbench", "video-workbench", "text-editor", "task-center"],
+   visibleModules: ["asset-library", "import-tags", "text-editor"],
+   moduleOrder: ["asset-library", "import-tags", "text-editor"],
   }))
-
-  const restored = readVaultWorkspaceState()
-  expect(restored.visibleModules).toContain("import-tags")
-  expect(restored.moduleOrder).toContain("import-tags")
- })
-
- it("preserves a creator's choice to hide Import after the one-time restoration", () => {
-  const restored = readVaultWorkspaceState()
-  const hidden = {
-   ...restored,
-   visibleModules: restored.visibleModules.filter((id) => id !== "import-tags"),
-   moduleOrder: restored.moduleOrder.filter((id) => id !== "import-tags"),
-  }
-  writeVaultWorkspaceState(hidden)
-
-  expect(readVaultWorkspaceState().visibleModules).not.toContain("import-tags")
-  expect(readVaultWorkspaceState().moduleOrder).not.toContain("import-tags")
+  const migrated = readVaultWorkspaceState()
+  expect(migrated.visibleModules).not.toContain("import-tags")
+  expect(migrated.moduleOrder).not.toContain("import-tags")
  })
 })
