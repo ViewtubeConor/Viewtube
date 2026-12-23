@@ -19,8 +19,6 @@ import { StudioButton } from "../../studio-ui"
 import { StudioSpectrumTag, StudioTextBox, StudioTextInput } from "../../studio-ui/primitives/StudioControls"
 import { SubToolboxSelect } from "../../components/subtoolbox/SubToolboxPrimitives"
 
-type GroupNode = VaultGroup & { depth: number }
-
 type Props = {
  selectedAssetIds?: string[]
  selectedGroupIds?: string[]
@@ -143,7 +141,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
     <div className="text-[10px] font-black uppercase opacity-60">{tree.length} folders</div>
    </div>
    <div className="mt-2 flex flex-col gap-1">
-    <StudioButton block sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} onClick={() => selectGroup([])}>
+    <StudioButton className="w-full" sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} onClick={() => selectGroup([])}>
      <span className="flex w-full items-center justify-between gap-2"><span>All Assets</span><span>{assets.length}</span></span>
     </StudioButton>
     <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} onClick={() => selectGroup(["ungrouped"])}>
