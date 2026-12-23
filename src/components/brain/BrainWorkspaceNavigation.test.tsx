@@ -14,6 +14,8 @@ describe("BrainWorkspaceNavigation", () => {
 
     expect(markup).toContain('aria-label="Brain workspace navigation"')
     expect(markup).toContain('aria-label="Brain toolbox"')
+    expect(markup).toContain('aria-label="Capabilities"')
+    expect(markup).toContain('aria-label="Knowledge & memory"')
     expect(markup).toContain('aria-label="Brain chat"')
     expect(markup).toContain('aria-label="Brain command"')
     expect(markup).toContain('aria-label="Analytics"')
