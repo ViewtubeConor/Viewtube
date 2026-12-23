@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest"
-import { listVaultAssets } from "./vaultAdapter"
-import { createVaultGroup } from "./vaultGroups"
-import type { PendingVaultImport } from "./vaultImport"
-import { materializePendingVaultImports } from "./vaultImportCommit"
+import { listVaultAssets } from "../vaultAdapter"
+import { createVaultGroup } from "../vaultGroups"
+import type { PendingVaultImport } from "../vaultImport"
+import { materializePendingVaultImports } from "../vaultImportCommit"
 
 const pendingAsset = (overrides: Partial<PendingVaultImport> = {}): PendingVaultImport => ({
  id: "pending-1",
