@@ -1926,11 +1926,12 @@ const CreatorVaultOS: React.FC = () => {
   pendingSourceFilesRef.current.delete(item.id)
   setPending((current) => current.filter((candidate) => candidate.id !== item.id))
   setPendingSelectedIds((current) => current.filter((id) => id !== item.id))
-  void stageFiles([file] as unknown as FileList, item.tags, {
+  void stageFiles([file], item.tags, {
    tags: item.tags,
-   groupIds: item.groupIds,
-   projectId: typeof item.metadata.projectId === "string" ? item.metadata.projectId : null,
-   projectName: typeof item.metadata.projectName === "string" ? item.metadata.projectName : null,
+   groupIds: item.groupId ? [item.groupId] : item.groupIds.slice(0, 1),
+   projectId: item.projectId,
+   projectIds: item.projectIds,
+   projectName: item.projectName,
   })
  }
 
