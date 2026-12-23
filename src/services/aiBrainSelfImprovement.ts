@@ -12,8 +12,10 @@ import type {
 } from "../types"
 import {
  getAIBrainLearningEntryDB,
+ getBrainMemoryClaimDB,
  listAIBrainLearningEntriesDB,
  saveAIBrainLearningEntryDB,
+ saveBrainMemoryClaimDB,
 } from "./brain/Persistence"
 import {
  promoteBrainClaim,
@@ -487,6 +489,18 @@ export const scoreAIBrainAnswerUsefulness = (input: {
  if (input.feedback === "helpful" || input.feedback === "save_insight") return 92
  if (input.feedback === "ask_follow_up") return 74
  if (input.feedback === "not_useful") return 38
+ if (input.feedback === "inaccurate") return 18
+ const text = typeof input.response === "string"
+  ? input.response
+  : `${input.response.headline} ${input.response.keyInsight} ${input.response.actions.join(" ")}`
+ let score = 50
+ if (text.length > 120) score += 10
+ if (/\b(because|evidence|views|goal|next)\b/i.test(text)) score += 12
+ if (/\?/.test(text)) score += 8
+ if (/\*\*|`/.test(text)) score -= 15
+ return Math.max(0, Math.min(100, score))
+}
+eturn 38
  if (input.feedback === "inaccurate") return 18
  const text = typeof input.response === "string"
   ? input.response
