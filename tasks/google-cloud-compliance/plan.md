@@ -385,3 +385,24 @@ The work is complete only when:
 - Public privacy policy contains statements about localStorage OAuth tokens alongside server-side Authorization Code + PKCE and encrypted credentials. This is a confirmed policy/source reconciliation issue; no public policy edit has been made.
 
 **Safety:** no production scope, Google Cloud setting, OAuth client, credential, DNS, billing or application behavior was changed. No scope reduction is approved by this audit. Do not submit a new verification package until the missing external reviewer evidence and live Console state are obtained.
+
+
+---
+
+## Reviewer findings recovered — 2026-12-23
+
+The prior Google review correspondence has now been supplied and recorded in `GOOGLE_REVIEW_FINDING_DISPOSITION.md`.
+
+**Phase 0 update:** reviewer-feedback recovery is complete. The old ticket was closed after 90 days without an update; it must be resubmitted as a new verification request after remediation. Phase 0 remains partial pending live project/client/deployment/configuration evidence.
+
+**Phase 2 — confirmed blockers:**
+- Privacy policy lacks specific data-protection mechanism disclosures for sensitive data.
+- Code-requested and Cloud Console scopes did not match exactly.
+- Two historical reviews show different code scope sets, including one with `yt-analytics.readonly` and one without it.
+- Google requested an updated end-to-end demo showing every active OAuth workflow, complete consent screen in English, and each retained scope's actual app functionality.
+
+**Phase 3 — confirmed policy remediation:** reconcile the contradictory localStorage/server-side token-storage statements and document only verified protection controls (encryption at rest where implemented, transport protection, server-side access controls, isolation, log redaction, retention/deletion and revocation). Do not claim controls without source/config/test evidence.
+
+**Phase 6 — demo requirements clarified:** show each active consent flow; complete consent screen with language set to English; exact final scope list; real app use of every retained scope. The six scopes listed in Google's historical demo request are not automatically the final scope set. Least privilege takes precedence; any scope removed from the final submission must no longer be requested or configured for that OAuth client.
+
+**Next execution order:** (1) exhaustive route/client/scope tracing and production flow selection; (2) tests and canonical scope-policy design; (3) verified privacy data-protection audit and policy revision; (4) staging test and new demo; (5) live Console exact-match reconciliation; (6) new verification submission. Do not change production scopes or Console settings until the feature audit and client mapping are complete.
