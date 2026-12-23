@@ -5,6 +5,7 @@ import { StandardInput, SubToolboxInnerActionButton } from "../../components/Too
 import { SubToolboxInput, SubToolboxSelect } from "../../components/subtoolbox/SubToolboxPrimitives"
 import { SubToolboxMediaInspector } from "../../components/subtoolbox/SubToolboxMediaPrimitives"
 import { normalizeVaultTag, type PendingVaultImport } from "../../services/vaultImport"
+import { collectFilesFromDataTransfer } from "../../services/vaultImportFiles"
 
 type ProjectOption = { id: string; name: string }
 type GroupOption = { id: string; name: string; depth: number }
@@ -17,7 +18,7 @@ type Props = {
  pending: PendingVaultImport[]
  pendingSelectedIds: string[]
  onPendingSelectedIdsChange: React.Dispatch<React.SetStateAction<string[]>>
- stageFiles: (files: FileList | null, tags?: string[]) => void | Promise<void>
+ stageFiles: (files: FileList | File[] | null, tags?: string[]) => void | Promise<void>
  importProjectId: string
  onImportProjectIdChange: (value: string) => void
  importGroupIds: string[]
@@ -85,7 +86,17 @@ export const VaultImportTray: React.FC<Props> = ({
  if (!open) return null
 
  return (
-  <section data-vault-import-tray aria-label="Import assets" className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]">
+  <section
+   data-vault-import-tray
+   aria-label="Import assets"
+   className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]"
+   onDragOver={(event) => { if (event.dataTransfer?.types?.includes("Files")) event.preventDefault() }}
+   onDrop={(event) => {
+    if (!event.dataTransfer?.types?.includes("Files")) return
+    event.preventDefault()
+    void collectFilesFromDataTransfer(event.dataTransfer).then((files) => stageFiles(files))
+   }}
+  >
    <div className="flex items-center justify-between gap-2">
     <div className="text-xs font-black uppercase">Import assets · stage, tag and assign</div>
     <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={onClose}>Close</StudioButton>
@@ -138,7 +149,7 @@ export const VaultImportTray: React.FC<Props> = ({
             if (!event.dataTransfer?.files?.length) return
             event.preventDefault()
             event.stopPropagation()
-            void stageFiles(event.dataTransfer.files, [tag])
+            void collectFilesFromDataTransfer(event.dataTransfer).then((files) => stageFiles(files, [tag]))
            }}
            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
