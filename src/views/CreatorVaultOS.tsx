@@ -1903,16 +1903,15 @@ const CreatorVaultOS: React.FC = () => {
  const applyPendingTagsAndGroups = (ids: string[] | null) => {
   if (!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length) return
   const projectName = brain.projects.find((project) => project.id === bulkProjectIds[0])?.name || null
-  setPending((current) => setProjectsOnPending(
-   addGroupsToPending(
+  setPending((current) => {
+   let next = addGroupsToPending(
     addTagsToPending(current, ids, bulkTagDraft.trim() ? [bulkTagDraft.trim()] : []),
     ids,
     bulkGroupIds,
-   ),
-   ids,
-   bulkProjectIds,
-   projectName,
-  ))
+   )
+   if (bulkProjectIds.length) next = setProjectsOnPending(next, ids, bulkProjectIds, projectName)
+   return next
+  })
   if (ids) setPendingSelectedIds([])
   setBulkTagDraft("")
   setBulkProjectIds([])
