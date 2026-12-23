@@ -86,16 +86,16 @@ export const addAssetsToVaultCollections = (
 export function assignVaultAssetsToGroups(
  assignments: Array<{ groupId: string; assetIds: string[] }>,
 ): VaultManualCollection[] {
+ const items = listVaultCollections()
+ const validGroupIds = new Set(items.filter((item) => item.role === "standard").map((item) => item.id))
  const firstGroupByAsset = new Map<string, string>()
  for (const assignment of assignments) {
-  if (!assignment.groupId) continue
+  if (!validGroupIds.has(assignment.groupId)) continue
   for (const assetId of assignment.assetIds) {
    if (assetId && !firstGroupByAsset.has(assetId)) firstGroupByAsset.set(assetId, assignment.groupId)
   }
  }
  if (!firstGroupByAsset.size) return []
- const items = listVaultCollections()
- const validGroupIds = new Set(items.filter((item) => item.role === "standard").map((item) => item.id))
  const assignedIds = new Set(firstGroupByAsset.keys())
  const additionsByGroup = new Map<string, string[]>()
  for (const [assetId, groupId] of firstGroupByAsset) {
