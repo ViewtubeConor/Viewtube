@@ -8,17 +8,17 @@ describe("BrainKnowledgeWorkspace", () => {
   it("explains creator knowledge in plain language", () => {
     const html = renderToStaticMarkup(<MemoryRouter><BrainKnowledgeWorkspace /></MemoryRouter>)
     expect(html).toContain("KNOWLEDGE & MEMORY")
-    expect(html).toContain("What Brain should know about your channel")
-    expect(html).toContain("Your audience")
-    expect(html).toContain("Your goals")
-    expect(html).toContain("Your creative direction")
+    expect(html).toContain("Tell Brain what matters about your channel")
+    expect(html).toContain("YOUR AUDIENCE")
+    expect(html).toContain("YOUR GOALS")
+    expect(html).toContain("YOUR CREATIVE DIRECTION")
     expect(html).not.toContain("localStorage")
     expect(html).not.toContain("ChannelContextProfile")
   })
 
   it("makes channel scope and saving behavior explicit", () => {
     const html = renderToStaticMarkup(<MemoryRouter><BrainKnowledgeWorkspace /></MemoryRouter>)
-    expect(html).toContain("Saved to the selected channel")
+    expect(html).toContain("SAVED CONTEXT SCOPE")
     expect(html).toContain("Connect or select a channel")
   })
 
