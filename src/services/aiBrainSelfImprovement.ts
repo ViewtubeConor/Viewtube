@@ -424,8 +424,21 @@ export const dismissAIBrainLearning = async (
  return dismissed
 }
 
-/** Undo a durable promoted memory claim from the existing Learning Ledger. */
-export const forgetAIBrainClaim = (claimId: string) => undoBrainMemoryClaim(claimId)
+/** Undo a durable promoted memory claim and rebuild the context it previously influenced. */
+export const forgetAIBrainClaim = async (claimId: string) => {
+ const claim = await undoBrainMemoryClaim(claimId)
+ if (!claim) return null
+ const affectedContextPacks = claim.category === "correction" || claim.category === "answer_quality"
+  ? ["answer_policy"]
+  : claim.category === "analytics_insight"
+   ? ["performance", "analytics_tools"]
+   : ["channel_knowledge", "creator_tools"]
+ await rebuildAffectedToolContextPacks({
+  channelId: claim.channelId,
+  affectedContextPacks,
+ })
+ return claim
+}
 
 export const buildAIBrainSelfImprovementPrompt = (
  entries: AIBrainLearningEntry[],

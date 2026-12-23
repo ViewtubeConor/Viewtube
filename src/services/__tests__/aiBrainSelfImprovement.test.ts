@@ -6,9 +6,11 @@ import {
  classifyAIBrainLearningEvent,
  listAIBrainLearningEntries,
  listAIBrainSkillResources,
+ forgetAIBrainClaim,
  promoteAIBrainLearning,
  scoreAIBrainAnswerUsefulness,
 } from "../aiBrainSelfImprovement"
+import { getLatestToolContextPackDB, saveToolContextPackDB } from "../brain/Persistence"
 import {
  listActiveBrainMemoryClaims,
  promoteBrainClaim,
@@ -107,6 +109,42 @@ describe("aiBrainSelfImprovement", () => {
   const undone = await undoBrainMemoryClaim(promoted.claim!.id)
   expect(undone?.status).toBe("undone")
   expect(await listActiveBrainMemoryClaims(channelId)).toHaveLength(0)
+ })
+
+ it("rebuilds the affected Brain context after removing an active memory claim", async () => {
+  const channelId = `channel-${Date.now()}-forget-rebuild`
+  const entry = await captureAIBrainLearningEvent({
+   channelId,
+   source: "journal",
+   summary: "Creator prefers concise documentary narration",
+   detail: "Keep explanations direct and grounded in source material.",
+   category: "content_style",
+   confidence: "high",
+   evidence: ["Creator explicitly taught this"],
+  })
+  const promoted = await promoteBrainClaim(entry)
+  expect(promoted.claim?.status).toBe("active")
+  const claim = promoted.claim!
+
+  await saveToolContextPackDB({
+   id: `pack-${channelId}`,
+   runId: `run-${channelId}`,
+   channelId,
+   createdAt: new Date().toISOString(),
+   promptVersion: "test",
+   summary: "Test context",
+   contextBlock: `BASE CONTEXT\nSTRUCTURED BRAIN CLAIMS\n- [channel/content_style] ${claim.value}`,
+   evidenceIds: [],
+   confidence: "high",
+   unavailableInputs: [],
+  })
+
+  const forgotten = await forgetAIBrainClaim(claim.id)
+  expect(forgotten?.status).toBe("undone")
+  expect(await listActiveBrainMemoryClaims(channelId)).toHaveLength(0)
+  const rebuiltPack = await getLatestToolContextPackDB(channelId)
+  expect(rebuiltPack?.contextBlock).toContain("BASE CONTEXT")
+  expect(rebuiltPack?.contextBlock).not.toContain(claim.value)
  })
 
  it("exposes runtime skill resources and answer quality scoring", () => {
