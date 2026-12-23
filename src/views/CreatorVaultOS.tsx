@@ -2117,6 +2117,11 @@ const CreatorVaultOS: React.FC = () => {
      </div>
     ) : null}
 
+    <div className="mb-2 flex justify-end" data-vault-workspace-settings-entry>
+     <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
+      <Filter size={14} aria-hidden="true" /> Workspace Layout
+     </StudioButton>
+    </div>
     <section aria-label="Vault library search" className="mb-3 flex min-w-0 items-center gap-2" data-vault-library-search>
      <div data-vault-search-row className="flex min-w-0 flex-1 items-center gap-2">
       <div className="min-w-0 flex-1">
@@ -2145,9 +2150,6 @@ const CreatorVaultOS: React.FC = () => {
        onClick={() => setImportTrayOpen((open) => !open)}
       >
        <UploadCloud size={14} aria-hidden="true" /> Import
-      </StudioButton>
-      <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
-       <Filter size={14} aria-hidden="true" /> Settings
       </StudioButton>
      </div>
     </section>
