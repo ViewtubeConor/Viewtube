@@ -45,10 +45,6 @@ export const resolveGoogleScopeRequirement = (input, method = "GET") => {
     return requirement([GOOGLE_API_SCOPES.analyticsReadonly]);
   }
 
-  if (url.hostname === "storage.googleapis.com") {
-    // Reporting downloads are signed URLs obtained only after a scoped Reporting API read.
-    return requirement([GOOGLE_API_SCOPES.analyticsReadonly]);
-  }
 
   throw unmapped(url);
 };
