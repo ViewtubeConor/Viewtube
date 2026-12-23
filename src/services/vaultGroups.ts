@@ -171,17 +171,33 @@ export const seedGroupsFromManualCollections = (
   collections: Array<{ id: string; name: string }>,
 ): VaultGroup[] => {
   const existing = listVaultGroups()
-  if (existing.length) return existing
+  const byId = new Map(existing.map((group) => [group.id, group]))
   const now = Date.now()
-  const seeded: VaultGroup[] = collections.map((c) => ({
-    id: c.id,
-    name: c.name.trim() || "Untitled Group",
-    parentId: null,
-    createdAt: now,
-    updatedAt: now,
-  }))
-  writeGroups(seeded)
-  return seeded
+  let changed = false
+  for (const collection of collections) {
+    const id = String(collection.id || "").trim()
+    if (!id) continue
+    const name = String(collection.name || "").trim() || "Untitled Group"
+    const current = byId.get(id)
+    if (current) {
+      if (current.name !== name) {
+        byId.set(id, { ...current, name, updatedAt: now })
+        changed = true
+      }
+      continue
+    }
+    byId.set(id, {
+      id,
+      name,
+      parentId: null,
+      createdAt: now,
+      updatedAt: now,
+    })
+    changed = true
+  }
+  const synced = [...byId.values()]
+  if (changed) writeGroups(synced)
+  return synced
 }
 
 /**
