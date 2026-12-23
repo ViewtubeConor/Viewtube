@@ -55,7 +55,7 @@ import {
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
-import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
+import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
 import { buildVaultGroupTree, getVaultGroupPath, listVaultGroups } from "../services/vaultGroups"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
