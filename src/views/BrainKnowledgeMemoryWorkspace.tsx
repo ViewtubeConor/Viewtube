@@ -125,7 +125,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   }
 
   const dismiss = async (entry: AIBrainLearningEntry) => {
-    if (!channelId || entry.channelId !== channelId) {
+    if (!channelId || activeChannelRef.current !== channelId || entry.channelId !== channelId) {
       setStatus("This suggestion is not part of the currently selected channel. Reload before continuing.")
       return
     }
