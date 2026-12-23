@@ -83,8 +83,8 @@ describe("Vault workspace memory", () => {
    "text-editor",
    "asset-library",
    "task-center",
-   "inspector",
   ]))
+  expect(migrated.visibleModules).not.toContain("inspector")
  })
 
 describe("Vault workspace filter migration", () => {
