@@ -133,6 +133,7 @@ export const VaultImportTray: React.FC<Props> = ({
      <StudioUploadFrame
       sizeVariant="standard"
       multiple
+      accept="*/*"
       aria-label="Vault asset import"
       prompt="Drop or choose files · file types are detected automatically"
       onFilesChange={(files) => {
