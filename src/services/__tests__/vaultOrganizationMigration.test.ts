@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from "vitest"
 import { addVaultAsset, listVaultAssets } from "../vaultAdapter"
-import { createVaultCollection, setVaultCollectionRole } from "../vaultManualCollections"
+import { createVaultCollection, listVaultCollections, setVaultCollectionRole } from "../vaultManualCollections"
 import { setVaultAssetGroup } from "../vaultAssetOrganization"
 import { createVaultGroup, listVaultGroups, seedGroupsFromManualCollections } from "../vaultGroups"
 import { migrateVaultOrganizationExclusiveGroups } from "../vaultOrganizationMigration"
@@ -44,6 +44,7 @@ describe("Vault organization migration", () => {
 
   expect(listVaultGroups().map((group) => group.id)).toContain(standard.id)
   expect(listVaultGroups().map((group) => group.id)).not.toContain(brandKit.id)
+  expect(listVaultCollections().map((collection) => collection.id)).toEqual([brandKit.id])
   expect(listVaultGroups().map((group) => group.id)).not.toContain(child.id)
   expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
  })
