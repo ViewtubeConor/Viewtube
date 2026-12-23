@@ -678,12 +678,6 @@ const CreatorVaultOS: React.FC = () => {
    : [],
   [selectedAsset, refreshTick],
  )
- const selectedCollectionMemberships = useMemo(
-  () => selectedAsset
-   ? manualCollections.filter((collection) => collection.assetIds.includes(selectedAsset.id))
-   : [],
-  [selectedAsset, manualCollections],
- )
  const rightsLicense = selectedAsset ? String(selectedAsset.metadata?.license || "") : ""
  const rightsSource = selectedAsset ? String(selectedAsset.metadata?.rightsSource || selectedAsset.metadata?.sourceAttribution || "") : ""
  const rightsExpiry = selectedAsset ? String(selectedAsset.metadata?.rightsExpiry || "") : ""
