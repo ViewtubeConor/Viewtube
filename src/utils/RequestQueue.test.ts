@@ -37,6 +37,19 @@ describe("RequestQueue provider throttling", () => {
   expect(task).toHaveBeenCalledTimes(1)
  })
 
+
+ it("honors explicit zero retries instead of replacing them with defaults", async () => {
+  vi.useFakeTimers()
+  const queue = new RequestQueue({ concurrency: 1, delayMs: 0, maxRetries: 0 })
+  const transient = Object.assign(new Error("Service unavailable"), { status: 503 })
+  const task = vi.fn().mockRejectedValue(transient)
+  const result = queue.add(task)
+
+  await vi.runAllTimersAsync()
+  await expect(result).rejects.toBe(transient)
+  expect(task).toHaveBeenCalledTimes(1)
+ })
+
  it("continues to retry transient server failures within the configured bound", async () => {
   vi.useFakeTimers()
   const queue = new RequestQueue({ concurrency: 1, delayMs: 10, maxRetries: 1 })
