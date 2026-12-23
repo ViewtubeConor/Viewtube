@@ -58,6 +58,8 @@ describe("BrainEvidenceExplorer", () => {
   expect(html).toContain("vt-sync:top-videos")
   expect(html).toContain("4200")
   expect(html).toContain("OBSERVED")
+  expect(html).toContain("CANONICAL EVIDENCE ASSESSMENT")
+  expect(html).toContain("THIN")
   expect(html).toContain("Top-video dataset only")
   expect(html).toContain("comments")
  })
