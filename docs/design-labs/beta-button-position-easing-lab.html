@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Controls · Beta Button Motion Lab</title>
+<style>
+:root {
+  color-scheme: dark;
+  --pair-a: #36e0f6;
+  --pair-b: #ff7f6b;
+  --studio-page: #17191c;
+  --studio-panel: #22262b;
+  --studio-line: #58616b;
+  --studio-ink: #eaf7f9;
+  --studio-muted: #aab7bf;
+  --studio-font: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --studio-standard-height: 44px;
+  --studio-standard-stroke: 3px;
+  --studio-standard-radius: 6px;
+  --studio-standard-type: 38px;
+  --studio-motion-hover: 180ms;
+  --studio-motion-press: 80ms;
+  --studio-motion-return: 260ms;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; color: var(--studio-ink); background: var(--studio-page); font-family: var(--studio-font); }
+header, main, footer { width: min(1160px, 100%); margin-inline: auto; }
+header { margin-bottom: 22px; }
+h1 { margin: 0 0 8px; font-size: clamp(24px, 4vw, 36px); font-weight: 1000; letter-spacing: -.02em; text-transform: uppercase; }
+p { margin: 8px 0; color: var(--studio-muted); line-height: 1.5; }
+.spec-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.spec-strip span { border: 1px solid var(--pair-b); padding: 7px 10px; color: var(--pair-a); font-size: 12px; font-weight: 900; text-transform: uppercase; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 12px; }
+.sample { min-width: 0; padding: 12px; border: 1px solid var(--studio-line); background: var(--studio-panel); }
+.sample-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 5px; }
+h2 { margin: 0; font-size: 16px; font-weight: 1000; letter-spacing: -.02em; text-transform: uppercase; }
+.index { color: var(--pair-b); font: 900 11px ui-monospace, monospace; }
+.curve { margin: 0 0 12px; color: var(--studio-muted); font: 11px ui-monospace, monospace; overflow-wrap: anywhere; }
+.specimens { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 9px 0; }
+.motion-surface {
+  --hover-curve: cubic-bezier(.2,.8,.2,1);
+  --press-curve: cubic-bezier(.2,.8,.2,1);
+  --return-curve: cubic-bezier(.22,1,.36,1);
+  --hover-duration: 180ms;
+  --press-duration: 80ms;
+  --return-duration: 260ms;
+  translate: 0 0;
+  transition: translate var(--return-duration) var(--return-curve);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.motion-surface:is(:hover, [data-press-holding="true"]) { transition-duration: var(--hover-duration); transition-timing-function: var(--hover-curve); }
+.motion-surface:is(:active, [data-press-holding="true"]) { translate: -5px -5px; transition-duration: var(--press-duration); transition-timing-function: var(--press-curve); }
+.motion-surface:hover:not(:active):not([data-press-holding="true"]):not([data-touch-input="true"]) { translate: -2.5px -2.5px; }
+.studio-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  height: var(--studio-standard-height);
+  min-height: var(--studio-standard-height);
+  min-width: var(--studio-standard-height);
+  padding: 0 12px;
+  border: var(--studio-standard-stroke) solid var(--pair-b);
+  border-radius: var(--studio-standard-radius);
+  background: var(--pair-a);
+  color: color-mix(in srgb, var(--pair-a) 18%, #142126);
+  font: 1000 14px/1 var(--studio-font);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transform: none;
+  transition: none;
+}
+.studio-button:focus-visible { outline: 2px solid var(--pair-b); outline-offset: 2px; }
+.studio-button:disabled { opacity: .45; cursor: not-allowed; }
+.motion-surface:has(.studio-button:disabled) { translate: 0 0 !important; transition: none !important; }
+.split-surface { display: inline-flex; gap: 0; }
+.split-surface .studio-button:first-child { border-radius: var(--studio-standard-radius) 0 0 var(--studio-standard-radius); }
+.split-surface .studio-button:last-child { width: var(--studio-standard-height); min-width: var(--studio-standard-height); padding: 0; border-left-width: 1px; border-radius: 0 var(--studio-standard-radius) var(--studio-standard-radius) 0; }
+.icon-surface { width: var(--studio-standard-height); min-width: var(--studio-standard-height); height: var(--studio-standard-height); padding: 0; }
+.icon-surface svg { width: 28px; height: 28px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.icon-surface[data-variant="v1"] { background: var(--pair-a); }
+.icon-surface[data-variant="v2"] { background: var(--pair-b); color: #1b2025; }
+.icon-surface[data-variant="v3"] { background: var(--pair-a); color: #1b2025; }
+.icon-surface[data-variant="v4"] { background: #20242a; color: var(--pair-a); border-color: var(--pair-a); }
+.icon-surface.circle { border-radius: 50%; }
+.variant-caption { color: var(--studio-muted); font-size: 10px; font-weight: 900; letter-spacing: -.02em; text-transform: uppercase; }
+.sample-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--studio-line); padding-top: 9px; color: var(--studio-muted); font-size: 11px; }
+.sample-foot strong { color: var(--pair-a); font-weight: 1000; }
+footer { margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--studio-line); color: var(--studio-muted); font-size: 12px; line-height: 1.5; }
+@media (max-width: 560px) { body { padding: 14px; } .sample { padding: 10px; } .specimens { gap: 9px; } }
+@media (prefers-reduced-motion: reduce) {
+  .motion-surface, .motion-surface:is(:hover, :active, [data-press-holding="true"]) { transition: none !important; translate: 0 0 !important; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Studio Controls · Beta Button Motion Lab</h1>
+  <p>Canonical Studio Controls geometry and palette. Compare ten timing curves using the same two-dimensional travel. Button dimensions, typography, borders, radii, and silhouettes never animate.</p>
+  <div class="spec-strip">
+    <span>Standard · 44px</span><span>Stroke · 3px</span><span>Radius · 6px</span>
+    <span>Hover · −2.5px / −2.5px</span><span>Press · −5px / −5px</span>
+    <span>Translate only</span>
+  </div>
+  <p>Press and hold any button to see the click/depression transition. On touch, the press is briefly held after release so the return curve remains visible. Split actions move as one shell.</p>
+</header>
+<main id="lab">
+<section class="sample" style="--hover-curve:cubic-bezier(.2,.8,.2,1);--press-curve:cubic-bezier(.22,.85,.25,1);--return-curve:cubic-bezier(.22,1,.36,1);--hover-duration:180ms;--press-duration:80ms;--return-duration:340ms">
+<div class="sample-head"><h2>01 · Balanced spring</h2><span class="index">01 / 10</span></div><p class="curve">hover .2,.8,.2,1 · press .22,.85,.25,1 · return .22,1,.36,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>180ms hover · 80ms press · 340ms return</span><strong>Spring / restrained</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.16,1,.3,1);--press-curve:cubic-bezier(.34,1.56,.64,1);--return-curve:cubic-bezier(.16,1,.3,1);--hover-duration:240ms;--press-duration:115ms;--return-duration:420ms">
+<div class="sample-head"><h2>02 · Soft overshoot</h2><span class="index">02 / 10</span></div><p class="curve">hover .16,1,.3,1 · press .34,1.56,.64,1 · return .16,1,.3,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>240ms hover · 115ms press · 420ms return</span><strong>Light spring rebound</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.3,0,.2,1);--press-curve:cubic-bezier(.2,1.4,.4,1);--return-curve:cubic-bezier(.3,0,.2,1);--hover-duration:210ms;--press-duration:100ms;--return-duration:300ms">
+<div class="sample-head"><h2>03 · Quick lift</h2><span class="index">03 / 10</span></div><p class="curve">hover .3,0,.2,1 · press .2,1.4,.4,1 · return .3,0,.2,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>210ms hover · 100ms press · 300ms return</span><strong>Quick / light</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.25,.46,.45,.94);--press-curve:cubic-bezier(.25,1.25,.5,1);--return-curve:cubic-bezier(.2,.9,.25,1);--hover-duration:280ms;--press-duration:125ms;--return-duration:460ms">
+<div class="sample-head"><h2>04 · Smooth glide</h2><span class="index">04 / 10</span></div><p class="curve">hover .25,.46,.45,.94 · press .25,1.25,.5,1 · return .2,.9,.25,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>280ms hover · 125ms press · 460ms return</span><strong>Long deceleration</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.12,.8,.18,1);--press-curve:cubic-bezier(.3,1.7,.55,1);--return-curve:cubic-bezier(.12,.8,.18,1);--hover-duration:160ms;--press-duration:80ms;--return-duration:380ms">
+<div class="sample-head"><h2>05 · Snappy spring</h2><span class="index">05 / 10</span></div><p class="curve">hover .12,.8,.18,1 · press .3,1.7,.55,1 · return .12,.8,.18,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>160ms hover · 80ms press · 380ms return</span><strong>Fast / punchy</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.22,1,.36,1);--press-curve:cubic-bezier(.18,1.35,.32,1);--return-curve:cubic-bezier(.34,1.2,.64,1);--hover-duration:220ms;--press-duration:110ms;--return-duration:390ms">
+<div class="sample-head"><h2>06 · Cushioned rebound</h2><span class="index">06 / 10</span></div><p class="curve">hover .22,1,.36,1 · press .18,1.35,.32,1 · return .34,1.2,.64,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>220ms hover · 110ms press · 390ms return</span><strong>Elastic settle</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.4,0,.2,1);--press-curve:cubic-bezier(.15,1.5,.3,1);--return-curve:cubic-bezier(.25,.8,.25,1);--hover-duration:200ms;--press-duration:80ms;--return-duration:320ms">
+<div class="sample-head"><h2>07 · Fast press / slow return</h2><span class="index">07 / 10</span></div><p class="curve">hover .4,0,.2,1 · press .15,1.5,.3,1 · return .25,.8,.25,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>200ms hover · 80ms press · 320ms return</span><strong>Short click / calm reset</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.16,1,.3,1);--press-curve:cubic-bezier(.22,1.8,.36,1);--return-curve:cubic-bezier(.18,1,.28,1);--hover-duration:300ms;--press-duration:135ms;--return-duration:500ms">
+<div class="sample-head"><h2>08 · Deep spring curve</h2><span class="index">08 / 10</span></div><p class="curve">hover .16,1,.3,1 · press .22,1.8,.36,1 · return .18,1,.28,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>300ms hover · 135ms press · 500ms return</span><strong>Slow / expressive</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.33,1,.68,1);--press-curve:cubic-bezier(.28,1.25,.42,1);--return-curve:cubic-bezier(.33,1,.68,1);--hover-duration:260ms;--press-duration:120ms;--return-duration:440ms">
+<div class="sample-head"><h2>09 · Soft deceleration</h2><span class="index">09 / 10</span></div><p class="curve">hover .33,1,.68,1 · press .28,1.25,.42,1 · return .33,1,.68,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>260ms hover · 120ms press · 440ms return</span><strong>Gentle settle</strong></div>
+</section>
+<section class="sample" style="--hover-curve:cubic-bezier(.2,.7,.25,1);--press-curve:cubic-bezier(.2,1.25,.3,1);--return-curve:cubic-bezier(.2,1.1,.3,1);--hover-duration:190ms;--press-duration:90ms;--return-duration:360ms">
+<div class="sample-head"><h2>10 · Compact spring</h2><span class="index">10 / 10</span></div><p class="curve">hover .2,.7,.25,1 · press .2,1.25,.3,1 · return .2,1.1,.3,1</p>
+<div class="specimens"><button class="motion-surface studio-button">Button</button><div class="motion-surface split-surface"><button class="studio-button">Split action</button><button class="studio-button" aria-label="More options">⌄</button></div><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="Square icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="motion-surface studio-button icon-surface circle" aria-label="Circle icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
+<div class="specimens"><span class="variant-caption">Square skins</span><button class="motion-surface studio-button icon-surface" data-variant="v1" aria-label="V1 primary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v2" aria-label="V2 secondary"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v3" aria-label="V3 selected"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></button><button class="motion-surface studio-button icon-surface" data-variant="v4" aria-label="V4 black"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></div>
+<div class="sample-foot"><span>190ms hover · 90ms press · 360ms return</span><strong>Compact / balanced</strong></div>
+</section>
+</main>
+<footer>
+  <strong>Studio contract:</strong> 44px Standard controls, 3px colored stroke, 6px radius, Inter 1000 uppercase labels, active VT12 primary/secondary pair, centered content, and visible focus outline. The explicitly scoped beta-motion specimen changes only the CSS individual <code>translate</code> property: rest 0, hover −2.5px/−2.5px, pressed −5px/−5px. The split control travels as one shell. No scale, rotation, skew, squash, stretch, shadow animation, or geometry mutation is used. Reduced-motion preferences disable travel.
+</footer>
+<script>
+(() => {
+  const lab = document.getElementById("lab");
+  let releaseTimers = new WeakMap();
+  const release = (surface, delay = 95) => {
+    const previous = releaseTimers.get(surface);
+    if (previous) clearTimeout(previous);
+    const timer = setTimeout(() => {
+      surface.removeAttribute("data-press-holding");
+      releaseTimers.delete(surface);
+    }, delay);
+    releaseTimers.set(surface, timer);
+  };
+  lab.addEventListener("pointerdown", event => {
+    const surface = event.target.closest(".motion-surface");
+    if (!surface || event.button !== 0 || surface.querySelector(":disabled")) return;
+    const previous = releaseTimers.get(surface);
+    if (previous) clearTimeout(previous);
+    if (event.pointerType === "touch") surface.setAttribute("data-touch-input", "true");
+    else surface.removeAttribute("data-touch-input");
+    surface.setAttribute("data-press-holding", "true");
+  });
+  for (const name of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    lab.addEventListener(name, event => {
+      const surface = event.target.closest(".motion-surface");
+      if (surface) release(surface, name === "pointerup" ? 95 : 0);
+    });
+  }
+  lab.addEventListener("keydown", event => {
+    if (event.key !== " " && event.key !== "Enter") return;
+    const surface = event.target.closest(".motion-surface");
+    if (surface && !surface.querySelector(":disabled")) surface.setAttribute("data-press-holding", "true");
+  });
+  lab.addEventListener("keyup", event => {
+    const surface = event.target.closest(".motion-surface");
+    if (surface) release(surface, 95);
+  });
+  lab.addEventListener("focusout", event => {
+    const surface = event.target.closest(".motion-surface");
+    if (surface) release(surface, 0);
+  });
+})();
+</script>
+</body>
+</html>
