@@ -422,3 +422,13 @@ The prior Google review correspondence has now been supplied and recorded in `GO
 **Updated status:** Phase 0 and Phase 1 remain PARTIAL. The source-level route and scope enforcement picture is more complete, but live Cloud Console state, production client/transport, exact granted scopes, final privacy policy and recording remain blocked by external evidence/access.
 
 No production scopes, Google Cloud settings, OAuth credentials, public privacy policy, deployment, demo recording or verification submission were changed.
+
+
+### Privacy-policy correction prepared — 2026-12-23
+
+The draft policy in this branch now corrects two source-confirmed inaccuracies:
+
+- Production builds cannot select the browser implicit-grant transport: `resolveAuthTransport` permits it only when explicitly opted into and `production === false`. Production Google OAuth tokens are therefore server-held, not browser-localStorage tokens.
+- Analytics results are cached in browser `localStorage`; the auth logout/disconnect path does not clear `yt_analytics_cache`. The policy now says that disconnect/logout does not delete this cache and discloses that the cache is not separately encrypted by ViewTube.
+
+The policy also explains the server-side AES-256-GCM token ciphertext and production encryption-key requirement, plus existing session and request protections. These statements are grounded in the current source. This is a proposed policy file change only: it has not been published or deployed, and must be checked against the actual production build, environment and public URL before submission.
