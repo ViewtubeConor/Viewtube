@@ -1184,29 +1184,41 @@ const CreatorVaultOS: React.FC = () => {
 
  const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
   if (!items.length) return []
-  const created = createImportedVaultAssets(items.map((item) => ({
-   name: item.name,
-   kind: item.kind,
-   source: "imported" as const,
-   projectId: typeof item.metadata.projectId === "string" && brain.projects.some((project) => project.id === item.metadata.projectId) ? item.metadata.projectId : null,
-   projectName: brain.projects.find((project) => project.id === item.metadata.projectId)?.name || null,
-   projectIds: Array.isArray(item.projectIds) ? item.projectIds : [],
-   groupId: item.groupId || item.groupIds?.[0] || null,
-   toolId: "creator-vault-os",
-   generationId: null,
-   driveFileId: null,
-   folderId: null,
-   url: null,
-   previewUrl: item.previewUrl,
-   mimeType: item.mimeType,
-   tags: item.tags,
-   metadata: {
-    ...item.metadata,
-    byteSize: item.size,
-    ingestSource: "vault-import-station",
-    importMode: mode,
-   },
-  })))
+  const created = createImportedVaultAssets(items.map((item) => {
+   const metadataProjectId = typeof item.metadata.projectId === "string"
+    && brain.projects.some((project) => project.id === item.metadata.projectId)
+    ? item.metadata.projectId
+    : null
+   const projectId = item.projectId && brain.projects.some((project) => project.id === item.projectId)
+    ? item.projectId
+    : metadataProjectId
+   const projectName = item.projectName
+    || brain.projects.find((project) => project.id === projectId)?.name
+    || null
+   return {
+    name: item.name,
+    kind: item.kind,
+    source: "imported" as const,
+    projectId,
+    projectName,
+    projectIds: Array.from(new Set([...(item.projectIds || []), projectId].filter(Boolean).map(String))),
+    groupId: item.groupId || item.groupIds?.[0] || null,
+    toolId: "creator-vault-os",
+    generationId: null,
+    driveFileId: null,
+    folderId: null,
+    url: null,
+    previewUrl: item.previewUrl,
+    mimeType: item.mimeType,
+    tags: item.tags,
+    metadata: {
+     ...item.metadata,
+     byteSize: item.size,
+     ingestSource: "vault-import-station",
+     importMode: mode,
+    },
+   }
+  }))
   const groupAssignments = new Map<string, string[]>()
   items.forEach((item, index) => {
    const groupId = item.groupId || item.groupIds?.[0]
@@ -1318,6 +1330,12 @@ const CreatorVaultOS: React.FC = () => {
      },
      previewUrl,
      detectedKind,
+     {
+      groupId: groupsForStage[0] || null,
+      projectId: projectForStageId,
+      projectName: projectForStage,
+      projectIds: projectForStageId ? [projectForStageId] : [],
+     },
     )
     return { ...pendingItem, groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
    } catch (error) {
@@ -1328,7 +1346,24 @@ const CreatorVaultOS: React.FC = () => {
     })
     setTaskRefresh((value) => value + 1)
     const errorMessage = error instanceof Error ? error.message : "Preflight failed."
-    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
+    return {
+      ...createPendingVaultImport(
+       file,
+       initialTags,
+       crypto.randomUUID(),
+       { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage },
+       null,
+       detectedKind,
+       {
+        groupId: groupsForStage[0] || null,
+        projectId: projectForStageId,
+        projectName: projectForStage,
+        projectIds: projectForStageId ? [projectForStageId] : [],
+       },
+      ),
+      groupId: groupsForStage[0] || null,
+      groupIds: groupsForStage.slice(0, 1),
+     }
    }
   }))
   prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
