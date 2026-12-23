@@ -330,6 +330,7 @@ const CreatorVaultOS: React.FC = () => {
  const [collectionRefresh, setCollectionRefresh] = useState(0)
  const [manualCollectionName, setManualCollectionName] = useState("")
  const [groupParentId, setGroupParentId] = useState("")
+ const [groupRenameDraft, setGroupRenameDraft] = useState("")
  const [collectionRename, setCollectionRename] = useState("")
  const [manualCollectionRefresh, setManualCollectionRefresh] = useState(0)
  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
@@ -391,6 +392,10 @@ const CreatorVaultOS: React.FC = () => {
    { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
  }, [organizationGroups, allAssets])
+ const selectedGroup = organizationGroups.find((group) => group.id === selectedGroupIds[0]) || null
+ useEffect(() => {
+  setGroupRenameDraft(selectedGroup?.name || "")
+ }, [selectedGroup?.id, selectedGroup?.name])
  const effectiveGroupIds = selectedGroupIds
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
@@ -911,87 +916,42 @@ const CreatorVaultOS: React.FC = () => {
   setManualCollectionRefresh((value) => value + 1)
  }
 
- const addSelectionToCollection = () => {
-  if (!targetCollectionId || !selectedAssetIds.length) return
-  addAssetsToVaultCollection(targetCollectionId, selectedAssetIds)
-  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
-   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, targetCollectionId))
+ const renameSelectedGroup = () => {
+  if (!selectedGroup || !groupRenameDraft.trim()) return
+  if (renameVaultGroup(selectedGroup.id, groupRenameDraft.trim())) {
+   setManualCollectionRefresh((value) => value + 1)
   }
-  setManualCollectionRefresh((value) => value + 1)
  }
 
- const addSelectedAssetToCollection = () => {
-  if (!selectedAsset || !targetCollectionId) return
-  addAssetsToVaultCollection(targetCollectionId, [selectedAsset.id])
-  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
-   setVaultAssetGroup(selectedAsset.id, targetCollectionId)
+ const reparentSelectedGroup = () => {
+  if (!selectedGroup) return
+  if (reparentVaultGroup(selectedGroup.id, groupParentId || null)) {
+   setGroupParentId("")
+   setManualCollectionRefresh((value) => value + 1)
   }
+ }
+
+ const deleteSelectedGroup = () => {
+  if (!selectedGroup) return
+  const removedGroupIds = new Set([selectedGroup.id, ...deleteVaultGroupTree(selectedGroup.id)])
+  allAssets
+   .filter((asset) => removedGroupIds.has(String(asset.groupId || "")))
+   .forEach((asset) => setVaultAssetGroup(asset.id, null))
+  setSelectedGroupIds([])
+  setGroupParentId("")
   setManualCollectionRefresh((value) => value + 1)
  }
 
- const removeSelectedAssetFromCollection = (collectionId: string) => {
-  if (!selectedAsset) return
-  removeAssetFromVaultCollection(collectionId, selectedAsset.id)
-  if (manualCollections.find((group) => group.id === collectionId)?.role === "standard" && selectedAsset.groupId === collectionId) {
-   setVaultAssetGroup(selectedAsset.id, null)
-  }
-  setManualCollectionRefresh((value) => value + 1)
+ const moveSelectionToGroup = () => {
+  if (!selectedGroup || !selectedAssetIds.length) return
+  selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, selectedGroup.id))
+  setRefreshTick((value) => value + 1)
  }
 
- const removeSelectedAssetFromActiveCollection = () => {
-  if (!activeCollectionId || !selectedAsset) return
-  removeAssetFromVaultCollection(activeCollectionId, selectedAsset.id)
-  if (manualCollections.find((group) => group.id === activeCollectionId)?.role === "standard" && selectedAsset.groupId === activeCollectionId) {
-   setVaultAssetGroup(selectedAsset.id, null)
-  }
-  setManualCollectionRefresh((value) => value + 1)
- }
-
- const renameManualCollection = (id: string, nextName: string) => {
-  const updated = renameVaultCollection(id, nextName)
-  if (!updated) return
-  renameVaultGroup(id, nextName)
-  setManualCollectionRefresh((value) => value + 1)
- }
-
- const createBrandKitFromSelection = () => {
-  const kit = createVaultBrandKit(selectedAssetIds)
-  setActiveCollectionId(kit.id)
-  setTargetCollectionId(kit.id)
-  setManualCollectionRefresh((value) => value + 1)
- }
-
- const makeBrandKit = (id: string) => {
-  const group = getVaultGroup(id)
-  listVaultGroups().filter((candidate) => candidate.parentId === id)
-   .forEach((child) => reparentVaultGroup(child.id, group?.parentId ?? null))
-  allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
-  deleteVaultGroupTree(id)
-  setVaultCollectionRole(id, "brand-kit")
-  setManualCollectionRefresh((value) => value + 1)
- }
-
- const addSelectionToBrandKit = () => {
-  if (!brandKit || !selectedAssetIds.length) return
-  addAssetsToVaultCollection(brandKit.id, selectedAssetIds)
-  setManualCollectionRefresh((value) => value + 1)
- }
-
- const removeManualCollection = (id: string) => {
-  const collection = manualCollections.find((item) => item.id === id)
-  const removedGroupIds = collection?.role === "standard" ? deleteVaultGroupTree(id) : []
-  if (removedGroupIds.length) {
-   allAssets.filter((asset) => removedGroupIds.includes(String(asset.groupId || "")))
-    .forEach((asset) => setVaultAssetGroup(asset.id, null))
-   removedGroupIds.forEach((groupId) => deleteVaultCollection(groupId))
-  } else {
-   deleteVaultCollection(id)
-  }
-  if (activeCollectionId && removedGroupIds.includes(activeCollectionId)) setActiveCollectionId(null)
-  setSelectedGroupIds((current) => current.filter((groupId) => !removedGroupIds.includes(groupId)))
-  if (removedGroupIds.includes(targetCollectionId)) setTargetCollectionId("")
-  if (removedGroupIds.includes(groupParentId)) setGroupParentId("")
-  setManualCollectionRefresh((value) => value + 1)
+ const ungroupSelection = () => {
+  if (!selectedAssetIds.length) return
+  selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, null))
+  setRefreshTick((value) => value + 1)
  }
 
  const saveSmartCollection = () => {
