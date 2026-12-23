@@ -1,5 +1,6 @@
 import { getSessionUserId, getAccountSnapshotData } from "./account-store.mjs";
 import { getServerGoogleAccessToken, googleJson, ReconnectRequiredError } from "./simple-google-client.mjs";
+import { GOOGLE_API_SCOPES } from "./google-scope-policy.mjs";
 
 const SESSION_COOKIE = "vt_session";
 const BASE = "https://www.googleapis.com/youtube/v3";
@@ -398,7 +399,7 @@ export const addVideoToPlaylist = async ({ req }) => {
 
 export const removeVideoFromPlaylist = async ({ req, playlistItemId }) => {
   const userId = await requireUser(req);
-  const token = await getServerGoogleAccessToken(userId);
+  const token = await getServerGoogleAccessToken(userId, { allOf: [GOOGLE_API_SCOPES.youtubeForceSsl], anyOf: [] });
   const response = await fetch(`${BASE}/playlistItems?id=${encodeURIComponent(playlistItemId)}`, {
     method: "DELETE",
     headers: { Authorization: `Bearer ${token}` },
@@ -431,7 +432,7 @@ export const setVideoThumbnail = async ({ req, videoId }) => {
     error.statusCode = 400;
     throw error;
   }
-  const token = await getServerGoogleAccessToken(userId);
+  const token = await getServerGoogleAccessToken(userId, { allOf: [], anyOf: [GOOGLE_API_SCOPES.youtubeUpload, GOOGLE_API_SCOPES.youtubeForceSsl] });
   const response = await fetch(
     `https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(videoId)}`,
     {
