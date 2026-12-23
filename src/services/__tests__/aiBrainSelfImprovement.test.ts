@@ -133,7 +133,7 @@ describe("aiBrainSelfImprovement", () => {
    createdAt: new Date().toISOString(),
    promptVersion: "test",
    summary: "Test context",
-   contextBlock: `BASE CONTEXT\\nSTRUCTURED BRAIN CLAIMS\\n- [channel/content_style] ${claim.value}`,
+   contextBlock: `BASE CONTEXT\nSTRUCTURED BRAIN CLAIMS\n- [channel/content_style] ${claim.value}`,
    evidenceIds: [],
    confidence: "high",
    unavailableInputs: [],
