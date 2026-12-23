@@ -49,7 +49,7 @@ import {
  SCRIPT_ARCHITECT_INSTRUCTIONS,
  FUNNEL_TEASER_SYSTEM_PROMPT,
 } from "@/services/prompts"
-import { geminiQueue } from "../utils/RequestQueue"
+import { runGeminiProviderRequest } from "./ai/geminiProviderQueue"
 import { getVaultKey } from "./keyVault"
 import { budgetToTimeline, type ScriptBudget } from "./scriptBudget"
 import { stitchFullScript } from "./scriptQuality"
@@ -525,7 +525,7 @@ export const getAiClient = () => {
    const profiledRequest = applyGenerationProfile(originalRequest)
    const requestedModel = toCanonicalModel(String(profiledRequest.model || "gemini-3.1-flash"))
    const modelSequence = getProviderModelSequence(requestedModel)
-   const execution = await executeGeminiWithFallback({
+   const execution = await runGeminiProviderRequest(() => executeGeminiWithFallback({
     modelCandidates: modelSequence,
     execute: async (modelId) => {
      const nextArgs = [...args]
@@ -540,7 +540,7 @@ export const getAiClient = () => {
      effectiveModel: fallbackModel,
      attempt,
     }),
-   })
+   }))
    if (execution.response && typeof execution.response === "object") {
     servedModels.set(execution.response as object, execution.servedModel)
    }
@@ -915,19 +915,10 @@ export const getActiveModel = (capability: GeminiCapability = "text"): string =>
 // --- HARBOR PILOT: RELIABILITY HELPERS ---
 
 /**
- * Universal Retry Wrapper with Exponential Backoff
+ * Legacy caller wrapper. Provider admission, pacing and bounded transient retries
+ * are owned by the centralized SDK boundary in getAiClient().
  */
-export const executeWithRetry = async <T>(fn: () => Promise<T>): Promise<T> => {
- return queueGeminiTask(fn)
-}
-
-const queueGeminiTask = async <T>(
- fn: () => Promise<T>,
-): Promise<T> => {
- return geminiQueue.add(async () => {
-  return fn()
- })
-}
+export const executeWithRetry = async <T>(fn: () => Promise<T>): Promise<T> => fn()
 
 /**
  * Self-Correction Loop for Truncated or Malformatted JSON
