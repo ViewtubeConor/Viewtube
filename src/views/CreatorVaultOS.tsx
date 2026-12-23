@@ -1102,7 +1102,7 @@ const CreatorVaultOS: React.FC = () => {
   createImportedRecords([item], mode)[0]
 
  const stageFiles = async (
-  files: FileList | null,
+  files: FileList | File[] | null,
   forcedTags: string[] = [],
   overrides: { tags?: string[]; groupIds?: string[]; projectId?: string | null; projectName?: string | null } = {},
  ) => {
