@@ -58,6 +58,8 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
+import { deleteVaultGroupTree } from "../services/vaultGroups"
+import { syncVaultGroupsFromManualCollections } from "../services/vaultOrganizationMigration"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -384,28 +386,36 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
+ useEffect(() => {
+  syncVaultGroupsFromManualCollections()
+ }, [manualCollectionRefresh])
+ const organizationGroups = useMemo(() => manualCollections.filter((group) => group.role === "standard"), [manualCollections])
  const groupLegendOptions = useMemo(() => {
-  const counts = countAssetsPerGroup(manualCollections, allAssets)
+  const counts = countAssetsPerGroup(organizationGroups, allAssets)
   return [
-   ...manualCollections.map((group) => ({
+   ...organizationGroups.map((group) => ({
     value: group.id,
     label: `${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
    })),
    { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
- }, [manualCollections, allAssets])
- const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
+ }, [organizationGroups, allAssets])
+ const effectiveGroupIds = selectedGroupIds.length
+  ? selectedGroupIds
+  : activeCollectionId && organizationGroups.some((group) => group.id === activeCollectionId)
+   ? [activeCollectionId]
+   : []
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
-  () => resolveGroupAllowList(manualCollections, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
-  [manualCollections, effectiveGroupIdsKey, allAssets],
+  () => resolveGroupAllowList(organizationGroups, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
+  [organizationGroups, effectiveGroupIdsKey, allAssets],
  )
  useEffect(() => {
-  const liveGroupIds = new Set(manualCollections.map((group) => group.id))
+  const liveGroupIds = new Set(organizationGroups.map((group) => group.id))
   setSelectedGroupIds((current) => current.filter((id) => id === "ungrouped" || liveGroupIds.has(id)))
   setImportGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
   setBulkGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
- }, [manualCollections])
+ }, [organizationGroups])
  const brandKit = useMemo(
   () => manualCollections.find((collection) => collection.role === "brand-kit") || null,
   [manualCollections],
@@ -981,6 +991,7 @@ const CreatorVaultOS: React.FC = () => {
   const collection = manualCollections.find((item) => item.id === id)
   if (collection?.role === "standard") {
    allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
+   deleteVaultGroupTree(id)
   }
   deleteVaultCollection(id)
   if (activeCollectionId === id) setActiveCollectionId(null)
