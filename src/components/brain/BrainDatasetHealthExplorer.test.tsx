@@ -2,7 +2,7 @@ import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { CanonicalIntelligenceEvidenceBundle } from "../../services/analytics-canon"
-import { BrainDatasetHealthExplorer } from "./BrainDatasetHealthExplorer"
+import { BrainDatasetHealthExplorer, filterBrainDatasetHealthManifest } from "./BrainDatasetHealthExplorer"
 
 const bundle = (overrides: Partial<CanonicalIntelligenceEvidenceBundle> = {}): CanonicalIntelligenceEvidenceBundle => ({
  version: "vt-intelligence-evidence-v1",
@@ -67,6 +67,13 @@ const bundle = (overrides: Partial<CanonicalIntelligenceEvidenceBundle> = {}): C
 })
 
 describe("BrainDatasetHealthExplorer", () => {
+ it("filters by canonical status and searches metric, source and dataset metadata", () => {
+  const datasets = bundle().datasets
+  expect(filterBrainDatasetHealthManifest(datasets, "impressions", "all").map((dataset) => dataset.id)).toEqual(["daily"])
+  expect(filterBrainDatasetHealthManifest(datasets, "", "failed").map((dataset) => dataset.id)).toEqual(["revenue"])
+  expect(filterBrainDatasetHealthManifest(datasets, "not-present", "all")).toEqual([])
+ })
+
  it("shows canonical snapshot identity, coverage and per-dataset health details", () => {
   const html = renderToStaticMarkup(<BrainDatasetHealthExplorer activeChannelId="channel-a" bundle={bundle()} />)
   expect(html).toContain("VT-SYNC DATASET HEALTH")
