@@ -62,3 +62,16 @@
 - [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/4a50faf067a05d6d77d6c230fcaa7e20cf94a42a/server/simple-analytics.mjs)
 - [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2427973d8f9f31a0a06e15f67a2/server/simple-reporting.mjs)
 - [public/privacy.html](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/public/privacy.html)
+
+
+## Additional route enforcement finding
+
+The typed route family has inconsistent local scope enforcement:
+
+- `server/simple-youtube.mjs`: route handlers require a signed-in ViewTube session, but the inspected operations do not perform a per-scope grant check before calling YouTube.
+- `server/simple-analytics.mjs`: explicitly checks the monetary scope for monetary metrics; it does not explicitly check the base Analytics read scope at the route boundary.
+- `server/simple-reporting.mjs`: requires a ViewTube session but does not explicitly enforce Analytics scope or content-owner context before Reporting API operations.
+- `server/simple-google-client.mjs`: refreshes/sends the user's Google credential but does not enforce a capability-to-scope policy.
+- `src/services/youtube/apiCapabilityRegistry.ts` contains required-scope/account-context metadata, but the inspected route files do not import/use it.
+
+Therefore the registry is not yet evidence that each route enforces its declared permission. Google upstream authorization errors may reject requests, but they do not replace application-side least-privilege authorization. This is a code-level finding requiring focused tests and a route-to-policy reconciliation before final scope approval.
