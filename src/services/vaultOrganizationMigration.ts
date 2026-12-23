@@ -1,6 +1,7 @@
 /**
- * One-time migration: multi-membership manual collections → exclusive groupId on assets.
- * Safe to call repeatedly (idempotent once the migration flag is set).
+ * v3 organization migration: legacy standard manual collections → canonical vaultGroups
+ * and exclusive asset.groupId. Brand Kit remains a separate legacy collection and
+ * is never promoted into the Group tree. Safe to call repeatedly.
  */
 import { listVaultAssets, updateVaultAsset } from "./vaultAdapter"
 import { listVaultCollections, removeStandardVaultCollections } from "./vaultManualCollections"
