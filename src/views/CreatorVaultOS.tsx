@@ -94,11 +94,6 @@ import {
  listVaultSmartCollections,
  type VaultSmartCollection,
 } from "../services/vaultCollections"
-import {
- createVaultBrandKit,
- deleteVaultCollection,
- listVaultCollections,
-} from "../services/vaultManualCollections"
 import { resolveVaultKeyboardCommand, resolveVaultTagHotkey } from "../services/vaultKeyboard"
 import { SubToolboxMediaInspector, SubToolboxMediaPlayer } from "../components/subtoolbox/SubToolboxMediaPrimitives"
 import { VaultAssetModule, type VaultAssetModuleKind, type VaultAssetModuleVariant } from "../components/subtoolbox/VaultAssetModule"
@@ -328,13 +323,11 @@ const CreatorVaultOS: React.FC = () => {
  const [compareReveal, setCompareReveal] = useState(50)
  const [smartCollectionName, setSmartCollectionName] = useState("")
  const [collectionRefresh, setCollectionRefresh] = useState(0)
- const [manualCollectionName, setManualCollectionName] = useState("")
+ const [groupNameDraft, setGroupNameDraft] = useState("")
  const [groupParentId, setGroupParentId] = useState("")
  const [groupRenameDraft, setGroupRenameDraft] = useState("")
- const [collectionRename, setCollectionRename] = useState("")
- const [manualCollectionRefresh, setManualCollectionRefresh] = useState(0)
+ const [groupRefresh, setGroupRefresh] = useState(0)
  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
- const [targetCollectionId, setTargetCollectionId] = useState("")
  const [taskRefresh, setTaskRefresh] = useState(0)
  const [showVaultTaskHistory, setShowVaultTaskHistory] = useState(false)
  const [inspectedTaskId, setInspectedTaskId] = useState<string | null>(null)
@@ -380,8 +373,7 @@ const CreatorVaultOS: React.FC = () => {
   [allAssets],
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
- const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
- const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [manualCollectionRefresh])
+ const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [groupRefresh])
  const groupCounts = useMemo(() => countAssetsPerGroup(organizationGroups, allAssets), [organizationGroups, allAssets])
  const selectedGroup = organizationGroups.find((group) => group.id === selectedGroupIds[0]) || null
  useEffect(() => {
@@ -399,10 +391,6 @@ const CreatorVaultOS: React.FC = () => {
   setImportGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
   setBulkGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
  }, [organizationGroups])
- const brandKit = useMemo(
-  () => manualCollections.find((collection) => collection.role === "brand-kit") || null,
-  [manualCollections],
- )
  const tasks = useMemo(() => listVaultTasks(), [taskRefresh])
  const activeVaultTasks = tasks.filter((task) => task.status === "queued" || task.status === "processing")
  const failedVaultTasks = tasks.filter((task) => task.status === "failed")
@@ -897,20 +885,20 @@ const CreatorVaultOS: React.FC = () => {
  }, [activeCaptionAsset?.id, captionSourceAsset?.id])
 
  const createManualCollection = () => {
-  const name = manualCollectionName.trim()
+  const name = groupNameDraft.trim()
   if (!name) return
   const group = createVaultGroup(name, groupParentId || null)
   if (selectedAssetIds.length) selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, group.id))
-  setManualCollectionName("")
+  setGroupNameDraft("")
   setGroupParentId("")
   setSelectedGroupIds([group.id])
-  setManualCollectionRefresh((value) => value + 1)
+  setGroupRefresh((value) => value + 1)
  }
 
  const renameSelectedGroup = () => {
   if (!selectedGroup || !groupRenameDraft.trim()) return
   if (renameVaultGroup(selectedGroup.id, groupRenameDraft.trim())) {
-   setManualCollectionRefresh((value) => value + 1)
+   setGroupRefresh((value) => value + 1)
   }
  }
 
@@ -918,7 +906,7 @@ const CreatorVaultOS: React.FC = () => {
   if (!selectedGroup) return
   if (reparentVaultGroup(selectedGroup.id, groupParentId || null)) {
    setGroupParentId("")
-   setManualCollectionRefresh((value) => value + 1)
+   setGroupRefresh((value) => value + 1)
   }
  }
 
@@ -930,7 +918,7 @@ const CreatorVaultOS: React.FC = () => {
    .forEach((asset) => setVaultAssetGroup(asset.id, null))
   setSelectedGroupIds([])
   setGroupParentId("")
-  setManualCollectionRefresh((value) => value + 1)
+  setGroupRefresh((value) => value + 1)
  }
 
  const moveSelectionToGroup = () => {
@@ -1349,11 +1337,6 @@ const CreatorVaultOS: React.FC = () => {
   setRefreshTick((value) => value + 1)
  }
 
- const renameActiveCollection = () => {
-  if (!activeCollectionId || !collectionRename.trim()) return
-  renameManualCollection(activeCollectionId, collectionRename.trim())
-  setCollectionRename("")
- }
 
  const openSelectedQuickLook = () => {
   if (!selectedAsset) return
@@ -2296,8 +2279,8 @@ const CreatorVaultOS: React.FC = () => {
           <div className="mb-2 text-[10px] font-black uppercase opacity-65">Create Group / Subgroup</div>
           <StudioTextInput
            sizeVariant="compact"
-           value={manualCollectionName}
-           onChange={(event) => setManualCollectionName(event.target.value)}
+           value={groupNameDraft}
+           onChange={(event) => setGroupNameDraft(event.target.value)}
            placeholder="NEW GROUP NAME"
            aria-label="New Group name"
           />
@@ -2311,7 +2294,7 @@ const CreatorVaultOS: React.FC = () => {
             <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
            ))}
           </SubToolboxSelect>
-          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={createManualCollection} disabled={!manualCollectionName.trim()}>
+          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={createManualCollection} disabled={!groupNameDraft.trim()}>
            Create Group
           </StudioButton>
          </div>
