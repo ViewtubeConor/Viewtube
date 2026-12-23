@@ -28,10 +28,13 @@ import { DEFAULT_BRAIN_ENGINE_CONTROLS, readBrainEngineControls } from "../../se
 import { EVIDENCE_OWNER_COVERAGE } from "../../services/brain/EvidenceProducerRegistry"
 import { BRAIN_TRACE_EVENT, listBrainTraces, type BrainTrace } from "../../services/brain/BrainTrace"
 import { EVIDENCE_EPISTEMIC_STATES } from "../../services/brain/EvidenceRecord"
+import { getCurrentCanonicalIntelligenceEvidence, type CanonicalIntelligenceEvidenceBundle } from "../../services/analytics-canon"
+import { VT_SYNC_SNAPSHOT_UPDATED_EVENT } from "../../features/vt-sync-local/adapters/snapshot"
 import { listAIBrainConversationTurns } from "../../services/aiBrainConversationStore"
 import type { AIBrainConversationTurn } from "../../types"
 import { BrainEvidenceExplorer } from "../../components/brain/BrainEvidenceExplorer"
 import { BrainTurnEvidenceInspector } from "../../components/brain/BrainTurnEvidenceInspector"
+import { BrainDatasetHealthExplorer } from "../../components/brain/BrainDatasetHealthExplorer"
 import { SUBTOOLBOX_RECIPES, TOOLBOX_COMPONENT_REGISTRY } from "../../components/subtoolbox/registry"
 import { StudioInterModule, StudioTextInput, StudioTopSplitModule } from "../../studio-ui"
 
@@ -294,6 +297,7 @@ export const BrainDevelopmentToolbox: React.FC = () => {
     return activeChannel ? listBrainTraces(activeChannel) : []
   })
   const [savedTurns, setSavedTurns] = React.useState<AIBrainConversationTurn[]>([])
+  const [datasetHealthBundle, setDatasetHealthBundle] = React.useState<CanonicalIntelligenceEvidenceBundle | null>(null)
 
   React.useEffect(() => {
     const refreshTraces = () => {
@@ -330,6 +334,23 @@ export const BrainDevelopmentToolbox: React.FC = () => {
     return () => {
       active = false
       window.removeEventListener("vt_brain_active_control_channel_changed", onChannelChange)
+    }
+  }, [])
+
+  React.useEffect(() => {
+    const refreshDatasetHealth = () => {
+      try {
+        setDatasetHealthBundle(getCurrentCanonicalIntelligenceEvidence())
+      } catch {
+        setDatasetHealthBundle(null)
+      }
+    }
+    window.addEventListener(VT_SYNC_SNAPSHOT_UPDATED_EVENT, refreshDatasetHealth)
+    window.addEventListener("vt_brain_active_control_channel_changed", refreshDatasetHealth)
+    refreshDatasetHealth()
+    return () => {
+      window.removeEventListener(VT_SYNC_SNAPSHOT_UPDATED_EVENT, refreshDatasetHealth)
+      window.removeEventListener("vt_brain_active_control_channel_changed", refreshDatasetHealth)
     }
   }, [])
 
@@ -636,6 +657,9 @@ export const BrainDevelopmentToolbox: React.FC = () => {
               ))}
             </div>
             <p className="text-[10px] font-semibold leading-4 text-black/65">Missing is never zero. Stale, missing and conflicting records cannot be presented as usable current evidence. Inferred, hypothesis and estimate are not measured facts.</p>
+          </StandardModule>
+          <StandardModule title="VT-SYNC DATASET HEALTH EXPLORER" description="Inspect the canonical 34-dataset manifest, source status, row coverage, freshness, missing metrics and snapshot identity." defaultOpen>
+            <BrainDatasetHealthExplorer activeChannelId={getActiveBrainControlChannel()} bundle={datasetHealthBundle} />
           </StandardModule>
           <StandardModule title="TRACE-BOUND EVIDENCE EXPLORER" description="Inspect typed evidence records captured on an operation trace, including scope, provenance, freshness and limitations." defaultOpen>
             <BrainEvidenceExplorer activeChannelId={getActiveBrainControlChannel()} traces={traces} />
