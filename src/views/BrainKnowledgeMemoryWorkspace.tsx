@@ -97,7 +97,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
       setStatus(result.allowed ? "Added to Brain memory." : `Not added to permanent memory: ${result.reason}`)
       await refresh()
     } catch {
-      setStatus("That suggestion could not be approved. No success was recorded.")
+      setStatus("Approval did not finish cleanly. Reload your Brain memory before retrying so you can check whether the change was applied.")
     } finally {
       setBusyId("")
     }
@@ -128,7 +128,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
       setStatus("Removed from active Brain memory. Its learning history remains available.")
       await refresh()
     } catch {
-      setStatus("That memory item could not be removed.")
+      setStatus("Memory removal or its context refresh did not finish cleanly. Reload your Brain memory before retrying to check the current state.")
     } finally {
       setBusyId("")
     }
@@ -217,7 +217,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
         </div>
       </StudioInterModule>
 
-      {loadError ? <p role="alert" className="border-2 border-black bg-[#FFDA47] p-3 text-sm font-bold">{loadError}</p> : null}
+      {loadError ? <div role="alert" className="grid min-w-0 gap-2 border-2 border-black bg-[#FFDA47] p-3"><p className="text-sm font-bold">{loadError}</p><StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={() => void refresh()} className="w-full sm:max-w-[180px]">RETRY</StudioButton></div> : null}
       {status ? <p role="status" aria-live="polite" className="border-2 border-black bg-white p-3 text-sm font-bold">{status}</p> : null}
       <aside className="grid min-w-0 gap-2 border-2 border-black bg-white p-3">
         <h2 className="text-sm font-[1000] uppercase">Your control stays with you</h2>
