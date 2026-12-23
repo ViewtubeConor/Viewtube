@@ -92,3 +92,11 @@ test("YouTube commentThreads.list reads require force-ssl rather than the generi
     { allOf: [scope.youtubeForceSsl], anyOf: [] },
   );
 });
+
+
+test("YouTube captions.list reads accept force-ssl or partner scope", () => {
+  assert.deepEqual(
+    resolveGoogleScopeRequirement("https://www.googleapis.com/youtube/v3/captions?part=snippet&videoId=video-1", "GET"),
+    { allOf: [], anyOf: [scope.youtubeForceSsl, scope.youtubePartner] },
+  );
+});
