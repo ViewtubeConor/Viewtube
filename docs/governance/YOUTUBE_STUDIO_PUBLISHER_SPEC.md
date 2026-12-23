@@ -58,7 +58,7 @@ Mirror the Studio upload sequence:
 
 Advanced settings are expanded from Details rather than presented as a separate top-level publishing destination. The prototype should support both collapsed and expanded states.
 
-## 3. Field inventory
+## 4. Field inventory
 
 The inventory below is the minimum required coverage. Labels and availability should be checked against current Studio screenshots before visual sign-off; YouTube may vary the interface by account eligibility, video type, channel status, and feature access.
 
@@ -138,7 +138,7 @@ The prototype must not create a fake action that claims to run YouTube checks. I
 | Final visibility summary | Review panel | Summarize privacy, scheduled date/time, and Premiere state |
 | Finish action | Primary action | Prototype-only; no live publish request in this phase |
 
-## 4. API capability register
+## 5. API capability register
 
 Capability labels:
 
@@ -199,7 +199,7 @@ Capability labels:
 9. A successful upload does not mean the video is already processed. Poll processing status and represent processing as a separate state.
 10. Playlist insertion, thumbnail setting, and caption upload require the video ID and therefore occur after video insertion.
 
-## 5. Studio Controls design contract
+## 6. Studio Controls design contract
 
 Use the existing Studio Controls system rather than inventing one-off publisher controls.
 
@@ -230,7 +230,7 @@ Design principles:
 - Use actual Studio-like labels and explanatory copy, not generic placeholder text.
 - Every control must show default, hover/focus, selected, disabled, invalid, and expanded states as applicable.
 
-## 6. Prototype interaction requirements
+## 7. Prototype interaction requirements
 
 The standalone HTML prototype must be interactive without connecting to YouTube.
 
@@ -252,7 +252,7 @@ Required interactions:
 
 Do not use simulated interactions that suggest an actual upload, API update, YouTube check, or publish operation succeeded.
 
-## 7. Acceptance criteria for design review
+## 8. Acceptance criteria for design review
 
 The prototype is ready for review when:
 
@@ -267,7 +267,7 @@ The prototype is ready for review when:
 - No action falsely claims to have changed a YouTube video.
 - The API capability register has a source URL for every direct mapping.
 
-## 8. Delivery sequence and gates
+## 9. Delivery sequence and gates
 
 | Phase | Deliverable | Gate |
 |---|---|---|
@@ -280,7 +280,7 @@ The prototype is ready for review when:
 
 No production publisher code or CPL integration is authorized by this specification alone.
 
-## 9. Visual reference requirements
+## 10. Visual reference requirements
 
 Official documentation defines many controls and rules but does not provide a complete pixel-level specification of the signed-in Studio interface. Before visual sign-off, collect screenshots of:
 
@@ -293,7 +293,7 @@ Official documentation defines many controls and rules but does not provide a co
 
 Screenshots should exclude private channel information, account identifiers, and unrelated personal data where possible.
 
-## 10. Official references
+## 11. Official references
 
 ### YouTube Studio
 
@@ -314,7 +314,7 @@ Screenshots should exclude private channel information, account identifiers, and
 
 ---
 
-## 11. Prototype deliverable
+## 12. Prototype deliverable
 
 The first standalone reproduction is now available at [docs/prototypes/youtube-studio-publisher.html](../prototypes/youtube-studio-publisher.html).
 
