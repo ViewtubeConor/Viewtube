@@ -3118,8 +3118,8 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </SubToolbox>
 
+      <div data-vault-import-module>
       <SubToolbox
-        data-vault-import-module
        style={moduleStyle("import-tags" as VaultWorkspaceModuleId)}
        title="Import & Tags"
        subtitle="Stage files, apply tags and groups, then add them to the asset library"
@@ -3370,6 +3370,7 @@ const CreatorVaultOS: React.FC = () => {
         </div>
        </div>
       </SubToolbox>
+      </div>
 
       <div ref={textEditorRef} tabIndex={-1} data-vault-text-editor-module style={moduleStyle("text-editor" as VaultWorkspaceModuleId)}>
       <SubToolbox
