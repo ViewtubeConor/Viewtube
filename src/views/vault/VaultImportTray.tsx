@@ -213,10 +213,10 @@ export const VaultImportTray: React.FC<Props> = ({
        <div className="text-xs font-black uppercase">Staging tray · {pending.length} files</div>
        <div className="text-[10px] font-bold uppercase opacity-65">{pendingSelectedIds.length} selected</div>
       </div>
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.8fr)_auto_auto]">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(180px,0.8fr)_minmax(200px,0.9fr)_auto_auto]">
        <StandardInput value={bulkTagDraft} onChange={(event) => onBulkTagDraftChange(event.target.value)} placeholder="Tag to apply" aria-label="Bulk staged asset tag" />
        <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Group to apply" accessibleLabel="Group to apply to staged assets" selectionMode="single" value={bulkGroupIds.slice(0, 1)} onChange={(values) => onBulkGroupIdsChange(values.slice(0, 1))} placeholder="NO GROUP" clearLabel="CLEAR GROUP" options={groups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))} />
-       <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Projects to apply" accessibleLabel="Projects to apply to staged assets" selectionMode="multiple" value={bulkProjectIds} onChange={onBulkProjectIdsChange} placeholder="NO PROJECT" clearLabel="CLEAR PROJECTS" options={projects.map((project) => ({ value: project.id, label: project.name.toUpperCase() }))} />
+       <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Projects to apply" accessibleLabel="Projects to apply to staged assets" selectionMode="multiple" value={bulkProjectIds} onChange={onBulkProjectIdsChange} placeholder="NO CHANGE" options={projects.map((project) => ({ value: project.id, label: project.name.toUpperCase() }))} />
        <SubToolboxInnerActionButton label="Apply to all" iconName="checklist" tone="cyan" onClick={() => applyPendingTagsAndGroups(null)} disabled={!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length} />
        <SubToolboxInnerActionButton label={`Apply to ${pendingSelectedIds.length} selected`} iconName="checklist" tone="green" onClick={() => applyPendingTagsAndGroups(pendingSelectedIds)} disabled={!pendingSelectedIds.length || (!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length)} />
       </div>
