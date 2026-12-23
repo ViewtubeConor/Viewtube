@@ -115,3 +115,41 @@ Additional confirmed caller evidence:
 **Scope consequence:** do not simply union `CORE_SCOPES` and `GOOGLE_SCOPES`. First establish whether account-intent operations remain necessary, which user-facing capabilities require upload or partner access, and whether each deployment actually uses the same OAuth client configuration. The exact final consent scope set must be based on reachable features and the live client configuration.
 
 **No implementation changes:** this is a source audit record only. Route behavior, scopes, credentials, privacy text and production configuration are unchanged.
+
+
+## Current-head enforcement reconciliation — 2026-12-23
+
+**Inspected default-branch head:** `c06ba8a3a484a56b17422ceec65bbcd9a5d9e3c7`.
+
+The earlier section titled “Additional route enforcement finding” is historical and its claim that the typed route family has no application-side scope enforcement is superseded by the following current-source evidence:
+
+| Route family / operation | Current guard | Source evidence | Remaining verification |
+|---|---|---|---|
+| Typed YouTube API calls using `googleJson` | URL + HTTP-method requirement resolved centrally; stored grant checked before token use | `server/simple-google-client.mjs`, `server/google-scope-policy.mjs` | Verify every endpoint/method mapping against Google method docs and the shipped UI action. |
+| Typed YouTube direct-fetch playlist removal | Explicit `youtube.force-ssl` requirement passed to token helper | `server/simple-youtube.mjs` | Add/confirm focused route-level missing-scope test. |
+| Typed thumbnail upload | Accepts `youtube.upload` or `youtube.force-ssl` | `server/simple-youtube.mjs`, `server/google-scope-policy.mjs` | Confirm exact minimum scope supported by current Google method and chosen product behavior. |
+| Standard Analytics | `yt-analytics.readonly` checked by shared URL policy | `server/simple-analytics.mjs`, `server/simple-google-client.mjs` | Route-level negative test and endpoint/metric matrix. |
+| Monetary Analytics | Explicitly requires both Analytics read and monetary Analytics scopes, then shared read-scope guard runs | `server/simple-analytics.mjs` | Confirm every monetary metric is classified correctly and test each route path. |
+| Reporting API list/create/read | Shared URL policy requires Analytics read | `server/simple-reporting.mjs`, `server/simple-google-client.mjs` | Verify whether content-owner context or another scope is additionally required for every operation. |
+| Reporting downloads / job deletion | Explicit Analytics-read requirement passed to token helper | `server/simple-reporting.mjs` | Verify download URL host and token audience/security behavior; add negative tests. |
+| Account-scoped YouTube routes | `requireGoogleScope` checks the saved credential before direct fetch | `server/account-auth.mjs` | Confirm every direct Google fetch is behind the appropriate exact guard, including resumable upload continuation. |
+| Account Google proxy | Destination allow-list + resolved GET scope check before forwarding | `server/account-auth.mjs` | Ensure no new methods or destinations bypass this route contract. |
+
+### Shared policy details
+
+- The access-token helper rejects calls without an explicit, non-empty requirement and checks saved granted scopes before returning a cached token or refreshing credentials.
+- Unknown destinations fail closed with `GOOGLE_SCOPE_POLICY_UNMAPPED`.
+- Unit tests exist for YouTube read/write/upload, thumbnail alternative scopes, Analytics read, Reporting, all-of/any-of grant assertions, and unknown-destination rejection.
+- The capability registry remains useful metadata, but the source inspected does not show it as the single executable owner for all route authorization.
+
+### Scope decisions still blocked
+
+1. `CORE_SCOPES` and `GOOGLE_SCOPES` are still different. The Simple Auth public flow requests YouTube read, force-SSL, Analytics read and monetary Analytics (plus identity scopes); the Account Auth intent flow additionally requests upload and conditionally partner access.
+2. The generic YouTube policy uses HTTP verb as the primary distinction for Data API methods. This is a useful fail-closed baseline, not a proven complete method-level map.
+3. Account Auth retains direct-fetch operations such as captions, playlist mutation, video update, thumbnail upload and resumable upload. Their explicit `requireGoogleScope` guards must be included in the final feature/scope matrix.
+4. The conditional `youtubepartner` grant is requested only when `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED === "true"`; live production flag state and feature reachability remain unknown.
+5. No live Cloud Console scope list or production token-granted scope response has been verified. No scope should be removed or added based on source-only inference.
+
+### Test execution status
+
+PR #309 was merged, but its release-gates run (51439191569) failed overall. The new `account:test` step was skipped after an earlier Studio Controls focused-contract job failed. The dedicated `server/google-scope-policy.test.mjs` suite is present in `npm run account:test`, but this run does not establish that it passed. A dedicated run of `npm run account:test` and route-level negative tests is still required.
