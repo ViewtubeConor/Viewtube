@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import { addVaultAsset, listVaultAssets } from "../vaultAdapter"
 import { createVaultCollection, setVaultCollectionRole } from "../vaultManualCollections"
 import { setVaultAssetGroup } from "../vaultAssetOrganization"
-import { listVaultGroups, seedGroupsFromManualCollections } from "../vaultGroups"
+import { createVaultGroup, listVaultGroups, seedGroupsFromManualCollections } from "../vaultGroups"
 import { migrateVaultOrganizationExclusiveGroups } from "../vaultOrganizationMigration"
 
 const makeAsset = () => addVaultAsset({
@@ -32,17 +32,19 @@ describe("Vault organization migration", () => {
   const standard = createVaultCollection("Campaign")
   const brandKit = createVaultCollection("Brand Kit")
   setVaultCollectionRole(brandKit.id, "brand-kit")
+  const child = createVaultGroup("Brand Kit Child", brandKit.id, "brand-kit-child")
   const asset = makeAsset()
   seedGroupsFromManualCollections([
    { id: standard.id, name: standard.name },
    { id: brandKit.id, name: brandKit.name },
   ])
-  setVaultAssetGroup(asset.id, brandKit.id)
+  setVaultAssetGroup(asset.id, child.id)
 
   migrateVaultOrganizationExclusiveGroups()
 
   expect(listVaultGroups().map((group) => group.id)).toContain(standard.id)
   expect(listVaultGroups().map((group) => group.id)).not.toContain(brandKit.id)
+  expect(listVaultGroups().map((group) => group.id)).not.toContain(child.id)
   expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
  })
 
