@@ -977,6 +977,7 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const makeBrandKit = (id: string) => {
+  allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
   setVaultCollectionRole(id, "brand-kit")
   setManualCollectionRefresh((value) => value + 1)
  }
