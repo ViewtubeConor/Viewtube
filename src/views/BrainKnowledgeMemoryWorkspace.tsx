@@ -11,7 +11,7 @@ import {
 } from "../services/aiBrainSelfImprovement"
 import { listActiveBrainMemoryClaims } from "../services/brain/BrainMemoryClaims"
 import type { AIBrainLearningEntry, BrainMemoryClaim } from "../types"
-import { StudioButton, StudioInterModule, StudioTextInput } from "../studio-ui"
+import { StudioButton, StudioInterModule, StudioTextArea, StudioTextInput } from "../studio-ui"
 
 const readable = (value: string) => value.replace(/_/g, " ").replace(/\b\w/g, letter => letter.toUpperCase())
 const sourceLabel = (value: AIBrainLearningEntry["source"]) => ({ copilot: "Brain conversation", feedback: "Your feedback", journal: "You taught Brain", micro_poll: "Quick question", vt_sync: "Channel data update", generation: "Content creation", daily_oracle: "Daily priority", command_handoff: "Brain task", system: "Brain activity" })[value]
@@ -152,14 +152,25 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
 
       <StudioInterModule title="TEACH BRAIN" description="Add a fact, preference, goal or working rule you want Brain to use." sizeVariant="supreme" defaultOpen>
         <form className="grid min-w-0 gap-3 p-3" onSubmit={event => { event.preventDefault(); void teach() }}>
-          <label className="grid min-w-0 gap-1 text-[10px] font-[1000] uppercase">
-            What should Brain know about your work?
-            <StudioTextInput value={summary} onChange={event => setSummary(event.target.value)} placeholder="Example: My channel focuses on Napoleonic military history." aria-label="What should Brain know about your work?" className="w-full" />
-          </label>
-          <label className="grid min-w-0 gap-1 text-[10px] font-[1000] uppercase">
-            More context (optional)
-            <StudioTextInput value={detail} onChange={event => setDetail(event.target.value)} placeholder="Add nuance, boundaries or examples." aria-label="More context (optional)" className="w-full" />
-          </label>
+          <StudioTextInput
+            variant="floating-label"
+            label="What should Brain know about your work?"
+            value={summary}
+            onChange={event => setSummary(event.target.value)}
+            placeholder="Example: My channel focuses on Napoleonic military history."
+            aria-label="What should Brain know about your work?"
+            className="w-full"
+          />
+          <StudioTextArea
+            variant="floating-label"
+            label="More context (optional)"
+            value={detail}
+            onChange={event => setDetail(event.target.value)}
+            placeholder="Add nuance, boundaries or examples."
+            aria-label="More context (optional)"
+            rows={3}
+            className="w-full"
+          />
           <p className="text-xs font-semibold leading-5">Nothing is saved until you choose Teach Brain. Explicit teaching is handled by your Brain personalization settings.</p>
           <StudioButton type="submit" sizeVariant="standard" tone="success" disabled={!channelId || !summary.trim() || saving} className="w-full sm:max-w-[320px]">{saving ? "SAVING…" : "TEACH BRAIN"}</StudioButton>
         </form>
