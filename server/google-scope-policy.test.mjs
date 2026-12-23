@@ -77,3 +77,18 @@ test("unknown Google API routes fail closed instead of bypassing scope policy", 
     (error) => error.code === "GOOGLE_SCOPE_POLICY_UNMAPPED" && error.statusCode === 403,
   );
 });
+
+
+test("YouTube comments.list reads require force-ssl rather than the generic read-only scope", () => {
+  assert.deepEqual(
+    resolveGoogleScopeRequirement("https://www.googleapis.com/youtube/v3/comments?part=snippet&parentId=comment-1", "GET"),
+    { allOf: [scope.youtubeForceSsl], anyOf: [] },
+  );
+});
+
+test("YouTube commentThreads.list reads require force-ssl rather than the generic read-only scope", () => {
+  assert.deepEqual(
+    resolveGoogleScopeRequirement("https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&videoId=video-1", "GET"),
+    { allOf: [scope.youtubeForceSsl], anyOf: [] },
+  );
+});
