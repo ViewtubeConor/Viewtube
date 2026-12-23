@@ -196,6 +196,20 @@ const chunk = (items, size) => {
   return out;
 };
 
+export const mapWithConcurrency = async (items, concurrency, mapper) => {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(items.length, Math.max(1, Math.floor(concurrency) || 1));
+  await Promise.all(Array.from({ length: workerCount }, async () => {
+    while (true) {
+      const index = nextIndex++;
+      if (index >= items.length) return;
+      results[index] = await mapper(items[index], index);
+    }
+  }));
+  return results;
+};
+
 export const listOwnedVideos = async ({ req }) => {
   const userId = await requireUser(req);
   const channel = await googleJson(userId, `${BASE}/channels?part=contentDetails&mine=true`);
@@ -359,8 +373,7 @@ export const listVideoPlaylistMemberships = async ({ req, videoId }) => {
   const playlistIds = Array.isArray(body.playlistIds)
     ? body.playlistIds.map((value) => String(value || "").trim()).filter(Boolean)
     : [];
-  const memberships = [];
-  for (const playlistId of playlistIds) {
+  const membershipResults = await mapWithConcurrency(playlistIds, 5, async (playlistId) => {
     const params = new URLSearchParams({
       part: "id,snippet",
       playlistId,
@@ -369,9 +382,9 @@ export const listVideoPlaylistMemberships = async ({ req, videoId }) => {
     });
     const page = await googleJson(userId, `${BASE}/playlistItems?${params.toString()}`);
     const item = page?.items?.[0];
-    if (item?.id) memberships.push({ playlistId, playlistItemId: String(item.id) });
-  }
-  return { items: memberships };
+    return item?.id ? { playlistId, playlistItemId: String(item.id) } : null;
+  });
+  return { items: membershipResults.filter(Boolean) };
 };
 
 export const addVideoToPlaylist = async ({ req }) => {
