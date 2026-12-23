@@ -2537,7 +2537,7 @@ const CreatorVaultOS: React.FC = () => {
            type="button"
            aria-pressed={!effectiveGroupIds.length}
            className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
-           onClick={() => setSelectedGroupIds([])}
+           onClick={() => { setSelectedGroupIds([]); setExplorerProject("all") }}
           >
            <span>All Assets</span><span>{allAssets.length}</span>
           </button>
@@ -2545,7 +2545,7 @@ const CreatorVaultOS: React.FC = () => {
            type="button"
            aria-pressed={effectiveGroupIds.includes("ungrouped")}
            className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
-           onClick={() => setSelectedGroupIds(["ungrouped"])}
+           onClick={() => { setSelectedGroupIds(["ungrouped"]); setExplorerProject("all") }}
           >
            <span>Ungrouped</span><span>{groupCounts.get("ungrouped") || 0}</span>
           </button>
@@ -2555,7 +2555,7 @@ const CreatorVaultOS: React.FC = () => {
             type="button"
             aria-pressed={effectiveGroupIds.includes(group.id)}
             className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
-            onClick={() => setSelectedGroupIds([group.id])}
+            onClick={() => { setSelectedGroupIds([group.id]); setExplorerProject("all") }}
            >
             <span className="min-w-0 truncate" style={{ paddingLeft: group.depth * 12 }}>{group.name}</span>
             <span className="shrink-0">{groupCounts.get(group.id) || 0}</span>
@@ -2712,7 +2712,7 @@ const CreatorVaultOS: React.FC = () => {
          const group = organizationGroups.find((item) => item.id === groupId)
          const label = group?.name || (groupId === "ungrouped" ? "Ungrouped" : groupId)
          return (
-          <button key={groupId} type="button" onClick={() => { setSelectedGroupIds((current) => current.filter((id) => id !== groupId)); if (activeCollectionId === groupId) setActiveCollectionId(null) }} aria-label={`Clear group filter ${label}`}>
+          <button key={groupId} type="button" onClick={() => setSelectedGroupIds((current) => current.filter((id) => id !== groupId))} aria-label={`Clear group filter ${label}`}>
            <StudioSpectrumTag label={`GROUP · ${label} ×`} spectrumKey={groupId} />
           </button>
          )
