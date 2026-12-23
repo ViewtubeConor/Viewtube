@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useState } from "react"
 import { StudioButton } from "../../studio-ui"
 import { StudioCheckbox, StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextBox, StudioUploadFrame } from "../../studio-ui/primitives/StudioControls"
 import { StandardInput, SubToolboxInnerActionButton } from "../../components/Toolbox"
@@ -83,6 +83,18 @@ export const VaultImportTray: React.FC<Props> = ({
  ingestOne,
  rejectPending,
 }) => {
+ const [collectingCount, setCollectingCount] = useState<number | null>(null)
+ const collectDroppedFiles = async (dataTransfer: DataTransfer, tags: string[] = []) => {
+  setCollectingCount(0)
+  try {
+   const files = await collectFilesFromDataTransfer(dataTransfer, setCollectingCount)
+   setCollectingCount(null)
+   await stageFiles(files, tags)
+  } catch {
+   setCollectingCount(null)
+  }
+ }
+
  if (!open) return null
 
  return (
@@ -94,7 +106,7 @@ export const VaultImportTray: React.FC<Props> = ({
    onDrop={(event) => {
     if (!event.dataTransfer?.types?.includes("Files")) return
     event.preventDefault()
-    void collectFilesFromDataTransfer(event.dataTransfer).then((files) => stageFiles(files))
+    void collectDroppedFiles(event.dataTransfer)
    }}
   >
    <div className="flex items-center justify-between gap-2">
@@ -102,6 +114,7 @@ export const VaultImportTray: React.FC<Props> = ({
     <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={onClose}>Close</StudioButton>
    </div>
    <div className="flex flex-col gap-4">
+    {collectingCount !== null ? <StudioTextBox size="standard" role="status" aria-live="polite">Collecting folder contents · {collectingCount} files found</StudioTextBox> : null}
     <div className="text-xs font-black uppercase opacity-60">Import Station</div>
     <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(260px,0.9fr)]">
      <StudioUploadFrame
@@ -149,7 +162,7 @@ export const VaultImportTray: React.FC<Props> = ({
             if (!event.dataTransfer?.files?.length) return
             event.preventDefault()
             event.stopPropagation()
-            void collectFilesFromDataTransfer(event.dataTransfer).then((files) => stageFiles(files, [tag]))
+            void collectDroppedFiles(event.dataTransfer, [tag])
            }}
            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
           >
