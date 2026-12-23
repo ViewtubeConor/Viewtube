@@ -116,7 +116,10 @@ export const VaultImportTray: React.FC<Props> = ({
     if (target?.closest?.("[data-vt-studio-upload-frame]")) uploadDropCapturedRef.current = true
    }}
    onDrop={(event) => {
-    if (!event.dataTransfer?.types?.includes("Files")) return
+    if (!event.dataTransfer?.types?.includes("Files")) {
+     uploadDropCapturedRef.current = false
+     return
+    }
     event.preventDefault()
     void collectDroppedFiles(event.dataTransfer).finally(() => { uploadDropCapturedRef.current = false })
    }}
