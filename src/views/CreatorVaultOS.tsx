@@ -2064,138 +2064,34 @@ const CreatorVaultOS: React.FC = () => {
       <Filter size={14} aria-hidden="true" /> Workspace Layout
      </StudioButton>
     </div>
-    <section aria-label="Vault library search" className="mb-3 flex min-w-0 items-center gap-2" data-vault-library-search>
-     <div data-vault-search-row className="flex min-w-0 flex-1 items-center gap-2">
-      <div className="min-w-0 flex-1">
-       <StudioDoubleSplitTextInput
-        split="double"
-        sizeVariant="standard"
-        ref={searchInputRef}
-        value={query}
-        onValueChange={setQuery}
-        placeholder="Search assets, tags, projects and metadata…"
-        aria-label="Search Vault assets"
-        data-vault-search-field
-        leftIcon={<Search size={15} aria-hidden="true" />}
-        leftIconLabel="Search Vault assets"
-        rightIcon={<X size={15} aria-hidden="true" />}
-        rightIconLabel="Clear Vault search"
-        onRightIconClick={() => setQuery("")}
-       />
-      </div>
-      <StudioButton
-       type="button"
-       sizeVariant="compact"
-       tone="green"
-       aria-label="Open asset import"
-       aria-expanded={importTrayOpen}
-       onClick={() => setImportTrayOpen((open) => !open)}
-      >
-       <UploadCloud size={14} aria-hidden="true" /> Import
-      </StudioButton>
-     </div>
-    </section>
-
-       <div data-vault-tag-toolbar>
-        <section aria-label="Tag filters" data-vault-tag-filters className="flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
-         <div className="text-xs font-black uppercase">Tags</div>
-        <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
-         <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1" data-vault-tag-entry>
-          <StudioTextInput sizeVariant="standard" value={tagDraft} onChange={(event) => setTagDraft(event.target.value)} placeholder="ADD TAG" aria-label="New tag name" />
-          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={commitTagDraft} disabled={!tagDraft.trim()}>{editingTagKey ? "Save tag" : "Add tag"}</StudioButton>
-          <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={() => { setTagEditMode((editing) => !editing); setEditingTagKey(null); setTagDraft("") }}>{tagEditMode ? "Done" : "Edit tags"}</StudioButton>
-         </div>
-         <div className="flex flex-wrap gap-1">
-          {availableTags.map((tag) => {
-           const key = normalizeVaultTag(tag)
-           const selected = selectedTags.includes(key)
-           return (
-            <StudioSpectrumTag
-             key={key}
-             label={tag}
-             spectrumKey={tag}
-             size="20px"
-             selected={selected}
-             ariaLabel={tagEditMode ? `Edit tag ${tag}` : `Select tag ${tag}`}
-             onClick={() => {
-              if (tagEditMode) {
-               setEditingTagKey(key)
-               setTagDraft(tag)
-               return
-              }
-              setSelectedTags((current) => current.includes(key)
-               ? current.filter((value) => value !== key)
-               : [...current, key])
-             }}
-            />
-           )
-          })}
-          <StudioSpectrumTag
-           label="UNTAGGED"
-           spectrumKey="untagged"
-           size="20px"
-           selected={selectedTags.includes("__untagged__")}
-           ariaLabel="Select untagged assets"
-           onClick={() => setSelectedTags((current) => current.includes("__untagged__")
-            ? current.filter((value) => value !== "__untagged__")
-            : [...current, "__untagged__"])}
-          />
-         </div>
-         <div className="flex items-center justify-between gap-2 border-t border-current/30 pt-2">
-          <span className="text-[10px] font-black uppercase opacity-65">Match tags</span>
-          <SubToolboxSegmentedToggle
-           level="l1"
-           ariaLabel="Tag filter matching mode"
-           value={tagMatch}
-           onValueChange={(value) => setTagMatch(value as "any" | "all")}
-           options={[{ value: "any", label: "ANY" }, { value: "all", label: "ALL" }]}
-          />
-         </div>
-         <div className="flex items-center justify-between gap-2 border-t-2 border-current pt-2" data-vault-apply-tags>
-          <span className="text-[10px] font-black uppercase opacity-65">{selectedAssetIds.length} assets · {selectedTags.length} tags selected</span>
-          <SubToolboxInnerActionButton
-           label="Apply tags to selected assets"
-           tone="green"
-           onClick={applySelectedTagsToAssets}
-           disabled={!selectedAssetIds.length || !selectedTags.length}
-          />
-         </div>
-        </div>
-        </section>
-       </div>
-
-    <section data-vault-project-filters aria-label="Project filters" className="mb-3 flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
-     <div className="text-xs font-black uppercase">Projects</div>
-     <div className="flex flex-wrap gap-1">
-      <button type="button" aria-pressed={explorerProject === "all"} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject("all")}>
-       All Projects · {allAssets.length}
-      </button>
-      <button type="button" aria-pressed={explorerProject === "unassigned"} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject("unassigned")}>
-       No Project · {explorerGroups.unassignedCount}
-      </button>
-      {explorerGroups.projects.map((project) => (
-       <button key={project.name} type="button" aria-pressed={explorerProject === project.name} className="min-h-8 border-2 border-current px-2 text-[10px] font-black uppercase" onClick={() => setExplorerProject(project.name)}>
-        {project.name} · {project.count}
-       </button>
-      ))}
-     </div>
-     <div data-vault-media-type-filter className="vault-media-type-filter-row">
-      <StudioSegmentedButton
-       className="vault-media-type-filter"
-       sizeVariant="standard"
-       ariaLabel="Vault media type"
-       value={filterKind}
-       onValueChange={(value) => setFilterKind(value as "all" | VaultAssetKind)}
-       options={[
-        { value: "all", label: "ALL" },
-        { value: "video", label: "VIDEO" },
-        { value: "image", label: "IMAGE" },
-        { value: "audio", label: "AUDIO" },
-        { value: "document", label: "DOCS" },
-       ]}
-      />
-     </div>
-    </section>
+    <VaultLibraryChrome
+     query={query}
+     onQueryChange={setQuery}
+     searchInputRef={searchInputRef}
+     importTrayOpen={importTrayOpen}
+     onToggleImportTray={() => setImportTrayOpen((open) => !open)}
+     availableTags={availableTags}
+     selectedTags={selectedTags}
+     onSelectedTagsChange={setSelectedTags}
+     tagDraft={tagDraft}
+     onTagDraftChange={setTagDraft}
+     editingTagKey={editingTagKey}
+     onEditingTagKeyChange={setEditingTagKey}
+     tagEditMode={tagEditMode}
+     onTagEditModeChange={setTagEditMode}
+     onCommitTagDraft={commitTagDraft}
+     tagMatch={tagMatch}
+     onTagMatchChange={setTagMatch}
+     selectedAssetCount={selectedAssetIds.length}
+     onApplySelectedTags={applySelectedTagsToAssets}
+     explorerProject={explorerProject}
+     onExplorerProjectChange={setExplorerProject}
+     allAssetCount={allAssets.length}
+     unassignedProjectCount={explorerGroups.unassignedCount}
+     projects={explorerGroups.projects}
+     filterKind={filterKind}
+     onFilterKindChange={setFilterKind}
+    />
 
     {importTrayOpen ? (
      <section data-vault-import-tray aria-label="Import assets" className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]">
