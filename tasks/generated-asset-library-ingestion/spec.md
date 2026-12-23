@@ -103,6 +103,7 @@ Inspected on `fix/studio-controls-regression-recovery-2026-10-31`:
 | `src/services/assetEngine.ts` | `AssetEngineContext` carries ContentBuild, channel, one legacy Project ID, stage, evidence, provenance and parent asset IDs. | Active Group context and full canonical Project association must be reconciled with existing contracts. |
 | `src/services/vaultAdapter.ts` | Generated assets are currently registered with `folderId: null`; the adapter receives one Project ID/name and tags. | Group assignment and multiple Project relationships are not covered by this adapter call. |
 | `src/services/asset-engine/ContentBuildRepository.ts` | Existing ContentBuild membership, events, relations, versions and variant groups are available. | Reuse these contracts; do not create a second lineage graph. |
+| Open PR #312 (not merged at review time) | Adds bounded in-memory diagnostic generation receipts for completed Gemini calls, including modality and served model. | Useful adjacent provenance signal, but explicitly not a durable GenerationRecord, Vault asset, OperationRecord or ingestion implementation. Reconcile its final merged state before producer migration. |
 
 These findings are branch-specific source observations, not claims that the complete producer inventory or runtime behavior has been certified.
 
