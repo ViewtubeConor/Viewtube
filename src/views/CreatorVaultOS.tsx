@@ -2156,12 +2156,6 @@ const CreatorVaultOS: React.FC = () => {
        <div data-vault-tags-module>
         <section aria-label="Tag filters" data-vault-tag-filters className="flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
          <div className="text-xs font-black uppercase">Tags</div>
-        title="Tags"
-        icon={<Tag />}
-        paletteIndex={3}
-        isOpenInitial
-        persistenceId="vault-tag-filter-module"
-       >
         <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
          <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1" data-vault-tag-entry>
           <StudioTextInput sizeVariant="standard" value={tagDraft} onChange={(event) => setTagDraft(event.target.value)} placeholder="ADD TAG" aria-label="New tag name" />
