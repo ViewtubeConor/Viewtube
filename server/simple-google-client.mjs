@@ -24,7 +24,13 @@ export class ReconnectRequiredError extends Error {
 export const getServerGoogleAccessToken = async (userId, requiredScopes = null) => {
   const credential = await getGoogleCredentialRecord(userId);
   if (!credential || credential.connectionStatus !== "connected") throw new ReconnectRequiredError();
-  if (requiredScopes) assertGoogleScopes(credential.scopes, requiredScopes);
+  if (!requiredScopes || (!requiredScopes.allOf?.length && !requiredScopes.anyOf?.length)) {
+    const error = new Error("A Google API scope requirement must be supplied before requesting an access token.");
+    error.statusCode = 403;
+    error.code = "GOOGLE_SCOPE_POLICY_REQUIRED";
+    throw error;
+  }
+  assertGoogleScopes(credential.scopes, requiredScopes);
 
   const expiresAt = Date.parse(credential.tokenExpiresAt || "");
   const current = decryptToken(credential.accessTokenCiphertext);
