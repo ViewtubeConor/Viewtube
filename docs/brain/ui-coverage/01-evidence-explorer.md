@@ -1,8 +1,27 @@
 # Evidence Explorer & Evidence Health
 
-**Status:** Proposed; not implemented  
+**Status:** In progress — trace-bound explorer implemented in draft PR #295; broader dataset and stored-turn inspection remain pending  
 **Priority:** P1  
 **Destination:** Existing Brain Hub; exact route to verify
+
+## Implementation progress (2026-12-23)
+
+Draft PR #295 adds a read-only Evidence Explorer inside the existing Development Toolbox Evidence Center. The first slice reads the current channel's BrainTrace records and inspects the typed `trace.evidence.records` payload using the canonical `assessBrainEvidence` function.
+
+Implemented in this slice:
+- Channel-scoped trace selection and search.
+- Record search plus owner and epistemic-state filters.
+- Canonical record identity, source/snapshot, scope, metric/value, freshness, observed/updated timestamps, provenance references, missingness and limitations.
+- Canonical owner dossiers and cross-record link status.
+- Explicit messaging when a trace has no typed records; this is not presented as a successful empty source read.
+
+Still pending:
+- Dataset-level live source manifests and current health snapshots.
+- Reading stored conversation-turn `evidenceSourceReads`, `evidenceAssessment` and `evidenceQuestionPlan` directly in the Explorer.
+- Exact turn selection/navigation from the creator conversation interface.
+- Server-backed trace retention. The current trace sink remains browser-local and capped at 200 records.
+
+The current implementation does not refresh sources, create evidence, claim server durability, or substitute a trace's requested/returned/missing reference lists for a full source-read receipt.
 
 ## 1. Creator outcome
 Help creators inspect exactly what evidence powers Brain answers: available and missing datasets, freshness, scope, provenance, limitations and turn-specific records.
