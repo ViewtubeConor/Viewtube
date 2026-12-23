@@ -58,7 +58,7 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
-import { deleteVaultGroupTree } from "../services/vaultGroups"
+import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, listVaultGroups, renameVaultGroup } from "../services/vaultGroups"
 import { syncVaultGroupsFromManualCollections } from "../services/vaultOrganizationMigration"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
@@ -336,6 +336,7 @@ const CreatorVaultOS: React.FC = () => {
  const [smartCollectionName, setSmartCollectionName] = useState("")
  const [collectionRefresh, setCollectionRefresh] = useState(0)
  const [manualCollectionName, setManualCollectionName] = useState("")
+ const [groupParentId, setGroupParentId] = useState("")
  const [collectionRename, setCollectionRename] = useState("")
  const [manualCollectionRefresh, setManualCollectionRefresh] = useState(0)
  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
@@ -389,13 +390,20 @@ const CreatorVaultOS: React.FC = () => {
  useEffect(() => {
   syncVaultGroupsFromManualCollections()
  }, [manualCollectionRefresh])
- const organizationGroups = useMemo(() => manualCollections.filter((group) => group.role === "standard"), [manualCollections])
+ const organizationGroups = useMemo(() => {
+  const tree = buildVaultGroupTree(listVaultGroups())
+  const treeIndex = new Map(tree.map((group, index) => [group.id, { index, depth: group.depth }]))
+  return manualCollections
+   .filter((group) => group.role === "standard")
+   .sort((a, b) => (treeIndex.get(a.id)?.index ?? Number.MAX_SAFE_INTEGER) - (treeIndex.get(b.id)?.index ?? Number.MAX_SAFE_INTEGER))
+   .map((group) => ({ ...group, depth: treeIndex.get(group.id)?.depth ?? 0 }))
+ }, [manualCollections])
  const groupLegendOptions = useMemo(() => {
   const counts = countAssetsPerGroup(organizationGroups, allAssets)
   return [
    ...organizationGroups.map((group) => ({
     value: group.id,
-    label: `${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
+    label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
    })),
    { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
@@ -917,11 +925,13 @@ const CreatorVaultOS: React.FC = () => {
   const name = manualCollectionName.trim()
   if (!name) return
   const collection = createVaultCollection(name)
+  createVaultGroup(name, groupParentId || null, collection.id)
   if (selectedAssetIds.length) {
    addAssetsToVaultCollection(collection.id, selectedAssetIds)
    selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, collection.id))
   }
   setManualCollectionName("")
+  setGroupParentId("")
   setActiveCollectionId(collection.id)
   setTargetCollectionId(collection.id)
   setManualCollectionRefresh((value) => value + 1)
@@ -966,6 +976,7 @@ const CreatorVaultOS: React.FC = () => {
  const renameManualCollection = (id: string, nextName: string) => {
   const updated = renameVaultCollection(id, nextName)
   if (!updated) return
+  renameVaultGroup(id, nextName)
   setManualCollectionRefresh((value) => value + 1)
  }
 
@@ -990,14 +1001,17 @@ const CreatorVaultOS: React.FC = () => {
 
  const removeManualCollection = (id: string) => {
   const collection = manualCollections.find((item) => item.id === id)
-  if (collection?.role === "standard") {
-   allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
-   deleteVaultGroupTree(id)
+  const removedGroupIds = collection?.role === "standard" ? deleteVaultGroupTree(id) : []
+  if (removedGroupIds.length) {
+   allAssets.filter((asset) => removedGroupIds.includes(String(asset.groupId || "")))
+    .forEach((asset) => setVaultAssetGroup(asset.id, null))
+   removedGroupIds.forEach((groupId) => deleteVaultCollection(groupId))
+  } else {
+   deleteVaultCollection(id)
   }
-  deleteVaultCollection(id)
-  if (activeCollectionId === id) setActiveCollectionId(null)
-  setSelectedGroupIds((current) => current.filter((groupId) => groupId !== id))
-  if (targetCollectionId === id) setTargetCollectionId("")
+  if (activeCollectionId && removedGroupIds.includes(activeCollectionId)) setActiveCollectionId(null)
+  setSelectedGroupIds((current) => current.filter((groupId) => !removedGroupIds.includes(groupId)))
+  if (removedGroupIds.includes(targetCollectionId)) setTargetCollectionId("")
   setManualCollectionRefresh((value) => value + 1)
  }
 
