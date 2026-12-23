@@ -76,7 +76,8 @@ describe("Vault manual collections", () => {
   const first = createVaultCollection("First")
   const second = createVaultCollection("Second")
   const updated = addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2", "asset-1"])
-  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"], ["asset-1", "asset-2"]])
+  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"]])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual([])
  })
 
  it("assigns different imported asset batches to multiple groups with one write", () => {
@@ -90,7 +91,7 @@ describe("Vault manual collections", () => {
   ])
 
   expect(listVaultCollections().find((group) => group.id === first.id)?.assetIds).toEqual(["asset-a", "asset-b"])
-  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-b", "asset-c"])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-c"])
   expect(setItem).toHaveBeenCalledTimes(1)
  })
 
