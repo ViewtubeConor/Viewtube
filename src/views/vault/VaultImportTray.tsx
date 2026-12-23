@@ -36,7 +36,7 @@ type Props = {
  bulkGroupIds: string[]
  onBulkGroupIdsChange: (values: string[]) => void
  applyPendingTagsAndGroups: (ids: string[] | null) => void
- patchPending: (id: string, patch: Partial<PendingVaultImport>) => void
+ patchPending: (id: string, patch: Partial<Omit<PendingVaultImport, "id" | "kind">>) => void
  togglePendingTag: (id: string, tag: string) => void
  addPendingTag: (id: string, tag: string) => void
  canRetryPending: (id: string) => boolean
