@@ -89,3 +89,29 @@ See [GOOGLE_REVIEW_FINDING_DISPOSITION.md](./GOOGLE_REVIEW_FINDING_DISPOSITION.m
 These are historical review snapshots, not verified current state. Snapshot A includes `yt-analytics.readonly` in code; Snapshot B does not. This variation is consistent with the multiple OAuth scope arrays and flows identified in source, but does not by itself prove which path Google inspected.
 
 The final submission must use one verified production scope set (or separate, clearly documented client-specific sets if Google supports and the product genuinely needs them), with exact URI matching between all active authorization requests and the Data Access configuration for each relevant client/project. Remove unneeded scopes only after a complete feature/endpoint audit and deployment validation.
+
+
+## Runtime auth-route ownership reconciliation — 2026-12-23
+
+The authorization path table above describes source declarations, but it must not be read as proof that all routes share one runtime owner.
+
+| Frontend / route | Vercel function path | Monolithic server path | Scope set |
+|---|---|---|---|
+| `AuthProvider` session + flat `/api/auth-start` | `api/auth.mjs` → `routeSimpleAuth` | `routeSimpleAuth` | `CORE_SCOPES` |
+| Unified account intent `POST /api/account/auth/start` | Account API/server route | `handleAccountRoute` | `GOOGLE_SCOPES` |
+| Compatibility `/api/auth/google/start` | Rewritten to Simple Auth | Alias intercepted by Account Auth before Simple Auth router | Topology-dependent |
+| Compatibility `/api/auth/session` | Rewritten to Simple Auth | Alias intercepted by Account Auth | Topology-dependent |
+| Compatibility `/api/auth/logout` | Rewritten to Simple Auth | Alias intercepted by Account Auth | Topology-dependent |
+
+Additional confirmed caller evidence:
+- `src/auth/AuthProvider.tsx` calls `fetchSimpleSession()`; `src/auth/session.ts` starts the flat Simple Auth login route.
+- `src/context/GlobalDataContext.tsx` calls `beginAccountIntent(...)`.
+- `src/services/auth/authSession.ts` invokes `beginAccountIntent('connect_channel')` when the selected transport is server.
+- `src/services/account/accountCoordinator.ts` calls `POST /api/account/auth/start`.
+- `src/services/youtube/googleReadTransport.ts` and VT Sync still call the generic `/api/account/google-proxy`.
+
+**New blocker:** the same compatibility URL can reach different OAuth/session implementations depending on deployment topology. `SIMPLE_AUTH_V1.md` currently overstates alias equivalence. Treat the flat Simple Auth endpoints as the explicit Simple Auth contract, but do not remove account-intent routes or aliases until all callers and compatibility behavior are migrated and tested.
+
+**Scope consequence:** do not simply union `CORE_SCOPES` and `GOOGLE_SCOPES`. First establish whether account-intent operations remain necessary, which user-facing capabilities require upload or partner access, and whether each deployment actually uses the same OAuth client configuration. The exact final consent scope set must be based on reachable features and the live client configuration.
+
+**No implementation changes:** this is a source audit record only. Route behavior, scopes, credentials, privacy text and production configuration are unchanged.
