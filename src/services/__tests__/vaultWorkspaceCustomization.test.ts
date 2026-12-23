@@ -16,21 +16,20 @@ describe("Vault workspace customization", () => {
    ...DEFAULT_VAULT_WORKSPACE_STATE,
    density: "compact",
    arrangeMode: true,
-   visibleModules: ["asset-library", "inspector"],
-   moduleOrder: ["asset-library", "inspector"],
+   visibleModules: ["asset-library", "image-workbench"],
+   moduleOrder: ["asset-library", "image-workbench"],
   })
 
   expect(readVaultWorkspaceState()).toMatchObject({
    density: "compact",
    arrangeMode: true,
-   visibleModules: ["asset-library", "inspector"],
-   moduleOrder: ["asset-library", "inspector"],
+   visibleModules: ["asset-library", "image-workbench"],
+   moduleOrder: ["asset-library", "image-workbench"],
   })
  })
 
  it("keeps all core modules visible by default", () => {
   expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("asset-library")
-  expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("import-tags")
   expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("import-tags")
  })
 })
@@ -55,8 +54,8 @@ describe("Vault Library-first module order", () => {
  })
 
  it("preserves a creator-arranged order", () => {
-  writeVaultWorkspaceState({ ...DEFAULT_VAULT_WORKSPACE_STATE, moduleOrder: ["inspector", "asset-library"] })
-  expect(readVaultWorkspaceState().moduleOrder).toEqual(["inspector", "asset-library"])
+  writeVaultWorkspaceState({ ...DEFAULT_VAULT_WORKSPACE_STATE, moduleOrder: ["image-workbench", "asset-library"] })
+  expect(readVaultWorkspaceState().moduleOrder).toEqual(["image-workbench", "asset-library", "import-tags"])
  })
 })
 
@@ -103,6 +102,7 @@ describe("Vault simplified default visibility", () => {
 
   expect(readVaultWorkspaceState().visibleModules).toEqual([
    "asset-library",
+   "import-tags",
    "video-workbench",
   ])
  })
