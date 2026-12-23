@@ -78,6 +78,23 @@ describe("Vault library filter helpers", () => {
   expect(counts.get("ungrouped")).toBe(1)
  })
 
+ it("includes nested child assets and counts in their parent Group", () => {
+  const groups = [
+   { id: "parent", parentId: null, assetIds: [] },
+   { id: "child", parentId: "parent", assetIds: [] },
+  ]
+  const assets = [
+   { id: "root-asset", groupId: "parent" },
+   { id: "child-asset", groupId: "child" },
+   { id: "free", groupId: null },
+  ]
+
+  expect(resolveGroupAllowList(groups, ["parent"], assets)).toEqual(["root-asset", "child-asset"])
+  const counts = countAssetsPerGroup(groups, assets)
+  expect(counts.get("parent")).toBe(2)
+  expect(counts.get("child")).toBe(1)
+ })
+
  it("returns null for no group selection so the library remains unfiltered", () => {
   expect(resolveGroupAllowList([], [], [])).toBeNull()
  })
