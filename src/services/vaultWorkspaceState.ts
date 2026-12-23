@@ -193,13 +193,25 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
     : normalizeModules(visibleSeed),
   )
   if (!visibleModules.includes("asset-library")) visibleModules = ["asset-library", ...visibleModules]
+  // Import was temporarily retired from the workspace chrome. Restore it for
+  // existing saved workspaces as well as fresh installs so file intake remains
+  // discoverable from the core Asset Library experience.
+  const placeImportAfterLibrary = (items: VaultWorkspaceModuleId[]): VaultWorkspaceModuleId[] => {
+   if (items.includes("import-tags")) return items
+   const libraryIndex = items.indexOf("asset-library")
+   return libraryIndex >= 0
+    ? [...items.slice(0, libraryIndex + 1), "import-tags", ...items.slice(libraryIndex + 1)]
+    : ["asset-library", "import-tags", ...items]
+  }
+  visibleModules = placeImportAfterLibrary(visibleModules)
   const storedOrder = normalizeModules(orderSeed)
   const moduleOrderRaw = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
    ? storedOrder
    : [...DEFAULT_VAULT_MODULE_ORDER]
-  const moduleOrder = stripRetired(moduleOrderRaw).length
-   ? stripRetired(moduleOrderRaw)
-   : [...DEFAULT_VAULT_MODULE_ORDER]
+  const strippedOrder = stripRetired(moduleOrderRaw)
+  const moduleOrder = placeImportAfterLibrary(
+   strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER],
+  )
 
   const rawOperationsMode = String(parsed.assetOperationsMode || "")
   const assetOperationsMode: VaultAssetOperationsMode = (
