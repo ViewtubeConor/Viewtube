@@ -34,6 +34,12 @@ describe("Vault organization migration", () => {
   setVaultCollectionRole(brandKit.id, "brand-kit")
   const child = createVaultGroup("Brand Kit Child", brandKit.id, "brand-kit-child")
   const asset = makeAsset()
+  const legacyMember = makeAsset()
+  localStorage.setItem("vt_creator_vault_manual_collections_v1", JSON.stringify(
+   listVaultCollections().map((collection) => collection.id === standard.id
+    ? { ...collection, assetIds: [legacyMember.id] }
+    : collection),
+  ))
   seedGroupsFromManualCollections([
    { id: standard.id, name: standard.name },
    { id: brandKit.id, name: brandKit.name },
@@ -47,6 +53,7 @@ describe("Vault organization migration", () => {
   expect(listVaultCollections().map((collection) => collection.id)).toEqual([brandKit.id])
   expect(listVaultGroups().map((group) => group.id)).not.toContain(child.id)
   expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
+  expect(listVaultAssets().find((item) => item.id === legacyMember.id)?.groupId).toBe(standard.id)
  })
 
  it("does not create a Group for a Brand Kit collection", () => {
