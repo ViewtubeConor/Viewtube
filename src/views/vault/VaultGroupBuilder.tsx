@@ -110,6 +110,8 @@ export const VaultGroupBuilder: React.FC<Props> = ({
  }
 
  const handleDelete = (id: string) => {
+  const group = groups.find((item) => item.id === id)
+  if (!window.confirm(`Delete ${group?.name || "this Group"} and all nested Groups?`)) return
   setError(null)
   const removed = deleteVaultGroupTree(id)
   if (!removed.length) return
