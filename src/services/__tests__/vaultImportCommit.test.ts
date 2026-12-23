@@ -50,6 +50,12 @@ describe("canonical Vault import materialization", () => {
   expect(listVaultAssets().map((item) => item.id)).toContain(asset.id)
  })
 
+ it("clears a stale Group assignment rather than persisting an invalid Group ID", () => {
+  const pending = pendingAsset({ groupId: "deleted-group", groupIds: ["deleted-group"] })
+  const result = materializePendingVaultImports([pending], "staged")
+  expect(result.created[0].groupId).toBeNull()
+ })
+
  it("holds duplicates and failed preflight rows instead of materializing them", () => {
   const duplicate = pendingAsset({ id: "duplicate", metadata: { duplicateAssetId: "existing-asset" } })
   const failed = pendingAsset({ id: "failed", metadata: { preflightError: "Unreadable file" } })
