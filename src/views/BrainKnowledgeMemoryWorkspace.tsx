@@ -35,8 +35,11 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   const [busyId, setBusyId] = useState("")
   const [status, setStatus] = useState("")
   const requestRef = useRef(0)
+  const activeChannelRef = useRef(channelId)
+  activeChannelRef.current = channelId
 
   const refresh = useCallback(async () => {
+    if (activeChannelRef.current !== channelId) return
     const requestId = ++requestRef.current
     if (!channelId) {
       setClaims([])
@@ -52,21 +55,22 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
         listActiveBrainMemoryClaims(channelId),
         listAIBrainLearningEntries({ channelId }),
       ])
-      if (requestId !== requestRef.current) return
+      if (requestId !== requestRef.current || activeChannelRef.current !== channelId) return
       setClaims(nextClaims)
       setEntries(nextEntries.filter(entry => entry.status === "captured" || entry.status === "reflected"))
     } catch {
-      if (requestId === requestRef.current) {
+      if (requestId === requestRef.current && activeChannelRef.current === channelId) {
         setLoadError("Brain knowledge could not be loaded. Your saved information has not been changed.")
       }
     } finally {
-      if (requestId === requestRef.current) setLoading(false)
+      if (requestId === requestRef.current && activeChannelRef.current === channelId) setLoading(false)
     }
   }, [channelId])
 
   useEffect(() => {
     setClaims([])
     setEntries([])
+    setBusyId("")
     setStatus("")
     void refresh()
   }, [refresh])
@@ -77,7 +81,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   const teach = async () => {
     const cleanSummary = summary.trim()
     const cleanDetail = detail.trim()
-    if (!channelId || !cleanSummary || saving) return
+    if (!channelId || activeChannelRef.current !== channelId || !cleanSummary || saving) return
     setSaving(true)
     setStatus("")
     try {
@@ -86,6 +90,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
         summary: cleanSummary,
         detail: cleanDetail || cleanSummary,
       })
+      if (activeChannelRef.current !== channelId) return
       setSummary("")
       setDetail("")
       setStatus(result.promotion.allowed
@@ -93,14 +98,14 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
         : `Your instruction was recorded for review, but not added to durable memory: ${result.promotion.reason}`)
       await refresh()
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : "Brain could not save that instruction. Check your Brain personalization settings and try again.")
+      if (activeChannelRef.current === channelId) setStatus(error instanceof Error ? error.message : "Brain could not save that instruction. Check your Brain personalization settings and try again.")
     } finally {
       setSaving(false)
     }
   }
 
   const promote = async (entry: AIBrainLearningEntry) => {
-    if (!channelId || entry.channelId !== channelId) {
+    if (!channelId || activeChannelRef.current !== channelId || entry.channelId !== channelId) {
       setStatus("This suggestion is not part of the currently selected channel. Reload before continuing.")
       return
     }
@@ -108,10 +113,12 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     setStatus("")
     try {
       const result = await promoteAIBrainLearning(entry.id)
-      setStatus(result.allowed ? "Added to Brain memory." : `Not added to permanent memory: ${result.reason}`)
-      await refresh()
+      if (activeChannelRef.current === channelId) {
+        setStatus(result.allowed ? "Added to Brain memory." : `Not added to permanent memory: ${result.reason}`)
+        await refresh()
+      }
     } catch {
-      setStatus("Approval did not finish cleanly. Reload your Brain memory before retrying so you can check whether the change was applied.")
+      if (activeChannelRef.current === channelId) setStatus("Approval did not finish cleanly. Reload your Brain memory before retrying so you can check whether the change was applied.")
     } finally {
       setBusyId("")
     }
@@ -127,30 +134,35 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     try {
       const result = await dismissAIBrainLearning(entry.id)
       if (!result) throw new Error("Learning suggestion not found")
-      setStatus("Suggestion dismissed. It will not be promoted from this entry.")
-      await refresh()
+      if (activeChannelRef.current === channelId) {
+        setStatus("Suggestion dismissed. It will not be promoted from this entry.")
+        await refresh()
+      }
     } catch {
-      setStatus("That suggestion could not be dismissed.")
+      if (activeChannelRef.current === channelId) setStatus("That suggestion could not be dismissed.")
     } finally {
       setBusyId("")
     }
   }
 
   const undo = async (claim: BrainMemoryClaim) => {
-    if (!channelId || claim.channelId !== channelId) {
+    if (!channelId || activeChannelRef.current !== channelId || claim.channelId !== channelId) {
       setStatus("This memory item is not part of the currently selected channel. Reload before continuing.")
       return
     }
     if (!window.confirm("Remove this item from Brain's active memory? This does not delete its original learning history.")) return
+    if (activeChannelRef.current !== channelId) return
     setBusyId(claim.id)
     setStatus("")
     try {
       const result = await forgetAIBrainClaim(claim.id)
       if (!result) throw new Error("Memory item not found")
-      setStatus("Removed from active Brain memory. Its learning history remains available.")
-      await refresh()
+      if (activeChannelRef.current === channelId) {
+        setStatus("Removed from active Brain memory. Its learning history remains available.")
+        await refresh()
+      }
     } catch {
-      setStatus("Memory removal or its context refresh did not finish cleanly. Reload your Brain memory before retrying to check the current state.")
+      if (activeChannelRef.current === channelId) setStatus("Memory removal or its context refresh did not finish cleanly. Reload your Brain memory before retrying to check the current state.")
     } finally {
       setBusyId("")
     }
