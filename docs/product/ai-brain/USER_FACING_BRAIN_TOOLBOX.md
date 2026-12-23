@@ -71,3 +71,23 @@ A dedicated creator-facing capability discovery page is now added at /brain/tool
 6. Mobile/desktop rendered review and accessibility certification of the complete workspace.
 
 The capability discovery slice adds no runtime, store, registry, evidence engine, tool executor or new permission state.
+
+
+## Knowledge & Memory workspace — 2026-12-23
+
+A dedicated creator-facing Knowledge & Memory page is added at `/brain/toolbox/knowledge`.
+
+- The page presents channel identity, audience, goals and creative direction as understandable creator context.
+- It reads and writes through the existing `loadAiBrainContext` and `saveAiBrainContext` owners; it does not introduce a second memory store.
+- Saves are channel-scoped. The user must have a selected channel and explicitly choose Save.
+- Existing context remains untouched until Save is chosen. Failed saves are reported without claiming success.
+- The page listens for the canonical creator-context update event and refreshes when the stored profile changes elsewhere.
+- The interface is built with existing Studio Controls inputs, buttons and intermodules.
+- This is the editable creator profile/context surface. It does not expose private internal memory records or claim that all Brain learning data is represented here.
+
+### Next
+
+1. Add a user-readable view of governed learning entries with source, scope, status and correction/retention actions, using existing learning owners.
+2. Add a research and evidence workspace that translates canonical evidence assessment into source explanations, limitations and next steps.
+3. Audit Brain settings and connected-service surfaces for creator-facing language and safe approval boundaries.
+4. Run route, typecheck, lint, focused tests, production build and mobile/browser visual review before marking the product surface ready.
