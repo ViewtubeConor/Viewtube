@@ -1,6 +1,6 @@
 import React from "react"
 import { StudioButton } from "../../studio-ui"
-import { StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextBox, StudioUploadFrame } from "../../studio-ui/primitives/StudioControls"
+import { StudioCheckbox, StudioLegendMultiDropdown, StudioSpectrumTag, StudioTextBox, StudioUploadFrame } from "../../studio-ui/primitives/StudioControls"
 import { StandardInput, SubToolboxInnerActionButton } from "../../components/Toolbox"
 import { SubToolboxInput, SubToolboxSelect } from "../../components/subtoolbox/SubToolboxPrimitives"
 import { SubToolboxMediaInspector } from "../../components/subtoolbox/SubToolboxMediaPrimitives"
@@ -118,7 +118,7 @@ export const VaultImportTray: React.FC<Props> = ({
        options={groups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
       />
       <label className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
-       <input type="checkbox" checked={skipReview} onChange={(event) => onSkipReviewChange(event.target.checked)} />
+       <StudioCheckbox sizeVariant="compact" checked={skipReview} aria-label="Skip review for unique files" onClick={() => onSkipReviewChange(!skipReview)} />
        Skip review for unique files
       </label>
       <div>
@@ -190,7 +190,7 @@ export const VaultImportTray: React.FC<Props> = ({
        <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border border-current/30 p-3">
         <div className="min-w-0 flex flex-col gap-2">
          <label className="flex items-center gap-2 text-[10px] font-black uppercase">
-          <input type="checkbox" checked={selected} onChange={(event) => onPendingSelectedIdsChange((current) => event.target.checked ? [...current, item.id] : current.filter((id) => id !== item.id))} />
+          <StudioCheckbox sizeVariant="compact" checked={selected} aria-label={`Select ${item.name}`} onClick={() => onPendingSelectedIdsChange((current) => current.includes(item.id) ? current.filter((id) => id !== item.id) : [...current, item.id])} />
           Select this asset
          </label>
          {item.previewUrl ? <SubToolboxMediaInspector level="l1" title="Staged Preview" poster={item.previewUrl} items={[{ label: "TYPE", value: item.kind.toUpperCase() }, { label: "STATUS", value: item.metadata.preflightError ? "FAILED" : item.metadata.duplicateAssetId ? "DUPLICATE REVIEW" : "READY" }]} /> : null}
