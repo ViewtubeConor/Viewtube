@@ -15,7 +15,7 @@ import { API_CAPABILITY_REGISTRY } from "../../services/youtube/apiCapabilityReg
 import { BRAIN_PROMPT_FAMILIES } from "../../services/brain/BrainPromptGovernance"
 import { GEMINI_CANDIDATE_MODELS, GEMINI_MODEL_REGISTRY } from "../../services/geminiModelGovernance"
 import { SUBTOOLBOX_RECIPES, TOOLBOX_COMPONENT_REGISTRY } from "../../components/subtoolbox/registry"
-import { BrainDevelopmentToolbox, filterBrainCapabilityInventory, filterBrainToolInventory } from "./BrainDevelopmentToolbox"
+import { BRAIN_TOOL_INVENTORY, BrainDevelopmentToolbox, filterBrainCapabilityInventory, filterBrainToolInventory } from "./BrainDevelopmentToolbox"
 
 const renderToolbox = () => renderToStaticMarkup(
   <MemoryRouter>
