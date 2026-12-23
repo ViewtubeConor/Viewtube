@@ -67,6 +67,30 @@ describe("Gemini custom-key access", () => {
   expect(providerGenerateContent).toHaveBeenCalledTimes(1)
  })
 
+ it("routes imageConfig-only generation requests through the image capability", async () => {
+  const client = getAiClient()
+
+  await client.models.generateContent({
+   model: "gemini-3.1-pro",
+   contents: "Create a thumbnail image",
+   config: { imageConfig: { aspectRatio: "16:9" } },
+  })
+
+  expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3.1-flash-image-preview")
+ })
+
+ it("routes AUDIO response modality requests through the audio capability", async () => {
+  const client = getAiClient()
+
+  await client.models.generateContent({
+   model: "gemini-3.1-flash",
+   contents: "Speak this sentence",
+   config: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: {} } },
+  })
+
+  expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3-flash-preview")
+ })
+
  it("still blocks a signed-out creator from using a custom key", async () => {
   unifiedAccountSnapshot.mockResolvedValue({
    authentication: { status: "signed_out" },
