@@ -168,6 +168,24 @@ describe("Gemini custom-key access", () => {
   })
  })
 
+ it("does not record a completion receipt for a failed BYOK stream", async () => {
+  providerGenerateContentStream.mockImplementation(async function* () {
+   yield { text: "partial answer" }
+   throw new Error("stream interrupted")
+  })
+  const client = getAiClient()
+  const stream = await client.models.generateContentStream({
+   model: "gemini-3.1-flash",
+   contents: "Stream advice for my channel",
+  })
+  const consume = async () => {
+   for await (const _chunk of stream) { /* consume until provider failure */ }
+  }
+
+  await expect(consume()).rejects.toThrow("stream interrupted")
+  expect(recentGenerationReceipts()).toHaveLength(0)
+ })
+
  it("blocks a signed-out creator from streaming with a custom key", async () => {
   unifiedAccountSnapshot.mockResolvedValue({
    authentication: { status: "signed_out" },
