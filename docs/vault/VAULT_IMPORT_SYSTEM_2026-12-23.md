@@ -1,6 +1,6 @@
 # Vault asset import system
 
-**Branch:** `feat/vault-single-library-organization-2026-12-23`  
+**Branch:** `feat/vault-single-library-organization-2026-12-23-rebased`  
 **Updated:** 2026-12-23
 
 ## Goal
