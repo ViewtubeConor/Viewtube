@@ -109,7 +109,7 @@ export const VaultImportTray: React.FC<Props> = ({
   <section
    data-vault-import-tray
    aria-label="Import assets"
-   className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]"
+   className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3"
    onDragOver={(event) => { if (event.dataTransfer?.types?.includes("Files")) event.preventDefault() }}
    onDropCapture={(event) => {
     const target = event.target as HTMLElement | null
