@@ -359,3 +359,29 @@ The work is complete only when:
 - YouTube API Services Developer Policies: https://developers.google.com/youtube/terms/developer-policies
 - YouTube API Services policy guide: https://developers.google.com/youtube/terms/developer-policies-guide
 - YouTube quota and compliance audits: https://developers.google.com/youtube/v3/determine_quota_cost
+
+
+---
+
+## Execution update — Phase 0 / Phase 1 source audit (2026-12-23)
+
+**Evidence artifacts added:**
+- `PHASE_0_PRODUCTION_AND_REVIEW_BASELINE.md`
+- `OAUTH_SCOPE_TO_FEATURE_MATRIX.md`
+
+**Phase 0 status: PARTIAL / EXIT GATE NOT MET.**
+- Default-branch source baseline inspected at `08170d714d0b2422107973e90c569669696abff7`.
+- PR #308 confirmed open, draft, unmerged; no PR comments or submitted reviews exist.
+- Repository search did not surface the external Google Verification Center rejection message or email. The actual rejection reason remains UNKNOWN.
+- Google Cloud project ID, client IDs, production deployed SHA, live Data Access classifications, redirect/origin configuration and enabled API/quota state remain unverified.
+
+**Phase 1 status: PARTIAL / EXIT GATE NOT MET.**
+- Confirmed distinct `server/account-auth.mjs` and `server/simple-auth.mjs` scope arrays.
+- Confirmed legacy browser OAuth code and generic Google proxy references remain in the source tree; production reachability is not yet established.
+- Confirmed typed YouTube API routes coexist with older account-scoped YouTube routes.
+- Added preliminary source-backed mapping for identity, YouTube read, force-SSL, upload, Analytics read, monetary Analytics and conditional partner discovery.
+- User-reported `youtube` and `youtube.download` console entries were not found as exact requested scopes in the initial source search; classify them as REMOVE CANDIDATE / UNKNOWN pending exhaustive search and live-client confirmation, not as safe-to-remove yet.
+- The `yt-analytics.readonly` Google Console classification discrepancy remains unresolved.
+- Public privacy policy contains statements about localStorage OAuth tokens alongside server-side Authorization Code + PKCE and encrypted credentials. This is a confirmed policy/source reconciliation issue; no public policy edit has been made.
+
+**Safety:** no production scope, Google Cloud setting, OAuth client, credential, DNS, billing or application behavior was changed. No scope reduction is approved by this audit. Do not submit a new verification package until the missing external reviewer evidence and live Console state are obtained.
