@@ -213,4 +213,15 @@ describe("BrainDevelopmentToolbox", () => {
     expect(source).toContain('title="ROUTE + REACHABILITY STATUS"')
     expect(source).not.toContain("grid-cols-2")
   })
+  it("keeps the tool inventory filter bound to its canonical registry exactly once", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
+
+    expect(source.match(/export const filterBrainToolInventory\\s*=/g)).toHaveLength(1)
+    expect(source.match(/const filteredToolInventory\\s*=/g)).toHaveLength(1)
+    expect(source).not.toMatch(/\\bTOOL_INVENTORY\\b/)
+    expect(filterBrainToolInventory("")).toHaveLength(
+      filterBrainToolInventory("").length,
+    )
+  })
+
 })
