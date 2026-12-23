@@ -10,6 +10,7 @@ import {
  promoteAIBrainLearning,
  scoreAIBrainAnswerUsefulness,
 } from "../aiBrainSelfImprovement"
+import { getLatestToolContextPackDB, saveToolContextPackDB } from "../brain/Persistence"
 import {
  listActiveBrainMemoryClaims,
  promoteBrainClaim,
@@ -121,15 +122,29 @@ describe("aiBrainSelfImprovement", () => {
    confidence: "high",
    evidence: ["Creator explicitly taught this"],
   })
-  const candidate = await promoteAIBrainLearning(entry)
-  expect(candidate.allowed).toBe(true)
+  const promoted = await promoteBrainClaim(entry)
+  expect(promoted.claim?.status).toBe("active")
+  const claim = promoted.claim!
 
-  const claims = await listActiveBrainMemoryClaims(channelId)
-  expect(claims).toHaveLength(1)
+  await saveToolContextPackDB({
+   id: `pack-${channelId}`,
+   runId: `run-${channelId}`,
+   channelId,
+   createdAt: new Date().toISOString(),
+   promptVersion: "test",
+   summary: "Test context",
+   contextBlock: `BASE CONTEXT\\nSTRUCTURED BRAIN CLAIMS\\n- [channel/content_style] ${claim.value}`,
+   evidenceIds: [],
+   confidence: "high",
+   unavailableInputs: [],
+  })
 
-  const forgotten = await forgetAIBrainClaim(claims[0].id)
+  const forgotten = await forgetAIBrainClaim(claim.id)
   expect(forgotten?.status).toBe("undone")
   expect(await listActiveBrainMemoryClaims(channelId)).toHaveLength(0)
+  const rebuiltPack = await getLatestToolContextPackDB(channelId)
+  expect(rebuiltPack?.contextBlock).toContain("BASE CONTEXT")
+  expect(rebuiltPack?.contextBlock).not.toContain(claim.value)
  })
 
  it("exposes runtime skill resources and answer quality scoring", () => {
