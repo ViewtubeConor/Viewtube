@@ -83,9 +83,9 @@ export const addAssetsToVaultCollections = (
  return updated ? [updated] : []
 }
 
-export const assignVaultAssetsToGroups = (
+export function assignVaultAssetsToGroups(
  assignments: Array<{ groupId: string; assetIds: string[] }>,
-): VaultManualCollection[] => {
+): VaultManualCollection[] {
  const firstGroupByAsset = new Map<string, string>()
  for (const assignment of assignments) {
   if (!assignment.groupId) continue
