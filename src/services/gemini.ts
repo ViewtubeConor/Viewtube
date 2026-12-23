@@ -465,6 +465,14 @@ export const getAiClient = () => {
   const getRequestCapability = (request: any): GeminiCapability => {
    const config = request?.config || {}
    if (config.thinkingConfig) return "thinking"
+   // Some Gemini modalities are declared in config rather than in the content
+   // parts. Detect those before inspecting payload MIME markers so the same
+   // resolver/profile/metering boundary sees the operation's real capability.
+   if (config.imageConfig) return "image"
+   const responseModalities = Array.isArray(config.responseModalities)
+    ? config.responseModalities.map((value: unknown) => String(value).toUpperCase())
+    : []
+   if (responseModalities.includes("AUDIO") || config.speechConfig) return "audio"
    const serialized = JSON.stringify(request?.contents || "").toLowerCase()
    if (serialized.includes("video/") || serialized.includes("videodata")) return "video"
    if (serialized.includes("audio/") || serialized.includes("audiodata")) return "audio"
