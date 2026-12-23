@@ -3067,6 +3067,7 @@ const CreatorVaultOS: React.FC = () => {
       </SubToolbox>
 
       <SubToolbox
+        data-vault-import-module
        style={moduleStyle("import-tags" as VaultWorkspaceModuleId)}
        title="Import & Tags"
        subtitle="Stage files, apply tags and groups, then add them to the asset library"
@@ -3279,7 +3280,7 @@ const CreatorVaultOS: React.FC = () => {
               onChange={(values) => patchPending(item.id, { groupIds: values })}
               placeholder="NO GROUPS"
               clearLabel="CLEAR GROUPS"
-              options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+              options={organizationGroups.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
              />
              {groupLabels.some((label) => label === "Deleted group") ? <StudioTextBox size="standard" role="status">A selected group was deleted. It will be skipped when this asset is imported.</StudioTextBox> : null}
              {groupLabels.length ? (
