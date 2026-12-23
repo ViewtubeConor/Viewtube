@@ -301,6 +301,52 @@
       ]
     },
     {
+      "id": "DOC-DOMAIN-GOOGLE-CLOUD-API-COMPLIANCE",
+      "path": "docs/domains/GOOGLE_CLOUD_AND_API_COMPLIANCE.md",
+      "class": "DOMAIN_AUTHORITY",
+      "status": "ACTIVE",
+      "concern": "google-cloud-oauth-verification-youtube-api-policy-and-google-data-lifecycle-compliance",
+      "owner": "Google Cloud & API Compliance",
+      "productionDate": "2026-12-23",
+      "lastEdited": "2026-12-23",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "tasks/google-cloud-compliance/plan.md",
+        "docs/domains/BRAIN.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/Account.md",
+        "docs/Security.md",
+        "docs/YouTube.md",
+        "docs/Deployment.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-GOOGLE-CLOUD-API-COMPLIANCE",
+      "path": "tasks/google-cloud-compliance/plan.md",
+      "class": "PLAN",
+      "status": "PROPOSED",
+      "concern": "google-oauth-sensitive-scope-verification-youtube-api-compliance-and-production-readiness",
+      "owner": "Google Cloud & API Compliance",
+      "productionDate": "2026-12-23",
+      "lastEdited": "2026-12-23",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/GOOGLE_CLOUD_AND_API_COMPLIANCE.md",
+        "docs/domains/AI_PLATFORM_AND_MONETIZATION.md",
+        "docs/domains/BRAIN.md",
+        "docs/Account.md",
+        "docs/Security.md",
+        "docs/YouTube.md",
+        "docs/Deployment.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
       "id": "DOC-DOMAIN-AUTH",
       "path": "docs/architecture/SIMPLE_AUTH_V1.md",
       "class": "DOMAIN_AUTHORITY",
