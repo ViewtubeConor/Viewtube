@@ -57,6 +57,7 @@ import {
 } from "../services/vaultWorkspaceState"
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
+import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -94,6 +95,7 @@ import {
 } from "../services/vaultCollections"
 import {
  addAssetsToVaultCollection,
+ assignVaultAssetsToGroups,
  createVaultBrandKit,
  createVaultCollection,
  deleteVaultCollection,
@@ -905,7 +907,10 @@ const CreatorVaultOS: React.FC = () => {
   const name = manualCollectionName.trim()
   if (!name) return
   const collection = createVaultCollection(name)
-  if (selectedAssetIds.length) addAssetsToVaultCollection(collection.id, selectedAssetIds)
+  if (selectedAssetIds.length) {
+   addAssetsToVaultCollection(collection.id, selectedAssetIds)
+   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, collection.id))
+  }
   setManualCollectionName("")
   setActiveCollectionId(collection.id)
   setTargetCollectionId(collection.id)
@@ -915,24 +920,36 @@ const CreatorVaultOS: React.FC = () => {
  const addSelectionToCollection = () => {
   if (!targetCollectionId || !selectedAssetIds.length) return
   addAssetsToVaultCollection(targetCollectionId, selectedAssetIds)
+  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
+   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, targetCollectionId))
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const addSelectedAssetToCollection = () => {
   if (!selectedAsset || !targetCollectionId) return
   addAssetsToVaultCollection(targetCollectionId, [selectedAsset.id])
+  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
+   setVaultAssetGroup(selectedAsset.id, targetCollectionId)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const removeSelectedAssetFromCollection = (collectionId: string) => {
   if (!selectedAsset) return
   removeAssetFromVaultCollection(collectionId, selectedAsset.id)
+  if (manualCollections.find((group) => group.id === collectionId)?.role === "standard" && selectedAsset.groupId === collectionId) {
+   setVaultAssetGroup(selectedAsset.id, null)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const removeSelectedAssetFromActiveCollection = () => {
   if (!activeCollectionId || !selectedAsset) return
   removeAssetFromVaultCollection(activeCollectionId, selectedAsset.id)
+  if (manualCollections.find((group) => group.id === activeCollectionId)?.role === "standard" && selectedAsset.groupId === activeCollectionId) {
+   setVaultAssetGroup(selectedAsset.id, null)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
@@ -961,6 +978,10 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const removeManualCollection = (id: string) => {
+  const collection = manualCollections.find((item) => item.id === id)
+  if (collection?.role === "standard") {
+   allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
+  }
   deleteVaultCollection(id)
   if (activeCollectionId === id) setActiveCollectionId(null)
   setSelectedGroupIds((current) => current.filter((groupId) => groupId !== id))
@@ -1174,6 +1195,16 @@ const CreatorVaultOS: React.FC = () => {
     importMode: mode,
    },
   })))
+  const groupAssignments = new Map<string, string[]>()
+  items.forEach((item, index) => {
+   const groupId = item.groupId || item.groupIds?.[0]
+   if (!groupId) return
+   const ids = groupAssignments.get(groupId) || []
+   ids.push(created[index].id)
+   groupAssignments.set(groupId, ids)
+  })
+  assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
+  if (groupAssignments.size) setManualCollectionRefresh((value) => value + 1)
   return created
  }
 
@@ -1276,7 +1307,7 @@ const CreatorVaultOS: React.FC = () => {
      previewUrl,
      detectedKind,
     )
-    return { ...pendingItem, groupIds: [...groupsForStage] }
+    return { ...pendingItem, groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
    } catch (error) {
     updateVaultTask(task.id, {
      status: "failed",
@@ -1285,7 +1316,7 @@ const CreatorVaultOS: React.FC = () => {
     })
     setTaskRefresh((value) => value + 1)
     const errorMessage = error instanceof Error ? error.message : "Preflight failed."
-    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupIds: [...groupsForStage] }
+    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
    }
   }))
   prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
