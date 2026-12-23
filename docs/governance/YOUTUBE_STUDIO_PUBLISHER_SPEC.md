@@ -27,7 +27,25 @@ The design must not imply that a setting can be synchronized when the public API
 
 These are later phases, gated on review of the standalone prototype.
 
-## 2. User workflow and page architecture
+## 2. Visual design contract — Studio Controls
+
+The publisher must use the ViewTube Studio Controls visual language and primitive geometry. YouTube Studio is the source of workflow and field requirements only; its dark theme, typography, rounded controls, spacing, and component styling are not design references for this application.
+
+The standalone prototype must translate the canonical Studio Controls contract into HTML/CSS until it is integrated with the real React primitives:
+
+- Five global size tiers: Supreme 60px, Standard 44px, Compact 28px, Mini 20px, Micro 12px. Use Standard 44px for primary form controls unless a denser secondary action is explicitly appropriate.
+- Standard geometry: 3px black perimeter, 6px radius, flat surfaces, Inter/system sans, weight 1000, uppercase labels and control text.
+- Active Toolbox color-pair roles: `--pair-a` primary and `--pair-b` secondary. Do not introduce YouTube blue/grey styling or generic dark-theme panels.
+- Full-row width by default. Avoid a narrow content column beside a persistent sidebar; preview and upload information should use full-width responsive modules.
+- Split controls must follow the shared Studio split geometry: secondary-pair square rails, 1:1 icon cells, canonical icon sizing for the active size tier, and black dividers.
+- Choices, switches, tags, dropdowns, text fields, counters, sliders, and buttons must visually map to their matching Studio primitive families rather than browser-default controls.
+- Main workflow sections use Supreme-level intermodule hierarchy; their subgroups use Standard collapsible inner sections. Keep the publishing step navigation as workflow navigation, not as a replacement for the component hierarchy.
+- Flat interaction defaults: no lift, no gummy scaling, no unsolicited shadows, and no geometry shifts. Focus treatment uses the secondary pair according to the shared focus contract.
+- Accessibility semantics, keyboard operation, reduced-motion behavior, and responsive full-width layout remain required.
+
+The standalone HTML is a visual translation for review, not permission to create duplicate production primitives. Once approved, the React publisher should import the canonical exports from `src/studio-ui` and use the actual primitives.
+
+## 3. User workflow and page architecture
 
 Mirror the Studio upload sequence:
 
