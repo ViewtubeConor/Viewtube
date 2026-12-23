@@ -382,16 +382,7 @@ const CreatorVaultOS: React.FC = () => {
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
  const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [manualCollectionRefresh])
- const groupLegendOptions = useMemo(() => {
-  const counts = countAssetsPerGroup(organizationGroups, allAssets)
-  return [
-   ...organizationGroups.map((group) => ({
-    value: group.id,
-    label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
-   })),
-   { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
-  ]
- }, [organizationGroups, allAssets])
+ const groupCounts = useMemo(() => countAssetsPerGroup(organizationGroups, allAssets), [organizationGroups, allAssets])
  const selectedGroup = organizationGroups.find((group) => group.id === selectedGroupIds[0]) || null
  useEffect(() => {
   setGroupRenameDraft(selectedGroup?.name || "")
@@ -2266,20 +2257,43 @@ const CreatorVaultOS: React.FC = () => {
          Filters
         </button>
         </div>
-        <div data-vault-group-tag-filters className="grid min-w-0 grid-cols-1 gap-2">
-         <StudioLegendMultiDropdown
-          className="vault-sort-state-view-dropdown"
-          sizeVariant="compact"
-          label="Groups"
-          accessibleLabel="Filter assets by groups"
-          selectionMode="multiple"
-          value={effectiveGroupIds}
-          onChange={(values) => { setActiveCollectionId(null); setSelectedGroupIds(values) }}
-          placeholder="ALL GROUPS"
-          clearLabel="SHOW ALL"
-          options={groupLegendOptions}
-         />
-         <div data-vault-group-create className="grid min-w-0 grid-cols-1 gap-1">
+        <section data-vault-group-builder aria-label="Group Builder" className="flex min-w-0 flex-col gap-2 border-2 border-current p-2">
+         <div className="flex items-center justify-between gap-2">
+          <div className="text-xs font-black uppercase">Groups</div>
+          <div className="text-[10px] font-black uppercase opacity-60">{organizationGroups.length} folders</div>
+         </div>
+         <div className="flex flex-col gap-1">
+          <button
+           type="button"
+           aria-pressed={!effectiveGroupIds.length}
+           className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
+           onClick={() => setSelectedGroupIds([])}
+          >
+           <span>All Assets</span><span>{allAssets.length}</span>
+          </button>
+          <button
+           type="button"
+           aria-pressed={effectiveGroupIds.includes("ungrouped")}
+           className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
+           onClick={() => setSelectedGroupIds(["ungrouped"])}
+          >
+           <span>Ungrouped</span><span>{groupCounts.get("ungrouped") || 0}</span>
+          </button>
+          {organizationGroups.map((group) => (
+           <button
+            key={group.id}
+            type="button"
+            aria-pressed={effectiveGroupIds.includes(group.id)}
+            className="flex min-h-9 items-center justify-between gap-2 border-2 border-current px-2 text-left text-[10px] font-black uppercase"
+            onClick={() => setSelectedGroupIds([group.id])}
+           >
+            <span className="min-w-0 truncate" style={{ paddingLeft: group.depth * 12 }}>{group.name}</span>
+            <span className="shrink-0">{groupCounts.get(group.id) || 0}</span>
+           </button>
+          ))}
+         </div>
+         <div className="border-t-2 border-current pt-2">
+          <div className="mb-2 text-[10px] font-black uppercase opacity-65">Create Group / Subgroup</div>
           <StudioTextInput
            sizeVariant="compact"
            value={manualCollectionName}
@@ -2290,24 +2304,56 @@ const CreatorVaultOS: React.FC = () => {
           <SubToolboxSelect
            value={groupParentId}
            onChange={(event) => setGroupParentId(event.target.value)}
-           aria-label="Parent Group"
+           aria-label="Parent Group for new Group"
           >
            <option value="">TOP LEVEL GROUP</option>
            {organizationGroups.map((group) => (
             <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
            ))}
           </SubToolboxSelect>
-          <StudioButton
-           type="button"
-           sizeVariant="compact"
-           tone="accent"
-           onClick={createManualCollection}
-           disabled={!manualCollectionName.trim()}
-          >
+          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={createManualCollection} disabled={!manualCollectionName.trim()}>
            Create Group
           </StudioButton>
          </div>
-        </div>
+         {selectedGroup ? (
+          <div className="border-t-2 border-current pt-2">
+           <div className="mb-2 text-[10px] font-black uppercase opacity-65">Selected Group · {selectedGroup.name}</div>
+           <StudioTextInput
+            sizeVariant="compact"
+            value={groupRenameDraft}
+            onChange={(event) => setGroupRenameDraft(event.target.value)}
+            aria-label="Rename selected Group"
+           />
+           <SubToolboxSelect
+            value={groupParentId}
+            onChange={(event) => setGroupParentId(event.target.value)}
+            aria-label="Move selected Group under"
+           >
+            <option value="">TOP LEVEL</option>
+            {organizationGroups.filter((group) => group.id !== selectedGroup.id).map((group) => (
+             <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
+            ))}
+           </SubToolboxSelect>
+           <div className="grid grid-cols-2 gap-1">
+            <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={renameSelectedGroup} disabled={!groupRenameDraft.trim()}>
+             Rename
+            </StudioButton>
+            <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={reparentSelectedGroup}>
+             Reparent
+            </StudioButton>
+            <StudioButton type="button" sizeVariant="compact" tone="green" onClick={moveSelectionToGroup} disabled={!selectedAssetIds.length}>
+             Move Selection
+            </StudioButton>
+            <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={ungroupSelection} disabled={!selectedAssetIds.length}>
+             Ungroup
+            </StudioButton>
+           </div>
+           <StudioButton type="button" sizeVariant="compact" tone="pink" onClick={deleteSelectedGroup}>
+            Delete Group
+           </StudioButton>
+          </div>
+         ) : null}
+        </section>
         <div data-vault-sort-state-view-stack className="grid min-w-0 grid-cols-1 gap-2">
         <StudioLegendMultiDropdown
          className="vault-sort-state-view-dropdown"
