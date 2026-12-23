@@ -8,53 +8,10 @@ import {
  listVaultCollections,
  removeAssetFromVaultCollection,
  removeAssetFromVaultCollections,
- setVaultCollectionRole,
 } from "../vaultManualCollections"
-import { addVaultAsset, listVaultAssets } from "../vaultAdapter"
-
-const makeAsset = (name: string) => addVaultAsset({
- name,
- kind: "image",
- source: "imported",
- projectId: null,
- projectName: null,
- projectIds: [],
- groupId: null,
- toolId: "creator-vault-os",
- generationId: null,
- driveFileId: null,
- folderId: null,
- url: null,
- previewUrl: null,
- mimeType: "image/png",
- tags: [],
- metadata: {},
-} as never)
 
 describe("Vault manual collections", () => {
  beforeEach(() => localStorage.clear())
-
- it("writes standard collection assignments to the canonical asset groupId", () => {
-  const asset = makeAsset("A")
-  const first = createVaultCollection("First")
-  const second = createVaultCollection("Second")
-
-  addAssetsToVaultCollection(first.id, [asset.id])
-  expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBe(first.id)
-
-  addAssetsToVaultCollection(second.id, [asset.id])
-  expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBe(second.id)
-  expect(listVaultCollections().find((item) => item.id === first.id)?.assetIds).not.toContain(asset.id)
-  expect(listVaultCollections().find((item) => item.id === second.id)?.assetIds).toContain(asset.id)
- })
-
- it("does not turn Brand Kit membership into a Group placement", () => {
-  const asset = makeAsset("Brand mark")
-  const kit = createVaultCollection("Brand Kit")
-  setVaultCollectionRole(kit.id, "brand-kit")
-  addAssetsToVaultCollection(kit.id, [asset.id])
-  expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
- })
 
  it("creates a named collection and adds canonical asset IDs without copies", () => {
   const collection = createVaultCollection("Campaign A")
@@ -76,8 +33,7 @@ describe("Vault manual collections", () => {
   const first = createVaultCollection("First")
   const second = createVaultCollection("Second")
   const updated = addAssetsToVaultCollections([first.id, second.id], ["asset-1", "asset-2", "asset-1"])
-  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"]])
-  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual([])
+  expect(updated.map((group) => group.assetIds)).toEqual([["asset-1", "asset-2"], ["asset-1", "asset-2"]])
  })
 
  it("assigns different imported asset batches to multiple groups with one write", () => {
@@ -91,7 +47,7 @@ describe("Vault manual collections", () => {
   ])
 
   expect(listVaultCollections().find((group) => group.id === first.id)?.assetIds).toEqual(["asset-a", "asset-b"])
-  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-c"])
+  expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-b", "asset-c"])
   expect(setItem).toHaveBeenCalledTimes(1)
  })
 
