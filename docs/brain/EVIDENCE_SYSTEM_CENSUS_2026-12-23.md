@@ -1,6 +1,6 @@
 # Evidence System Census — 2026-12-23
 
-**Branch of record:** `feat/evidence-system-unification` (refreshed from default `fix/studio-controls-regression-recovery-2026-10-31` at `dba2008de0deca58bbca6938e8f705f7c6c3c604`)
+**Branch of record:** `feat/evidence-system-unification` (refreshed from default `fix/studio-controls-regression-recovery-2026-10-31` at `72d0561c623a98136f8bfb372fe500aab4280c25`; source anchors rechecked on that base)
 **Phase:** 0 — Audit & Census
 **Method:** static source reads through the GitHub repository API; paths below were checked on the refreshed default branch. No local runtime test execution is claimed.
 
