@@ -58,7 +58,7 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
-import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, listVaultGroups, renameVaultGroup } from "../services/vaultGroups"
+import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
 import { syncVaultGroupsFromManualCollections } from "../services/vaultOrganizationMigration"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
@@ -988,7 +988,11 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const makeBrandKit = (id: string) => {
+  const group = getVaultGroup(id)
+  listVaultGroups().filter((candidate) => candidate.parentId === id)
+   .forEach((child) => reparentVaultGroup(child.id, group?.parentId ?? null))
   allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
+  deleteVaultGroupTree(id)
   setVaultCollectionRole(id, "brand-kit")
   setManualCollectionRefresh((value) => value + 1)
  }
