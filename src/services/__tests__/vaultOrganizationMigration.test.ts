@@ -51,7 +51,10 @@ describe("Vault organization migration", () => {
  it("does not create a Group for a Brand Kit collection", () => {
   const brandKit = createVaultCollection("Brand Kit")
   setVaultCollectionRole(brandKit.id, "brand-kit")
+  const asset = makeAsset()
+  setVaultAssetGroup(asset.id, brandKit.id)
   migrateVaultOrganizationExclusiveGroups()
   expect(listVaultGroups().map((group) => group.id)).not.toContain(brandKit.id)
+  expect(listVaultAssets().find((item) => item.id === asset.id)?.groupId).toBeNull()
  })
 })

@@ -46,6 +46,13 @@ describe("Vault manual collections", () => {
   expect(listVaultCollections().find((group) => group.id === second.id)?.assetIds).toEqual(["asset-1"])
  })
 
+ it("ignores stale Group IDs without removing an asset from its current Group", () => {
+  const current = createVaultCollection("Current")
+  addAssetsToVaultCollection(current.id, ["asset-1"])
+  assignVaultAssetsToGroups([{ groupId: "deleted-group", assetIds: ["asset-1"] }])
+  expect(listVaultCollections().find((group) => group.id === current.id)?.assetIds).toEqual(["asset-1"])
+ })
+
  it("assigns different imported asset batches to multiple groups with one write", () => {
   const first = createVaultCollection("First")
   const second = createVaultCollection("Second")

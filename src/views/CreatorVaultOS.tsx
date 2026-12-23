@@ -1009,7 +1009,9 @@ const CreatorVaultOS: React.FC = () => {
 
  const removeManualCollection = (id: string) => {
   const collection = manualCollections.find((item) => item.id === id)
-  const removedGroupIds = collection?.role === "standard" ? deleteVaultGroupTree(id) : []
+  const removedGroupIds = collection?.role === "standard"
+   ? Array.from(new Set([id, ...deleteVaultGroupTree(id)]))
+   : []
   if (removedGroupIds.length) {
    allAssets.filter((asset) => removedGroupIds.includes(String(asset.groupId || "")))
     .forEach((asset) => setVaultAssetGroup(asset.id, null))
