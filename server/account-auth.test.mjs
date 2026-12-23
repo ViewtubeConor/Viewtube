@@ -14,6 +14,7 @@ import {
   resolveGoogleNextIntent,
   sanitizeReturnTo,
   sendGoogleJson,
+  handleAccountRoute,
 } from "./account-auth.mjs";
 
 test("PostgreSQL connections explicitly verify the server identity", () => {
@@ -150,7 +151,7 @@ test("Simple Auth compatibility aliases are not claimed by Account Auth", async 
   });
 
   try {
-    const sessionHandled = await (await import("./account-auth.mjs")).handleAccountRoute({
+    const sessionHandled = await handleAccountRoute({
       req: { headers: { cookie: "" } },
       res: makeResponse(),
       method: "GET",
