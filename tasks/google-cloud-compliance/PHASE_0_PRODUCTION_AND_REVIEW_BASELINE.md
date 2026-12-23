@@ -92,3 +92,24 @@ The current repository contains server-side OAuth flows and an auth-session modu
 Obtain the original Google rejection email and/or Verification Center finding text, plus screenshots/exports of the live Google Auth Platform Branding, Audience, Data Access, Clients and Verification pages. Redact secrets and personal data; OAuth client IDs and project ID may be recorded as identifiers. Do not change settings during evidence collection.
 
 **Phase 0 exit status: NOT MET.** External Google project/client/reviewer facts remain unknown.
+
+
+## 8. Additional Phase 1 finding — route-level scope enforcement is inconsistent
+
+Further inspection of the typed YouTube API services found:
+
+- `server/simple-youtube.mjs` authenticates a ViewTube session through `requireUser`, then calls `googleJson` for YouTube Data API operations. The inspected handlers do not explicitly verify the required OAuth scope before issuing the upstream request.
+- `server/simple-google-client.mjs` loads/refreshes the encrypted Google credential and sends the upstream request, but does not enforce a per-operation scope policy.
+- `server/simple-analytics.mjs` explicitly checks `yt-analytics-monetary.readonly` when a monetary metric is requested, but does not explicitly check `yt-analytics.readonly` at the route boundary.
+- `server/simple-reporting.mjs` authenticates the ViewTube user session but does not explicitly check the Analytics or partner/content-owner scope or account context before listing/creating/deleting jobs and downloading reports.
+- The older `server/account-auth.mjs` handlers do use `requireGoogleScope` for many operations, including comments, captions, playlist mutations, video update, thumbnails and uploads.
+- `src/services/youtube/apiCapabilityRegistry.ts` declares required scopes and account contexts, but the inspected typed route handlers do not import or call its validation functions. Treat the registry as capability metadata until runtime wiring is proven.
+
+This is a confirmed **authorization-policy enforcement inconsistency** in source. Google may reject upstream calls when a grant is missing, but that is not equivalent to ViewTube enforcing least-privilege and feature authorization before making the request. Add focused tests and reconcile the route policy before using the registry as proof of scope enforcement.
+
+Source files:
+- [server/simple-youtube.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-youtube.mjs)
+- [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-analytics.mjs)
+- [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-reporting.mjs)
+- [server/simple-google-client.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-google-client.mjs)
+- [src/services/youtube/apiCapabilityRegistry.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/youtube/apiCapabilityRegistry.ts)
