@@ -25,6 +25,7 @@ type Props = {
  onSelectGroup?: (ids: string[]) => void
  onSetExplorerProject?: (project: string) => void
  onChanged?: () => void
+ refreshToken?: number
  className?: string
 }
 
@@ -34,6 +35,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
  onSelectGroup,
  onSetExplorerProject,
  onChanged,
+ refreshToken,
  className,
 }) => {
  const [tick, setTick] = useState(0)
@@ -53,12 +55,12 @@ export const VaultGroupBuilder: React.FC<Props> = ({
  const groups = useMemo(() => {
   void tick
   return listVaultGroups()
- }, [tick])
+ }, [tick, refreshToken])
  const tree = useMemo(() => buildVaultGroupTree(groups), [groups])
  const assets = useMemo(() => {
   void tick
   return listVaultAssets()
- }, [tick])
+ }, [tick, refreshToken])
  const counts = useMemo(() => countAssetsPerGroup(tree, assets), [tree, assets])
 
  const selectGroup = (ids: string[]) => {
