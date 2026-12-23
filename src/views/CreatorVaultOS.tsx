@@ -3317,12 +3317,12 @@ const CreatorVaultOS: React.FC = () => {
               sizeVariant="compact"
               label="Groups"
               accessibleLabel={`Groups assigned to ${item.name}`}
-              selectionMode="multiple"
-              value={item.groupIds.filter((id) => manualCollections.some((group) => group.id === id))}
-              onChange={(values) => patchPending(item.id, { groupIds: values })}
-              placeholder="NO GROUPS"
-              clearLabel="CLEAR GROUPS"
-              options={organizationGroups.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+              selectionMode="single"
+              value={(item.groupId ? [item.groupId] : item.groupIds.slice(0, 1)).filter((id) => organizationGroups.some((group) => group.id === id))}
+              onChange={(values) => patchPending(item.id, { groupId: values[0] || null, groupIds: values.slice(0, 1) })}
+              placeholder="NO GROUP"
+              clearLabel="CLEAR GROUP"
+              options={organizationGroups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
              />
              {groupLabels.some((label) => label === "Deleted group") ? <StudioTextBox size="standard" role="status">A selected group was deleted. It will be skipped when this asset is imported.</StudioTextBox> : null}
              {groupLabels.length ? (
