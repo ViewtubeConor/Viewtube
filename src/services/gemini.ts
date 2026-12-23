@@ -691,7 +691,7 @@ export const getAiClient = () => {
     }
    } else {
     const charge = applyMeterChargeEvent({
-    id: chargeId,
+    id: operationId,
     modelId: effectiveCanonicalModel,
     inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
     outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
