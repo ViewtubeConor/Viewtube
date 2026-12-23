@@ -136,6 +136,21 @@ describe("BrainDevelopmentToolbox", () => {
     expect(explorer).not.toContain("refreshEvidence")
   })
 
+  it("loads canonical saved conversation turns and mounts the turn evidence inspector", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
+    const inspector = readFileSync(resolve(process.cwd(), "src/components/brain/BrainTurnEvidenceInspector.tsx"), "utf8")
+
+    expect(source).toContain("listAIBrainConversationTurns")
+    expect(source).toContain('title="SAVED TURN EVIDENCE INSPECTOR"')
+    expect(source).toContain("<BrainTurnEvidenceInspector activeChannelId={getActiveBrainControlChannel()} turns={savedTurns} />")
+    expect(inspector).toContain("model_input_snapshot")
+    expect(inspector).toContain("evidenceSourceReads")
+    expect(inspector).toContain("evidenceAssessment")
+    expect(inspector).toContain("evidenceQuestionPlan")
+    expect(inspector).toContain("turn.channelId === activeChannelId")
+    expect(inspector).toContain("not proof that sources returned zero records")
+  })
+
   it("shows the canonical evidence owner coverage and epistemic state contract", () => {
     const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
 
@@ -201,8 +216,8 @@ describe("BrainDevelopmentToolbox", () => {
 
     expect(html).toContain('data-vt-studio-inter-module="true"')
     expect(html.match(/data-size="supreme"/g)).toHaveLength(12)
-    expect(html.match(/data-size="standard"/g)).toHaveLength(3)
-    expect(html.match(/data-vt-studio-inter-module="true"/g)).toHaveLength(15)
+    expect(html.match(/data-size="standard"/g)).toHaveLength(4)
+    expect(html.match(/data-vt-studio-inter-module="true"/g)).toHaveLength(16)
     expect(html).toContain('role="button"')
     expect(html).toContain('aria-expanded="true"')
     expect(html).toContain('aria-expanded="false"')
@@ -213,6 +228,8 @@ describe("BrainDevelopmentToolbox", () => {
     expect(html).toContain("PROMPT STUDIO")
     expect(html).toContain("EVIDENCE CENTER")
     expect(html).toContain("TRACE-BOUND EVIDENCE EXPLORER")
+    expect(html).toContain("SAVED TURN EVIDENCE INSPECTOR")
+    expect(html).toContain("BRAIN TURN EVIDENCE INSPECTOR")
     expect(html).toContain("BRAIN EVIDENCE EXPLORER")
     expect(html).toContain("TRACE INSPECTOR")
     expect(html).toContain("MODEL & PROVIDER")
