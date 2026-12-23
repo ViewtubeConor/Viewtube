@@ -87,8 +87,8 @@ Treat this as a starting snapshot, not final classification evidence.
 - [ ] Record all OAuth client IDs assigned to the project and map each to web/staging/other clients.
 - [ ] Capture the complete Data Access page, exact scope strings and classifications.
 - [ ] Resolve the duplicated yt-analytics.readonly classification.
-- [ ] Retrieve the previous rejection email and all Verification Center reviewer feedback.
-- [ ] Record the previous submission date, scopes submitted, demo URL, reviewer response and requested remediation.
+- [x] Retrieve the previous rejection email and all Verification Center reviewer feedback (user supplied multiple notices; disposition recorded in `GOOGLE_REVIEW_FINDING_DISPOSITION.md`).
+- [x] Record the historical scope snapshots, reviewer responses and requested remediation; submission dates and prior demo URL remain unavailable.
 - [ ] Inventory authorized domains, homepage/privacy/terms URLs, redirect URIs and JavaScript origins.
 - [ ] Capture the exact deployed environment and safe staging/test path.
 - [ ] Record the observed production Gemini 403 and slow YouTube request as linked operational findings, not as OAuth rejection causes.
