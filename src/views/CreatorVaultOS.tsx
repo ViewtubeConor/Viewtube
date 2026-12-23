@@ -10,7 +10,6 @@ import {
  FileText,
  Filter,
  Search,
- Tag,
  X,
  UploadCloud,
  Video,
@@ -2153,7 +2152,7 @@ const CreatorVaultOS: React.FC = () => {
      </div>
     </section>
 
-       <div data-vault-tags-module>
+       <div data-vault-tag-toolbar>
         <section aria-label="Tag filters" data-vault-tag-filters className="flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
          <div className="text-xs font-black uppercase">Tags</div>
         <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
