@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vitest"
 import {
   createPendingVaultImport,
   inferVaultAssetKind,
@@ -8,9 +8,12 @@ import {
   addGroupsToPending,
   addTagsToPending,
   setGroupOnPending,
+  commitPendingVaultImports,
 } from "../vaultImport"
+import { listVaultAssets } from "../vaultAdapter"
 
 describe("Vault import preparation", () => {
+  beforeEach(() => localStorage.clear())
   it("infers the canonical Vault kind from the browser file type", () => {
     expect(inferVaultAssetKind(new File(["x"], "shot.png", { type: "image/png" }))).toBe("image")
     expect(inferVaultAssetKind(new File(["x"], "clip.mp4", { type: "video/mp4" }))).toBe("video")
@@ -46,6 +49,27 @@ describe("Vault import preparation", () => {
       tags: ["research", "imported"],
       groupId: null,
       metadata: { width: 1200, height: 800 },
+    })
+  })
+
+  it("commits the selected Group and imported tag as canonical asset metadata", () => {
+    const pending = createPendingVaultImport(
+      new File(["image"], "logo.png", { type: "image/png" }),
+      ["imported", "Brand"],
+      "pending-grouped",
+      {},
+      null,
+      "image",
+      { groupId: "group-brand" },
+    )
+    const result = commitPendingVaultImports([pending], "staged")
+    const stored = listVaultAssets().find((asset) => asset.id === result.created[0]?.id)
+
+    expect(result.created).toHaveLength(1)
+    expect(stored).toMatchObject({
+      groupId: "group-brand",
+      tags: ["imported", "Brand"],
+      source: "imported",
     })
   })
 

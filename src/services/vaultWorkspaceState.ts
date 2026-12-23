@@ -24,10 +24,11 @@ export type VaultWorkspaceModuleId =
  | "relationship-review"
  | "inspector"
 
-// Organization simplification 2026-12-23: library + specialist workbenches.
-// Retired from default order: import-tags, health-center, relationship-review, inspector, workspace-notes.
+// The Asset Library and Import are the two core creator workflows.
+// Specialist workbenches remain contextual/optional.
 export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
  "asset-library",
+ "import-tags",
  "image-workbench",
  "video-workbench",
  "compare-versions",
@@ -37,7 +38,6 @@ export const DEFAULT_VAULT_MODULE_ORDER: VaultWorkspaceModuleId[] = [
 
 /** Modules removed from Vault chrome (typed for migration of saved workspaces). */
 export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
- "import-tags",
  "health-center",
  "relationship-review",
  "inspector",
@@ -49,6 +49,7 @@ export const RETIRED_VAULT_MODULES: VaultWorkspaceModuleId[] = [
 
 export const DEFAULT_VAULT_VISIBLE_MODULES: VaultWorkspaceModuleId[] = [
  "asset-library",
+ "import-tags",
  "text-editor",
 ]
 
@@ -115,6 +116,7 @@ export interface VaultWorkspaceState {
 }
 
 const STORAGE_KEY = "vt_creator_vault_workspace_v1"
+const IMPORT_MODULE_RESTORE_FLAG_KEY = "vt_creator_vault_import_module_restore_v1"
 
 export const DEFAULT_VAULT_WORKSPACE_STATE: VaultWorkspaceState = {
  query: "",
@@ -192,13 +194,27 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
     : normalizeModules(visibleSeed),
   )
   if (!visibleModules.includes("asset-library")) visibleModules = ["asset-library", ...visibleModules]
+  // Import was temporarily retired from the workspace chrome. Restore it for
+  // existing saved workspaces as well as fresh installs so file intake remains
+  // discoverable from the core Asset Library experience.
+  const placeImportAfterLibrary = (items: VaultWorkspaceModuleId[]): VaultWorkspaceModuleId[] => {
+   if (items.includes("import-tags")) return items
+   const libraryIndex = items.indexOf("asset-library")
+   return libraryIndex >= 0
+    ? [...items.slice(0, libraryIndex + 1), "import-tags", ...items.slice(libraryIndex + 1)]
+    : ["asset-library", "import-tags", ...items]
+  }
+  const restoreImportModule = localStorage.getItem(IMPORT_MODULE_RESTORE_FLAG_KEY) !== "done"
+  if (restoreImportModule) visibleModules = placeImportAfterLibrary(visibleModules)
   const storedOrder = normalizeModules(orderSeed)
   const moduleOrderRaw = storedOrder.length > 0 && storedOrder.join("|") !== PREVIOUS_DEFAULT_VAULT_MODULE_ORDER
    ? storedOrder
    : [...DEFAULT_VAULT_MODULE_ORDER]
-  const moduleOrder = stripRetired(moduleOrderRaw).length
-   ? stripRetired(moduleOrderRaw)
-   : [...DEFAULT_VAULT_MODULE_ORDER]
+  const strippedOrder = stripRetired(moduleOrderRaw)
+  const moduleOrder = restoreImportModule
+   ? placeImportAfterLibrary(strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
+   : (strippedOrder.length ? strippedOrder : [...DEFAULT_VAULT_MODULE_ORDER])
+  if (restoreImportModule) localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
 
   const rawOperationsMode = String(parsed.assetOperationsMode || "")
   const assetOperationsMode: VaultAssetOperationsMode = (
@@ -246,6 +262,7 @@ export const readVaultWorkspaceState = (): VaultWorkspaceState => {
 export const writeVaultWorkspaceState = (state: VaultWorkspaceState): void => {
  if (!canUseStorage()) return
  localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+ localStorage.setItem(IMPORT_MODULE_RESTORE_FLAG_KEY, "done")
 }
 
 /** Add a contextual module to the current visible set without reordering or duplicating existing entries. */

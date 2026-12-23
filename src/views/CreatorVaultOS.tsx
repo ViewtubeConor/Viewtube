@@ -56,7 +56,10 @@ import {
  type VaultWorkspaceViewMode,
 } from "../services/vaultWorkspaceState"
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
-import { buildVaultTagOptions, resolveGroupAllowList } from "../services/vaultLibraryFilters"
+import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
+import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
+import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
+import { syncVaultGroupsFromManualCollections } from "../services/vaultOrganizationMigration"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -333,6 +336,7 @@ const CreatorVaultOS: React.FC = () => {
  const [smartCollectionName, setSmartCollectionName] = useState("")
  const [collectionRefresh, setCollectionRefresh] = useState(0)
  const [manualCollectionName, setManualCollectionName] = useState("")
+ const [groupParentId, setGroupParentId] = useState("")
  const [collectionRename, setCollectionRename] = useState("")
  const [manualCollectionRefresh, setManualCollectionRefresh] = useState(0)
  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
@@ -383,29 +387,47 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
+ useEffect(() => {
+  syncVaultGroupsFromManualCollections()
+ }, [manualCollectionRefresh])
+ const organizationGroups = useMemo(() => {
+  const tree = buildVaultGroupTree(listVaultGroups())
+  const treeIndex = new Map(tree.map((group, index) => [group.id, { index, depth: group.depth, parentId: group.parentId }]))
+  return manualCollections
+   .filter((group) => group.role === "standard")
+   .sort((a, b) => (treeIndex.get(a.id)?.index ?? Number.MAX_SAFE_INTEGER) - (treeIndex.get(b.id)?.index ?? Number.MAX_SAFE_INTEGER))
+   .map((group) => ({
+    ...group,
+    depth: treeIndex.get(group.id)?.depth ?? 0,
+    parentId: treeIndex.get(group.id)?.parentId ?? null,
+   }))
+ }, [manualCollections])
  const groupLegendOptions = useMemo(() => {
-  const liveIds = new Set(allAssets.map((asset) => asset.id))
-  const groupedIds = new Set(manualCollections.flatMap((group) => group.assetIds.filter((id) => liveIds.has(id))))
+  const counts = countAssetsPerGroup(organizationGroups, allAssets)
   return [
-   ...manualCollections.map((group) => ({
+   ...organizationGroups.map((group) => ({
     value: group.id,
-    label: `${group.name.toUpperCase()} · ${group.assetIds.filter((id) => liveIds.has(id)).length}`,
+    label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()} · ${counts.get(group.id) || 0}`,
    })),
-   { value: "ungrouped", label: `UNGROUPED · ${allAssets.filter((asset) => !groupedIds.has(asset.id)).length}` },
+   { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
- }, [manualCollections, allAssets])
- const effectiveGroupIds = selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []
+ }, [organizationGroups, allAssets])
+ const effectiveGroupIds = selectedGroupIds.length
+  ? selectedGroupIds
+  : activeCollectionId && organizationGroups.some((group) => group.id === activeCollectionId)
+   ? [activeCollectionId]
+   : []
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
-  () => resolveGroupAllowList(manualCollections, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
-  [manualCollections, effectiveGroupIdsKey, allAssets],
+  () => resolveGroupAllowList(organizationGroups, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
+  [organizationGroups, effectiveGroupIdsKey, allAssets],
  )
  useEffect(() => {
-  const liveGroupIds = new Set(manualCollections.map((group) => group.id))
+  const liveGroupIds = new Set(organizationGroups.map((group) => group.id))
   setSelectedGroupIds((current) => current.filter((id) => id === "ungrouped" || liveGroupIds.has(id)))
   setImportGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
   setBulkGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
- }, [manualCollections])
+ }, [organizationGroups])
  const brandKit = useMemo(
   () => manualCollections.find((collection) => collection.role === "brand-kit") || null,
   [manualCollections],
@@ -907,8 +929,13 @@ const CreatorVaultOS: React.FC = () => {
   const name = manualCollectionName.trim()
   if (!name) return
   const collection = createVaultCollection(name)
-  if (selectedAssetIds.length) addAssetsToVaultCollection(collection.id, selectedAssetIds)
+  createVaultGroup(name, groupParentId || null, collection.id)
+  if (selectedAssetIds.length) {
+   addAssetsToVaultCollection(collection.id, selectedAssetIds)
+   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, collection.id))
+  }
   setManualCollectionName("")
+  setGroupParentId("")
   setActiveCollectionId(collection.id)
   setTargetCollectionId(collection.id)
   setManualCollectionRefresh((value) => value + 1)
@@ -917,30 +944,43 @@ const CreatorVaultOS: React.FC = () => {
  const addSelectionToCollection = () => {
   if (!targetCollectionId || !selectedAssetIds.length) return
   addAssetsToVaultCollection(targetCollectionId, selectedAssetIds)
+  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
+   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, targetCollectionId))
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const addSelectedAssetToCollection = () => {
   if (!selectedAsset || !targetCollectionId) return
   addAssetsToVaultCollection(targetCollectionId, [selectedAsset.id])
+  if (manualCollections.find((group) => group.id === targetCollectionId)?.role === "standard") {
+   setVaultAssetGroup(selectedAsset.id, targetCollectionId)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const removeSelectedAssetFromCollection = (collectionId: string) => {
   if (!selectedAsset) return
   removeAssetFromVaultCollection(collectionId, selectedAsset.id)
+  if (manualCollections.find((group) => group.id === collectionId)?.role === "standard" && selectedAsset.groupId === collectionId) {
+   setVaultAssetGroup(selectedAsset.id, null)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const removeSelectedAssetFromActiveCollection = () => {
   if (!activeCollectionId || !selectedAsset) return
   removeAssetFromVaultCollection(activeCollectionId, selectedAsset.id)
+  if (manualCollections.find((group) => group.id === activeCollectionId)?.role === "standard" && selectedAsset.groupId === activeCollectionId) {
+   setVaultAssetGroup(selectedAsset.id, null)
+  }
   setManualCollectionRefresh((value) => value + 1)
  }
 
  const renameManualCollection = (id: string, nextName: string) => {
   const updated = renameVaultCollection(id, nextName)
   if (!updated) return
+  renameVaultGroup(id, nextName)
   setManualCollectionRefresh((value) => value + 1)
  }
 
@@ -952,6 +992,11 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const makeBrandKit = (id: string) => {
+  const group = getVaultGroup(id)
+  listVaultGroups().filter((candidate) => candidate.parentId === id)
+   .forEach((child) => reparentVaultGroup(child.id, group?.parentId ?? null))
+  allAssets.filter((asset) => asset.groupId === id).forEach((asset) => setVaultAssetGroup(asset.id, null))
+  deleteVaultGroupTree(id)
   setVaultCollectionRole(id, "brand-kit")
   setManualCollectionRefresh((value) => value + 1)
  }
@@ -963,10 +1008,19 @@ const CreatorVaultOS: React.FC = () => {
  }
 
  const removeManualCollection = (id: string) => {
-  deleteVaultCollection(id)
-  if (activeCollectionId === id) setActiveCollectionId(null)
-  setSelectedGroupIds((current) => current.filter((groupId) => groupId !== id))
-  if (targetCollectionId === id) setTargetCollectionId("")
+  const collection = manualCollections.find((item) => item.id === id)
+  const removedGroupIds = collection?.role === "standard" ? deleteVaultGroupTree(id) : []
+  if (removedGroupIds.length) {
+   allAssets.filter((asset) => removedGroupIds.includes(String(asset.groupId || "")))
+    .forEach((asset) => setVaultAssetGroup(asset.id, null))
+   removedGroupIds.forEach((groupId) => deleteVaultCollection(groupId))
+  } else {
+   deleteVaultCollection(id)
+  }
+  if (activeCollectionId && removedGroupIds.includes(activeCollectionId)) setActiveCollectionId(null)
+  setSelectedGroupIds((current) => current.filter((groupId) => !removedGroupIds.includes(groupId)))
+  if (removedGroupIds.includes(targetCollectionId)) setTargetCollectionId("")
+  if (removedGroupIds.includes(groupParentId)) setGroupParentId("")
   setManualCollectionRefresh((value) => value + 1)
  }
 
@@ -1153,34 +1207,49 @@ const CreatorVaultOS: React.FC = () => {
 
  const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
   if (!items.length) return []
-  const created = createImportedVaultAssets(items.map((item) => ({
-   name: item.name,
-   kind: item.kind,
-   source: "imported" as const,
-   projectId: typeof item.metadata.projectId === "string" && brain.projects.some((project) => project.id === item.metadata.projectId) ? item.metadata.projectId : null,
-   projectName: brain.projects.find((project) => project.id === item.metadata.projectId)?.name || null,
-   toolId: "creator-vault-os",
-   generationId: null,
-   driveFileId: null,
-   folderId: null,
-   url: null,
-   previewUrl: item.previewUrl,
-   mimeType: item.mimeType,
-   tags: item.tags,
-   metadata: {
-    ...item.metadata,
-    byteSize: item.size,
-    ingestSource: "vault-import-station",
-    importMode: mode,
-   },
-  })))
+  const created = createImportedVaultAssets(items.map((item) => {
+   const metadataProjectCandidate = item.metadata.projectId
+   const metadataProjectId = typeof metadataProjectCandidate === "string"
+    && brain.projects.some((project) => project.id === metadataProjectCandidate)
+    ? metadataProjectCandidate
+    : null
+   const projectId = item.projectId && brain.projects.some((project) => project.id === item.projectId)
+    ? item.projectId
+    : metadataProjectId
+   const projectName = item.projectName
+    || brain.projects.find((project) => project.id === projectId)?.name
+    || null
+   return {
+    name: item.name,
+    kind: item.kind,
+    source: "imported" as const,
+    projectId,
+    projectName,
+    projectIds: Array.from(new Set([...(item.projectIds || []), projectId].filter(Boolean).map(String))),
+    groupId: item.groupId || item.groupIds?.[0] || null,
+    toolId: "creator-vault-os",
+    generationId: null,
+    driveFileId: null,
+    folderId: null,
+    url: null,
+    previewUrl: item.previewUrl,
+    mimeType: item.mimeType,
+    tags: item.tags,
+    metadata: {
+     ...item.metadata,
+     byteSize: item.size,
+     ingestSource: "vault-import-station",
+     importMode: mode,
+    },
+   }
+  }))
   const groupAssignments = new Map<string, string[]>()
   items.forEach((item, index) => {
-   for (const groupId of item.groupIds || []) {
-    const ids = groupAssignments.get(groupId) || []
-    ids.push(created[index].id)
-    groupAssignments.set(groupId, ids)
-   }
+   const groupId = item.groupId || item.groupIds?.[0]
+   if (!groupId) return
+   const ids = groupAssignments.get(groupId) || []
+   ids.push(created[index].id)
+   groupAssignments.set(groupId, ids)
   })
   assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
   if (groupAssignments.size) setManualCollectionRefresh((value) => value + 1)
@@ -1285,8 +1354,14 @@ const CreatorVaultOS: React.FC = () => {
      },
      previewUrl,
      detectedKind,
+     {
+      groupId: groupsForStage[0] || null,
+      projectId: projectForStageId,
+      projectName: projectForStage,
+      projectIds: projectForStageId ? [projectForStageId] : [],
+     },
     )
-    return { ...pendingItem, groupIds: [...groupsForStage] }
+    return { ...pendingItem, groupId: groupsForStage[0] || null, groupIds: groupsForStage.slice(0, 1) }
    } catch (error) {
     updateVaultTask(task.id, {
      status: "failed",
@@ -1295,7 +1370,24 @@ const CreatorVaultOS: React.FC = () => {
     })
     setTaskRefresh((value) => value + 1)
     const errorMessage = error instanceof Error ? error.message : "Preflight failed."
-    return { ...createPendingVaultImport(file, initialTags, crypto.randomUUID(), { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage }, null, detectedKind), groupIds: [...groupsForStage] }
+    return {
+      ...createPendingVaultImport(
+       file,
+       initialTags,
+       crypto.randomUUID(),
+       { projectId: projectForStageId, projectName: projectForStage, preflightError: errorMessage },
+       null,
+       detectedKind,
+       {
+        groupId: groupsForStage[0] || null,
+        projectId: projectForStageId,
+        projectName: projectForStage,
+        projectIds: projectForStageId ? [projectForStageId] : [],
+       },
+      ),
+      groupId: groupsForStage[0] || null,
+      groupIds: groupsForStage.slice(0, 1),
+     }
    }
   }))
   prepared.forEach((item, index) => pendingSourceFilesRef.current.set(item.id, filesToStage[index]))
@@ -2123,33 +2215,50 @@ const CreatorVaultOS: React.FC = () => {
      </div>
     ) : null}
 
+    <section aria-label="Vault library search" className="mb-3 flex min-w-0 items-center gap-2" data-vault-library-search>
+     <div data-vault-search-row className="flex min-w-0 flex-1 items-center gap-2">
+      <div className="min-w-0 flex-1">
+       <StudioDoubleSplitTextInput
+        split="double"
+        sizeVariant="standard"
+        ref={searchInputRef}
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Search assets, tags, projects and metadata…"
+        aria-label="Search Vault assets"
+        data-vault-search-field
+        leftIcon={<Search size={15} aria-hidden="true" />}
+        leftIconLabel="Search Vault assets"
+        rightIcon={<X size={15} aria-hidden="true" />}
+        rightIconLabel="Clear Vault search"
+        onRightIconClick={() => setQuery("")}
+       />
+      </div>
+      <StudioButton
+       type="button"
+       sizeVariant="compact"
+       tone="green"
+       aria-label="Open asset import"
+       onClick={() => {
+        setVisibleModules((current) => revealVaultWorkspaceModule(current, "import-tags"))
+        window.setTimeout(() => {
+         document.querySelector<HTMLElement>("[data-vault-import-module]")?.scrollIntoView({ behavior: "smooth", block: "start" })
+        }, 0)
+       }}
+      >
+       <UploadCloud size={14} aria-hidden="true" /> Import
+      </StudioButton>
+      <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
+       <Filter size={14} aria-hidden="true" /> Settings
+      </StudioButton>
+     </div>
+    </section>
+
     <div className={density === "compact"
-     ? "grid grid-cols-1 gap-2 xl:grid-cols-[minmax(220px,0.72fr)_minmax(0,2.1fr)_minmax(260px,0.9fr)]"
-     : "grid grid-cols-1 gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(0,2.1fr)_minmax(260px,0.9fr)]"} data-vault-layout-grid>
+     ? "grid grid-cols-1 gap-2 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,2.4fr)_minmax(260px,0.9fr)]"
+     : "grid grid-cols-1 gap-4 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,2.4fr)_minmax(260px,0.9fr)]"} data-vault-layout-grid>
      <div className="flex min-w-0 flex-col gap-4">
-      <section aria-label="Vault library toolbar" className="flex flex-col gap-2">
-       <div data-vault-search-row className="flex min-w-0 items-center gap-2">
-        <div className="min-w-0 flex-1">
-         <StudioDoubleSplitTextInput
-          split="double"
-          sizeVariant="standard"
-          ref={searchInputRef}
-          value={query}
-          onValueChange={setQuery}
-          placeholder="Search…"
-          aria-label="Search Vault assets"
-          data-vault-search-field
-          leftIcon={<Search size={15} aria-hidden="true" />}
-          leftIconLabel="Search Vault assets"
-          rightIcon={<X size={15} aria-hidden="true" />}
-          rightIconLabel="Clear Vault search"
-          onRightIconClick={() => setQuery("")}
-         />
-        </div>
-        <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
-         <Filter size={14} aria-hidden="true" /> Settings
-        </StudioButton>
-       </div>
+      <section aria-label="Vault library organization controls" className="flex flex-col gap-2">
        <div data-vault-tags-module>
        <SubToolbox
         title="Tags"
@@ -2244,12 +2353,40 @@ const CreatorVaultOS: React.FC = () => {
           label="Groups"
           accessibleLabel="Filter assets by groups"
           selectionMode="multiple"
-          value={selectedGroupIds.length ? selectedGroupIds : activeCollectionId ? [activeCollectionId] : []}
+          value={effectiveGroupIds}
           onChange={(values) => { setActiveCollectionId(null); setSelectedGroupIds(values) }}
           placeholder="ALL GROUPS"
           clearLabel="SHOW ALL"
           options={groupLegendOptions}
          />
+         <div data-vault-group-create className="grid min-w-0 grid-cols-1 gap-1">
+          <StudioTextInput
+           sizeVariant="compact"
+           value={manualCollectionName}
+           onChange={(event) => setManualCollectionName(event.target.value)}
+           placeholder="NEW GROUP NAME"
+           aria-label="New Group name"
+          />
+          <SubToolboxSelect
+           value={groupParentId}
+           onChange={(event) => setGroupParentId(event.target.value)}
+           aria-label="Parent Group"
+          >
+           <option value="">TOP LEVEL GROUP</option>
+           {organizationGroups.map((group) => (
+            <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
+           ))}
+          </SubToolboxSelect>
+          <StudioButton
+           type="button"
+           sizeVariant="compact"
+           tone="accent"
+           onClick={createManualCollection}
+           disabled={!manualCollectionName.trim()}
+          >
+           Create Group
+          </StudioButton>
+         </div>
         </div>
         <div data-vault-sort-state-view-stack className="grid min-w-0 grid-cols-1 gap-2">
         <StudioLegendMultiDropdown
@@ -2981,6 +3118,7 @@ const CreatorVaultOS: React.FC = () => {
        </div>
       </SubToolbox>
 
+      <div data-vault-import-module>
       <SubToolbox
        style={moduleStyle("import-tags" as VaultWorkspaceModuleId)}
        title="Import & Tags"
@@ -3012,16 +3150,16 @@ const CreatorVaultOS: React.FC = () => {
           <StudioLegendMultiDropdown
            className="vault-sort-state-view-dropdown"
            sizeVariant="compact"
-           label="Default groups"
-           accessibleLabel="Groups assigned to newly staged assets"
-           selectionMode="multiple"
-           value={importGroupIds}
-           onChange={setImportGroupIds}
-           placeholder="NO GROUPS"
-           clearLabel="CLEAR GROUPS"
-           options={manualCollections.map((group) => ({
+           label="Default Group"
+           accessibleLabel="Group assigned to newly staged assets"
+           selectionMode="single"
+           value={importGroupIds.slice(0, 1)}
+           onChange={(values) => setImportGroupIds(values.slice(0, 1))}
+           placeholder="NO GROUP"
+           clearLabel="CLEAR GROUP"
+           options={organizationGroups.map((group) => ({
             value: group.id,
-            label: group.name.toUpperCase(),
+            label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}`,
            }))}
           />
           <label className="flex items-center gap-2 border border-current/30 px-3 py-2 text-[10px] font-black uppercase">
@@ -3096,14 +3234,14 @@ const CreatorVaultOS: React.FC = () => {
            <StudioLegendMultiDropdown
             className="vault-sort-state-view-dropdown"
             sizeVariant="compact"
-            label="Groups to apply"
-            accessibleLabel="Groups to apply to staged assets"
-            selectionMode="multiple"
-            value={bulkGroupIds}
-            onChange={setBulkGroupIds}
-            placeholder="NO GROUPS"
-            clearLabel="CLEAR GROUPS"
-            options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+            label="Group to apply"
+            accessibleLabel="Group to apply to staged assets"
+            selectionMode="single"
+            value={bulkGroupIds.slice(0, 1)}
+            onChange={(values) => setBulkGroupIds(values.slice(0, 1))}
+            placeholder="NO GROUP"
+            clearLabel="CLEAR GROUP"
+            options={organizationGroups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
            />
            <SubToolboxInnerActionButton
             label="Apply to all"
@@ -3189,12 +3327,12 @@ const CreatorVaultOS: React.FC = () => {
               sizeVariant="compact"
               label="Groups"
               accessibleLabel={`Groups assigned to ${item.name}`}
-              selectionMode="multiple"
-              value={item.groupIds.filter((id) => manualCollections.some((group) => group.id === id))}
-              onChange={(values) => patchPending(item.id, { groupIds: values })}
-              placeholder="NO GROUPS"
-              clearLabel="CLEAR GROUPS"
-              options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+              selectionMode="single"
+              value={(item.groupId ? [item.groupId] : item.groupIds.slice(0, 1)).filter((id) => organizationGroups.some((group) => group.id === id))}
+              onChange={(values) => patchPending(item.id, { groupId: values[0] || null, groupIds: values.slice(0, 1) })}
+              placeholder="NO GROUP"
+              clearLabel="CLEAR GROUP"
+              options={organizationGroups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))}
              />
              {groupLabels.some((label) => label === "Deleted group") ? <StudioTextBox size="standard" role="status">A selected group was deleted. It will be skipped when this asset is imported.</StudioTextBox> : null}
              {groupLabels.length ? (
@@ -3232,6 +3370,7 @@ const CreatorVaultOS: React.FC = () => {
         </div>
        </div>
       </SubToolbox>
+      </div>
 
       <div ref={textEditorRef} tabIndex={-1} data-vault-text-editor-module style={moduleStyle("text-editor" as VaultWorkspaceModuleId)}>
       <SubToolbox
