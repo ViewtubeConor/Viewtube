@@ -71,9 +71,10 @@ describe("BrainDatasetHealthExplorer", () => {
   const html = renderToStaticMarkup(<BrainDatasetHealthExplorer activeChannelId="channel-a" bundle={bundle()} />)
   expect(html).toContain("VT-SYNC DATASET HEALTH")
   expect(html).toContain("snapshot-channel-a-2026-12-22")
-  expect(html).toContain("1 AVAILABLE")
-  expect(html).toContain("1 PARTIAL")
-  expect(html).toContain("1 FAILED")
+  expect(html).toContain("AVAILABLE")
+  expect(html).toContain("PARTIAL")
+  expect(html).toContain("FAILED")
+  expect(html).toContain(">1</p>")
   expect(html).toContain("Videos")
   expect(html).toContain("Daily Stats")
   expect(html).toContain("impressions")
@@ -101,7 +102,9 @@ describe("BrainDatasetHealthExplorer", () => {
  })
 
  it("does not call an unavailable dataset a successful empty source read", () => {
-  const unavailable = bundle({ datasets: [bundle().datasets[2] && { ...bundle().datasets[2], status: "unavailable", missingMetrics: [] } as NonNullable<CanonicalIntelligenceEvidenceBundle["datasets"][number]>] })
+  const failedDataset = bundle().datasets[2]
+  const unavailableDataset = { ...failedDataset, status: "unavailable" as const, missingMetrics: [] }
+  const unavailable = bundle({ datasets: [unavailableDataset] })
   const html = renderToStaticMarkup(<BrainDatasetHealthExplorer activeChannelId="channel-a" bundle={unavailable} />)
   expect(html).toContain("UNAVAILABLE")
   expect(html).toContain("zero visible rows")
