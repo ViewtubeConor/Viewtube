@@ -2133,7 +2133,7 @@ const CreatorVaultOS: React.FC = () => {
         <div className="min-w-0">
         <button
          type="button"
-         aria-label="Open Vault filters"
+         aria-label="Open more Vault filters"
          aria-expanded={libraryFiltersOpen}
          className="min-h-9 rounded-md border-2 border-current px-3 text-xs font-black uppercase"
          onClick={() => {
