@@ -386,7 +386,8 @@ const CreatorVaultOS: React.FC = () => {
  }, [selectedAsset?.id, selectedAsset?.groupId])
  useEffect(() => {
   setGroupRenameDraft(selectedGroup?.name || "")
- }, [selectedGroup?.id, selectedGroup?.name])
+  setGroupParentId(selectedGroup?.parentId || "")
+ }, [selectedGroup?.id, selectedGroup?.name, selectedGroup?.parentId])
  const effectiveGroupIds = selectedGroupIds
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
@@ -886,7 +887,7 @@ const CreatorVaultOS: React.FC = () => {
   setCaptionLines([])
  }, [activeCaptionAsset?.id, captionSourceAsset?.id])
 
- const createManualCollection = () => {
+ const createGroup = () => {
   const name = groupNameDraft.trim()
   if (!name) return
   const group = createVaultGroup(name, groupParentId || null)
@@ -2581,7 +2582,7 @@ const CreatorVaultOS: React.FC = () => {
             <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
            ))}
           </SubToolboxSelect>
-          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={createManualCollection} disabled={!groupNameDraft.trim()}>
+          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={createGroup} disabled={!groupNameDraft.trim()}>
            Create Group
           </StudioButton>
          </div>
