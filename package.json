@@ -18,7 +18,7 @@
     "api:dev": "node --env-file-if-exists=.env.local server/billing-server.mjs",
     "billing:dev": "npm run api:dev",
     "billing:check-env": "node scripts/check-billing-env.mjs",
-    "account:test": "node --test server/account-auth.test.mjs server/simple-auth.test.mjs server/simple-auth-route.test.mjs scripts/dev-launch-contract.test.mjs",
+    "account:test": "node --test server/account-auth.test.mjs server/simple-auth.test.mjs server/simple-auth-route.test.mjs server/google-scope-policy.test.mjs scripts/dev-launch-contract.test.mjs",
     "test:release-metadata": "node --test server/release-metadata.test.mjs",
     "test:video-director": "vitest run src/features/video-director/*.test.ts src/views/VideoDirector.contract.test.tsx && node --test server/video-director-api-schemas.test.mjs server/video-director-job-store.test.mjs server/video-director-worker-runtime.test.mjs",
     "test:public-page-resolver": "node --test api/public-channel.node.test.mjs && vitest run src/services/publicHandleMode.test.ts src/services/publicHandleMode.pending-ingestion.test.ts",
