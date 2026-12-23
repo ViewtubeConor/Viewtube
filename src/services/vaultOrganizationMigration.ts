@@ -29,6 +29,7 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
   const brandKitIds = new Set(allCollections.filter((collection) => collection.role === "brand-kit").map((collection) => collection.id))
   const removedBrandKitGroupIds = new Set<string>()
   for (const id of brandKitIds) {
+    removedBrandKitGroupIds.add(id)
     deleteVaultGroupTree(id).forEach((removedId) => removedBrandKitGroupIds.add(removedId))
   }
   for (const asset of listVaultAssets()) {
