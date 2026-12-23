@@ -71,8 +71,10 @@ import { beginAiCreditReservation, type AiCreditReservation } from "./account/ai
 import {
  buildGenerationEnvelope,
  buildGenerationReceipt,
+ newOperationId,
  readProviderUsage,
  recordGenerationReceipt,
+ type GovernedModality,
 } from "./brain/generationBoundary"
 
 // --- Actionable Tactics Logic ---
@@ -465,10 +467,32 @@ export const getAiClient = () => {
   const getRequestCapability = (request: any): GeminiCapability => {
    const config = request?.config || {}
    if (config.thinkingConfig) return "thinking"
+   // Some Gemini modalities are declared in config rather than in the content
+   // parts. Detect those before inspecting payload MIME markers so the same
+   // resolver/profile/metering boundary sees the operation's real capability.
+   if (config.imageConfig) return "image"
+   const responseModalities = Array.isArray(config.responseModalities)
+    ? config.responseModalities.map((value: unknown) => String(value).toUpperCase())
+    : []
+   if (responseModalities.includes("AUDIO") || config.speechConfig) return "audio"
    const serialized = JSON.stringify(request?.contents || "").toLowerCase()
    if (serialized.includes("video/") || serialized.includes("videodata")) return "video"
    if (serialized.includes("audio/") || serialized.includes("audiodata")) return "audio"
    if (serialized.includes("image/") || serialized.includes("imagedata")) return "image"
+   return "text"
+  }
+
+  const getRequestModality = (request: any): GovernedModality => {
+   const capability = getRequestCapability(request)
+   if (capability === "image") return "image"
+   if (capability === "video") return "video"
+   if (capability === "audio") {
+    const config = request?.config || {}
+    const responseModalities = Array.isArray(config.responseModalities)
+     ? config.responseModalities.map((value: unknown) => String(value).toUpperCase())
+     : []
+    return responseModalities.includes("AUDIO") || config.speechConfig ? "tts" : "transcription"
+   }
    return "text"
   }
 
@@ -624,28 +648,31 @@ export const getAiClient = () => {
   const outputTokens = Number(
    usage.candidatesTokenCount ?? usage.outputTokenCount ?? usage.totalTokenCount ?? 0,
   )
+  const operationId = keySource === "custom"
+   ? newOperationId()
+   : `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+  // Record provider provenance for hosted and browser-local BYOK calls alike.
+  // The receipt is diagnostic; durable operation/evidence ownership remains
+  // with Creator Operations and the existing Brain evidence pipeline.
+  recordGenerationReceipt(
+   buildGenerationReceipt({
+    envelope: buildGenerationEnvelope({
+     operationId,
+     modality: getRequestModality(args?.[0]),
+     requestedModel: modelId,
+     capability: getRequestCapability(args?.[0]),
+    }),
+    servedModel: effectiveCanonicalModel,
+    apiSurface: "generate_content",
+    usage: readProviderUsage(usage),
+   }),
+  )
   if (keySource !== "custom") {
    const finalQuote = estimateMeterQuote({
     modelId: effectiveCanonicalModel,
     inputTokensEstimate: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
     outputTokensEstimate: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
    })
-   const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
-   // Provenance: record which model actually served the call, separately from
-   // the one that was requested (task 12).
-   recordGenerationReceipt(
-    buildGenerationReceipt({
-     envelope: buildGenerationEnvelope({
-      operationId: chargeId,
-      modality: "text",
-      requestedModel: modelId,
-      capability: "text",
-     }),
-     servedModel: effectiveCanonicalModel,
-     apiSurface: "generate_content",
-     usage: readProviderUsage(usage),
-    }),
-   )
    if (unifiedMetering) {
     if (reservation) {
      // Settle the reservation against what the provider actually reported. The
@@ -664,7 +691,7 @@ export const getAiClient = () => {
     }
    } else {
     const charge = applyMeterChargeEvent({
-    id: chargeId,
+    id: operationId,
     modelId: effectiveCanonicalModel,
     inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
     outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
@@ -685,6 +712,7 @@ export const getAiClient = () => {
  }) as any
 
  baseClient.models.generateContentStream = (async (...args: any[]) => {
+  const requestCapability = getRequestCapability(args?.[0])
   const modelId = String(applyGenerationProfile(args?.[0]).model || "gemini-3.1-flash")
   const promptText = JSON.stringify(args?.[0]?.contents || "")
   const entitlement = getCurrentEntitlement()
@@ -757,7 +785,7 @@ export const getAiClient = () => {
   if (unifiedMetering) {
    streamReservation = await beginAiCreditReservation({
     modelId,
-    capability: "text",
+    capability: requestCapability,
     inputTokens: quote.inputTokensEstimate,
     outputTokens: quote.outputTokensEstimate,
    })
@@ -777,6 +805,7 @@ export const getAiClient = () => {
    let inputTokens = 0
    let outputTokens = 0
    let streamFailed = false
+   let streamCompleted = false
    let effectiveProviderModel = String(servedModels.get(responseStream as object) || args?.[0]?.model || modelId)
    try {
     for await (const chunk of responseStream as AsyncIterable<any>) {
@@ -788,20 +817,41 @@ export const getAiClient = () => {
      effectiveProviderModel = String(chunk?.modelVersion || effectiveProviderModel)
      yield chunk
     }
+    streamCompleted = true
    } catch (error) {
     // A stream that fails before producing usage has served nothing; its
     // reservation must be released rather than settled.
     streamFailed = true
     throw error
    } finally {
+    const effectiveCanonicalModel = inferCanonicalFromProvider(effectiveProviderModel)
+    const operationId = keySource === "custom"
+     ? newOperationId()
+     : `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+    if (streamCompleted) {
+     recordGenerationReceipt(
+      buildGenerationReceipt({
+       envelope: buildGenerationEnvelope({
+        operationId,
+        modality: getRequestModality(args?.[0]),
+        requestedModel: modelId,
+        capability: requestCapability,
+       }),
+       servedModel: effectiveCanonicalModel,
+       apiSurface: "generate_content",
+       usage: readProviderUsage({
+        promptTokenCount: inputTokens,
+        candidatesTokenCount: outputTokens,
+       }),
+      }),
+     )
+    }
     if (keySource !== "custom") {
-     const effectiveCanonicalModel = inferCanonicalFromProvider(effectiveProviderModel)
      const finalQuote = estimateMeterQuote({
       modelId: effectiveCanonicalModel,
       inputTokensEstimate: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
       outputTokensEstimate: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
      })
-     const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
      if (unifiedMetering) {
       if (streamReservation) {
        const servedNothing = inputTokens === 0 && outputTokens === 0
@@ -821,7 +871,7 @@ export const getAiClient = () => {
       }
      } else {
       const charge = applyMeterChargeEvent({
-       id: chargeId,
+       id: operationId,
        modelId: effectiveCanonicalModel,
        inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
        outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,

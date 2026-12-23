@@ -1,3 +1,4 @@
+import { mapWithConcurrency } from "./async-utils.mjs";
 import { getSessionUserId, getAccountSnapshotData } from "./account-store.mjs";
 import { getServerGoogleAccessToken, googleJson, ReconnectRequiredError } from "./simple-google-client.mjs";
 
@@ -196,6 +197,7 @@ const chunk = (items, size) => {
   return out;
 };
 
+
 export const listOwnedVideos = async ({ req }) => {
   const userId = await requireUser(req);
   const channel = await googleJson(userId, `${BASE}/channels?part=contentDetails&mine=true`);
@@ -219,16 +221,15 @@ export const listOwnedVideos = async ({ req }) => {
     pageToken = page.nextPageToken || "";
   } while (pageToken);
 
-  const items = [];
-  for (const ids of chunk(videoIds, 50)) {
+  const detailPages = await mapWithConcurrency(chunk(videoIds, 50), 3, async (ids) => {
     const params = new URLSearchParams({
       part: "snippet,statistics,contentDetails,status",
       id: ids.join(","),
       maxResults: "50",
     });
-    const page = await googleJson(userId, `${BASE}/videos?${params.toString()}`);
-    items.push(...(page.items || []));
-  }
+    return googleJson(userId, `${BASE}/videos?${params.toString()}`);
+  });
+  const items = detailPages.flatMap((page) => page?.items || []);
 
   const rank = new Map(videoIds.map((id, index) => [id, index]));
   items.sort((a, b) => (rank.get(a.id) ?? Number.MAX_SAFE_INTEGER) - (rank.get(b.id) ?? Number.MAX_SAFE_INTEGER));
@@ -359,8 +360,7 @@ export const listVideoPlaylistMemberships = async ({ req, videoId }) => {
   const playlistIds = Array.isArray(body.playlistIds)
     ? body.playlistIds.map((value) => String(value || "").trim()).filter(Boolean)
     : [];
-  const memberships = [];
-  for (const playlistId of playlistIds) {
+  const membershipResults = await mapWithConcurrency(playlistIds, 5, async (playlistId) => {
     const params = new URLSearchParams({
       part: "id,snippet",
       playlistId,
@@ -369,9 +369,9 @@ export const listVideoPlaylistMemberships = async ({ req, videoId }) => {
     });
     const page = await googleJson(userId, `${BASE}/playlistItems?${params.toString()}`);
     const item = page?.items?.[0];
-    if (item?.id) memberships.push({ playlistId, playlistItemId: String(item.id) });
-  }
-  return { items: memberships };
+    return item?.id ? { playlistId, playlistItemId: String(item.id) } : null;
+  });
+  return { items: membershipResults.filter(Boolean) };
 };
 
 export const addVideoToPlaylist = async ({ req }) => {
