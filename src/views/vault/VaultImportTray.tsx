@@ -17,7 +17,7 @@ type Props = {
  pending: PendingVaultImport[]
  pendingSelectedIds: string[]
  onPendingSelectedIdsChange: React.Dispatch<React.SetStateAction<string[]>>
- stageFiles: (files: FileList | File[] | null, tags?: string[]) => void | Promise<void>
+ stageFiles: (files: FileList | null, tags?: string[]) => void | Promise<void>
  importProjectId: string
  onImportProjectIdChange: (value: string) => void
  importGroupIds: string[]
