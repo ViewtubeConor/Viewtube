@@ -34,8 +34,10 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   const [saving, setSaving] = useState(false)
   const [busyId, setBusyId] = useState("")
   const [status, setStatus] = useState("")
+  const requestRef = useRef(0)
 
   const refresh = useCallback(async () => {
+    const requestId = ++requestRef.current
     if (!channelId) {
       setClaims([])
       setEntries([])
@@ -50,16 +52,24 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
         listActiveBrainMemoryClaims(channelId),
         listAIBrainLearningEntries({ channelId }),
       ])
+      if (requestId !== requestRef.current) return
       setClaims(nextClaims)
       setEntries(nextEntries.filter(entry => entry.status === "captured" || entry.status === "reflected"))
     } catch {
-      setLoadError("Brain knowledge could not be loaded. Your saved information has not been changed.")
+      if (requestId === requestRef.current) {
+        setLoadError("Brain knowledge could not be loaded. Your saved information has not been changed.")
+      }
     } finally {
-      setLoading(false)
+      if (requestId === requestRef.current) setLoading(false)
     }
   }, [channelId])
 
-  useEffect(() => {\n    setClaims([])\n    setEntries([])\n    setStatus("")\n    void refresh()\n  }, [refresh])
+  useEffect(() => {
+    setClaims([])
+    setEntries([])
+    setStatus("")
+    void refresh()
+  }, [refresh])
 
   const sortedClaims = useMemo(() => [...claims].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [claims])
   const sortedEntries = useMemo(() => [...entries].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [entries])
@@ -90,6 +100,10 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   }
 
   const promote = async (entry: AIBrainLearningEntry) => {
+    if (!channelId || entry.channelId !== channelId) {
+      setStatus("This suggestion is not part of the currently selected channel. Reload before continuing.")
+      return
+    }
     setBusyId(entry.id)
     setStatus("")
     try {
@@ -104,6 +118,10 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   }
 
   const dismiss = async (entry: AIBrainLearningEntry) => {
+    if (!channelId || entry.channelId !== channelId) {
+      setStatus("This suggestion is not part of the currently selected channel. Reload before continuing.")
+      return
+    }
     setBusyId(entry.id)
     setStatus("")
     try {
@@ -119,6 +137,10 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
   }
 
   const undo = async (claim: BrainMemoryClaim) => {
+    if (!channelId || claim.channelId !== channelId) {
+      setStatus("This memory item is not part of the currently selected channel. Reload before continuing.")
+      return
+    }
     if (!window.confirm("Remove this item from Brain's active memory? This does not delete its original learning history.")) return
     setBusyId(claim.id)
     setStatus("")
