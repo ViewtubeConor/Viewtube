@@ -62,7 +62,7 @@ export const materializePendingVaultImports = (
         generationId: null,
         driveFileId: null,
         folderId: null,
-        url: item.previewUrl,
+        url: null,
         previewUrl: item.previewUrl,
         mimeType: item.mimeType,
         tags: item.tags,
