@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { getVaultKey, setVaultKey } from '../services/keyVault';
+import { GEMINI_KEY_UPDATED_EVENT, getVaultKey, setVaultKey } from '../services/keyVault';
 import { reportDiagnostic } from '../services/diagnostics';
 import { classifyGeminiKeyValidationError } from './geminiKeyValidation';
 import {
@@ -42,13 +42,23 @@ export const GeminiKeyProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setKeyStatus(initialGeminiKeyStatus(Boolean(getVaultKey('gemini'))));
   };
 
-  // Load key from localStorage on mount
+  // Keep every mounted Brain consumer synchronized with the single browser-local
+  // credential owner. The event contains no key material; consumers re-read the vault.
   useEffect(() => {
-    const storedKey = getVaultKey('gemini');
-    if (storedKey) {
-      setApiKeyState(storedKey);
-      setKeyStatus(initialGeminiKeyStatus(true));
-    }
+    const syncFromVault = () => {
+      const storedKey = getVaultKey('gemini');
+      setApiKeyState(storedKey || null);
+      setKeyStatus(initialGeminiKeyStatus(Boolean(storedKey)));
+      if (!storedKey) setValidationError(null);
+    };
+
+    syncFromVault();
+    window.addEventListener(GEMINI_KEY_UPDATED_EVENT, syncFromVault);
+    window.addEventListener('storage', syncFromVault);
+    return () => {
+      window.removeEventListener(GEMINI_KEY_UPDATED_EVENT, syncFromVault);
+      window.removeEventListener('storage', syncFromVault);
+    };
   }, []);
 
   const setApiKey = (key: string): boolean => {
