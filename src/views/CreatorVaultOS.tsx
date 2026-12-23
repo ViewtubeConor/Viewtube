@@ -2191,33 +2191,36 @@ const CreatorVaultOS: React.FC = () => {
      </div>
     ) : null}
 
+    <section aria-label="Vault library search" className="mb-3 flex min-w-0 items-center gap-2" data-vault-library-search>
+     <div data-vault-search-row className="flex min-w-0 flex-1 items-center gap-2">
+      <div className="min-w-0 flex-1">
+       <StudioDoubleSplitTextInput
+        split="double"
+        sizeVariant="standard"
+        ref={searchInputRef}
+        value={query}
+        onValueChange={setQuery}
+        placeholder="Search assets, tags, projects and metadata…"
+        aria-label="Search Vault assets"
+        data-vault-search-field
+        leftIcon={<Search size={15} aria-hidden="true" />}
+        leftIconLabel="Search Vault assets"
+        rightIcon={<X size={15} aria-hidden="true" />}
+        rightIconLabel="Clear Vault search"
+        onRightIconClick={() => setQuery("")}
+       />
+      </div>
+      <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
+       <Filter size={14} aria-hidden="true" /> Settings
+      </StudioButton>
+     </div>
+    </section>
+
     <div className={density === "compact"
-     ? "grid grid-cols-1 gap-2 xl:grid-cols-[minmax(220px,0.72fr)_minmax(0,2.1fr)_minmax(260px,0.9fr)]"
-     : "grid grid-cols-1 gap-4 xl:grid-cols-[minmax(220px,0.72fr)_minmax(0,2.1fr)_minmax(260px,0.9fr)]"} data-vault-layout-grid>
+     ? "grid grid-cols-1 gap-2 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,2.4fr)_minmax(260px,0.9fr)]"
+     : "grid grid-cols-1 gap-4 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,2.4fr)_minmax(260px,0.9fr)]"} data-vault-layout-grid>
      <div className="flex min-w-0 flex-col gap-4">
-      <section aria-label="Vault library toolbar" className="flex flex-col gap-2">
-       <div data-vault-search-row className="flex min-w-0 items-center gap-2">
-        <div className="min-w-0 flex-1">
-         <StudioDoubleSplitTextInput
-          split="double"
-          sizeVariant="standard"
-          ref={searchInputRef}
-          value={query}
-          onValueChange={setQuery}
-          placeholder="Search…"
-          aria-label="Search Vault assets"
-          data-vault-search-field
-          leftIcon={<Search size={15} aria-hidden="true" />}
-          leftIconLabel="Search Vault assets"
-          rightIcon={<X size={15} aria-hidden="true" />}
-          rightIconLabel="Clear Vault search"
-          onRightIconClick={() => setQuery("")}
-         />
-        </div>
-        <StudioButton type="button" sizeVariant="compact" tone="neutral" aria-label="Open workspace layout settings" aria-expanded={workspaceSettingsOpen} onClick={() => setWorkspaceSettingsOpen(true)}>
-         <Filter size={14} aria-hidden="true" /> Settings
-        </StudioButton>
-       </div>
+      <section aria-label="Vault library organization controls" className="flex flex-col gap-2">
        <div data-vault-tags-module>
        <SubToolbox
         title="Tags"
