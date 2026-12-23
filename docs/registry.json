@@ -2528,6 +2528,65 @@
         "docs/domains/BRAIN.md",
         "docs/brain/AI_BRAIN_TOOLBOX_DISCOVERY_AUDIT_2026-12-23.md"
       ]
+    },
+    {
+      "id": "DOC-SPEC-GENERATED-ASSET-LIBRARY-INGESTION",
+      "path": "tasks/generated-asset-library-ingestion/spec.md",
+      "class": "SPECIFICATION",
+      "status": "PROPOSED",
+      "concern": "universal-generated-asset-library-ingestion-contract",
+      "owner": "Asset Engine + Creator Operations & Generation",
+      "productionDate": "2026-12-23",
+      "lastEdited": "2026-12-23",
+      "lastAuditedMainSha": "NOT_AUDITED",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md",
+        "docs/domains/VAULT.md",
+        "docs/domains/BRAIN.md",
+        "docs/architecture/VIEWTUBE_PROJECTS_CONTENTBUILD_WORKFLOW_MASTER_RESOURCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-PLAN-GENERATED-ASSET-LIBRARY-INGESTION",
+      "path": "tasks/generated-asset-library-ingestion/plan.md",
+      "class": "PLAN",
+      "status": "PROPOSED",
+      "concern": "universal-generated-asset-library-ingestion-execution",
+      "owner": "Asset Engine + Creator Operations & Generation",
+      "productionDate": "2026-12-23",
+      "lastEdited": "2026-12-23",
+      "lastAuditedMainSha": "NOT_AUDITED",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "tasks/generated-asset-library-ingestion/spec.md",
+        "docs/architecture/VIEWTUBE_ASSET_ENGINE_MASTER_RESOURCE.md",
+        "docs/domains/VAULT.md",
+        "docs/domains/BRAIN.md",
+        "docs/governance/CONVERGENCE.md",
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-TASKS-GENERATED-ASSET-LIBRARY-INGESTION",
+      "path": "tasks/generated-asset-library-ingestion/tasks.md",
+      "class": "PLAN",
+      "status": "PROPOSED",
+      "concern": "universal-generated-asset-library-ingestion-task-breakdown",
+      "owner": "Asset Engine + Creator Operations & Generation",
+      "productionDate": "2026-12-23",
+      "lastEdited": "2026-12-23",
+      "lastAuditedMainSha": "NOT_AUDITED",
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/governance/TASK_AUTHORITY.md",
+        "docs/governance/CONVERGENCE.md",
+        "tasks/generated-asset-library-ingestion/spec.md",
+        "tasks/generated-asset-library-ingestion/plan.md"
+      ]
     }
   ],
   "legacyGlobalSources": [
