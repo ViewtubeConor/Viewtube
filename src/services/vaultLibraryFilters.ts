@@ -49,11 +49,11 @@ export const migrateSelectedTags = (
 }
 
 /**
- * Resolve selected groups to an asset allow-list.
- * Prefers exclusive asset.groupId when any asset carries it; otherwise falls
- * back to legacy collection assetIds membership.
- * "ungrouped" means assets with no groupId / not in any live group.
- * Null means no group filter is active.
+ * Resolve selected Groups to an asset allow-list across migration states.
+ * A valid canonical asset.groupId wins; legacy membership is used only when
+ * no valid canonical Group is present, with the first legacy Group winning.
+ * "ungrouped" means no valid canonical or legacy Group placement exists.
+ * Null means no Group filter is active.
  */
 export const resolveGroupAllowList = (
  groups: LegacyGroupRecord[],
@@ -81,7 +81,7 @@ export const resolveGroupAllowList = (
  return [...membership]
 }
 
-/** Live counts for exclusive groupId assets (preferred) or legacy membership. */
+/** Live counts across canonical and legacy Group records without double-counting assets. */
 export const countAssetsPerGroup = (
  groups: Array<{ id: string; assetIds?: string[] }>,
  assets: ExclusiveGroupedAsset[],
