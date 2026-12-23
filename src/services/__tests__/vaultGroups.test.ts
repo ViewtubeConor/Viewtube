@@ -14,9 +14,9 @@ describe("Vault Group synchronization", () => {
    { id: "legacy-group", name: "Legacy Group" },
   ])
 
-  expect(synced.map((group) => group.id)).toEqual(expect.arrayContaining([parent.id, "manual-collection-child", "legacy-group"]))
+  expect(synced.map((group) => group.id)).toEqual(expect.arrayContaining([parent.id, child.id, "legacy-group"]))
   expect(listVaultGroups().find((group) => group.id === parent.id)?.name).toBe("Renamed Parent")
-  expect(listVaultGroups().find((group) => group.id === "manual-collection-child")?.parentId).toBe(parent.id)
+  expect(listVaultGroups().find((group) => group.id === child.id)?.parentId).toBe(parent.id)
  })
 
  it("does not create duplicate Groups when synchronization repeats", () => {
