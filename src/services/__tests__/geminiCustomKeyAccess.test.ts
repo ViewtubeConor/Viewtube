@@ -161,6 +161,11 @@ describe("Gemini custom-key access", () => {
 
   expect(chunks).toEqual([{ text: "creator-specific streamed answer" }])
   expect(providerGenerateContentStream).toHaveBeenCalledTimes(1)
+  expect(recentGenerationReceipts()).toHaveLength(1)
+  expect(recentGenerationReceipts()[0]).toMatchObject({
+   modality: "text",
+   servedModel: "gemini-3.1-flash-lite",
+  })
  })
 
  it("blocks a signed-out creator from streaming with a custom key", async () => {
