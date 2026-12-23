@@ -23,8 +23,8 @@ describe("Vault workspace customization", () => {
   expect(readVaultWorkspaceState()).toMatchObject({
    density: "compact",
    arrangeMode: true,
-   visibleModules: ["asset-library", "image-workbench"],
-   moduleOrder: ["asset-library", "image-workbench"],
+   visibleModules: ["asset-library", "import-tags", "image-workbench"],
+   moduleOrder: ["asset-library", "import-tags", "image-workbench"],
   })
  })
 
