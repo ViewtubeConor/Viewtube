@@ -24,6 +24,7 @@ vi.mock("../account/accountCoordinator", () => ({
 }))
 
 import { getAiClient } from "../gemini"
+import { clearGenerationReceipts, recentGenerationReceipts } from "../brain/generationBoundary"
 
 const createStorage = () => {
  const values = new Map<string, string>()
@@ -43,6 +44,7 @@ describe("Gemini custom-key access", () => {
   vi.stubGlobal("localStorage", storage)
   providerGenerateContent.mockReset()
   providerGenerateContentStream.mockReset()
+  clearGenerationReceipts()
   unifiedServerEnabled.mockReturnValue(true)
   unifiedAccountSnapshot.mockResolvedValue({
    authentication: { status: "authenticated" },
@@ -65,6 +67,38 @@ describe("Gemini custom-key access", () => {
   })).resolves.toMatchObject({ text: "creator-specific answer" })
 
   expect(providerGenerateContent).toHaveBeenCalledTimes(1)
+ })
+
+ it("records a generation receipt for successful browser-local BYOK calls", async () => {
+  const client = getAiClient()
+
+  await client.models.generateContent({
+   model: "gemini-3.1-flash",
+   contents: "Summarize my channel analytics",
+  })
+
+  expect(recentGenerationReceipts()).toHaveLength(1)
+  expect(recentGenerationReceipts()[0]).toMatchObject({
+   modality: "text",
+   requestedModel: "gemini-3.1-flash",
+   servedModel: "gemini-3.1-flash",
+  })
+ })
+
+ it("records the actual image modality for BYOK image generation receipts", async () => {
+  const client = getAiClient()
+
+  await client.models.generateContent({
+   model: "gemini-3.1-pro",
+   contents: "Create a thumbnail image",
+   config: { imageConfig: { aspectRatio: "16:9" } },
+  })
+
+  expect(recentGenerationReceipts()).toHaveLength(1)
+  expect(recentGenerationReceipts()[0]).toMatchObject({
+   modality: "image",
+   servedModel: "gemini-3.1-flash-image-preview",
+  })
  })
 
  it("routes imageConfig-only generation requests through the image capability", async () => {
