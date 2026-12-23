@@ -28,7 +28,10 @@ import { DEFAULT_BRAIN_ENGINE_CONTROLS, readBrainEngineControls } from "../../se
 import { EVIDENCE_OWNER_COVERAGE } from "../../services/brain/EvidenceProducerRegistry"
 import { BRAIN_TRACE_EVENT, listBrainTraces, type BrainTrace } from "../../services/brain/BrainTrace"
 import { EVIDENCE_EPISTEMIC_STATES } from "../../services/brain/EvidenceRecord"
+import { listAIBrainConversationTurns } from "../../services/aiBrainConversationStore"
+import type { AIBrainConversationTurn } from "../../types"
 import { BrainEvidenceExplorer } from "../../components/brain/BrainEvidenceExplorer"
+import { BrainTurnEvidenceInspector } from "../../components/brain/BrainTurnEvidenceInspector"
 import { SUBTOOLBOX_RECIPES, TOOLBOX_COMPONENT_REGISTRY } from "../../components/subtoolbox/registry"
 import { StudioInterModule, StudioTextInput, StudioTopSplitModule } from "../../studio-ui"
 
@@ -290,6 +293,7 @@ export const BrainDevelopmentToolbox: React.FC = () => {
     const activeChannel = getActiveBrainControlChannel()
     return activeChannel ? listBrainTraces(activeChannel) : []
   })
+  const [savedTurns, setSavedTurns] = React.useState<AIBrainConversationTurn[]>([])
 
   React.useEffect(() => {
     const refreshTraces = () => {
@@ -302,6 +306,30 @@ export const BrainDevelopmentToolbox: React.FC = () => {
     return () => {
       window.removeEventListener(BRAIN_TRACE_EVENT, refreshTraces)
       window.removeEventListener("vt_brain_active_control_channel_changed", refreshTraces)
+    }
+  }, [])
+
+  React.useEffect(() => {
+    let active = true
+    const refreshTurns = async () => {
+      const activeChannel = getActiveBrainControlChannel()
+      if (!activeChannel) {
+        if (active) setSavedTurns([])
+        return
+      }
+      try {
+        const turns = await listAIBrainConversationTurns({ channelId: activeChannel, limit: 20 })
+        if (active) setSavedTurns(turns.filter((turn) => turn.channelId === activeChannel))
+      } catch {
+        if (active) setSavedTurns([])
+      }
+    }
+    const onChannelChange = () => { void refreshTurns() }
+    window.addEventListener("vt_brain_active_control_channel_changed", onChannelChange)
+    void refreshTurns()
+    return () => {
+      active = false
+      window.removeEventListener("vt_brain_active_control_channel_changed", onChannelChange)
     }
   }, [])
 
@@ -611,6 +639,9 @@ export const BrainDevelopmentToolbox: React.FC = () => {
           </StandardModule>
           <StandardModule title="TRACE-BOUND EVIDENCE EXPLORER" description="Inspect typed evidence records captured on an operation trace, including scope, provenance, freshness and limitations." defaultOpen>
             <BrainEvidenceExplorer activeChannelId={getActiveBrainControlChannel()} traces={traces} />
+          </StandardModule>
+          <StandardModule title="SAVED TURN EVIDENCE INSPECTOR" description="Inspect exact model-input evidence, source-read receipts, canonical assessment and evidence questions saved with Brain conversation turns." defaultOpen>
+            <BrainTurnEvidenceInspector activeChannelId={getActiveBrainControlChannel()} turns={savedTurns} />
           </StandardModule>
           <WorkbenchLink to="/ai-brain?tab=chat" title="OPEN EVIDENCE-AWARE BRAIN" description="Inspect evidence-backed answers in the existing creator workspace." />
         </StandardModule>
