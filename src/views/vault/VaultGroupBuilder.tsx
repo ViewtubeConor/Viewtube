@@ -144,13 +144,13 @@ export const VaultGroupBuilder: React.FC<Props> = ({
     <StudioButton block sizeVariant="compact" tone={!selectedGroupIds.length ? "accent" : "neutral"} onClick={() => selectGroup([])}>
      <span className="flex w-full items-center justify-between gap-2"><span>All Assets</span><span>{assets.length}</span></span>
     </StudioButton>
-    <StudioButton block sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} onClick={() => selectGroup(["ungrouped"])}>
+    <StudioButton className="w-full" sizeVariant="compact" tone={selectedGroupIds.includes("ungrouped") ? "accent" : "neutral"} onClick={() => selectGroup(["ungrouped"])}>
      <span className="flex w-full items-center justify-between gap-2"><span>Ungrouped</span><span>{counts.get("ungrouped") || 0}</span></span>
     </StudioButton>
     {tree.map((group) => (
      <StudioButton
       key={group.id}
-      block
+      className="w-full"
       sizeVariant="compact"
       tone={selectedGroupIds.includes(group.id) ? "accent" : "neutral"}
       onClick={() => selectGroup([group.id])}
@@ -171,7 +171,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
      <option value="">TOP LEVEL GROUP</option>
      {tree.map((group) => <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>)}
     </SubToolboxSelect>
-    <StudioButton block sizeVariant="compact" tone="accent" onClick={handleCreate} disabled={!newName.trim()}>Create Group</StudioButton>
+    <StudioButton className="w-full" sizeVariant="compact" tone="accent" onClick={handleCreate} disabled={!newName.trim()}>Create Group</StudioButton>
    </div>
 
    {selectedAssetIds.length ? (
