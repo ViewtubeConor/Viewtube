@@ -135,4 +135,17 @@ describe("Vault core import workflow restoration", () => {
   expect(restored.visibleModules).toContain("import-tags")
   expect(restored.moduleOrder).toContain("import-tags")
  })
+
+ it("preserves a creator's choice to hide Import after the one-time restoration", () => {
+  const restored = readVaultWorkspaceState()
+  const hidden = {
+   ...restored,
+   visibleModules: restored.visibleModules.filter((id) => id !== "import-tags"),
+   moduleOrder: restored.moduleOrder.filter((id) => id !== "import-tags"),
+  }
+  writeVaultWorkspaceState(hidden)
+
+  expect(readVaultWorkspaceState().visibleModules).not.toContain("import-tags")
+  expect(readVaultWorkspaceState().moduleOrder).not.toContain("import-tags")
+ })
 })
