@@ -1,4 +1,4 @@
-import { geminiQueue, RequestQueue } from "../../utils/RequestQueue"
+import { geminiQueue, type RequestQueue } from "../../utils/RequestQueue"
 
 /**
  * The single provider-request admission point for Gemini generation.
