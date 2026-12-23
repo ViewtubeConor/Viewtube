@@ -65,6 +65,11 @@ export const VaultGroupBuilder: React.FC<Props> = ({
   onSelectGroup?.(ids)
   onSetExplorerProject?.("all")
  }
+ const toggleGroup = (id: string) => {
+  selectGroup(selectedGroupIds.includes(id)
+   ? selectedGroupIds.filter((value) => value !== id)
+   : [...selectedGroupIds, id])
+ }
 
  const handleCreate = () => {
   setError(null)
@@ -153,7 +158,7 @@ export const VaultGroupBuilder: React.FC<Props> = ({
       className="w-full"
       sizeVariant="compact"
       tone={selectedGroupIds.includes(group.id) ? "accent" : "neutral"}
-      onClick={() => selectGroup([group.id])}
+      onClick={() => toggleGroup(group.id)}
      >
       <span className="flex w-full min-w-0 items-center justify-between gap-2">
        <span className="min-w-0 truncate text-left" style={{ paddingLeft: group.depth * 12 }}>{group.name}</span>
