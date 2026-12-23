@@ -1,0 +1,45 @@
+name: Google OAuth policy checks
+
+on:
+  pull_request:
+    branches:
+      - fix/studio-controls-regression-recovery-2026-10-31
+    paths:
+      - "server/google-scope-policy.mjs"
+      - "server/google-scope-policy.test.mjs"
+      - "server/simple-google-client.mjs"
+      - "server/simple-youtube.mjs"
+      - "server/simple-analytics.mjs"
+      - "server/simple-reporting.mjs"
+      - "server/account-auth.mjs"
+      - "server/account-auth.test.mjs"
+      - "server/simple-auth.mjs"
+      - "server/simple-auth.test.mjs"
+      - ".github/workflows/google-oauth-policy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  google-oauth-policy:
+    name: Google OAuth scope policy and account routes
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test scope-policy unit cases
+        run: node --test server/google-scope-policy.test.mjs
+
+      - name: Test complete account and OAuth route contracts
+        run: npm run account:test
