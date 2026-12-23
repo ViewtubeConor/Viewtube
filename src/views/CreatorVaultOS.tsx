@@ -59,7 +59,6 @@ import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVa
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
 import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
-import { syncVaultGroupsFromManualCollections } from "../services/vaultOrganizationMigration"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -96,15 +95,9 @@ import {
  type VaultSmartCollection,
 } from "../services/vaultCollections"
 import {
- addAssetsToVaultCollection,
- assignVaultAssetsToGroups,
  createVaultBrandKit,
- createVaultCollection,
  deleteVaultCollection,
  listVaultCollections,
- removeAssetFromVaultCollection,
- renameVaultCollection,
- setVaultCollectionRole,
 } from "../services/vaultManualCollections"
 import { resolveVaultKeyboardCommand, resolveVaultTagHotkey } from "../services/vaultKeyboard"
 import { SubToolboxMediaInspector, SubToolboxMediaPlayer } from "../components/subtoolbox/SubToolboxMediaPrimitives"
@@ -387,21 +380,7 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const manualCollections = useMemo(() => listVaultCollections(), [manualCollectionRefresh])
- useEffect(() => {
-  syncVaultGroupsFromManualCollections()
- }, [manualCollectionRefresh])
- const organizationGroups = useMemo(() => {
-  const tree = buildVaultGroupTree(listVaultGroups())
-  const treeIndex = new Map(tree.map((group, index) => [group.id, { index, depth: group.depth, parentId: group.parentId }]))
-  return manualCollections
-   .filter((group) => group.role === "standard")
-   .sort((a, b) => (treeIndex.get(a.id)?.index ?? Number.MAX_SAFE_INTEGER) - (treeIndex.get(b.id)?.index ?? Number.MAX_SAFE_INTEGER))
-   .map((group) => ({
-    ...group,
-    depth: treeIndex.get(group.id)?.depth ?? 0,
-    parentId: treeIndex.get(group.id)?.parentId ?? null,
-   }))
- }, [manualCollections])
+ const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [manualCollectionRefresh])
  const groupLegendOptions = useMemo(() => {
   const counts = countAssetsPerGroup(organizationGroups, allAssets)
   return [
@@ -412,11 +391,7 @@ const CreatorVaultOS: React.FC = () => {
    { value: "ungrouped", label: `UNGROUPED · ${counts.get("ungrouped") || 0}` },
   ]
  }, [organizationGroups, allAssets])
- const effectiveGroupIds = selectedGroupIds.length
-  ? selectedGroupIds
-  : activeCollectionId && organizationGroups.some((group) => group.id === activeCollectionId)
-   ? [activeCollectionId]
-   : []
+ const effectiveGroupIds = selectedGroupIds
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
   () => resolveGroupAllowList(organizationGroups, effectiveGroupIdsKey ? effectiveGroupIdsKey.split("|") : [], allAssets),
@@ -928,16 +903,11 @@ const CreatorVaultOS: React.FC = () => {
  const createManualCollection = () => {
   const name = manualCollectionName.trim()
   if (!name) return
-  const collection = createVaultCollection(name)
-  createVaultGroup(name, groupParentId || null, collection.id)
-  if (selectedAssetIds.length) {
-   addAssetsToVaultCollection(collection.id, selectedAssetIds)
-   selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, collection.id))
-  }
+  const group = createVaultGroup(name, groupParentId || null)
+  if (selectedAssetIds.length) selectedAssetIds.forEach((assetId) => setVaultAssetGroup(assetId, group.id))
   setManualCollectionName("")
   setGroupParentId("")
-  setActiveCollectionId(collection.id)
-  setTargetCollectionId(collection.id)
+  setSelectedGroupIds([group.id])
   setManualCollectionRefresh((value) => value + 1)
  }
 
@@ -1243,16 +1213,6 @@ const CreatorVaultOS: React.FC = () => {
     },
    }
   }))
-  const groupAssignments = new Map<string, string[]>()
-  items.forEach((item, index) => {
-   const groupId = item.groupId || item.groupIds?.[0]
-   if (!groupId) return
-   const ids = groupAssignments.get(groupId) || []
-   ids.push(created[index].id)
-   groupAssignments.set(groupId, ids)
-  })
-  assignVaultAssetsToGroups([...groupAssignments].map(([groupId, assetIds]) => ({ groupId, assetIds })))
-  if (groupAssignments.size) setManualCollectionRefresh((value) => value + 1)
   return created
  }
 
@@ -2488,7 +2448,7 @@ const CreatorVaultOS: React.FC = () => {
          </button>
         ))}
         {effectiveGroupIds.map((groupId) => {
-         const group = manualCollections.find((item) => item.id === groupId)
+         const group = organizationGroups.find((item) => item.id === groupId)
          const label = group?.name || (groupId === "ungrouped" ? "Ungrouped" : groupId)
          return (
           <button key={groupId} type="button" onClick={() => { setSelectedGroupIds((current) => current.filter((id) => id !== groupId)); if (activeCollectionId === groupId) setActiveCollectionId(null) }} aria-label={`Clear group filter ${label}`}>
@@ -3264,7 +3224,7 @@ const CreatorVaultOS: React.FC = () => {
         <div className="flex flex-col gap-2">
          {pending.length ? pending.map((item) => {
           const selected = pendingSelectedIds.includes(item.id)
-          const groupLabels = item.groupIds.map((id) => manualCollections.find((group) => group.id === id)?.name || "Deleted group")
+          const groupLabels = (item.groupId ? [item.groupId] : item.groupIds.slice(0, 1)).map((id) => organizationGroups.find((group) => group.id === id)?.name || "Deleted group")
           return (
            <div key={item.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border border-current/30 p-3">
             <div className="min-w-0 flex flex-col gap-2">
