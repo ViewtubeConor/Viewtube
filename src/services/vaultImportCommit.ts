@@ -6,6 +6,7 @@
 import type { VaultAsset } from "../types"
 import { createImportedVaultAssets } from "./vaultAdapter"
 import { setVaultAssetGroup, setVaultAssetProjectIds } from "./vaultAssetOrganization"
+import { getVaultGroup } from "./vaultGroups"
 import type { PendingVaultImport } from "./vaultImport"
 
 export type MaterializeImportContext = {
