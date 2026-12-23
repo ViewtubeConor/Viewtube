@@ -265,4 +265,14 @@ The exact-head inventory remains at 73 exports, 36 production-referenced exports
 ### Exact-head verification notes
 
 - PR #310's Gemini governance, production build, local smoke, Brain quality loop, conversation handoff and calendar checks passed. Static quality, source governance and focused contracts failed; the full suite was still running at the last check. The PR was merged by GitHub despite those failures, so merge status must not be treated as all-gates-green evidence.
-- PR #312's current exact head is `b0071395d6e8818315b728142b70c08d80b45c3b`; its CI was still running at the last check. Do not claim its tests/build pass until those exact-head results complete.
+- PR #312's exact-head checks must be read from the current PR head before merge; earlier failures included one stale served-model assertion and existing typecheck/Studio Controls contract failures. Do not infer green status from an earlier commit.
+
+
+### Runtime reliability follow-up — 2026-12-23
+
+- The shared `RequestQueue` no longer automatically retries HTTP 429, quota, or rate-limit errors. This prevents the previous Gemini queue policy (up to four retries) from multiplying requests after the provider has throttled the project. Bounded retries remain for transient 5xx responses.
+- YouTube video inventory requests are coalesced while one inventory request is in flight, preventing concurrent Studio surfaces from duplicating the same cold-load request.
+- YouTube video-detail pages and per-video playlist-membership lookups now use bounded concurrency (three detail batches; five membership lookups) instead of serial loops.
+- Regression coverage was added for terminal 429 handling, bounded transient retry, concurrent inventory coalescing, and the bounded async worker helper.
+- A heartbeat warning reporting a 2.39-second main-thread gap does not identify the blocking function. Do not claim that stall is fixed without a Safari/WebKit performance trace or equivalent task attribution.
+- Model discovery was successful in the supplied log. The log's ten-fetch milestone is total browser fetch volume, not evidence of ten model-list requests; do not claim duplicate model discovery without per-request attribution.
