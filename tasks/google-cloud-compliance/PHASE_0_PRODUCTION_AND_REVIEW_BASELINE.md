@@ -12,7 +12,7 @@
 ## 1. Verified repository baseline
 
 - GitHub reports the repository default branch as `fix/studio-controls-regression-recovery-2026-10-31` in the preceding domain setup record; the inspected tip is `08170d7`, the merge commit for PR #306.
-- PR #308 is open, draft, unmerged, and currently reported mergeable. Its base is the default branch and its head is `eeeba5cc3579bec069139ae7e9923d4773a60786`.
+- PR #308 is open, draft, unmerged, and currently reported mergeable. Its base is the default branch and its verified head is `2729946ea2d6ebddbc77574be02945ef81e9543b` (rechecked 2026-12-23).
 - PR #308 has no issue comments and no submitted review records at audit time. Therefore, no prior Google verification feedback was found in this PR.
 - A repository-wide GitHub code search for Google OAuth verification/rejection reviewer feedback returned no matching source documents. This does not establish that no email or Verification Center feedback exists externally.
 
@@ -133,3 +133,58 @@ Google supplied two different historical scope snapshots. Snapshot A reported fo
 A later notice says the old request was closed after 90 days without an update and must be resubmitted in Cloud Console. The prior ticket is closed; it is not awaiting an email reply.
 
 **Phase 0 reviewer-feedback recovery: COMPLETE.** The external findings are now known. Phase 0 overall remains partial until the live Cloud project/client/configuration and production deployment facts are verified.
+
+
+## 10. Additional auth topology audit — 2026-12-23
+
+**Default branch rechecked:** `fix/studio-controls-regression-recovery-2026-10-31` at `08170d714d0b2422107973e90c569669696abff7`.  
+**PR #308 rechecked:** open, draft, unmerged, currently mergeable; head `2729946ea2d6ebddbc77574be02945ef81e9543b`.
+
+### Canonical flat flow and second active flow
+
+The architecture document `docs/architecture/SIMPLE_AUTH_V1.md` declares Simple Auth as the canonical browser-facing auth owner. Source confirms:
+- `src/auth/AuthProvider.tsx` calls `fetchSimpleSession()`, which reads `/api/auth-session`.
+- `src/auth/session.ts` starts login through `/api/auth-start`.
+- `vercel.json` rewrites the flat routes to `api/auth.mjs`, which invokes `routeSimpleAuth`.
+- `server/simple-auth.mjs` requests `CORE_SCOPES` and uses the `/api/auth-callback` production callback.
+
+However, a second account-intent flow is still used:
+- `src/context/GlobalDataContext.tsx` calls `beginAccountIntent(resolveAccountIntent(...))`.
+- `src/services/auth/authSession.ts` also calls `beginAccountIntent('connect_channel')` when the selected auth transport is `server`.
+- `src/services/account/accountCoordinator.ts` starts `POST /api/account/auth/start`.
+- `server/account-auth.mjs` handles that endpoint and requests `GOOGLE_SCOPES`, a different list that includes `youtube.upload` and conditionally `youtubepartner`.
+
+The account server also retains `/api/account/google-proxy`, still referenced by `googleReadTransport.ts` and VT Sync. Its retirement is not safe until those callers are migrated and tested.
+
+### Confirmed deployment-topology route divergence
+
+The same compatibility paths have different dispatch behavior:
+
+| Public path | Vercel deployment | Monolithic `server/billing-server.mjs` |
+|---|---|---|
+| `/api/auth/google/start` | Rewrite to `api/auth.mjs` → Simple Auth | Intercepted by `handleAccountRoute` alias → Account Auth |
+| `/api/auth/session` | Rewrite to `api/auth.mjs` → Simple Auth session | Intercepted by `handleAccountRoute` alias → Account snapshot |
+| `/api/auth/logout` | Rewrite to `api/auth.mjs` → Simple Auth logout | Intercepted by `handleAccountRoute` alias → Account sign-out |
+
+This is confirmed by the Vercel rewrites, `api/auth.mjs`, `server/simple-auth-route.mjs`, the alias map in `server/account-auth.mjs`, and monolithic dispatch order (account route before simple-auth route). Therefore, the statement in `SIMPLE_AUTH_V1.md` that these aliases resolve to the same Simple Auth operations is not true across deployment topologies.
+
+The flat routes are the explicit Simple Auth contract. The compatibility aliases must not be assumed safe or canonical until their callers, deployment behavior and migration requirements are reconciled. No route has been removed in this audit.
+
+### Scope and policy implications
+
+- There are two server-side consent builders using the same environment variable names for the OAuth client ID/secret but requesting different scopes and using different callback paths.
+- Sharing environment-variable names does not prove both deployments use the same client ID or the same runtime environment values.
+- The current frontend uses Simple Auth session state in one path and unified account intent/snapshot behavior in another. Canonicalizing the consent flow therefore requires a caller migration and compatibility plan, not merely merging two arrays.
+- Existing route-level scope enforcement remains inconsistent as recorded in Section 8. The registry remains metadata, not proof of enforcement.
+- Legacy implicit-grant code is restricted by the auth transport policy in production builds, but all direct browser Google API callers and deployment environment selection still need exhaustive verification.
+
+### Required implementation sequence
+
+1. Add regression tests proving the current route ownership and dispatch order for both Vercel and monolithic server routing.
+2. Inventory and migrate production callers so Simple Auth is the only browser session/login owner, unless a documented distinct account-intent operation is proven necessary.
+3. Keep account-only lifecycle operations under `/api/account/*`; remove overlapping public aliases only after caller search and compatibility tests.
+4. Decide the minimum scope set from endpoint/method/feature evidence. Do not merge `CORE_SCOPES` and `GOOGLE_SCOPES` until optional upload and partner capability behavior is explicitly designed.
+5. Wire the capability/scope policy into each typed route and legacy route, with failing tests first.
+6. Reconcile privacy disclosures only after deployed runtime selection and every remaining browser-storage consumer are verified.
+
+**Status:** source topology finding confirmed; no runtime behavior changed. No OAuth client, scope, production deployment, Cloud Console setting or privacy policy was modified.
