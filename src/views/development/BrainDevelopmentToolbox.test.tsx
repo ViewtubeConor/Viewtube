@@ -151,6 +151,21 @@ describe("BrainDevelopmentToolbox", () => {
     expect(inspector).toContain("not proof that sources returned zero records")
   })
 
+  it("mounts the canonical VT-SYNC dataset health explorer and subscribes to snapshot updates", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
+    const explorer = readFileSync(resolve(process.cwd(), "src/components/brain/BrainDatasetHealthExplorer.tsx"), "utf8")
+
+    expect(source).toContain('title="VT-SYNC DATASET HEALTH EXPLORER"')
+    expect(source).toContain("getCurrentCanonicalIntelligenceEvidence")
+    expect(source).toContain("VT_SYNC_SNAPSHOT_UPDATED_EVENT")
+    expect(source).toContain("<BrainDatasetHealthExplorer activeChannelId={getActiveBrainControlChannel()} bundle={datasetHealthBundle} />")
+    expect(explorer).toContain("bundle.channelId !== activeChannelId")
+    expect(explorer).toContain("bundle.coverage")
+    expect(explorer).toContain("dataset.missingMetrics")
+    expect(explorer).toContain("dataset.status === \"unavailable\"")
+    expect(explorer).toContain("does not establish that an upstream source read succeeded")
+  })
+
   it("shows the canonical evidence owner coverage and epistemic state contract", () => {
     const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
 
@@ -216,8 +231,8 @@ describe("BrainDevelopmentToolbox", () => {
 
     expect(html).toContain('data-vt-studio-inter-module="true"')
     expect(html.match(/data-size="supreme"/g)).toHaveLength(12)
-    expect(html.match(/data-size="standard"/g)).toHaveLength(4)
-    expect(html.match(/data-vt-studio-inter-module="true"/g)).toHaveLength(16)
+    expect(html.match(/data-size="standard"/g)).toHaveLength(5)
+    expect(html.match(/data-vt-studio-inter-module="true"/g)).toHaveLength(17)
     expect(html).toContain('role="button"')
     expect(html).toContain('aria-expanded="true"')
     expect(html).toContain('aria-expanded="false"')
@@ -227,9 +242,11 @@ describe("BrainDevelopmentToolbox", () => {
     expect(html).toContain("TOOL LIBRARY")
     expect(html).toContain("PROMPT STUDIO")
     expect(html).toContain("EVIDENCE CENTER")
+    expect(html).toContain("VT-SYNC DATASET HEALTH EXPLORER")
     expect(html).toContain("TRACE-BOUND EVIDENCE EXPLORER")
     expect(html).toContain("SAVED TURN EVIDENCE INSPECTOR")
     expect(html).toContain("BRAIN TURN EVIDENCE INSPECTOR")
+    expect(html).toContain("VT-SYNC DATASET HEALTH")
     expect(html).toContain("BRAIN EVIDENCE EXPLORER")
     expect(html).toContain("TRACE INSPECTOR")
     expect(html).toContain("MODEL & PROVIDER")
