@@ -112,3 +112,27 @@ describe("Vault workspace filter migration", () => {
   expect(state.tagMatch).toBe("any")
  })
 })
+
+
+describe("Vault core import workflow restoration", () => {
+ beforeEach(() => localStorage.clear())
+
+ it("keeps Import available beside the Asset Library by default", () => {
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder).toContain("import-tags")
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder.indexOf("import-tags"))
+   .toBeGreaterThan(DEFAULT_VAULT_WORKSPACE_STATE.moduleOrder.indexOf("asset-library"))
+  expect(DEFAULT_VAULT_WORKSPACE_STATE.visibleModules).toContain("import-tags")
+ })
+
+ it("restores Import for saved workspaces written while the module was retired", () => {
+  localStorage.setItem("vt_creator_vault_workspace_v1", JSON.stringify({
+   ...DEFAULT_VAULT_WORKSPACE_STATE,
+   visibleModules: ["asset-library", "text-editor"],
+   moduleOrder: ["asset-library", "image-workbench", "video-workbench", "text-editor", "task-center"],
+  }))
+
+  const restored = readVaultWorkspaceState()
+  expect(restored.visibleModules).toContain("import-tags")
+  expect(restored.moduleOrder).toContain("import-tags")
+ })
+})
