@@ -1093,7 +1093,7 @@ const CreatorVaultOS: React.FC = () => {
   const groupsForStage = overrides.groupIds ?? importGroupIds
   const projectForStageIds = Array.from(new Set(overrides.projectIds ?? (overrides.projectId ? [overrides.projectId] : importProjectIds)))
    .filter((id) => brain.projects.some((project) => project.id === id))
-  const projectForStageId = overrides.projectId ?? projectForStageIds[0] ?? null
+  const projectForStageId = projectForStageIds[0] || null
   const projectForStage = overrides.projectName ?? brain.projects.find((project) => project.id === projectForStageId)?.name ?? null
   setImportSummary(null)
   const prepared = await Promise.all(filesToStage.map(async (file) => {
