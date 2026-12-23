@@ -2153,6 +2153,80 @@ const CreatorVaultOS: React.FC = () => {
      </div>
     </section>
 
+       <div data-vault-tags-module>
+        <section aria-label="Tag filters" data-vault-tag-filters className="flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
+         <div className="text-xs font-black uppercase">Tags</div>
+        title="Tags"
+        icon={<Tag />}
+        paletteIndex={3}
+        isOpenInitial
+        persistenceId="vault-tag-filter-module"
+       >
+        <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
+         <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1" data-vault-tag-entry>
+          <StudioTextInput sizeVariant="standard" value={tagDraft} onChange={(event) => setTagDraft(event.target.value)} placeholder="ADD TAG" aria-label="New tag name" />
+          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={commitTagDraft} disabled={!tagDraft.trim()}>{editingTagKey ? "Save tag" : "Add tag"}</StudioButton>
+          <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={() => { setTagEditMode((editing) => !editing); setEditingTagKey(null); setTagDraft("") }}>{tagEditMode ? "Done" : "Edit tags"}</StudioButton>
+         </div>
+         <div className="flex flex-wrap gap-1">
+          {availableTags.map((tag) => {
+           const key = normalizeVaultTag(tag)
+           const selected = selectedTags.includes(key)
+           return (
+            <StudioSpectrumTag
+             key={key}
+             label={tag}
+             spectrumKey={tag}
+             size="20px"
+             selected={selected}
+             ariaLabel={tagEditMode ? `Edit tag ${tag}` : `Select tag ${tag}`}
+             onClick={() => {
+              if (tagEditMode) {
+               setEditingTagKey(key)
+               setTagDraft(tag)
+               return
+              }
+              setSelectedTags((current) => current.includes(key)
+               ? current.filter((value) => value !== key)
+               : [...current, key])
+             }}
+            />
+           )
+          })}
+          <StudioSpectrumTag
+           label="UNTAGGED"
+           spectrumKey="untagged"
+           size="20px"
+           selected={selectedTags.includes("__untagged__")}
+           ariaLabel="Select untagged assets"
+           onClick={() => setSelectedTags((current) => current.includes("__untagged__")
+            ? current.filter((value) => value !== "__untagged__")
+            : [...current, "__untagged__"])}
+          />
+         </div>
+         <div className="flex items-center justify-between gap-2 border-t border-current/30 pt-2">
+          <span className="text-[10px] font-black uppercase opacity-65">Match tags</span>
+          <SubToolboxSegmentedToggle
+           level="l1"
+           ariaLabel="Tag filter matching mode"
+           value={tagMatch}
+           onValueChange={(value) => setTagMatch(value as "any" | "all")}
+           options={[{ value: "any", label: "ANY" }, { value: "all", label: "ALL" }]}
+          />
+         </div>
+         <div className="flex items-center justify-between gap-2 border-t-2 border-current pt-2" data-vault-apply-tags>
+          <span className="text-[10px] font-black uppercase opacity-65">{selectedAssetIds.length} assets · {selectedTags.length} tags selected</span>
+          <SubToolboxInnerActionButton
+           label="Apply tags to selected assets"
+           tone="green"
+           onClick={applySelectedTagsToAssets}
+           disabled={!selectedAssetIds.length || !selectedTags.length}
+          />
+         </div>
+        </div>
+        </section>
+       </div>
+
     {importTrayOpen ? (
      <section data-vault-import-tray aria-label="Import assets" className="mb-3 flex min-w-0 flex-col gap-3 border-[3px] border-current bg-white p-3 shadow-[4px_4px_0_currentColor]">
       <div className="flex items-center justify-between gap-2">
@@ -2409,78 +2483,7 @@ const CreatorVaultOS: React.FC = () => {
      : "grid grid-cols-1 gap-4 xl:grid-cols-[minmax(240px,0.8fr)_minmax(0,2.4fr)_minmax(260px,0.9fr)]"} data-vault-layout-grid>
      <div className="flex min-w-0 flex-col gap-4">
       <section aria-label="Vault library organization controls" className="flex flex-col gap-2">
-       <div data-vault-tags-module>
-       <SubToolbox
-        title="Tags"
-        icon={<Tag />}
-        paletteIndex={3}
-        isOpenInitial
-        persistenceId="vault-tag-filter-module"
-       >
-        <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
-         <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1" data-vault-tag-entry>
-          <StudioTextInput sizeVariant="standard" value={tagDraft} onChange={(event) => setTagDraft(event.target.value)} placeholder="ADD TAG" aria-label="New tag name" />
-          <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={commitTagDraft} disabled={!tagDraft.trim()}>{editingTagKey ? "Save tag" : "Add tag"}</StudioButton>
-          <StudioButton type="button" sizeVariant="compact" tone="neutral" onClick={() => { setTagEditMode((editing) => !editing); setEditingTagKey(null); setTagDraft("") }}>{tagEditMode ? "Done" : "Edit tags"}</StudioButton>
-         </div>
-         <div className="flex flex-wrap gap-1">
-          {availableTags.map((tag) => {
-           const key = normalizeVaultTag(tag)
-           const selected = selectedTags.includes(key)
-           return (
-            <StudioSpectrumTag
-             key={key}
-             label={tag}
-             spectrumKey={tag}
-             size="20px"
-             selected={selected}
-             ariaLabel={tagEditMode ? `Edit tag ${tag}` : `Select tag ${tag}`}
-             onClick={() => {
-              if (tagEditMode) {
-               setEditingTagKey(key)
-               setTagDraft(tag)
-               return
-              }
-              setSelectedTags((current) => current.includes(key)
-               ? current.filter((value) => value !== key)
-               : [...current, key])
-             }}
-            />
-           )
-          })}
-          <StudioSpectrumTag
-           label="UNTAGGED"
-           spectrumKey="untagged"
-           size="20px"
-           selected={selectedTags.includes("__untagged__")}
-           ariaLabel="Select untagged assets"
-           onClick={() => setSelectedTags((current) => current.includes("__untagged__")
-            ? current.filter((value) => value !== "__untagged__")
-            : [...current, "__untagged__"])}
-          />
-         </div>
-         <div className="flex items-center justify-between gap-2 border-t border-current/30 pt-2">
-          <span className="text-[10px] font-black uppercase opacity-65">Match tags</span>
-          <SubToolboxSegmentedToggle
-           level="l1"
-           ariaLabel="Tag filter matching mode"
-           value={tagMatch}
-           onValueChange={(value) => setTagMatch(value as "any" | "all")}
-           options={[{ value: "any", label: "ANY" }, { value: "all", label: "ALL" }]}
-          />
-         </div>
-         <div className="flex items-center justify-between gap-2 border-t-2 border-current pt-2" data-vault-apply-tags>
-          <span className="text-[10px] font-black uppercase opacity-65">{selectedAssetIds.length} assets · {selectedTags.length} tags selected</span>
-          <SubToolboxInnerActionButton
-           label="Apply tags to selected assets"
-           tone="green"
-           onClick={applySelectedTagsToAssets}
-           disabled={!selectedAssetIds.length || !selectedTags.length}
-          />
-         </div>
-        </div>
-       </SubToolbox>
-       </div>
+
        <div data-vault-toolbar-secondary className="grid grid-cols-2 items-start gap-2 xl:grid-cols-1">
         <div className="min-w-0">
         <button
