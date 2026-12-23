@@ -29,7 +29,7 @@ import { EVIDENCE_OWNER_COVERAGE } from "../../services/brain/EvidenceProducerRe
 import { BRAIN_TRACE_EVENT, listBrainTraces, type BrainTrace } from "../../services/brain/BrainTrace"
 import { EVIDENCE_EPISTEMIC_STATES } from "../../services/brain/EvidenceRecord"
 import { getCurrentCanonicalIntelligenceEvidence, type CanonicalIntelligenceEvidenceBundle } from "../../services/analytics-canon"
-import { VT_SYNC_SNAPSHOT_UPDATED_EVENT } from "../../features/vt-sync-local/adapters/snapshot"
+import { VT_SYNC_SNAPSHOT_UPDATED_EVENT } from "../../features/vt-sync-local"
 import { listAIBrainConversationTurns } from "../../services/aiBrainConversationStore"
 import type { AIBrainConversationTurn } from "../../types"
 import { BrainEvidenceExplorer } from "../../components/brain/BrainEvidenceExplorer"
