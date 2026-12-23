@@ -59,7 +59,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
     }
   }, [channelId])
 
-  useEffect(() => { void refresh() }, [refresh])
+  useEffect(() => {\n    setClaims([])\n    setEntries([])\n    setStatus("")\n    void refresh()\n  }, [refresh])
 
   const sortedClaims = useMemo(() => [...claims].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [claims])
   const sortedEntries = useMemo(() => [...entries].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)), [entries])
