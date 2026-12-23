@@ -95,7 +95,10 @@ export function VaultLibraryChrome({
    <section aria-label="Tag filters" data-vault-tag-filters className="mb-3 flex min-w-0 flex-col gap-2 border-2 border-current bg-white p-3">
     <div className="flex items-center justify-between gap-2">
      <div className="text-xs font-black uppercase">Tags</div>
-     <div className="text-[10px] font-black uppercase opacity-60">{availableTags.length} tags</div>
+     <div className="flex items-center gap-2">
+      <div className="text-[10px] font-black uppercase opacity-60">{availableTags.length} tags</div>
+      <StudioButton sizeVariant="compact" tone={selectedTags.length ? "neutral" : "accent"} aria-pressed={!selectedTags.length} onClick={() => onSelectedTagsChange([])}>Show All</StudioButton>
+     </div>
     </div>
     <div className="flex flex-col gap-2" data-vt-studio-tag-edit-mode={tagEditMode ? "true" : "false"}>
      <div className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-1" data-vault-tag-entry>
