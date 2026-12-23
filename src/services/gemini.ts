@@ -712,6 +712,7 @@ export const getAiClient = () => {
  }) as any
 
  baseClient.models.generateContentStream = (async (...args: any[]) => {
+  const requestCapability = getRequestCapability(args?.[0])
   const modelId = String(applyGenerationProfile(args?.[0]).model || "gemini-3.1-flash")
   const promptText = JSON.stringify(args?.[0]?.contents || "")
   const entitlement = getCurrentEntitlement()
@@ -784,7 +785,7 @@ export const getAiClient = () => {
   if (unifiedMetering) {
    streamReservation = await beginAiCreditReservation({
     modelId,
-    capability: "text",
+    capability: requestCapability,
     inputTokens: quote.inputTokensEstimate,
     outputTokens: quote.outputTokensEstimate,
    })
@@ -804,6 +805,7 @@ export const getAiClient = () => {
    let inputTokens = 0
    let outputTokens = 0
    let streamFailed = false
+   let streamCompleted = false
    let effectiveProviderModel = String(servedModels.get(responseStream as object) || args?.[0]?.model || modelId)
    try {
     for await (const chunk of responseStream as AsyncIterable<any>) {
@@ -815,20 +817,41 @@ export const getAiClient = () => {
      effectiveProviderModel = String(chunk?.modelVersion || effectiveProviderModel)
      yield chunk
     }
+    streamCompleted = true
    } catch (error) {
     // A stream that fails before producing usage has served nothing; its
     // reservation must be released rather than settled.
     streamFailed = true
     throw error
    } finally {
+    const effectiveCanonicalModel = inferCanonicalFromProvider(effectiveProviderModel)
+    const operationId = keySource === "custom"
+     ? newOperationId()
+     : `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
+    if (streamCompleted) {
+     recordGenerationReceipt(
+      buildGenerationReceipt({
+       envelope: buildGenerationEnvelope({
+        operationId,
+        modality: getRequestModality(args?.[0]),
+        requestedModel: modelId,
+        capability: requestCapability,
+       }),
+       servedModel: effectiveCanonicalModel,
+       apiSurface: "generate_content",
+       usage: readProviderUsage({
+        promptTokenCount: inputTokens,
+        candidatesTokenCount: outputTokens,
+       }),
+      }),
+     )
+    }
     if (keySource !== "custom") {
-     const effectiveCanonicalModel = inferCanonicalFromProvider(effectiveProviderModel)
      const finalQuote = estimateMeterQuote({
       modelId: effectiveCanonicalModel,
       inputTokensEstimate: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
       outputTokensEstimate: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
      })
-     const chargeId = `chg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`
      if (unifiedMetering) {
       if (streamReservation) {
        const servedNothing = inputTokens === 0 && outputTokens === 0
@@ -848,7 +871,7 @@ export const getAiClient = () => {
       }
      } else {
       const charge = applyMeterChargeEvent({
-       id: chargeId,
+       id: operationId,
        modelId: effectiveCanonicalModel,
        inputTokens: inputTokens > 0 ? inputTokens : quote.inputTokensEstimate,
        outputTokens: outputTokens > 0 ? outputTokens : quote.outputTokensEstimate,
