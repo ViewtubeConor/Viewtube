@@ -190,7 +190,7 @@ export const BrainKnowledgeMemoryWorkspace: React.FC = () => {
           {sortedEntries.map(entry => (
             <article key={entry.id} className="grid min-w-0 gap-2 border-2 border-black bg-white p-3">
               <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-                <p className="text-[10px] font-[1000] uppercase">{readable(entry.category)} · {entry.source.replace(/_/g, " ")}</p>
+                <p className="text-[10px] font-[1000] uppercase">{readable(entry.category)} · {sourceLabel(entry.source)}</p>
                 <span className="text-[10px] font-bold">{entry.confidence} confidence · {entry.recurrenceCount} occurrence(s)</span>
               </div>
               <p className="break-words text-sm font-bold leading-5">{entry.summary}</p>
