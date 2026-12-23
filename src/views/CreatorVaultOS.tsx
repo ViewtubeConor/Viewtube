@@ -2139,6 +2139,7 @@ const CreatorVaultOS: React.FC = () => {
          className="flex min-w-0 flex-col gap-2 border-2 border-current p-2"
          selectedAssetIds={selectedAssetIds}
          selectedGroupIds={selectedGroupIds}
+         refreshToken={refreshTick}
          onSelectGroup={setSelectedGroupIds}
          onSetExplorerProject={setExplorerProject}
          onChanged={() => {
