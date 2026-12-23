@@ -35,6 +35,7 @@ import type { AIBrainConversationTurn } from "../../types"
 import { BrainEvidenceExplorer } from "../../components/brain/BrainEvidenceExplorer"
 import { BrainTurnEvidenceInspector } from "../../components/brain/BrainTurnEvidenceInspector"
 import { BrainDatasetHealthExplorer } from "../../components/brain/BrainDatasetHealthExplorer"
+import { useBrain } from "../../context/useBrain"
 import { SUBTOOLBOX_RECIPES, TOOLBOX_COMPONENT_REGISTRY } from "../../components/subtoolbox/registry"
 import { StudioInterModule, StudioTextInput, StudioTopSplitModule } from "../../studio-ui"
 
@@ -287,6 +288,7 @@ const readControlSnapshot = () => {
 }
 
 export const BrainDevelopmentToolbox: React.FC = () => {
+  const { authState } = useBrain()
   const [toolQuery, setToolQuery] = React.useState("")
   const filteredToolInventory = filterBrainToolInventory(toolQuery)
   const [capabilityQuery, setCapabilityQuery] = React.useState("")

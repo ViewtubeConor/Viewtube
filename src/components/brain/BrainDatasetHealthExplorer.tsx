@@ -9,6 +9,12 @@ import { StudioTextInput } from "../../studio-ui"
 type Props = {
  activeChannelId: string | null
  bundle: CanonicalIntelligenceEvidenceBundle | null
+ authenticatedChannel?: { channelId?: string | null; channelHandle?: string | null } | null
+}
+
+const normalizeChannelHandle = (value: string | null | undefined): string | null => {
+ const normalized = String(value || "").trim().replace(/^@/, "").toLowerCase()
+ return normalized || null
 }
 
 const STATUS_OPTIONS: Array<"all" | CanonicalIntelligenceDatasetStatus> = [
@@ -88,7 +94,7 @@ const DatasetCard: React.FC<{ dataset: CanonicalIntelligenceDatasetManifest; sna
  )
 }
 
-export const BrainDatasetHealthExplorer: React.FC<Props> = ({ activeChannelId, bundle }) => {
+export const BrainDatasetHealthExplorer: React.FC<Props> = ({ activeChannelId, bundle, authenticatedChannel }) => {
  const [query, setQuery] = React.useState("")
  const [status, setStatus] = React.useState<"all" | CanonicalIntelligenceDatasetStatus>("all")
 
@@ -101,7 +107,16 @@ export const BrainDatasetHealthExplorer: React.FC<Props> = ({ activeChannelId, b
  if (!bundle.channelId) {
   return <p className="border-2 border-black p-3 text-xs font-bold">The current VT-SYNC snapshot cannot verify its channel identity. Dataset details are hidden to prevent cross-channel attribution.</p>
  }
- if (bundle.channelId !== activeChannelId) {
+ const authenticatedId = authenticatedChannel?.channelId || null
+ const authenticatedHandle = normalizeChannelHandle(authenticatedChannel?.channelHandle)
+ const matchesActiveById = bundle.channelId === activeChannelId
+ const matchesAuthenticatedByHandle = Boolean(
+  authenticatedId
+  && bundle.channelId === authenticatedId
+  && authenticatedHandle
+  && normalizeChannelHandle(activeChannelId) === authenticatedHandle,
+ )
+ if (!matchesActiveById && !matchesAuthenticatedByHandle) {
   return <p className="border-2 border-black p-3 text-xs font-bold">The current VT-SYNC snapshot belongs to a different channel. Dataset details are hidden until the snapshot channel matches the active Brain channel.</p>
  }
 

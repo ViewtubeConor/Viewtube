@@ -158,7 +158,7 @@ describe("BrainDevelopmentToolbox", () => {
     expect(source).toContain('title="VT-SYNC DATASET HEALTH EXPLORER"')
     expect(source).toContain("getCurrentCanonicalIntelligenceEvidence")
     expect(source).toContain("VT_SYNC_SNAPSHOT_UPDATED_EVENT")
-    expect(source).toContain("<BrainDatasetHealthExplorer activeChannelId={getActiveBrainControlChannel()} bundle={datasetHealthBundle} />")
+    expect(source).toContain("<BrainDatasetHealthExplorer activeChannelId={getActiveBrainControlChannel()} bundle={datasetHealthBundle} authenticatedChannel={{ channelId: authState.channelId, channelHandle: authState.channelHandle }} />")
     expect(explorer).toContain("bundle.channelId !== activeChannelId")
     expect(explorer).toContain("bundle.coverage")
     expect(explorer).toContain("dataset.missingMetrics")

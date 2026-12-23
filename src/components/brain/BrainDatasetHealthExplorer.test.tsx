@@ -102,6 +102,31 @@ describe("BrainDatasetHealthExplorer", () => {
   expect(html).not.toContain("snapshot-channel-a-2026-12-22")
  })
 
+ it("shows the snapshot when the active channel is the authenticated handle and the snapshot carries the matching channel ID", () => {
+  const html = renderToStaticMarkup(
+   <BrainDatasetHealthExplorer
+    activeChannelId="@creator-handle"
+    bundle={bundle({ channelId: "UCcreator123" })}
+    authenticatedChannel={{ channelId: "UCcreator123", channelHandle: "creator-handle" }}
+   />,
+  )
+  expect(html).toContain("VT-SYNC DATASET HEALTH")
+  expect(html).toContain("Daily Stats")
+  expect(html).not.toContain("belongs to a different channel")
+ })
+
+ it("keeps failing closed when the handle does not match the authenticated channel", () => {
+  const html = renderToStaticMarkup(
+   <BrainDatasetHealthExplorer
+    activeChannelId="@other-handle"
+    bundle={bundle({ channelId: "UCcreator123" })}
+    authenticatedChannel={{ channelId: "UCcreator123", channelHandle: "creator-handle" }}
+   />,
+  )
+  expect(html).toContain("belongs to a different channel")
+  expect(html).not.toContain("Daily Stats")
+ })
+
  it("distinguishes no channel-bound snapshot from an unavailable dataset", () => {
   const html = renderToStaticMarkup(<BrainDatasetHealthExplorer activeChannelId="channel-a" bundle={bundle({ channelId: null })} />)
   expect(html).toContain("cannot verify its channel identity")
