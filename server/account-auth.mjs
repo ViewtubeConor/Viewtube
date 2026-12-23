@@ -6,6 +6,7 @@ import {
 } from "./ai-credit-pricing.mjs";
 import { spendGuard } from "./ai-spend-guard.mjs";
 import { createCanonicalAnalyticsStore } from "./analytics-canonical.mjs";
+import { assertGoogleScopes, resolveGoogleScopeRequirement } from "./google-scope-policy.mjs";
 
 const canonicalAnalytics = createCanonicalAnalyticsStore();
 import {
@@ -936,6 +937,13 @@ export const handleAccountRoute = async ({ req, res, method, pathname, parsedUrl
     const payload = await readJsonBody(req, readBody);
     if (!isAllowedGoogleApiUrl(payload.url)) {
       const failure = new GoogleProxyFailure(GOOGLE_PROXY_ERROR_CODES.INVALID_DESTINATION, "Google API destination is not allowed.", { status: 400 });
+      return json(res, failure.status, googleProxyErrorBody(failure, requestId)), true;
+    }
+    const credential = await getGoogleCredentialRecord(userId);
+    try {
+      assertGoogleScopes(credential?.scopes, resolveGoogleScopeRequirement(payload.url, "GET"));
+    } catch {
+      const failure = new GoogleProxyFailure(GOOGLE_PROXY_ERROR_CODES.GOOGLE_SCOPE_REQUIRED, "Reconnect Google and grant the permission required for this request.", { status: 403 });
       return json(res, failure.status, googleProxyErrorBody(failure, requestId)), true;
     }
     let response;
