@@ -19,8 +19,8 @@ type Props = {
  pendingSelectedIds: string[]
  onPendingSelectedIdsChange: React.Dispatch<React.SetStateAction<string[]>>
  stageFiles: (files: FileList | File[] | null, tags?: string[]) => void | Promise<void>
- importProjectId: string
- onImportProjectIdChange: (value: string) => void
+ importProjectIds: string[]
+ onImportProjectIdsChange: (values: string[]) => void
  importGroupIds: string[]
  onImportGroupIdsChange: (values: string[]) => void
  skipReview: boolean
@@ -36,6 +36,8 @@ type Props = {
  onBulkTagDraftChange: (value: string) => void
  bulkGroupIds: string[]
  onBulkGroupIdsChange: (values: string[]) => void
+ bulkProjectIds: string[]
+ onBulkProjectIdsChange: (values: string[]) => void
  applyPendingTagsAndGroups: (ids: string[] | null) => void
  patchPending: (id: string, patch: Partial<Omit<PendingVaultImport, "id" | "kind">>) => void
  togglePendingTag: (id: string, tag: string) => void
@@ -56,8 +58,8 @@ export const VaultImportTray: React.FC<Props> = ({
  pendingSelectedIds,
  onPendingSelectedIdsChange,
  stageFiles,
- importProjectId,
- onImportProjectIdChange,
+ importProjectIds,
+ onImportProjectIdsChange,
  importGroupIds,
  onImportGroupIdsChange,
  skipReview,
@@ -73,6 +75,8 @@ export const VaultImportTray: React.FC<Props> = ({
  onBulkTagDraftChange,
  bulkGroupIds,
  onBulkGroupIdsChange,
+ bulkProjectIds,
+ onBulkProjectIdsChange,
  applyPendingTagsAndGroups,
  patchPending,
  togglePendingTag,
@@ -129,10 +133,18 @@ export const VaultImportTray: React.FC<Props> = ({
       onFilesChange={(files) => { void stageFiles(files) }}
      />
      <div className="flex min-w-0 flex-col gap-3">
-      <SubToolboxSelect value={importProjectId} onChange={(event) => onImportProjectIdChange(event.target.value)} aria-label="Assign imported assets to a project">
-       <option value="">NO PROJECT</option>
-       {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
-      </SubToolboxSelect>
+      <StudioLegendMultiDropdown
+       className="vault-sort-state-view-dropdown"
+       sizeVariant="compact"
+       label="Default Projects"
+       accessibleLabel="Projects assigned to newly staged assets"
+       selectionMode="multiple"
+       value={importProjectIds}
+       onChange={onImportProjectIdsChange}
+       placeholder="NO PROJECT"
+       clearLabel="CLEAR PROJECTS"
+       options={projects.map((project) => ({ value: project.id, label: project.name.toUpperCase() }))}
+      />
       <StudioLegendMultiDropdown
        className="vault-sort-state-view-dropdown"
        sizeVariant="compact"
@@ -204,8 +216,9 @@ export const VaultImportTray: React.FC<Props> = ({
       <div className="grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(220px,0.8fr)_auto_auto]">
        <StandardInput value={bulkTagDraft} onChange={(event) => onBulkTagDraftChange(event.target.value)} placeholder="Tag to apply" aria-label="Bulk staged asset tag" />
        <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Group to apply" accessibleLabel="Group to apply to staged assets" selectionMode="single" value={bulkGroupIds.slice(0, 1)} onChange={(values) => onBulkGroupIdsChange(values.slice(0, 1))} placeholder="NO GROUP" clearLabel="CLEAR GROUP" options={groups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))} />
-       <SubToolboxInnerActionButton label="Apply to all" iconName="checklist" tone="cyan" onClick={() => applyPendingTagsAndGroups(null)} disabled={!bulkTagDraft.trim() && !bulkGroupIds.length} />
-       <SubToolboxInnerActionButton label={`Apply to ${pendingSelectedIds.length} selected`} iconName="checklist" tone="green" onClick={() => applyPendingTagsAndGroups(pendingSelectedIds)} disabled={!pendingSelectedIds.length || (!bulkTagDraft.trim() && !bulkGroupIds.length)} />
+       <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Projects to apply" accessibleLabel="Projects to apply to staged assets" selectionMode="multiple" value={bulkProjectIds} onChange={onBulkProjectIdsChange} placeholder="NO PROJECT" clearLabel="CLEAR PROJECTS" options={projects.map((project) => ({ value: project.id, label: project.name.toUpperCase() }))} />
+       <SubToolboxInnerActionButton label="Apply to all" iconName="checklist" tone="cyan" onClick={() => applyPendingTagsAndGroups(null)} disabled={!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length} />
+       <SubToolboxInnerActionButton label={`Apply to ${pendingSelectedIds.length} selected`} iconName="checklist" tone="green" onClick={() => applyPendingTagsAndGroups(pendingSelectedIds)} disabled={!pendingSelectedIds.length || (!bulkTagDraft.trim() && !bulkGroupIds.length && !bulkProjectIds.length)} />
       </div>
      </section>
     ) : null}
@@ -240,6 +253,7 @@ export const VaultImportTray: React.FC<Props> = ({
           }} />
          </div>
          <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Group" accessibleLabel={`Group assigned to ${item.name}`} selectionMode="single" value={(item.groupId ? [item.groupId] : item.groupIds.slice(0, 1)).filter((id) => groups.some((group) => group.id === id))} onChange={(values) => patchPending(item.id, { groupId: values[0] || null, groupIds: values.slice(0, 1) })} placeholder="NO GROUP" clearLabel="CLEAR GROUP" options={groups.map((group) => ({ value: group.id, label: `${"— ".repeat(group.depth)}${group.name.toUpperCase()}` }))} />
+         <StudioLegendMultiDropdown className="vault-sort-state-view-dropdown" sizeVariant="compact" label="Projects" accessibleLabel={`Projects assigned to ${item.name}`} selectionMode="multiple" value={item.projectIds || []} onChange={(values) => patchPending(item.id, { projectIds: values, projectId: values[0] || null, projectName: projects.find((project) => project.id === values[0])?.name || null })} placeholder="NO PROJECT" clearLabel="CLEAR PROJECTS" options={projects.map((project) => ({ value: project.id, label: project.name.toUpperCase() }))} />
          {groupLabels.some((label) => label === "Deleted group") ? <StudioTextBox size="standard" role="status">A selected group was deleted. It will be skipped when this asset is imported.</StudioTextBox> : null}
          {groupLabels.length ? <div className="flex flex-wrap gap-1" aria-label={`Group assigned to ${item.name}`}>{groupLabels.map((label, index) => <StudioSpectrumTag key={`${item.groupIds[index]}-${label}`} label={`GROUP · ${label}`} spectrumKey={label} />)}</div> : null}
          {item.metadata.preflightError ? <><StudioTextBox size="standard" role="alert" aria-live="assertive">{String(item.metadata.preflightError)}</StudioTextBox><SubToolboxInnerActionButton label="Retry preflight" iconName="refresh-cw" tone="yellow" onClick={() => retryPendingPreflight(item)} disabled={!canRetryPending(item.id)} /></> : null}
