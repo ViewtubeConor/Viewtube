@@ -13,8 +13,13 @@ import type {
  NicheKnowledgeProfile,
  Project,
 } from "../../types"
-// RESTORED STUB - full file push follows
+
+// TEMPORARY: branch recovery in progress — do not merge
 export const BRAIN_MODEL_TIMEOUT_MS = 30_000
 export const BRAIN_REPAIR_TIMEOUT_MS = 20_000
 export const BRAIN_PROMPT_VERSION = "brain-orchestrator-v2"
 export const BRAIN_OUTPUT_SCHEMA_VERSION = "structured-brain-output-v1"
+
+export const runBrainTurn = async (): Promise<never> => {
+ throw new Error("BrainOrchestrator recovery required — full file not pushed yet")
+}
