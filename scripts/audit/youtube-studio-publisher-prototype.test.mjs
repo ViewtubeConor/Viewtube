@@ -45,3 +45,12 @@ test("includes responsive and accessible foundations", () => {
   assert.match(html, /aria-live="polite"/)
   assert.match(html, /:focus-visible/)
 })
+
+test("uses the canonical Studio Controls visual contract", () => {
+  for (const token of ["--pair-a:", "--pair-b:", "--studio-standard:44px", "--studio-stroke:3px", "--studio-radius:6px", "font-weight:1000", "text-transform:uppercase", "grid-template-columns:repeat(4,minmax(0,1fr))", ".panel.active", ".card>summary"]) {
+    assert.ok(html.includes(token), "Missing Studio Controls design token or primitive: " + token)
+  }
+  assert.match(html, /\.layout\{display:block;width:100%\}/)
+  assert.match(html, /\.aside\{position:static/)
+  assert.doesNotMatch(html, /--bg:#0f0f0f/)
+})
