@@ -319,7 +319,12 @@ export const fromStructuredOutput = (
   id: makeId("creator_brain_response"),
   mode,
   body: sanitizeCreatorFacingBrainCopy(output.body).slice(0, 1200),
-  evidenceIds: snapshot.evidencePack.evidenceIds.slice(0, 10),
+  // Only claim-validated evidence is added to the response's cited IDs.
+  // Prompt availability alone does not mean the model actually cited a record.
+  evidenceIds: Array.from(new Set([
+   ...claimEvidence.flatMap((item) => item.evidenceIds),
+   ...snapshot.evidencePack.evidenceIds,
+  ])).slice(0, 10),
   ...(claimEvidence.length ? { claimEvidence } : {}),
   headline: sanitizeCreatorFacingBrainCopy(output.headline),
   keyInsight: sanitizeCreatorFacingBrainCopy(output.keyInsight),
@@ -893,7 +898,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     modelIdentityStatus = servedModel ? "served_known" : "requested_known_served_not_exposed"
     questionTrace.recordModelIdentity({ provider: modelProvider, requested: requestedModel, served: servedModel, status: modelIdentityStatus })
    }
-   response = fromStructuredOutput(output, input.snapshot, [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords])
+   response = fromStructuredOutput(output, input.snapshot, [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords])
    response = { ...response, modules: formatCreatorGrowthModules(response, input.growthContext, input.userText) }
    status = "complete"
    generationPath = "model"
