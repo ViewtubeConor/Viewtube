@@ -183,6 +183,17 @@ test("Simple Auth compatibility aliases are not claimed by Account Auth", async 
       readBody,
     });
     assert.equal(logoutHandled, false, "logout compatibility route belongs to Simple Auth");
+
+    const accountIntentHandled = await handleAccountRoute({
+      req: { headers: {} },
+      res: makeResponse(),
+      method: "POST",
+      pathname: "/api/account/auth/start",
+      parsedUrl: new URL("https://viewtube.live/api/account/auth/start"),
+      json,
+      readBody,
+    });
+    assert.equal(accountIntentHandled, true, "account-intent OAuth remains owned by Account Auth");
   } finally {
     if (originalClientId === undefined) delete process.env.GOOGLE_OAUTH_CLIENT_ID;
     else process.env.GOOGLE_OAUTH_CLIENT_ID = originalClientId;
