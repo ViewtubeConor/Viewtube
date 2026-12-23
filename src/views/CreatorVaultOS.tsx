@@ -3128,14 +3128,14 @@ const CreatorVaultOS: React.FC = () => {
            <StudioLegendMultiDropdown
             className="vault-sort-state-view-dropdown"
             sizeVariant="compact"
-            label="Groups to apply"
-            accessibleLabel="Groups to apply to staged assets"
-            selectionMode="multiple"
-            value={bulkGroupIds}
-            onChange={setBulkGroupIds}
-            placeholder="NO GROUPS"
-            clearLabel="CLEAR GROUPS"
-            options={manualCollections.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
+            label="Group to apply"
+            accessibleLabel="Group to apply to staged assets"
+            selectionMode="single"
+            value={bulkGroupIds.slice(0, 1)}
+            onChange={(values) => setBulkGroupIds(values.slice(0, 1))}
+            placeholder="NO GROUP"
+            clearLabel="CLEAR GROUP"
+            options={organizationGroups.map((group) => ({ value: group.id, label: group.name.toUpperCase() }))}
            />
            <SubToolboxInnerActionButton
             label="Apply to all"
