@@ -370,7 +370,6 @@ const CreatorVaultOS: React.FC = () => {
  )
  const smartCollections = useMemo(() => listVaultSmartCollections(), [collectionRefresh])
  const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [groupRefresh])
- const selectedGroup = organizationGroups.find((group) => group.id === selectedGroupIds[0]) || null
  const selectedAssetGroupPath = useMemo(
   () => selectedAsset ? getVaultGroupPath(selectedAsset.groupId || null, listVaultGroups()) : [],
   [selectedAsset?.id, selectedAsset?.groupId, groupRefresh],
@@ -378,11 +377,6 @@ const CreatorVaultOS: React.FC = () => {
  useEffect(() => {
   setTargetGroupId(selectedAsset?.groupId || "")
  }, [selectedAsset?.id, selectedAsset?.groupId])
- useEffect(() => {
-  setGroupRenameDraft(selectedGroup?.name || "")
-  setGroupParentId(selectedGroup?.id || "")
-  setReparentParentId(selectedGroup?.parentId || "")
- }, [selectedGroup?.id, selectedGroup?.name, selectedGroup?.parentId])
  const effectiveGroupIds = selectedGroupIds
  const effectiveGroupIdsKey = effectiveGroupIds.join("|")
  const groupAllowList = useMemo(
