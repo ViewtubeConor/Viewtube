@@ -58,7 +58,7 @@ import {
 import { addGroupsToPending, addTagsToPending, createPendingVaultImport, inferVaultAssetKindFromFile, normalizeVaultTag, updatePendingVaultImport, type PendingVaultImport } from "../services/vaultImport"
 import { buildVaultTagOptions, countAssetsPerGroup, resolveGroupAllowList } from "../services/vaultLibraryFilters"
 import { setVaultAssetGroup } from "../services/vaultAssetOrganization"
-import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
+import { buildVaultGroupTree, createVaultGroup, deleteVaultGroupTree, getVaultGroup, getVaultGroupPath, listVaultGroups, renameVaultGroup, reparentVaultGroup } from "../services/vaultGroups"
 import { extractVaultFileMetadata } from "../services/vaultFileMetadata"
 import { computeVaultFileHash } from "../services/vaultFileHash"
 import { extractVaultVideoThumbnail } from "../services/vaultVideoThumbnail"
@@ -326,6 +326,7 @@ const CreatorVaultOS: React.FC = () => {
  const [groupNameDraft, setGroupNameDraft] = useState("")
  const [groupParentId, setGroupParentId] = useState("")
  const [groupRenameDraft, setGroupRenameDraft] = useState("")
+ const [targetGroupId, setTargetGroupId] = useState("")
  const [groupRefresh, setGroupRefresh] = useState(0)
  const [activeCollectionId, setActiveCollectionId] = useState<string | null>(null)
  const [taskRefresh, setTaskRefresh] = useState(0)
@@ -376,6 +377,13 @@ const CreatorVaultOS: React.FC = () => {
  const organizationGroups = useMemo(() => buildVaultGroupTree(listVaultGroups()), [groupRefresh])
  const groupCounts = useMemo(() => countAssetsPerGroup(organizationGroups, allAssets), [organizationGroups, allAssets])
  const selectedGroup = organizationGroups.find((group) => group.id === selectedGroupIds[0]) || null
+ const selectedAssetGroupPath = useMemo(
+  () => selectedAsset ? getVaultGroupPath(selectedAsset.groupId || null, listVaultGroups()) : [],
+  [selectedAsset?.id, selectedAsset?.groupId, groupRefresh],
+ )
+ useEffect(() => {
+  setTargetGroupId(selectedAsset?.groupId || "")
+ }, [selectedAsset?.id, selectedAsset?.groupId])
  useEffect(() => {
   setGroupRenameDraft(selectedGroup?.name || "")
  }, [selectedGroup?.id, selectedGroup?.name])
@@ -919,6 +927,12 @@ const CreatorVaultOS: React.FC = () => {
   setSelectedGroupIds([])
   setGroupParentId("")
   setGroupRefresh((value) => value + 1)
+ }
+
+ const saveSelectedAssetGroup = () => {
+  if (!selectedAsset) return
+  setVaultAssetGroup(selectedAsset.id, targetGroupId || null)
+  setRefreshTick((value) => value + 1)
  }
 
  const moveSelectionToGroup = () => {
@@ -3930,52 +3944,25 @@ const CreatorVaultOS: React.FC = () => {
            )}
           </div>
          </div>
-         <div>
-          <div className="mb-2 text-xs font-black uppercase opacity-60">Collection Membership</div>
-          <div className="flex flex-col gap-2">
-           {selectedCollectionMemberships.length ? selectedCollectionMemberships.map((collection) => (
-            <div key={collection.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-             <SubToolboxInnerActionButton
-              label={`${collection.role === "brand-kit" ? "★ " : ""}${collection.name}`}
-              iconName="collection"
-              tone={collection.role === "brand-kit" ? "yellow" : "cyan"}
-              onClick={() => setActiveCollectionId(collection.id)}
-             />
-             <SubToolboxInnerActionButton
-              label="Remove from Collection"
-              iconName="x"
-              tone="pink"
-              onClick={() => removeSelectedAssetFromCollection(collection.id)}
-             />
-            </div>
-           )) : (
-            <StudioTextBox size="standard" role="status" aria-live="polite">{"This asset is not in a manual collection yet."}</StudioTextBox>
-           )}
-           {manualCollections.length ? (
-            <>
-             <SubToolboxSelect
-              value={targetCollectionId}
-              aria-label="Collection for selected asset"
-              onChange={(event) => setTargetCollectionId(event.target.value)}
-             >
-              <option value="">SELECT COLLECTION</option>
-              {manualCollections.map((collection) => (
-               <option key={collection.id} value={collection.id}>
-                {collection.role === "brand-kit" ? "★ " : ""}{collection.name}
-               </option>
-              ))}
-             </SubToolboxSelect>
-             <SubToolboxInnerActionButton
-              label="Add Asset to Collection"
-              iconName="plus"
-              tone="green"
-              onClick={addSelectedAssetToCollection}
-              disabled={!targetCollectionId}
-             />
-            </>
-           ) : null}
+         <div data-vault-asset-group-assignment>
+           <div className="mb-2 text-xs font-black uppercase opacity-60">Group Placement</div>
+           <StudioTextBox size="standard" role="status">
+            {selectedAssetGroupPath.length ? selectedAssetGroupPath.map((group) => group.name).join(" / ") : "UNGROUPED"}
+           </StudioTextBox>
+           <SubToolboxSelect
+            value={targetGroupId}
+            aria-label="Group for selected asset"
+            onChange={(event) => setTargetGroupId(event.target.value)}
+           >
+            <option value="">UNGROUPED</option>
+            {organizationGroups.map((group) => (
+             <option key={group.id} value={group.id}>{`${"— ".repeat(group.depth)}${group.name}`}</option>
+            ))}
+           </SubToolboxSelect>
+           <StudioButton type="button" sizeVariant="compact" tone="accent" onClick={saveSelectedAssetGroup}>
+            Save Group Placement
+           </StudioButton>
           </div>
-         </div>
          <div>
           <div className="mb-2 text-xs font-black uppercase opacity-60">Needs Attention</div>
           {attentionReasons.length ? (
