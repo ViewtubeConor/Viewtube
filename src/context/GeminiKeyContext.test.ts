@@ -16,6 +16,12 @@ describe("Gemini API-key validation contract", () => {
     expect(source).not.toContain("Gemini could not use the validation model.");
   });
 
+  it("subscribes to shared key-vault changes so mounted consumers stay current", () => {
+    expect(source).toContain("GEMINI_KEY_UPDATED_EVENT");
+    expect(source).toContain("window.addEventListener(GEMINI_KEY_UPDATED_EVENT");
+    expect(source).toContain("window.removeEventListener(GEMINI_KEY_UPDATED_EVENT");
+  });
+
   it("uses the shared local key vault so the key is available to all Gemini consumers", () => {
     expect(source).toContain("import { getVaultKey, setVaultKey } from '../services/keyVault'");
     expect(source).toContain("getVaultKey('gemini')");
