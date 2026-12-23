@@ -1208,9 +1208,10 @@ const CreatorVaultOS: React.FC = () => {
  const createImportedRecords = (items: PendingVaultImport[], mode: "direct" | "staged") => {
   if (!items.length) return []
   const created = createImportedVaultAssets(items.map((item) => {
-   const metadataProjectId = typeof item.metadata.projectId === "string"
-    && brain.projects.some((project) => project.id === item.metadata.projectId)
-    ? item.metadata.projectId
+   const metadataProjectCandidate = item.metadata.projectId
+   const metadataProjectId = typeof metadataProjectCandidate === "string"
+    && brain.projects.some((project) => project.id === metadataProjectCandidate)
+    ? metadataProjectCandidate
     : null
    const projectId = item.projectId && brain.projects.some((project) => project.id === item.projectId)
     ? item.projectId
