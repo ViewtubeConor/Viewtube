@@ -23,6 +23,22 @@ const STATUS_LABEL: Record<CanonicalIntelligenceDatasetStatus, string> = {
  unavailable: "UNAVAILABLE",
 }
 
+export const filterBrainDatasetHealthManifest = (
+ datasets: readonly CanonicalIntelligenceDatasetManifest[],
+ query: string,
+ status: "all" | CanonicalIntelligenceDatasetStatus,
+): CanonicalIntelligenceDatasetManifest[] => {
+ const normalizedQuery = query.trim().toLowerCase()
+ return datasets.filter((dataset) => {
+  if (status !== "all" && dataset.status !== status) return false
+  if (!normalizedQuery) return true
+  return [
+   dataset.id, dataset.label, dataset.description, dataset.status,
+   ...dataset.categoryIds, ...dataset.sources, ...dataset.missingMetrics,
+   ...dataset.columns.map((column) => column.label),
+  ].join(" ").toLowerCase().includes(normalizedQuery)
+ })
+}
 const DatasetCard: React.FC<{ dataset: CanonicalIntelligenceDatasetManifest; snapshotId: string }> = ({ dataset, snapshotId }) => {
  const metrics = Object.entries(dataset.metrics).slice(0, 6)
  return (
@@ -89,16 +105,7 @@ export const BrainDatasetHealthExplorer: React.FC<Props> = ({ activeChannelId, b
   return <p className="border-2 border-black p-3 text-xs font-bold">The current VT-SYNC snapshot belongs to a different channel. Dataset details are hidden until the snapshot channel matches the active Brain channel.</p>
  }
 
- const normalizedQuery = query.trim().toLowerCase()
- const datasets = bundle.datasets.filter((dataset) => {
-  if (status !== "all" && dataset.status !== status) return false
-  if (!normalizedQuery) return true
-  return [
-   dataset.id, dataset.label, dataset.description, dataset.status,
-   ...dataset.categoryIds, ...dataset.sources, ...dataset.missingMetrics,
-   ...dataset.columns.map((column) => column.label),
-  ].join(" ").toLowerCase().includes(normalizedQuery)
- })
+ const datasets = filterBrainDatasetHealthManifest(bundle.datasets, query, status)
 
  return (
   <section data-vt-brain-dataset-health="true" className="grid w-full min-w-0 gap-3">
