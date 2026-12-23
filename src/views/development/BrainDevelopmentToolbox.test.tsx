@@ -124,6 +124,18 @@ describe("BrainDevelopmentToolbox", () => {
     expect(source).toContain("EDITING NOT ENABLED")
   })
 
+  it("mounts the trace-bound Evidence Explorer inside the existing Evidence Center", () => {
+    const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
+    const explorer = readFileSync(resolve(process.cwd(), "src/components/brain/BrainEvidenceExplorer.tsx"), "utf8")
+
+    expect(source).toContain('title="TRACE-BOUND EVIDENCE EXPLORER"')
+    expect(source).toContain("<BrainEvidenceExplorer activeChannelId={getActiveBrainControlChannel()} traces={traces} />")
+    expect(explorer).toContain("assessBrainEvidence")
+    expect(explorer).toContain('trace.channelId === activeChannelId')
+    expect(explorer).toContain("No typed evidence records were captured in this trace")
+    expect(explorer).not.toContain("refreshEvidence")
+  })
+
   it("shows the canonical evidence owner coverage and epistemic state contract", () => {
     const source = readFileSync(resolve(process.cwd(), "src/views/development/BrainDevelopmentToolbox.tsx"), "utf8")
 
