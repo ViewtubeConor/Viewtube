@@ -391,6 +391,11 @@ const CreatorVaultOS: React.FC = () => {
   setImportGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
   setBulkGroupIds((current) => current.filter((id) => liveGroupIds.has(id)))
  }, [organizationGroups])
+ useEffect(() => {
+  const liveProjectIds = new Set(brain.projects.map((project) => project.id))
+  setImportProjectIds((current) => current.filter((id) => liveProjectIds.has(id)))
+  setBulkProjectIds((current) => current.filter((id) => liveProjectIds.has(id)))
+ }, [brain.projects])
  const tasks = useMemo(() => listVaultTasks(), [taskRefresh])
  const activeVaultTasks = tasks.filter((task) => task.status === "queued" || task.status === "processing")
  const failedVaultTasks = tasks.filter((task) => task.status === "failed")
