@@ -1090,7 +1090,7 @@ const CreatorVaultOS: React.FC = () => {
  const stageFiles = async (
   files: FileList | File[] | null,
   forcedTags: string[] = [],
-  overrides: { tags?: string[]; groupIds?: string[]; projectId?: string | null; projectIds?: string[]; projectName?: string | null } = {},
+  overrides: { tags?: string[]; groupId?: string | null; groupIds?: string[]; projectId?: string | null; projectIds?: string[]; projectName?: string | null } = {},
  ) => {
   if (!files?.length) return
   const filesToStage = Array.from(files)
@@ -1928,6 +1928,7 @@ const CreatorVaultOS: React.FC = () => {
   setPendingSelectedIds((current) => current.filter((id) => id !== item.id))
   void stageFiles([file], item.tags, {
    tags: item.tags,
+   groupId: item.groupId,
    groupIds: item.groupId ? [item.groupId] : item.groupIds.slice(0, 1),
    projectId: item.projectId,
    projectIds: item.projectIds,
