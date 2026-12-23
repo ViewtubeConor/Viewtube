@@ -28,6 +28,7 @@ describe("BrainUserToolbox", () => {
     const html = renderToolbox()
 
     expect(html).toContain('data-vt-brain-destination="/ai-brain"')
+    expect(html).toContain('data-vt-brain-destination="/brain/toolbox/knowledge"')
     expect(html).toContain('data-vt-brain-destination="/brain-controls"')
     expect(html).toContain('data-vt-brain-destination="/research-lab"')
     expect(html).toContain('data-vt-brain-destination="/tools"')
