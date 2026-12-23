@@ -5,12 +5,13 @@
 import { listVaultAssets, updateVaultAsset } from "./vaultAdapter"
 import { listVaultCollections } from "./vaultManualCollections"
 import {
+  deleteVaultGroupTree,
   listVaultGroups,
   resolveExclusiveGroupIdsFromMemberships,
   seedGroupsFromManualCollections,
 } from "./vaultGroups"
 
-const FLAG_KEY = "vt_creator_vault_org_migration_v1"
+const FLAG_KEY = "vt_creator_vault_org_migration_v2"
 
 const canUseStorage = () => typeof window !== "undefined" && typeof localStorage !== "undefined"
 
@@ -24,7 +25,14 @@ export const migrateVaultOrganizationExclusiveGroups = (): {
     return { seededGroups: 0, assetsAssigned: 0, skipped: true }
   }
 
-  const collections = listVaultCollections().filter((collection) => collection.role === "standard")
+  const allCollections = listVaultCollections()
+  const brandKitIds = new Set(allCollections.filter((collection) => collection.role === "brand-kit").map((collection) => collection.id))
+  for (const asset of listVaultAssets()) {
+    if (asset.groupId && brandKitIds.has(asset.groupId)) updateVaultAsset(asset.id, { groupId: null })
+  }
+  for (const id of brandKitIds) deleteVaultGroupTree(id)
+
+  const collections = allCollections.filter((collection) => collection.role === "standard")
   const seeded = seedGroupsFromManualCollections(
     collections.map((c) => ({ id: c.id, name: c.name })),
   )
