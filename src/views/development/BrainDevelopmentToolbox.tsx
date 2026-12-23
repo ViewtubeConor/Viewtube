@@ -28,6 +28,7 @@ import { DEFAULT_BRAIN_ENGINE_CONTROLS, readBrainEngineControls } from "../../se
 import { EVIDENCE_OWNER_COVERAGE } from "../../services/brain/EvidenceProducerRegistry"
 import { BRAIN_TRACE_EVENT, listBrainTraces, type BrainTrace } from "../../services/brain/BrainTrace"
 import { EVIDENCE_EPISTEMIC_STATES } from "../../services/brain/EvidenceRecord"
+import { BrainEvidenceExplorer } from "../../components/brain/BrainEvidenceExplorer"
 import { SUBTOOLBOX_RECIPES, TOOLBOX_COMPONENT_REGISTRY } from "../../components/subtoolbox/registry"
 import { StudioInterModule, StudioTextInput, StudioTopSplitModule } from "../../studio-ui"
 
@@ -607,6 +608,9 @@ export const BrainDevelopmentToolbox: React.FC = () => {
               ))}
             </div>
             <p className="text-[10px] font-semibold leading-4 text-black/65">Missing is never zero. Stale, missing and conflicting records cannot be presented as usable current evidence. Inferred, hypothesis and estimate are not measured facts.</p>
+          </StandardModule>
+          <StandardModule title="TRACE-BOUND EVIDENCE EXPLORER" description="Inspect typed evidence records captured on an operation trace, including scope, provenance, freshness and limitations." defaultOpen>
+            <BrainEvidenceExplorer activeChannelId={getActiveBrainControlChannel()} traces={traces} />
           </StandardModule>
           <WorkbenchLink to="/ai-brain?tab=chat" title="OPEN EVIDENCE-AWARE BRAIN" description="Inspect evidence-backed answers in the existing creator workspace." />
         </StandardModule>
