@@ -84,7 +84,7 @@ export const buildYouTubeReadEvidenceRecords = (
   if (item) records.push(item)
  }
 
- const queryTerms = new Set(query.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/).filter((term) => term.length > 2))
+ const queryTerms = new Set(query.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter((term) => term.length > 2))
  const videos = snapshot.videos
   .filter((video) => video.channelId === channelId && video.videoId)
   .map((video, index) => {
