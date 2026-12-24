@@ -120,7 +120,7 @@ import { readBrainComposerDraft, writeBrainComposerDraft } from "../services/bra
 import { buildScopedCreatorAnswerEvidenceRecords, mergeCreatorAnswerEvidenceIntoPack } from "../services/brain/CreatorAnswerEvidence"
 import { buildBrainContextDisplayItems } from "../services/brain/BrainContextPresentation"
 import type { EvidenceRecord } from "../services/brain/EvidenceRecord"
-import { getPromptEvidenceIntegrityStatus, readPromptEvidenceRecords, readCreatorAnswerEvidenceRecords, type PromptEvidenceIntegrityStatus } from "../services/brain/PromptEvidenceIntegrity"
+import { getPromptEvidenceIntegrityStatus, readPromptEvidenceRecords, readCreatorAnswerEvidenceRecords, readProducerEvidenceRecords, type PromptEvidenceIntegrityStatus } from "../services/brain/PromptEvidenceIntegrity"
 import {
  BRAIN_SURFACE_SELECTION_EVENT,
  clearBrainSurfaceSelection,
@@ -1404,7 +1404,7 @@ const AIBrainCommandInterface: React.FC = () => {
      evidencePack: turn.metadata?.evidencePackSnapshot && typeof turn.metadata.evidencePackSnapshot === "object"
       ? turn.metadata.evidencePackSnapshot as AIBrainEvidencePack
       : undefined,
-     evidenceRecords: [...(readPromptEvidenceRecords(turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(turn.metadata) || [])],
+     evidenceRecords: [...(readPromptEvidenceRecords(turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(turn.metadata) || []), ...(readProducerEvidenceRecords(turn.metadata) || [])],
      evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(turn.metadata),
      readiness: turn.metadata?.dataReadinessSnapshot && typeof turn.metadata.dataReadinessSnapshot === "object"
       ? turn.metadata.dataReadinessSnapshot as AIBrainTurnReadiness

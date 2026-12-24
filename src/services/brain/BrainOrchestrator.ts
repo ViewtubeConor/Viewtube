@@ -319,7 +319,12 @@ export const fromStructuredOutput = (
   id: makeId("creator_brain_response"),
   mode,
   body: sanitizeCreatorFacingBrainCopy(output.body).slice(0, 1200),
-  evidenceIds: snapshot.evidencePack.evidenceIds.slice(0, 10),
+  // Only claim-validated evidence is added to the response's cited IDs.
+  // Prompt availability alone does not mean the model actually cited a record.
+  evidenceIds: Array.from(new Set([
+   ...claimEvidence.flatMap((item) => item.evidenceIds),
+   ...snapshot.evidencePack.evidenceIds,
+  ])).slice(0, 10),
   ...(claimEvidence.length ? { claimEvidence } : {}),
   headline: sanitizeCreatorFacingBrainCopy(output.headline),
   keyInsight: sanitizeCreatorFacingBrainCopy(output.keyInsight),
@@ -893,7 +898,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     modelIdentityStatus = servedModel ? "served_known" : "requested_known_served_not_exposed"
     questionTrace.recordModelIdentity({ provider: modelProvider, requested: requestedModel, served: servedModel, status: modelIdentityStatus })
    }
-   response = fromStructuredOutput(output, input.snapshot, [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords])
+   response = fromStructuredOutput(output, input.snapshot, [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords])
    response = { ...response, modules: formatCreatorGrowthModules(response, input.growthContext, input.userText) }
    status = "complete"
    generationPath = "model"
@@ -971,7 +976,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   }
   response = {
    ...response,
-   evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 50),
+   evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 50),
    evidenceChips: [...buildEvidenceProvenanceChips(evidenceIntelligence), ...buildCreatorAnswerEvidenceChips(renderedCreatorAnswerEvidenceRecords)],
    generationPath,
    ...(fallbackReason ? { fallbackReason } : {}),
@@ -999,7 +1004,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     servedModel,
     modelProvider,
     modelIdentityStatus,
-    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 100),
+    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 100),
     channelId: input.channelId || null,
     projectId: input.projectId || input.project?.id || null,
     contentBuildId: input.project?.contentBuildId || null,
@@ -1034,11 +1039,14 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     servedModel,
     modelProvider,
     modelIdentityStatus,
-    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 100),
+    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 100),
     evidenceRecords: renderedEvidenceRecords,
     creatorAnswerEvidenceRecords: renderedCreatorAnswerEvidenceRecords,
     creatorAnswerEvidenceRecordIds: renderedCreatorAnswerEvidenceRecords.map((record) => record.id),
     creatorAnswerEvidenceFingerprint: fingerprintBrainEvidenceRecords(renderedCreatorAnswerEvidenceRecords),
+    producerEvidenceRecords: renderedProducerEvidenceRecords,
+    producerEvidenceRecordIds: renderedProducerEvidenceRecords.map((record) => record.id),
+    producerEvidenceFingerprint: fingerprintBrainEvidenceRecords(renderedProducerEvidenceRecords),
     ...(input.retryTurnId
      ? {
        retryModelInputSnapshot: {
@@ -1047,6 +1055,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
         userText: input.userText,
         evidenceRecords: renderedEvidenceRecords,
         creatorAnswerEvidenceRecords: renderedCreatorAnswerEvidenceRecords,
+        producerEvidenceRecords: renderedProducerEvidenceRecords,
        },
       }
      : {
@@ -1056,6 +1065,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
         userText: input.userText,
         evidenceRecords: renderedEvidenceRecords,
         creatorAnswerEvidenceRecords: renderedCreatorAnswerEvidenceRecords,
+        producerEvidenceRecords: renderedProducerEvidenceRecords,
        },
       }),
     evidenceRecordQuality: renderedEvidenceRecords.length
@@ -1101,7 +1111,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   const fallbackResponse = buildFallback(input.userText, input.snapshot, input.growthContext)
   const response = {
    ...fallbackResponse,
-   evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 50),
+   evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 50),
    evidenceChips: [...buildEvidenceProvenanceChips(evidenceIntelligence), ...buildCreatorAnswerEvidenceChips(renderedCreatorAnswerEvidenceRecords)],
    generationPath,
    fallbackReason,
@@ -1136,7 +1146,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     servedModel,
     modelProvider,
     modelIdentityStatus,
-    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 100),
+    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 100),
     channelId: input.channelId || null,
     projectId: input.projectId || input.project?.id || null,
     contentBuildId: input.project?.contentBuildId || null,
@@ -1170,11 +1180,14 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     servedModel,
     modelProvider,
     modelIdentityStatus,
-    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords].map((record) => record.id).slice(0, 100),
+    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 100),
     evidenceRecords: renderedEvidenceRecords,
     creatorAnswerEvidenceRecords: renderedCreatorAnswerEvidenceRecords,
     creatorAnswerEvidenceRecordIds: renderedCreatorAnswerEvidenceRecords.map((record) => record.id),
     creatorAnswerEvidenceFingerprint: fingerprintBrainEvidenceRecords(renderedCreatorAnswerEvidenceRecords),
+    producerEvidenceRecords: renderedProducerEvidenceRecords,
+    producerEvidenceRecordIds: renderedProducerEvidenceRecords.map((record) => record.id),
+    producerEvidenceFingerprint: fingerprintBrainEvidenceRecords(renderedProducerEvidenceRecords),
     evidenceRecordQuality: renderedEvidenceRecords.length
      ? buildBrainEvidenceRecordQuality(renderedEvidenceRecords, { expectedChannelId: input.channelId })
      : null,

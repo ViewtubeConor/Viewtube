@@ -10,6 +10,7 @@ import type { StructuredBrainModelOutput } from "../gemini"
 import {
  BRAIN_MODEL_TIMEOUT_MS,
  BRAIN_REPAIR_TIMEOUT_MS,
+ fromStructuredOutput,
  runBrainTurn,
  validateBrainResponse,
 } from "../brain/BrainOrchestrator"
@@ -49,6 +50,33 @@ const nicheProfile = {
 }
 
 describe("BrainOrchestrator", () => {
+ it("links validated producer evidence to numeric answer claims", () => {
+  const snapshot = makeSnapshot()
+  const producerRecord = {
+   id: "producer:metadata-change:video-1",
+   value: { views: 42 },
+  } as any
+  const response = fromStructuredOutput({
+   headline: "A measured result",
+   keyInsight: "The sample reached 42 views.",
+   body: "The sample reached 42 views.",
+   mode: "analytics_diagnosis",
+   modules: [],
+   actions: [],
+   claimEvidence: [{
+    claim: "The sample reached 42 views.",
+    evidenceIds: [producerRecord.id],
+   }],
+  } as StructuredBrainModelOutput, snapshot, [producerRecord])
+
+  expect(response.claimEvidence).toEqual([{
+   claim: "The sample reached 42 views.",
+   evidenceIds: [producerRecord.id],
+   verification: "direct_value_match",
+  }])
+  expect(response.evidenceIds).toContain(producerRecord.id)
+ })
+
  it("persists one structured, channel-specific turn through the governed pipeline", async () => {
   const snapshot = makeSnapshot()
   const growthContext = buildCreatorGrowthContext(snapshot, [], [])
