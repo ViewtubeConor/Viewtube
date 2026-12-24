@@ -1,4 +1,56 @@
-import { VIEWTUBE_TOOL_CAPABILITIES, type ViewTubeToolCapability } from "./viewTubeToolChains"
+import {
+  VIEWTUBE_TOOL_CAPABILITIES,
+  getViewTubeToolCapability,
+  type ViewTubeToolCapability,
+} from "./viewTubeToolChains"
+
+/**
+ * Super Tool work-surface IDs are not tool-chain receiver IDs. Brain workflow
+ * recipes name Super Tools; live ActionPackets must land on an existing
+ * operational receiver without merging the two registries.
+ */
+export const SUPER_TOOL_HANDOFF_RECEIVER_ALIASES: Readonly<Record<string, string>> = {
+  "audience-loop-studio": "comment-responder",
+  "creator-canvas-os": "hook-generator",
+  "packaging-lab-pro": "packaging-lab-pro",
+  "project-command-kanban": "project-calendar",
+  "timeline-asset-vault-dock": "vault",
+  "motion-scene-builder": "video-editor",
+  "creator-vault-os": "vault",
+  "shorts-extraction-studio": "video-manager",
+  "retention-autopsy-experiment-engine": "content-analysis",
+}
+
+export const resolveHandoffReceiverId = (destinationId: string): string | null => {
+  const trimmed = destinationId.trim()
+  if (!trimmed) return null
+  if (getViewTubeToolCapability(trimmed)) return trimmed
+  const alias = SUPER_TOOL_HANDOFF_RECEIVER_ALIASES[trimmed]
+  return alias && getViewTubeToolCapability(alias) ? alias : null
+}
+
+export interface ViewTubeHandoffReceiverContract {
+  destinationId: string
+  receiverId: string
+  capability: ViewTubeToolCapability
+  mounted: boolean
+}
+
+export const getHandoffReceiverContract = (
+  destinationId: string,
+  mounts: readonly ViewTubeHandoffReceiverMount[] = VIEWTUBE_MOUNTED_HANDOFF_RECEIVERS,
+): ViewTubeHandoffReceiverContract | null => {
+  const receiverId = resolveHandoffReceiverId(destinationId)
+  if (!receiverId) return null
+  const capability = getViewTubeToolCapability(receiverId)
+  if (!capability) return null
+  return {
+    destinationId,
+    receiverId,
+    capability,
+    mounted: mounts.some((mount) => mount.toolId === receiverId),
+  }
+}
 
 export interface ViewTubeHandoffReceiverMount {
   toolId: string
