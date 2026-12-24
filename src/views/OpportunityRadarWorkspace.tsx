@@ -1,6 +1,6 @@
 import React from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowUpRight, Compass, FileSearch, ShieldCheck } from "lucide-react"
+import { ArrowUpRight, Compass, ShieldCheck } from "lucide-react"
 import { useDashboardData } from "./dashboard/useDashboardData"
 import { DASHBOARD_WIDGET_BY_ID } from "./dashboard/WidgetRegistry"
 import { OpportunityRadarWidget } from "./dashboard/widgets/OpportunityRadarWidget"
