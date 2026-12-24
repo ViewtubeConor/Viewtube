@@ -59,6 +59,7 @@ const record = (input: {
 export const buildYouTubeReadEvidenceRecords = (
  snapshot: YouTubeReadEvidenceSnapshot,
  expectedChannelId: string,
+ query = "",
 ): EvidenceRecord[] => {
  const channelId = String(expectedChannelId || "").trim()
  if (!channelId || !snapshot.channel || snapshot.channel.channelId !== channelId) return []
@@ -83,11 +84,20 @@ export const buildYouTubeReadEvidenceRecords = (
   if (item) records.push(item)
  }
 
+ const queryTerms = new Set(query.toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/).filter((term) => term.length > 2))
  const videos = snapshot.videos
   .filter((video) => video.channelId === channelId && video.videoId)
-  .slice()
-  .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))
+  .map((video, index) => {
+   const searchable = [video.title, video.description, ...(video.tags || []), video.categoryName, video.format]
+    .filter(Boolean).join(" ").toLocaleLowerCase()
+   const relevance = [...queryTerms].reduce((score, term) => score + (searchable.includes(term) ? 1 : 0), 0)
+   return { video, index, relevance }
+  })
+  .sort((left, right) => right.relevance - left.relevance
+   || right.video.publishedAt.localeCompare(left.video.publishedAt)
+   || left.index - right.index)
   .slice(0, 12)
+  .map(({ video }) => video)
  for (const video of videos) {
   const fields: Array<[string, unknown]> = [
    ["video_title", video.title],
