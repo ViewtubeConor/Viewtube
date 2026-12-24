@@ -5,8 +5,10 @@ import { VIEWTUBE_TOOL_CAPABILITIES } from "./viewTubeToolChains"
 import {
   VIEWTUBE_MOUNTED_HANDOFF_RECEIVERS,
   checkHandoffReceiverCoverage,
+  getHandoffReceiverContract,
   listMissingHandoffReceivers,
   listRegisteredHandoffReceiverIds,
+  resolveHandoffReceiverId,
 } from "./viewTubeHandoffReceivers"
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8")
@@ -56,5 +58,16 @@ describe("ViewTube handoff receiver coverage", () => {
       expect(coverage.complete).toBe(true)
       expect(coverage.report).toContain("none")
     }
+  })
+
+  it("resolves Brain recipe Super Tool destinations onto existing tool-chain receiver contracts", () => {
+    expect(resolveHandoffReceiverId("creator-canvas-os")).toBe("hook-generator")
+    expect(resolveHandoffReceiverId("packaging-lab-pro")).toBe("packaging-lab-pro")
+    expect(resolveHandoffReceiverId("project-command-kanban")).toBe("project-calendar")
+    expect(resolveHandoffReceiverId("timeline-asset-vault-dock")).toBe("vault")
+    expect(resolveHandoffReceiverId("motion-scene-builder")).toBe("video-editor")
+    expect(getHandoffReceiverContract("packaging-lab-pro")?.mounted).toBe(true)
+    expect(getHandoffReceiverContract("timeline-asset-vault-dock")?.capability.accepts).toContain("asset")
+    expect(getHandoffReceiverContract("not-a-destination")).toBeNull()
   })
 })

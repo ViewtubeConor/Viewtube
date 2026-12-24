@@ -299,8 +299,8 @@ export const STUDIO_HUB_CAPABILITY_MAP: readonly StudioHubCapabilityMapEntry[] =
       "/graphs/shorts-retention",
       "/packaging-lab-pro",
     ],
-    superToolIds: ["retention-autopsy-experiment-engine", "packaging-lab-pro"],
-    toolChainIds: ["tactic-to-experiment", "packaging-lab-pro", "tactics-engine"],
+    superToolIds: ["retention-autopsy-experiment-engine", "packaging-lab-pro", "project-command-kanban"],
+    toolChainIds: ["tactic-to-experiment", "packaging-lab-pro", "tactics-engine", "project-calendar"],
     serviceOwners: [
       "src/services/longformOptimizationComparison.ts",
       "src/services/analytics-canon/metricComparability.ts",
@@ -325,6 +325,10 @@ export const STUDIO_HUB_CAPABILITY_MAP: readonly StudioHubCapabilityMapEntry[] =
       {
         path: "src/features/creator-engagement/audiencePulse.ts",
         note: "Audience Pulse records that Experiment Lab is not a registered handoff receiver.",
+      },
+      {
+        path: "src/services/brain/BrainWorkflowRecipes.ts",
+        note: "retentionToProjectRevision hands retention findings to project-command-kanban, which maps onto the project-calendar receiver.",
       },
     ],
   },
