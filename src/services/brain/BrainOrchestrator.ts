@@ -591,6 +591,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
  // exact snapshot so niche research cannot cause evidence to drift within one turn.
  const evidenceIntake = await resolveBrainEvidenceIntake({
   channelId: String(input.channelId || ""),
+  userText: input.userText,
   projectId: creatorContext?.project?.projectId || null,
   contentBuildId: creatorContext?.project?.contentBuildId || null,
   project: creatorContext?.project || null,
