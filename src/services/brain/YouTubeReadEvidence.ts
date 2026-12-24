@@ -100,8 +100,15 @@ export const buildYouTubeReadEvidenceRecords = (
  const videos = snapshot.videos
   .filter((video) => video.channelId === channelId && video.videoId)
   .map((video, index) => {
-   const searchable = [video.title, video.description, ...(video.tags || []), video.categoryName, video.format]
-    .filter(Boolean).join(" ").toLocaleLowerCase()
+   const searchable = [
+    video.title,
+    video.description,
+    video.fullDescription,
+    ...(video.tags || []),
+    video.categoryName,
+    video.format,
+    ...(video.topicDetails?.topicNames || []),
+   ].filter(Boolean).join(" ").toLocaleLowerCase()
    const relevance = [...queryTerms].reduce((score, term) => score + (searchable.includes(term) ? 1 : 0), 0)
    return { video, index, relevance }
   })
