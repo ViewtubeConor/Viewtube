@@ -126,20 +126,17 @@ const defaultSaveCompressed = async (input: {
   result: AnalysisCompressionResult
 }): Promise<VaultAsset> => {
   const outputName = `${input.asset.name.replace(/\.[^.]+$/, "")}-compressed.mp4`
-  let binaryStoreId: string | null = null
-  try {
-    const binary = await saveVaultMediaBinary({
-      blob: input.result.file,
-      name: outputName,
-      mimeType: input.result.mimeType || "video/mp4",
-      sourceAssetId: input.asset.id,
-      operation: "compress-analysis",
-      parameters: { compressionProfile: input.result.compressionProfile },
-    })
-    binaryStoreId = binary.id
-  } catch {
-    binaryStoreId = null
-  }
+  // Durable storage must succeed before the derivative is registered; a failure here
+  // propagates to the action's error handler instead of producing an object-URL-only asset.
+  const binary = await saveVaultMediaBinary({
+    blob: input.result.file,
+    name: outputName,
+    mimeType: input.result.mimeType || "video/mp4",
+    sourceAssetId: input.asset.id,
+    operation: "compress-analysis",
+    parameters: { compressionProfile: input.result.compressionProfile },
+  })
+  const binaryStoreId = binary.id
   const previewUrl = typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
     ? URL.createObjectURL(input.result.file)
     : null
@@ -164,8 +161,8 @@ const defaultSaveCompressed = async (input: {
       compressedBytes: input.result.compressedBytes,
       byteSize: input.result.compressedBytes,
       lifecycle: "CANDIDATE",
-      storage: binaryStoreId ? "indexeddb-local" : "browser-object-url",
-      durableAcrossReloads: Boolean(binaryStoreId),
+      storage: "indexeddb-local",
+      durableAcrossReloads: true,
     },
   })
 }
