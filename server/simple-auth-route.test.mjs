@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import crypto from "node:crypto";
 import test from "node:test";
+import { createAccountSession, deleteAccountRecord, getSessionUserId, resolveGoogleAccount } from "./account-store.mjs";
 import {
   expectedSimpleAuthMethod,
   resolveSimpleAuthOperation,
@@ -84,6 +86,14 @@ test("Simple Auth logout rejects cross-site POSTs before clearing the session co
   delete process.env.ACCOUNT_PUBLIC_ORIGIN;
   process.env.VIEWTUBE_PUBLIC_ORIGIN = "https://viewtube.live";
 
+  const unique = crypto.randomUUID();
+  const userId = await resolveGoogleAccount({
+    googleSubject: `simple-auth-csrf-${unique}`,
+    email: `simple-auth-csrf-${unique}@example.test`,
+    displayName: "Logout CSRF Test",
+    intent: "sign_up",
+  });
+  const session = await createAccountSession(userId);
   let status = 0;
   let headers = {};
   const res = {
@@ -96,7 +106,7 @@ test("Simple Auth logout rejects cross-site POSTs before clearing the session co
 
   try {
     const handled = await routeSimpleAuth({
-      req: { headers: { origin: "https://attacker.example", cookie: "vt_session=victim" } },
+      req: { headers: { origin: "https://attacker.example", cookie: `vt_session=${encodeURIComponent(session.token)}` } },
       res,
       method: "POST",
       pathname: "/api/auth/logout",
@@ -106,7 +116,9 @@ test("Simple Auth logout rejects cross-site POSTs before clearing the session co
     assert.equal(handled, true);
     assert.equal(status, 403);
     assert.equal(headers["Set-Cookie"], undefined);
+    assert.equal(await getSessionUserId(session.token), userId, "rejected cross-site logout must leave the valid session active");
   } finally {
+    await deleteAccountRecord(userId);
     if (originalNodeEnv === undefined) delete process.env.NODE_ENV;
     else process.env.NODE_ENV = originalNodeEnv;
     if (originalPublicOrigin === undefined) delete process.env.ACCOUNT_PUBLIC_ORIGIN;
