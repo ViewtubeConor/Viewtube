@@ -27,12 +27,13 @@ const evidenceIdsFor = (
   records: ChannelContextGraphEvidenceReference[],
   sourceRef: string,
   expectedChannelId?: string | null,
+  owner = "creator-confirmed",
 ): string[] => {
   const scope = String(expectedChannelId || "").trim()
   if (!scope) return []
   return records
     .filter((record) =>
-      record.owner === "creator-confirmed"
+      record.owner === owner
       && record.channelId === scope
       && record.sourceRef === sourceRef
       && Boolean(record.id.trim()),
@@ -56,7 +57,10 @@ export function buildChannelContextGraph(
     id: "channel",
     type: "channel",
     label: channelName,
-    evidenceIds: evidenceIdsFor(evidenceRecords, "ai-brain-context:channelContext.identity.name", expectedChannelId),
+    evidenceIds: [
+      ...evidenceIdsFor(evidenceRecords, "ai-brain-context:channelContext.identity.name", expectedChannelId),
+      ...evidenceIdsFor(evidenceRecords, `youtube-data-api:channels/${String(expectedChannelId || "").trim()}`, expectedChannelId, "youtube-read"),
+    ],
   })
 
   const seen = new Set<string>(["channel"])
