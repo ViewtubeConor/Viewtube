@@ -872,6 +872,8 @@ export interface MicroPoll {
 
 export interface AuthState {
  isAuthenticated: boolean
+ /** Explicit Google/YouTube connection state from the canonical account snapshot. */
+ googleConnected?: boolean
  channelId?: string | null
  channelName: string | null
  channelHandle: string | null
