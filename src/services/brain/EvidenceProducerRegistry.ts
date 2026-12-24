@@ -2,7 +2,6 @@ import type { AiBrainContext } from "../aiBrainContext"
 import type { CanonicalIntelligenceEvidenceBundle } from "../analytics-canon"
 import type { AlgorithmProjectContext } from "./AlgorithmIntelligenceOrchestrator"
 import type { BrainOutcomeRecord } from "./BrainOutcomeLedger"
-import type { EvidenceRecord as CanonicalEvidenceRecord } from "./EvidenceRecord"
 import {
  creatorConfirmedEvidenceProducer,
  runEvidenceProducer,
@@ -48,7 +47,7 @@ export const EVIDENCE_OWNER_COVERAGE: Record<EvidenceOwner, EvidenceOwnerCoverag
  "comments": { status: "deferred", registryId: "EV-03", reason: "Privacy controls, redaction and the capture-to-delete path must be verified first." },
  "transcript": { status: "deferred", registryId: "EV-04", reason: "Transcript storage owner not yet traced; same privacy gate as comments." },
  "research": { status: "live", registryId: "EV-10", producerFile: "src/services/brain/ResearchEvidence.ts", testFile: "src/services/brain/__tests__/ResearchEvidence.test.ts", reason: "Grounded external research with citation ownership projected as channel-less KNOWN records; records support audit and assessment, not channel performance claims." },
- "youtube-read": { status: "deferred", registryId: "EV-11", reason: "Decide whether direct YouTube reads fold into analytics-canon before building a producer." },
+ "youtube-read": { status: "live", registryId: "EV-11", producerFile: "src/services/brain/YouTubeReadEvidence.ts", testFile: "src/services/brain/__tests__/YouTubeReadEvidence.test.ts", reason: "Canonical imported YouTube channel metadata, recent video catalog metadata and playlists are projected from the channel-scoped IndexedDB sync stores; analytics metrics remain owned by analytics-canon." },
 }
 
 const OWNER_ORDER = Object.keys(EVIDENCE_OWNER_COVERAGE) as EvidenceOwner[]
@@ -82,7 +81,7 @@ export interface EvidenceProducerInputs {
  metadataChanges?: readonly MetadataChangeEvidenceInput[] | null
  vault?: VaultEvidenceInput | null
  research?: ResearchEvidenceInput | null
- youtubeRead?: readonly CanonicalEvidenceRecord[] | null
+ youtubeRead?: readonly EvidenceRecord[] | null
 }
 
 /**
