@@ -1127,7 +1127,7 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
      const { refreshTokenIfExpired } = await import("../services/youtube/youtubeApiClient")
      const token = await refreshTokenIfExpired()
      if (!token || cancelled) return
-    setAuthStateRaw((prev) => ({ ...prev, isAuthenticated: true }))
+    setAuthStateRaw((prev) => ({ ...prev, isAuthenticated: true, googleConnected: true }))
     startTransition(() => { hydrateAuthStateFromAnalyticsCache() })
     setChannelBootPhase("ready")
    } catch {
