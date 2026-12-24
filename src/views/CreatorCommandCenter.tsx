@@ -160,8 +160,8 @@ const CreatorCommandCenter: React.FC = () => {
           <h2 className="text-sm font-black uppercase tracking-wider text-black">Workspaces and next actions</h2>
         </div>
         <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          <ActionCard title="Content pipeline" description="Inspect canonical ContentBuild stages and blockers." to="/projects" icon={<Workflow size={20} />} />
-          <ActionCard title="Opportunity radar" description="Find evidence-backed follow-up and refresh candidates." to="/" icon={<Radar size={20} />} />
+          <ActionCard title="Content pipeline" description="Inspect canonical ContentBuild stages and blockers." to="/content-pipeline" icon={<Workflow size={20} />} />
+          <ActionCard title="Opportunity radar" description="Find evidence-backed follow-up and refresh candidates." to="/opportunity-radar" icon={<Radar size={20} />} />
           <ActionCard title="Research workbench" description="Continue source-led research and project preparation." to="/research-lab" icon={<Layers3 size={20} />} />
           <ActionCard title="Studio" description="Open creation, packaging and publishing tools." to="/studio" icon={<Boxes size={20} />} />
           <ActionCard title="Analytics" description="Inspect channel metrics and their source coverage." to="/analytics" icon={<Activity size={20} />} />
