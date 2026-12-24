@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react"
+import React, { useEffect, useMemo, useRef, useState } from "react"
 import { Sparkles } from "lucide-react"
 import { StudioSpectrumTag, StudioTextBox } from "../../studio-ui/primitives/StudioControls"
 import { SubToolboxInnerActionButton } from "../Toolbox"
@@ -23,7 +23,7 @@ import { isVaultLocalTranscriptEligible, runVaultLocalTranscriptTask } from "../
 import {
   formatVaultMediaBytes,
   formatVaultMediaRequestError,
-  VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES,
+  VERCEL_CLIENT_UPLOAD_LIMIT_BYTES,
   vaultRequestBodyTooLargeError,
 } from "../../services/vaultMediaRequestErrors"
 
@@ -39,6 +39,10 @@ export type VaultAiMediaActionStates = Record<VaultAiMediaActionId, VaultAiMedia
 
 const mimeOf = (asset: Pick<VaultAsset, "kind" | "mimeType">) => String(asset.mimeType || "").toLowerCase()
 
+const TRANSCRIBE_MIME = new Set(["audio/mpeg", "audio/mp3", "audio/mp4", "audio/m4a", "audio/x-m4a", "audio/wav", "audio/x-wav", "audio/wave", "audio/webm", "audio/ogg", "audio/flac", "audio/aac", "video/mp4", "video/quicktime", "video/webm", "video/x-matroska", "video/ogg", "video/mpeg"])
+const VISION_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic", "image/heif"])
+const COMPRESS_MIME = new Set(["video/mp4", "video/quicktime", "video/webm", "video/x-matroska", "audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/mp4", "audio/x-m4a", "audio/aac", "audio/ogg", "audio/webm"])
+
 export const isVaultAiMediaImageAsset = (asset: Pick<VaultAsset, "kind" | "mimeType">): boolean =>
   asset.kind === "image" || mimeOf(asset).startsWith("image/")
 
@@ -47,11 +51,16 @@ export const isVaultAiMediaCompressibleAsset = (asset: Pick<VaultAsset, "kind" |
   return asset.kind === "video" || asset.kind === "audio" || mime.startsWith("video/") || mime.startsWith("audio/")
 }
 
+const unsupportedMimeReason = (mime: string, allowed: Set<string>, action: string): string | undefined => {
+  if (!mime || allowed.has(mime)) return undefined
+  return `${action} does not accept ${mime}.`
+}
+
 const tighterLimit = (capabilityMax?: number): number => {
   if (typeof capabilityMax === "number" && Number.isFinite(capabilityMax) && capabilityMax > 0) {
-    return Math.min(capabilityMax, VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES)
+    return Math.min(capabilityMax, VERCEL_CLIENT_UPLOAD_LIMIT_BYTES)
   }
-  return VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES
+  return VERCEL_CLIENT_UPLOAD_LIMIT_BYTES
 }
 
 const oversizeReason = (sourceBytes: number | null | undefined, maxBytes: number): string | undefined => {
@@ -74,25 +83,29 @@ export const resolveVaultAiMediaActionStates = (input: {
 
   const transcribeLimit = tighterLimit(capabilities.transcription.maxBytes)
   const visionLimit = tighterLimit(capabilities.visionTags.maxBytes)
-  const compressLimit = VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES
+  const compressLimit = VERCEL_CLIENT_UPLOAD_LIMIT_BYTES
+  const mime = mimeOf(asset)
 
   let transcribeReason: string | undefined
   if (!transcribeVisible) transcribeReason = "Only audio or video assets can be transcribed."
+  else if (unsupportedMimeReason(mime, TRANSCRIBE_MIME, "Transcription")) transcribeReason = unsupportedMimeReason(mime, TRANSCRIBE_MIME, "Transcription")
   else if (checking) transcribeReason = checkingReason
   else if (!capabilities.transcription.available) transcribeReason = capabilities.transcription.reason || "Transcription is unavailable."
-  else if ((asset.kind === "video" || mimeOf(asset).startsWith("video/")) && capabilities.transcription.videoInput === false) {
+  else if ((asset.kind === "video" || mime.startsWith("video/")) && capabilities.transcription.videoInput === false) {
     transcribeReason = capabilities.videoProcessor.reason
       || "FFmpeg is required on the API server to transcribe video files."
   } else transcribeReason = oversizeReason(sourceBytes, transcribeLimit)
 
   let suggestReason: string | undefined
   if (!suggestVisible) suggestReason = "Tag suggestions accept image assets."
+  else if (unsupportedMimeReason(mime, VISION_MIME, "Tag suggestions")) suggestReason = unsupportedMimeReason(mime, VISION_MIME, "Tag suggestions")
   else if (checking) suggestReason = checkingReason
   else if (!capabilities.visionTags.available) suggestReason = capabilities.visionTags.reason || "Tag suggestions are unavailable."
   else suggestReason = oversizeReason(sourceBytes, visionLimit)
 
   let compressReason: string | undefined
   if (!compressVisible) compressReason = "Compression accepts audio or video assets."
+  else if (unsupportedMimeReason(mime, COMPRESS_MIME, "Compression")) compressReason = unsupportedMimeReason(mime, COMPRESS_MIME, "Compression")
   else if (checking) compressReason = checkingReason
   else if (!capabilities.videoProcessor.available) {
     compressReason = capabilities.videoProcessor.reason
@@ -125,36 +138,32 @@ const defaultSaveCompressed = async (input: {
   asset: VaultAsset
   result: AnalysisCompressionResult
 }): Promise<VaultAsset> => {
-  const outputName = `${input.asset.name.replace(/\.[^.]+$/, "")}-compressed.mp4`
-  let binaryStoreId: string | null = null
-  try {
-    const binary = await saveVaultMediaBinary({
-      blob: input.result.file,
-      name: outputName,
-      mimeType: input.result.mimeType || "video/mp4",
-      sourceAssetId: input.asset.id,
-      operation: "compress-analysis",
-      parameters: { compressionProfile: input.result.compressionProfile },
-    })
-    binaryStoreId = binary.id
-  } catch {
-    binaryStoreId = null
-  }
+  const audioSource = input.asset.kind === "audio" || mimeOf(input.asset).startsWith("audio/")
+  const outputName = `${input.asset.name.replace(/\.[^.]+$/, "")}-compressed.${audioSource ? "m4a" : "mp4"}`
+  const mimeType = audioSource ? "audio/mp4" : (input.result.mimeType || "video/mp4")
+  const binary = await saveVaultMediaBinary({
+    blob: input.result.file,
+    name: outputName,
+    mimeType,
+    sourceAssetId: input.asset.id,
+    operation: "compress-analysis",
+    parameters: { compressionProfile: input.result.compressionProfile },
+  })
   const previewUrl = typeof URL !== "undefined" && typeof URL.createObjectURL === "function"
     ? URL.createObjectURL(input.result.file)
     : null
   return createImportedVaultAsset({
     name: outputName,
-    kind: "video",
+    kind: audioSource ? "audio" : "video",
     projectId: input.asset.projectId,
     projectName: input.asset.projectName,
     toolId: "creator-vault-os",
     url: previewUrl,
     previewUrl,
-    mimeType: input.result.mimeType || "video/mp4",
+    mimeType,
     tags: [...new Set([...(input.asset.tags || []), "compressed", "derivative"])],
     metadata: {
-      binaryStoreId,
+      binaryStoreId: binary.id,
       derivativeOfAssetId: input.asset.id,
       sourceAssetId: input.asset.id,
       parentAssetIds: [input.asset.id],
@@ -164,8 +173,8 @@ const defaultSaveCompressed = async (input: {
       compressedBytes: input.result.compressedBytes,
       byteSize: input.result.compressedBytes,
       lifecycle: "CANDIDATE",
-      storage: binaryStoreId ? "indexeddb-local" : "browser-object-url",
-      durableAcrossReloads: Boolean(binaryStoreId),
+      storage: "indexeddb-local",
+      durableAcrossReloads: true,
     },
   })
 }
@@ -185,6 +194,8 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
   const [status, setStatus] = useState("")
   const [error, setError] = useState("")
   const [suggestion, setSuggestion] = useState<SuggestionState | null>(null)
+  const activeAssetIdRef = useRef(asset.id)
+  activeAssetIdRef.current = asset.id
 
   useEffect(() => {
     let cancelled = false
@@ -196,16 +207,21 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
   }, [fetchImpl, asset.id])
 
   useEffect(() => {
+    return () => { activeAssetIdRef.current = "" }
+  }, [])
+
+  useEffect(() => {
     let cancelled = false
     const known = typeof asset.metadata?.byteSize === "number" ? asset.metadata.byteSize : null
     setSourceBytes(known)
+    if (known != null) return
     void loadSource(asset, fetchImpl).then((blob) => {
       if (!cancelled) setSourceBytes(blob.size)
     }).catch(() => {
-      if (!cancelled && known == null) setSourceBytes(null)
+      if (!cancelled) setSourceBytes(null)
     })
     return () => { cancelled = true }
-  }, [asset, fetchImpl, loadSource])
+  }, [asset.id, asset.kind, asset.mimeType, asset.url, asset.previewUrl, asset.metadata?.byteSize, asset.metadata?.binaryStoreId, asset.metadata?.serverBinaryId, fetchImpl, loadSource])
 
   const actions = useMemo(
     () => resolveVaultAiMediaActionStates({ asset, capabilities, sourceBytes }),
@@ -240,25 +256,31 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
     }
     setStatus(`Transcript saved as ${result.asset.name}. The original asset was not changed.`)
     onAssetChanged?.()
-    onSelectAsset?.(result.asset.id)
+    if (activeAssetIdRef.current === asset.id) onSelectAsset?.(result.asset.id)
   })
 
   const suggestTags = () => runGuarded("suggest-tags", async () => {
     setSuggestion({ proposal: null, description: "", status: "loading", message: "Requesting tag suggestions…" })
-    const response = await requestVaultTagSuggestions(asset, fetchImpl)
-    const proposal = proposeVaultMetadataSuggestions(asset, {
-      tags: response.tags.filter((tag) => !(asset.tags || []).includes(tag)),
-      metadata: response.description ? { aiDescription: response.description, aiDescriptionSource: response.source } : {},
-    })
-    setSuggestion({
-      proposal,
-      description: response.description,
-      status: "ready",
-      message: proposal.tags.length
-        ? "Review the proposal. Nothing is applied until you accept it."
-        : "No new tags were suggested for this asset.",
-    })
-    setStatus("Tag suggestions are proposals only. Accept them to update this asset.")
+    try {
+      const response = await requestVaultTagSuggestions(asset, fetchImpl)
+      const proposal = proposeVaultMetadataSuggestions(asset, {
+        tags: response.tags.filter((tag) => !(asset.tags || []).includes(tag)),
+        metadata: response.description ? { aiDescription: response.description, aiDescriptionSource: response.source } : {},
+      })
+      const hasProposal = proposal.tags.length > 0 || Object.keys(proposal.metadata).length > 0
+      setSuggestion({
+        proposal,
+        description: response.description,
+        status: "ready",
+        message: hasProposal
+          ? "Review the proposal. Nothing is applied until you accept it."
+          : "No new tags were suggested for this asset.",
+      })
+      setStatus("Tag suggestions are proposals only. Accept them to update this asset.")
+    } catch (caught) {
+      setSuggestion(null)
+      throw caught
+    }
   })
 
   const acceptSuggestions = () => {
@@ -284,7 +306,7 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
 
   const compress = () => runGuarded("compress", async () => {
     const blob = await loadSource(asset, fetchImpl)
-    if (blob.size > VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES) {
+    if (blob.size > VERCEL_CLIENT_UPLOAD_LIMIT_BYTES) {
       throw vaultRequestBodyTooLargeError(blob.size)
     }
     const file = new File([blob], asset.name || "vault-asset", { type: blob.type || asset.mimeType || "application/octet-stream" })
@@ -294,7 +316,7 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
       `Compressed ${formatVaultMediaBytes(result.originalBytes)} → ${formatVaultMediaBytes(result.compressedBytes)}. Saved as ${created.name}. The original asset was not changed.`,
     )
     onAssetChanged?.()
-    onSelectAsset?.(created.id)
+    if (activeAssetIdRef.current === asset.id) onSelectAsset?.(created.id)
   })
 
   const visibleActions = (["transcribe", "suggest-tags", "compress"] as VaultAiMediaActionId[]).filter((id) => actions[id].visible)
@@ -366,16 +388,20 @@ export const VaultAiMediaActionBar: React.FC<VaultAiMediaActionBarProps> = ({
         <div role="status" aria-live="polite" className="flex flex-col gap-2" data-vault-ai-tag-proposal>
           <div className="text-[11px] font-bold opacity-75">{suggestion.message}</div>
           {suggestion.description ? <div className="text-xs">{suggestion.description}</div> : null}
-          {suggestion.proposal?.tags.length ? (
+          {suggestion.proposal && (suggestion.proposal.tags.length > 0 || Object.keys(suggestion.proposal.metadata).length > 0) ? (
             <>
-              <div className="flex flex-wrap gap-1">
-                {suggestion.proposal.tags.map((tag) => <StudioSpectrumTag key={tag} label={tag} spectrumKey={tag} />)}
-              </div>
+              {suggestion.proposal.tags.length ? (
+                <div className="flex flex-wrap gap-1">
+                  {suggestion.proposal.tags.map((tag) => <StudioSpectrumTag key={tag} label={tag} spectrumKey={tag} />)}
+                </div>
+              ) : null}
               <div className="grid grid-cols-2 gap-2">
                 <SubToolboxInnerActionButton label="Accept Suggestions" iconName="checklist" tone="green" onClick={acceptSuggestions} />
                 <SubToolboxInnerActionButton label="Dismiss" iconName="x" tone="pink" onClick={() => setSuggestion(null)} />
               </div>
             </>
+          ) : suggestion.status === "ready" ? (
+            <SubToolboxInnerActionButton label="Dismiss" iconName="x" tone="pink" onClick={() => setSuggestion(null)} />
           ) : null}
         </div>
       ) : null}

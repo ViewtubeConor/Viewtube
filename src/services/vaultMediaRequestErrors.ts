@@ -7,6 +7,9 @@
 
 /** Matches `VERCEL_REQUEST_BODY_LIMIT_BYTES` in `server/vault-route-dispatch.mjs`. */
 export const VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES = Math.floor(4.5 * 1024 * 1024)
+/** Conservative allowance for multipart boundaries, headers, filenames, and form fields. */
+export const VERCEL_MULTIPART_OVERHEAD_BYTES = 64 * 1024
+export const VERCEL_CLIENT_UPLOAD_LIMIT_BYTES = VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES - VERCEL_MULTIPART_OVERHEAD_BYTES
 
 export type VaultMediaRequestErrorCode =
   | "UNAUTHENTICATED"
@@ -14,9 +17,16 @@ export type VaultMediaRequestErrorCode =
   | "FFMPEG_UNAVAILABLE"
   | "REQUEST_BODY_TOO_LARGE"
   | "COMPRESSED_FILE_TOO_LARGE"
+  | "OUTPUT_TOO_LARGE"
   | "CAPABILITY_UNAVAILABLE"
   | "COMPRESSION_FAILED"
   | "PROCESSING_FAILED"
+
+export const shouldEnforceVercelServerlessBodyLimit = (): boolean => {
+  if (typeof window === "undefined") return true
+  const host = String(window.location?.hostname || "")
+  return host !== "localhost" && host !== "127.0.0.1"
+}
 
 export class VaultMediaRequestError extends Error {
   readonly code: VaultMediaRequestErrorCode
@@ -57,7 +67,7 @@ export const formatVaultMediaRequestError = (error: unknown, fallback: string): 
 
 export const vaultRequestBodyTooLargeError = (
   byteSize: number,
-  maxBytes: number = VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES,
+  maxBytes: number = VERCEL_CLIENT_UPLOAD_LIMIT_BYTES,
 ): VaultMediaRequestError => new VaultMediaRequestError({
   code: "REQUEST_BODY_TOO_LARGE",
   status: 413,
@@ -68,11 +78,15 @@ export const vaultRequestBodyTooLargeError = (
 
 export const assertVaultRequestBodyFits = (
   byteSize: number,
-  maxBytes: number = VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES,
+  maxBytes: number = VERCEL_CLIENT_UPLOAD_LIMIT_BYTES,
 ): void => {
   if (Number.isFinite(byteSize) && byteSize > maxBytes) {
     throw vaultRequestBodyTooLargeError(byteSize, maxBytes)
   }
+}
+
+export const assertVaultRequestBodyFitsOnServerlessHost = (byteSize: number): void => {
+  if (shouldEnforceVercelServerlessBodyLimit()) assertVaultRequestBodyFits(byteSize)
 }
 
 const payloadText = (payload: Record<string, unknown> | null, fallback: string): string => {
@@ -109,6 +123,19 @@ export const vaultMediaRequestErrorFromResponse = async (
         ? detail
         : "Sign in to use server-backed Vault processing.",
       action: "Sign in and retry this action.",
+    })
+  }
+
+  if (errorCode === "OUTPUT_TOO_LARGE") {
+    const maxOutMb = maxBytes && maxBytes > 0 ? Math.round(maxBytes / 1024 / 1024) : null
+    return new VaultMediaRequestError({
+      code: "OUTPUT_TOO_LARGE",
+      status: response.status,
+      maxBytes,
+      message: maxOutMb
+        ? `OUTPUT_TOO_LARGE: The generated derivative exceeds the ${maxOutMb}MB processing limit.`
+        : "OUTPUT_TOO_LARGE: The generated derivative exceeds the processing size limit.",
+      action: "Use a shorter clip, a smaller quality setting, or a lower-resolution source and retry.",
     })
   }
 

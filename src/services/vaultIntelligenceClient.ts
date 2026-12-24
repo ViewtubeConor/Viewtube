@@ -1,13 +1,13 @@
 import type { VaultAsset } from "../types"
 import { loadVaultAssetSourceBlob } from "./vaultMediaSource"
-import { assertVaultRequestBodyFits, vaultMediaRequestErrorFromResponse } from "./vaultMediaRequestErrors"
+import { assertVaultRequestBodyFitsOnServerlessHost, vaultMediaRequestErrorFromResponse } from "./vaultMediaRequestErrors"
 
 export type VaultLocalTranscript = { status: "available" | "empty"; text: string; languageCode: string | null; source: string; model?: string }
 export type VaultTagSuggestionResponse = { tags: string[]; description: string; source: string; model?: string }
 
 const postAssetFile = async (endpoint: string, asset: VaultAsset, fetchImpl: typeof fetch, fallback: string) => {
  const blob = await loadVaultAssetSourceBlob(asset, fetchImpl)
- assertVaultRequestBodyFits(blob.size)
+ assertVaultRequestBodyFitsOnServerlessHost(blob.size)
  const form = new FormData()
  const mimeType = blob.type || asset.mimeType || "application/octet-stream"
  form.append("file", new File([blob], asset.name || "vault-asset", { type: mimeType }))

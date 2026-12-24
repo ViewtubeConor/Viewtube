@@ -1,5 +1,5 @@
 import {
-  assertVaultRequestBodyFits,
+  assertVaultRequestBodyFitsOnServerlessHost,
   VaultMediaRequestError,
   vaultMediaRequestErrorFromResponse,
   formatVaultMediaRequestError,
@@ -37,7 +37,7 @@ const resolveMediaApiBases = (): string[] => {
 }
 
 export const compressMediaForAnalysis = async (file: File): Promise<AnalysisCompressionResult> => {
-  assertVaultRequestBodyFits(file.size)
+  assertVaultRequestBodyFitsOnServerlessHost(file.size)
 
   const apiBases = resolveMediaApiBases()
   if (apiBases.length === 0) {

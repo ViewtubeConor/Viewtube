@@ -99,6 +99,16 @@ describe("resolveVaultAiMediaActionStates", () => {
     expect(noFfmpeg.transcribe.reason).toMatch(/FFmpeg/)
   })
 
+  it("disables unsupported MIME types instead of sending a request the server will reject", () => {
+    const svg = resolveVaultAiMediaActionStates({
+      asset: { kind: "image", mimeType: "image/svg+xml" },
+      capabilities: availableCapabilities(),
+      sourceBytes: 1200,
+    })
+    expect(svg["suggest-tags"].enabled).toBe(false)
+    expect(svg["suggest-tags"].reason).toMatch(/image\/svg\+xml/)
+  })
+
   it("blocks oversized sources with the Vercel 4.5 MB request-limit message", () => {
     const asset = { kind: "audio" as const, mimeType: "audio/wav" }
     const states = resolveVaultAiMediaActionStates({
@@ -189,6 +199,54 @@ describe("VaultAiMediaActionBar", () => {
     await act(async () => { accept?.dispatchEvent(new MouseEvent("click", { bubbles: true })) })
     expect(listVaultAssets().find((item) => item.id === asset.id)?.tags).toEqual(expect.arrayContaining(["raw", "sunset", "hero"]))
     expect(onAssetChanged).toHaveBeenCalled()
+    view.unmount()
+  })
+
+  it("lets a description-only proposal be accepted or dismissed", async () => {
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.includes("/api/vault/capabilities")) {
+        return jsonResponse(200, { videoProcessor: { available: true }, transcription: { available: true, videoInput: true }, visionTags: { available: true } })
+      }
+      if (url.includes("/api/vault/suggest-tags")) {
+        return jsonResponse(200, { tags: ["raw"], description: "Already tagged still.", source: "vault-vision-suggestions" })
+      }
+      if (url.includes("still.png")) return new Response("png-bytes", { status: 200, headers: { "Content-Type": "image/png" } })
+      return jsonResponse(404, { error: "NOT_FOUND" })
+    })
+    const asset = createLocalVaultAsset({ name: "Still.png", kind: "image", mimeType: "image/png", tags: ["raw"], url: "https://example.test/still.png", metadata: { byteSize: 800 } })
+    const view = await renderBar(
+      <VaultAiMediaActionBar asset={asset} fetchImpl={fetchImpl as unknown as typeof fetch} loadSource={async () => new Blob(["png-bytes"], { type: "image/png" })} />,
+    )
+    await flush()
+    const suggest = Array.from(view.container.querySelectorAll("button")).find((button) => button.textContent?.includes("Suggest Tags"))
+    await act(async () => { suggest?.dispatchEvent(new MouseEvent("click", { bubbles: true })) })
+    await flush()
+    expect(view.container.textContent).toMatch(/Already tagged still/)
+    expect(Array.from(view.container.querySelectorAll("button")).some((button) => button.textContent?.includes("Accept Suggestions"))).toBe(true)
+    view.unmount()
+  })
+
+  it("clears the loading proposal when tag suggestion fails", async () => {
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      const url = String(input)
+      if (url.includes("/api/vault/capabilities")) {
+        return jsonResponse(200, { videoProcessor: { available: true }, transcription: { available: true, videoInput: true }, visionTags: { available: true } })
+      }
+      if (url.includes("still.png")) return new Response("png-bytes", { status: 200, headers: { "Content-Type": "image/png" } })
+      if (url.includes("/api/vault/suggest-tags")) return jsonResponse(401, { error: "Authentication required for Vault intelligence." })
+      return jsonResponse(404, { error: "NOT_FOUND" })
+    })
+    const asset = createLocalVaultAsset({ name: "Still.png", kind: "image", mimeType: "image/png", tags: ["raw"], url: "https://example.test/still.png", metadata: { byteSize: 800 } })
+    const view = await renderBar(
+      <VaultAiMediaActionBar asset={asset} fetchImpl={fetchImpl as unknown as typeof fetch} loadSource={async () => new Blob(["png-bytes"], { type: "image/png" })} />,
+    )
+    await flush()
+    const suggest = Array.from(view.container.querySelectorAll("button")).find((button) => button.textContent?.includes("Suggest Tags"))
+    await act(async () => { suggest?.dispatchEvent(new MouseEvent("click", { bubbles: true })) })
+    await flush()
+    expect(view.container.textContent).not.toMatch(/Requesting tag suggestions/)
+    expect(view.container.textContent).toMatch(/Sign in|Authentication required/)
     view.unmount()
   })
 

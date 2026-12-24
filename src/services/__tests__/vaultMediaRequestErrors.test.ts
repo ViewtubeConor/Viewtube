@@ -2,16 +2,16 @@ import { describe, expect, it } from "vitest"
 import {
   assertVaultRequestBodyFits,
   formatVaultMediaRequestError,
-  VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES,
+  VERCEL_CLIENT_UPLOAD_LIMIT_BYTES,
   VaultMediaRequestError,
   vaultMediaRequestErrorFromResponse,
 } from "../vaultMediaRequestErrors"
 
 describe("vaultMediaRequestErrors", () => {
   it("throws a typed oversize error before a platform failure", () => {
-    expect(() => assertVaultRequestBodyFits(VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES)).not.toThrow()
+    expect(() => assertVaultRequestBodyFits(VERCEL_CLIENT_UPLOAD_LIMIT_BYTES)).not.toThrow()
     try {
-      assertVaultRequestBodyFits(VERCEL_SERVERLESS_REQUEST_BODY_LIMIT_BYTES + 1)
+      assertVaultRequestBodyFits(VERCEL_CLIENT_UPLOAD_LIMIT_BYTES + 1)
       throw new Error("expected oversize failure")
     } catch (error) {
       expect(error).toBeInstanceOf(VaultMediaRequestError)
@@ -28,5 +28,15 @@ describe("vaultMediaRequestErrors", () => {
     )
     expect(error.code).toBe("UNAUTHENTICATED")
     expect(error.action).toMatch(/Sign in/)
+  })
+
+  it("maps OUTPUT_TOO_LARGE separately from a request-body 413", async () => {
+    const error = await vaultMediaRequestErrorFromResponse(
+      new Response(JSON.stringify({ error: "OUTPUT_TOO_LARGE", message: "Output exceeds the configured processing limit.", maxOutputBytes: 64 * 1024 * 1024 }), { status: 413 }),
+      "failed",
+    )
+    expect(error.code).toBe("OUTPUT_TOO_LARGE")
+    expect(error.message).toMatch(/generated derivative/)
+    expect(error.action).toMatch(/quality setting/)
   })
 })

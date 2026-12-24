@@ -1,5 +1,5 @@
 import {
-  assertVaultRequestBodyFits,
+  assertVaultRequestBodyFitsOnServerlessHost,
   formatVaultMediaRequestError,
   vaultMediaRequestErrorFromResponse,
 } from "./vaultMediaRequestErrors";
@@ -71,7 +71,7 @@ export const processVaultVideo = async (
   if (!(source instanceof Blob) || source.size <= 0) throw new Error("Select a non-empty video file.");
   if (!source.type.startsWith("video/")) throw new Error("Select a video file for this operation.");
   if (source.size > 64 * 1024 * 1024) throw new Error("Video uploads are limited to 64 MB per operation.");
-  assertVaultRequestBodyFits(source.size);
+  assertVaultRequestBodyFitsOnServerlessHost(source.size);
   const config = normalizeVaultVideoOperation(requested);
   const form = new FormData();
   form.append("mode", JSON.stringify(config));
