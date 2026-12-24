@@ -167,6 +167,7 @@ import { requestVaultTagSuggestions } from "../services/vaultIntelligenceClient"
 import { runVaultProxyDerivativeTask } from "../services/vaultVideoDerivative"
 import { compareVaultAssets } from "../services/vaultReviewGovernance"
 import { listVaultOperations } from "../services/vaultOperationLedger"
+import { VaultAiMediaActionBar } from "../components/vault/VaultAiMediaActionBar"
 import { VaultImageWorkbench } from "./vault/VaultImageWorkbench"
 import { VaultVideoWorkbench } from "./vault/VaultVideoWorkbench"
 import { VaultLibraryChrome } from "./vault/VaultLibraryChrome"
@@ -3526,6 +3527,14 @@ const CreatorVaultOS: React.FC = () => {
            ))}
           </div>
          </div>
+         {selectedAsset.kind === "image" || selectedAsset.kind === "video" || selectedAsset.kind === "audio" || /^(image|video|audio)\//.test(String(selectedAsset.mimeType || "")) ? (
+          <VaultAiMediaActionBar
+           key={`ai-media-${selectedAsset.id}`}
+           asset={selectedAsset}
+           onAssetChanged={() => setRefreshTick((value) => value + 1)}
+           onSelectAsset={(assetId) => setSelectedAssetIds([assetId])}
+          />
+         ) : null}
          {selectedAsset.kind === "image" || String(selectedAsset.mimeType || "").startsWith("image/") ? (
           <section aria-label="Suggested tags" data-vault-suggested-tags className="flex flex-col gap-2">
            <div className="text-xs font-black uppercase opacity-60">Suggested Tags</div>

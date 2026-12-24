@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react"
 import { useBrain } from "../context/useBrain"
 import { analyzeMediaContent, transcribeMediaContent } from "../services/gemini"
-import { compressMediaForAnalysis } from "../services/analysisCompression"
+import { compressMediaForAnalysis, formatAnalysisCompressionError } from "../services/analysisCompression"
 import type { MediaAnalysisResult } from "../types"
 import {
  LineChart,
@@ -236,10 +236,7 @@ const MediaAnalyzer: React.FC<MediaAnalyzerProps> = ({
    })
    mediaData = await fileToGenerativePart(compressed.file, compressed.mimeType)
   } catch (e) {
-   const message =
-    e instanceof Error
-     ? e.message
-     : "Failed to compress media for analysis. Try a shorter or lower-resolution file."
+   const message = formatAnalysisCompressionError(e)
    setCompressionError(message)
    setCostGuardToken("")
    setTranscriptResult("Compression failed. Analysis/transcription blocked.")
@@ -337,7 +334,11 @@ const MediaAnalyzer: React.FC<MediaAnalyzerProps> = ({
      Analysis-only compression is on. Uploaded media is reduced before AI analysis/transcription to lower cost.
     </div>
     {compressionError && (
-     <div className="w-full bg-[#FFD9D9] border-[3px] border-black rounded-xl px-4 py-3 text-[11px] font-black uppercase tracking-[0.06em]">
+     <div
+      className="w-full bg-[#FFD9D9] border-[3px] border-black rounded-xl px-4 py-3 text-[11px] font-black uppercase tracking-[0.06em]"
+      data-compression-error={compressionError.includes("REQUEST_BODY_TOO_LARGE") ? "REQUEST_BODY_TOO_LARGE" : compressionError.includes("Sign in") ? "UNAUTHENTICATED" : compressionError.includes("FFmpeg") ? "FFMPEG_UNAVAILABLE" : "COMPRESSION_FAILED"}
+      role="alert"
+     >
       {compressionError}
      </div>
     )}
