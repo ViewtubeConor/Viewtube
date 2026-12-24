@@ -85,6 +85,10 @@ export const buildYouTubeReadEvidenceRecords = (
   ["channel_public_subscribers", channel.currentSubscribers],
   ["channel_public_video_count", channel.publicVideoCount],
   ["channel_public_view_count", channel.publicViewCount],
+  // Inventory counts make the distinction between channel totals and the locally
+  // imported catalog explicit; they are not silently treated as complete syncs.
+  ["channel_imported_video_inventory_count", snapshot.videos.filter((video) => video.channelId === channelId).length],
+  ["channel_imported_playlist_inventory_count", snapshot.playlists.filter((playlist) => playlist.channelId === channelId).length],
  ]
  for (const [field, value] of channelFields) {
   const maximum = field.includes("description") ? 1200 : field.includes("topic") || field.includes("localized") || field.includes("status") ? 900 : 420
@@ -110,8 +114,12 @@ export const buildYouTubeReadEvidenceRecords = (
   const fields: Array<[string, unknown]> = [
    ["video_title", video.title],
    ["video_description", video.description],
+   ["video_full_description", video.fullDescription],
    ["video_published_at", video.publishedAt],
    ["video_format", video.format],
+   ["video_creator_content_type", video.creatorContentType],
+   ["video_is_short", video.isShort],
+   ["video_duration_raw", video.durationRaw],
    ["video_duration_seconds", video.durationSeconds],
    ["video_category", video.categoryName || video.categoryId],
    ["video_tags", video.tags?.join(", ")],
@@ -125,6 +133,9 @@ export const buildYouTubeReadEvidenceRecords = (
    ["video_dimension", video.dimension],
    ["video_license", video.license],
    ["video_made_for_kids", video.madeForKids],
+   ["video_self_declared_made_for_kids", video.selfDeclaredMadeForKids],
+   ["video_public_stats_viewable", video.publicStatsViewable],
+   ["video_embeddable", video.embeddable],
    ["video_localized", JSON.stringify(video.localized || {})],
    ["video_localizations", JSON.stringify(video.localizations || {})],
    ["video_topic_details", JSON.stringify(video.topicDetails || {})],
