@@ -28,8 +28,9 @@ const record = (input: {
  value: unknown
  syncedAt: string
  videoId?: string
+ maximum?: number
 }): EvidenceRecord | null => {
- const value = clean(input.value)
+ const value = clean(input.value, input.maximum)
  if (value === null) return null
  const sourceRef = `youtube-data-api:${input.entity}s/${input.entityId}`
  return {
@@ -75,12 +76,19 @@ export const buildYouTubeReadEvidenceRecords = (
   ["channel_default_language", channel.defaultLanguage],
   ["channel_category", channel.categoryName || channel.categoryId],
   ["channel_topic_details", JSON.stringify(channel.topicDetails || {})],
+  ["channel_localized", JSON.stringify(channel.localized || {})],
+  ["channel_localizations", JSON.stringify(channel.localizations || {})],
+  ["channel_status", JSON.stringify(channel.status || {})],
+  ["channel_url", channel.url],
+  ["channel_uploads_playlist_id", channel.uploadsPlaylistId],
+  ["channel_unsubscribed_trailer", channel.unsubscribedTrailer],
   ["channel_public_subscribers", channel.currentSubscribers],
   ["channel_public_video_count", channel.publicVideoCount],
   ["channel_public_view_count", channel.publicViewCount],
  ]
  for (const [field, value] of channelFields) {
-  const item = record({ channelId, entity: "channel", entityId: channelId, field, value, syncedAt: channel.syncedAt })
+  const maximum = field.includes("description") ? 1200 : field.includes("topic") || field.includes("localized") || field.includes("status") ? 900 : 420
+  const item = record({ channelId, entity: "channel", entityId: channelId, field, value, syncedAt: channel.syncedAt, maximum })
   if (item) records.push(item)
  }
 
@@ -108,10 +116,22 @@ export const buildYouTubeReadEvidenceRecords = (
    ["video_category", video.categoryName || video.categoryId],
    ["video_tags", video.tags?.join(", ")],
    ["video_language", video.defaultLanguage],
+   ["video_audio_language", video.defaultAudioLanguage],
+   ["video_privacy_status", video.privacyStatus],
+   ["video_upload_status", video.uploadStatus],
+   ["video_live_broadcast_status", video.liveBroadcastContent],
+   ["video_caption_available", video.caption],
+   ["video_definition", video.definition],
+   ["video_dimension", video.dimension],
+   ["video_license", video.license],
+   ["video_made_for_kids", video.madeForKids],
+   ["video_localized", JSON.stringify(video.localized || {})],
+   ["video_localizations", JSON.stringify(video.localizations || {})],
    ["video_topic_details", JSON.stringify(video.topicDetails || {})],
   ]
   for (const [field, value] of fields) {
-   const item = record({ channelId, entity: "video", entityId: video.videoId, videoId: video.videoId, field, value, syncedAt: video.syncedAt })
+   const maximum = field.includes("description") ? 1200 : field.includes("topic") || field.includes("localized") || field.includes("tags") ? 900 : 420
+   const item = record({ channelId, entity: "video", entityId: video.videoId, videoId: video.videoId, field, value, syncedAt: video.syncedAt, maximum })
    if (item) records.push(item)
   }
  }
@@ -125,7 +145,8 @@ export const buildYouTubeReadEvidenceRecords = (
    ["playlist_published_at", playlist.publishedAt],
   ]
   for (const [field, value] of fields) {
-   const item = record({ channelId, entity: "playlist", entityId: playlist.playlistId, field, value, syncedAt: playlist.syncedAt })
+   const maximum = field.includes("description") ? 900 : 420
+   const item = record({ channelId, entity: "playlist", entityId: playlist.playlistId, field, value, syncedAt: playlist.syncedAt, maximum })
    if (item) records.push(item)
   }
  }
