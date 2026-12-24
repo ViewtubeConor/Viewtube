@@ -5,7 +5,10 @@ import type { SeoResult } from "../types"
 import { createContentBuild, getContentBuild, resetContentBuildRepositoryForTests } from "./asset-engine/ContentBuildRepository"
 import {
   applyPublisherMetadataCandidateToWorkingInput,
+  applyPublisherMetadataCompleteSetToWorkingInputs,
+  connectedCompleteSetForCandidate,
   createPublisherMetadataCandidatesFromSeoResult,
+  createPublisherMetadataCompleteSetsFromSeoResult,
   estimatePublisherMetadataCandidateScores,
   listPublisherMetadataCandidates,
   recordPublisherMetadataCandidates,
@@ -108,5 +111,44 @@ describe("Publisher metadata candidates", () => {
       field: "tags",
       value: candidate.value,
     })
+  })
+
+  it("ranks complete sets and applies all or selected fields to working inputs only", () => {
+    const fieldCandidates = (["title", "description", "tags"] as const).flatMap(field =>
+      createPublisherMetadataCandidatesFromSeoResult({
+        result: seoResult(),
+        field,
+        sourceSetId: "set-complete-1",
+        projectId: "project-publisher-candidates",
+        contentBuildId: "cb-publisher-candidates",
+      }),
+    )
+    const sets = createPublisherMetadataCompleteSetsFromSeoResult({
+      result: seoResult(),
+      sourceSetId: "set-complete-1",
+      projectId: "project-publisher-candidates",
+      contentBuildId: "cb-publisher-candidates",
+      fieldCandidates,
+      now: "2026-12-24T21:00:00.000Z",
+    })
+
+    expect(sets.length).toBe(2)
+    expect(sets[0].rank).toBe(1)
+    expect(sets[0].scores.estimate).toBe(true)
+    expect(sets[0].scores.combined).toBeGreaterThanOrEqual(sets[1].scores.combined)
+    expect(applyPublisherMetadataCompleteSetToWorkingInputs(sets[0])).toEqual({
+      title: sets[0].title,
+      description: sets[0].description,
+      tags: sets[0].tags,
+    })
+    expect(applyPublisherMetadataCompleteSetToWorkingInputs(sets[0], ["title", "tags"])).toEqual({
+      title: sets[0].title,
+      tags: sets[0].tags,
+    })
+    expect(connectedCompleteSetForCandidate(fieldCandidates[0], sets)?.sourceSetId).toBe("set-complete-1")
+  })
+
+  it("does not invent a complete set when no source set id is available", () => {
+    expect(createPublisherMetadataCompleteSetsFromSeoResult({ result: seoResult() })).toEqual([])
   })
 })
