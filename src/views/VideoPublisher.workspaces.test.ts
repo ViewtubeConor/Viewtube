@@ -11,8 +11,8 @@ describe("Video Publisher workspaces", () => {
     expect(source).toContain("<ToolboxBodyModeSwitch")
     expect(source).not.toContain("ToolboxHeaderToggle")
     expect(source).not.toContain('headerActionsPlacement="header"')
-    expect(source).toContain('{ value: "write", label: "Write" }')
-    expect(source).toContain('{ value: "create", label: "Create / Generate" }')
+    expect(source).toContain('value: "write", label: "Write"')
+    expect(source).toContain('value: "create", label: "Create / Generate"')
   })
 
   it("keeps publishing in Write and generation in Create", () => {
@@ -28,5 +28,22 @@ describe("Video Publisher workspaces", () => {
     expect(source).not.toContain('setPublishTitle(result.titleSets[0]?.title || publishTitle)')
     expect(source).not.toContain('setPublishDescription(result.description || "")')
     expect(source).not.toContain('setPublishTags(result.tags || "")')
+  })
+
+  it("does not overwrite Write inputs when generating or refining a field", () => {
+    const source = read("src/views/VideoPublisher.tsx")
+    expect(source).not.toContain('if (targetField === "title" && data.titleSets[0]?.title) setPublishTitle(data.titleSets[0].title)')
+    expect(source).not.toContain('if (targetField === "description" && data.description) setPublishDescription(data.description)')
+    expect(source).not.toContain('if (targetField === "tags" && data.tags) setPublishTags(data.tags)')
+    expect(source).toContain("createPublisherMetadataCandidatesFromSeoResult")
+    expect(source).toContain("recordPublisherMetadataCandidates")
+    expect(source).toContain('onClick={() => applyFieldCandidate(candidate)}')
+    expect(source).toContain("applyPublisherMetadataCandidateToWorkingInput")
+    expect(source).toContain('if (workingInput.field === "title") setPublishTitle(workingInput.value)')
+    expect(source).toContain('if (workingInput.field === "description") setPublishDescription(workingInput.value)')
+    expect(source).toContain('if (workingInput.field === "tags") setPublishTags(workingInput.value)')
+    expect(source).not.toContain('if (field === "tags") void handleGenerate("tags")')
+    expect(source).toContain("prepareGenerationRequest")
+    expect(source).toContain("recordToolReceipt")
   })
 })

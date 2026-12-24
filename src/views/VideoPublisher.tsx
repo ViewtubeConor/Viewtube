@@ -43,6 +43,14 @@ import { PostActionReflection } from "../components/PostActionReflection"
 import { CanonicalMetadataSections, YOUTUBE_CATEGORY_OPTIONS } from "../components/metadata/CanonicalMetadataSections"
 import { fetchSimplePlaylists, type SimplePlaylist } from "../services/simpleYouTubeApi"
 import { savePublisherMetadataToProject } from "../services/publisherMetadataProjectPersistence"
+import {
+  applyPublisherMetadataCandidateToWorkingInput,
+  createPublisherMetadataCandidatesFromSeoResult,
+  isPublisherMetadataCandidateField,
+  recordPublisherMetadataCandidates,
+  type PublisherMetadataCandidate,
+  type PublisherMetadataCandidateOperation,
+} from "../services/publisherMetadataCandidates"
 import { listVaultAssets } from "../services/vaultAdapter"
 import PublisherMetadataPackageOptions from "../components/PublisherMetadataPackageOptions"
 import MetadataMaster from "./MetadataMaster"
@@ -166,6 +174,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
   const [publishTitle, setPublishTitle] = useState("")
   const [publishDescription, setPublishDescription] = useState("")
   const [publishTags, setPublishTags] = useState("")
+  const [fieldCandidates, setFieldCandidates] = useState<PublisherMetadataCandidate[]>([])
   const [playlistIds, setPlaylistIds] = useState("")
   const [channelPlaylists, setChannelPlaylists] = useState<SimplePlaylist[]>([])
   const [channelPlaylistsLoading, setChannelPlaylistsLoading] = useState(false)
@@ -596,8 +605,9 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     return () => window.removeEventListener("vt_media_analysis_insights_ready", onInsights as EventListener)
   }, [])
 
-  const handleGenerate = async (targetField?: string) => {
-    if ((!concept || !niche) && !targetField) {
+  const handleGenerate = async (targetField?: string, fieldOperation: PublisherMetadataCandidateOperation = "generate") => {
+    const generatedField = isPublisherMetadataCandidateField(targetField) ? targetField : undefined
+    if ((!concept || !niche) && !generatedField) {
       setMissingFields({ concept: !concept, niche: !niche })
       return
     }
@@ -659,9 +669,22 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         workflowId: generationRequest?.request.workflowId,
       })
       const data = generated.output
-      if (targetField === "title" && data.titleSets[0]?.title) setPublishTitle(data.titleSets[0].title)
-      if (targetField === "description" && data.description) setPublishDescription(data.description)
-      if (targetField === "tags" && data.tags) setPublishTags(data.tags)
+      if (generatedField) {
+        const nextCandidates = recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromSeoResult({
+          result: data,
+          field: generatedField,
+          operation: fieldOperation,
+          sourceSetId: generationRequest?.request.operationId || generated.record.id || null,
+          projectId: contentContext?.build.legacyProjectId || brain.activeProjectId || null,
+          contentBuildId: contentContext?.contentBuildId || null,
+          operationId: generationRequest?.request.operationId || null,
+          workflowId: generationRequest?.request.workflowId || null,
+          traceId: generated.record.traceId || null,
+          provider: "creator-asset-generator",
+          model: generated.record.promptReceipt?.servedModel || null,
+        }))
+        setFieldCandidates(current => [...nextCandidates, ...current.filter(candidate => candidate.field !== generatedField)])
+      }
       setResult(data)
       setSeoState({ winningTitle: data.titleSets[0].title, winningKeywords: data.tags.split(",").map((keyword) => keyword.trim()).slice(0, 5), descriptionDraft: data.description })
 
@@ -772,6 +795,13 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     } finally {
       setLoading(false)
     }
+  }
+
+  const applyFieldCandidate = (candidate: PublisherMetadataCandidate) => {
+    const workingInput = applyPublisherMetadataCandidateToWorkingInput(candidate)
+    if (workingInput.field === "title") setPublishTitle(workingInput.value)
+    if (workingInput.field === "description") setPublishDescription(workingInput.value)
+    if (workingInput.field === "tags") setPublishTags(workingInput.value)
   }
 
   const handleExport = async () => {
@@ -896,9 +926,9 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
                 onLocationChange={setPublishLocation}
                 onCommunityChange={setPublishCommunity}
                 onAiUseChange={setPublishAiUse}
-                onGenerate={(field) => { if (["title", "description", "tags"].includes(field)) void handleGenerate(field) }}
-                onRefine={(field) => { if (["title", "description", "tags"].includes(field)) void handleGenerate(field) }}
-                onAnalyze={(field) => { if (field === "tags") void handleGenerate("tags"); else if (field === "title" || field === "description") setSeoState({ winningTitle: publishTitle, winningKeywords: publishTags.split(",").map(tag => tag.trim()).filter(Boolean).slice(0, 5), descriptionDraft: publishDescription }) }}
+                onGenerate={(field) => { if (isPublisherMetadataCandidateField(field)) void handleGenerate(field, "generate") }}
+                onRefine={(field) => { if (isPublisherMetadataCandidateField(field)) void handleGenerate(field, "refine") }}
+                onAnalyze={(field) => { if (isPublisherMetadataCandidateField(field)) setSeoState({ winningTitle: publishTitle, winningKeywords: publishTags.split(",").map(tag => tag.trim()).filter(Boolean).slice(0, 5), descriptionDraft: publishDescription }) }}
                 actionFields={["title", "description", "tags"]}
                 videoUploadLabel={videoFile ? <>{videoFile.name}<br />FINAL VIDEO SELECTED</> : <>DROP FILE OR CLICK<br />UPLOAD FINAL VIDEO</>}
                 thumbnailActions={
@@ -930,6 +960,31 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
                 </SubToolboxButton>
               </SubToolboxActions>
               {projectSaveStatus ? <SubToolboxStatePanel state={projectSaveStatus.includes("saved") ? "ready" : "error"} message={projectSaveStatus} /> : null}
+
+              {fieldCandidates.length ? (
+                <SubToolbox title="Generated field candidates" icon={<Sparkles size={20} strokeWidth={3} />} collapsible isOpenInitial>
+                  <SubToolboxStack density="dense">
+                    <SubToolboxStatePanel state="ready" message="Generate and Refine create candidates. Apply updates the working input only and does not save or publish. Scores are estimates." />
+                    {fieldCandidates.map((candidate) => (
+                      <SubToolboxOutputCard
+                        key={candidate.id}
+                        title={`${candidate.field.toUpperCase()} · ${candidate.style}`}
+                        badge="ESTIMATE"
+                      >
+                        <SubToolboxStack density="dense">
+                          <div className={candidate.field === "title" ? "text-base font-black" : "whitespace-pre-wrap text-sm font-semibold"}>{candidate.value}</div>
+                          <div className="text-xs font-bold opacity-70">
+                            General quality {candidate.scores.generalQuality} · YouTube performance potential {candidate.scores.youtubePerformancePotential} · combined {candidate.scores.combined} (estimates)
+                          </div>
+                          <SubToolboxButton tone="success" onClick={() => applyFieldCandidate(candidate)}>
+                            Apply
+                          </SubToolboxButton>
+                        </SubToolboxStack>
+                      </SubToolboxOutputCard>
+                    ))}
+                  </SubToolboxStack>
+                </SubToolbox>
+              ) : null}
 
               <PublisherMetadataPackageOptions
                 contentBuildId={(brain.projects || []).find(item => item.id === brain.activeProjectId)?.contentBuildId || null}
