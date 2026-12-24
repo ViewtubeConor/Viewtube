@@ -57,9 +57,13 @@ Operational overview of channel health, active Projects, ContentBuild state, tas
 
 ### 2. Opportunity Radar — IDEA-DASH-002
 
+**Initial vertical slice in this branch:** expanded full-page route reusing the canonical Opportunity Radar widget, with explicit evidence-boundary guidance and Project handoff. The compact dashboard widget remains unchanged.
+
 Expanded discovery workspace for ranked content opportunities, catalog/video evidence, audience requests, topic clusters, competitive context and source-backed rationale. Distinguish measured signals from hypotheses. Saving an opportunity hands off into canonical Project creation with its evidence.
 
 ### 3. Content Pipeline Visualizer — IDEA-DASH-007
+
+**Initial vertical slice in this branch:** expanded full-page route reusing the canonical Content Pipeline widget, with direct Project Board handoff and lifecycle/asset ownership guidance. The compact dashboard widget remains unchanged.
 
 Full lifecycle from Idea → Research → Script → Production → Edit → Package → Publish → Measure → Learn. Derive state from Project/ContentBuild and publication/evidence records. Stage selection drills into the owning tool; no independent stage state or guessed progress.
 
@@ -124,6 +128,9 @@ A visual prototype, route stub, service, compact widget or passing unit test alo
 - [x] Add pure Creator Command Center projection model.
 - [x] Add full-page Creator Command Center route and operational UI.
 - [x] Add Dashboard quick-action entry to the new route.
+- [x] Add expanded Opportunity Radar workspace route reusing the existing canonical widget.
+- [x] Add expanded Content Pipeline workspace route reusing the existing canonical widget.
+- [x] Connect Command Center workspace cards to the expanded composition routes.
 - [ ] Run focused tests, typecheck, lint and production build in a real checkout.
 - [ ] Browser-verify Creator Command Center on desktop and mobile.
 - [ ] Implement and certify compositions 2–10.
