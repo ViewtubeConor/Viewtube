@@ -133,7 +133,7 @@ A visual prototype, route stub, service, compact widget or passing unit test alo
 - [x] Connect Command Center workspace cards to the expanded composition routes.
 - [ ] Run focused tests, typecheck, lint and production build in a real checkout.
 - [ ] Browser-verify Creator Command Center on desktop and mobile.
-- [ ] Implement and certify compositions 2–10.
+- [ ] Expand and certify compositions 2–10 beyond their initial vertical slices.
 - [ ] Update all owning authorities and promote completed opportunity statuses.
 
 ## Non-goals and guardrails
