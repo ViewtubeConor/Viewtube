@@ -76,7 +76,7 @@ Eleven owners are declared. Seven are live, meaning a producer exists, a produce
 | `comments` | deferred | Would project collected comment packets | Blocked on privacy, redaction and capture-to-delete verification |
 | `transcript` | deferred | Would project time-ranged transcript records | Storage owner not yet traced; same privacy gate |
 | `experiment` | deferred | Nothing to project | No experiment store exists; the event types are declared but never emitted |
-| `youtube-read` | deferred | Direct YouTube reads outside VT-SYNC | Ownership decision pending: fold into analytics-canon or stay separate |
+| `youtube-read` | live | Canonical imported channel metadata, recent video catalog metadata and playlist metadata | Read from channel-scoped canonical sync IndexedDB stores; gated by the Brain analytics control; metrics remain in analytics-canon |
 
 Coverage is code, not prose. `EVIDENCE_OWNER_COVERAGE` holds one entry per owner with a status and a reason, and the governance audit fails when a live owner lacks a producer file, a test file, or a matching registry row.
 
@@ -216,7 +216,7 @@ The rule going forward: an owner may be live only when a shipped producer, a pas
 
 ## 14. Known limits
 
-- Comments, transcripts, experiments and direct YouTube reads have no producer. Each needs a privacy or ownership decision recorded before one is built.
+- Comments and transcripts still need a verified capture-to-delete path and dedicated evidence producers. Experiments still need a real experiment record store. Direct YouTube channel/video/playlist metadata now has a producer over canonical sync stores; analytics metrics remain owned by analytics-canon.
 - Publishing and outcome records describe browser-local state. They are not server-authoritative and not reconciled against YouTube.
 - Metadata-change records carry field names but not before/after values, by design.
 - Vault assets carry no channel id, so their channel association is inherited from the project.
