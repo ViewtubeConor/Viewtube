@@ -47,6 +47,7 @@ import {
   applyPublisherMetadataCandidateToWorkingInput,
   createPublisherMetadataCandidatesFromSeoResult,
   isPublisherMetadataCandidateField,
+  listPublisherMetadataCandidates,
   recordPublisherMetadataCandidates,
   type PublisherMetadataCandidate,
   type PublisherMetadataCandidateOperation,
@@ -1157,6 +1158,20 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
             <CopyBox label="Tags" content={result.tags} multiline icon={<BarChart3 size={20} />} />
             {exportUrl ? <SubToolboxLinkButton href={exportUrl} target="_blank" rel="noreferrer">Open exported sheet</SubToolboxLinkButton> : null}
            </SubToolboxStack>
+          </SubToolbox>
+          <PostActionReflection toolId="VIDEO_PUBLISHER" />
+        </SubToolboxStack>
+      )}
+          <SubToolbox title="ADVANCED METADATA INTELLIGENCE" icon={<Sparkles size={20} strokeWidth={3} />} paletteIndex={basePalette + 2} collapsible isOpenInitial={false}>
+            <MetadataMaster embedded collapsible={false} paletteIndex={basePalette + 2} />
+          </SubToolbox>
+        </>
+      ) : null}
+    </ToolboxScaffold>
+  )
+}
+
+export default VideoPublisher         </SubToolboxStack>
           </SubToolbox>
           <PostActionReflection toolId="VIDEO_PUBLISHER" />
         </SubToolboxStack>
