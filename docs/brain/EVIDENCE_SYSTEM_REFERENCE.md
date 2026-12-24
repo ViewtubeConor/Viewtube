@@ -62,7 +62,7 @@ Three invariants are enforced rather than documented. A `MISSING` record may not
 
 ## 4. Sources and their status
 
-Eleven owners are declared. Seven are live, meaning a producer exists, a producer test passes, the per-turn intake supplies it, and the registry documents it. Four are deferred with reasons recorded in `EvidenceProducerRegistry.ts`.
+Eleven owners are declared. Eight are live, meaning a producer exists, a producer test passes, the per-turn intake supplies it, and the registry documents it. Three are deferred with reasons recorded in `EvidenceProducerRegistry.ts`.
 
 | Owner | Status | What is projected | Gate and scope |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Eleven owners are declared. Seven are live, meaning a producer exists, a produce
 | `comments` | deferred | Would project collected comment packets | Blocked on privacy, redaction and capture-to-delete verification |
 | `transcript` | deferred | Would project time-ranged transcript records | Storage owner not yet traced; same privacy gate |
 | `experiment` | deferred | Nothing to project | No experiment store exists; the event types are declared but never emitted |
-| `youtube-read` | live | Canonical imported channel metadata, recent video catalog metadata and playlist metadata | Read from channel-scoped canonical sync IndexedDB stores; gated by the Brain analytics control; metrics remain in analytics-canon |
+| `youtube-read` | live | Imported channel identity/profile fields, catalog inventory counts, query-relevant/recent video metadata (including full descriptions and content/policy flags), and playlist metadata | Read from channel-scoped canonical sync IndexedDB stores; gated by the Brain analytics control; Analytics API metrics remain in analytics-canon. Prompt selection remains bounded and query-ranked |
 
 Coverage is code, not prose. `EVIDENCE_OWNER_COVERAGE` holds one entry per owner with a status and a reason, and the governance audit fails when a live owner lacks a producer file, a test file, or a matching registry row.
 
