@@ -109,3 +109,16 @@ test("catalog family components classified by name keep a stable displayName (pr
   assert.ok(names.length >= 15);
   for (const name of names) assert.ok(catalogSrc.includes(`${name}.displayName = "${name}"`), `${name} needs an explicit displayName`);
 });
+
+
+test("publisher metadata keeps the shared video upload frame and catalog rows use full-weight thumbnail and row dividers", () => {
+  const publisher = read("src/views/VideoPublisher.tsx");
+  const metadata = read("src/components/metadata/CanonicalMetadataSections.tsx");
+  const css = read("src/styles/studio-video-catalog-dropdown.css");
+  assert.match(publisher, /<CanonicalMetadataSections[\\s\\S]*?showVideoUpload[\\s\\S]*?onVideoFileChange=\\{handleVideoFileChange\\}/);
+  assert.match(metadata, /<SubToolboxFileTarget[\\s\\S]*?accept="video\\/\\*"([\\s\\S]*?)onFiles=\\{files => onVideoFileChange\\(files\\?\\.\\[0\\] \\|\\| null\\)\\}/);
+  assert.match(css, /--vt-video-row-divider-width:\\s*var\\(--vt-studio-control-stroke,\\s*3px\\)/);
+  assert.match(css, /border-top:\\s*var\\(--vt-video-row-divider-width\\) solid #000/);
+  assert.match(css, /border-right:\\s*var\\(--vt-video-row-divider-width\\) solid #000/);
+  assert.doesNotMatch(css, /html body \\.vt-studio-video-catalog-option__thumb,\\s*html body \\.vt-studio-video-catalog-option__thumb img/);
+});
