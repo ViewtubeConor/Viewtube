@@ -8,6 +8,9 @@ import { canBrainUseCapability, type BrainUserControls } from "./BrainUserContro
 import { searchVaultForBrain, type BrainVaultSearchInput, type BrainVaultSearchResult } from "./BrainVaultAdapter"
 import type { EvidenceOwner } from "./EvidenceRecord"
 import { listCanonicalChannelRecords, listCanonicalVideoRecords, listCanonicalPlaylistRecords } from "../canonicalSync/storage"
+import type { CanonicalVideoRecord, CanonicalPlaylistRecord } from "../canonicalSync/contracts"
+import { buildYouTubeReadEvidenceRecords, type YouTubeReadEvidenceSnapshot } from "./YouTubeReadEvidence"
+import { listCanonicalChannelRecords, listCanonicalVideoRecords, listCanonicalPlaylistRecords } from "../canonicalSync/storage"
 import type { CanonicalChannelRecord, CanonicalVideoRecord, CanonicalPlaylistRecord } from "../canonicalSync/contracts"
 import { buildYouTubeReadEvidenceRecords, type YouTubeReadEvidenceSnapshot } from "./YouTubeReadEvidence"
 
@@ -82,6 +85,41 @@ export const resolveBrainEvidenceIntake = (input: {
   if (reason) entry.reason = reason
   if (label) entry.label = label
   sources.push(entry)
+ }
+
+ // Imported YouTube channel metadata, video inventory and playlists are read from the
+ // canonical sync stores. This is metadata context; analytics metrics remain owned by EV-01.
+ if (!channelId) {
+  record("youtube-read", "not_scoped", 0, "no_channel_scope")
+ } else if (!canBrainUseCapability(controls, "analytics")) {
+  record("youtube-read", "not_scoped", 0, "analytics_disabled")
+ } else {
+  const readYouTubeCatalog = input.readYouTubeCatalog ?? (async (scopeChannelId: string): Promise<YouTubeReadEvidenceSnapshot> => {
+   const [channels, videos, playlists] = await Promise.all([
+    listCanonicalChannelRecords(),
+    listCanonicalVideoRecords(scopeChannelId),
+    listCanonicalPlaylistRecords(scopeChannelId),
+   ])
+   return {
+    channel: channels.find((item) => item.channelId === scopeChannelId) || null,
+    videos,
+    playlists,
+   }
+  })
+  try {
+   const snapshot = await readYouTubeCatalog(channelId)
+   const channelMatches = snapshot.channel?.channelId === channelId
+   const videos = snapshot.videos.filter((item: CanonicalVideoRecord) => item.channelId === channelId)
+   const playlists = snapshot.playlists.filter((item: CanonicalPlaylistRecord) => item.channelId === channelId)
+   if (!channelMatches) {
+    record("youtube-read", "unavailable", 0, "channel_bootstrap_not_found")
+   } else {
+    inputs.youtubeRead = buildYouTubeReadEvidenceRecords(snapshot, channelId)
+    record("youtube-read", inputs.youtubeRead.length ? "available" : "empty", 1 + videos.length + playlists.length, undefined, "channel_video_playlist_catalog")
+   }
+  } catch (error) {
+   record("youtube-read", "failed", 0, readFailureReason(error), "channel_video_playlist_catalog")
+  }
  }
 
  // Imported YouTube channel metadata, video inventory and playlists are read from the
