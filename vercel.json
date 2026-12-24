@@ -64,6 +64,14 @@
       "destination": "/api/youtube?__vt_youtube_path=:path*"
     },
     {
+      "source": "/api/vault/:path*",
+      "destination": "/api/account?__vt_vault_path=vault/:path*"
+    },
+    {
+      "source": "/api/media/:path*",
+      "destination": "/api/account?__vt_vault_path=media/:path*"
+    },
+    {
       "source": "/((?!assets/|api/|_vercel/|.*\\.(?:js|mjs|css|map|json|txt|xml|woff|woff2|ttf|otf|eot|png|jpg|jpeg|gif|svg|ico|webp|avif|mp4|webm|mp3|wav|ogg|pdf)$).*)",
       "destination": "/index.html"
     }
