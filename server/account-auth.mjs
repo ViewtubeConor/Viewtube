@@ -176,13 +176,13 @@ const parseCookies = (req) => Object.fromEntries(
 const normalizeTrustedHostname = (hostname) => String(hostname || "").replace(/^www\./i, "").toLowerCase();
 const normalizePort = (url) => url.port || (url.protocol === "https:" ? "443" : url.protocol === "http:" ? "80" : "");
 
-export const isTrustedAccountOrigin = (originValue) => {
+export const isTrustedAccountOrigin = (originValue, { publicOriginOverride } = {}) => {
   const origin = String(originValue || "").trim();
   if (!origin) return process.env.NODE_ENV !== "production";
   try {
     const requestUrl = new URL(origin);
     const configuredOrigins = [
-      publicOrigin(),
+      publicOriginOverride || publicOrigin(),
       ...String(process.env.ACCOUNT_TRUSTED_ORIGINS || "").split(",").map(cleanOrigin).filter(Boolean),
     ];
     return configuredOrigins.some((configuredOrigin) => {
