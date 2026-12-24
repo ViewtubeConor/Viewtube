@@ -122,6 +122,7 @@ describe("resolveChannelConnectionSnapshot", () => {
    },
   })
 
+  expect(snapshot.state).toBe("disconnected")
   expect(snapshot.isVerified).toBe(false)
   expect(snapshot.isConnected).toBe(false)
  })
