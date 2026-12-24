@@ -13,7 +13,7 @@ export const PRODUCER_EVIDENCE_HEADING = "PRODUCER EVIDENCE (RECORDED STATE; NOT
 export const MAX_PRODUCER_EVIDENCE_CHARACTERS = 3000
 
 const PRODUCER_EVIDENCE_POLICY =
- "Producer evidence policy: these records describe recorded plans, imported YouTube channel/video/playlist metadata, workflow outcomes, publish transactions, metadata changes and Vault assets. They are recorded state, not measured audience performance. MISSING means unknown, not zero. Browser-local records are not server-verified."
+ "Producer evidence policy: these records describe recorded plans, imported YouTube channel/video/playlist metadata, workflow outcomes, publish transactions, metadata changes and Vault assets. Imported public counters are Data API snapshots, not a substitute for YouTube Analytics API metrics. MISSING means unknown, not zero. Browser-local records are not server-verified."
 
 export interface ProducerEvidenceSection {
  text: string
