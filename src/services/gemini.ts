@@ -1649,61 +1649,54 @@ Return JSON with 'visualPrompt', 'hookText', 'expression', 'colorStrategy', and 
  })
 }
 
-const queueGeminiTask = <T>(task: () => Promise<T> | T): Promise<T> =>
- Promise.resolve().then(task)
-
 export const generateSpeech = async (
  text: string,
  voiceName: string = "Kore",
 ): Promise<string> => {
- return queueGeminiTask(async () => {
-  const ai = getAiClient()
-  const response = await ai.models.generateContent({
-   model: getActiveModel("tts"),
-   contents: [{ parts: [{ text }] }],
-   config: {
-    responseModalities: ["AUDIO"],
-    speechConfig: {
-     voiceConfig: {
-      prebuiltVoiceConfig: { voiceName },
-     },
+ const ai = getAiClient()
+ const response = await ai.models.generateContent({
+  model: getActiveModel("tts"),
+  contents: [{ parts: [{ text }] }],
+  config: {
+   responseModalities: ["AUDIO"],
+   speechConfig: {
+    voiceConfig: {
+     prebuiltVoiceConfig: { voiceName },
     },
    },
-  })
-
-  const base64Audio =
-   response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data
-  if (!base64Audio) throw new Error("No audio generated")
-  return `data:audio/wav;base64,${base64Audio}`
+  },
  })
+
+ const base64Audio =
+  response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data
+ if (!base64Audio) throw new Error("No audio generated")
+ return `data:audio/wav;base64,${base64Audio}`
 }
 
 export const transcribeAudio = async (
  audioData: string,
  mimeType: string = "audio/pcm;rate=16000",
 ): Promise<string> => {
- return queueGeminiTask(async () => {
-  const ai = getAiClient()
-  const response = await ai.models.generateContent({
-   model: getActiveModel("audio"),
-   contents: [
-    {
-     parts: [
-      {
-       inlineData: {
-        data: audioData,
-        mimeType: mimeType,
-       },
+ const ai = getAiClient()
+ const response = await ai.models.generateContent({
+  model: getActiveModel("audio"),
+  contents: [
+   {
+    parts: [
+     {
+      inlineData: {
+       data: audioData,
+       mimeType: mimeType,
       },
-      {
-       text: "Transcribe this audio.",
-      },
-     ],
-    },
-   ],
-  })
-  return response.text || ""
+     },
+     {
+      text: "Transcribe this audio.",
+     },
+    ],
+   },
+  ],
  })
+ return response.text || ""
 }
 
 export const generateVideo = async (
@@ -1711,7 +1704,7 @@ export const generateVideo = async (
  aspectRatio: "16:9" | "9:16" = "16:9",
 ): Promise<string> => {
  const ai = getAiClient()
-let operation = await queueGeminiTask(() =>
+ let operation = await runGeminiProviderRequest(() =>
   ai.models.generateVideos({
    model: getActiveModel("video"),
    prompt: prompt,
@@ -1738,26 +1731,24 @@ export const analyzeImage = async (
  mimeType: string,
  prompt: string,
 ): Promise<string> => {
- return queueGeminiTask(async () => {
-  const ai = getAiClient()
-  const response = await ai.models.generateContent({
-   model: "gemini-3.1-pro",
-   contents: {
-    parts: [
-     {
-      inlineData: {
-       data: imageBytes,
-       mimeType: mimeType,
-      },
+ const ai = getAiClient()
+ const response = await ai.models.generateContent({
+  model: "gemini-3.1-pro",
+  contents: {
+   parts: [
+    {
+     inlineData: {
+      data: imageBytes,
+      mimeType: mimeType,
      },
-     {
-      text: prompt,
-     },
-    ],
-   },
-  })
-  return response.text || ""
+    },
+    {
+     text: prompt,
+    },
+   ],
+  },
  })
+ return response.text || ""
 }
 
 export const generateImage = async (
@@ -1765,28 +1756,26 @@ export const generateImage = async (
  aspectRatio: string = "1:1",
  imageSize: string = "1K",
 ): Promise<string> => {
- return queueGeminiTask(async () => {
-  const ai = getAiClient()
-  const response = await ai.models.generateContent({
-   model: "gemini-3.1-pro",
-   contents: {
-    parts: [{ text: prompt }],
+ const ai = getAiClient()
+ const response = await ai.models.generateContent({
+  model: "gemini-3.1-pro",
+  contents: {
+   parts: [{ text: prompt }],
+  },
+  config: {
+   imageConfig: {
+    aspectRatio: aspectRatio,
+    imageSize: imageSize,
    },
-   config: {
-    imageConfig: {
-     aspectRatio: aspectRatio,
-     imageSize: imageSize,
-    },
-   },
-  })
-
-  for (const part of response.candidates?.[0]?.content?.parts ?? []) {
-   if (part.inlineData) {
-    return `data:image/png;base64,${part.inlineData.data}`
-   }
-  }
-  throw new Error("No image generated")
+  },
  })
+
+ for (const part of response.candidates?.[0]?.content?.parts ?? []) {
+  if (part.inlineData) {
+   return `data:image/png;base64,${part.inlineData.data}`
+  }
+ }
+ throw new Error("No image generated")
 }
 
 export const generateChatResponse = async (

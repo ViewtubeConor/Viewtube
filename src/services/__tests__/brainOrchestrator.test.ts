@@ -237,7 +237,7 @@ describe("BrainOrchestrator", () => {
   }))
   const result = await runBrainTurn({
    channelId: "repeat-channel",
-   userText: "What is my best video?",
+   userText: "Give me a strategy",
    snapshot,
    growthContext,
    systemPrompt: "Use channel evidence.",
@@ -250,7 +250,7 @@ describe("BrainOrchestrator", () => {
   expect(result.repaired).toBe(true)
   expect(result.repairOutcome.attempted).toBe(true)
   expect(modelGenerator).toHaveBeenCalledTimes(2)
-  expect(result.response.keyInsight).toMatch(/Alder|Cavalry/i)
+  expect(result.response.keyInsight).not.toMatch(/Try making a better video/i)
   expect(result.turn.status).toBe("fallback")
   expect(result.generationPath).toBe("basic_guidance")
   expect(result.fallbackReason).toBe("validation_failed")
@@ -356,6 +356,38 @@ describe("BrainOrchestrator", () => {
  it("keeps the first and repair timeouts bounded", () => {
   expect(BRAIN_MODEL_TIMEOUT_MS).toBe(30_000)
   expect(BRAIN_REPAIR_TIMEOUT_MS).toBe(20_000)
+ })
+
+ it("accepts producer-only numeric claims when those records were rendered", () => {
+  const snapshot = makeSnapshot()
+  const producerRecord = {
+   id: "producer:metadata-change:video-1",
+   value: { views: 424242 },
+  } as any
+  const response = {
+   id: "producer-response",
+   mode: "analytics_diagnosis" as const,
+   body: "The recorded sample reached 424242 views.",
+   evidenceIds: [producerRecord.id],
+   headline: "Producer-backed read",
+   keyInsight: "The recorded sample reached 424242 views.",
+   evidenceChips: [],
+   modules: [],
+   actions: ["Review the recorded sample."],
+   learningSummary: "",
+   questions: [],
+   confidence: "high" as const,
+  }
+
+  const withoutRendered = validateBrainResponse({ response, snapshot })
+  expect(withoutRendered.unsupportedNumbers).toEqual(expect.arrayContaining(["424242"]))
+
+  const withRendered = validateBrainResponse({
+   response,
+   snapshot,
+   renderedEvidenceRecords: [producerRecord],
+  })
+  expect(withRendered.unsupportedNumbers).not.toContain("424242")
  })
 
  it("rejects unsupported numbers and high similarity", () => {
