@@ -282,7 +282,7 @@ export default function BrainControlsPage() {
                 return <li key={node.id} className="grid min-w-0 gap-1 border-b border-black/15 py-2 last:border-b-0">
                   <span className="text-[10px] font-black uppercase">{relationship}</span>
                   <span className="break-words text-xs font-bold">{node.label}</span>
-                  <span className="break-all text-[9px] font-bold text-black/55">{node.evidenceIds.length ? `Scoped creator evidence: ${node.evidenceIds.join(", ")}` : "Context only — no channel-scoped evidence reference attached."}</span>
+                  <span className="break-all text-[9px] font-bold text-black/55">{node.evidenceIds.length ? `Scoped source evidence: ${node.evidenceIds.join(", ")}` : "Context only — no channel-scoped evidence reference attached."}</span>
                 </li>
               })}
             </ul>
