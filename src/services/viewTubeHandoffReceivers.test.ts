@@ -69,5 +69,8 @@ describe("ViewTube handoff receiver coverage", () => {
     expect(getHandoffReceiverContract("packaging-lab-pro")?.mounted).toBe(true)
     expect(getHandoffReceiverContract("timeline-asset-vault-dock")?.capability.accepts).toContain("asset")
     expect(getHandoffReceiverContract("not-a-destination")).toBeNull()
+    // Community-post handoffs target audience-loop-studio; that id must not be
+    // rerouted to comment-responder or the post composer never receives them.
+    expect(resolveHandoffReceiverId("audience-loop-studio")).toBeNull()
   })
 })

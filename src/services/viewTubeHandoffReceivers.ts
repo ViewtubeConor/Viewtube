@@ -10,7 +10,6 @@ import {
  * operational receiver without merging the two registries.
  */
 export const SUPER_TOOL_HANDOFF_RECEIVER_ALIASES: Readonly<Record<string, string>> = {
-  "audience-loop-studio": "comment-responder",
   "creator-canvas-os": "hook-generator",
   "packaging-lab-pro": "packaging-lab-pro",
   "project-command-kanban": "project-calendar",
