@@ -122,7 +122,9 @@ export const resolveChannelConnectionSnapshot = (input: {
   Boolean(syncStatus?.lastError)
 
  let state: ChannelConnectionState = "disconnected"
- if (!hasSession) state = hasLocalAnalyticsCache ? "cached_disconnected" : "disconnected"
+ if (!hasSession || authState.googleConnected === false) {
+  state = hasLocalAnalyticsCache ? "cached_disconnected" : "disconnected"
+ }
  else if (hasSyncError && !syncing && !isVerified) state = "error"
  else if (syncing) state = "syncing"
  else if (isVerified) state = "connected_verified"
@@ -190,7 +192,7 @@ const handleText = handleSource
    state,
    hasSession,
    isVerified,
-   isConnected: hasSession,
+   isConnected: hasSession && authState.googleConnected !== false,
    isSyncing: true,
    hasLocalData: hasLocalAnalyticsCache,
    title: "Syncing channel",
@@ -249,7 +251,7 @@ const handleText = handleSource
   state: "connected_unverified",
   hasSession,
    isVerified,
-  isConnected: hasSession,
+  isConnected: hasSession && authState.googleConnected !== false,
   isSyncing: false,
   hasLocalData: hasLocalAnalyticsCache,
   title: "Connected channel",
