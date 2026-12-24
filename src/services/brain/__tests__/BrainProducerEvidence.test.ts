@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import { buildBrainContextPack } from "../BrainContextBroker"
 import { buildBrainEvidenceRecordQuality } from "../BrainEvidenceQuality"
 import { DEFAULT_BRAIN_USER_CONTROLS } from "../BrainUserControls"
-import type { BrainProducerEvidenceInputs } from "../BrainProducerEvidence"
+import { resolveProducerEvidenceSection, type BrainProducerEvidenceInputs } from "../BrainProducerEvidence"
 
 const snapshot = {
  brain: { identityAndAspirations: "Build a serious history channel.", contentDNA: "Primary sources.", futureStateMap: "Weekly longform." },
@@ -151,6 +151,21 @@ describe("BrainContextBroker producer evidence", () => {
   })
   expect(blocked.systemInstruction).not.toContain("youtube-read:channel-1")
   expect(blocked.budget.omittedSections).toContain("producer_evidence_youtube-read_disabled")
+ })
+
+
+ it("ranks imported channel evidence against the current question", () => {
+  const records = [
+   { id: "yt-unrelated", owner: "youtube-read", sourceRef: "youtube-data-api:videos/other", channelId: "channel-1", videoId: "other", metric: "video_title", value: "Unrelated Upload", freshness: "fresh", epistemicState: "OBSERVED", provenance: { evidenceIds: ["yt-unrelated"] } },
+   { id: "yt-relevant", owner: "youtube-read", sourceRef: "youtube-data-api:videos/austerlitz", channelId: "channel-1", videoId: "austerlitz", metric: "video_title", value: "The Battle of Austerlitz", freshness: "fresh", epistemicState: "OBSERVED", provenance: { evidenceIds: ["yt-relevant"] } },
+  ] as any
+  const section = resolveProducerEvidenceSection({
+   controls: DEFAULT_BRAIN_USER_CONTROLS,
+   channelId: "channel-1",
+   userText: "Tell me about Austerlitz",
+   inputs: { youtubeRead: records },
+  })
+  expect(section.records[0].id).toBe("yt-relevant")
  })
 
  it("does not disturb the analytics evidence grade parity", () => {
