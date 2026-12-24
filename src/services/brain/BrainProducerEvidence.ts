@@ -32,6 +32,7 @@ export const resolveProducerEvidenceSection = (input: {
  controls: BrainUserControls
  channelId?: string | null
  projectId?: string | null
+ userText?: string
  inputs?: BrainProducerEvidenceInputs | null
  maximumCharacters?: number
 }): ProducerEvidenceSection => {
@@ -67,12 +68,19 @@ export const resolveProducerEvidenceSection = (input: {
 
  const records = collected.filter((record) => record.channelId === channelId)
  if (records.length !== collected.length) omitted.add("producer_evidence_channel_mismatch")
+ const queryTerms = new Set(String(input.userText || "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/).filter((term) => term.length > 2))
+ const rankedRecords = records.map((record, index) => {
+  const field = String(record.metric || "").toLocaleLowerCase()
+  const value = String(record.value ?? "").toLocaleLowerCase()
+  const score = [...queryTerms].reduce((total, term) => total + (field.includes(term) ? 3 : 0) + (value.includes(term) ? 1 : 0), 0)
+  return { record, index, score }
+ }).sort((left, right) => right.score - left.score || left.index - right.index)
 
  const maximumCharacters = input.maximumCharacters ?? MAX_PRODUCER_EVIDENCE_CHARACTERS
  const selected: string[] = []
  const rendered: EvidenceRecord[] = []
  let characters = 0
- for (const record of records) {
+ for (const { record } of rankedRecords) {
   const line = formatEvidenceRecordForPrompt(record)
   const nextCharacters = characters + (selected.length ? 1 : 0) + line.length
   // Skip oversized records rather than clipping a provenance line in half.
