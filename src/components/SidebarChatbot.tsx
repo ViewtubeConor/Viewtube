@@ -81,7 +81,7 @@ export const SidebarChatbot: React.FC = () => {
  }
 
  useEffect(() => {
-  setActiveBrainControlChannel(channelId)
+  setActiveBrainControlChannel(channelId, authState.channelHandle)
   setControls(readBrainUserControls(channelId))
   void restore()
   return subscribeBrainConversationChanges(channelId, () => {
