@@ -1,4 +1,4 @@
-import { handleAccountRoute } from "../../server/account-auth.mjs";
+import { handleAccountRoute, isTrustedAccountOrigin } from "../../server/account-auth.mjs";
 import { dispatchVaultRoute, readVaultDispatchPath } from "../../server/vault-route-dispatch.mjs";
 
 const readBody = async (req, maxBytes = Number.POSITIVE_INFINITY) =>
@@ -72,6 +72,11 @@ export const routeAccountRequest = async (req, res) => {
 
   if (vaultDispatchPath) {
     canonicalizeVerifiedSameOrigin(req);
+    const mutatesState = !["GET", "HEAD", "OPTIONS"].includes(method);
+    if (mutatesState && !isTrustedAccountOrigin(req.headers.origin || "")) {
+      json(res, 403, { error: "Untrusted request origin." });
+      return;
+    }
     try {
       await dispatchVaultRoute({ req, res, method, parsedUrl, vaultDispatchPath });
     } catch (error) {
