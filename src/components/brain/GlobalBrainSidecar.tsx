@@ -25,7 +25,7 @@ export const GlobalBrainSidecar: React.FC = () => {
  const [showControls, setShowControls] = useState(false)
 
  useEffect(() => {
-  setActiveBrainControlChannel(channelId)
+  setActiveBrainControlChannel(channelId, authState.channelHandle)
   setControls(readBrainUserControls(channelId))
  }, [channelId])
 
