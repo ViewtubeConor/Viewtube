@@ -6,6 +6,7 @@
 /* 16:9 left split. The closed trigger is closedHeightScale x the tier height, so the thumbnail track MUST be
    derived from that closed height (not the base tier height) or it renders as a square. */
 html body .vt-studio-video-catalog-dropdown {
+  --vt-video-row-divider-width: var(--vt-studio-control-stroke, 3px);
   --vt-video-catalog-closed-h: calc(var(--vt-studio-control-height) * var(--vt-video-catalog-closed-scale, 1.75));
   --vt-video-thumb-track: calc((var(--vt-video-catalog-closed-h) - 2 * var(--vt-studio-control-stroke)) * 16 / 9 + var(--vt-studio-control-stroke));
   /* Row = 16:9 thumbnail on the left; title on top, one row of three badges underneath on the right. */
@@ -109,7 +110,7 @@ html body .vt-studio-video-catalog-menu .vt-studio-video-catalog-option {
 }
 /* Horizontal divider between rows only (no box, radius or side strokes). */
 html body .vt-studio-video-catalog-menu .vt-studio-video-catalog-option + .vt-studio-video-catalog-option {
-  border-top: calc(var(--vt-studio-control-stroke, 3px) * var(--vt-studio-focus-outline-width-ratio, .65)) solid #000;
+  border-top: var(--vt-video-row-divider-width) solid #000;
 }
 .vt-studio-video-catalog-option__thumb {
   grid-column: 1; grid-row: 1 / -1;
@@ -117,7 +118,7 @@ html body .vt-studio-video-catalog-menu .vt-studio-video-catalog-option + .vt-st
   display: grid; place-items: center; overflow: hidden; box-sizing: border-box;
   width: 100%; height: 100%;
   background: var(--vt-studio-control-secondary, var(--pair-b));
-  border: 0; border-radius: 0;
+  border: 0; border-right: var(--vt-video-row-divider-width) solid #000; border-radius: 0;
 }
 /* Row number badge (2026-12-16 notebook, revised 2026-12-17): black, white number, flush top-left of the
    thumbnail. Height stays 16px; it is slightly narrower than before (14px minimum, grows only for two digits)
@@ -140,7 +141,6 @@ html body .vt-studio-video-catalog-menu .vt-studio-video-catalog-option + .vt-st
 html body .vt-studio-video-catalog-standin *,
 html body .vt-studio-video-catalog-standin { stroke: none !important; outline: 0 !important; }
 html body .vt-studio-video-catalog-thumb,
-html body .vt-studio-video-catalog-option__thumb,
 html body .vt-studio-video-catalog-thumb img,
 html body .vt-studio-video-catalog-option__thumb img,
 html body .vt-studio-video-catalog-thumb svg,
