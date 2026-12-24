@@ -97,6 +97,7 @@ import { resolveVaultKeyboardCommand, resolveVaultTagHotkey } from "../services/
 import { SubToolboxMediaInspector, SubToolboxMediaPlayer } from "../components/subtoolbox/SubToolboxMediaPrimitives"
 import { VaultAssetModule, type VaultAssetModuleKind, type VaultAssetModuleVariant } from "../components/subtoolbox/VaultAssetModule"
 import { useBrain } from "../context/useBrain"
+import { ViewTubeHandoffReceiver } from "../components/ViewTubeHandoffReceiver"
 import { initializeProjectContentIdentity } from "../services/projects/ProjectContentIdentityService"
 import {
  attachAssetToContentBuild,
@@ -168,6 +169,9 @@ import { compareVaultAssets } from "../services/vaultReviewGovernance"
 import { listVaultOperations } from "../services/vaultOperationLedger"
 import { VaultImageWorkbench } from "./vault/VaultImageWorkbench"
 import { VaultVideoWorkbench } from "./vault/VaultVideoWorkbench"
+import { VaultLibraryChrome } from "./vault/VaultLibraryChrome"
+import { VaultImportTray } from "./vault/VaultImportTray"
+import { VaultGroupBuilder } from "./vault/VaultGroupBuilder"
 
 const VAULT_MODULE_LABELS: Record<VaultWorkspaceModuleId, string> = {
  navigator: "Navigator",
@@ -355,6 +359,16 @@ const CreatorVaultOS: React.FC = () => {
  const textEditorRef = useRef<HTMLDivElement | null>(null)
 
  const allAssets = useMemo(() => listVaultAssets(), [refreshTick])
+ const selectedAsset = useMemo(
+  () => allAssets.find((asset) => asset.id === selectedAssetIds[0]) || null,
+  [allAssets, selectedAssetIds],
+ )
+ const saveSelectedAssetGroup = () => {
+  if (!selectedAsset || !canMutateVaultAsset(selectedAsset, "metadata-edit")) return
+  setVaultAssetGroup(selectedAsset.id, targetGroupId.trim() || null)
+  setGroupRefresh((value) => value + 1)
+  setRefreshTick((value) => value + 1)
+ }
   const assetDeepLink = useMemo(
    () => resolveVaultAssetDeepLink({
     search: location.search,
@@ -577,11 +591,6 @@ const CreatorVaultOS: React.FC = () => {
   filterMinBytesMb,
   filterMaxBytesMb,
  ].filter((value) => String(value).trim()).length
-
- const selectedAsset = useMemo(
-  () => allAssets.find((asset) => asset.id === selectedAssetIds[0]) || null,
-  [allAssets, selectedAssetIds],
- )
 
   useEffect(() => {
    if (assetDeepLink.status === "none") {
@@ -1946,6 +1955,7 @@ const CreatorVaultOS: React.FC = () => {
    className={density === "compact"
    ? "mx-auto flex w-full max-w-[1800px] min-w-0 flex-col gap-2 overflow-x-hidden p-2 sm:p-3 lg:p-4"
    : "mx-auto flex w-full max-w-[1800px] min-w-0 flex-col gap-4 overflow-x-hidden p-3 sm:p-4 lg:p-6"}>
+   <ViewTubeHandoffReceiver targetToolId="vault" />
    <Toolbox
     title="ViewTube Vault"
     subtitle="Canonical creator assets, intake, organization, inspection, and cross-tool reuse."
@@ -2094,7 +2104,7 @@ const CreatorVaultOS: React.FC = () => {
      onImportGroupIdsChange={setImportGroupIds}
      skipReview={skipReview}
      onSkipReviewChange={setSkipReview}
-     coreTags={CORE_TAGS}
+     coreTags={[...CORE_TAGS]}
      importTags={importTags}
      onToggleImportTag={toggleImportTag}
      importTagDraft={importTagDraft}

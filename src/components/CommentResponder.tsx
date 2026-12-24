@@ -5,6 +5,7 @@ import { buildYouTubeCommentUrl } from "../services/youtube/commentHandoff"
 import { SubToolbox, SubToolboxGridActionButton } from "./Toolbox"
 import { StudioButton, StudioSquareIconButton, StudioSplitLeftButton, StudioTextArea } from "../studio-ui"
 import { useCommentResponderController, useCreatorEngagementContext } from "../features/creator-engagement"
+import { ViewTubeHandoffReceiver } from "./ViewTubeHandoffReceiver"
 
 const plainText = (value: string) => {
  if (typeof document === "undefined") return value
@@ -51,6 +52,7 @@ export const CommentResponder: React.FC = () => {
      : `${comments.currentIndex + 1} of ${comments.displayThreads.length}`
 
  return <div data-vt-comment-responder data-state={dataState} className="flex w-full flex-col items-stretch gap-3 bg-white p-1 sm:p-3 lg:p-5">
+  <ViewTubeHandoffReceiver targetToolId="comment-responder" />
   <SubToolbox title="Comment Responder" icon={<MessagesSquare />} collapsible isOpenInitial>
    <div data-comment-queue-controls className="mb-3 flex min-w-0 flex-wrap items-center gap-2">
     <div role="group" aria-label="Comment queue filter" className="grid min-w-0 flex-1 grid-cols-2 gap-1">
