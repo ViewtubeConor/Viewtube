@@ -68,7 +68,7 @@ export const resolveProducerEvidenceSection = (input: {
 
  const records = collected.filter((record) => record.channelId === channelId)
  if (records.length !== collected.length) omitted.add("producer_evidence_channel_mismatch")
- const queryTerms = new Set(String(input.userText || "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\\s+/).filter((term) => term.length > 2))
+ const queryTerms = new Set(String(input.userText || "").toLocaleLowerCase().replace(/[^a-z0-9]+/g, " ").split(/\s+/).filter((term) => term.length > 2))
  const rankedRecords = records.map((record, index) => {
   const field = String(record.metric || "").toLocaleLowerCase()
   const value = String(record.value ?? "").toLocaleLowerCase()
