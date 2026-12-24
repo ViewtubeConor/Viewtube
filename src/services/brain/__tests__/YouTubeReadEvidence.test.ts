@@ -46,6 +46,7 @@ describe("YouTube read evidence", () => {
   expect(title?.value).toBe("The Battle of Austerlitz")
   expect(title?.sourceRef).toBe("youtube-data-api:videos/video-1")
   expect(title?.provenance.evidenceIds).toEqual(["youtube-data-api:videos/video-1"])
+  expect(title?.provenance.sourceVersion).toBe("youtube-read-v2")
   expect(records.find((item) => item.metric === "video_full_description")?.value).toBe("The complete imported video description.")
   expect(records.find((item) => item.metric === "video_creator_content_type")?.value).toBe("VIDEO_ON_DEMAND")
   expect(records.find((item) => item.metric === "video_is_short")?.value).toBe("false")
