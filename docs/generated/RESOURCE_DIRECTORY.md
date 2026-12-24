@@ -19,132 +19,132 @@
 
 ## Categories
 
-- [ai credit reservation and usage donor selective port]( #ai-credit-reservation-and-usage-donor-selective-port) — 1 document(s) · no active authority
-- [ai platform provider model credits stripe source reconciliation]( #ai-platform-provider-model-credits-stripe-source-reconciliation) — 1 document(s) · no active authority
-- [ai provider model generation account settings credits billing stripe]( #ai-provider-model-generation-account-settings-credits-billing-stripe) — 1 document(s) · authority: DOC-DOMAIN-AI-PLATFORM-MONETIZATION
-- [analytics visual context metric rail]( #analytics-visual-context-metric-rail) — 1 document(s) · no active authority
-- [analytics vt sync]( #analytics-vt-sync) — 1 document(s) · authority: DOC-DOMAIN-ANALYTICS
-- [application feature inventory evidence reconciliation and completion coordination]( #application-feature-inventory-evidence-reconciliation-and-completion-coordination) — 1 document(s) · authority: DOC-DOMAIN-FEATURES
-- [application integration program]( #application-integration-program) — 1 document(s) · authority: DOC-PROGRAM-INTEGRATED
-- [asset engine]( #asset-engine) — 1 document(s) · authority: DOC-DOMAIN-ASSET
-- [auth session]( #auth-session) — 1 document(s) · authority: DOC-DOMAIN-AUTH
-- [backend operational reconciliation]( #backend-operational-reconciliation) — 1 document(s) · no active authority
-- [beta branch commit level feature preservation]( #beta-branch-commit-level-feature-preservation) — 1 document(s) · no active authority
-- [beta branch provenance feature preservation and selective integration]( #beta-branch-provenance-feature-preservation-and-selective-integration) — 1 document(s) · authority: DOC-DOMAIN-BETA-BRANCH-COLLECTION
-- [beta launch readiness 40 initiative source reference]( #beta-launch-readiness-40-initiative-source-reference) — 1 document(s) · no active authority
-- [betaworks camp application readiness]( #betaworks-camp-application-readiness) — 1 document(s) · no active authority
-- [betaworks camp external partner pitch]( #betaworks-camp-external-partner-pitch) — 1 document(s) · no active authority
-- [betaworks camp specific positioning application readiness and evidence plan]( #betaworks-camp-specific-positioning-application-readiness-and-evidence-plan) — 1 document(s) · no active authority
-- [brain chat studio primitives build execution]( #brain-chat-studio-primitives-build-execution) — 1 document(s) · no active authority
-- [brain composer dock reconciliation]( #brain-composer-dock-reconciliation) — 1 document(s) · no active authority
-- [brain development toolbox]( #brain-development-toolbox) — 3 document(s) · no active authority
-- [brain gemini context grounding diagnosis and fix]( #brain-gemini-context-grounding-diagnosis-and-fix) — 1 document(s) · no active authority
-- [brain runtime]( #brain-runtime) — 1 document(s) · authority: DOC-DOMAIN-BRAIN
-- [brain toolbox chat ux and studio controls integration]( #brain-toolbox-chat-ux-and-studio-controls-integration) — 1 document(s) · no active authority
-- [capability schema contract]( #capability-schema-contract) — 1 document(s) · no active authority
-- [consolidation manifest schema contract]( #consolidation-manifest-schema-contract) — 1 document(s) · no active authority
-- [convergence governance]( #convergence-governance) — 1 document(s) · authority: DOC-GOV-CONVERGENCE
-- [conversation handoff record schema contract]( #conversation-handoff-record-schema-contract) — 1 document(s) · no active authority
-- [conversation handoff work reconciliation]( #conversation-handoff-work-reconciliation) — 1 document(s) · no active authority
-- [conversation improvement operating system]( #conversation-improvement-operating-system) — 1 document(s) · authority: DOC-GOV-CONVERSATION-OS
-- [conversation os reconstruction donor]( #conversation-os-reconstruction-donor) — 1 document(s) · no active authority
-- [conversation work log and agent session schema contract]( #conversation-work-log-and-agent-session-schema-contract) — 1 document(s) · no active authority
-- [creator asset import organization storage discovery management and production handoff]( #creator-asset-import-organization-storage-discovery-management-and-production-handoff) — 1 document(s) · authority: DOC-DOMAIN-VAULT
-- [crosswalk P1 workstreams to existing VT task identities]( #crosswalk-p1-workstreams-to-existing-vt-task-identities) — 1 document(s) · no active authority
-- [deep research construction master source]( #deep-research-construction-master-source) — 1 document(s) · no active authority
-- [dependency aware completion and verification of 49 repository evidenced feature systems]( #dependency-aware-completion-and-verification-of-49-repository-evidenced-feature-systems) — 1 document(s) · no active authority
-- [document metadata schema contract]( #document-metadata-schema-contract) — 1 document(s) · no active authority
-- [documentation governance]( #documentation-governance) — 1 document(s) · authority: DOC-GOV-DOCUMENTATION
-- [documentation resource directory]( #documentation-resource-directory) — 1 document(s) · no active authority
-- [editor]( #editor) — 1 document(s) · authority: DOC-DOMAIN-EDITOR
-- [existing typed identity and provenance crosswalk for six canonical systems]( #existing-typed-identity-and-provenance-crosswalk-for-six-canonical-systems) — 1 document(s) · no active authority
-- [gemini model provider sdk api and generation modernization]( #gemini-model-provider-sdk-api-and-generation-modernization) — 1 document(s) · no active authority
-- [google cloud oauth verification youtube api policy and google data lifecycle compliance]( #google-cloud-oauth-verification-youtube-api-policy-and-google-data-lifecycle-compliance) — 1 document(s) · authority: DOC-DOMAIN-GOOGLE-CLOUD-API-COMPLIANCE
-- [google oauth sensitive scope verification youtube api compliance and production readiness]( #google-oauth-sensitive-scope-verification-youtube-api-compliance-and-production-readiness) — 1 document(s) · no active authority
-- [historical partner pitch strategy and proposal source reconciliation]( #historical-partner-pitch-strategy-and-proposal-source-reconciliation) — 1 document(s) · no active authority
-- [historical resource rebuild donor]( #historical-resource-rebuild-donor) — 1 document(s) · no active authority
-- [historical studio calendar integration]( #historical-studio-calendar-integration) — 1 document(s) · no active authority
-- [historical studio controls authoring guidance]( #historical-studio-controls-authoring-guidance) — 1 document(s) · no active authority
-- [immutable historical partner pitch strategy and proposal snapshots]( #immutable-historical-partner-pitch-strategy-and-proposal-snapshots) — 1 document(s) · no active authority
-- [invite beta launch security release and first run]( #invite-beta-launch-security-release-and-first-run) — 1 document(s) · no active authority
-- [live target, donor PR, task identity and current owner reconciliation]( #live-target-donor-pr-task-identity-and-current-owner-reconciliation) — 1 document(s) · no active authority
-- [master studio 113 path preservation]( #master-studio-113-path-preservation) — 1 document(s) · no active authority
-- [master studio capability home]( #master-studio-capability-home) — 1 document(s) · no active authority
-- [master studio reconciliation handoff]( #master-studio-reconciliation-handoff) — 1 document(s) · no active authority
-- [multi agent mission coordination]( #multi-agent-mission-coordination) — 1 document(s) · authority: DOC-GOV-CROWN
-- [P1 canonical integration brain continuity workstream execution packet]( #p1-canonical-integration-brain-continuity-workstream-execution-packet) — 4 document(s) · no active authority
-- [P1 canonical integration gemini governance workstream execution packet]( #p1-canonical-integration-gemini-governance-workstream-execution-packet) — 4 document(s) · no active authority
-- [P1 canonical integration priority 25 runtime workstream execution packet]( #p1-canonical-integration-priority-25-runtime-workstream-execution-packet) — 4 document(s) · no active authority
-- [P1 canonical integration program workstream execution packet]( #p1-canonical-integration-program-workstream-execution-packet) — 1 document(s) · no active authority
-- [P1 canonical integration public resolver workstream execution packet]( #p1-canonical-integration-public-resolver-workstream-execution-packet) — 4 document(s) · no active authority
-- [P1 canonical integration studio controls workstream execution packet]( #p1-canonical-integration-studio-controls-workstream-execution-packet) — 4 document(s) · no active authority
-- [P1 canonical integration unified diagnostics workstream execution packet]( #p1-canonical-integration-unified-diagnostics-workstream-execution-packet) — 4 document(s) · no active authority
-- [p1 agent routing]( #p1-agent-routing) — 1 document(s) · no active authority
-- [p1 audit templates]( #p1-audit-templates) — 1 document(s) · no active authority
-- [p1 brain continuity]( #p1-brain-continuity) — 1 document(s) · authority: DOC-PLAN-P1-BRAIN-CONTINUITY
-- [p1 branch donor index]( #p1-branch-donor-index) — 1 document(s) · no active authority
-- [p1 canonical system integration]( #p1-canonical-system-integration) — 1 document(s) · authority: DOC-PROGRAM-P1-CANONICAL-INTEGRATION
-- [p1 gemini governance]( #p1-gemini-governance) — 1 document(s) · authority: DOC-PLAN-P1-GEMINI-GOVERNANCE
-- [p1 integration execution plan]( #p1-integration-execution-plan) — 1 document(s) · authority: DOC-PLAN-P1-CANONICAL-INTEGRATION
-- [p1 integration inventory]( #p1-integration-inventory) — 1 document(s) · no active authority
-- [p1 integration verification]( #p1-integration-verification) — 1 document(s) · no active authority
-- [p1 priority25 runtime]( #p1-priority25-runtime) — 1 document(s) · authority: DOC-PLAN-P1-PRIORITY25-RUNTIME
-- [p1 public resolver]( #p1-public-resolver) — 1 document(s) · authority: DOC-PLAN-P1-PUBLIC-RESOLVER
-- [p1 studio controls]( #p1-studio-controls) — 1 document(s) · authority: DOC-PLAN-P1-STUDIO-CONTROLS
-- [p1 test index]( #p1-test-index) — 1 document(s) · no active authority
-- [p1 unified diagnostics]( #p1-unified-diagnostics) — 1 document(s) · authority: DOC-PLAN-P1-UNIFIED-DIAGNOSTICS
-- [partner program application pipeline pitch data room and agreement readiness]( #partner-program-application-pipeline-pitch-data-room-and-agreement-readiness) — 1 document(s) · no active authority
-- [partnerships strategic resources]( #partnerships-strategic-resources) — 1 document(s) · authority: DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES
-- [partnerships strategic resources consolidation and implementation]( #partnerships-strategic-resources-consolidation-and-implementation) — 1 document(s) · no active authority
-- [partnerships strategic resources source provenance]( #partnerships-strategic-resources-source-provenance) — 1 document(s) · no active authority
-- [pr branch provenance audit]( #pr-branch-provenance-audit) — 1 document(s) · no active authority
-- [pr1 beta release account billing path disposition]( #pr1-beta-release-account-billing-path-disposition) — 1 document(s) · no active authority
-- [pr1 studio controls toolbox source path disposition]( #pr1-studio-controls-toolbox-source-path-disposition) — 1 document(s) · no active authority
-- [pr4 sectioned reconciliation to default branch]( #pr4-sectioned-reconciliation-to-default-branch) — 1 document(s) · no active authority
-- [product capability topology]( #product-capability-topology) — 1 document(s) · authority: DOC-ARCH-PRODUCT
-- [product completion]( #product-completion) — 1 document(s) · authority: DOC-ARCH-COMPLETION
-- [production handoff workflow integration]( #production-handoff-workflow-integration) — 1 document(s) · no active authority
-- [projects contentbuild]( #projects-contentbuild) — 1 document(s) · authority: DOC-DOMAIN-PROJECTS
-- [prompt inventory]( #prompt-inventory) — 1 document(s) · no active authority
-- [prompt system]( #prompt-system) — 1 document(s) · no active authority
-- [removal of global selection action panels and contextual relocation of asset actions]( #removal-of-global-selection-action-panels-and-contextual-relocation-of-asset-actions) — 1 document(s) · no active authority
-- [repository evidence and task index crosswalk for 49 central features]( #repository-evidence-and-task-index-crosswalk-for-49-central-features) — 1 document(s) · no active authority
-- [resource library studio row reconciliation]( #resource-library-studio-row-reconciliation) — 1 document(s) · no active authority
-- [resource vault brain post merge branch audit]( #resource-vault-brain-post-merge-branch-audit) — 1 document(s) · no active authority
-- [shared human agent task index workspace]( #shared-human-agent-task-index-workspace) — 1 document(s) · no active authority
-- [sovereign agent session and task index operation instructions]( #sovereign-agent-session-and-task-index-operation-instructions) — 1 document(s) · no active authority
-- [sovereign master program journal and operating front door]( #sovereign-master-program-journal-and-operating-front-door) — 1 document(s) · authority: DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER
-- [sovereign master system 35 task export vt 2940 through vt 2974]( #sovereign-master-system-35-task-export-vt-2940-through-vt-2974) — 1 document(s) · no active authority
-- [sovereign master system phase roadmap and acceptance]( #sovereign-master-system-phase-roadmap-and-acceptance) — 1 document(s) · no active authority
-- [sovereign resource navigation]( #sovereign-resource-navigation) — 1 document(s) · no active authority
-- [sovereign system dependency map]( #sovereign-system-dependency-map) — 1 document(s) · no active authority
-- [sovereign system initial requirements baseline]( #sovereign-system-initial-requirements-baseline) — 1 document(s) · no active authority
-- [studio calendar projection primitives]( #studio-calendar-projection-primitives) — 1 document(s) · no active authority
-- [studio controls agent work protocol]( #studio-controls-agent-work-protocol) — 1 document(s) · no active authority
-- [studio controls authoring procedure]( #studio-controls-authoring-procedure) — 1 document(s) · no active authority
-- [studio controls branch feature preservation]( #studio-controls-branch-feature-preservation) — 1 document(s) · no active authority
-- [studio controls primitives tokens catalog and visual certification]( #studio-controls-primitives-tokens-catalog-and-visual-certification) — 1 document(s) · authority: DOC-DOMAIN-STUDIO-CONTROLS
-- [studio controls work system operating guide]( #studio-controls-work-system-operating-guide) — 1 document(s) · no active authority
-- [studio master reconciliation donor navigation]( #studio-master-reconciliation-donor-navigation) — 1 document(s) · no active authority
-- [studio source token css reconciliation]( #studio-source-token-css-reconciliation) — 1 document(s) · no active authority
-- [task authority]( #task-authority) — 1 document(s) · authority: DOC-GOV-TASK-AUTHORITY
-- [task index canonical artifact and source lineage]( #task-index-canonical-artifact-and-source-lineage) — 1 document(s) · no active authority
-- [task index display state to task authority mapping]( #task-index-display-state-to-task-authority-mapping) — 1 document(s) · no active authority
-- [task index operator runbook]( #task-index-operator-runbook) — 1 document(s) · no active authority
-- [task index workspace operation and authority boundary]( #task-index-workspace-operation-and-authority-boundary) — 1 document(s) · no active authority
-- [ten day engineering audit]( #ten-day-engineering-audit) — 1 document(s) · no active authority
-- [toolbox promotion workflow chains]( #toolbox-promotion-workflow-chains) — 1 document(s) · no active authority
-- [toolbox ui]( #toolbox-ui) — 1 document(s) · authority: DOC-DOMAIN-TOOLBOX
-- [unified creator lifecycle durable project package persistence universal cross tool workflows]( #unified-creator-lifecycle-durable-project-package-persistence-universal-cross-tool-workflows) — 1 document(s) · no active authority
-- [universal generated asset library ingestion contract]( #universal-generated-asset-library-ingestion-contract) — 1 document(s) · no active authority
-- [universal generated asset library ingestion execution]( #universal-generated-asset-library-ingestion-execution) — 1 document(s) · no active authority
-- [universal generated asset library ingestion task breakdown]( #universal-generated-asset-library-ingestion-task-breakdown) — 1 document(s) · no active authority
-- [vault domain navigation overview]( #vault-domain-navigation-overview) — 1 document(s) · no active authority
-- [vault library import tags groups and creator asset workflow simplification]( #vault-library-import-tags-groups-and-creator-asset-workflow-simplification) — 2 document(s) · no active authority
-- [verification completion]( #verification-completion) — 1 document(s) · authority: DOC-GOV-VERIFICATION
-- [verified external startup credits grants and funding opportunities]( #verified-external-startup-credits-grants-and-funding-opportunities) — 1 document(s) · no active authority
-- [widgets dashboard]( #widgets-dashboard) — 1 document(s) · authority: DOC-DOMAIN-WIDGETS
-- [work object relations]( #work-object-relations) — 1 document(s) · no active authority
+- [ai credit reservation and usage donor selective port](#ai-credit-reservation-and-usage-donor-selective-port) — 1 document(s) · no active authority
+- [ai platform provider model credits stripe source reconciliation](#ai-platform-provider-model-credits-stripe-source-reconciliation) — 1 document(s) · no active authority
+- [ai provider model generation account settings credits billing stripe](#ai-provider-model-generation-account-settings-credits-billing-stripe) — 1 document(s) · authority: DOC-DOMAIN-AI-PLATFORM-MONETIZATION
+- [analytics visual context metric rail](#analytics-visual-context-metric-rail) — 1 document(s) · no active authority
+- [analytics vt sync](#analytics-vt-sync) — 1 document(s) · authority: DOC-DOMAIN-ANALYTICS
+- [application feature inventory evidence reconciliation and completion coordination](#application-feature-inventory-evidence-reconciliation-and-completion-coordination) — 1 document(s) · authority: DOC-DOMAIN-FEATURES
+- [application integration program](#application-integration-program) — 1 document(s) · authority: DOC-PROGRAM-INTEGRATED
+- [asset engine](#asset-engine) — 1 document(s) · authority: DOC-DOMAIN-ASSET
+- [auth session](#auth-session) — 1 document(s) · authority: DOC-DOMAIN-AUTH
+- [backend operational reconciliation](#backend-operational-reconciliation) — 1 document(s) · no active authority
+- [beta branch commit level feature preservation](#beta-branch-commit-level-feature-preservation) — 1 document(s) · no active authority
+- [beta branch provenance feature preservation and selective integration](#beta-branch-provenance-feature-preservation-and-selective-integration) — 1 document(s) · authority: DOC-DOMAIN-BETA-BRANCH-COLLECTION
+- [beta launch readiness 40 initiative source reference](#beta-launch-readiness-40-initiative-source-reference) — 1 document(s) · no active authority
+- [betaworks camp application readiness](#betaworks-camp-application-readiness) — 1 document(s) · no active authority
+- [betaworks camp external partner pitch](#betaworks-camp-external-partner-pitch) — 1 document(s) · no active authority
+- [betaworks camp specific positioning application readiness and evidence plan](#betaworks-camp-specific-positioning-application-readiness-and-evidence-plan) — 1 document(s) · no active authority
+- [brain chat studio primitives build execution](#brain-chat-studio-primitives-build-execution) — 1 document(s) · no active authority
+- [brain composer dock reconciliation](#brain-composer-dock-reconciliation) — 1 document(s) · no active authority
+- [brain development toolbox](#brain-development-toolbox) — 3 document(s) · no active authority
+- [brain gemini context grounding diagnosis and fix](#brain-gemini-context-grounding-diagnosis-and-fix) — 1 document(s) · no active authority
+- [brain runtime](#brain-runtime) — 1 document(s) · authority: DOC-DOMAIN-BRAIN
+- [brain toolbox chat ux and studio controls integration](#brain-toolbox-chat-ux-and-studio-controls-integration) — 1 document(s) · no active authority
+- [capability schema contract](#capability-schema-contract) — 1 document(s) · no active authority
+- [consolidation manifest schema contract](#consolidation-manifest-schema-contract) — 1 document(s) · no active authority
+- [convergence governance](#convergence-governance) — 1 document(s) · authority: DOC-GOV-CONVERGENCE
+- [conversation handoff record schema contract](#conversation-handoff-record-schema-contract) — 1 document(s) · no active authority
+- [conversation handoff work reconciliation](#conversation-handoff-work-reconciliation) — 1 document(s) · no active authority
+- [conversation improvement operating system](#conversation-improvement-operating-system) — 1 document(s) · authority: DOC-GOV-CONVERSATION-OS
+- [conversation os reconstruction donor](#conversation-os-reconstruction-donor) — 1 document(s) · no active authority
+- [conversation work log and agent session schema contract](#conversation-work-log-and-agent-session-schema-contract) — 1 document(s) · no active authority
+- [creator asset import organization storage discovery management and production handoff](#creator-asset-import-organization-storage-discovery-management-and-production-handoff) — 1 document(s) · authority: DOC-DOMAIN-VAULT
+- [crosswalk P1 workstreams to existing VT task identities](#crosswalk-p1-workstreams-to-existing-vt-task-identities) — 1 document(s) · no active authority
+- [deep research construction master source](#deep-research-construction-master-source) — 1 document(s) · no active authority
+- [dependency aware completion and verification of 49 repository evidenced feature systems](#dependency-aware-completion-and-verification-of-49-repository-evidenced-feature-systems) — 1 document(s) · no active authority
+- [document metadata schema contract](#document-metadata-schema-contract) — 1 document(s) · no active authority
+- [documentation governance](#documentation-governance) — 1 document(s) · authority: DOC-GOV-DOCUMENTATION
+- [documentation resource directory](#documentation-resource-directory) — 1 document(s) · no active authority
+- [editor](#editor) — 1 document(s) · authority: DOC-DOMAIN-EDITOR
+- [existing typed identity and provenance crosswalk for six canonical systems](#existing-typed-identity-and-provenance-crosswalk-for-six-canonical-systems) — 1 document(s) · no active authority
+- [gemini model provider sdk api and generation modernization](#gemini-model-provider-sdk-api-and-generation-modernization) — 1 document(s) · no active authority
+- [google cloud oauth verification youtube api policy and google data lifecycle compliance](#google-cloud-oauth-verification-youtube-api-policy-and-google-data-lifecycle-compliance) — 1 document(s) · authority: DOC-DOMAIN-GOOGLE-CLOUD-API-COMPLIANCE
+- [google oauth sensitive scope verification youtube api compliance and production readiness](#google-oauth-sensitive-scope-verification-youtube-api-compliance-and-production-readiness) — 1 document(s) · no active authority
+- [historical partner pitch strategy and proposal source reconciliation](#historical-partner-pitch-strategy-and-proposal-source-reconciliation) — 1 document(s) · no active authority
+- [historical resource rebuild donor](#historical-resource-rebuild-donor) — 1 document(s) · no active authority
+- [historical studio calendar integration](#historical-studio-calendar-integration) — 1 document(s) · no active authority
+- [historical studio controls authoring guidance](#historical-studio-controls-authoring-guidance) — 1 document(s) · no active authority
+- [immutable historical partner pitch strategy and proposal snapshots](#immutable-historical-partner-pitch-strategy-and-proposal-snapshots) — 1 document(s) · no active authority
+- [invite beta launch security release and first run](#invite-beta-launch-security-release-and-first-run) — 1 document(s) · no active authority
+- [live target, donor PR, task identity and current owner reconciliation](#live-target-donor-pr-task-identity-and-current-owner-reconciliation) — 1 document(s) · no active authority
+- [master studio 113 path preservation](#master-studio-113-path-preservation) — 1 document(s) · no active authority
+- [master studio capability home](#master-studio-capability-home) — 1 document(s) · no active authority
+- [master studio reconciliation handoff](#master-studio-reconciliation-handoff) — 1 document(s) · no active authority
+- [multi agent mission coordination](#multi-agent-mission-coordination) — 1 document(s) · authority: DOC-GOV-CROWN
+- [P1 canonical integration brain continuity workstream execution packet](#p1-canonical-integration-brain-continuity-workstream-execution-packet) — 4 document(s) · no active authority
+- [P1 canonical integration gemini governance workstream execution packet](#p1-canonical-integration-gemini-governance-workstream-execution-packet) — 4 document(s) · no active authority
+- [P1 canonical integration priority 25 runtime workstream execution packet](#p1-canonical-integration-priority-25-runtime-workstream-execution-packet) — 4 document(s) · no active authority
+- [P1 canonical integration program workstream execution packet](#p1-canonical-integration-program-workstream-execution-packet) — 1 document(s) · no active authority
+- [P1 canonical integration public resolver workstream execution packet](#p1-canonical-integration-public-resolver-workstream-execution-packet) — 4 document(s) · no active authority
+- [P1 canonical integration studio controls workstream execution packet](#p1-canonical-integration-studio-controls-workstream-execution-packet) — 4 document(s) · no active authority
+- [P1 canonical integration unified diagnostics workstream execution packet](#p1-canonical-integration-unified-diagnostics-workstream-execution-packet) — 4 document(s) · no active authority
+- [p1 agent routing](#p1-agent-routing) — 1 document(s) · no active authority
+- [p1 audit templates](#p1-audit-templates) — 1 document(s) · no active authority
+- [p1 brain continuity](#p1-brain-continuity) — 1 document(s) · authority: DOC-PLAN-P1-BRAIN-CONTINUITY
+- [p1 branch donor index](#p1-branch-donor-index) — 1 document(s) · no active authority
+- [p1 canonical system integration](#p1-canonical-system-integration) — 1 document(s) · authority: DOC-PROGRAM-P1-CANONICAL-INTEGRATION
+- [p1 gemini governance](#p1-gemini-governance) — 1 document(s) · authority: DOC-PLAN-P1-GEMINI-GOVERNANCE
+- [p1 integration execution plan](#p1-integration-execution-plan) — 1 document(s) · authority: DOC-PLAN-P1-CANONICAL-INTEGRATION
+- [p1 integration inventory](#p1-integration-inventory) — 1 document(s) · no active authority
+- [p1 integration verification](#p1-integration-verification) — 1 document(s) · no active authority
+- [p1 priority25 runtime](#p1-priority25-runtime) — 1 document(s) · authority: DOC-PLAN-P1-PRIORITY25-RUNTIME
+- [p1 public resolver](#p1-public-resolver) — 1 document(s) · authority: DOC-PLAN-P1-PUBLIC-RESOLVER
+- [p1 studio controls](#p1-studio-controls) — 1 document(s) · authority: DOC-PLAN-P1-STUDIO-CONTROLS
+- [p1 test index](#p1-test-index) — 1 document(s) · no active authority
+- [p1 unified diagnostics](#p1-unified-diagnostics) — 1 document(s) · authority: DOC-PLAN-P1-UNIFIED-DIAGNOSTICS
+- [partner program application pipeline pitch data room and agreement readiness](#partner-program-application-pipeline-pitch-data-room-and-agreement-readiness) — 1 document(s) · no active authority
+- [partnerships strategic resources](#partnerships-strategic-resources) — 1 document(s) · authority: DOC-DOMAIN-PARTNERSHIPS-STRATEGIC-RESOURCES
+- [partnerships strategic resources consolidation and implementation](#partnerships-strategic-resources-consolidation-and-implementation) — 1 document(s) · no active authority
+- [partnerships strategic resources source provenance](#partnerships-strategic-resources-source-provenance) — 1 document(s) · no active authority
+- [pr branch provenance audit](#pr-branch-provenance-audit) — 1 document(s) · no active authority
+- [pr1 beta release account billing path disposition](#pr1-beta-release-account-billing-path-disposition) — 1 document(s) · no active authority
+- [pr1 studio controls toolbox source path disposition](#pr1-studio-controls-toolbox-source-path-disposition) — 1 document(s) · no active authority
+- [pr4 sectioned reconciliation to default branch](#pr4-sectioned-reconciliation-to-default-branch) — 1 document(s) · no active authority
+- [product capability topology](#product-capability-topology) — 1 document(s) · authority: DOC-ARCH-PRODUCT
+- [product completion](#product-completion) — 1 document(s) · authority: DOC-ARCH-COMPLETION
+- [production handoff workflow integration](#production-handoff-workflow-integration) — 1 document(s) · no active authority
+- [projects contentbuild](#projects-contentbuild) — 1 document(s) · authority: DOC-DOMAIN-PROJECTS
+- [prompt inventory](#prompt-inventory) — 1 document(s) · no active authority
+- [prompt system](#prompt-system) — 1 document(s) · no active authority
+- [removal of global selection action panels and contextual relocation of asset actions](#removal-of-global-selection-action-panels-and-contextual-relocation-of-asset-actions) — 1 document(s) · no active authority
+- [repository evidence and task index crosswalk for 49 central features](#repository-evidence-and-task-index-crosswalk-for-49-central-features) — 1 document(s) · no active authority
+- [resource library studio row reconciliation](#resource-library-studio-row-reconciliation) — 1 document(s) · no active authority
+- [resource vault brain post merge branch audit](#resource-vault-brain-post-merge-branch-audit) — 1 document(s) · no active authority
+- [shared human agent task index workspace](#shared-human-agent-task-index-workspace) — 1 document(s) · no active authority
+- [sovereign agent session and task index operation instructions](#sovereign-agent-session-and-task-index-operation-instructions) — 1 document(s) · no active authority
+- [sovereign master program journal and operating front door](#sovereign-master-program-journal-and-operating-front-door) — 1 document(s) · authority: DOC-PROGRAM-SOVEREIGN-SYSTEM-MASTER
+- [sovereign master system 35 task export vt 2940 through vt 2974](#sovereign-master-system-35-task-export-vt-2940-through-vt-2974) — 1 document(s) · no active authority
+- [sovereign master system phase roadmap and acceptance](#sovereign-master-system-phase-roadmap-and-acceptance) — 1 document(s) · no active authority
+- [sovereign resource navigation](#sovereign-resource-navigation) — 1 document(s) · no active authority
+- [sovereign system dependency map](#sovereign-system-dependency-map) — 1 document(s) · no active authority
+- [sovereign system initial requirements baseline](#sovereign-system-initial-requirements-baseline) — 1 document(s) · no active authority
+- [studio calendar projection primitives](#studio-calendar-projection-primitives) — 1 document(s) · no active authority
+- [studio controls agent work protocol](#studio-controls-agent-work-protocol) — 1 document(s) · no active authority
+- [studio controls authoring procedure](#studio-controls-authoring-procedure) — 1 document(s) · no active authority
+- [studio controls branch feature preservation](#studio-controls-branch-feature-preservation) — 1 document(s) · no active authority
+- [studio controls primitives tokens catalog and visual certification](#studio-controls-primitives-tokens-catalog-and-visual-certification) — 1 document(s) · authority: DOC-DOMAIN-STUDIO-CONTROLS
+- [studio controls work system operating guide](#studio-controls-work-system-operating-guide) — 1 document(s) · no active authority
+- [studio master reconciliation donor navigation](#studio-master-reconciliation-donor-navigation) — 1 document(s) · no active authority
+- [studio source token css reconciliation](#studio-source-token-css-reconciliation) — 1 document(s) · no active authority
+- [task authority](#task-authority) — 1 document(s) · authority: DOC-GOV-TASK-AUTHORITY
+- [task index canonical artifact and source lineage](#task-index-canonical-artifact-and-source-lineage) — 1 document(s) · no active authority
+- [task index display state to task authority mapping](#task-index-display-state-to-task-authority-mapping) — 1 document(s) · no active authority
+- [task index operator runbook](#task-index-operator-runbook) — 1 document(s) · no active authority
+- [task index workspace operation and authority boundary](#task-index-workspace-operation-and-authority-boundary) — 1 document(s) · no active authority
+- [ten day engineering audit](#ten-day-engineering-audit) — 1 document(s) · no active authority
+- [toolbox promotion workflow chains](#toolbox-promotion-workflow-chains) — 1 document(s) · no active authority
+- [toolbox ui](#toolbox-ui) — 1 document(s) · authority: DOC-DOMAIN-TOOLBOX
+- [unified creator lifecycle durable project package persistence universal cross tool workflows](#unified-creator-lifecycle-durable-project-package-persistence-universal-cross-tool-workflows) — 1 document(s) · no active authority
+- [universal generated asset library ingestion contract](#universal-generated-asset-library-ingestion-contract) — 1 document(s) · no active authority
+- [universal generated asset library ingestion execution](#universal-generated-asset-library-ingestion-execution) — 1 document(s) · no active authority
+- [universal generated asset library ingestion task breakdown](#universal-generated-asset-library-ingestion-task-breakdown) — 1 document(s) · no active authority
+- [vault domain navigation overview](#vault-domain-navigation-overview) — 1 document(s) · no active authority
+- [vault library import tags groups and creator asset workflow simplification](#vault-library-import-tags-groups-and-creator-asset-workflow-simplification) — 2 document(s) · no active authority
+- [verification completion](#verification-completion) — 1 document(s) · authority: DOC-GOV-VERIFICATION
+- [verified external startup credits grants and funding opportunities](#verified-external-startup-credits-grants-and-funding-opportunities) — 1 document(s) · no active authority
+- [widgets dashboard](#widgets-dashboard) — 1 document(s) · authority: DOC-DOMAIN-WIDGETS
+- [work object relations](#work-object-relations) — 1 document(s) · no active authority
 
 ## ai credit reservation and usage donor selective port
 

@@ -23,7 +23,7 @@ vi.mock("../account/accountCoordinator", () => ({
  isUnifiedAccountServerEnabled: unifiedServerEnabled,
 }))
 
-import { getAiClient } from "../gemini"
+import { generateSpeech, getAiClient } from "../gemini"
 import { clearGenerationReceipts, recentGenerationReceipts } from "../brain/generationBoundary"
 
 const createStorage = () => {
@@ -81,7 +81,7 @@ describe("Gemini custom-key access", () => {
   expect(recentGenerationReceipts()[0]).toMatchObject({
    modality: "text",
    requestedModel: "gemini-3.1-flash",
-   servedModel: "gemini-3.1-flash-lite",
+   servedModel: "gemini-3.5-flash-lite",
   })
  })
 
@@ -118,7 +118,12 @@ describe("Gemini custom-key access", () => {
   expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3.1-flash-image-preview")
  })
 
- it("routes AUDIO response modality requests through the audio capability", async () => {
+ it("routes AUDIO response modality requests through the TTS capability", async () => {
+  providerGenerateContent.mockResolvedValueOnce({
+   text: "spoken",
+   modelVersion: "gemini-3.8-flash-tts",
+   usageMetadata: { promptTokenCount: 8, candidatesTokenCount: 4 },
+  })
   const client = getAiClient()
 
   await client.models.generateContent({
@@ -127,7 +132,35 @@ describe("Gemini custom-key access", () => {
    config: { responseModalities: ["AUDIO"], speechConfig: { voiceConfig: {} } },
   })
 
+  expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3.8-flash-tts")
+  expect(recentGenerationReceipts()[0]).toMatchObject({
+   modality: "tts",
+   servedModel: "gemini-3.8-flash-tts",
+  })
+ })
+
+ it("dispatches generateSpeech through gemini-3.8-flash-tts", async () => {
+  providerGenerateContent.mockResolvedValueOnce({
+   candidates: [{ content: { parts: [{ inlineData: { data: "UklGRg==" } }] } }],
+   modelVersion: "gemini-3.8-flash-tts",
+   usageMetadata: { promptTokenCount: 8, candidatesTokenCount: 4 },
+  })
+
+  await expect(generateSpeech("Read this aloud")).resolves.toBe("data:audio/wav;base64,UklGRg==")
+  expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3.8-flash-tts")
+  expect(providerGenerateContent.mock.calls[0][0].config.responseModalities).toEqual(["AUDIO"])
+ })
+
+ it("keeps transcription requests on the audio capability", async () => {
+  const client = getAiClient()
+
+  await client.models.generateContent({
+   model: "gemini-3.1-flash",
+   contents: [{ parts: [{ inlineData: { data: "AAAA", mimeType: "audio/pcm;rate=16000" } }, { text: "Transcribe this audio." }] }],
+  })
+
   expect(providerGenerateContent.mock.calls[0][0].model).toBe("gemini-3-flash-preview")
+  expect(recentGenerationReceipts()[0]).toMatchObject({ modality: "transcription" })
  })
 
  it("still blocks a signed-out creator from using a custom key", async () => {
