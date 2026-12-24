@@ -65,7 +65,7 @@ export const CommentModerationActions: React.FC<CommentModerationActionsProps> =
     setBanAuthor(false)
     setReceipts([])
     setError(null)
-  }, [ids, idsKey])
+  }, [idsKey])
 
   const activeIds = batchMode ? selectedIds.filter((id) => ids.includes(id)) : ids
   const canAct = !disabled && !busy && activeIds.length > 0
