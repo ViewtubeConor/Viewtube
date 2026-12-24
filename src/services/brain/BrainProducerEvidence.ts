@@ -13,7 +13,7 @@ export const PRODUCER_EVIDENCE_HEADING = "PRODUCER EVIDENCE (RECORDED STATE; NOT
 export const MAX_PRODUCER_EVIDENCE_CHARACTERS = 3000
 
 const PRODUCER_EVIDENCE_POLICY =
- "Producer evidence policy: these records describe recorded plans, workflow outcomes, publish transactions, metadata changes and Vault assets. They are recorded state, not measured audience performance. MISSING means unknown, not zero. Browser-local records are not server-verified."
+ "Producer evidence policy: these records describe recorded plans, imported YouTube channel/video/playlist metadata, workflow outcomes, publish transactions, metadata changes and Vault assets. They are recorded state, not measured audience performance. MISSING means unknown, not zero. Browser-local records are not server-verified."
 
 export interface ProducerEvidenceSection {
  text: string
@@ -46,6 +46,7 @@ export const resolveProducerEvidenceSection = (input: {
   outcomes: controls.enabled && controls.personalization,
   publishing: canBrainUseCapability(controls, "publisher"),
   vault: canBrainUseCapability(controls, "vault"),
+  "youtube-read": canBrainUseCapability(controls, "analytics"),
  }
  const omitted = new Set<string>()
  const gate = <T,>(owner: keyof typeof allowed, value: T | null | undefined): T | null => {
@@ -61,6 +62,7 @@ export const resolveProducerEvidenceSection = (input: {
   publishing: gate("publishing", inputs.publishing),
   metadataChanges: gate("publishing", inputs.metadataChanges),
   vault: gate("vault", inputs.vault),
+  youtubeRead: gate("youtube-read", inputs.youtubeRead),
  }, { channelId, projectId: String(input.projectId || "").trim() || null })
 
  const records = collected.filter((record) => record.channelId === channelId)
