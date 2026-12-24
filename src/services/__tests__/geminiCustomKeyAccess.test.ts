@@ -81,7 +81,7 @@ describe("Gemini custom-key access", () => {
   expect(recentGenerationReceipts()[0]).toMatchObject({
    modality: "text",
    requestedModel: "gemini-3.1-flash",
-   servedModel: "gemini-3.1-flash",
+   servedModel: "gemini-3.1-flash-lite",
   })
  })
 
@@ -164,7 +164,7 @@ describe("Gemini custom-key access", () => {
   expect(recentGenerationReceipts()).toHaveLength(1)
   expect(recentGenerationReceipts()[0]).toMatchObject({
    modality: "text",
-   servedModel: "gemini-3.1-flash-lite",
+   servedModel: "gemini-3.1-flash",
   })
  })
 

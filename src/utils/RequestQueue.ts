@@ -20,9 +20,9 @@ export class RequestQueue {
     }> = [];
 
     constructor(options: QueueOptions = {}) {
-        this.concurrency = options.concurrency || 2;
-        this.delayMs = options.delayMs || 300;
-        this.maxRetries = options.maxRetries || 3;
+        this.concurrency = options.concurrency ?? 2;
+        this.delayMs = options.delayMs ?? 300;
+        this.maxRetries = options.maxRetries ?? 3;
     }
 
     public add<T>(task: Task<T>): Promise<T> {
@@ -83,4 +83,4 @@ export class RequestQueue {
 
 // Export standard pre-configured queues.
 export const ytApiQueue = new RequestQueue({ concurrency: 3, delayMs: 400 });
-export const geminiQueue = new RequestQueue({ concurrency: 1, delayMs: 2000, maxRetries: 4 });
+export const geminiQueue = new RequestQueue({ concurrency: 1, delayMs: 2000, maxRetries: 1 });
