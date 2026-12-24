@@ -45,7 +45,7 @@ export const SidebarChatbot: React.FC = () => {
  const [selection, setSelection] = useState<BrainSurfaceSelection | null>(() =>
   readBrainSurfaceSelection(location.pathname),
  )
- const channelId = authState.channelHandle || authState.channelId || null
+ const channelId = authState.channelId || authState.channelHandle || null
  const [controls, setControls] = useState<BrainUserControls>(() => readBrainUserControls(channelId))
 
  const surface = useMemo(
