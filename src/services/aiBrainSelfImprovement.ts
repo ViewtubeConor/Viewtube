@@ -12,8 +12,10 @@ import type {
 } from "../types"
 import {
  getAIBrainLearningEntryDB,
+ getBrainMemoryClaimDB,
  listAIBrainLearningEntriesDB,
  saveAIBrainLearningEntryDB,
+ saveBrainMemoryClaimDB,
 } from "./brain/Persistence"
 import {
  promoteBrainClaim,
@@ -426,6 +428,10 @@ export const dismissAIBrainLearning = async (
 
 /** Undo a durable promoted memory claim and rebuild the context it previously influenced. */
 export const forgetAIBrainClaim = async (claimId: string) => {
+ const snapshot = await getBrainMemoryClaimDB(claimId)
+ const previousSuperseded = snapshot?.supersedesClaimId
+  ? await getBrainMemoryClaimDB(snapshot.supersedesClaimId)
+  : null
  const claim = await undoBrainMemoryClaim(claimId)
  if (!claim) return null
  const affectedContextPacks = claim.category === "correction" || claim.category === "answer_quality"
@@ -433,10 +439,22 @@ export const forgetAIBrainClaim = async (claimId: string) => {
   : claim.category === "analytics_insight"
    ? ["performance", "analytics_tools"]
    : ["channel_knowledge", "creator_tools"]
- await rebuildAffectedToolContextPacks({
-  channelId: claim.channelId,
-  affectedContextPacks,
- })
+ try {
+  await rebuildAffectedToolContextPacks({
+   channelId: claim.channelId,
+   affectedContextPacks,
+  })
+ } catch (error) {
+  if (snapshot) await saveBrainMemoryClaimDB(snapshot)
+  if (
+   previousSuperseded
+   && previousSuperseded.status === "superseded"
+   && previousSuperseded.supersededByClaimId === claimId
+  ) {
+   await saveBrainMemoryClaimDB(previousSuperseded)
+  }
+  throw error
+ }
  return claim
 }
 

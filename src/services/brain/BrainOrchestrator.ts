@@ -107,11 +107,13 @@ const responseText = (response: CreatorBrainResponse): string => [
 const unsupportedNumbers = (
  response: CreatorBrainResponse,
  snapshot: AIBrainContextSnapshot,
+ renderedEvidenceRecords: EvidenceRecord[] = [],
 ): string[] => {
  const known = JSON.stringify({
   channel: snapshot.channel,
   profile: snapshot.inferredProfile,
   evidence: snapshot.evidencePack,
+  renderedEvidence: renderedEvidenceRecords.map((record) => record.value),
  }).replace(/,/g, "")
  const matches = responseText(response).match(/\b\d[\d,]*(?:\.\d+)?%?(?![\w])/g) || []
  return Array.from(new Set(matches.filter((value) => {
@@ -127,6 +129,7 @@ export const validateBrainResponse = (input: {
  recentTurns?: AIBrainConversationTurn[]
  growthContext?: CreatorGrowthContext | null
  expectedMode?: CreatorBrainResponse["mode"]
+ renderedEvidenceRecords?: EvidenceRecord[]
 }): BrainAnswerEvaluation => {
  const text = responseText(input.response).toLowerCase()
  const evidenceTerms = [
@@ -161,7 +164,7 @@ export const validateBrainResponse = (input: {
   .map((turn) => ({ id: turn.id, score: similarity(text, turn.assistantText || turn.response?.keyInsight || "") }))
   .filter((item) => item.score >= 0.68)
  const novelty = Math.max(0, Math.round(100 - (similar[0]?.score || 0) * 100))
- const invented = unsupportedNumbers(input.response, input.snapshot)
+ const invented = unsupportedNumbers(input.response, input.snapshot, input.renderedEvidenceRecords)
  const modeMatches = !input.expectedMode || input.response.mode === input.expectedMode
  const answerContent = [
   input.response.keyInsight,
@@ -911,12 +914,14 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
    generationPath = "model"
   }
 
+  const renderedValidationEvidence = [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords]
   let evaluation = validateBrainResponse({
    response,
    snapshot: input.snapshot,
    recentTurns: input.recentTurns,
    growthContext: input.growthContext,
    expectedMode: taskProfile.answerMode,
+   renderedEvidenceRecords: renderedValidationEvidence,
   })
   if (!evaluation.passed && status === "complete") {
    const initialRepairReasons = [...evaluation.repairReasons]
@@ -948,7 +953,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
      modelIdentityStatus = servedModel ? "served_known" : "requested_known_served_not_exposed"
      questionTrace.recordModelIdentity({ provider: modelProvider, requested: requestedModel, served: servedModel, status: modelIdentityStatus })
     }
-    const repairedResponse = fromStructuredOutput(repairedOutput, input.snapshot, [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords])
+    const repairedResponse = fromStructuredOutput(repairedOutput, input.snapshot, renderedValidationEvidence)
     const repairedCandidate = {
      ...repairedResponse,
      modules: formatCreatorGrowthModules(repairedResponse, input.growthContext, input.userText),
@@ -959,6 +964,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
      recentTurns: input.recentTurns,
      growthContext: input.growthContext,
      expectedMode: taskProfile.answerMode,
+     renderedEvidenceRecords: renderedValidationEvidence,
     })
     if (repairedEvaluation.passed) {
      response = repairedCandidate
@@ -967,7 +973,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
      repairOutcome = { attempted: true, succeeded: true, reasons: initialRepairReasons, evaluationId: repairedEvaluation.id }
     } else {
      response = buildFallback(input.userText, input.snapshot, input.growthContext)
-     evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode })
+     evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode, renderedEvidenceRecords: renderedValidationEvidence })
      status = "fallback"
      generationPath = "basic_guidance"
      fallbackReason = "validation_failed"
@@ -980,7 +986,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
     }
    } catch {
     response = buildFallback(input.userText, input.snapshot, input.growthContext)
-    evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode })
+    evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode, renderedEvidenceRecords: renderedValidationEvidence })
     status = "fallback"
     generationPath = "basic_guidance"
     fallbackReason = "repair_failed"
@@ -1130,7 +1136,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
    fallbackReason,
    ...(providerFailureNotice ? { providerFailureNotice } : {}),
   }
-  const evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode })
+  const evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode, renderedEvidenceRecords: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords] })
   try {
    questionTrace.recordGrade("response_validation", evaluation.passed ? 100 : 0)
    questionTrace.complete({ status: "fallback", outputRef: response.id, failureReason: error instanceof Error ? error.message : String(error) })
