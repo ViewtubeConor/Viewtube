@@ -32,7 +32,7 @@ const failureMessage: ChatMessage = {
       id: "next-move",
       title: "Next move",
       body: "Rewrite one title around the restoration lane.",
-      tone: "neutral",
+      tone: "white",
       source: "growth",
     }],
   },
