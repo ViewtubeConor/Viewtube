@@ -2104,7 +2104,7 @@ const CreatorVaultOS: React.FC = () => {
      onImportGroupIdsChange={setImportGroupIds}
      skipReview={skipReview}
      onSkipReviewChange={setSkipReview}
-     coreTags={CORE_TAGS}
+     coreTags={[...CORE_TAGS]}
      importTags={importTags}
      onToggleImportTag={toggleImportTag}
      importTagDraft={importTagDraft}
