@@ -589,8 +589,9 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
  // Resolve every recorded-state evidence source exactly once per turn. The intake reads
  // each source one time and returns a frozen packet, and both context builds share that
  // exact snapshot so niche research cannot cause evidence to drift within one turn.
- const evidenceIntake = resolveBrainEvidenceIntake({
+ const evidenceIntake = await resolveBrainEvidenceIntake({
   channelId: String(input.channelId || ""),
+  userText: input.userText,
   projectId: creatorContext?.project?.projectId || null,
   contentBuildId: creatorContext?.project?.contentBuildId || null,
   project: creatorContext?.project || null,
