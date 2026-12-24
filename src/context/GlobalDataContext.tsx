@@ -1358,6 +1358,7 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
      lastHydratedAt: String(metadata.syncedAt || new Date().toISOString()),
     }
     applyChannelIdentity(metadataIdentity)
+    setAuthStateRaw((prev) => ({ ...prev, googleConnected: Boolean(metadataIdentity.channelId) }))
     setInitialDashboardHydrationStatus((prev) => ({
       ...prev,
       identityReady: true,
