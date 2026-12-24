@@ -161,12 +161,12 @@ import type { VaultAsset, VaultAssetKind } from "../types"
 import { resolveVaultMediaCapabilities, type VaultMediaKind } from "../features/vault-workbench/capabilities"
 import { VaultAdaptiveWorkbenchHost } from "../features/vault-workbench/VaultAdaptiveWorkbenchHost"
 import { inspectVaultAsset } from "../services/vaultInspection"
-import { acceptVaultMetadataSuggestions, evaluateVaultRights, proposeVaultMetadataSuggestions, type VaultMetadataSuggestion } from "../services/vaultReviewGovernance"
+import { evaluateVaultRights } from "../services/vaultReviewGovernance"
 import { fetchVaultServerCapabilities, UNCHECKED_VAULT_SERVER_CAPABILITIES, type VaultServerCapabilities } from "../services/vaultServerCapabilities"
-import { requestVaultTagSuggestions } from "../services/vaultIntelligenceClient"
 import { runVaultProxyDerivativeTask } from "../services/vaultVideoDerivative"
 import { compareVaultAssets } from "../services/vaultReviewGovernance"
 import { listVaultOperations } from "../services/vaultOperationLedger"
+import { VaultAiMediaActionBar } from "../components/vault/VaultAiMediaActionBar"
 import { VaultImageWorkbench } from "./vault/VaultImageWorkbench"
 import { VaultVideoWorkbench } from "./vault/VaultVideoWorkbench"
 import { VaultLibraryChrome } from "./vault/VaultLibraryChrome"
@@ -315,7 +315,6 @@ const CreatorVaultOS: React.FC = () => {
  const [quickLookCurrent, setQuickLookCurrent] = useState(0)
  const [quickLookPlaying, setQuickLookPlaying] = useState(false)
  const [serverCapabilities, setServerCapabilities] = useState<VaultServerCapabilities>(UNCHECKED_VAULT_SERVER_CAPABILITIES)
- const [tagSuggestion, setTagSuggestion] = useState<{ assetId: string; proposal: VaultMetadataSuggestion | null; description: string; status: "idle" | "loading" | "ready" | "error"; message: string } | null>(null)
  useEffect(() => {
   let cancelled = false
   void fetchVaultServerCapabilities().then((capabilities) => { if (!cancelled) setServerCapabilities(capabilities) })
@@ -1566,41 +1565,6 @@ const CreatorVaultOS: React.FC = () => {
    projectId: project.id,
    projectName: project.name,
   })
-  setRefreshTick((value) => value + 1)
- }
-
- const suggestTagsForAsset = async (asset: VaultAsset) => {
-  setTagSuggestion({ assetId: asset.id, proposal: null, description: "", status: "loading", message: "Requesting tag suggestions…" })
-  try {
-   const response = await requestVaultTagSuggestions(asset)
-   const proposal = proposeVaultMetadataSuggestions(asset, {
-    tags: response.tags.filter((tag) => !(asset.tags || []).includes(tag)),
-    metadata: response.description ? { aiDescription: response.description, aiDescriptionSource: response.source } : {},
-   })
-   setTagSuggestion({
-    assetId: asset.id,
-    proposal,
-    description: response.description,
-    status: "ready",
-    message: proposal.tags.length ? "Review the proposal. Nothing is applied until you accept it." : "No new tags were suggested for this asset.",
-   })
-  } catch (error) {
-   setTagSuggestion({ assetId: asset.id, proposal: null, description: "", status: "error", message: error instanceof Error ? error.message : "Tag suggestion failed." })
-  }
- }
-
- const acceptTagSuggestion = (asset: VaultAsset) => {
-  if (!tagSuggestion?.proposal || tagSuggestion.assetId !== asset.id) return
-  const result = acceptVaultMetadataSuggestions(asset, tagSuggestion.proposal)
-  if (!result.accepted) {
-   setTagSuggestion({ ...tagSuggestion, status: "error", message: result.reason || "The suggestion could not be applied." })
-   return
-  }
-  updateVaultAsset(asset.id, {
-   tags: result.asset.tags,
-   metadata: { ...(result.asset.metadata || {}), aiSuggestionAcceptedAt: Date.now() },
-  })
-  setTagSuggestion(null)
   setRefreshTick((value) => value + 1)
  }
 
@@ -3526,38 +3490,13 @@ const CreatorVaultOS: React.FC = () => {
            ))}
           </div>
          </div>
-         {selectedAsset.kind === "image" || String(selectedAsset.mimeType || "").startsWith("image/") ? (
-          <section aria-label="Suggested tags" data-vault-suggested-tags className="flex flex-col gap-2">
-           <div className="text-xs font-black uppercase opacity-60">Suggested Tags</div>
-           {serverCapabilities.visionTags.available ? (
-            <SubToolboxInnerActionButton
-             label={tagSuggestion?.assetId === selectedAsset.id && tagSuggestion.status === "loading" ? "Suggesting…" : "Suggest Tags"}
-             iconName="sparkles"
-             tone="cyan"
-             disabled={tagSuggestion?.assetId === selectedAsset.id && tagSuggestion.status === "loading"}
-             onClick={() => void suggestTagsForAsset(selectedAsset)}
-            />
-           ) : (
-            <StudioTextBox size="standard" role="status">{`Tag suggestions are unavailable: ${serverCapabilities.visionTags.reason || "the Vault API server did not report them."}`}</StudioTextBox>
-           )}
-           {tagSuggestion?.assetId === selectedAsset.id ? (
-            <div role="status" aria-live="polite" className="flex flex-col gap-2">
-             <div className="text-[11px] font-bold opacity-75">{tagSuggestion.message}</div>
-             {tagSuggestion.description ? <div className="text-xs">{tagSuggestion.description}</div> : null}
-             {tagSuggestion.proposal?.tags.length ? (
-              <>
-               <div className="flex flex-wrap gap-1">
-                {tagSuggestion.proposal.tags.map((tag) => <StudioSpectrumTag key={tag} label={tag} spectrumKey={tag} />)}
-               </div>
-               <div className="grid grid-cols-2 gap-2">
-                <SubToolboxInnerActionButton label="Accept Suggestions" iconName="checklist" tone="green" onClick={() => acceptTagSuggestion(selectedAsset)} />
-                <SubToolboxInnerActionButton label="Dismiss" iconName="x" tone="pink" onClick={() => setTagSuggestion(null)} />
-               </div>
-              </>
-             ) : null}
-            </div>
-           ) : null}
-          </section>
+         {selectedAsset.kind === "image" || selectedAsset.kind === "video" || selectedAsset.kind === "audio" || /^(image|video|audio)\//.test(String(selectedAsset.mimeType || "")) ? (
+          <VaultAiMediaActionBar
+           key={`ai-media-${selectedAsset.id}`}
+           asset={selectedAsset}
+           onAssetChanged={() => setRefreshTick((value) => value + 1)}
+           onSelectAsset={(assetId) => setSelectedAssetIds([assetId])}
+          />
          ) : null}
          {selectedAsset?.kind === "video" ? (
           <section aria-label="Proxy derivative" data-vault-proxy-task className="flex flex-col gap-2">
