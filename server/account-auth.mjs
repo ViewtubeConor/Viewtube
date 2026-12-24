@@ -140,7 +140,7 @@ export const PUBLIC_PLANS = [
 ];
 
 const cleanOrigin = (value) => String(value || "").replace(/\/$/, "");
-const publicOrigin = () => cleanOrigin(process.env.ACCOUNT_PUBLIC_ORIGIN || "http://localhost:5173");
+const publicOrigin = () => cleanOrigin(process.env.ACCOUNT_PUBLIC_ORIGIN || process.env.VIEWTUBE_PUBLIC_ORIGIN || "http://localhost:5173");
 const callbackUrl = () => String(process.env.GOOGLE_OAUTH_REDIRECT_URI || `${publicOrigin()}/api/account/auth/callback`);
 const clientId = () => String(process.env.GOOGLE_OAUTH_CLIENT_ID || "").trim();
 const clientSecret = () => String(process.env.GOOGLE_OAUTH_CLIENT_SECRET || "").trim();
