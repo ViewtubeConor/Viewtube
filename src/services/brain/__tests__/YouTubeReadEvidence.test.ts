@@ -19,8 +19,14 @@ const video = (over: Record<string, unknown> = {}) => ({
  videoId: "video-1",
  title: "The Battle of Austerlitz",
  description: "A detailed history.",
+ fullDescription: "The complete imported video description.",
  publishedAt: "2026-12-20T10:00:00.000Z",
  tags: ["Napoleon", "Austerlitz"],
+ creatorContentType: "VIDEO_ON_DEMAND",
+ isShort: false,
+ selfDeclaredMadeForKids: false,
+ publicStatsViewable: true,
+ embeddable: true,
  durationSeconds: 900,
  format: "longform",
  topicDetails: {},
@@ -72,6 +78,7 @@ describe("YouTube read evidence", () => {
   const videos = Array.from({ length: 15 }, (_, index) => video({
    videoId: `video-${index}`,
    title: `Unrelated history upload ${index}`,
+   tags: ["Napoleon"],
    fullDescription: index === 14 ? "An account of the Battle of Austerlitz." : "Generic upload description.",
    publishedAt: new Date(Date.UTC(2026, 11, 20 - index)).toISOString(),
   }))

@@ -35,6 +35,7 @@ import { useBrain } from "../context/useBrain"
 import { useInitialChannelBootstrap } from "../context/InitialChannelBootstrapContext"
 import { TOOLBOX_PALETTE } from "../styles/toolboxPalette"
 import { hasGeminiKey } from "../services/gemini"
+import { formatGeminiProviderFailureNotice } from "../services/geminiProviderErrors"
 import { GEMINI_KEY_UPDATED_EVENT } from "../services/keyVault"
 import {
  dismissAiBrainIntake,
@@ -522,7 +523,7 @@ const BrainLearningReceiptCard: React.FC<{
  )
 }
 
-const CreatorResponseCard: React.FC<{
+export const CreatorResponseCard: React.FC<{
  message: ChatMessage
  answeredQuestionIds: Set<string>
  onFeedback: (message: ChatMessage, rating: AIBrainFeedbackSignal["rating"]) => Promise<void>
@@ -647,6 +648,11 @@ const CreatorResponseCard: React.FC<{
       </div>
       {response.generationPath ? <BrainGenerationBadge path={response.generationPath} /> : null}
      </div>
+      {response.providerFailureNotice ? (
+       <p data-vt-brain-part="provider-failure-notice" role="alert" className="mt-2 text-[11px] font-bold leading-5 text-black">
+        {response.providerFailureNotice}
+       </p>
+      ) : null}
      <BrainResponseSectionHeader
       title={sanitizeCreatorFacingBrainCopy(response.headline)}
       className="text-lg font-[1000] uppercase leading-none sm:text-xl"
@@ -1618,6 +1624,7 @@ const AIBrainCommandInterface: React.FC = () => {
   } catch (error) {
    const message = error instanceof Error ? error.message : String(error)
    console.warn("[AIBrain] Copilot answer failed:", message)
+   const providerFailureNotice = formatGeminiProviderFailureNotice(error)
    const fallbackText = buildCreatorBrainLocalFallback(userText, turnSnapshot)
    const fallbackResponse = formatCreatorBrainResponse(fallbackText, turnSnapshot, { requestText: userText })
    const response = {
@@ -1625,6 +1632,7 @@ const AIBrainCommandInterface: React.FC = () => {
     modules: formatCreatorGrowthModules(fallbackResponse, turnGrowthContext, userText),
     generationPath: "basic_guidance" as const,
     fallbackReason: "provider_error" as const,
+    providerFailureNotice,
    }
    let fallbackTurn: AIBrainConversationTurn | null = null
    try {

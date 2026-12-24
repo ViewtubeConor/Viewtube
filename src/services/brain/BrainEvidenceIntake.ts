@@ -51,7 +51,7 @@ const readFailureReason = (error: unknown): string => {
  * source after the fact. A failed read is recorded as failed and supplies nothing; it is
  * never converted into an empty success.
  */
-export const resolveBrainEvidenceIntake = (input: {
+export const resolveBrainEvidenceIntake = async (input: {
  channelId: string
  userText?: string
  projectId?: string | null

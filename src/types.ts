@@ -1487,6 +1487,7 @@ export interface CreatorBrainResponse {
  confidence: BrainConfidenceLevel
  generationPath?: BrainGenerationPath
  fallbackReason?: BrainFallbackReason
+ providerFailureNotice?: string
 }
 
 export interface AIBrainQuestionAnswer {

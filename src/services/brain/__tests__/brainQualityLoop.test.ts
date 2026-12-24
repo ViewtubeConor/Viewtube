@@ -179,6 +179,22 @@ describe("Brain generation quality loop", () => {
     });
   });
 
+  it("explains an HTTP 403 provider denial instead of silently serving local guidance", async () => {
+    const generator = vi.fn().mockRejectedValue(Object.assign(new Error("PERMISSION_DENIED"), { status: 403 }));
+
+    const result = await run(generator);
+
+    expect(result.generationPath).toBe("basic_guidance");
+    expect(result.fallbackReason).toBe("provider_error");
+    expect(result.response.providerFailureNotice).toMatch(/HTTP 403/);
+    expect(result.response.providerFailureNotice).toMatch(/billing/i);
+    expect(result.response.keyInsight).toBeTruthy();
+    expect(result.response.body).toBeTruthy();
+    expect(result.response.keyInsight).not.toMatch(/HTTP 403/);
+    expect(result.response.body).not.toMatch(/HTTP 403/);
+    expect(result.turn.assistantText).not.toMatch(/HTTP 403/);
+  });
+
   it("returns a safe fallback and receipt when the initial model provider fails", async () => {
     const generator = vi.fn().mockRejectedValue(new Error("provider unavailable"));
 

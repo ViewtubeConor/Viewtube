@@ -59,7 +59,7 @@ import {
  estimateMeterQuote,
  getCurrentEntitlement,
 } from "./billingEntitlement"
-import { canonicalizeGeminiModelId, GEMINI_MODEL_REGISTRY, getGeminiModel, resolveGeminiModel, executeGeminiWithFallback, resolveGeminiGenerationProfile, pickGeminiGenerationOverrides, type GeminiCapability, type GeminiModelResolution } from "./geminiModelGovernance"
+import { canonicalizeGeminiModelId, DEFAULT_GEMINI_TEXT_MODEL, GEMINI_MODEL_REGISTRY, getGeminiModel, migratePersistedGeminiModelId, resolveGeminiModel, executeGeminiWithFallback, resolveGeminiGenerationProfile, pickGeminiGenerationOverrides, type GeminiCapability, type GeminiModelResolution } from "./geminiModelGovernance"
 import { extractJsonDocument } from "./ai/structuredOutput"
 import { consultBrainSync, annotateSystemPrompt } from "./brain/Utils";
 import {
@@ -348,7 +348,15 @@ const getAiSettings = () => {
   readLocalPreference("gemini_api_key") ||
   readLocalPreference("google_api_key") ||
   ""
- const modelPreference = readLocalPreference("vt_ai_model") || "gemini-3.1-flash"
+ const storedPreference = readLocalPreference("vt_ai_model")
+ const modelPreference = migratePersistedGeminiModelId(storedPreference || DEFAULT_GEMINI_TEXT_MODEL)
+ if (storedPreference && storedPreference !== modelPreference) {
+  try {
+   localStorage.setItem("vt_ai_model", modelPreference)
+  } catch {
+   // Persistence is best-effort; generation still uses the migrated ID.
+  }
+ }
  return { customKey, modelPreference }
 }
 
@@ -359,17 +367,22 @@ const toCanonicalModel = (value: string): string =>
 
 
 const PROVIDER_COMPATIBILITY_MAP: Record<CanonicalModelId, string[]> = {
- "gemini-3.1-pro-preview": ["gemini-3.1-pro-preview", "gemini-3.1-pro", "gemini-2.5-pro", "gemini-1.5-pro-latest"],
- "gemini-3.1-flash-lite": ["gemini-3.1-flash-lite", "gemini-3.1-flash", "gemini-2.5-flash", "gemini-1.5-flash-latest"],
- "gemini-3.1-flash-image-preview": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash", "gemini-2.5-flash"],
- "gemini-3-flash-preview": ["gemini-3-flash-preview", "gemini-3.1-flash-lite", "gemini-2.5-flash"],
- "gemini-3.1-pro": ["gemini-3.1-pro", "gemini-2.5-pro", "gemini-1.5-pro-latest"],
- "gemini-3.1-flash": ["gemini-3.1-flash", "gemini-2.5-flash", "gemini-1.5-flash-latest"],
- "gemini-3.0-pro": ["gemini-3.0-pro", "gemini-2.5-pro", "gemini-1.5-pro-latest"],
- "gemini-3.0-flash": ["gemini-3.0-flash", "gemini-2.5-flash", "gemini-1.5-flash-latest"],
+ "gemini-3.1-pro-preview": ["gemini-3.1-pro-preview", "gemini-3.1-pro", "gemini-3.8-flash"],
+ "gemini-3.5-flash-lite": ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"],
+ "gemini-3.6-flash": ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"],
+ "gemini-3.8-flash": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+ "gemini-3.8-flash-tts": ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"],
+ "gemini-3.8-flash-lite-tts": ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"],
+ "gemini-3.1-flash-lite": ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.1-flash"],
+ "gemini-3.1-flash-image-preview": ["gemini-3.1-flash-image-preview", "gemini-3.1-flash"],
+ "gemini-3-flash-preview": ["gemini-3-flash-preview", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+ "gemini-3.1-pro": ["gemini-3.1-pro", "gemini-3.8-flash"],
+ "gemini-3.1-flash": ["gemini-3.1-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
+ "gemini-3.0-pro": ["gemini-3.0-pro", "gemini-3.8-flash"],
+ "gemini-3.0-flash": ["gemini-3.0-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"],
 }
 
-const getProviderModelSequence = (canonical: string): string[] => {
+export const getProviderModelSequence = (canonical: string): string[] => {
  const requestedMetadata = getGeminiModel(canonical)
  // Unknown models are attempted exactly as requested; they do not inherit a fallback policy.
  if (!requestedMetadata) return [canonical]
@@ -498,7 +511,7 @@ export const getAiClient = () => {
 
   const applyGenerationProfile = (request: any): any => {
    const current = request || {}
-   const modelId = String(current.model || "gemini-3.1-flash")
+   const modelId = String(current.model || DEFAULT_GEMINI_TEXT_MODEL)
    const capability = getRequestCapability(current)
    const modelResolution = resolveGeminiModel({ preference: modelId, capability })
    const profile = resolveGeminiGenerationProfile({
@@ -523,7 +536,7 @@ export const getAiClient = () => {
   ): Promise<T> => {
    const originalRequest = args?.[0] || {}
    const profiledRequest = applyGenerationProfile(originalRequest)
-   const requestedModel = toCanonicalModel(String(profiledRequest.model || "gemini-3.1-flash"))
+   const requestedModel = toCanonicalModel(String(profiledRequest.model || DEFAULT_GEMINI_TEXT_MODEL))
    const modelSequence = getProviderModelSequence(requestedModel)
    const execution = await runGeminiProviderRequest(() => executeGeminiWithFallback({
     modelCandidates: modelSequence,
@@ -548,7 +561,7 @@ export const getAiClient = () => {
   }
 
  baseClient.models.generateContent = (async (...args: any[]) => {
-  const modelId = String(applyGenerationProfile(args?.[0]).model || "gemini-3.1-flash")
+  const modelId = String(applyGenerationProfile(args?.[0]).model || DEFAULT_GEMINI_TEXT_MODEL)
   const promptText = JSON.stringify(args?.[0]?.contents || "")
   const entitlement = getCurrentEntitlement()
  const quote = estimateMeterQuote(
@@ -713,7 +726,7 @@ export const getAiClient = () => {
 
  baseClient.models.generateContentStream = (async (...args: any[]) => {
   const requestCapability = getRequestCapability(args?.[0])
-  const modelId = String(applyGenerationProfile(args?.[0]).model || "gemini-3.1-flash")
+  const modelId = String(applyGenerationProfile(args?.[0]).model || DEFAULT_GEMINI_TEXT_MODEL)
   const promptText = JSON.stringify(args?.[0]?.contents || "")
   const entitlement = getCurrentEntitlement()
   const quote = estimateMeterQuote(
@@ -1254,7 +1267,7 @@ export const generateSeoData = async (
   lastError?.message?.includes("PERMISSION_DENIED") ||
   lastError?.message?.includes("403")
  ) {
-  throw new Error("Permission denied (403). Please check your API key.")
+  throw new Error("Permission denied (403). Google blocked this Gemini request. Check AI Studio billing, whether the Gemini API is enabled, and HTTP referrer or API key restrictions.")
  }
  throw lastError
 }
@@ -1674,7 +1687,7 @@ export const transcribeAudio = async (
  return queueGeminiTask(async () => {
   const ai = getAiClient()
   const response = await ai.models.generateContent({
-   model: "gemini-3.1-flash",
+   model: getActiveModel("audio"),
    contents: [
     {
      parts: [
@@ -2941,8 +2954,8 @@ export const analyzeChannelData = async (
  const modelsToTry = Array.from(
   new Set([
    preferred,
-   "gemini-3.1-flash",
-   "gemini-3.1-flash",
+   "gemini-3.8-flash",
+   "gemini-3.6-flash",
   ]),
  )
 

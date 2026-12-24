@@ -31,6 +31,7 @@ import { getActiveTextModel } from "../ai/modelIdentity"
 import { defaultGroundedResearcher, type GroundedResearcher } from "../ai/providerAdapters"
 import type { StructuredBrainModelOutput } from "../ai/contracts"
 import { defaultBrainModelGateway, type BrainModelGateway } from "./runtime/BrainModelGateway"
+import { formatGeminiProviderFailureNotice } from "../geminiProviderErrors"
 import { buildBrainContextPack } from "./BrainContextBroker"
 import { brainKnowledgeStatusFromConfirmation } from "./BrainContextPresentation"
 import { beginBrainTrace } from "./BrainTrace"
@@ -1110,12 +1111,14 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   const fallbackReason: BrainFallbackReason = input.allowModel ? "provider_error" : "model_disabled"
   const repairOutcome: BrainRepairOutcome = { attempted: false, succeeded: false, reasons: [] }
   const fallbackResponse = buildFallback(input.userText, input.snapshot, input.growthContext)
+  const providerFailureNotice = input.allowModel ? formatGeminiProviderFailureNotice(error) : undefined
   const response = {
    ...fallbackResponse,
    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 50),
    evidenceChips: [...buildEvidenceProvenanceChips(evidenceIntelligence), ...buildCreatorAnswerEvidenceChips(renderedCreatorAnswerEvidenceRecords)],
    generationPath,
    fallbackReason,
+   ...(providerFailureNotice ? { providerFailureNotice } : {}),
   }
   const evaluation = validateBrainResponse({ response, snapshot: input.snapshot, recentTurns: input.recentTurns, growthContext: input.growthContext, expectedMode: taskProfile.answerMode })
   try {
