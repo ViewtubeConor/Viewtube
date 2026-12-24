@@ -3,6 +3,7 @@ import {
   beginSimpleGoogleAuth,
   completeSimpleGoogleAuth,
   logoutSimpleSession,
+  publicOrigin,
   readSimpleSession,
 } from "./simple-auth.mjs";
 
@@ -65,7 +66,7 @@ export const routeSimpleAuth = async ({ req, res, method, pathname, parsedUrl })
   }
 
   const requestOrigin = req.headers?.origin || req.headers?.referer || "";
-  if (!isTrustedAccountOrigin(requestOrigin)) {
+  if (!isTrustedAccountOrigin(requestOrigin, { publicOriginOverride: publicOrigin() })) {
     res.writeHead(403, {
       "Cache-Control": "no-store",
       "Content-Type": "application/json; charset=utf-8",
