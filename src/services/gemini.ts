@@ -487,7 +487,7 @@ export const getAiClient = () => {
    const responseModalities = Array.isArray(config.responseModalities)
     ? config.responseModalities.map((value: unknown) => String(value).toUpperCase())
     : []
-   if (responseModalities.includes("AUDIO") || config.speechConfig) return "audio"
+   if (responseModalities.includes("AUDIO") || config.speechConfig) return "tts"
    const serialized = JSON.stringify(request?.contents || "").toLowerCase()
    if (serialized.includes("video/") || serialized.includes("videodata")) return "video"
    if (serialized.includes("audio/") || serialized.includes("audiodata")) return "audio"
@@ -499,13 +499,8 @@ export const getAiClient = () => {
    const capability = getRequestCapability(request)
    if (capability === "image") return "image"
    if (capability === "video") return "video"
-   if (capability === "audio") {
-    const config = request?.config || {}
-    const responseModalities = Array.isArray(config.responseModalities)
-     ? config.responseModalities.map((value: unknown) => String(value).toUpperCase())
-     : []
-    return responseModalities.includes("AUDIO") || config.speechConfig ? "tts" : "transcription"
-   }
+   if (capability === "tts") return "tts"
+   if (capability === "audio") return "transcription"
    return "text"
   }
 
@@ -1653,6 +1648,9 @@ Return JSON with 'visualPrompt', 'hookText', 'expression', 'colorStrategy', and 
   }
  })
 }
+
+const queueGeminiTask = <T>(task: () => Promise<T> | T): Promise<T> =>
+ Promise.resolve().then(task)
 
 export const generateSpeech = async (
  text: string,

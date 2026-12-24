@@ -3,6 +3,7 @@
 // (and any other login catch site) can classify aborts the same way.
 import { isLoginAbortError } from "../services/auth/loginErrors"
 import { DEFAULT_GEMINI_TEXT_MODEL, migratePersistedGeminiModelId } from "../services/geminiModelGovernance"
+import { persistMigratedAiModel, readMigratedPersistedAiModel, VT_AI_MODEL_STORAGE_KEY } from "./persistedAiModel"
 // recordDiagnostic writes into the buffer the DiagnosticOverlay reads — used
 // for the post-login boot-timing markers so mobile users can see exactly
 // where the freeze lands without a Mac + USB DevTools session.
@@ -418,9 +419,10 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
   useState<AnalyticsSyncAction | null>(null)
  const [activeSyncButtonId, setActiveSyncButtonId] = useState<string | null>(null)
  const [syncBatch, setSyncBatch] = useState<VideoSyncBatchState>(defaultSyncBatch)
- const [aiModel, setAiModel] = useState<string>(DEFAULT_GEMINI_TEXT_MODEL)
+ const [aiModel, setAiModel] = useState<string>(() => readMigratedPersistedAiModel())
  const loginBootPromiseRef = useRef<Promise<void> | null>(null)
  const hydratedFromStorageRef = useRef(false)
+ const aiModelHydratedRef = useRef(true)
 
  // Deferred hydration: parse localStorage in an idle callback so the main
  // thread isn't blocked during first paint. On mobile this saves 300-1500ms.
@@ -440,11 +442,14 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
    setChannelIdentity(identity)
    setLastSyncComplete(localStorage.getItem("yt_analytics_last_sync") || null)
    try {
-    const model = localStorage.getItem("vt_ai_model")
+    const model = localStorage.getItem(VT_AI_MODEL_STORAGE_KEY)
     const migrated = migratePersistedGeminiModelId(model || DEFAULT_GEMINI_TEXT_MODEL)
     setAiModel(migrated)
-    if (model !== migrated) localStorage.setItem("vt_ai_model", migrated)
-   } catch { /* ignore */ }
+    if (model !== migrated) persistMigratedAiModel(migrated)
+    aiModelHydratedRef.current = true
+   } catch {
+    aiModelHydratedRef.current = true
+   }
    try {
     const raw = localStorage.getItem("vt_video_sync_batch_state")
     if (raw) {
@@ -459,7 +464,8 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
   })
  }, [])
   useEffect(() => {
-    localStorage.setItem("vt_ai_model", aiModel)
+    if (!aiModelHydratedRef.current) return
+    persistMigratedAiModel(aiModel)
   }, [aiModel])
 
  const bootstrapFirstRunBrain = useCallback(

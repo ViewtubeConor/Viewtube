@@ -47,13 +47,13 @@ export const GeminiKeySettings: React.FC<{
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="sm:max-w-[500px] bg-white text-black">
+      <DialogContent className="sm:max-w-[500px] bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-blue-500" />
             Gemini AI Integrations
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription className="text-slate-600 dark:text-slate-300">
             Unlock powerful AI features on VIEWTube for free by bringing your own Google AI Studio API Key.
           </DialogDescription>
         </DialogHeader>

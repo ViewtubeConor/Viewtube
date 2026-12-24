@@ -35,7 +35,8 @@ import { useBrain } from "../context/useBrain"
 import { useInitialChannelBootstrap } from "../context/InitialChannelBootstrapContext"
 import { TOOLBOX_PALETTE } from "../styles/toolboxPalette"
 import { hasGeminiKey } from "../services/gemini"
-import { formatGeminiProviderFailureNotice } from "../services/geminiProviderErrors"
+import { geminiProviderFailureNoticeFor } from "../services/geminiProviderErrors"
+import { resolveBrainSendCatch } from "./aiBrainSendFailure"
 import { GEMINI_KEY_UPDATED_EVENT } from "../services/keyVault"
 import {
  dismissAiBrainIntake,
@@ -1359,7 +1360,7 @@ const AIBrainCommandInterface: React.FC = () => {
   }
  }
 
- const refreshConversationTurns = async () => {
+ const refreshConversationTurns = async (options?: { throwOnError?: boolean }) => {
   try {
    const resumed = await resumeAIBrainThread(channelId)
    const turns = resumed.turns.slice().reverse()
@@ -1367,6 +1368,7 @@ const AIBrainCommandInterface: React.FC = () => {
    setQuestionAnswers(turns.flatMap((turn) => turn.questionAnswers || []))
   } catch (error) {
    console.warn("[AIBrain] Conversation thread unavailable:", error)
+   if (options?.throwOnError) throw error
   } finally {
    setHydrated(true)
   }
@@ -1549,6 +1551,7 @@ const AIBrainCommandInterface: React.FC = () => {
   let turnGrowthContext = creatorGrowthContext
   let systemPrompt: string | null = null
   let historyPayload: any[] | null = null
+  let generationSucceeded = false
   try {
    turnSnapshot = buildAIBrainContextSnapshot({
     brain,
@@ -1620,11 +1623,21 @@ const AIBrainCommandInterface: React.FC = () => {
     ...current,
     { id: result.turn.id, role: "model", text: result.turn.assistantText, response: result.response, handoff: null, originalUserText: result.turn.rawUserMessage ?? userText, evidencePack: turnSnapshot.evidencePack, evidenceRecords: [...(readPromptEvidenceRecords(result.turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(result.turn.metadata) || [])], evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(result.turn.metadata), readiness: readinessForSnapshot(turnSnapshot), contextUsed: result.turn.metadata?.creatorContextSnapshot as BrainCreatorContextSnapshot | undefined },
    ])
-   await refreshConversationTurns()
+   generationSucceeded = true
+   try {
+    await refreshConversationTurns({ throwOnError: true })
+   } catch (refreshError) {
+    console.warn("[AIBrain] Conversation refresh failed after a completed turn:", refreshError)
+   }
   } catch (error) {
+   const catchOutcome = resolveBrainSendCatch({ generationSucceeded, error })
+   if (!catchOutcome.persistFallback) {
+    console.warn("[AIBrain] Post-success conversation update failed:", error instanceof Error ? error.message : String(error))
+    return
+   }
    const message = error instanceof Error ? error.message : String(error)
    console.warn("[AIBrain] Copilot answer failed:", message)
-   const providerFailureNotice = formatGeminiProviderFailureNotice(error)
+   const providerFailureNotice = catchOutcome.providerFailureNotice
    const fallbackText = buildCreatorBrainLocalFallback(userText, turnSnapshot)
    const fallbackResponse = formatCreatorBrainResponse(fallbackText, turnSnapshot, { requestText: userText })
    const response = {
@@ -1632,7 +1645,7 @@ const AIBrainCommandInterface: React.FC = () => {
     modules: formatCreatorGrowthModules(fallbackResponse, turnGrowthContext, userText),
     generationPath: "basic_guidance" as const,
     fallbackReason: "provider_error" as const,
-    providerFailureNotice,
+    ...(providerFailureNotice ? { providerFailureNotice } : {}),
    }
    let fallbackTurn: AIBrainConversationTurn | null = null
    try {

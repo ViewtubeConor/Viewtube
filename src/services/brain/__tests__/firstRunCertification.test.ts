@@ -95,4 +95,35 @@ describe("key state from validation", () => {
     expect(keyStateFromValidation({ hasKey: true, validationError: "Google denied verification (HTTP 403)" })).toBe("permission_denied")
     expect(keyStateFromValidation({ hasKey: true, quotaExhausted: true })).toBe("quota_exhausted")
   })
+
+  it("keeps a temporary verification rate-limit from looking like exhausted generation quota", () => {
+    expect(keyStateFromValidation({
+      hasKey: true,
+      failureClass: "rate_limited",
+      validationError: "Key saved locally, but Google rate-limited verification. Retry later; generation quota is checked separately when an AI feature runs.",
+    })).toBe("unknown")
+    expect(keyStateFromValidation({
+      hasKey: true,
+      failureClass: "provider_unavailable",
+      validationError: "Key saved locally, but Gemini is temporarily unavailable. Retry verification when the provider is reachable.",
+    })).toBe("unknown")
+    expect(keyStateFromValidation({
+      hasKey: true,
+      failureClass: "permission_denied",
+      validationError: "Key saved locally, but Google denied verification. HTTP 403 usually means billing is suspended, the Gemini API is not enabled, or the key has HTTP referrer or API restrictions.",
+    })).toBe("permission_denied")
+    expect(keyStateFromValidation({
+      hasKey: true,
+      quotaExhausted: true,
+      validationError: "Google reported the generation quota as exhausted.",
+    })).toBe("quota_exhausted")
+    expect(certifyBrainFirstRun({
+      keyState: keyStateFromValidation({
+        hasKey: true,
+        failureClass: "rate_limited",
+        validationError: "Key saved locally, but Google rate-limited verification. Retry later; generation quota is checked separately when an AI feature runs.",
+      }),
+      evidence,
+    }).state).toBe("ready")
+  })
 })

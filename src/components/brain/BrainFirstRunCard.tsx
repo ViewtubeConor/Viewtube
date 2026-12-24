@@ -22,16 +22,21 @@ export const BrainFirstRunCard: React.FC<{
   onDismiss?: () => void
   className?: string
 }> = ({ evidence, creditsAvailable, onAsk, onDismiss, className }) => {
-  const { apiKey, validationError } = useGeminiKey()
+  const { apiKey, validationError, validationFailureClass, keyStatus } = useGeminiKey()
 
   const certification = useMemo(
     () =>
       certifyBrainFirstRun({
-        keyState: keyStateFromValidation({ hasKey: Boolean(apiKey), validationError }),
+        keyState: keyStateFromValidation({
+          hasKey: Boolean(apiKey),
+          validationError,
+          failureClass: validationFailureClass,
+          keyStatus,
+        }),
         evidence,
         creditsAvailable,
       }),
-    [apiKey, creditsAvailable, evidence, validationError],
+    [apiKey, creditsAvailable, evidence, keyStatus, validationError, validationFailureClass],
   )
 
   return (

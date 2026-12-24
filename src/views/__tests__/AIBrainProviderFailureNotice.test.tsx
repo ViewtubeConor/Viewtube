@@ -2,7 +2,8 @@ import React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
 import { describe, expect, it, vi } from "vitest"
-import { formatGeminiProviderFailureNotice } from "../../services/geminiProviderErrors"
+import { formatGeminiProviderFailureNotice, markGeminiGatewayFailure } from "../../services/geminiProviderErrors"
+import { resolveBrainSendCatch } from "../aiBrainSendFailure"
 import { CreatorResponseCard, type ChatMessage } from "../AIBrainCommandInterface"
 import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
@@ -65,10 +66,35 @@ describe("AI Brain provider failure notice", () => {
 
   it("keeps the catch-path fallback from prepending the provider notice into insight or body", () => {
     const source = readFileSync(resolve("src/views/AIBrainCommandInterface.tsx"), "utf8")
-    expect(source).toContain("formatGeminiProviderFailureNotice(error)")
+    expect(source).toContain("resolveBrainSendCatch")
+    expect(source).toContain("generationSucceeded = true")
     expect(source).not.toContain("prependGeminiProviderFailureNotice")
     const orchestrator = readFileSync(resolve("src/services/brain/BrainOrchestrator.ts"), "utf8")
-    expect(orchestrator).toContain("formatGeminiProviderFailureNotice(error)")
+    expect(orchestrator).toContain("geminiProviderFailureNoticeFor(error)")
+    expect(orchestrator).toContain("markGeminiGatewayFailure(error)")
     expect(orchestrator).not.toContain("prependGeminiProviderFailureNotice")
+  })
+
+  it("does not save a provider-failure fallback when conversation refresh fails after a successful turn", () => {
+    expect(resolveBrainSendCatch({
+      generationSucceeded: true,
+      error: new Error("conversation refresh failed"),
+    })).toEqual({ persistFallback: false })
+  })
+
+  it("attaches a Gemini notice only for tagged gateway failures", () => {
+    const gateway = resolveBrainSendCatch({
+      generationSucceeded: false,
+      error: markGeminiGatewayFailure(Object.assign(new Error("PERMISSION_DENIED"), { status: 403 })),
+    })
+    expect(gateway.persistFallback).toBe(true)
+    expect(gateway.providerFailureNotice).toMatch(/HTTP 403/)
+
+    const local = resolveBrainSendCatch({
+      generationSucceeded: false,
+      error: new Error("failed to fetch conversation history"),
+    })
+    expect(local.persistFallback).toBe(true)
+    expect(local.providerFailureNotice).toBeUndefined()
   })
 })

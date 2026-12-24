@@ -125,3 +125,28 @@ export const prependGeminiProviderFailureNotice = (text: string, error: unknown)
   const body = String(text || "").trim()
   return body ? `${notice}\n\n${body}` : notice
 }
+
+const GEMINI_GATEWAY_FAILURE = Symbol.for("viewtube.geminiGatewayFailure")
+
+/** Tag an error that came from the Gemini model gateway so later catches can distinguish it. */
+export const markGeminiGatewayFailure = (error: unknown): unknown => {
+  if (error && typeof error === "object") {
+    try {
+      Object.defineProperty(error, GEMINI_GATEWAY_FAILURE, { value: true, configurable: true })
+      return error
+    } catch {
+      // Fall through and wrap untaggable values.
+    }
+  }
+  const wrapped = new Error(error instanceof Error ? error.message : String(error ?? "Gemini gateway failure"))
+  Object.defineProperty(wrapped, GEMINI_GATEWAY_FAILURE, { value: true })
+  ;(wrapped as Error & { cause?: unknown }).cause = error
+  return wrapped
+}
+
+export const isGeminiGatewayFailure = (error: unknown): boolean =>
+  Boolean(error && typeof error === "object" && (error as Record<PropertyKey, unknown>)[GEMINI_GATEWAY_FAILURE])
+
+/** Attach a creator-facing Gemini notice only when the failure is known to be a gateway/model error. */
+export const geminiProviderFailureNoticeFor = (error: unknown): string | undefined =>
+  isGeminiGatewayFailure(error) ? formatGeminiProviderFailureNotice(error) : undefined

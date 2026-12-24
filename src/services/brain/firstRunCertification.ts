@@ -188,17 +188,38 @@ export const certifyAnswerCitations = (answer: string, evidenceIds: string[]): A
   }
 }
 
+export type BrainKeyValidationFailureClass =
+  | "credential_rejected"
+  | "permission_denied"
+  | "rate_limited"
+  | "provider_unavailable"
+  | "verification_unavailable"
+  | "unknown"
+
 /** Key state from the context's validation outcome, for the certification call. */
 export const keyStateFromValidation = (input: {
   hasKey: boolean
   validationError?: string | null
   quotaExhausted?: boolean
+  failureClass?: BrainKeyValidationFailureClass | null
+  keyStatus?: { state?: string } | null
 }): BrainKeyState => {
   if (!input.hasKey) return "absent"
   if (input.quotaExhausted) return "quota_exhausted"
+  if (input.failureClass === "permission_denied") return "permission_denied"
+  if (input.failureClass === "credential_rejected") return "invalid"
+  if (
+    input.failureClass === "rate_limited" ||
+    input.failureClass === "provider_unavailable" ||
+    input.failureClass === "verification_unavailable" ||
+    input.failureClass === "unknown"
+  ) {
+    return "unknown"
+  }
   const error = String(input.validationError || "")
   if (/403|denied verification|permission|billing|referrer|referer/i.test(error)) return "permission_denied"
-  if (/quota|rate-limited|rate limited/i.test(error)) return "quota_exhausted"
+  if (/generation quota|quota exhausted|quota exceeded/i.test(error)) return "quota_exhausted"
+  if (input.keyStatus?.state === "degraded") return "unknown"
   if (input.validationError) return "invalid"
   return "valid"
 }

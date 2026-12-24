@@ -195,6 +195,18 @@ describe("Brain generation quality loop", () => {
     expect(result.turn.assistantText).not.toMatch(/HTTP 403/);
   });
 
+  it("does not attach a Gemini provider notice to a non-gateway turn failure", async () => {
+    const { completeAIBrainTurn } = await import("../../aiBrainConversationStore");
+    vi.mocked(completeAIBrainTurn).mockRejectedValueOnce(new Error("conversation persistence failed"));
+    const generator = vi.fn().mockResolvedValue(output("strategy_brief"));
+
+    const result = await run(generator);
+
+    expect(result.generationPath).toBe("basic_guidance");
+    expect(result.response.providerFailureNotice).toBeUndefined();
+    expect(result.response.keyInsight).toBeTruthy();
+  });
+
   it("returns a safe fallback and receipt when the initial model provider fails", async () => {
     const generator = vi.fn().mockRejectedValue(new Error("provider unavailable"));
 

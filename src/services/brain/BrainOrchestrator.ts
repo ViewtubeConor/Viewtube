@@ -31,7 +31,7 @@ import { getActiveTextModel } from "../ai/modelIdentity"
 import { defaultGroundedResearcher, type GroundedResearcher } from "../ai/providerAdapters"
 import type { StructuredBrainModelOutput } from "../ai/contracts"
 import { defaultBrainModelGateway, type BrainModelGateway } from "./runtime/BrainModelGateway"
-import { formatGeminiProviderFailureNotice } from "../geminiProviderErrors"
+import { geminiProviderFailureNoticeFor, markGeminiGatewayFailure } from "../geminiProviderErrors"
 import { buildBrainContextPack } from "./BrainContextBroker"
 import { brainKnowledgeStatusFromConfirmation } from "./BrainContextPresentation"
 import { beginBrainTrace } from "./BrainTrace"
@@ -887,12 +887,17 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   }
   let repairOutcome: BrainRepairOutcome = { attempted: false, succeeded: false, reasons: [] }
   if (input.allowModel && !evidenceGapText) {
-   const output = await withTimeout((input.modelGenerator || defaultBrainModelGateway.generateStructuredResponse)({
-    history: modelHistory || (input.history || []).slice(-8),
-    userText: input.userText,
-    systemInstruction: modelSystemInstruction || context.systemInstruction,
-    operationId,
-   }), BRAIN_MODEL_TIMEOUT_MS)
+   let output
+   try {
+    output = await withTimeout((input.modelGenerator || defaultBrainModelGateway.generateStructuredResponse)({
+     history: modelHistory || (input.history || []).slice(-8),
+     userText: input.userText,
+     systemInstruction: modelSystemInstruction || context.systemInstruction,
+     operationId,
+    }), BRAIN_MODEL_TIMEOUT_MS)
+   } catch (error) {
+    throw markGeminiGatewayFailure(error)
+   }
    if (output.modelIdentity) {
     modelProvider = output.modelIdentity.provider
     requestedModel = output.modelIdentity.requestedModel
@@ -917,20 +922,25 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
    const initialRepairReasons = [...evaluation.repairReasons]
    repairOutcome = { attempted: true, succeeded: false, reasons: initialRepairReasons, evaluationId: evaluation.id }
    try {
-    const repairedOutput = await withTimeout((input.modelGenerator || defaultBrainModelGateway.generateStructuredResponse)({
-     history: (input.history || []).slice(-8),
-     userText: input.userText,
-     systemInstruction: [
-      context.systemInstruction,
-      "",
-      "REPAIR THE PREVIOUS DRAFT:",
-      ...initialRepairReasons.map((reason) => `- ${reason}`),
-      "- Answer the creator's actual task directly.",
-      "- Use only supplied evidence for every numeric or channel-specific claim.",
-      "- Differ materially from recent responses in both wording and recommended action.",
-     ].join("\n"),
-     operationId,
-    }), BRAIN_REPAIR_TIMEOUT_MS)
+    let repairedOutput
+    try {
+     repairedOutput = await withTimeout((input.modelGenerator || defaultBrainModelGateway.generateStructuredResponse)({
+      history: (input.history || []).slice(-8),
+      userText: input.userText,
+      systemInstruction: [
+       context.systemInstruction,
+       "",
+       "REPAIR THE PREVIOUS DRAFT:",
+       ...initialRepairReasons.map((reason) => `- ${reason}`),
+       "- Answer the creator's actual task directly.",
+       "- Use only supplied evidence for every numeric or channel-specific claim.",
+       "- Differ materially from recent responses in both wording and recommended action.",
+      ].join("\n"),
+      operationId,
+     }), BRAIN_REPAIR_TIMEOUT_MS)
+    } catch (error) {
+     throw markGeminiGatewayFailure(error)
+    }
     if (repairedOutput.modelIdentity) {
      modelProvider = repairedOutput.modelIdentity.provider
      requestedModel = repairedOutput.modelIdentity.requestedModel
@@ -1111,7 +1121,7 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
   const fallbackReason: BrainFallbackReason = input.allowModel ? "provider_error" : "model_disabled"
   const repairOutcome: BrainRepairOutcome = { attempted: false, succeeded: false, reasons: [] }
   const fallbackResponse = buildFallback(input.userText, input.snapshot, input.growthContext)
-  const providerFailureNotice = input.allowModel ? formatGeminiProviderFailureNotice(error) : undefined
+  const providerFailureNotice = input.allowModel ? geminiProviderFailureNoticeFor(error) : undefined
   const response = {
    ...fallbackResponse,
    evidenceIds: [...renderedEvidenceRecords, ...renderedCreatorAnswerEvidenceRecords, ...renderedProducerEvidenceRecords].map((record) => record.id).slice(0, 50),
