@@ -6,6 +6,7 @@ import { SubToolbox, SubToolboxGridActionButton } from "./Toolbox"
 import { StudioButton, StudioSquareIconButton, StudioSplitLeftButton, StudioTextArea } from "../studio-ui"
 import { useCommentResponderController, useCreatorEngagementContext } from "../features/creator-engagement"
 import { ViewTubeHandoffReceiver } from "./ViewTubeHandoffReceiver"
+import { CommentModerationActions } from "./creator-engagement/CommentModerationActions"
 
 const plainText = (value: string) => {
  if (typeof document === "undefined") return value
@@ -39,6 +40,11 @@ export const CommentResponder: React.FC = () => {
  const videoTitle = fetchedVideo?.title || canonicalVideo?.title || videoId || "Unknown video"
  const thumbnail = fetchedVideo?.thumbnails?.maxres?.url || canonicalVideo?.thumbnailUrl || (videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : "")
  const replies = thread?.replies?.comments || []
+ const originalCommentId = String(thread?.snippet?.topLevelComment?.id || thread?.id || "")
+ const threadCommentIds = [
+  originalCommentId,
+  ...replies.map((reply: { id?: string }) => String(reply?.id || "")),
+ ].filter(Boolean)
  const commentUrl = thread ? buildYouTubeCommentUrl(videoId, thread.snippet?.topLevelComment?.id || thread.id) : null
  const dataState = !context.connected ? "disconnected" : comments.loading ? "loading" : comments.error ? "error" : comments.displayThreads.length ? "ready" : "empty"
  const queueStatus = dataState === "disconnected"
@@ -74,7 +80,7 @@ export const CommentResponder: React.FC = () => {
    {thread && snippet ? <div role="region" tabIndex={0} aria-label="Comment conversation thread" className="max-h-[min(48vh,560px)] space-y-3 overflow-y-auto p-1">
     <article className="flex min-w-0 items-start gap-2 sm:gap-3" data-comment-message="original">
      <CommentAvatar name={plainText(snippet.authorDisplayName || "Viewer")} src={snippet.authorProfileImageUrl} />
-     <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] font-black uppercase"><span className="break-words">{plainText(snippet.authorDisplayName || "Viewer")}</span><span className="font-bold normal-case opacity-50">{formatCommentDate(snippet.publishedAt || snippet.updatedAt)}</span><span className="ml-auto shrink-0 opacity-50">{Number(snippet.likeCount || 0).toLocaleString()} likes</span></div><div className="comment-responder-message-bubble w-fit max-w-full rounded-2xl rounded-tl-sm border-2 border-black bg-[#FFF9E8] px-3 py-3 text-sm font-bold leading-relaxed whitespace-pre-wrap break-words">{plainText(snippet.textDisplay || snippet.textOriginal || "")}</div><div className="mt-1 text-[9px] font-black uppercase tracking-wide opacity-45">Original comment</div></div>
+     <div className="min-w-0 flex-1"><div className="mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] font-black uppercase"><span className="break-words">{plainText(snippet.authorDisplayName || "Viewer")}</span><span className="font-bold normal-case opacity-50">{formatCommentDate(snippet.publishedAt || snippet.updatedAt)}</span><span className="ml-auto shrink-0 opacity-50">{Number(snippet.likeCount || 0).toLocaleString()} likes</span></div><div className="comment-responder-message-bubble w-fit max-w-full rounded-2xl rounded-tl-sm border-2 border-black bg-[#FFF9E8] px-3 py-3 text-sm font-bold leading-relaxed whitespace-pre-wrap break-words">{plainText(snippet.textDisplay || snippet.textOriginal || "")}</div><div className="mt-1 text-[9px] font-black uppercase tracking-wide opacity-45">Original comment</div>{originalCommentId ? <CommentModerationActions commentId={originalCommentId} disabled={!context.connected} onReconnect={comments.reconnect} /> : null}</div>
     </article>
     {replies.map((reply: any, index: number) => {
      const replySnippet = reply.snippet || {}
@@ -85,10 +91,12 @@ export const CommentResponder: React.FC = () => {
       <CommentAvatar name={authorName} src={replySnippet.authorProfileImageUrl || (isCreatorReply ? context.channelThumbnail : undefined)} creator={isCreatorReply} />
       <div className={"min-w-0 flex-1 " + (isCreatorReply ? "text-right" : "")}><div className={"mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[10px] font-black uppercase " + (isCreatorReply ? "justify-end" : "")}><span className="break-words">{authorName}{isCreatorReply ? " · You" : ""}</span><span className="font-bold normal-case opacity-50">{formatCommentDate(replySnippet.publishedAt || replySnippet.updatedAt)}</span></div>
        {isCreatorReply ? <button type="button" aria-label="Load previous reply into composer" onClick={() => comments.setReplyText(replyText)} className="comment-responder-message-bubble inline-block max-w-full rounded-2xl rounded-tr-sm border-2 border-black bg-[#DDF4FF] px-3 py-3 text-left text-sm font-bold leading-relaxed whitespace-pre-wrap break-words hover:bg-[#c8ebff]">{replyText}<span className="mt-1 block text-[9px] font-black uppercase opacity-50">Select to edit as a new reply draft</span></button> : <div className="comment-responder-message-bubble inline-block max-w-full rounded-2xl rounded-tl-sm border-2 border-black bg-white px-3 py-3 text-left text-sm font-bold leading-relaxed whitespace-pre-wrap break-words">{replyText}</div>}
+       {!isCreatorReply && reply.id ? <CommentModerationActions commentId={String(reply.id)} disabled={!context.connected} onReconnect={comments.reconnect} /> : null}
       </div>
      </article>
     })}
     {replies.length === 0 && <p className="ml-11 text-[10px] font-bold uppercase tracking-wide opacity-45">No replies yet — start the conversation below.</p>}
+    {threadCommentIds.length > 1 ? <CommentModerationActions commentIds={threadCommentIds} disabled={!context.connected} onReconnect={comments.reconnect} /> : null}
    </div> : <div className="grid min-h-24 place-items-center rounded-lg border-2 border-dashed border-black/30 bg-white/60 p-4 text-center text-xs font-black uppercase opacity-60">{dataState === "disconnected" ? "Connect your channel to load comments." : dataState === "loading" ? "Loading conversation…" : dataState === "error" ? "Conversation unavailable. Refresh and try again." : "No comment selected."}</div>}
    <div data-comment-reply-composer className="mt-3 border-t-2 border-black pt-3">
     <label htmlFor="comment-reply-copy" className="mb-1 block text-[10px] font-black uppercase">Reply · Enter to post</label>
