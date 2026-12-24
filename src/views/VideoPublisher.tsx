@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import { BarChart3, Check, Copy, FileText, RefreshCcw, Send, ShieldCheck, Sparkles, Type, Upload, Zap } from "lucide-react"
 import JSZip from "jszip"
 import { useBrain } from "../context/useBrain"
@@ -200,6 +200,15 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
   const [uploadProgress, setUploadProgress] = useState(0)
   const [projectSaveStatus, setProjectSaveStatus] = useState<string | null>(null)
   const [projectSaveBusy, setProjectSaveBusy] = useState(false)
+  const activeProjectIdRef = useRef(brain.activeProjectId)
+  activeProjectIdRef.current = brain.activeProjectId
+
+  // Generated candidates and complete sets belong to the project they were generated for.
+  useEffect(() => {
+    setFieldCandidates([])
+    setCompleteSets([])
+    setFocusedCompleteSetId(null)
+  }, [brain.activeProjectId])
 
   const handleVideoFileChange = (file: File | null) => {
     setVideoFile(file)
@@ -693,24 +702,27 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         provider: "creator-asset-generator",
         model: generated.record.promptReceipt?.servedModel || null,
       }
-      const fieldsToRecord = generatedField ? [generatedField] : [...PUBLISHER_METADATA_CANDIDATE_FIELDS]
-      const nextCandidates = fieldsToRecord.flatMap(field => recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromSeoResult({
-        ...candidateContext,
-        field,
-      })))
-      setFieldCandidates(current => [
-        ...nextCandidates,
-        ...current.filter(candidate => !fieldsToRecord.includes(candidate.field)),
-      ])
-      const nextCompleteSets = createPublisherMetadataCompleteSetsFromSeoResult({
-        ...candidateContext,
-        fieldCandidates: nextCandidates,
-      })
-      if (nextCompleteSets.length) {
-        setCompleteSets(current => [
-          ...nextCompleteSets,
-          ...current.filter(set => set.sourceSetId !== nextCompleteSets[0].sourceSetId),
+      // Drop candidates from a generation that finished after the active project changed.
+      if (activeProjectIdRef.current === generationProjectId) {
+        const fieldsToRecord = generatedField ? [generatedField] : [...PUBLISHER_METADATA_CANDIDATE_FIELDS]
+        const nextCandidates = fieldsToRecord.flatMap(field => recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromSeoResult({
+          ...candidateContext,
+          field,
+        })))
+        setFieldCandidates(current => [
+          ...nextCandidates,
+          ...current.filter(candidate => !fieldsToRecord.includes(candidate.field)),
         ])
+        const nextCompleteSets = createPublisherMetadataCompleteSetsFromSeoResult({
+          ...candidateContext,
+          fieldCandidates: nextCandidates,
+        })
+        if (nextCompleteSets.length) {
+          setCompleteSets(current => [
+            ...nextCompleteSets,
+            ...current.filter(set => set.sourceSetId !== nextCompleteSets[0].sourceSetId),
+          ])
+        }
       }
       setResult(data)
       setSeoState({ winningTitle: data.titleSets[0].title, winningKeywords: data.tags.split(",").map((keyword) => keyword.trim()).slice(0, 5), descriptionDraft: data.description })
@@ -845,6 +857,12 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     const project = (brain.projects || []).find(item => item.id === brain.activeProjectId)
     if (!project) {
       setProjectSaveStatus("Select a Project before saving a candidate as an option.")
+      return
+    }
+    const candidateForOtherProject = (candidate.projectId && candidate.projectId !== project.id)
+      || (candidate.contentBuildId && project.contentBuildId && candidate.contentBuildId !== project.contentBuildId)
+    if (candidateForOtherProject) {
+      setProjectSaveStatus("This candidate was generated for a different Project. Regenerate it before saving to the active Project.")
       return
     }
     try {
