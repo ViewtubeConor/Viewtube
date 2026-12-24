@@ -19,7 +19,7 @@ const readInitialOpen = () =>
 export const GlobalBrainSidecar: React.FC = () => {
  const location = useLocation()
  const { authState } = useBrain()
- const channelId = authState.channelHandle || authState.channelId || null
+ const channelId = authState.channelId || authState.channelHandle || null
  const [open, setOpen] = useState(readInitialOpen)
  const [controls, setControls] = useState<BrainUserControls>(() => readBrainUserControls(channelId))
  const [showControls, setShowControls] = useState(false)
