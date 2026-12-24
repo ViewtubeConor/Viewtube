@@ -2,8 +2,8 @@
 
 **Class:** AUDIT MATRIX  
 **Status:** PARTIAL — source-derived; runtime reachability and Google Console classifications pending  
-**Repository source baseline:** `08170d714d0b2422107973e90c569669696abff7`  
-**Related PR:** https://github.com/ViewtubeConor/Viewtube/pull/308
+**Repository source baseline:** `eeef3af25c356f71c8efce41f6c61ba5c00a6ec6`  
+**Related merged PRs:** [#308](https://github.com/ViewtubeConor/Viewtube/pull/308) (compliance evidence), [#309](https://github.com/ViewtubeConor/Viewtube/pull/309) (Simple Auth route ownership), and [#316](https://github.com/ViewtubeConor/Viewtube/pull/316) (method-specific YouTube scope policy).
 
 ## Authorization path inventory
 
@@ -27,7 +27,7 @@
 | `https://www.googleapis.com/auth/youtube.upload` | Account-auth and legacy browser auth; absent from simple-auth CORE_SCOPES | Resumable upload routes `/api/account/youtube/uploads` and `/uploads/:session`; Data API `videos.insert` | KEEP only if account-auth upload path is production active; reconcile missing scope in simple-auth |
 | `https://www.googleapis.com/auth/yt-analytics.readonly` | Account-auth, simple-auth, legacy auth | Analytics API v2 `reports.query`; `POST /api/youtube/analytics/query`; bulk Reporting API job/report routes use this scope in capability registry | KEEP; exact Google classification conflict must be resolved |
 | `https://www.googleapis.com/auth/yt-analytics-monetary.readonly` | Account-auth, simple-auth, legacy auth | Analytics API v2 reports with monetary metrics (e.g. estimatedRevenue); `server/simple-analytics.mjs` explicitly gates monetary metric requests on this scope | KEEP if revenue/monetization feature remains user-facing |
-| `https://www.googleapis.com/auth/youtubepartner` | Conditional in account-auth only when `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED=true` | `youtube/partner/v1/contentOwners?fetchMine=true`; content-owner discovery and Reporting API content-owner capability | BLOCKED/UNKNOWN — confirm production flag, actual partner APIs, user-facing workflow and demo before retaining |
+| `https://www.googleapis.com/auth/youtubepartner` | Conditional in Account Auth only when `YOUTUBE_CONTENT_OWNER_DISCOVERY_ENABLED=true` | `youtube/partner/v1/contentOwners?fetchMine=true` for content-owner discovery; also an alternative accepted by the local `captions.list` scope policy alongside `youtube.force-ssl`. Reporting API routes are currently mapped to `yt-analytics.readonly`; do not cite Reporting as evidence for `youtubepartner`. | BLOCKED/UNKNOWN — confirm production flag, actual content-owner workflow, caption feature reachability and demo before retaining |
 | `https://www.googleapis.com/auth/youtube` | User-reported Console entry; no exact scope request found in the audited auth arrays | No exact source use found in initial source search; some legacy API operations may be gated by force-ssl instead | REMOVE CANDIDATE — must run exhaustive repo search and confirm live granted-scope/client configuration |
 | `https://www.googleapis.com/auth/youtube.download` | User-reported Console entry; no exact source request found in initial source search | No matching endpoint or product feature found in initial source search | REMOVE CANDIDATE — prove no external/client config dependency before removal |
 | `https://www.googleapis.com/auth/webmasters.readonly` | Not in the supplied scope list or GOOGLE_SCOPES; account-auth capability projection recognizes it | Search Console capability projection only; actual request builder/API call not yet found | OUT OF SCOPE / legacy residue — audit separately; do not add to current YouTube scope justification |
@@ -53,29 +53,22 @@
 
 ## Source references
 
-- [server/account-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/account-auth.mjs)
-- [server/simple-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-auth.mjs)
-- [src/services/auth/authSession.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/auth/authSession.ts)
-- [src/services/youtube/apiCapabilityRegistry.ts](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/src/services/youtube/apiCapabilityRegistry.ts)
-- [api/youtube/_route.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/api/youtube/_route.mjs)
-- [server/simple-youtube.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/server/simple-youtube.mjs)
-- [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/4a50faf067a05d6d77d6c230fcaa7e20cf94a42a/server/simple-analytics.mjs)
-- [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2427973d8f9f31a0a06e15f67a2/server/simple-reporting.mjs)
-- [public/privacy.html](https://github.com/ViewtubeConor/Viewtube/blob/08170d714d0b2422107973e90c569669696abff7/public/privacy.html)
+- [server/account-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/server/account-auth.mjs)
+- [server/simple-auth.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/server/simple-auth.mjs)
+- [src/services/auth/authSession.ts](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/src/services/auth/authSession.ts)
+- [src/services/youtube/apiCapabilityRegistry.ts](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/src/services/youtube/apiCapabilityRegistry.ts)
+- [api/youtube/_route.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/api/youtube/_route.mjs)
+- [server/simple-youtube.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/server/simple-youtube.mjs)
+- [server/simple-analytics.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/server/simple-analytics.mjs)
+- [server/simple-reporting.mjs](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/server/simple-reporting.mjs)
+- [public/privacy.html](https://github.com/ViewtubeConor/Viewtube/blob/eeef3af25c356f71c8efce41f6c61ba5c00a6ec6/public/privacy.html)
 
 
-## Additional route enforcement finding
+## Historical route enforcement finding — superseded
 
-The typed route family has inconsistent local scope enforcement:
+The initial audit at source baseline `08170d7` found that several typed YouTube handlers did not enforce a local per-operation scope check. That finding is historical and must not be read as the current implementation state.
 
-- `server/simple-youtube.mjs`: route handlers require a signed-in ViewTube session, but the inspected operations do not perform a per-scope grant check before calling YouTube.
-- `server/simple-analytics.mjs`: explicitly checks the monetary scope for monetary metrics; it does not explicitly check the base Analytics read scope at the route boundary.
-- `server/simple-reporting.mjs`: requires a ViewTube session but does not explicitly enforce Analytics scope or content-owner context before Reporting API operations.
-- `server/simple-google-client.mjs`: refreshes/sends the user's Google credential but does not enforce a capability-to-scope policy.
-- `src/services/youtube/apiCapabilityRegistry.ts` contains required-scope/account-context metadata, but the inspected route files do not import/use it.
-
-Therefore the registry is not yet evidence that each route enforces its declared permission. Google upstream authorization errors may reject requests, but they do not replace application-side least-privilege authorization. This is a code-level finding requiring focused tests and a route-to-policy reconciliation before final scope approval.
-
+The shared token helper and `server/google-scope-policy.mjs` now enforce a resolved scope requirement before token use/refresh for typed Google API calls; Account Auth routes retain explicit scope guards. See **Current-head enforcement reconciliation** below for the current guard map and the remaining method-level certification work.
 
 ## Historical Google reviewer snapshots — 2026-12-23
 
@@ -91,35 +84,29 @@ These are historical review snapshots, not verified current state. Snapshot A in
 The final submission must use one verified production scope set (or separate, clearly documented client-specific sets if Google supports and the product genuinely needs them), with exact URI matching between all active authorization requests and the Data Access configuration for each relevant client/project. Remove unneeded scopes only after a complete feature/endpoint audit and deployment validation.
 
 
-## Runtime auth-route ownership reconciliation — 2026-12-23
+## Runtime auth-route ownership reconciliation — updated after PR #309
 
-The authorization path table above describes source declarations, but it must not be read as proof that all routes share one runtime owner.
+The earlier topology audit found that Vercel and the monolithic server dispatched public compatibility aliases differently. PR [#309](https://github.com/ViewtubeConor/Viewtube/pull/309) is merged and corrected the monolithic alias ownership.
 
 | Frontend / route | Vercel function path | Monolithic server path | Scope set |
 |---|---|---|---|
-| `AuthProvider` session + flat `/api/auth-start` | `api/auth.mjs` → `routeSimpleAuth` | `routeSimpleAuth` | `CORE_SCOPES` |
-| Unified account intent `POST /api/account/auth/start` | Account API/server route | `handleAccountRoute` | `GOOGLE_SCOPES` |
-| Compatibility `/api/auth/google/start` | Rewritten to Simple Auth | Alias intercepted by Account Auth before Simple Auth router | Topology-dependent |
-| Compatibility `/api/auth/session` | Rewritten to Simple Auth | Alias intercepted by Account Auth | Topology-dependent |
-| Compatibility `/api/auth/logout` | Rewritten to Simple Auth | Alias intercepted by Account Auth | Topology-dependent |
+| Flat Simple Auth routes (`/api/auth-start`, `/api/auth-session`, `/api/auth-logout`) | `api/auth.mjs` → `routeSimpleAuth` | `routeSimpleAuth` | `CORE_SCOPES` |
+| Public compatibility aliases (`/api/auth/google/start`, `/api/auth/session`, `/api/auth/logout`) | Rewritten to Simple Auth | Simple Auth owns the aliases after PR #309 | `CORE_SCOPES` |
+| Unified account-intent `POST /api/account/auth/start` | Account API/server route | `handleAccountRoute` | `GOOGLE_SCOPES` |
 
-Additional confirmed caller evidence:
+Additional caller evidence remains:
 - `src/auth/AuthProvider.tsx` calls `fetchSimpleSession()`; `src/auth/session.ts` starts the flat Simple Auth login route.
-- `src/context/GlobalDataContext.tsx` calls `beginAccountIntent(...)`.
-- `src/services/auth/authSession.ts` invokes `beginAccountIntent('connect_channel')` when the selected transport is server.
+- `src/context/GlobalDataContext.tsx` and `src/services/auth/authSession.ts` can initiate account intent.
 - `src/services/account/accountCoordinator.ts` calls `POST /api/account/auth/start`.
 - `src/services/youtube/googleReadTransport.ts` and VT Sync still call the generic `/api/account/google-proxy`.
 
-**New blocker:** the same compatibility URL can reach different OAuth/session implementations depending on deployment topology. `SIMPLE_AUTH_V1.md` currently overstates alias equivalence. Treat the flat Simple Auth endpoints as the explicit Simple Auth contract, but do not remove account-intent routes or aliases until all callers and compatibility behavior are migrated and tested.
+**Current conclusion:** the public compatibility aliases no longer have deployment-dependent ownership. The Simple Auth and Account Auth consent builders and scope arrays remain distinct; the separate account-intent flow and its additional upload/conditional partner permissions still require feature/client mapping. Do not union the arrays or remove the account-intent flow based on route ownership alone.
 
-**Scope consequence:** do not simply union `CORE_SCOPES` and `GOOGLE_SCOPES`. First establish whether account-intent operations remain necessary, which user-facing capabilities require upload or partner access, and whether each deployment actually uses the same OAuth client configuration. The exact final consent scope set must be based on reachable features and the live client configuration.
-
-**No implementation changes:** this is a source audit record only. Route behavior, scopes, credentials, privacy text and production configuration are unchanged.
-
+**No OAuth scope or production configuration change is implied by this route reconciliation.**
 
 ## Current-head enforcement reconciliation — 2026-12-23
 
-**Inspected default-branch head:** `c06ba8a3a484a56b17422ceec65bbcd9a5d9e3c7`.
+**Inspected default-branch head:** `eeef3af25c356f71c8efce41f6c61ba5c00a6ec6`.
 
 The earlier section titled “Additional route enforcement finding” is historical and its claim that the typed route family has no application-side scope enforcement is superseded by the following current-source evidence:
 
@@ -130,7 +117,7 @@ The earlier section titled “Additional route enforcement finding” is histori
 | Typed thumbnail upload | Accepts `youtube.upload` or `youtube.force-ssl` | `server/simple-youtube.mjs`, `server/google-scope-policy.mjs` | Confirm exact minimum scope supported by current Google method and chosen product behavior. |
 | Standard Analytics | `yt-analytics.readonly` checked by shared URL policy | `server/simple-analytics.mjs`, `server/simple-google-client.mjs` | Route-level negative test and endpoint/metric matrix. |
 | Monetary Analytics | Explicitly requires both Analytics read and monetary Analytics scopes, then shared read-scope guard runs | `server/simple-analytics.mjs` | Confirm every monetary metric is classified correctly and test each route path. |
-| Reporting API list/create/read | Shared URL policy requires Analytics read | `server/simple-reporting.mjs`, `server/simple-google-client.mjs` | Verify whether content-owner context or another scope is additionally required for every operation. |
+| Reporting API list/create/read | Shared URL policy requires `yt-analytics.readonly`; the handlers do not use `youtubepartner` as their scope requirement | `server/simple-reporting.mjs`, `server/simple-google-client.mjs` | Verify content-owner account-context semantics separately; do not treat Reporting as source evidence for retaining `youtubepartner`. |
 | Reporting downloads / job deletion | Explicit Analytics-read requirement passed to token helper | `server/simple-reporting.mjs` | Verify download URL host and token audience/security behavior; add negative tests. |
 | Account-scoped YouTube routes | `requireGoogleScope` checks the saved credential before direct fetch | `server/account-auth.mjs` | Confirm every direct Google fetch is behind the appropriate exact guard, including resumable upload continuation. |
 | Account Google proxy | Destination allow-list + resolved GET scope check before forwarding | `server/account-auth.mjs` | Ensure no new methods or destinations bypass this route contract. |
@@ -164,4 +151,4 @@ A targeted check of Google's current YouTube Data API method documentation found
 - `captions.list` requires either `youtube.force-ssl` or `youtubepartner`: https://developers.google.com/youtube/data/reference/rest/v3/captions/list
 - Google's authentication guide says to request the narrowest scope that supports the feature: https://developers.google.com/youtube/data/guides/authentication
 
-The current generic GET → `youtube.readonly` rule therefore misclassifies comment reads, and also does not express the documented captions alternatives. PR [#316](https://github.com/ViewtubeConor/Viewtube/pull/316) adds regression tests and a path-specific correction for comments, comment threads and captions. That PR remains draft/unmerged and its tests have not yet been executed in CI; treat it as a proposed fix until verified.
+The generic GET → `youtube.readonly` rule misclassified comment reads and did not express the documented captions alternatives. PR [#316](https://github.com/ViewtubeConor/Viewtube/pull/316) is now merged (merge commit `fbb09259486d00f1ba98ccd6780cc5399ae3ab97`). The current policy requires `youtube.force-ssl` for `comments.list` and `commentThreads.list`, and accepts `youtube.force-ssl` OR `youtubepartner` for `captions.list`. Regression tests were added to `server/google-scope-policy.test.mjs`; a verified CI execution of the focused `npm run account:test` suite is still required before marking the tests as passed.
