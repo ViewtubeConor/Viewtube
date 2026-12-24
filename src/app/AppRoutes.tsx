@@ -29,6 +29,9 @@ const BrainKnowledgeMemoryWorkspace = lazy(() => import("../views/BrainKnowledge
 // GraphsPageCharts, ToolboxUISystem, ...) and their heavy chart/AI deps out of
 // the critical path until they are actually navigated to.
 const DashboardLegacy = lazy(() => import("../views/DashboardLegacy"))
+const CreatorCommandCenter = lazy(() => import("../views/CreatorCommandCenter"))
+const ContentPipelineVisualizer = lazy(() => import("../views/ContentPipelineVisualizer"))
+const OpportunityRadarWorkspace = lazy(() => import("../views/OpportunityRadarWorkspace"))
 const StudioHub = lazy(() => import("../views/StudioHub"))
 const PerformanceHub = lazy(() => import("../views/PerformanceHub"))
 const Channelytics = lazy(() => import("../views/Channelytics"))
@@ -100,6 +103,9 @@ export const AppRoutes: React.FC = () => {
     <Routes>
     <Route path="/" element={<Dashboard />} />
     <Route path="/dashboard-legacy" element={<DashboardLegacy />} />
+    <Route path="/creator-command-center" element={<CreatorCommandCenter />} />
+    <Route path="/content-pipeline" element={<ContentPipelineVisualizer />} />
+    <Route path="/opportunity-radar" element={<OpportunityRadarWorkspace />} />
     <Route path="/studio" element={<StudioHub />} />
     <Route path="/development" element={<DevelopmentPage />} />
     <Route path="/brain/toolbox" element={<BrainRouteErrorBoundary><BrainUserToolbox /></BrainRouteErrorBoundary>} />
