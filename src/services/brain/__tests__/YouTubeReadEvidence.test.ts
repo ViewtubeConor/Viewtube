@@ -71,7 +71,8 @@ describe("YouTube read evidence", () => {
  it("retrieves a relevant older video ahead of newer unrelated uploads", () => {
   const videos = Array.from({ length: 15 }, (_, index) => video({
    videoId: `video-${index}`,
-   title: index === 14 ? "The Battle of Austerlitz" : `Unrelated history upload ${index}`,
+   title: `Unrelated history upload ${index}`,
+   fullDescription: index === 14 ? "An account of the Battle of Austerlitz." : "Generic upload description.",
    publishedAt: new Date(Date.UTC(2026, 11, 20 - index)).toISOString(),
   }))
   const records = buildYouTubeReadEvidenceRecords({ channel, videos, playlists: [] }, "channel-1", "Austerlitz")
