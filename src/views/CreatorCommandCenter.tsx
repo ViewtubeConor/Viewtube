@@ -138,7 +138,7 @@ const CreatorCommandCenter: React.FC = () => {
             {data.todayTasks.length ? (
               <ul className="space-y-3">
                 {data.todayTasks.slice(0, 6).map((task, index) => (
-                  <li key={String(task.id || task.text || index)} className="flex items-start gap-2">
+                  <li key={String(task.text || index)} className="flex items-start gap-2">
                     <span className="mt-1 h-2.5 w-2.5 shrink-0 border-2 border-black bg-[#FF7497]" />
                     <span className="text-sm font-semibold text-black/80">{task.text}</span>
                   </li>
@@ -169,11 +169,11 @@ const CreatorCommandCenter: React.FC = () => {
         </div>
       </section>
 
-      {!model.connectionState || model.connectionState === "disconnected" ? (
+      {model.connectionState === "disconnected" ? (
         <section className="border-[3px] border-black bg-[#FFF4CC] p-4">
           <strong className="text-xs font-black uppercase">Connect your channel</strong>
           <p className="mt-1 text-sm font-medium text-black/70">Channel-specific upload metrics remain unavailable until a channel is connected. The command center does not substitute sample values.</p>
-          <Link to="/connect" className="mt-3 inline-flex items-center gap-2 text-[10px] font-black uppercase underline underline-offset-4">Connect channel <ArrowUpRight size={14} /></Link>
+          <Link to="/account/connect" className="mt-3 inline-flex items-center gap-2 text-[10px] font-black uppercase underline underline-offset-4">Connect channel <ArrowUpRight size={14} /></Link>
         </section>
       ) : null}
     </main>
