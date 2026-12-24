@@ -104,6 +104,28 @@ describe("resolveChannelConnectionSnapshot", () => {
   expect(snapshot.channelName).toBe("The Motion Visual History")
  })
 
+ it("does not report a YouTube channel as connected when Google access is revoked", () => {
+  const snapshot = resolveChannelConnectionSnapshot({
+   authState: {
+    ...defaultAuthState,
+    isAuthenticated: true,
+    googleConnected: false,
+    channelId: "UCnWQhc0LxuJPtFhLBZYfgFw",
+    channelName: "The Motion Visual History",
+    channelHandle: "themotionvisual",
+   },
+   channelIdentity: {
+    ...defaultChannelIdentity,
+    channelId: "UCnWQhc0LxuJPtFhLBZYfgFw",
+    name: "The Motion Visual History",
+    handle: "themotionvisual",
+   },
+  })
+
+  expect(snapshot.isVerified).toBe(false)
+  expect(snapshot.isConnected).toBe(false)
+ })
+
  it("prefers canonical terminal truth over stale syncing events", () => {
   const snapshot = resolveChannelConnectionSnapshot({
    authState: {
