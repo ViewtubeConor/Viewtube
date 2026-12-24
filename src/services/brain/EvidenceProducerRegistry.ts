@@ -2,6 +2,7 @@ import type { AiBrainContext } from "../aiBrainContext"
 import type { CanonicalIntelligenceEvidenceBundle } from "../analytics-canon"
 import type { AlgorithmProjectContext } from "./AlgorithmIntelligenceOrchestrator"
 import type { BrainOutcomeRecord } from "./BrainOutcomeLedger"
+import type { EvidenceRecord as CanonicalEvidenceRecord } from "./EvidenceRecord"
 import {
  creatorConfirmedEvidenceProducer,
  runEvidenceProducer,
@@ -81,6 +82,7 @@ export interface EvidenceProducerInputs {
  metadataChanges?: readonly MetadataChangeEvidenceInput[] | null
  vault?: VaultEvidenceInput | null
  research?: ResearchEvidenceInput | null
+ youtubeRead?: readonly CanonicalEvidenceRecord[] | null
 }
 
 /**
@@ -150,6 +152,7 @@ export const collectProducerEvidence = (
  inputs.metadataChanges ? runEvidenceProducer(metadataChangeEvidenceProducer, inputs.metadataChanges, scope) : [],
  inputs.vault ? runEvidenceProducer(vaultEvidenceProducer, inputs.vault, scope) : [],
  inputs.research ? runEvidenceProducer(researchEvidenceProducer, inputs.research, scope) : [],
+ inputs.youtubeRead ? inputs.youtubeRead.filter((record) => record.owner === "youtube-read" && record.channelId === scope.channelId) : [],
 ])
 
 export interface EvidenceCoverageSummary {
