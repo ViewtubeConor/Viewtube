@@ -119,8 +119,10 @@ test("Simple Auth logout rejects cross-site POSTs before clearing the session co
 test("Simple Auth logout accepts the configured same-origin POST", async () => {
   const originalNodeEnv = process.env.NODE_ENV;
   const originalPublicOrigin = process.env.ACCOUNT_PUBLIC_ORIGIN;
+  const originalViewtubeOrigin = process.env.VIEWTUBE_PUBLIC_ORIGIN;
   process.env.NODE_ENV = "production";
-  process.env.ACCOUNT_PUBLIC_ORIGIN = "https://viewtube.live";
+  delete process.env.ACCOUNT_PUBLIC_ORIGIN;
+  process.env.VIEWTUBE_PUBLIC_ORIGIN = "https://viewtube.live";
 
   let status = 0;
   let headers = {};
@@ -149,5 +151,7 @@ test("Simple Auth logout accepts the configured same-origin POST", async () => {
     else process.env.NODE_ENV = originalNodeEnv;
     if (originalPublicOrigin === undefined) delete process.env.ACCOUNT_PUBLIC_ORIGIN;
     else process.env.ACCOUNT_PUBLIC_ORIGIN = originalPublicOrigin;
+    if (originalViewtubeOrigin === undefined) delete process.env.VIEWTUBE_PUBLIC_ORIGIN;
+    else process.env.VIEWTUBE_PUBLIC_ORIGIN = originalViewtubeOrigin;
   }
 });
