@@ -863,6 +863,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
                   const ids = current.split(/[\n,]/).map(value => value.trim()).filter(Boolean)
                   return (ids.includes(playlistId) ? ids.filter(id => id !== playlistId) : [...ids, playlistId]).join(",")
                 })}
+                showVideoUpload
                 videoFile={videoFile}
                 thumbnailFile={thumbnailFile}
                 thumbnailPreview={savedThumbnailPreview}
