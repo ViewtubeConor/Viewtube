@@ -683,10 +683,11 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
   window.addEventListener("vt_auth_changed", onAuthChanged)
 
   // The canonical account provider may have completed its first session read
-  // before this legacy compatibility bridge mounts. Fetch once at boot; the
-  // coordinator emits vt_account_snapshot_changed for the listener above.
+  // before this legacy compatibility bridge mounts. Fetch once at boot and
+  // apply the returned snapshot directly (the coordinator does not emit the
+  // compatibility event itself).
   if (isUnifiedAccountServerEnabled()) {
-   void fetchUnifiedAccountSnapshot().catch((error) => {
+   void fetchUnifiedAccountSnapshot().then(applyUnifiedAccountSnapshot).catch((error) => {
     if (!isAccountServerUnavailableError(error)) {
      console.warn("[GlobalData] Initial account snapshot hydration failed:", error)
     }
