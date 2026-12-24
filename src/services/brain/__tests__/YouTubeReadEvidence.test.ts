@@ -57,6 +57,17 @@ describe("YouTube read evidence", () => {
   expect(records.some((item) => item.sourceRef.includes("foreign-playlist"))).toBe(false)
  })
 
+
+ it("retrieves a relevant older video ahead of newer unrelated uploads", () => {
+  const videos = Array.from({ length: 15 }, (_, index) => video({
+   videoId: `video-${index}`,
+   title: index === 14 ? "The Battle of Austerlitz" : `Unrelated history upload ${index}`,
+   publishedAt: new Date(Date.UTC(2026, 11, 20 - index)).toISOString(),
+  }))
+  const records = buildYouTubeReadEvidenceRecords({ channel, videos, playlists: [] }, "channel-1", "Austerlitz")
+  expect(records.some((item) => item.videoId === "video-14" && item.metric === "video_title")).toBe(true)
+ })
+
  it("fails closed without the exact expected channel identity", () => {
   expect(buildYouTubeReadEvidenceRecords({ channel, videos: [video()], playlists: [] }, "channel-other")).toEqual([])
  })
