@@ -133,6 +133,16 @@ describe("collectProducerEvidence", () => {
   expect(collectProducerEvidence({ vault: vaultInput() }, { channelId: "channel-1" })).toEqual([])
   expect(collectProducerEvidence({ vault: vaultInput(false) }, scope)).toEqual([])
  })
+
+ it("collects only YouTube catalog records scoped to the requested channel", () => {
+  const youtubeRead = [
+   record({ id: "yt-1", owner: "youtube-read", channelId: "channel-1", metric: "channel_title", value: "History Channel" }),
+   record({ id: "yt-2", owner: "youtube-read", channelId: "channel-2", metric: "channel_title", value: "Other Channel" }),
+  ]
+  const records = collectProducerEvidence({ youtubeRead }, { channelId: "channel-1" })
+  expect(records.map((item) => item.id)).toEqual(["yt-1"])
+  expect(records[0].owner).toBe("youtube-read")
+ })
 })
 
 describe("mergeEvidenceRecords", () => {
