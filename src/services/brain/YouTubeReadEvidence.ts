@@ -50,7 +50,7 @@ const record = (input: {
   provenance: {
    evidenceIds: [sourceRef],
    sourceRoute: "canonical-sync",
-   sourceVersion: "youtube-read-v1",
+   sourceVersion: "youtube-read-v2",
   },
   limitations: ["Imported YouTube Data API metadata and public counters; not a substitute for YouTube Analytics API metrics."],
  }
