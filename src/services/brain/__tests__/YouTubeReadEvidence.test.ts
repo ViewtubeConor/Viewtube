@@ -34,15 +34,24 @@ describe("YouTube read evidence", () => {
   expect(records.some((item) => item.metric === "channel_title" && item.value === "History Channel")).toBe(true)
   expect(records.every((item) => item.owner === "youtube-read" && item.channelId === "channel-1")).toBe(true)
   expect(records.find((item) => item.metric === "channel_public_view_count")?.value).toBe("250000")
+  expect(records.find((item) => item.metric === "channel_imported_video_inventory_count")?.value).toBe("0")
+  expect(records.find((item) => item.metric === "channel_imported_playlist_inventory_count")?.value).toBe("0")
  })
 
  it("projects imported video metadata with exact video identity and provenance", () => {
   const records = buildYouTubeReadEvidenceRecords({ channel, videos: [video()], playlists: [] }, "channel-1")
+  expect(records.find((item) => item.metric === "channel_imported_video_inventory_count")?.value).toBe("1")
   const title = records.find((item) => item.metric === "video_title")
   expect(title?.videoId).toBe("video-1")
   expect(title?.value).toBe("The Battle of Austerlitz")
   expect(title?.sourceRef).toBe("youtube-data-api:videos/video-1")
   expect(title?.provenance.evidenceIds).toEqual(["youtube-data-api:videos/video-1"])
+  expect(records.find((item) => item.metric === "video_full_description")?.value).toBe("The complete imported video description.")
+  expect(records.find((item) => item.metric === "video_creator_content_type")?.value).toBe("VIDEO_ON_DEMAND")
+  expect(records.find((item) => item.metric === "video_is_short")?.value).toBe("false")
+  expect(records.find((item) => item.metric === "video_self_declared_made_for_kids")?.value).toBe("false")
+  expect(records.find((item) => item.metric === "video_public_stats_viewable")?.value).toBe("true")
+  expect(records.find((item) => item.metric === "video_embeddable")?.value).toBe("true")
  })
 
  it("includes playlist metadata and rejects records from other channels", () => {
