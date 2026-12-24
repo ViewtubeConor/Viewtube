@@ -328,3 +328,148 @@ export const applyPublisherMetadataCandidateToWorkingInput = (
   field: candidate.field,
   value: candidate.value,
 })
+
+export type PublisherMetadataCompleteSet = {
+  id: string
+  sourceSetId: string
+  rank: number
+  title: string
+  description: string
+  tags: string
+  style: MetadataMasterStyle
+  scores: PublisherMetadataCandidateScores
+  projectId: string | null
+  contentBuildId: string | null
+  provenance: PublisherMetadataCandidateProvenance
+  titleCandidateId: string | null
+  descriptionCandidateId: string | null
+  tagsCandidateId: string | null
+}
+
+export type PublisherMetadataCompleteSetWorkingInputs = {
+  title?: string
+  description?: string
+  tags?: string
+}
+
+const averageScore = (values: number[]) =>
+  clampScore(values.reduce((sum, value) => sum + value, 0) / Math.max(values.length, 1))
+
+export const estimatePublisherMetadataCompleteSetScores = (
+  title: string,
+  description: string,
+  tags: string,
+): PublisherMetadataCandidateScores => {
+  const titleScores = estimatePublisherMetadataCandidateScores("title", title)
+  const descriptionScores = estimatePublisherMetadataCandidateScores("description", description)
+  const tagsScores = estimatePublisherMetadataCandidateScores("tags", tags)
+  const generalQuality = averageScore([
+    titleScores.generalQuality,
+    descriptionScores.generalQuality,
+    tagsScores.generalQuality,
+  ])
+  const youtubePerformancePotential = averageScore([
+    titleScores.youtubePerformancePotential,
+    descriptionScores.youtubePerformancePotential,
+    tagsScores.youtubePerformancePotential,
+  ])
+  return {
+    generalQuality,
+    youtubePerformancePotential,
+    combined: averageScore([generalQuality, youtubePerformancePotential]),
+    estimate: true,
+    evidenceBasis: "heuristic-estimate",
+  }
+}
+
+export const rankPublisherMetadataCompleteSets = (
+  sets: PublisherMetadataCompleteSet[],
+): PublisherMetadataCompleteSet[] =>
+  [...sets]
+    .sort((left, right) => right.scores.combined - left.scores.combined || left.title.localeCompare(right.title))
+    .map((set, index) => ({ ...set, rank: index + 1 }))
+
+export const createPublisherMetadataCompleteSetsFromSeoResult = (input: {
+  result: SeoResult
+  sourceSetId?: string | null
+  projectId?: string | null
+  contentBuildId?: string | null
+  operation?: PublisherMetadataCandidateOperation
+  operationId?: string | null
+  workflowId?: string | null
+  traceId?: string | null
+  provider?: string | null
+  model?: string | null
+  preferredStyle?: MetadataMasterStyle
+  now?: string
+  fieldCandidates?: PublisherMetadataCandidate[]
+}): PublisherMetadataCompleteSet[] => {
+  const sourceSetId = input.sourceSetId || input.operationId
+  if (!sourceSetId) return []
+  const styles = getMetadataCandidateStyles(input.preferredStyle || "channel-native")
+  const createdAt = input.now || new Date().toISOString()
+  const fieldCandidates = input.fieldCandidates || []
+  const sets = input.result.titleSets.flatMap((titleSet, index) => {
+    const title = (titleSet.title || "").trim()
+    const description = (titleSet.description || input.result.description || "").trim()
+    const tags = (titleSet.tags || input.result.tags || "").trim()
+    if (!title || !description || !tags) return []
+    const titleCandidate = fieldCandidates.find(candidate => candidate.field === "title" && candidate.value === title) || null
+    const descriptionCandidate = fieldCandidates.find(candidate => candidate.field === "description" && candidate.value === description) || null
+    const tagsCandidate = fieldCandidates.find(candidate => candidate.field === "tags" && candidate.value === tags) || null
+    return [{
+      id: `${sourceSetId}:${index}`,
+      sourceSetId,
+      rank: index + 1,
+      title,
+      description,
+      tags,
+      style: styles[index % styles.length],
+      scores: estimatePublisherMetadataCompleteSetScores(title, description, tags),
+      projectId: input.projectId || null,
+      contentBuildId: input.contentBuildId || null,
+      provenance: {
+        sourceToolId: "video-publisher" as const,
+        operation: input.operation || "generate",
+        operationId: input.operationId || null,
+        workflowId: input.workflowId || null,
+        traceId: input.traceId || null,
+        provider: input.provider || "creator-asset-generator",
+        model: input.model || null,
+        createdAt,
+      },
+      titleCandidateId: titleCandidate?.id || null,
+      descriptionCandidateId: descriptionCandidate?.id || null,
+      tagsCandidateId: tagsCandidate?.id || null,
+    }]
+  })
+  return rankPublisherMetadataCompleteSets(sets)
+}
+
+export const connectedCompleteSetForCandidate = (
+  candidate: PublisherMetadataCandidate,
+  sets: PublisherMetadataCompleteSet[],
+): PublisherMetadataCompleteSet | null => {
+  if (!candidate.sourceSetId) return null
+  return sets.find(set =>
+    set.sourceSetId === candidate.sourceSetId
+    && Boolean(set.title && set.description && set.tags)
+    && (
+      (candidate.field === "title" && set.title === candidate.value)
+      || (candidate.field === "description" && set.description === candidate.value)
+      || (candidate.field === "tags" && set.tags === candidate.value)
+    ),
+  ) || sets.find(set => set.sourceSetId === candidate.sourceSetId && Boolean(set.title && set.description && set.tags)) || null
+}
+
+/** Apply All / Select Fields copy chosen values into working inputs only. */
+export const applyPublisherMetadataCompleteSetToWorkingInputs = (
+  set: PublisherMetadataCompleteSet,
+  fields: PublisherMetadataCandidateField[] = [...PUBLISHER_METADATA_CANDIDATE_FIELDS],
+): PublisherMetadataCompleteSetWorkingInputs => {
+  const next: PublisherMetadataCompleteSetWorkingInputs = {}
+  if (fields.includes("title") && set.title) next.title = set.title
+  if (fields.includes("description") && set.description) next.description = set.description
+  if (fields.includes("tags") && set.tags) next.tags = set.tags
+  return next
+}
