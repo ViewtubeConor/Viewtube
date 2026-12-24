@@ -1,0 +1,123 @@
+import type { CanonicalChannelRecord, CanonicalPlaylistRecord, CanonicalVideoRecord } from "../canonicalSync/contracts"
+import type { EvidenceRecord } from "./EvidenceRecord"
+
+export interface YouTubeReadEvidenceSnapshot {
+ channel: CanonicalChannelRecord | null
+ videos: CanonicalVideoRecord[]
+ playlists: CanonicalPlaylistRecord[]
+}
+
+const clean = (value: unknown, maximum = 420): string | null => {
+ if (value === null || value === undefined) return null
+ const normalized = typeof value === "string" ? value.trim() : String(value)
+ if (!normalized) return null
+ return normalized.slice(0, maximum)
+}
+
+const freshnessFor = (syncedAt: string): EvidenceRecord["freshness"] => {
+ const timestamp = Date.parse(syncedAt)
+ if (!Number.isFinite(timestamp)) return "unknown"
+ return Date.now() - timestamp > 30 * 24 * 60 * 60 * 1000 ? "stale" : "fresh"
+}
+
+const record = (input: {
+ channelId: string
+ entity: "channel" | "video" | "playlist"
+ entityId: string
+ field: string
+ value: unknown
+ syncedAt: string
+ videoId?: string
+}): EvidenceRecord | null => {
+ const value = clean(input.value)
+ if (value === null) return null
+ const sourceRef = `youtube-data-api:${input.entity}s/${input.entityId}`
+ return {
+  id: `youtube-read:${input.channelId}:${input.entity}:${input.entityId}:${input.field}`,
+  owner: "youtube-read",
+  sourceRef,
+  sourceSnapshotId: input.syncedAt || null,
+  channelId: input.channelId,
+  videoId: input.videoId || (input.entity === "video" ? input.entityId : null),
+  metric: input.field,
+  value,
+  observedAt: input.syncedAt || null,
+  updatedAt: input.syncedAt || null,
+  freshness: freshnessFor(input.syncedAt),
+  epistemicState: "OBSERVED",
+  confidence: 1,
+  provenance: {
+   evidenceIds: [sourceRef],
+   sourceRoute: "canonical-sync",
+   sourceVersion: "youtube-read-v1",
+  },
+  limitations: ["Imported YouTube Data API metadata; not an independently verified audience-performance measurement."],
+ }
+}
+
+/** Project the already-imported canonical YouTube channel, video and playlist catalog. */
+export const buildYouTubeReadEvidenceRecords = (
+ snapshot: YouTubeReadEvidenceSnapshot,
+ expectedChannelId: string,
+): EvidenceRecord[] => {
+ const channelId = String(expectedChannelId || "").trim()
+ if (!channelId || !snapshot.channel || snapshot.channel.channelId !== channelId) return []
+ const records: EvidenceRecord[] = []
+ const channel = snapshot.channel
+ const channelFields: Array<[string, unknown]> = [
+  ["channel_title", channel.title],
+  ["channel_handle", channel.handle],
+  ["channel_description", channel.description],
+  ["channel_created_at", channel.publishedAt],
+  ["channel_tags", channel.tags?.join(", ")],
+  ["channel_country", channel.country],
+  ["channel_default_language", channel.defaultLanguage],
+  ["channel_category", channel.categoryName || channel.categoryId],
+  ["channel_topic_details", JSON.stringify(channel.topicDetails || {})],
+  ["channel_public_subscribers", channel.currentSubscribers],
+  ["channel_public_video_count", channel.publicVideoCount],
+  ["channel_public_view_count", channel.publicViewCount],
+ ]
+ for (const [field, value] of channelFields) {
+  const item = record({ channelId, entity: "channel", entityId: channelId, field, value, syncedAt: channel.syncedAt })
+  if (item) records.push(item)
+ }
+
+ const videos = snapshot.videos
+  .filter((video) => video.channelId === channelId && video.videoId)
+  .slice()
+  .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))
+  .slice(0, 12)
+ for (const video of videos) {
+  const fields: Array<[string, unknown]> = [
+   ["video_title", video.title],
+   ["video_description", video.description],
+   ["video_published_at", video.publishedAt],
+   ["video_format", video.format],
+   ["video_duration_seconds", video.durationSeconds],
+   ["video_category", video.categoryName || video.categoryId],
+   ["video_tags", video.tags?.join(", ")],
+   ["video_language", video.defaultLanguage],
+   ["video_topic_details", JSON.stringify(video.topicDetails || {})],
+  ]
+  for (const [field, value] of fields) {
+   const item = record({ channelId, entity: "video", entityId: video.videoId, videoId: video.videoId, field, value, syncedAt: video.syncedAt })
+   if (item) records.push(item)
+  }
+ }
+
+ for (const playlist of snapshot.playlists) {
+  if (playlist.channelId !== channelId) continue
+  const fields: Array<[string, unknown]> = [
+   ["playlist_title", playlist.title],
+   ["playlist_description", playlist.description],
+   ["playlist_item_count", playlist.itemCount],
+   ["playlist_published_at", playlist.publishedAt],
+  ]
+  for (const [field, value] of fields) {
+   const item = record({ channelId, entity: "playlist", entityId: playlist.playlistId, field, value, syncedAt: playlist.syncedAt })
+   if (item) records.push(item)
+  }
+ }
+ return records
+}
