@@ -8,6 +8,7 @@ import {
   addGroupsToPending,
   addTagsToPending,
   setGroupOnPending,
+  setProjectsOnPending,
   commitPendingVaultImports,
 } from "../vaultImport"
 import { listVaultAssets } from "../vaultAdapter"
@@ -94,6 +95,20 @@ describe("Vault import preparation", () => {
 
     const exclusive = setGroupOnPending([first, second], null, "folder-A")
     expect(exclusive.every((item) => item.groupId === "folder-A")).toBe(true)
+  })
+
+  it("keeps Project associations many-to-many and independent from Group placement", () => {
+    const first = createPendingVaultImport(new File(["a"], "a.png", { type: "image/png" }), [], "a")
+    const second = createPendingVaultImport(new File(["b"], "b.png", { type: "image/png" }), [], "b", {}, null, "image", { groupId: "group-b" })
+    const linked = setProjectsOnPending([first, second], ["b"], ["project-a", "project-b"], "Project A")
+
+    expect(linked[0].projectIds).toEqual([])
+    expect(linked[1]).toMatchObject({
+      groupId: "group-b",
+      projectId: "project-a",
+      projectIds: ["project-a", "project-b"],
+      projectName: "Project A",
+    })
   })
 
   it("updates a staged draft without changing its temporary identity", () => {

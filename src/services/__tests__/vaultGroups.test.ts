@@ -19,6 +19,14 @@ describe("Vault Group synchronization", () => {
   expect(listVaultGroups().find((group) => group.id === child.id)?.parentId).toBe(parent.id)
  })
 
+ it("prevents duplicate sibling names while allowing the same name under another parent", () => {
+  const first = createVaultGroup("First")
+  const second = createVaultGroup("Second")
+  createVaultGroup("Media", first.id)
+  expect(() => createVaultGroup("media", first.id)).toThrow("A Group with that name already exists under this parent.")
+  expect(createVaultGroup("Media", second.id).parentId).toBe(second.id)
+ })
+
  it("does not create duplicate Groups when synchronization repeats", () => {
   const input = [{ id: "group-a", name: "Group A" }]
   seedGroupsFromManualCollections(input)
