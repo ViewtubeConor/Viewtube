@@ -53,6 +53,7 @@ const readFailureReason = (error: unknown): string => {
  */
 export const resolveBrainEvidenceIntake = (input: {
  channelId: string
+ userText?: string
  projectId?: string | null
  contentBuildId?: string | null
  project?: AlgorithmProjectContext | null
@@ -111,7 +112,7 @@ export const resolveBrainEvidenceIntake = (input: {
    if (!channelMatches) {
     record("youtube-read", "unavailable", 0, "channel_bootstrap_not_found")
    } else {
-    inputs.youtubeRead = buildYouTubeReadEvidenceRecords(snapshot, channelId)
+    inputs.youtubeRead = buildYouTubeReadEvidenceRecords(snapshot, channelId, input.userText || "")
     record("youtube-read", inputs.youtubeRead.length ? "available" : "empty", 1 + videos.length + playlists.length, undefined, "channel_video_playlist_catalog")
    }
   } catch (error) {
