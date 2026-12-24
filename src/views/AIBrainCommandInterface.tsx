@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import "./AIBrainStudioWorkspace.css"
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { CHANNEL_CONTEXT_ONBOARDING_QUESTIONS, CHANNEL_CONTEXT_OPENING_QUESTIONS, CHANNEL_CONTEXT_PROGRESSIVE_QUESTIONS } from "../context/channelContextQuestions"
@@ -25,6 +25,8 @@ import {
  RefreshCw,
 } from "lucide-react"
 import { Toolbox } from "../components/Toolbox"
+import { ViewTubeHandoffReceiver } from "../components/ViewTubeHandoffReceiver"
+import type { ViewTubeActionPacket } from "../services/viewTubeToolChains"
 import { BrainComposerDock } from "../components/brain/BrainComposerDock"
 import { BrainHubUtilityRow } from "../components/brain/brain-hub-redesign/BrainHubUtilityRow"
 import { BrainPromptLibrary, promptCardSummary } from "../components/brain/BrainPromptLibrary"
@@ -996,6 +998,13 @@ const AIBrainCommandInterface: React.FC = () => {
   addJournalEntry,
   emitSignal,
  } = brainContext
+ const [incomingHandoff, setIncomingHandoff] = useState<ViewTubeActionPacket | null>(null)
+ const handleIncomingHandoff = useCallback((packet: ViewTubeActionPacket) => {
+  setIncomingHandoff(packet)
+ }, [])
+ const handleDismissHandoff = useCallback(() => {
+  setIncomingHandoff(null)
+ }, [])
  const [input, setInput] = useState("")
  const [activePromptTitle, setActivePromptTitle] = useState<string | null>(null)
  const [draftPromptOrigin, setDraftPromptOrigin] = useState<{ promptId: string; promptVersion: string; action: "edited" } | null>(null)
@@ -2102,8 +2111,35 @@ const AIBrainCommandInterface: React.FC = () => {
   navigate("/ai-brain", { replace: true })
  }
 
+ const incomingEvidencePayload = incomingHandoff?.payload && typeof incomingHandoff.payload === "object"
+  ? incomingHandoff.payload as { interpretation?: unknown; intent?: unknown; limitations?: unknown }
+  : null
+
  return (
-  <main data-vt-brain-workspace="studio" data-vt-brain-visual-viewport-height={mobileViewportHeight ?? undefined} data-keyboard-open={keyboardOpen ? "true" : "false"} style={mobileViewportHeight ? { height: `${mobileViewportHeight}px`, maxHeight: `${mobileViewportHeight}px` } : undefined} className="vt-brain-module-shell vt-brain-studio-workspace h-full min-h-0 overflow-hidden overscroll-none bg-[#f3f4f6] text-black max-xl:h-[100dvh] xl:overflow-hidden">
+  <main data-vt-brain-workspace="studio" data-vt-brain-visual-viewport-height={mobileViewportHeight ?? undefined} data-keyboard-open={keyboardOpen ? "true" : "false"} style={mobileViewportHeight ? { height: `${mobileViewportHeight}px`, maxHeight: `${mobileViewportHeight}px` } : undefined} className="vt-brain-module-shell vt-brain-studio-workspace flex h-full min-h-0 flex-col overflow-hidden overscroll-none bg-[#f3f4f6] text-black max-xl:h-[100dvh] xl:overflow-hidden">
+   <div className="shrink-0 px-3 pt-3">
+    <ViewTubeHandoffReceiver targetToolId="ai-brain" onPacket={handleIncomingHandoff} onDismiss={handleDismissHandoff} />
+    {incomingHandoff ? (
+     <section data-vt-brain-handoff-review="review-only" className="mb-3 rounded-xl border-[3px] border-black bg-white p-3 shadow-[4px_4px_0_#000]">
+      <div className="text-[9px] font-black uppercase tracking-[.16em] opacity-50">Review-only incoming context</div>
+      <div className="mt-1 text-sm font-[1000] uppercase">{incomingHandoff.title}</div>
+      <p className="mt-1 text-xs font-bold">{incomingHandoff.summary}</p>
+      <p className="mt-2 text-[10px] font-black uppercase">Payload · {incomingHandoff.payloadKind} · intent {incomingHandoff.intent || "prepare"} · approval {incomingHandoff.approvalState || "not-required"}</p>
+      {incomingHandoff.payloadKind === "evidence" ? (
+       <div className="mt-2 space-y-1 text-xs font-bold">
+        {typeof incomingEvidencePayload?.interpretation === "string" ? <p>{incomingEvidencePayload.interpretation}</p> : null}
+        {typeof incomingEvidencePayload?.intent === "string" ? <p>Audience Pulse intent (inferred, not verified): {incomingEvidencePayload.intent}</p> : null}
+        {incomingHandoff.evidence.length ? <p className="break-words">Evidence IDs: {incomingHandoff.evidence.join(", ")}</p> : null}
+        {incomingHandoff.provenance.length ? <p className="break-words opacity-70">Provenance: {incomingHandoff.provenance.join(" · ")}</p> : null}
+        {Array.isArray(incomingEvidencePayload?.limitations) ? <ul className="list-disc pl-4 opacity-70">{incomingEvidencePayload.limitations.filter((item): item is string => typeof item === "string").map((limitation) => <li key={limitation}>{limitation}</li>)}</ul> : null}
+       </div>
+      ) : (
+       <p className="mt-2 break-words text-[10px] font-bold opacity-70">Evidence IDs: {incomingHandoff.evidence.join(", ") || "none"} · Provenance preserved for review.</p>
+      )}
+      <p className="mt-2 text-[10px] font-black uppercase">Review only. This packet does not send a reply, publish, or change external state.</p>
+     </section>
+    ) : null}
+   </div>
    <Toolbox
     title="AI Brain"
     subtitle="Your creator workspace for strategy, evidence, and the next best action."

@@ -21,7 +21,7 @@ const VideoDirector = React.lazy(() => import("./VideoDirector"))
 const StudioHub: React.FC = () => {
  const [states, setStates] = useState({
   posts: false,
-  comments: false,
+  comments: typeof window !== "undefined" && window.location.hash === "#comment-responder",
   endscreen: false,
  })
  const toggle = (id: keyof typeof states) =>
