@@ -44,7 +44,9 @@ const evidenceIdsFor = (
 /**
  * Deterministic creator-context projection. Evidence links are attached only
  * for canonical creator-confirmed records with an exact channel and sourceRef
- * match. Without an expected channel ID, the graph remains context-only.
+ * match. Imported YouTube channel metadata may attach only to the channel node
+ * when its canonical channels/{channelId} source ref matches exactly. Without an
+ * expected channel ID, the graph remains context-only.
  */
 export function buildChannelContextGraph(
   context: ChannelContextProfile,
