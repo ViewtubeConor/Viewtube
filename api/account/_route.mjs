@@ -1,4 +1,5 @@
 import { handleAccountRoute } from "../../server/account-auth.mjs";
+import { dispatchVaultRoute, readVaultDispatchPath } from "../../server/vault-route-dispatch.mjs";
 
 const readBody = async (req, maxBytes = Number.POSITIVE_INFINITY) =>
   new Promise((resolve, reject) => {
@@ -67,6 +68,22 @@ export const routeAccountRequest = async (req, res) => {
   const method = String(req.method || "GET").toUpperCase();
   const parsedUrl = new URL(req.url || "/", `http://${req.headers.host || "localhost"}`);
   const pathname = parsedUrl.pathname.replace(/\/$/, "") || "/";
+  const vaultDispatchPath = readVaultDispatchPath(parsedUrl);
+
+  if (vaultDispatchPath) {
+    canonicalizeVerifiedSameOrigin(req);
+    try {
+      await dispatchVaultRoute({ req, res, method, parsedUrl, vaultDispatchPath });
+    } catch (error) {
+      if (!res.writableEnded) {
+        json(res, Number(error?.statusCode) || 500, {
+          error: error?.code || "VAULT_ROUTE_FAILED",
+          message: error instanceof Error ? error.message : "Vault request failed.",
+        });
+      }
+    }
+    return;
+  }
 
   if (method === "OPTIONS") {
     res.writeHead(204, {
