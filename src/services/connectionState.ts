@@ -54,11 +54,15 @@ export const isChannelConnectionVerified = (
  authState: AuthState,
  channelIdentity?: ChannelIdentitySnapshot | null,
 ): boolean => {
+ // Account authentication is not equivalent to a live YouTube authorization.
+ if (authState.googleConnected === false) return false
  const hasSession = Boolean(authState.isAuthenticated)
  const hasName =
   clean(channelIdentity?.name).length > 0 || clean(authState.channelName).length > 0
  const hasStableMarker = Boolean(
-  clean(channelIdentity?.handle) ||
+  clean(channelIdentity?.channelId) ||
+   clean(authState.channelId) ||
+   clean(channelIdentity?.handle) ||
    clean(channelIdentity?.avatarUrl) ||
    channelIdentity?.subscriberCount !== null ||
    channelIdentity?.totalViews !== null ||
