@@ -40,13 +40,11 @@ describe("processVaultVideo", () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
-  it("rejects oversized sources locally with a typed Vercel body-limit error", async () => {
-    const fetcher = vi.fn();
-    const oversized = new File([new Uint8Array(Math.floor(4.5 * 1024 * 1024) + 32)], "huge.mp4", { type: "video/mp4" });
-    await expect(processVaultVideo(oversized, { operation: "proxy" }, fetcher)).rejects.toMatchObject({
-      code: "REQUEST_BODY_TOO_LARGE",
-    });
-    expect(fetcher).not.toHaveBeenCalled();
+  it("does not apply the Vercel 4.5 MB cap locally, so hosts without that limit can accept larger sources", async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(new Blob(["ok"], { type: "video/mp4" }), { status: 200 }));
+    const large = new File([new Uint8Array(Math.floor(4.5 * 1024 * 1024) + 32)], "large.mp4", { type: "video/mp4" });
+    await expect(processVaultVideo(large, { operation: "proxy" }, fetcher)).resolves.toMatchObject({ operation: "proxy" });
+    expect(fetcher).toHaveBeenCalled();
   });
 
   it("maps 401, 413, and FFmpeg failures to typed actionable errors", async () => {

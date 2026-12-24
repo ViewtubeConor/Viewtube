@@ -1,5 +1,4 @@
 import {
-  assertVaultRequestBodyFits,
   VaultMediaRequestError,
   vaultMediaRequestErrorFromResponse,
   formatVaultMediaRequestError,
@@ -37,8 +36,8 @@ const resolveMediaApiBases = (): string[] => {
 }
 
 export const compressMediaForAnalysis = async (file: File): Promise<AnalysisCompressionResult> => {
-  assertVaultRequestBodyFits(file.size)
-
+  // No client-side body-size cap here: the limit depends on the host (Vercel serverless vs. a local
+  // FFmpeg-enabled API), so the server's typed 413 response is the source of truth.
   const apiBases = resolveMediaApiBases()
   if (apiBases.length === 0) {
     throw new VaultMediaRequestError({

@@ -48,13 +48,18 @@ describe("compressMediaForAnalysis", () => {
     await expect(compressMediaForAnalysis(file)).rejects.toThrow("COMPRESSED_FILE_TOO_LARGE")
   })
 
-  it("rejects oversized files locally before the platform 413", async () => {
-    const file = new File([new Uint8Array(Math.floor(4.5 * 1024 * 1024) + 16)], "huge.mp4", { type: "video/mp4" })
+  it("does not apply the Vercel 4.5 MB cap locally; the server's typed 413 decides", async () => {
+    ;(fetch as any).mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "REQUEST_BODY_TOO_LARGE", message: "Request body too large.", maxBytes: Math.floor(4.5 * 1024 * 1024) }), {
+        status: 413,
+        headers: { "Content-Type": "application/json" },
+      }),
+    )
+    const file = new File([new Uint8Array(Math.floor(4.5 * 1024 * 1024) + 16)], "large.mp4", { type: "video/mp4" })
     await expect(compressMediaForAnalysis(file)).rejects.toMatchObject({
       code: "REQUEST_BODY_TOO_LARGE",
-      message: expect.stringContaining("REQUEST_BODY_TOO_LARGE"),
     })
-    expect(fetch).not.toHaveBeenCalled()
+    expect(fetch).toHaveBeenCalled()
   })
 
   it("maps 401 and FFmpeg failures to typed actionable errors", async () => {
