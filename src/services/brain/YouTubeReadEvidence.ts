@@ -51,7 +51,7 @@ const record = (input: {
    sourceRoute: "canonical-sync",
    sourceVersion: "youtube-read-v1",
   },
-  limitations: ["Imported YouTube Data API metadata; not an independently verified audience-performance measurement."],
+  limitations: ["Imported YouTube Data API metadata and public counters; not a substitute for YouTube Analytics API metrics."],
  }
 }
 
