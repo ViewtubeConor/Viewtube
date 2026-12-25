@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeSource, classifyComponent } from "./studio-hub-component-import-inventory.mjs";
+import { analyzeSource, classifyComponent, isLocalSpecifier } from "./studio-hub-component-import-inventory.mjs";
 
 test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   const result = analyzeSource(
@@ -77,4 +77,12 @@ test("identifies individual toolbox instances and their nested component tags", 
   const community = result.toolboxInstances.find((item) => item.title === "Community Posts");
   assert.ok(community);
   assert.ok(community.descendantTags.includes("CommunityPostGenerator"));
+});
+
+test("recognizes relative, configured alias, and package import specifiers", () => {
+  const options = { paths: { "@components/*": ["src/components/*"], "~/*": ["src/*"] } };
+  assert.equal(isLocalSpecifier("../components/Button", options), true);
+  assert.equal(isLocalSpecifier("@components/Button", options), true);
+  assert.equal(isLocalSpecifier("~/views/StudioHub", options), true);
+  assert.equal(isLocalSpecifier("react", options), false);
 });
