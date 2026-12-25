@@ -112,6 +112,29 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
     }
   }
 
+  const toolboxInstances = [];
+  const readJsxAttribute = (opening, attributeName) => {
+    for (const attribute of opening.attributes.properties) {
+      if (!ts.isJsxAttribute(attribute) || attribute.name.text !== attributeName) continue;
+      if (attribute.initializer && ts.isStringLiteral(attribute.initializer)) return attribute.initializer.text;
+      if (attribute.initializer && ts.isJsxExpression(attribute.initializer) && attribute.initializer.expression && ts.isStringLiteral(attribute.initializer.expression)) return attribute.initializer.expression.text;
+      return true;
+    }
+    return null;
+  };
+  const collectDescendantTags = (node, rootTag) => {
+    const found = new Set();
+    const walk = (child) => {
+      if (ts.isJsxOpeningElement(child) || ts.isJsxSelfClosingElement(child)) {
+        const name = flattenJsxName(child.tagName);
+        if (name && name !== rootTag) found.add(name);
+      }
+      ts.forEachChild(child, walk);
+    };
+    ts.forEachChild(node, walk);
+    return [...found].sort();
+  };
+
   const visit = (node) => {
     if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
       let ancestor = node.parent;
@@ -136,7 +159,18 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
       });
     }
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
-      addUsage(jsxUsage, flattenJsxName(node.tagName), file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1);
+      const tag = flattenJsxName(node.tagName);
+      addUsage(jsxUsage, tag, file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1);
+      const hasToolboxProps = readJsxAttribute(node, "collapsible") !== null || readJsxAttribute(node, "isOpenInitial") !== null;
+      if (hasToolboxProps || tag === "ToolboxScaffold" || /Toolbox|Cockpit/.test(tag ?? "")) {
+        const parentElement = ts.isJsxOpeningElement(node) && ts.isJsxElement(node.parent) ? node.parent : node;
+        toolboxInstances.push({
+          tag,
+          title: readJsxAttribute(node, "title") || tag,
+          line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
+          descendantTags: collectDescendantTags(parentElement, tag),
+        });
+      }
     }
     ts.forEachChild(node, visit);
   };
@@ -147,6 +181,7 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
     exports: exports.filter((item, index, all) => all.findIndex((candidate) => candidate.name === item.name && candidate.line === item.line) === index),
     jsxComponents: Object.keys(jsxUsage).sort(),
     jsxUsage,
+    toolboxInstances,
     parseDiagnostics: file.parseDiagnostics.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n")),
   };
 }
@@ -261,10 +296,17 @@ function componentRecordsForFiles(files, records, root) {
     for (const item of record.imports) {
       if (!item.resolvedAbsolute) continue;
       for (const binding of item.bindings) {
-        if (binding.imported === "*" || binding.typeOnly) continue;
-        const canonical = resolveExport(item.resolvedAbsolute, binding.imported, records) ?? {
+        if (binding.typeOnly) continue;
+        const namespaceMembers = binding.imported === "*"
+          ? record.analysis.jsxComponents.filter((name) => name.startsWith(binding.local + ".")).map((name) => ({
+              imported: name.slice(binding.local.length + 1).split(".")[0],
+              local: name,
+            }))
+          : [binding];
+        for (const member of namespaceMembers) {
+        const canonical = resolveExport(item.resolvedAbsolute, member.imported, records) ?? {
           file: item.resolvedAbsolute,
-          symbol: binding.imported,
+          symbol: member.imported,
           line: null,
         };
         const id = canonical.file + "::" + canonical.symbol;
@@ -281,20 +323,21 @@ function componentRecordsForFiles(files, records, root) {
           });
         }
         const component = components.get(id);
-        component.importedNames.add(binding.local);
+        component.importedNames.add(member.local);
         component.importedBy.add(normalize(root, file));
         component.importLocations.push({
           file: normalize(root, file),
           line: item.line,
           moduleSpecifier: item.source,
-          imported: binding.imported,
-          local: binding.local,
+          imported: member.imported,
+          local: member.local,
         });
-        const usage = record.analysis.jsxUsage[binding.local];
+        const usage = record.analysis.jsxUsage[member.local];
         if (usage) {
           component.renderedIn.add(normalize(root, file));
           component.importLocations[component.importLocations.length - 1].jsxCount = usage.count;
           component.importLocations[component.importLocations.length - 1].jsxLines = usage.lines;
+        }
         }
       }
     }
@@ -327,7 +370,8 @@ function renderReports(report) {
   ]);
   const toolboxRows = report.toolboxRoots.map((root) => [
     "`" + root.name + "`",
-    "`" + root.sourceFile + "`",
+    "`" + root.tag + "`",
+    "`" + (root.sourceFile ?? "unresolved") + "`",
     root.componentCount,
     root.fileCount,
   ]);
@@ -358,7 +402,7 @@ function renderReports(report) {
       + "\n\n## All reachable source files\n\n" + renderTable(["Source file", "Imported by", "JSX tags", "Resolved imports"], fileRows)
       + "\n\n## Unique imported components\n\n" + renderTable(["Component", "Category", "Canonical source", "Importing files", "Rendered files"], componentRows),
     "STUDIO_HUB_TOOLBOX_BY_TOOLBOX_INVENTORY.md": reportHeader
-      + "## Entry-rendered toolbox/component roots\n\n" + renderTable(["Root component", "Resolved source", "Unique dependencies", "Reachable files"], toolboxRows)
+      + "## Entry-rendered toolbox/component roots\n\n" + renderTable(["Toolbox title", "Root component", "Resolved source", "Unique dependencies", "Reachable files"], toolboxRows)
       + "\n\nEach root's detailed dependency closure is included in the JSON report under `toolboxRoots[].components` and `toolboxRoots[].files`. Roots are based on capitalized JSX tags rendered by the Studio Hub entry, not inferred from folder names.",
     "STUDIO_HUB_PRIMITIVES_INVENTORY.md": reportHeader
       + "## Imported components by category\n\n" + Object.entries(report.components.reduce((groups, item) => {
@@ -410,20 +454,41 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
   const components = componentRecordsForFiles(reachableFiles, records, root);
   const entryRecord = records.get(entryPath);
   const rootImports = [];
-  for (const jsxName of entryRecord.analysis.jsxComponents) {
-    const binding = entryRecord.imports.flatMap((item) => item.bindings.map((candidate) => ({ item, candidate })))
-      .find(({ candidate }) => candidate.local === jsxName || jsxName.startsWith(candidate.local + "."));
-    if (!binding || !binding.item.resolvedAbsolute) continue;
-    const canonical = resolveExport(binding.item.resolvedAbsolute, binding.candidate.imported, records);
-    const sourceFile = canonical?.file ?? binding.item.resolvedAbsolute;
-    const closure = collectGraph(sourceFile, records, root);
+  for (const instance of entryRecord.analysis.toolboxInstances) {
+    const rootTags = [instance.tag, ...instance.descendantTags];
+    const rootSources = [];
+    for (const tag of rootTags) {
+      const binding = entryRecord.imports.flatMap((item) => item.bindings.map((candidate) => ({ item, candidate })))
+        .find(({ candidate }) => candidate.local === tag || tag.startsWith(candidate.local + "."));
+      if (!binding || !binding.item.resolvedAbsolute) continue;
+      const canonical = resolveExport(binding.item.resolvedAbsolute, binding.candidate.imported, records);
+      const sourceFile = canonical?.file ?? binding.item.resolvedAbsolute;
+      rootSources.push({
+        name: tag,
+        importedSymbol: binding.candidate.imported,
+        sourceFile,
+        category: classifyComponent(tag, normalize(root, sourceFile)),
+      });
+    }
+    const closure = new Set();
+    for (const source of rootSources) {
+      for (const file of collectGraph(source.sourceFile, records, root)) closure.add(file);
+    }
     const closureFiles = [...closure].filter((file) => records.has(file)).sort();
     const closureComponents = componentRecordsForFiles(closureFiles, records, root);
     rootImports.push({
-      name: jsxName,
-      sourceFile: normalize(root, sourceFile),
-      importedSymbol: binding.candidate.imported,
-      componentCount: closureComponents.length,
+      name: instance.title || instance.tag,
+      tag: instance.tag,
+      line: instance.line,
+      descendantTags: instance.descendantTags,
+      rootComponents: rootSources.map((source) => ({
+        name: source.name,
+        importedSymbol: source.importedSymbol,
+        sourceFile: normalize(root, source.sourceFile),
+        category: source.category,
+      })),
+      sourceFile: rootSources[0] ? normalize(root, rootSources[0].sourceFile) : null,
+      componentCount: closureComponents.length + rootSources.length,
       fileCount: closureFiles.length,
       files: closureFiles.map((file) => normalize(root, file)),
       components: closureComponents,
@@ -477,7 +542,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
     summary: {
       discoveredSourceFiles: allFiles.length,
       reachableFiles: reachableFiles.length,
-      entryRenderedRoots: rootImports.length,
+      toolboxInstances: rootImports.length,
       uniqueImportedComponents: components.length,
       directlyRenderedComponentNames: entryRecord.analysis.jsxComponents.length,
       sharedComponents: sharedComponents.length,
