@@ -252,7 +252,7 @@ function isResourceSpecifier(specifier) {
   return /\.(?:css|scss|sass|less|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|json|md|txt)(?:\?.*)?$/i.test(specifier);
 }
 
-function isLocalSpecifier(specifier, options) {
+export function isLocalSpecifier(specifier, options) {
   if (
     specifier.startsWith(".") ||
     specifier.startsWith("/") ||
