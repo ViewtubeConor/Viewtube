@@ -248,6 +248,18 @@ function resolveLocal(specifier, importer, options) {
   return ts.resolveModuleName(specifier, importer, options, ts.sys).resolvedModule?.resolvedFileName ?? null;
 }
 
+function isResourceSpecifier(specifier) {
+  return /\\.(?:css|scss|sass|less|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|mp4|webm|mp3|wav|json|md|txt)(?:\\?.*)?$/i.test(specifier);
+}
+
+function isLocalSpecifier(specifier, options) {
+  if (/^(?:\\.|\\/|@\\/|~\\/|src\\/)/.test(specifier)) return true;
+  return Object.keys(options.paths ?? {}).some((alias) => {
+    const prefix = alias.replace(/\\*$/, "");
+    return prefix && specifier.startsWith(prefix);
+  });
+}
+
 function collectGraph(startFile, records, root) {
   const seen = new Set();
   const queue = [startFile];
@@ -443,13 +455,15 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
       file: normalize(root, filePath),
       analysis,
       imports: analysis.imports.map((item) => {
+        const resource = isResourceSpecifier(item.source);
         const resolved = resolveLocal(item.source, filePath, options);
-        const local = item.source.startsWith(".") || item.source.startsWith("/");
+        const local = isLocalSpecifier(item.source, options);
         return {
           ...item,
+          resource,
           resolvedAbsolute: resolved ? path.resolve(resolved) : null,
           resolvedPath: resolved ? normalize(root, resolved) : null,
-          external: !local,
+          external: !local && !resource,
         };
       }),
     });
@@ -540,7 +554,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
   for (const filePath of reachableFiles) {
     const record = records.get(filePath);
     for (const item of record.imports) {
-      if (!item.resolvedAbsolute && !item.external) unresolved.push({
+      if (!item.resolvedAbsolute && !item.external && !item.resource) unresolved.push({
         importer: record.file,
         specifier: item.source,
         kind: item.kind,
@@ -583,6 +597,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
           bindings: item.bindings,
           resolvedPath: item.resolvedPath,
           external: item.external,
+          resource: item.resource,
         })),
         parseDiagnostics: record.analysis.parseDiagnostics,
       };
