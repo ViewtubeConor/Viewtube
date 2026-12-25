@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeSource, classifyComponent, isLocalSpecifier } from "./studio-hub-component-import-inventory.mjs";
+import { analyzeSource, classifyComponent, isLocalSpecifier, renderReports } from "./studio-hub-component-import-inventory.mjs";
 
 test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   const result = analyzeSource(
@@ -62,6 +62,9 @@ test("classifies common control and composition families without relying on dire
   assert.equal(classifyComponent("StudioPublishingCard", "src/studio-ui/compositions/StudioPublishingCard.tsx"), "composition");
   assert.equal(classifyComponent("StudioSlider", "src/studio-ui/primitives/StudioControls.tsx"), "slider");
   assert.equal(classifyComponent("StudioPanelModule", "src/studio-ui/primitives/StudioPanelModule.tsx"), "module");
+  assert.equal(classifyComponent("ActionableTactics", "src/views/ActionableTactics.tsx"), "module");
+  assert.equal(classifyComponent("ArrowDown", "node_modules/lucide-react/dist/lucide-react.d.ts"), "icon");
+  assert.equal(classifyComponent("AreaChart", "node_modules/recharts/types/index.d.ts"), "data-visualization");
 });
 
 test("identifies individual toolbox instances and their nested component tags", () => {
@@ -85,4 +88,40 @@ test("recognizes relative, configured alias, and package import specifiers", () 
   assert.equal(isLocalSpecifier("@components/Button", options), true);
   assert.equal(isLocalSpecifier("~/views/StudioHub", options), true);
   assert.equal(isLocalSpecifier("react", options), false);
+});
+
+test("renders a full per-toolbox list with source and dependency components separated", () => {
+  const reports = renderReports({
+    summary: { toolboxInstances: 1 },
+    files: [],
+    components: [
+      { name: "StudioButton", category: "button", sourceFile: "src/studio-ui/StudioButton.tsx", importedBy: ["src/views/StudioHub.tsx"], renderedIn: ["src/views/StudioHub.tsx"] },
+      { name: "ArrowDown", category: "icon", sourceFile: "node_modules/lucide-react/dist/lucide-react.d.ts", importedBy: ["src/components/Toolbox.tsx"], renderedIn: ["src/components/Toolbox.tsx"] },
+    ],
+    toolboxRoots: [{
+      name: "Community Posts",
+      tag: "ToolboxScaffold",
+      line: 60,
+      sourceFile: "src/components/Toolbox.tsx",
+      componentCount: 3,
+      fileCount: 4,
+      files: ["src/components/Toolbox.tsx"],
+      rootComponents: [{ name: "CommunityPostGenerator", category: "module", sourceFile: "src/components/CommunityPostGenerator.tsx" }],
+      components: [
+        { name: "StudioButton", category: "button", sourceFile: "src/studio-ui/StudioButton.tsx", importedBy: ["src/components/Toolbox.tsx"], renderedIn: ["src/components/Toolbox.tsx"] },
+        { name: "ArrowDown", category: "icon", sourceFile: "node_modules/lucide-react/dist/lucide-react.d.ts", importedBy: ["src/components/Toolbox.tsx"], renderedIn: ["src/components/Toolbox.tsx"] },
+      ],
+    }],
+    sharedComponents: [],
+    duplicateCandidates: [],
+    unresolved: [],
+    unusedExports: [],
+  });
+  const byToolbox = reports["STUDIO_HUB_TOOLBOX_BY_TOOLBOX_INVENTORY.md"];
+  assert.match(byToolbox, /Community Posts/);
+  assert.match(byToolbox, /CommunityPostGenerator/);
+  assert.match(byToolbox, /StudioButton/);
+  assert.match(byToolbox, /ArrowDown/);
+  assert.match(byToolbox, /Application-source dependencies/);
+  assert.match(byToolbox, /Third-party dependency components/);
 });
