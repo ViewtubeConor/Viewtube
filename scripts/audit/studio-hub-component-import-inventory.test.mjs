@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeSource, classifyComponent, isLocalSpecifier, renderReports } from "./studio-hub-component-import-inventory.mjs";
+import { analyzeSource, classifyComponent, isComponentLikeExportName, isLocalSpecifier, renderReports } from "./studio-hub-component-import-inventory.mjs";
 
 test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   const result = analyzeSource(
@@ -124,4 +124,12 @@ test("renders a full per-toolbox list with source and dependency components sepa
   assert.match(byToolbox, /ArrowDown/);
   assert.match(byToolbox, /Application-source dependencies/);
   assert.match(byToolbox, /Third-party dependency components/);
+});
+
+test("limits export review candidates to PascalCase component-like names", () => {
+  assert.equal(isComponentLikeExportName("StudioButton"), true);
+  assert.equal(isComponentLikeExportName("StudioButtonProps"), true);
+  assert.equal(isComponentLikeExportName("apiFetch"), false);
+  assert.equal(isComponentLikeExportName("API_BASE"), false);
+  assert.equal(isComponentLikeExportName("default"), false);
 });
