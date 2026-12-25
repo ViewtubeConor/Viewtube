@@ -99,34 +99,40 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
     if (modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)) {
       const isDefault = modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword);
       const name = exportedNameFromDeclaration(statement);
-      if (name) exports.push({
-        name: isDefault ? "default" : name,
-        kind: isDefault ? "default" : "declaration",
-        line: file.getLineAndCharacterOfPosition(statement.getStart(file)).line + 1,
-      });
-      else if (isDefault) exports.push({
-        name: "default",
-        kind: "default",
-        line: file.getLineAndCharacterOfPosition(statement.getStart(file)).line + 1,
-      });
+      const line = file.getLineAndCharacterOfPosition(statement.getStart(file)).line + 1;
+      if (ts.isVariableStatement(statement)) {
+        for (const declaration of statement.declarationList.declarations) {
+          if (ts.isIdentifier(declaration.name)) exports.push({ name: declaration.name.text, kind: "declaration", line });
+        }
+      } else if (name) {
+        exports.push({ name: isDefault ? "default" : name, kind: isDefault ? "default" : "declaration", line });
+      } else if (isDefault) {
+        exports.push({ name: "default", kind: "default", line });
+      }
     }
   }
 
   const visit = (node) => {
     if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+      let ancestor = node.parent;
+      while (ancestor && !ts.isVariableDeclaration(ancestor)) ancestor = ancestor.parent;
+      const localName = ancestor && ts.isIdentifier(ancestor.name) ? ancestor.name.text : null;
       imports.push({
         source: node.arguments[0].text,
         kind: "dynamic",
         line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
-        bindings: [],
+        bindings: localName ? [{ imported: "default", local: localName, typeOnly: false }] : [],
       });
     }
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "require" && node.arguments[0] && ts.isStringLiteral(node.arguments[0])) {
+      let ancestor = node.parent;
+      while (ancestor && !ts.isVariableDeclaration(ancestor)) ancestor = ancestor.parent;
+      const localName = ancestor && ts.isIdentifier(ancestor.name) ? ancestor.name.text : null;
       imports.push({
         source: node.arguments[0].text,
         kind: "require",
         line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
-        bindings: [],
+        bindings: localName ? [{ imported: "default", local: localName, typeOnly: false }] : [],
       });
     }
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
@@ -225,6 +231,8 @@ function resolveExport(filePath, symbol, records, visited = new Set()) {
   if (!record) return null;
   const direct = record.analysis.exports.find((item) => item.name === symbol && item.kind !== "re-export" && item.kind !== "re-export-all" && item.kind !== "local-re-export");
   if (direct) return { file: filePath, symbol, line: direct.line };
+  const localAlias = record.analysis.exports.find((item) => item.name === symbol && item.kind === "local-re-export");
+  if (localAlias) return resolveExport(filePath, localAlias.local, records, visited);
   for (const item of record.imports) {
     if (!item.resolvedAbsolute) continue;
     if (item.kind === "re-export") {
