@@ -328,7 +328,7 @@ function componentRecordsForFiles(files, records, root) {
               imported: name.slice(binding.local.length + 1).split(".")[0],
               local: name,
             }))
-          : (/^[A-Z]/.test(binding.local) && !/^([A-Z0-9]+_)+/.test(binding.local) ? [binding] : []);
+          : (record.analysis.jsxUsage[binding.local] ? [binding] : []);
         for (const member of namespaceMembers) {
         const canonical = resolveExport(item.resolvedAbsolute, member.imported, records) ?? {
           file: item.resolvedAbsolute,
