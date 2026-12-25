@@ -63,3 +63,18 @@ test("classifies common control and composition families without relying on dire
   assert.equal(classifyComponent("StudioSlider", "src/studio-ui/primitives/StudioControls.tsx"), "slider");
   assert.equal(classifyComponent("StudioPanelModule", "src/studio-ui/primitives/StudioPanelModule.tsx"), "module");
 });
+
+test("identifies individual toolbox instances and their nested component tags", () => {
+  const result = analyzeSource(
+    `import { ToolboxScaffold } from "./Toolbox";
+     import { CommunityPostGenerator } from "./CommunityPostGenerator";
+     import VideoManager from "./VideoManager";
+     export function StudioHub() { return <><VideoManager collapsible isOpenInitial /><ToolboxScaffold title="Community Posts"><CommunityPostGenerator /></ToolboxScaffold></>; }`,
+    "/repo/src/views/StudioHub.tsx",
+  );
+  assert.equal(result.toolboxInstances.length, 2);
+  assert.equal(result.toolboxInstances[0].tag, "VideoManager");
+  const community = result.toolboxInstances.find((item) => item.title === "Community Posts");
+  assert.ok(community);
+  assert.ok(community.descendantTags.includes("CommunityPostGenerator"));
+});
