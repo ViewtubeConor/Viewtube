@@ -54,3 +54,13 @@
 - Retargeted draft PRs #347 and #348 to the v2 integration branch. Both remain unmergeable; neither was merged.
 - Updated recovery-vs-main comparison after the documentation merge: recovery is 905 commits ahead and 35 behind main, with merge base `5004a602e4af3b21bc89632f3e6dcda00f9e596a`. The 35 main-only commits remain outstanding.
 - No application code was merged, no secrets were accessed, no tags or deployments were changed.
+
+## 2026-12-25 — CI baseline failures discovered on recovery default
+
+- PR #349's GitHub Actions run #51696747935 is testing the recovery-default merge result. It is not a code-change PR, but its checks exposed pre-existing Studio Controls failures in the recovery baseline.
+- `source-governance` failed in `npm run test:studio-controls-stage2`:
+  - `scripts/audit/studio-controls-reconstruction-library.test.mjs` expected 53 repeated CPL entries but found 59 (line 214).
+  - The same audit expected the reconstruction-library source to contain the heading `Production family modules` (line 229), but the actual file begins with the new CPL specimen imports and group list.
+- `focused-contracts` failed in the split-button perimeter/field-surface contract: expected `border-radius: 0 var(--vt-studio-control-radius, 6px) var(--vt-studio-control-radius, 6px) 0;`, but the current CSS begins with the newer `.vt-studio-value-toggle` / `.vt-studio-split-shell` rules.
+- Other completed checks observed: calendar-contracts, gemini-governance, conversation-handoff-contract, production-build, and brain-quality-loop passed. local-smoke, full-suite, and static-quality were still running at the latest poll; no final overall conclusion is claimed.
+- These failures are recorded as recovery-baseline blockers, not attributed to the documentation PR. Do not change source code to make an outdated assertion pass without first reconciling the intended current geometry and CPL taxonomy.
