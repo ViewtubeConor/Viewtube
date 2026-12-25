@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyzeSource } from "./studio-hub-component-import-inventory.mjs";
+import { analyzeSource, classifyComponent } from "./studio-hub-component-import-inventory.mjs";
 
 test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   const result = analyzeSource(
@@ -15,6 +15,8 @@ test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   assert.equal(result.imports[0].bindings[0].local, "Button");
   assert.deepEqual(result.jsxComponents.sort(), ["Button", "LocalCard"]);
   assert.equal(result.imports[2].kind, "dynamic");
+  assert.equal(result.jsxUsage.Button.count, 1);
+  assert.equal(result.exports.includes("Example"), true);
 });
 
 test("records default and namespace imports without counting them as JSX instances", () => {
@@ -24,4 +26,40 @@ test("records default and namespace imports without counting them as JSX instanc
   );
   assert.equal(result.imports.length, 2);
   assert.equal(result.jsxComponents.length, 0);
+  assert.equal(result.imports[1].bindings[0].imported, "*");
+});
+
+test("captures re-export chains and export declarations", () => {
+  const result = analyzeSource(
+    `export { StudioButton as Button, default as Primary } from "./buttons";
+     export * from "./fields";
+     export const StudioPanel = () => <section />;`,
+    "/repo/src/index.tsx",
+  );
+  assert.deepEqual(result.imports.map((item) => item.source), ["./buttons", "./fields"]);
+  assert.equal(result.imports[0].kind, "re-export");
+  assert.deepEqual(result.imports[0].bindings, [
+    { imported: "StudioButton", local: "Button" },
+    { imported: "default", local: "Primary" },
+  ]);
+  assert.equal(result.imports[1].bindings[0].imported, "*");
+  assert.ok(result.exports.includes("StudioPanel"));
+});
+
+test("captures member-expression JSX and component usage locations", () => {
+  const result = analyzeSource(
+    `export function Example() { return <><Controls.SplitButton /><Controls.Menu.Item /></>; }`,
+    "/repo/src/views/Example.tsx",
+  );
+  assert.deepEqual(result.jsxComponents.sort(), ["Controls.Menu.Item", "Controls.SplitButton"]);
+  assert.equal(result.jsxUsage["Controls.SplitButton"].count, 1);
+  assert.ok(result.jsxUsage["Controls.SplitButton"].lines.length > 0);
+});
+
+test("classifies common control and composition families without relying on directory names", () => {
+  assert.equal(classifyComponent("StudioSplitButton", "src/studio-ui/primitives/StudioControls.tsx"), "button");
+  assert.equal(classifyComponent("StudioDropdownMenu", "src/studio-ui/primitives/StudioDropdown.tsx"), "dropdown-menu");
+  assert.equal(classifyComponent("StudioPublishingCard", "src/studio-ui/compositions/StudioPublishingCard.tsx"), "composition");
+  assert.equal(classifyComponent("StudioSlider", "src/studio-ui/primitives/StudioControls.tsx"), "slider");
+  assert.equal(classifyComponent("StudioPanelModule", "src/studio-ui/primitives/StudioPanelModule.tsx"), "module");
 });
