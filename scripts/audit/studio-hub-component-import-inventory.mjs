@@ -194,6 +194,10 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
   };
 }
 
+export function isComponentLikeExportName(name) {
+  return /^[A-Z]/.test(name) && !/^[A-Z0-9_]+$/.test(name) && name !== "default" && name !== "export=";
+}
+
 export function classifyComponent(name, sourcePath = "") {
   const value = name.toLowerCase();
   const file = sourcePath.toLowerCase();
@@ -465,8 +469,8 @@ export function renderReports(report) {
     "STUDIO_HUB_DUPLICATES_AND_UNRESOLVED.md": reportHeader
       + "## Duplicate-name candidates\n\n" + renderTable(["Export name", "Distinct source files"], duplicateRows)
       + "\n\n## Unresolved local imports\n\n" + renderTable(["Importer", "Specifier", "Kind", "Line"], unresolvedRows)
-      + "\n\n## Exports not referenced by a local import\n\n" + renderTable(["Export", "File", "Line"], unusedRows)
-      + "\n\nAn export absent from local import references is a review candidate, not proof of dead code; route discovery, external consumers, and dynamic registries may use it."
+      + "\n\n## PascalCase exports not imported by local files\n\n" + renderTable(["Export", "File", "Line"], unusedRows)
+      + "\n\nThis list is limited to PascalCase declarations that resemble components or component types. It is a review candidate list, not proof of dead code; route discovery, external consumers, type-only imports, and dynamic registries may use these exports."
   };
 }
 
@@ -550,10 +554,9 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
     for (const item of record.imports) {
       if (!item.resolvedAbsolute) continue;
       for (const binding of item.bindings) {
-        if (binding.typeOnly) continue;
         const namespaceMembers = binding.imported === "*"
           ? record.analysis.jsxComponents.filter((name) => name.startsWith(binding.local + ".")).map((name) => name.slice(binding.local.length + 1).split(".")[0])
-          : (/^[A-Z]/.test(binding.local) && !/^([A-Z0-9]+_)+/.test(binding.local) ? [binding.imported] : []);
+          : (isComponentLikeExportName(binding.imported) ? [binding.imported] : []);
         for (const importedName of namespaceMembers) {
           const canonical = resolveExport(item.resolvedAbsolute, importedName, records);
           if (canonical) allImported.add(canonical.file + "::" + canonical.symbol);
@@ -566,7 +569,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
   const namesToFiles = new Map();
   for (const [filePath, record] of records) {
     for (const item of record.analysis.exports) {
-      if (item.name === "*" || item.kind === "re-export" || item.kind === "re-export-all" || item.kind === "local-re-export") continue;
+      if (!isComponentLikeExportName(item.name) || item.kind === "re-export" || item.kind === "re-export-all" || item.kind === "local-re-export") continue;
       const id = filePath + "::" + item.name;
       allExports.push({ id, name: item.name, file: normalize(root, filePath), line: item.line });
       if (!namesToFiles.has(item.name)) namesToFiles.set(item.name, new Set());
@@ -603,7 +606,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
       sharedComponents: sharedComponents.length,
       duplicateNameCandidates: duplicateCandidates.length,
       unresolvedLocalImports: unresolved.length,
-      exportsNotReferencedByLocalImports: unusedExports.length,
+      pascalCaseExportsNotImportedByLocalFiles: unusedExports.length,
     },
     toolboxRoots: rootImports.sort((a, b) => a.name.localeCompare(b.name)),
     components,
