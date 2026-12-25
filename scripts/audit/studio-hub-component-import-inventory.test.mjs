@@ -59,6 +59,9 @@ test("captures member-expression JSX and component usage locations", () => {
 test("classifies common control and composition families without relying on directory names", () => {
   assert.equal(classifyComponent("StudioSplitButton", "src/studio-ui/primitives/StudioControls.tsx"), "button");
   assert.equal(classifyComponent("StudioDropdownMenu", "src/studio-ui/primitives/StudioDropdown.tsx"), "dropdown-menu");
+  assert.equal(classifyComponent("StudioDropdownTrigger", "src/studio-ui/primitives/StudioDropdown.tsx"), "dropdown-trigger");
+  assert.equal(classifyComponent("StudioDropdownMenuItem", "src/studio-ui/primitives/StudioDropdown.tsx"), "dropdown-menu-item");
+  assert.equal(classifyComponent("SubToolboxSelect", "src/components/subtoolbox/SubToolboxPrimitives.tsx"), "select-control");
   assert.equal(classifyComponent("StudioPublishingCard", "src/studio-ui/compositions/StudioPublishingCard.tsx"), "composition");
   assert.equal(classifyComponent("StudioSlider", "src/studio-ui/primitives/StudioControls.tsx"), "slider");
   assert.equal(classifyComponent("StudioPanelModule", "src/studio-ui/primitives/StudioPanelModule.tsx"), "module");
