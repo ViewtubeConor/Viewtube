@@ -79,8 +79,14 @@ export function buildPrimitiveUsageReport(inventory) {
     toolboxInstances: (inventory.toolboxRoots ?? []).length,
     buttonComponents: components.filter((item) => item.category === "button").length,
     buttonJsxOccurrences: components.filter((item) => item.category === "button").reduce((total, item) => total + item.jsxOccurrences, 0),
+    dropdownTriggerComponents: components.filter((item) => item.category === "dropdown-trigger").length,
+    dropdownTriggerJsxOccurrences: components.filter((item) => item.category === "dropdown-trigger").reduce((total, item) => total + item.jsxOccurrences, 0),
     dropdownMenuComponents: components.filter((item) => item.category === "dropdown-menu").length,
     dropdownMenuJsxOccurrences: components.filter((item) => item.category === "dropdown-menu").reduce((total, item) => total + item.jsxOccurrences, 0),
+    dropdownMenuItemComponents: components.filter((item) => item.category === "dropdown-menu-item").length,
+    dropdownMenuItemJsxOccurrences: components.filter((item) => item.category === "dropdown-menu-item").reduce((total, item) => total + item.jsxOccurrences, 0),
+    selectControlComponents: components.filter((item) => item.category === "select-control").length,
+    selectControlJsxOccurrences: components.filter((item) => item.category === "select-control").reduce((total, item) => total + item.jsxOccurrences, 0),
     controlComponents: components.filter((item) => CONTROL_CATEGORIES.has(item.category)).length,
     controlJsxOccurrences: components.filter((item) => CONTROL_CATEGORIES.has(item.category)).reduce((total, item) => total + item.jsxOccurrences, 0),
   };
@@ -90,7 +96,7 @@ export function buildPrimitiveUsageReport(inventory) {
   ]);
   const usageRows = components.map(componentRow);
   const buttonRows = components.filter((item) => item.category === "button").map(componentRow);
-  const dropdownRows = components.filter((item) => item.category === "dropdown-menu").map(componentRow);
+  const dropdownRows = components.filter((item) => ["dropdown-trigger", "dropdown-menu", "dropdown-menu-item", "select-control"].includes(item.category)).map(componentRow);
   const controlRows = components.filter((item) => CONTROL_CATEGORIES.has(item.category)).map(componentRow);
 
   const toolboxSections = (inventory.toolboxRoots ?? []).map((toolbox) => {
