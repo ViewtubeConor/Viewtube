@@ -95,6 +95,14 @@ export function analyzeSource(source, fileName = "unknown.tsx") {
       }
     }
 
+    if (ts.isExportAssignment(statement)) {
+      exports.push({
+        name: statement.isExportEquals ? "export=" : "default",
+        kind: "default",
+        line: file.getLineAndCharacterOfPosition(statement.getStart(file)).line + 1,
+      });
+    }
+
     const modifiers = ts.canHaveModifiers(statement) ? ts.getModifiers(statement) ?? [] : [];
     if (modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)) {
       const isDefault = modifiers.some((modifier) => modifier.kind === ts.SyntaxKind.DefaultKeyword);
@@ -302,7 +310,7 @@ function componentRecordsForFiles(files, records, root) {
               imported: name.slice(binding.local.length + 1).split(".")[0],
               local: name,
             }))
-          : [binding];
+          : (/^[A-Z]/.test(binding.local) && !/^([A-Z0-9]+_)+/.test(binding.local) ? [binding] : []);
         for (const member of namespaceMembers) {
         const canonical = resolveExport(item.resolvedAbsolute, member.imported, records) ?? {
           file: item.resolvedAbsolute,
@@ -500,10 +508,15 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
     for (const item of record.imports) {
       if (!item.resolvedAbsolute) continue;
       for (const binding of item.bindings) {
-        if (binding.imported === "*" || binding.typeOnly) continue;
-        const canonical = resolveExport(item.resolvedAbsolute, binding.imported, records);
-        if (canonical) allImported.add(canonical.file + "::" + canonical.symbol);
-        else allImported.add(item.resolvedAbsolute + "::" + binding.imported);
+        if (binding.typeOnly) continue;
+        const namespaceMembers = binding.imported === "*"
+          ? record.analysis.jsxComponents.filter((name) => name.startsWith(binding.local + ".")).map((name) => name.slice(binding.local.length + 1).split(".")[0])
+          : (/^[A-Z]/.test(binding.local) && !/^([A-Z0-9]+_)+/.test(binding.local) ? [binding.imported] : []);
+        for (const importedName of namespaceMembers) {
+          const canonical = resolveExport(item.resolvedAbsolute, importedName, records);
+          if (canonical) allImported.add(canonical.file + "::" + canonical.symbol);
+          else allImported.add(item.resolvedAbsolute + "::" + importedName);
+        }
       }
     }
   }
@@ -519,7 +532,7 @@ export function buildInventory(root = process.cwd(), entry = path.join(root, "sr
     }
   }
   const duplicateCandidates = [...namesToFiles.entries()]
-    .filter(([, files]) => files.size > 1)
+    .filter(([name, files]) => name !== "default" && name !== "export=" && files.size > 1)
     .map(([name, files]) => ({ name, sourceFiles: [...files].sort() }))
     .sort((a, b) => a.name.localeCompare(b.name));
   const unusedExports = allExports.filter((item) => !allImported.has(item.id));
