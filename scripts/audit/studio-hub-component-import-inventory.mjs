@@ -253,10 +253,16 @@ function isResourceSpecifier(specifier) {
 }
 
 function isLocalSpecifier(specifier, options) {
-  if (/^(?:\.|\/|@\/|~\/|src\/)/.test(specifier)) return true;
+  if (
+    specifier.startsWith(".") ||
+    specifier.startsWith("/") ||
+    specifier.startsWith("@/") ||
+    specifier.startsWith("~/") ||
+    specifier.startsWith("src/")
+  ) return true;
   return Object.keys(options.paths ?? {}).some((alias) => {
-    const prefix = alias.replace(/\*$/, "");
-    return prefix && specifier.startsWith(prefix);
+    const prefix = alias.endsWith("*") ? alias.slice(0, -1) : alias;
+    return prefix.length > 0 && specifier.startsWith(prefix);
   });
 }
 
