@@ -33,3 +33,15 @@
 3. Selectively port any unmerged unique branch work; do not merge stale branches wholesale.
 4. Run build, unit, integration, governance, and deployment-preview checks.
 5. Prepare a production release PR into `themotionvisual/ViewTubeBUILD:main` only after write access is granted. Do not merge it without explicit approval.
+
+## 2026-12-25 — main delta staged and conflict scope documented
+
+- Opened draft PR #348 from `main` to `integration/recovery-main-reconcile` to have GitHub evaluate the 35-commit main-only delta. GitHub reports it is not mergeable; it contains 35 commits and 22 files (+822 / -50). No merge was attempted.
+- The #348 changed-file list contains no `.env*` paths. The separate branch comparison still exposes `.env.billing.example`; it remains excluded and was not opened.
+- Compared key shared files from `main` and integration. `package.json`, `src/app/AppRoutes.tsx`, the Studio Hub catalog/taxonomy, Studio public export index, global Studio CSS entry, Script Architect route and Script Architect project store all have different blob SHAs on the two branches. Whole-file replacement would overwrite recovery-specific work and is prohibited without a line-level reconciliation.
+- Recorded the 22-file conflict map in `docs/reconciliation/main-to-recovery-conflict-map.md`, separating Studio/catalog, Script Architect/project handoff, and standalone motion-lab work, with a safe port sequence.
+- The Script Architect handoff is a coupled feature across routing, project engines, editor state, storage and tests; it is not safe to cherry-pick one implementation file in isolation.
+- The Script Assembly Module additions affect catalog/taxonomy/public exports/global CSS and need tier, accessibility, responsive and state tests before promotion.
+- PR #347 remains draft and unmergeable; its 56-commit/25-file scope is too broad to merge as an inventory-only patch.
+- No source-code port, conflict resolution, build/test run, merge, tag operation, branch deletion, force-push, or deployment was performed.
+
