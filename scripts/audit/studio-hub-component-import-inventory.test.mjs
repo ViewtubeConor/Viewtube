@@ -16,7 +16,7 @@ test("captures named imports, aliases, JSX usage, and dynamic imports", () => {
   assert.deepEqual(result.jsxComponents.sort(), ["Button", "LocalCard"]);
   assert.equal(result.imports[2].kind, "dynamic");
   assert.equal(result.jsxUsage.Button.count, 1);
-  assert.equal(result.exports.includes("Example"), true);
+  assert.ok(result.exports.some((item) => item.name === "Example"));
 });
 
 test("records default and namespace imports without counting them as JSX instances", () => {
@@ -39,11 +39,11 @@ test("captures re-export chains and export declarations", () => {
   assert.deepEqual(result.imports.map((item) => item.source), ["./buttons", "./fields"]);
   assert.equal(result.imports[0].kind, "re-export");
   assert.deepEqual(result.imports[0].bindings, [
-    { imported: "StudioButton", local: "Button" },
-    { imported: "default", local: "Primary" },
+    { imported: "StudioButton", local: "Button", typeOnly: false },
+    { imported: "default", local: "Primary", typeOnly: false },
   ]);
   assert.equal(result.imports[1].bindings[0].imported, "*");
-  assert.ok(result.exports.includes("StudioPanel"));
+  assert.ok(result.exports.some((item) => item.name === "StudioPanel"));
 });
 
 test("captures member-expression JSX and component usage locations", () => {
