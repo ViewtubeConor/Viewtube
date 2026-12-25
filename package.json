@@ -98,7 +98,11 @@
     "test:task-index-backup": "node --test scripts/audit/task-index-backup-contract.test.mjs",
     "test:studio-value-toggle-cycle": "node --test scripts/audit/studio-value-toggle-cycle.test.mjs",
     "audit:prompt-registry-governance": "node scripts/audit/prompt-registry-governance.mjs",
-    "test:beta-button-position-lab": "node --test scripts/audit/beta-button-position-easing-lab.test.mjs"
+    "test:beta-button-position-lab": "node --test scripts/audit/beta-button-position-easing-lab.test.mjs",
+    "audit:studio-hub-components": "node scripts/audit/studio-hub-component-import-inventory.mjs",
+    "test:studio-hub-components": "node --test scripts/audit/studio-hub-component-import-inventory.test.mjs",
+    "test:studio-hub-primitive-usage": "node --test scripts/audit/studio-hub-primitive-usage-report.test.mjs",
+    "audit:studio-hub-primitive-usage": "node scripts/audit/studio-hub-primitive-usage-report.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
