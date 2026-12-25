@@ -43,6 +43,11 @@ jobs:
       - name: Generate Studio Hub component inventory
         run: npm run audit:studio-hub-components
         continue-on-error: true
+      - name: Test exact primitive usage counts
+        run: npm run test:studio-hub-primitive-usage
+      - name: Generate button, dropdown, and toolbox usage reports
+        run: npm run audit:studio-hub-primitive-usage
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
