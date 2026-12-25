@@ -38,6 +38,18 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Test Studio Hub component inventory analyzer
+        run: npm run test:studio-hub-components
+      - name: Generate Studio Hub component inventory
+        run: npm run audit:studio-hub-components
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-hub-component-inventory-${{ github.event.pull_request.head.sha || github.sha }}
+          path: reports/studio-hub-component-import-inventory/
+          if-no-files-found: ignore
+          retention-days: 14
       - run: npm run test:studio-primitive-registry
       - run: npm run audit:studio-work
       - name: Generate Studio source, consumer, and CSS ownership report
