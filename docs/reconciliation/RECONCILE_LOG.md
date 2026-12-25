@@ -45,3 +45,12 @@
 - PR #347 remains draft and unmergeable; its 56-commit/25-file scope is too broad to merge as an inventory-only patch.
 - No source-code port, conflict resolution, build/test run, merge, tag operation, branch deletion, force-push, or deployment was performed.
 
+
+## 2026-12-25 — documentation checkpoint merged and integration rebased by branch recreation
+
+- Marked documentation-only PR #349 ready after confirming GitHub reported it mergeable.
+- Squash-merged #349 into the repository's default recovery branch (not `main`). Merge commit: `7174dabb24e663c913e9ed690e9a005048a15727`.
+- Created fresh `integration/recovery-main-reconcile-v2` from the updated recovery default so subsequent reconciliation starts from the exact current baseline with the merged documentation present. The original integration branch is retained; no branch was deleted.
+- Retargeted draft PRs #347 and #348 to the v2 integration branch. Both remain unmergeable; neither was merged.
+- Updated recovery-vs-main comparison after the documentation merge: recovery is 905 commits ahead and 35 behind main, with merge base `5004a602e4af3b21bc89632f3e6dcda00f9e596a`. The 35 main-only commits remain outstanding.
+- No application code was merged, no secrets were accessed, no tags or deployments were changed.
