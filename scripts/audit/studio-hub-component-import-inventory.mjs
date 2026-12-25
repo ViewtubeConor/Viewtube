@@ -202,7 +202,11 @@ export function classifyComponent(name, sourcePath = "") {
   const value = name.toLowerCase();
   const file = sourcePath.toLowerCase();
   if (file.includes("/compositions/") || /composition|assembly/.test(value)) return "composition";
-  if (/dropdown|selectmenu|contextmenu|menuitem|menu$/.test(value)) return "dropdown-menu";
+  if (/menuitem|menu-item|menuoption|menu-option/.test(value)) return "dropdown-menu-item";
+  if (/dropdownmenu|contextmenu|menubar|menu$/.test(value)) return "dropdown-menu";
+  if (/dropdowntrigger|menutrigger|selecttrigger/.test(value)) return "dropdown-trigger";
+  if (/^select$|selectcontrol|selectinput|selectfield/.test(value)) return "select-control";
+  if (/dropdown/.test(value)) return "dropdown-trigger";
   if (/slider|range/.test(value)) return "slider";
   if (/checkbox|checkcontrol/.test(value)) return "checkbox";
   if (/radio/.test(value)) return "radio";
