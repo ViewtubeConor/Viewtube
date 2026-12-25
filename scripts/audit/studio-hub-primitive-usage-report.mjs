@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { buildInventory } from "./studio-hub-component-import-inventory.mjs";
 
 const CONTROL_CATEGORIES = new Set([
-  "button", "dropdown-menu", "input-field", "slider", "checkbox",
+  "button", "dropdown-trigger", "dropdown-menu", "dropdown-menu-item", "select-control", "input-field", "slider", "checkbox",
   "radio", "toggle-switch", "label", "badge-status", "overlay-feedback",
   "navigation", "header-navigation", "publishing-scheduling",
 ]);
