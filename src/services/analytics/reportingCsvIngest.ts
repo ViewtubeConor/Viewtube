@@ -75,25 +75,42 @@ const toMetric = (value: unknown): number | null => {
   return Number.isFinite(parsed) ? parsed : null
 }
 
-export const parseReportingCsvToCanonicalRows = (csvText: string): CanonicalAnalyticsIngestRow[] => {
+export const parseReportingCsvToCanonicalRows = (csvText: string, channelId?: string): CanonicalAnalyticsIngestRow[] => {
   const parsed = parseCSV(csvText)
   const byDate = new Map<string, CanonicalAnalyticsIngestRow>()
+  const targetChannel = String(channelId || "").trim()
+  const hasChannelColumn = parsed.some((raw) => readCell(raw, ["channel_id"]) !== undefined)
+  let matchedChannelRows = 0
+  let sawDate = false
+  let sawMetric = false
 
   for (const raw of parsed) {
+    // Content-owner reports can cover several channels; only aggregate the connected channel's rows.
+    if (targetChannel && hasChannelColumn) {
+      const rowChannel = String(readCell(raw, ["channel_id"]) ?? "").trim()
+      if (rowChannel !== targetChannel) continue
+      matchedChannelRows += 1
+    }
     const date = normalizeReportingDate(readCell(raw, DATE_HEADERS))
     if (!date) continue
+    sawDate = true
     const current = byDate.get(date) || { date }
     for (const metric of METRIC_MAP) {
       const value = toMetric(readCell(raw, metric.headers))
       if (value === null) continue
+      sawMetric = true
       const previous = current[metric.canonical]
       current[metric.canonical] = typeof previous === "number" ? previous + value : value
     }
-    const videoId = readCell(raw, ["video_id", "videoid"])
-    if (typeof videoId === "string" && videoId.trim() && !current.videoId) {
-      current.videoId = videoId.trim()
-    }
+    // Rows are aggregated across videos, so a single video ID would misattribute totals; omit it.
     byDate.set(date, current)
+  }
+
+  if (targetChannel && hasChannelColumn && matchedChannelRows === 0) {
+    throw new Error("The reporting CSV does not contain rows for the connected channel.")
+  }
+  if (sawDate && !sawMetric) {
+    throw new Error("The reporting CSV does not contain any supported analytics metrics.")
   }
 
   return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date))

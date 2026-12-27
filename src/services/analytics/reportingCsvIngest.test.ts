@@ -41,9 +41,31 @@ describe("reporting CSV ingest", () => {
         shares: 0,
         subscribersGained: 0,
         subscribersLost: 0,
-        videoId: "video-a",
       },
     ])
+  })
+
+  it("only aggregates rows for the connected channel in multi-channel reports", () => {
+    const rows = parseReportingCsvToCanonicalRows([
+      "date,channel_id,views",
+      "2026-12-22,channel-1,10",
+      "2026-12-22,channel-2,99",
+    ].join("\n"), "channel-1")
+    expect(rows).toEqual([{ date: "2026-12-22", views: 10 }])
+  })
+
+  it("rejects a multi-channel report that has no rows for the connected channel", () => {
+    expect(() => parseReportingCsvToCanonicalRows([
+      "date,channel_id,views",
+      "2026-12-22,channel-2,99",
+    ].join("\n"), "channel-1")).toThrow("connected channel")
+  })
+
+  it("rejects dated reports that contain no supported metrics", () => {
+    expect(() => parseReportingCsvToCanonicalRows([
+      "date,views_percentage",
+      "2026-12-22,40",
+    ].join("\n"))).toThrow("supported analytics metrics")
   })
 
   it("builds a csv_import payload for the existing canonical ingest path", () => {
