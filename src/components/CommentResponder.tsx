@@ -2,6 +2,7 @@ import React from "react"
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { ChevronLeft, ChevronRight, ExternalLink, Link2, Loader2, MessagesSquare, RefreshCw, Send, Sparkles } from "lucide-react"
 import { buildYouTubeCommentUrl } from "../services/youtube/commentHandoff"
+import { buildAudiencePulseProposalPacket } from "../features/creator-engagement/audiencePulseHandoff"
 import { SubToolbox, SubToolboxGridActionButton } from "./Toolbox"
 import { StudioButton, StudioSquareIconButton, StudioSplitLeftButton, StudioTextArea } from "../studio-ui"
 import { useCommentResponderController, useCreatorEngagementContext } from "../features/creator-engagement"
@@ -132,7 +133,7 @@ export const CommentResponder: React.FC = () => {
        </StudioButton>
        {comments.isAudienceSignalProposed(signal.id) ? (
         <div className="flex flex-col gap-2 sm:flex-row">
-         <a href="/ai-brain" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Review in Brain</a>
+         <a href={`/ai-brain?handoff=${encodeURIComponent(buildAudiencePulseProposalPacket(signal)?.id || "")}`} className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Review in Brain</a>
          <a href="/opportunity-radar" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Open Opportunity Radar</a>
          <a href={`/studio?workflow=opportunity-to-story&videoId=${encodeURIComponent(signal.videoId || "audience-follow-up")}&title=${encodeURIComponent(signal.interpretation)}&kind=performance_candidate#concept-scene-studio`} className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Continue in Content Architect</a>
         </div>
