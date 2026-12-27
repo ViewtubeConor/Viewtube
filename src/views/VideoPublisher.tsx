@@ -213,7 +213,10 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
   const [uploadProgress, setUploadProgress] = useState(0)
   const [projectSaveStatus, setProjectSaveStatus] = useState<string | null>(null)
   const [projectSaveBusy, setProjectSaveBusy] = useState(false)
-  const workingStateReadyRef = useRef(false)
+  // Project whose metadata inputs are currently loaded; autosave only writes under this id.
+  const inputsProjectIdRef = useRef<string | null>(null)
+  // Set when inputs are hydrated so the autosave pass in the same commit does not write stale values.
+  const skipAutosaveRef = useRef(false)
 
   const handleVideoFileChange = (file: File | null) => {
     setVideoFile(file)
@@ -270,6 +273,21 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     setPlaylistIds(state.playlistIds || "")
   }
 
+  const projectWorkingMetadataDefaults = (project: typeof brain.projects[number]) => ({
+    title: project.videoTitle || "",
+    description: project.description || "",
+    tags: project.tags || "",
+    category: project.plan?.publishingMetadata?.category || "22",
+    visibility: project.plan?.publishingMetadata?.visibility || "private",
+    publishAt: project.plan?.publishingMetadata?.publishAt || "",
+    audience: project.plan?.publishingMetadata?.audience ?? null,
+    timestamps: project.plan?.publishingMetadata?.timestamps || "",
+    location: project.plan?.publishingMetadata?.location || "",
+    community: Boolean(project.plan?.publishingMetadata?.community),
+    aiUse: project.plan?.publishingMetadata?.aiUse !== false,
+    playlistIds: project.plan?.publishingMetadata?.playlistIds || "",
+  })
+
   const currentWorkingMetadataState = () => ({
     title: publishTitle,
     description: publishDescription,
@@ -309,20 +327,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     if (workingDraft) {
       applyWorkingMetadataState(workingDraft)
     } else {
-      applyWorkingMetadataState({
-        title: project.videoTitle || "",
-        description: project.description || "",
-        tags: project.tags || "",
-        category: project.plan?.publishingMetadata?.category || "22",
-        visibility: project.plan?.publishingMetadata?.visibility || "private",
-        publishAt: project.plan?.publishingMetadata?.publishAt || "",
-        audience: project.plan?.publishingMetadata?.audience ?? null,
-        timestamps: project.plan?.publishingMetadata?.timestamps || "",
-        location: project.plan?.publishingMetadata?.location || "",
-        community: Boolean(project.plan?.publishingMetadata?.community),
-        aiUse: project.plan?.publishingMetadata?.aiUse !== false,
-        playlistIds: project.plan?.publishingMetadata?.playlistIds || "",
-      })
+      applyWorkingMetadataState(projectWorkingMetadataDefaults(project))
     }
     restoreProjectCandidateHistory(project.contentBuildId)
     setInsightsImported(true)
@@ -497,22 +502,34 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
     writePublisherToolPreferences({ showFieldActions })
   }, [showFieldActions])
 
+  const activeProjectLoaded = Boolean((brain.projects || []).find(item => item.id === brain.activeProjectId))
+
+  // Hydrate inputs whenever the active project changes or its record becomes available (Brain hydrates asynchronously).
   useEffect(() => {
-    const project = (brain.projects || []).find(item => item.id === brain.activeProjectId)
-    if (!workingStateReadyRef.current) {
-      const draft = readPublisherWorkingState(brain.activeProjectId)
-      if (draft) applyWorkingMetadataState(draft)
-      restoreProjectCandidateHistory(project?.contentBuildId)
-      workingStateReadyRef.current = true
+    const projectId = brain.activeProjectId || null
+    const project = (brain.projects || []).find(item => item.id === projectId)
+    if (projectId && !project) {
+      // Project list not hydrated yet: keep autosave disabled so inputs are never saved under this id.
+      inputsProjectIdRef.current = null
       return
     }
+    skipAutosaveRef.current = true
+    inputsProjectIdRef.current = projectId
+    const draft = readPublisherWorkingState(projectId)
+    if (draft) applyWorkingMetadataState(draft)
+    else if (project) applyWorkingMetadataState(projectWorkingMetadataDefaults(project))
+    else applyWorkingMetadataState({ title: "", description: "", tags: "" })
     restoreProjectCandidateHistory(project?.contentBuildId)
-  }, [brain.activeProjectId])
+  }, [brain.activeProjectId, activeProjectLoaded])
 
   useEffect(() => {
-    if (!workingStateReadyRef.current || !brain.activeProjectId) return
+    if (skipAutosaveRef.current) {
+      skipAutosaveRef.current = false
+      return
+    }
+    if (!brain.activeProjectId || inputsProjectIdRef.current !== brain.activeProjectId) return
     writePublisherWorkingState(brain.activeProjectId, currentWorkingMetadataState())
-  }, [brain.activeProjectId, publishTitle, publishDescription, publishTags, publishCategory, privacyStatus, publishAt, publishAudience, publishTimestamps, publishLocation, publishCommunity, publishAiUse, playlistIds])
+  }, [brain.activeProjectId, activeProjectLoaded, publishTitle, publishDescription, publishTags, publishCategory, privacyStatus, publishAt, publishAudience, publishTimestamps, publishLocation, publishCommunity, publishAiUse, playlistIds])
 
   useEffect(() => {
     if (readPublisherWorkingState(brain.activeProjectId)) return
@@ -1365,6 +1382,24 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           <SubToolbox title="Generated Assets" icon={<Sparkles size={20} strokeWidth={3} />} paletteIndex={basePalette + 4} collapsible isOpenInitial>
            <SubToolboxStack density="comfortable">
             <ConsolidatedCopyBox label="Title Options" items={result.titleSets.map((title) => title.title)} icon={<Type size={20} />} />
+            <CopyBox label="Description" content={result.description} multiline icon={<FileText size={20} />} />
+            <CopyBox label="Tags" content={result.tags} multiline icon={<BarChart3 size={20} />} />
+            {exportUrl ? <SubToolboxLinkButton href={exportUrl} target="_blank" rel="noreferrer">Open exported sheet</SubToolboxLinkButton> : null}
+           </SubToolboxStack>
+          </SubToolbox>
+          <PostActionReflection toolId="VIDEO_PUBLISHER" />
+        </SubToolboxStack>
+      )}
+          <SubToolbox title="ADVANCED METADATA INTELLIGENCE" icon={<Sparkles size={20} strokeWidth={3} />} paletteIndex={basePalette + 2} collapsible isOpenInitial={false}>
+            <MetadataMaster embedded collapsible={false} paletteIndex={basePalette + 2} />
+          </SubToolbox>
+        </>
+      ) : null}
+    </ToolboxScaffold>
+  )
+}
+
+export default VideoPublisherTitle Options" items={result.titleSets.map((title) => title.title)} icon={<Type size={20} />} />
             <CopyBox label="Description" content={result.description} multiline icon={<FileText size={20} />} />
             <CopyBox label="Tags" content={result.tags} multiline icon={<BarChart3 size={20} />} />
             {exportUrl ? <SubToolboxLinkButton href={exportUrl} target="_blank" rel="noreferrer">Open exported sheet</SubToolboxLinkButton> : null}
