@@ -480,14 +480,17 @@ const ConceptSceneStudio: React.FC<ConceptSceneStudioProps> = ({
       <div className={compactLabel}>INCOMING OPPORTUNITY RADAR CANDIDATE</div>
       <p className="mt-1 text-[11px] font-[1000] uppercase text-[#26324A]">{incomingOpportunity.title}</p>
       <p className="mt-1 text-[10px] font-bold leading-snug text-[#26324A]">
-       Kind {incomingOpportunity.kind}. Content Architect owns concept selection; this candidate is not a validated catalog gap unless that kind was already persisted.
+       Kind {incomingOpportunity.kind}. {incomingOpportunity.kind === "audience_signal" ? "This is inferred audience context, not a measured Radar performance candidate." : "Content Architect owns concept selection; this candidate is not a validated catalog gap unless that kind was already persisted."}
       </p>
       <div className="mt-2">
        <SubToolboxInnerActionButton
         label="CONTINUE IN STORY ENGINE"
         iconName="video"
         tone="yellow"
-        onClick={() => navigate(buildStoryEngineRoute(incomingOpportunity, "content-architect"))}
+        onClick={() => navigate(buildStoryEngineRoute({
+         ...incomingOpportunity,
+         title: selectedConcept?.label || brief.idea || incomingOpportunity.title,
+        }, "content-architect"))}
         className="w-full"
        />
       </div>

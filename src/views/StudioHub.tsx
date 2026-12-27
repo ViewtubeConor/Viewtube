@@ -16,6 +16,7 @@ import { CommentResponder } from "../components/CommentResponder"
 import { EndScreenTool } from "../components/EndScreenTool"
 import StudioPublishingCockpit from "../components/studio-hub/StudioPublishingCockpit"
 import MetadataMaster from "./MetadataMaster"
+import { VideoDirectorJobsDrawer } from "../components/video-director/VideoDirectorJobsDrawer"
 
 const VideoDirector = React.lazy(() => import("./VideoDirector"))
 
@@ -56,6 +57,7 @@ const StudioHub: React.FC = () => {
     <div id="concept-scene-studio" className="scroll-mt-24">
      <ConceptSceneStudio collapsible isOpenInitial={workflowOpen || location.hash === "#concept-scene-studio"} paletteIndex={10} />
     </div>
+    <VideoDirectorJobsDrawer surface="hub" defaultOpen={false} />
     <React.Suspense fallback={null}>
      <VideoDirector collapsible isOpenInitial={false} paletteIndex={11} />
     </React.Suspense>

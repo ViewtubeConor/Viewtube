@@ -14,7 +14,7 @@ export const OPPORTUNITY_TO_STORY_WORKFLOW = "opportunity-to-story" as const
 export const CONTENT_ARCHITECT_HASH = "concept-scene-studio" as const
 export const STORY_ENGINE_HASH = "script-architect" as const
 
-export type OpportunityWorkflowKind = "performance_candidate" | "catalog_gap"
+export type OpportunityWorkflowKind = "performance_candidate" | "catalog_gap" | "audience_signal"
 
 export interface OpportunityWorkflowCandidate {
   videoId: string
@@ -48,8 +48,11 @@ const clean = (value: unknown): string =>
 
 export const normalizeOpportunityWorkflowKind = (
   kind: unknown,
-): OpportunityWorkflowKind =>
-  kind === "catalog_gap" ? "catalog_gap" : "performance_candidate"
+): OpportunityWorkflowKind => {
+  if (kind === "catalog_gap") return "catalog_gap"
+  if (kind === "audience_signal") return "audience_signal"
+  return "performance_candidate"
+}
 
 export const buildOpportunityQuery = (
   candidate: OpportunityWorkflowCandidate,
@@ -104,7 +107,7 @@ export const parseOpportunityWorkflowSearch = (
     kind: normalizeOpportunityWorkflowKind(params.get("kind")),
     score: Number.isFinite(score) ? score : null,
     views: Number.isFinite(views) ? views : null,
-    evidenceIds: videoId ? [`video:${videoId}`] : [],
+    evidenceIds: [],
   }
 }
 
@@ -122,6 +125,8 @@ export const opportunityWorkflowLimitations = (
   ]
   if (kind === "catalog_gap") {
     limitations.push("Persisted catalog_gap records stay catalog_gap; this handoff does not relabel them.")
+  } else if (kind === "audience_signal") {
+    limitations.push("Audience Pulse follow-up is inferred comment context, not a measured Radar performance candidate.")
   } else {
     limitations.push("Newly derived rows stay performance_candidate and are not rewritten as catalog_gap.")
   }
@@ -130,6 +135,7 @@ export const opportunityWorkflowLimitations = (
 
 export const buildAudiencePulseFollowUpRoutes = (
   signal: Pick<AudiencePulseSignal, "intent" | "videoId" | "interpretation">,
+  packetId?: string | null,
 ): {
   brain: string
   opportunityRadar: string
@@ -139,15 +145,16 @@ export const buildAudiencePulseFollowUpRoutes = (
 } => {
   const title = clean(signal.interpretation) || `Audience ${signal.intent} follow-up`
   const candidate: OpportunityWorkflowCandidate = {
-    videoId: clean(signal.videoId) || "audience-follow-up",
+    videoId: clean(signal.videoId),
     title,
-    kind: "performance_candidate",
+    kind: "audience_signal",
   }
+  const brain = clean(packetId) ? `/ai-brain?handoff=${encodeURIComponent(clean(packetId))}` : "/ai-brain"
   return {
-    brain: "/ai-brain",
+    brain,
     opportunityRadar: "/opportunity-radar",
-    contentArchitect: buildContentArchitectRoute(candidate),
-    storyEngine: buildStoryEngineRoute(candidate, "content-architect"),
+    contentArchitect: `${buildContentArchitectRoute(candidate).replace("#concept-scene-studio", "")}&from=audience-pulse#concept-scene-studio`,
+    storyEngine: `${buildStoryEngineRoute(candidate, "content-architect")}&from=audience-pulse`,
     commentResponder: "/studio#comment-responder",
   }
 }

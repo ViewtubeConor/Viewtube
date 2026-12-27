@@ -152,6 +152,7 @@ const MediaAnalyzer: React.FC<MediaAnalyzerProps> = ({
     strategicAnalysis: analysisResult.strategicAnalysis,
     suggestions: analysisResult.suggestions,
     retentionCurve: analysisResult.retentionCurve,
+    retentionSource: "predicted",
     sourceOwner: "media-analyzer",
    })
    : null,
@@ -159,10 +160,10 @@ const MediaAnalyzer: React.FC<MediaAnalyzerProps> = ({
  )
  const genomeCausalGrade = useMemo(
   () => gradeCausalEvidence({
-   observedAssociation: Boolean(genomeProjection?.patterns.length),
-   temporalOrderKnown: Boolean(analysisResult?.retentionCurve?.length),
+   observedAssociation: false,
+   temporalOrderKnown: false,
   }),
-  [analysisResult?.retentionCurve?.length, genomeProjection?.patterns.length],
+  [],
  )
  const [targetNiche, setTargetNiche] = useState("")
  const [intendedAudience, setIntendedAudience] = useState("")

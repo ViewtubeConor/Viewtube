@@ -50,7 +50,7 @@ export const gradeCausalEvidence = (input: CausalGradingInput = {}): CausalGrade
   const temporal = input.temporalOrderKnown === true
   const association = input.observedAssociation === true
 
-  if (experimentLinked && comparable && exposure && confoundersControlled && alternatives.length === 0) {
+  if (experimentLinked && comparable && exposure && confoundersControlled && association && alternatives.length === 0) {
     return {
       version: CAUSAL_GRADING_VERSION,
       strength: "causal_evidence",

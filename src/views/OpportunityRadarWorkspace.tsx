@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useCallback, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { ArrowUpRight, Compass, ShieldCheck } from "lucide-react"
 import { useDashboardData } from "./dashboard/useDashboardData"
@@ -25,6 +25,26 @@ const OpportunityRadarWorkspace: React.FC = () => {
   const navigate = useNavigate()
   const widget = DASHBOARD_WIDGET_BY_ID["opportunity-radar"]
   const [selected, setSelected] = useState<SelectedRadarCandidate | null>(null)
+  const handleSelectedCandidateChange = useCallback((candidate: SelectedRadarCandidate | null) => {
+    setSelected((current) => {
+      if (!candidate) return current ? null : current
+      if (
+        current
+        && current.id === candidate.id
+        && current.title === candidate.title
+        && current.views === candidate.views
+        && current.score === candidate.score
+      ) {
+        return current
+      }
+      return {
+        id: candidate.id,
+        title: candidate.title,
+        views: candidate.views,
+        score: candidate.score,
+      }
+    })
+  }, [])
 
   if (!widget) {
     return <main className="mx-auto w-full max-w-6xl p-6"><p role="alert">The Opportunity Radar widget is not registered.</p></main>
@@ -72,11 +92,7 @@ const OpportunityRadarWorkspace: React.FC = () => {
           onRemove={noop}
           data={data}
           onNavigate={navigate}
-          onSelectedCandidateChange={(candidate) => {
-            setSelected(candidate
-              ? { id: candidate.id, title: candidate.title, views: candidate.views, score: candidate.score }
-              : null)
-          }}
+          onSelectedCandidateChange={handleSelectedCandidateChange}
         />
         </DashboardBarrier>
       </section>

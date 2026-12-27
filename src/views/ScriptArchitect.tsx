@@ -75,12 +75,16 @@ const ScriptArchitect: React.FC<ScriptArchitectProps> = ({
  const [searchParams] = useSearchParams()
  const incomingOpportunity = parseOpportunityWorkflowSearch(searchParams.toString())
  const importInputRef = useRef<HTMLInputElement>(null)
+ const seededOpportunityKey = useRef<string | null>(null)
  const [importError, setImportError] = useState<string | null>(null)
  const [isOpen, setIsOpen] = useState(isOpenInitial)
  const { project, budget, result } = architect
 
  useEffect(() => {
   if (!incomingOpportunity?.title) return
+  const seedKey = `${incomingOpportunity.videoId}:${incomingOpportunity.title}`
+  if (seededOpportunityKey.current === seedKey) return
+  seededOpportunityKey.current = seedKey
   if (!project.topic.trim()) architect.setField("topic", incomingOpportunity.title)
  }, [architect, incomingOpportunity, project.topic])
  const scriptText = result?.fullScript ?? ""

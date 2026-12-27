@@ -73,6 +73,7 @@ describe("Studio Hub workflow composition", () => {
     expect(normalizeOpportunityWorkflowKind("catalog_gap")).toBe("catalog_gap")
     expect(normalizeOpportunityWorkflowKind("performance_candidate")).toBe("performance_candidate")
     expect(normalizeOpportunityWorkflowKind("unknown")).toBe("performance_candidate")
+    expect(normalizeOpportunityWorkflowKind("audience_signal")).toBe("audience_signal")
     expect(opportunityWorkflowLimitations("catalog_gap").join(" ")).toContain("stay catalog_gap")
     expect(opportunityWorkflowLimitations("performance_candidate").join(" ")).toContain("stay performance_candidate")
     expect(parseOpportunityWorkflowSearch("?workflow=opportunity-to-story&videoId=video-1&title=Legacy&kind=catalog_gap")?.kind).toBe("catalog_gap")
@@ -88,8 +89,10 @@ describe("Studio Hub workflow composition", () => {
       intent: "request",
       videoId: "video-9",
       interpretation: "Request signal from 2 distinct source record(s).",
-    })
-    expect(routes.brain).toBe("/ai-brain")
+    }, "audience-pulse-proposal:abc")
+    expect(routes.brain).toBe("/ai-brain?handoff=audience-pulse-proposal%3Aabc")
+    expect(routes.contentArchitect).toContain("kind=audience_signal")
+    expect(routes.contentArchitect).not.toContain("kind=performance_candidate")
     expect(routes.opportunityRadar).toBe("/opportunity-radar")
     expect(routes.commentResponder).toBe("/studio#comment-responder")
     expect(routes.contentArchitect).toContain("/studio?")

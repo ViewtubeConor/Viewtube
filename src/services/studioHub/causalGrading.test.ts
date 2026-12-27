@@ -44,9 +44,22 @@ describe("causal evidence grading", () => {
       hasComparableBaseline: true,
       hasExposureWindow: true,
       confoundersControlled: true,
+      observedAssociation: true,
       alternativeExplanations: [],
     })
     expect(grade.strength).toBe("causal_evidence")
     expect(grade.causalConclusion).toContain("bounded causal reading")
+  })
+
+  it("does not emit a causal conclusion when experiment gates are set but no observed result exists", () => {
+    const grade = gradeCausalEvidence({
+      experimentLinked: true,
+      hasComparableBaseline: true,
+      hasExposureWindow: true,
+      confoundersControlled: true,
+      alternativeExplanations: [],
+    })
+    expect(grade.strength).not.toBe("causal_evidence")
+    expect(grade.causalConclusion).toBeNull()
   })
 })

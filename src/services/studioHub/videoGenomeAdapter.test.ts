@@ -17,6 +17,7 @@ describe("Video Genome adapter", () => {
         { timePoint: "80%", retention: 48 },
         { timePoint: "100%", retention: 41 },
       ],
+      retentionSource: "measured",
     })
 
     expect(projection.version).toBe("video-genome-adapter-v1")
@@ -26,6 +27,21 @@ describe("Video Genome adapter", () => {
     expect(projection.patterns.some((pattern) => pattern.kind === "hook")).toBe(true)
     expect(projection.limitations.join(" ")).toContain("not causal")
     expect(projection.limitations.join(" ")).toContain("One video cannot be generalized")
+  })
+
+  it("labels predicted retention as inferred rather than measured", () => {
+    const projection = adaptMediaAnalysisToVideoGenome({
+      videoId: "video-1",
+      retentionCurve: [
+        { timePoint: "0%", retention: 100 },
+        { timePoint: "20%", retention: 70 },
+      ],
+      retentionSource: "predicted",
+    })
+    const retention = projection.patterns.find((pattern) => pattern.kind === "retention-shape")
+    expect(retention?.epistemicState).toBe("INFERRED")
+    expect(retention?.observation).toContain("Predicted retention")
+    expect(retention?.observation).not.toContain("Measured retention")
   })
 
   it("keeps missing analysis explicit instead of inventing patterns", () => {
