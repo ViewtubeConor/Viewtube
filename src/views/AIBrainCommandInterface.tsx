@@ -2137,6 +2137,13 @@ const AIBrainCommandInterface: React.FC = () => {
        <p className="mt-2 break-words text-[10px] font-bold opacity-70">Evidence IDs: {incomingHandoff.evidence.join(", ") || "none"} · Provenance preserved for review.</p>
       )}
       <p className="mt-2 text-[10px] font-black uppercase">Review only. This packet does not send a reply, publish, or change external state.</p>
+      {incomingHandoff.payloadKind === "evidence" ? (
+       <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+        <a href="/opportunity-radar" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Open Opportunity Radar</a>
+        <a href="/studio?workflow=opportunity-to-story&videoId=audience-follow-up&title=Audience%20follow-up&kind=performance_candidate#concept-scene-studio" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Continue in Content Architect</a>
+        <a href="/studio#comment-responder" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Back to Audience Pulse</a>
+       </div>
+      ) : null}
      </section>
     ) : null}
    </div>

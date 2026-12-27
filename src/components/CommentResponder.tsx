@@ -130,6 +130,13 @@ export const CommentResponder: React.FC = () => {
        <StudioButton type="button" tone="accent" disabled={comments.isAudienceSignalProposed(signal.id)} onClick={() => comments.proposeAudienceSignal(signal.id)}>
         {comments.isAudienceSignalProposed(signal.id) ? "Proposal queued for review" : "Queue review proposal"}
        </StudioButton>
+       {comments.isAudienceSignalProposed(signal.id) ? (
+        <div className="flex flex-col gap-2 sm:flex-row">
+         <a href="/ai-brain" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Review in Brain</a>
+         <a href="/opportunity-radar" className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Open Opportunity Radar</a>
+         <a href={`/studio?workflow=opportunity-to-story&videoId=${encodeURIComponent(signal.videoId || "audience-follow-up")}&title=${encodeURIComponent(signal.interpretation)}&kind=performance_candidate#concept-scene-studio`} className="inline-flex min-h-11 items-center justify-center border-2 border-black px-3 text-[10px] font-black uppercase">Continue in Content Architect</a>
+        </div>
+       ) : null}
       </div>}
       {signal.limitations.length > 0 && <ul className="mt-2 list-disc space-y-1 pl-4 text-[10px] opacity-70">{signal.limitations.map((limitation) => <li key={limitation}>{limitation}</li>)}</ul>}
      </article>)}
