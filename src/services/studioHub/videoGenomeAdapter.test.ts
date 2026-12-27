@@ -4,6 +4,7 @@ import { adaptMediaAnalysisToVideoGenome } from "./videoGenomeAdapter"
 describe("Video Genome adapter", () => {
   it("projects measured retention as observed patterns and never emits a causal claim", () => {
     const projection = adaptMediaAnalysisToVideoGenome({
+      retentionSource: "measured",
       videoId: "video-1",
       title: "Cavalry Explained",
       analysis: "The opening states the outcome, then reconstructs the decision.",

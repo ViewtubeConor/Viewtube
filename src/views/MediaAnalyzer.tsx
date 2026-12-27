@@ -152,6 +152,7 @@ const MediaAnalyzer: React.FC<MediaAnalyzerProps> = ({
     strategicAnalysis: analysisResult.strategicAnalysis,
     suggestions: analysisResult.suggestions,
     retentionCurve: analysisResult.retentionCurve,
+    retentionSource: "predicted",
     sourceOwner: "media-analyzer",
    })
    : null,

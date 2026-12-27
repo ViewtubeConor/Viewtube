@@ -43,6 +43,8 @@ export interface VideoGenomeAdapterInput {
   strategicAnalysis?: string | null
   suggestions?: string[] | null
   retentionCurve?: Array<{ timePoint?: string; retention?: number }> | null
+  /** "measured" only for real analytics telemetry; model output is a "predicted" curve. Defaults to predicted. */
+  retentionSource?: "measured" | "predicted"
   sourceOwner?: "media-analyzer" | "content-analysis"
 }
 
@@ -92,14 +94,18 @@ export const adaptMediaAnalysisToVideoGenome = (
     const lowest = retentionPoints.reduce((current, point) =>
       (point.retention ?? 101) < (current.retention ?? 101) ? point : current,
     )
+    const measured = input.retentionSource === "measured"
+    const curveLabel = measured ? "Measured retention" : "Predicted retention"
     patterns.push({
       id: `${evidenceBase}:retention-shape`,
       kind: "retention-shape",
-      observation: `Measured retention moves from ${start.retention}% at ${start.timePoint} to ${end.retention}% at ${end.timePoint}; the lowest sampled point is ${lowest.retention}% at ${lowest.timePoint}.`,
+      observation: `${curveLabel} moves from ${start.retention}% at ${start.timePoint} to ${end.retention}% at ${end.timePoint}; the lowest sampled point is ${lowest.retention}% at ${lowest.timePoint}.`,
       evidenceIds: [`${evidenceBase}:retention-curve`],
       confidence: retentionPoints.length >= 6 ? 0.62 : 0.4,
-      epistemicState: "OBSERVED",
-      limitations: ["Retention shape describes this sample only; it is not a causal explanation."],
+      epistemicState: measured ? "OBSERVED" : "INFERRED",
+      limitations: measured
+        ? ["Retention shape describes this sample only; it is not a causal explanation."]
+        : ["Predicted retention is model output, not viewer telemetry; it describes this sample only and is not a causal explanation."],
     })
     if ((start.retention ?? 100) - (retentionPoints[Math.min(2, retentionPoints.length - 1)]?.retention ?? start.retention ?? 0) >= 12) {
       patterns.push({
