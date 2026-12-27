@@ -72,6 +72,7 @@ export const startVideoDirectorWorkerLoop = async ({
   registry = createDefaultVideoDirectorWorkerRegistry(),
   intervalMs = 2_000,
   maxJobsPerTick = 4,
+  keepAlive = false,
   logger = console,
 } = {}) => {
   if (isVideoDirectorServerlessRuntime()) {
@@ -131,7 +132,9 @@ export const startVideoDirectorWorkerLoop = async ({
   timer = setInterval(() => {
     void tick();
   }, Math.max(500, Number(intervalMs) || 2_000));
-  timer.unref?.();
+  if (!keepAlive) {
+    timer.unref?.();
+  }
 
   logger.info?.(
     `[video-director-worker] draining jobs as ${resolvedWorkerId} (${capability.mode}${capability.durable ? ", durable" : ", non-durable"})`,
