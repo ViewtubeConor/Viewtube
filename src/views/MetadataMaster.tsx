@@ -764,7 +764,7 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
           </SubToolboxActions>
           <div data-metadata-send-to className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border-[3px] border-black bg-white p-3">
             <p className="text-[10px] font-black uppercase">Send this package to a compatible receiver. Destinations display or prefill context and still require creator approval before any external write.</p>
-            <SendToMenu packet={sendPacket} compact />
+            <SendToMenu packet={sendPacket} compact excludeTargetIds={sendPacket.videoId ? undefined : ["video-manager"]} />
           </div>
           <SubToolboxActions columns={2}>
             <SubToolboxButton tone="success" icon={<PackageCheck size={18} />} onClick={savePackage}>SAVE PACKAGE</SubToolboxButton>

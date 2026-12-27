@@ -14,6 +14,7 @@ import { buildWorkflowSelectionSignals, rankWorkflowTargets, recordWorkflowPrefe
 type Props = {
  packet: ViewTubeActionPacket
  compact?: boolean
+ excludeTargetIds?: string[]
  onSend?: (targetId: string, packet: ViewTubeActionPacket) => void
 }
 
@@ -53,7 +54,7 @@ export const SendToMenu: React.FC<Props> = ({ packet, compact = false, onSend })
  const [position, setPosition] = useState<MenuPosition | null>(null)
  const triggerRef = useRef<HTMLButtonElement>(null)
  const menuRef = useRef<HTMLDivElement>(null)
- const compatible = useMemo(() => getCompatibleHandoffTargets(packet), [packet])
+ const compatible = useMemo(() => getCompatibleHandoffTargets(packet).filter((tool) => !excludeTargetIds?.includes(tool.id)), [packet, excludeTargetIds])
  const chains = useMemo(
   () => getWorkflowRecipesForTool(packet.sourceToolId).map(recipeToSuggestedToolChain),
   [packet.sourceToolId],
