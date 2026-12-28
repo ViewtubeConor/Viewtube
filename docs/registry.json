@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "productionDate": "2026-09-26",
-  "lastEdited": "2026-12-23",
+  "lastEdited": "2026-12-28",
   "migrationState": "phase-d-brain-prompt-authority-consolidation",
   "authorityRule": "One primary authority per bounded concern. Current executable evidence verifies implementation; registry metadata determines documentation role.",
   "entries": [
@@ -2602,6 +2602,27 @@
         "docs/vault/VAULT_ASSET_WORKBENCH_MASTER.md",
         "tasks/viewtube-vault/plan.md",
         "docs/governance/VERIFICATION.md"
+      ]
+    },
+    {
+      "id": "DOC-SPEC-STUDIO-CONTROLS-DESIGN-SYSTEM-FOUNDATION",
+      "path": "docs/ui/STUDIO_CONTROLS_DESIGN_SYSTEM_FOUNDATION.md",
+      "class": "SPECIFICATION",
+      "status": "DRAFT",
+      "concern": "studio-controls-design-system-foundation",
+      "owner": "Studio Controls",
+      "productionDate": "2026-12-28",
+      "lastEdited": "2026-12-28",
+      "lastAuditedMainSha": null,
+      "supersedes": [],
+      "relatedAuthorities": [
+        "docs/domains/STUDIO_CONTROLS.md",
+        "docs/ui/STUDIO_VALUES_TOKENS_STYLES_SETTINGS_HIERARCHY.md",
+        "docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md",
+        "docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md",
+        "docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md",
+        "docs/ui/STUDIO_DESIGN_INTELLIGENCE_AND_PRIMITIVE_REGISTRY.md",
+        "docs/governance/DOCUMENTATION.md"
       ]
     }
   ],
