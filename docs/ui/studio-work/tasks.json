@@ -28,8 +28,8 @@
       "lane": "workflow",
       "source": "notebook: STUDIO CONTROLS",
       "commits": [],
-      "receipt": "receipts/2026-12-12-studio-controls-register-reconciliation.md",
-      "notes": "Default-branch outstanding-work register crosswalk ported and reconciled; executive count corrected to 21 non-done tasks and domain authority linked. Broader docs/plans consolidation remains open."
+      "receipt": "receipts/2026-12-28-design-system-foundation-source-audit.md",
+      "notes": "Default-branch outstanding-work register crosswalk ported and reconciled; executive count corrected to 21 non-done tasks and domain authority linked. Broader docs/plans consolidation remains open. Foundation source audit and draft specification added on docs/studio-controls-design-system-foundation-v1; review in PR #362. Prior receipt: receipts/2026-12-12-studio-controls-register-reconciliation.md."
     },
     {
       "id": "STUDIO-03",
