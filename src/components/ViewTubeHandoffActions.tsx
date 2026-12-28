@@ -1,5 +1,6 @@
 import React from "react"
 import {
+ continueViewTubeLineage,
  createViewTubeActionPacket,
  getCompatibleHandoffTargets,
  getSuggestedChainsForTool,
@@ -31,6 +32,7 @@ const destinationUrl = (route: string, packetId: string) => {
 }
 
 export const ViewTubeHandoffActions: React.FC<Props> = (props) => {
+ const lineage = continueViewTubeLineage(props.sourceToolId, props.channelId)
  const packet = createViewTubeActionPacket({
   sourceToolId: props.sourceToolId,
   sourceKind: props.sourceKind,
@@ -43,6 +45,8 @@ export const ViewTubeHandoffActions: React.FC<Props> = (props) => {
   videoId: props.videoId,
   evidence: props.evidence || [],
   provenance: props.provenance || [],
+  workflowId: lineage.workflowId,
+  parentPacketId: lineage.parentPacketId,
  })
  const targets = getCompatibleHandoffTargets(packet)
  const chains = getSuggestedChainsForTool(props.sourceToolId)

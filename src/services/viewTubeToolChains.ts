@@ -63,6 +63,16 @@ export const VIEWTUBE_SUGGESTED_TOOL_CHAINS: ViewTubeSuggestedToolChain[] = [
 export const getViewTubeToolCapability=(id:string)=>VIEWTUBE_TOOL_CAPABILITIES.find(tool=>tool.id===id)||null
 export const getCompatibleHandoffTargets=(packet:Pick<ViewTubeActionPacket,"sourceToolId"|"payloadKind">)=>VIEWTUBE_TOOL_CAPABILITIES.filter(tool=>tool.id!==packet.sourceToolId&&tool.accepts.includes(packet.payloadKind))
 export const getSuggestedChainsForTool=(toolId:string)=>VIEWTUBE_SUGGESTED_TOOL_CHAINS.filter(chain=>chain.startsWith.includes(toolId)||chain.steps.some(step=>step.toolId===toolId))
+/** Continue the incoming handoff's workflow when this tool received a packet addressed to it on this channel. */
+export const continueViewTubeLineage = (sourceToolId: string, channelId?: string | null): { workflowId?: string; parentPacketId?: string } => {
+ if (typeof window === "undefined") return {}
+ const incomingId = new URLSearchParams(window.location.search).get("handoff")
+ if (!incomingId) return {}
+ const incoming = loadViewTubeActionPacket(incomingId)
+ if (!incoming || !incoming.suggestedTargets.includes(sourceToolId)) return {}
+ if ((incoming.channelId || null) !== (channelId || null)) return {}
+ return { workflowId: incoming.workflowId, parentPacketId: incoming.id }
+}
 export const routeWithPacket = (route: string, packetId: string, sourceToolId: string) => {
  const [pathAndQuery, hash = ""] = route.split("#")
  const separator = pathAndQuery.includes("?") ? "&" : "?"

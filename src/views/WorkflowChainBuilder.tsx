@@ -3,6 +3,7 @@ import { Blocks, CheckCircle2, CircleDot, History, Link2, Network, Plus, Workflo
 import { AssistantCommandContextBanner } from "../components/AssistantCommandContextBanner"
 import SuperToolShell, { type SuperToolMountProps } from "./supertools/SuperToolShell"
 import { useBrain } from "../context/useBrain"
+import { useUnifiedAccount } from "../context/UnifiedAccountContext"
 import { listSuperTools, listSuperToolsByIds } from "../services/superToolRegistry"
 import {
  attachArtifactToWorkflow,
@@ -198,6 +199,7 @@ type WorkflowChainBuilderProps = SuperToolMountProps
 
 const WorkflowChainBuilder: React.FC<WorkflowChainBuilderProps> = (props) => {
  const { emitSignal } = useBrain()
+ const account = useUnifiedAccount()
  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(chainTemplates[0].id)
  const [customTitle, setCustomTitle] = useState("")
  const [customGoal, setCustomGoal] = useState("")
@@ -216,11 +218,11 @@ const WorkflowChainBuilder: React.FC<WorkflowChainBuilderProps> = (props) => {
  const chainHistory = useMemo<WorkflowChainHistoryProjection>(() => {
   void refreshTick
   try {
-   return projectWorkflowChainHistory()
+   return projectWorkflowChainHistory({ channelId: account.snapshot.google.channelId, viewtubeUserId: account.snapshot.viewtubeUserId })
   } catch {
    return { runs: [], packetCount: 0, handoffEventCount: 0, outcomeCount: 0, evaluationCount: 0 }
   }
- }, [refreshTick])
+ }, [refreshTick, account.snapshot.google.channelId, account.snapshot.viewtubeUserId])
  const selectedHistoryRun = chainHistory.runs.find((run) => run.workflowId === selectedHistoryWorkflowId) || chainHistory.runs[0] || null
  const superTools = useMemo(() => listSuperTools(), [])
  const railTools = useMemo(() => listSuperToolsByIds([...WORKFLOW_TOOL_IDS]), [])
@@ -866,5 +868,7 @@ const WorkflowChainBuilder: React.FC<WorkflowChainBuilderProps> = (props) => {
   </SuperToolShell>
  )
 }
+
+export default WorkflowChainBuilder
 
 export default WorkflowChainBuilder

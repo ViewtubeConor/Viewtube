@@ -190,6 +190,81 @@ describe("workflow identity-continuity certification", () => {
     expect(certification.issues.some((issue) => issue.includes("video ID"))).toBe(true)
   })
 
+  it("does not treat an evidence-free chain as evidence-continuous", () => {
+    const workflowId = "workflow:evidence-free"
+    const first = createViewTubeActionPacket({
+      sourceToolId: "comment-responder",
+      sourceKind: "studio-tool",
+      payloadKind: "comment",
+      title: "Collect source comments",
+      summary: "Review-only hop without evidence.",
+      payload: {},
+      projectId: IDENTITIES.projectId,
+      contentBuildId: IDENTITIES.contentBuildId,
+      videoId: IDENTITIES.videoId,
+      channelId: IDENTITIES.channelId,
+      evidence: [],
+      provenance: ["comment-responder"],
+      suggestedTargets: ["ai-brain"],
+      workflowId,
+      intent: "prepare",
+      approvalState: "pending",
+    })
+    persistViewTubeActionPacket(first)
+    const second = createViewTubeActionPacket({
+      sourceToolId: "ai-brain",
+      sourceKind: "brain",
+      payloadKind: "analysis",
+      title: "Cluster repeated requests",
+      summary: "Review-only hop without evidence.",
+      payload: {},
+      projectId: IDENTITIES.projectId,
+      contentBuildId: IDENTITIES.contentBuildId,
+      videoId: IDENTITIES.videoId,
+      channelId: IDENTITIES.channelId,
+      evidence: [],
+      provenance: ["ai-brain"],
+      suggestedTargets: ["opportunity-radar"],
+      workflowId,
+      parentPacketId: first.id,
+      intent: "prepare",
+      approvalState: "pending",
+    })
+    persistViewTubeActionPacket(second)
+
+    const run = projectWorkflowChainHistory({ channelId: IDENTITIES.channelId, viewtubeUserId: null }).runs.find((item) => item.workflowId === workflowId)
+    expect(run?.identityContinuity.evidence).toBe(false)
+    expect(run?.missing).toContain("evidence continuity")
+    const certification = certifyWorkflowChainIdentityContinuity(workflowId, { ...IDENTITIES, evidenceIds: [] })
+    expect(certification.ok).toBe(false)
+    expect(certification.issues).toContain("Identity continuity requires at least one required evidence ID.")
+  })
+
+  it("rejects matching identities when a parent link is foreign, missing a destination, or branched", () => {
+    const foreign = walkRecipe("comment-to-new-video", [
+      { sourceToolId: "comment-responder", payloadKind: "comment", title: "Collect source comments", suggestedTargets: ["ai-brain"] },
+      { sourceToolId: "ai-brain", payloadKind: "analysis", title: "Cluster repeated requests", suggestedTargets: ["opportunity-radar"] },
+    ])
+    persistHop({ sourceToolId: "opportunity-radar", payloadKind: "evidence", title: "Rank supported demand", suggestedTargets: ["project-calendar"] }, foreign.workflowId, "packet-from-another-chain")
+    const foreignCertification = certifyWorkflowChainIdentityContinuity(foreign.workflowId, IDENTITIES)
+    expect(foreignCertification.ok).toBe(false)
+    expect(foreignCertification.issues.some((issue) => issue.includes("not part of this chain"))).toBe(true)
+
+    const undelivered = walkRecipe("comment-to-new-video", [])
+    const first = persistHop({ sourceToolId: "comment-responder", payloadKind: "comment", title: "Collect source comments", suggestedTargets: ["project-calendar"] }, "workflow:undelivered", null)
+    persistHop({ sourceToolId: "ai-brain", payloadKind: "analysis", title: "Cluster repeated requests", suggestedTargets: [] }, "workflow:undelivered", first.id)
+    const undeliveredCertification = certifyWorkflowChainIdentityContinuity("workflow:undelivered", IDENTITIES)
+    expect(undeliveredCertification.ok).toBe(false)
+    expect(undeliveredCertification.issues.some((issue) => issue.includes("no handoff destination"))).toBe(true)
+
+    const root = persistHop({ sourceToolId: "comment-responder", payloadKind: "comment", title: "Collect source comments", suggestedTargets: ["ai-brain", "opportunity-radar"] }, "workflow:branched", null)
+    persistHop({ sourceToolId: "ai-brain", payloadKind: "analysis", title: "Cluster repeated requests", suggestedTargets: ["opportunity-radar"] }, "workflow:branched", root.id)
+    persistHop({ sourceToolId: "opportunity-radar", payloadKind: "evidence", title: "Rank supported demand", suggestedTargets: ["project-calendar"] }, "workflow:branched", root.id)
+    const branchedCertification = certifyWorkflowChainIdentityContinuity("workflow:branched", IDENTITIES)
+    expect(branchedCertification.ok).toBe(false)
+    expect(branchedCertification.issues.some((issue) => issue.includes("branches"))).toBe(true)
+  })
+
   it("keeps review-only approval boundaries and refuses auto-publish or auto-moderate execution", () => {
     const publisher = getViewTubeToolCapability("video-publisher")
     const commentResponder = getViewTubeToolCapability("comment-responder")

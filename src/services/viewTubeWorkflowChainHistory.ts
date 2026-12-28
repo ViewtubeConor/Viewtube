@@ -82,7 +82,19 @@ const sameIdentity = (left: string | null, right: string | null) =>
   Boolean(left) && left === right
 
 const evidenceSurvives = (origin: string[], later: string[]) =>
-  origin.every((id) => later.includes(id))
+  origin.length > 0 && origin.every((id) => later.includes(id))
+
+export interface WorkflowChainHistoryScope {
+  channelId: string | null
+  viewtubeUserId: string | null
+}
+
+// Browser-wide packet storage is shared across accounts; only packets owned by the
+// current channel (and creator, when stamped) may be projected.
+const packetInScope = (packet: ViewTubeActionPacket, scope: WorkflowChainHistoryScope) =>
+  Boolean(scope.channelId)
+  && packet.channelId === scope.channelId
+  && (packet.creatorId ? packet.creatorId === scope.viewtubeUserId : true)
 
 const hopMissing = (
   packet: ViewTubeActionPacket,
@@ -142,6 +154,41 @@ const continuityFor = (hops: WorkflowChainHistoryHop[]) => {
   }
 }
 
+// A certified chain must be one linear path: a single root, every parent named in the
+// same workflow, each parent's destinations covering the next hop's source tool, and no branches.
+const handoffLinkIssues = (hops: WorkflowChainHistoryHop[]): string[] => {
+  const issues: string[] = []
+  const byId = new Map(hops.map((hop) => [hop.packetId, hop]))
+  const children = new Map<string, WorkflowChainHistoryHop[]>()
+  const roots = hops.filter((hop) => !hop.parentPacketId)
+  if (roots.length !== 1) issues.push(`Chain must have exactly one root handoff; found ${roots.length}.`)
+  for (const hop of hops) {
+    if (!hop.parentPacketId) continue
+    const parent = byId.get(hop.parentPacketId)
+    if (!parent) {
+      issues.push(`Hop ${hop.packetId} names parent ${hop.parentPacketId} that is not part of this chain.`)
+      continue
+    }
+    if (!parent.destinationToolIds.includes(hop.sourceToolId)) {
+      issues.push(`Hop ${parent.packetId} has no handoff destination for ${hop.sourceToolId} (hop ${hop.packetId}).`)
+    }
+    children.set(parent.packetId, [...(children.get(parent.packetId) || []), hop])
+  }
+  for (const [parentId, next] of children) {
+    if (next.length > 1) issues.push(`Hop ${parentId} branches into ${next.length} successors; chains must be linear.`)
+  }
+  if (roots.length === 1) {
+    const visited = new Set<string>()
+    let current: WorkflowChainHistoryHop | undefined = roots[0]
+    while (current && !visited.has(current.packetId)) {
+      visited.add(current.packetId)
+      current = children.get(current.packetId)?.[0]
+    }
+    if (visited.size !== hops.length) issues.push("Chain history is disconnected from its root handoff.")
+  }
+  return issues
+}
+
 const reviewOnlyRun = (hops: WorkflowChainHistoryHop[]) =>
   hops.every((hop) => hop.intent !== "execute" && hop.approvalState !== "approved")
 
@@ -175,11 +222,14 @@ const outcomeMatchesHop = (outcome: BrainOutcomeRecord, packet: ViewTubeActionPa
 const evaluationMatchesHop = (record: EvaluationRecord, packet: ViewTubeActionPacket) =>
   record.actionPacketId === packet.id
 
-export const projectWorkflowChainHistory = (): WorkflowChainHistoryProjection => {
-  const packets = listViewTubeActionPackets().slice().sort((left, right) => left.createdAt - right.createdAt)
-  const handoffEvents = readHandoffEvents()
-  const outcomes = readOutcomes()
-  const evaluations = readEvaluations()
+export const projectWorkflowChainHistory = (scope: WorkflowChainHistoryScope): WorkflowChainHistoryProjection => {
+  const packets = listViewTubeActionPackets()
+    .filter((packet) => packetInScope(packet, scope))
+    .sort((left, right) => left.createdAt - right.createdAt)
+  const scopedPacketIds = new Set(packets.map((packet) => packet.id))
+  const handoffEvents = readHandoffEvents().filter((event) => scopedPacketIds.has(event.actionPacketId as string))
+  const outcomes = readOutcomes().filter((outcome) => Boolean(outcome.actionPacketId) && scopedPacketIds.has(outcome.actionPacketId as string))
+  const evaluations = readEvaluations().filter((record) => Boolean(record.actionPacketId) && scopedPacketIds.has(record.actionPacketId as string))
 
   const hops: WorkflowChainHistoryHop[] = packets.map((packet) => {
     const events = handoffEvents.filter((event) => event.actionPacketId === packet.id)
@@ -262,6 +312,8 @@ export const certifyWorkflowChainIdentityContinuity = (
     projectId: string
     contentBuildId: string
     videoId: string
+    channelId: string
+    viewtubeUserId?: string | null
     evidenceIds: string[]
   },
 ): {
@@ -269,12 +321,17 @@ export const certifyWorkflowChainIdentityContinuity = (
   run: WorkflowChainHistoryRun | null
   issues: string[]
 } => {
-  const run = projectWorkflowChainHistory().runs.find((item) => item.workflowId === workflowId) || null
+  const run = projectWorkflowChainHistory({
+    channelId: required.channelId,
+    viewtubeUserId: required.viewtubeUserId ?? null,
+  }).runs.find((item) => item.workflowId === workflowId) || null
   const issues: string[] = []
   if (!run) {
     return { ok: false, run: null, issues: [`No persisted chain history for workflow ${workflowId}.`] }
   }
+  if (!required.evidenceIds.length) issues.push("Identity continuity requires at least one required evidence ID.")
   if (run.hops.length < 2) issues.push("Identity continuity requires at least two persisted handoff hops.")
+  issues.push(...handoffLinkIssues(run.hops))
   for (const hop of run.hops) {
     if (hop.identities.projectId !== required.projectId) {
       issues.push(`Hop ${hop.packetId} lost Project ID ${required.projectId}.`)
