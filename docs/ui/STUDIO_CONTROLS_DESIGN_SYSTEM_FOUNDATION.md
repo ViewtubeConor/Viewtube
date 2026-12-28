@@ -23,7 +23,7 @@ The recursive Git tree for `fix/studio-controls-regression-recovery-2026-10-31` 
 
 - 39 files under `docs/domains/studio-controls/`, including the Creative Designer skill, System DNA, building blocks, creative moves, variant/output protocols, HTML libraries/specimens, integration plan, taxonomy, source audits and preservation registers.
 - 87 matching Studio/design/component/primitive/token documents and work records under `docs/ui/`, including the active authoring guide, hierarchy, global defaults/exception index, component-library authority, design reference map, primitive registry and work receipts.
-- 51 Studio skill/reference candidates across the production Claude skill, Codex pointer, Grok helper and versioned specialist/plugin skills.
+- 51 files matched the Studio skill/DNA/building-block/creative/variant/output naming scan; these include the production Claude skill, Codex pointer, Grok helper, versioned specialist skills, related plans and some component/test references.
 - 105 files under `src/studio-ui/`, including primitives, compositions, interaction/motion helpers, tests, public exports and tokens.
 - 72 Studio stylesheets/tests under `src/styles/`.
 - 53 Studio Hub/Studio-related files under `src/components/`, including the production-backed catalog and taxonomy.
@@ -605,4 +605,4 @@ This table is an initial harvest map, not a completed no-loss consolidation. The
 - [ ] The document's role in the existing documentation registry and authority graph is explicit.
 - [ ] No parallel token source, CSS system, primitive registry, task ledger or governance workflow is introduced.
 
-**Current status:** first draft updated after a complete tracked-tree inventory and targeted source audit. The eight-tier target roster is named but only five tiers are implemented. Letter-spacing zero is supported by the completed STUDIO-49 task and current tokens; stale `-0.02em` documentation remains to reconcile. The black-policy and field-fill authority conflicts remain open. No production code was changed, and no tests, build, browser or visual verification are claimed.
+**Current status:** first draft updated after a complete tracked-tree inventory and targeted source audit. The eight-tier target roster is named but only five tiers are implemented. Letter-spacing zero is supported by the completed STUDIO-49 task and current tokens; stale `-0.02em` documentation remains to reconcile. The Studio no-black scope is corrected by the domain authority/STUDIO-55 record, but stale overbroad wording remains in the hierarchy/defaults index. Field rest/focus fill remains unresolved. No production code was changed, and no tests, build, browser or visual verification are claimed.
