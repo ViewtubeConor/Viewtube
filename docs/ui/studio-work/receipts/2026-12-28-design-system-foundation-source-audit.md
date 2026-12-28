@@ -45,7 +45,7 @@ Recursive tree:
 - Ref: `fix/studio-controls-regression-recovery-2026-10-31`
 - Tree SHA: `16e8dc5500a632bf9f2f3a3991cdac4fbfa0ddd`
 - 4,514 tracked files total; 904 under `docs/`; recursive response not truncated.
-- Scoped inventory: 39 Studio domain files; 87 matching Studio/design/component/primitive/token docs and work records under `docs/ui/`; 51 skill/reference candidates; 105 files under `src/studio-ui/`; 72 Studio stylesheets/tests; 53 Studio Hub/Studio-related component files.
+- Scoped inventory: 39 Studio domain files; 87 matching Studio/design/component/primitive/token docs and work records under `docs/ui/`; 51 files matched by the Studio skill/DNA/building-block/creative/variant/output naming scan; 105 files under `src/studio-ui/`; 72 Studio stylesheets/tests; 53 Studio Hub/Studio-related component files.
 
 The inventory is complete for tracked paths at that ref. Content review was targeted to the governing documents and source owners above; it does not claim every repository file was opened line-by-line.
 
