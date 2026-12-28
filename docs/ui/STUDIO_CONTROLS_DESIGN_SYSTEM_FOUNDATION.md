@@ -17,6 +17,45 @@
 
 ---
 
+## 0.1 Full-tree audit update — 2026-12-28
+
+The recursive Git tree for `fix/studio-controls-regression-recovery-2026-10-31` was fetched successfully (tree SHA `16e8dc5500a632bf9f2f3a3991cdac4fbfa0ddd`; 4,514 tracked files; 904 under `docs/`; tree response not truncated). The scoped inventory includes:
+
+- 39 files under `docs/domains/studio-controls/`, including the Creative Designer skill, System DNA, building blocks, creative moves, variant/output protocols, HTML libraries/specimens, integration plan, taxonomy, source audits and preservation registers.
+- 87 matching Studio/design/component/primitive/token documents and work records under `docs/ui/`, including the active authoring guide, hierarchy, global defaults/exception index, component-library authority, design reference map, primitive registry and work receipts.
+- 51 Studio skill/reference candidates across the production Claude skill, Codex pointer, Grok helper and versioned specialist/plugin skills.
+- 105 files under `src/studio-ui/`, including primitives, compositions, interaction/motion helpers, tests, public exports and tokens.
+- 72 Studio stylesheets/tests under `src/styles/`.
+- 53 Studio Hub/Studio-related files under `src/components/`, including the production-backed catalog and taxonomy.
+
+This is a complete tracked-path inventory for the selected Git tree, followed by targeted content inspection of the governing documents, primary skills, token module, generated CSS, shared focus/split styles and core primitive source. It is not a claim that every one of the 4,514 files was opened line-by-line. The next skill-building phase must use the tree inventory and source registries to finish lineage review of lower-priority donors, rather than calling the harvest complete.
+
+### Corrected source findings
+
+1. **Eight-tier target names:** the known target roster is the existing five (Supreme, Standard, Compact, Mini, Micro) plus Medium, Macro and Titanic. The active code has only five; the three additional tier names are not implemented. Their order and numeric values are not defined by the inspected repository.
+2. **Letter spacing:** `STUDIO-49` is recorded as done in `docs/ui/studio-work/tasks.json` with the request to set all Studio text tracking to zero. The active token object and every implemented tier use `letterSpacing: 0`. The normative defaults index still says `-0.02em`; the token and completed task record support zero, so update the stale normative references rather than reverting the token.
+3. **Black policy:** the global-defaults index/hierarchy say the 2026-12-09 no-black override covers Studio Controls. The Studio domain authority later explicitly scopes that no-black rule to dashboard/widget CSS and says it does not govern Studio Controls. The production primitive source deliberately contains black selected text/glyphs, black-fill variants, black bar-toggle fills and black-indicator skins. Treat the scope as unresolved; do not classify every black Studio value as drift.
+4. **Field fills:** `STUDIO_CONTROL_SIZE_BASE` and `STUDIO_GLOBAL_DEFAULTS` encode 50% primary rest fill and 15% primary focus fill. The field stylesheet consumes those values. The current defaults index and hierarchy describe a very light tint at rest and white on focus. This is a real contract/source mismatch; no production correction is made in this document pass.
+5. **Focus modes:** current shared focus tokens/CSS implement the secondary-pair outline (65% of border width, zero offset) and synchronized focus text/stroke behavior for relevant families. A repository-wide search did not find a global selectable three-mode focus setting. Outline-only, outer glow-only and outline-plus-glow remain a target architecture decision, not an existing capability.
+6. **Split geometry:** `studio-split-foundation.css` owns shell grid/perimeter/divider placement. `studio-split-icon-section.css` declares the reusable icon-section source of truth and a full-height square rail. The token source explicitly registers `splitSwitchRail` at 1.72 × tier height; it is an exception, not a violation of the square icon-rail rule. The icon-section stylesheet contains multiple square-icon-group geometry sections, so its single-owner intent still needs selector/import/cascade verification.
+7. **Current size values:** the five token tiers are explicit in `STUDIO_CONTROL_SIZE_BASE`. Mini is 20px / 1.5px stroke / 3px radius / 17.5px font and icon; Micro is 12px / 1px / 2px / 10px, with a 0.65px focus outline. The defaults index contains conflicting Micro outline values in different sections; the token/emitter value is 0.65px. Dropdown chevron/icon metrics and family-specific type bundles are separate contracts, not replacements for the base tier row.
+8. **Family exceptions:** the canonical token and defaults index contain named width exceptions (spectrum tag, closeable badge, word toggle, tag editor tags, progress label/value, module title count) and a geometry exception (`splitSwitchRail`). The defaults index also records family anatomy for switches, check/radio controls, square/circle icon buttons, counters, sliders, text fields, dropdowns, tags and upload frames. The final skill must read this registry before proposing any exception.
+9. **Authority and workflow:** `docs/domains/STUDIO_CONTROLS.md` is the bounded domain authority; `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md` is the active authoring procedure; `.claude/skills/viewtube-studio-design/SKILL.md` is the canonical production steward skill; `.codex/skills/viewtube-studio-design/SKILL.md` is a pointer; `docs/ui/studio-work/AGENT_PROMPT.md` and `README.md` govern work receipts and execution. Specialist skills for primitive inventory, token lineage, component relationships and visual verification are existing capabilities to integrate, not duplicate.
+
+### Corrected source map
+
+- Base tiers and global values: `src/studio-ui/tokens.ts`.
+- Generated tier CSS: `scripts/emit-studio-control-vars.mjs` → `src/styles/studio-control-vars.generated.css`.
+- Palette adapter: `src/studio-ui/palette.ts`; active palette/theme source must be followed through `src/styles/toolboxPalette` and Toolbox pair providers.
+- Shared shell implementation: `StudioSplitShell` / `StudioSplitIconSection` in the Studio primitive layer.
+- Split shell geometry: `src/styles/studio-split-foundation.css`.
+- Square icon rail/section metrics: `src/styles/studio-split-icon-section.css`.
+- Shared focus contract: `src/styles/studio-control-shared-focus-contract.css`, with field-specific focus behavior in `src/styles/studio-control-fields.css`.
+- Broad control stylesheet and ordered imports: `src/styles/studio-control-system.css`; inspect actual imports before editing.
+- Core token/primitive contracts and registered exceptions: `src/studio-ui/primitives/StudioControls.tsx`.
+- Active global rules/exceptions: `docs/ui/STUDIO_CONTROLS_GLOBAL_DEFAULTS_AND_EXCEPTION_INDEX.md`.
+- Domain scope and workflow: `docs/domains/STUDIO_CONTROLS.md`, `docs/ui/STUDIO_CONTROLS_AUTHORING_GUIDE.md`, and `docs/ui/studio-work/`.
+
 ## 0. How to read and apply this document
 
 Three kinds of statements appear throughout:
@@ -66,14 +105,13 @@ Global defaults define the shared visual and behavioral language. A size tier ch
 - A composition may establish separate pair zones when each zone has a clear semantic purpose. Children inherit their zone's pair unless a documented design contract explicitly says otherwise.
 - Spectrum-based designs (for example spectrum tags, legends or data series) are explicit semantic exceptions, not permission to introduce arbitrary third accents throughout an ordinary control.
 - Resting editable fields use a very light tint of the active pair, with a more saturated palette-colored border and caret. Focused editable fields use a white fill, a bright palette-colored outline, an outer secondary-pair glow and a palette-colored caret. Focus must not shift layout.
-- Widget/control text, glyphs, borders, strokes and focus outlines are palette-driven. Black widget text, glyphs, borders or strokes are not the default contract. A named black-filled treatment, if retained, must be explicitly scoped and must not be confused with permission for black text or outlines.
-
-**Source-backed current state / drift**
-
-- The current user-confirmed visual override recorded in the global-defaults index and domain docs requires VT12 semantic colors for widget/control text, glyphs, borders, strokes and focus outlines, and prohibits black widget text/strokes/borders.
-- The inspected `src/studio-ui/tokens.ts` still contains black border and focus-text values, black active text and historical 50%/15% field fills. Those declarations are implementation drift against the newer approved contract; they are not a reason to restore the older black treatment.
-- Older `system-dna.md`, `creative-moves.md`, `output-formats.md` and parts of the legacy creative skill describe black borders/glyphs and 50%/15% fills. Preserve their useful creative methods, but do not reuse those outdated visual rules as current Studio DNA.
-- Exact field tint percentages and the three focus-mode implementations must be reconciled against the current token and CSS owners before they are treated as fully implemented.
+- Preserve the active 12-color palette and the actual `--pair-a` / `--pair-b` semantic pair supplied by the owning Toolbox/theme scope. Primary and secondary are semantic roles, not permission to invent replacement colors.
+- The active Studio contracts use black deliberately in some named treatments: selected text/icons in segmented controls, selected square-icon variants, black-fill button variants, bar-toggle filled segments, and other registered designs. Black is therefore not globally prohibited by the implementation or by every Studio family contract.
+- Pair inversion, spectrum data colors, monochrome treatments and black anchors are named creative moves. They must remain scoped to the design contract that calls for them; they do not authorize arbitrary local colors.
+- Field fill and focus color rules are not yet reconciled. The global-defaults index describes a very light active-pair tint at rest and white fill on focus, while `tokens.ts` and `studio-control-fields.css` still encode 50% primary at rest and 15% primary on focus. Record the conflict; do not change tokens or CSS until the exact Studio field contract is settled.
+- **Black-policy authority conflict:** the global-defaults index and hierarchy document state that the 2026-12-09 no-black override covers Studio Controls. The Studio domain authority later contains an explicit scope correction stating that the dashboard/widget no-black rule does not govern Studio Controls and that black Studio field borders/text/strokes are not violations. These are conflicting normative statements. This foundation does not choose between them or relabel current black Studio treatments as defects. The conflict requires explicit scope resolution before a color migration.
+- Historical `system-dna.md`, `creative-moves.md`, `output-formats.md` and the creative skill contain useful creative methods and real Studio design vocabulary, including black as a structural color. Preserve those methods and classify each color move against the resolved Studio policy rather than discarding the entire move library.
+- Exact field tint percentages, focus foregrounds, and any no-black scope remain unresolved. The three focus treatments described in §1.6 are a target capability, not a claim about current implementation.
 
 ## 1.2 Typography
 
@@ -84,15 +122,15 @@ Global defaults define the shared visual and behavioral language. A size tier ch
 - Control labels and tags are uppercase by default.
 - Single-line baseline line-height is 1.
 - Textareas use the multiline line-height contract of 0.85.
-- Letter spacing is 0 (zero tracking), following the user's more recent instruction and the current token value. Older `-0.02em` statements in historical skill/reference material are superseded for this contract.
+- Letter spacing: the active token and implementation currently use 0. The repository's task ledger records STUDIO-49, “Set all Studio text tracking to zero,” as done. However, the normative global-defaults index still specifies `-0.02em`. The zero-tracking decision is source-backed by the task record and token; update the conflicting normative references as part of documentation reconciliation.
 - Typography scales with the selected size tier. Do not patch a family with isolated font-size values when the tier already supplies the value.
 - Text stroke is part of the tier typography bundle where supported; it must not be silently dropped by a component or catalog specimen.
 
 **Source-backed current state / drift**
 
-- `STUDIO_GLOBAL_DEFAULTS` and every entry in `STUDIO_CONTROL_SIZE_BASE` currently set `letterSpacing: 0`.
-- The older System DNA and creative skill say `-0.02em`; treat that as stale.
-- The current token source defines a default text weight of 1000 and uppercase labels.
+- `STUDIO_GLOBAL_DEFAULTS` and all five entries in `STUDIO_CONTROL_SIZE_BASE` currently set `letterSpacing: 0`.
+- STUDIO-49 in `docs/ui/studio-work/tasks.json` records the zero-tracking request as done. The normative defaults index still says `-0.02em`, so that document is stale relative to the recorded task and current token until reconciled.
+- The current token source defines Inter, weight 1000, uppercase labels and single-line line-height 1.
 
 ## 1.3 Geometry, width and spacing
 
@@ -115,17 +153,16 @@ Global defaults define the shared visual and behavioral language. A size tier ch
 
 ## 1.5 Split rail and shared section geometry
 
-- Every standard split icon/action rail is a square whose width equals its height at the selected tier: 1:1 geometry.
-- The label/value region flexes into the remaining width.
-- Left, right and double split variants use the same canonical rail geometry, icon sizing, centering, divider ownership and outer-shell rules.
-- A single split has exactly one shared divider; a double split has exactly two. Adjacent duplicated borders are prohibited.
-- Rails are secondary-pair surfaces by default. Rail icon color and selected-state treatment follow the approved semantic pair contract.
-- Buttons, badges, counters, dropdown triggers, split inputs, modules and other families must consume the same split-section implementation when their anatomy is genuinely equivalent. A wrapper or family-specific API may configure the shared implementation; it must not fork its geometry.
-- The current source map identifies `StudioSplitShell` / `StudioSplitIconSection` and dedicated split foundation/icon-section styles as shared owners. Before changing any rail, inspect the active owner and all consumers; do not add a second competing geometry rule.
+- The canonical split icon/action rail is a 1:1 square at the selected tier. The full-row split shell is not square: its rail is fixed and its label/value region flexes into the remaining width.
+- `StudioSplitShell` in the shared primitive layer owns left/right/double shell anatomy; `StudioSplitIconSection` and `studio-split-icon-section.css` own reusable square icon-section geometry and icon metrics; `studio-split-foundation.css` owns shared shell grid/perimeter/divider placement. Verify the current import order and tests before editing.
+- A single split has one shared divider; a double split has two. The outer shell owns the perimeter; rails own their divider boundaries. Duplicated adjacent borders are prohibited.
+- The canonical 1:1 icon rail is shared by buttons, badges, split text inputs and dropdowns where their anatomy is equivalent. Counters and other non-icon rails may use their own registered geometry while sharing the same shell/section principles.
+- Explicit geometry exceptions exist. `STUDIO_CONTROL_GEOMETRY_EXCEPTIONS.splitSwitchRail` permits a 1.72 × tier-height rail for `StudioSplitSwitchRow`; the switch track itself also has a documented 1.72:1 reference geometry. Do not apply the square icon-rail rule to this exception.
+- `studio-split-icon-section.css` currently contains more than one square-icon-group geometry section, and the audit trail identifies competing/late group rules as a consolidation concern. The canonical single-source contract is the intended owner; actual selector/import ownership still needs a complete cascade audit.
 
 ## 1.6 Focus modes
 
-The design system supports three selectable focus treatments:
+The agreed target architecture includes three selectable focus treatments; the inspected production implementation does not yet expose one global three-mode selector. The current token contract and shared focus CSS primarily implement a secondary-pair outline (with tier-derived width and zero offset), plus family-specific text/fill transitions. Treat the following as target modes, not implemented options:
 
 1. **Solid outline** — a crisp palette-colored outline with no outer glow.
 2. **Outer secondary glow** — an outer secondary-pair glow without changing the control's dimensions or position.
@@ -153,9 +190,9 @@ Rules:
 A proposed change must preserve or explicitly revise:
 
 - semantic pair ownership;
-- typography bundle and zero tracking;
+- typography bundle and zero tracking (pending removal of stale -0.02em references);
 - full-row default width;
-- 1:1 split-rail geometry;
+- 1:1 canonical split icon-rail geometry, subject to named geometry exceptions;
 - shared icon centering and split-label centering;
 - zero internal split gap;
 - external 4px spacing rhythm;
@@ -191,7 +228,7 @@ The canonical configuration should contain explicit anchor values for each tier 
 
 ## 2.2 Current repository implementation: five explicit tiers
 
-**Important discrepancy:** the inspected token source defines exactly five tiers. The catalog taxonomy and multiple current documents also enumerate five. No sixth, seventh or eighth tier names or values were found in the inspected source searches. Therefore this first draft records the five source-backed tiers and reserves the remaining three as unresolved target slots. It does not fabricate values.
+**Important discrepancy:** the inspected token source, public size type and generated CSS define exactly five implemented tiers: Supreme, Standard, Compact, Mini and Micro. The eight-tier target also includes the additional names **Medium, Macro and Titanic**, which are not present in the inspected token enum, tier object, emitter output or catalog size ladder. Their values and exact placement in the ordered ladder remain unspecified in this repository snapshot. This document names the three target tiers without fabricating dimensions or changing the active five-tier source.
 
 | Current tier | Height | Stroke | Radius | Font size | Weight | Text stroke | Icon size | Icon stroke | Focus outline |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -200,9 +237,9 @@ The canonical configuration should contain explicit anchor values for each tier 
 | Compact | 28px | 2px | 4px | 24px | 1000 | 0.5px | 24px | 2 | 1.3px |
 | Mini | 20px | 1.5px | 3px | 17.5px | 1000 | 0.4px | 17.5px | 1.6 | 0.975px |
 | Micro | 12px | 1px | 2px | 10px | 1000 | 0.4px | 10px | 1.5 | 0.65px |
-| Target slot 6 | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
-| Target slot 7 | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
-| Target slot 8 | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
+| Medium (target tier) | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
+| Macro (target tier) | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
+| Titanic (target tier) | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined | Not defined |
 
 Source: `STUDIO_CONTROL_SIZE_BASE` in `src/studio-ui/tokens.ts`. The values above are implementation facts from the inspected token object, not a claim that every family supports every tier.
 
@@ -463,12 +500,12 @@ These are explicit findings from the first source pass. They must remain visible
 | ID | Concern | Conflicting evidence | Required resolution |
 |---|---|---|---|
 | SCDF-01 | Eight-tier target vs current implementation | User-approved architecture target is eight tiers; `tokens.ts`, catalog taxonomy and current docs define five | Identify the three missing tier names and values before adding them. Keep the five verified tiers intact meanwhile. |
-| SCDF-02 | Palette-driven text/stroke/border contract | Current domain/defaults docs prohibit black widget text/strokes/borders; `tokens.ts` still declares black values | Reconcile tokens, emitter, generated CSS, primitives, shared/family styles and tests to the approved VT12 contract. |
-| SCDF-03 | Field rest/focus fill | Newer contract says very-light tint at rest and white fill on focus; token source and older DNA describe 50%/15% pair mixes | Establish exact current fill tokens and update all consumers from one owner. |
-| SCDF-04 | Letter spacing | User-requested zero tracking and `tokens.ts` use 0; older skill/System DNA say `-0.02em` | Keep 0 as the intended contract; update stale references during the no-loss skill/document reconciliation. |
+| SCDF-02 | Scope of the 2026-12-09 no-black override | The global-defaults index/hierarchy apply it to Studio Controls; the Studio domain authority contains a later scope correction excluding Studio Controls. Production source also intentionally uses black in named variants. | Obtain/trace the explicit scope decision; do not run a global Studio black migration until resolved. |
+| SCDF-03 | Field rest/focus fill | Defaults index/hierarchy describe very-light rest tint and white focus; tokens and field CSS implement 50% primary rest and 15% primary focus. | Resolve the exact field behavior, then update tokens, emitter, generated CSS, family CSS and tests from the canonical owner. |
+| SCDF-04 | Letter spacing | STUDIO-49 records zero tracking as done and tokens use 0; the normative defaults index and some historical references still specify `-0.02em`. | Preserve 0 in the implementation; reconcile normative docs and audit references to the recorded STUDIO-49 decision. |
 | SCDF-05 | Micro tier geometry | Token source and opening canonical statement use 1px stroke / 2px radius; a later table in the defaults index says 1.5px / 3px | Correct the contradictory table to match the approved token contract, after confirming rendered evidence. |
-| SCDF-06 | Focus modes | Three shared modes are part of the agreed target; current code needs a consumer/token/selector inventory | Define one shared mode setting and test outline-only, glow-only and outline-plus-glow without layout shift. |
-| SCDF-07 | Shared split geometry | Shared split shell/icon-section owners exist, but multiple family sheets and legacy overrides have carried geometry | Trace all imports/selectors/consumers; keep one geometry owner and migrate wrappers instead of adding overrides. |
+| SCDF-06 | Focus modes | Target architecture calls for outline-only, outer-glow-only and outline-plus-glow; current shared tokens/CSS expose a secondary outline contract, not a global three-mode selector. | Decide whether all three modes are required product settings; if so add one shared token/API and test all modes without layout shift. |
+| SCDF-07 | Shared split geometry | Canonical square icon rails are owned by StudioSplitIconSection and split-icon-section CSS; StudioSplitSwitchRow has a documented 1.72:1 rail exception; square icon-group CSS has duplicate/late rule history. | Keep 1:1 for equivalent icon rails, preserve named switch exception, and finish cascade/import/consumer audit before consolidation. |
 | SCDF-08 | Creative skill substrate | Creative skill and move files still encode older black-stroke, black-glyph and 50%/15% substrate rules | Preserve the move library, DNA-card method, distance ladder, distinctness checks, status labels and specimen workflow; rewrite visual rules against this foundation. |
 | SCDF-09 | Documentation authority | Several overlapping plans, snapshots, skills and audit reports exist | Preserve unique useful material, map provenance and update existing authorities; do not create parallel ledgers or master authorities. |
 
@@ -555,4 +592,4 @@ This table is an initial harvest map, not a completed no-loss consolidation. The
 - [ ] The document's role in the existing documentation registry and authority graph is explicit.
 - [ ] No parallel token source, CSS system, primitive registry, task ledger or governance workflow is introduced.
 
-**Current status:** first draft assembled from the inspected repository references. The document is not yet approved, the known source conflicts are not yet corrected, and no runtime or visual verification is claimed.
+**Current status:** first draft updated after a complete tracked-tree inventory and targeted source audit. The eight-tier target roster is named but only five tiers are implemented. Letter-spacing zero is supported by the completed STUDIO-49 task and current tokens; stale `-0.02em` documentation remains to reconcile. The black-policy and field-fill authority conflicts remain open. No production code was changed, and no tests, build, browser or visual verification are claimed.
