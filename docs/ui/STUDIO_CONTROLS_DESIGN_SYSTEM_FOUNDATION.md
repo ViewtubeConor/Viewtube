@@ -165,6 +165,13 @@ Global defaults define the shared visual and behavioral language. A size tier ch
 
 The agreed target architecture includes three selectable focus treatments; the inspected production implementation does not yet expose one global three-mode selector. The current token contract and shared focus CSS primarily implement a secondary-pair outline (with tier-derived width and zero offset), plus family-specific text/fill transitions. Treat the following as target modes, not implemented options:
 
+**Current family-specific focus evidence:**
+
+- The shared focus contract uses a secondary-pair outline at 65% of the selected border width with zero offset for the families that consume it.
+- The closed STUDIO-38 receipt records that arrow, side, bar and double-side toggles should import the counter focus treatment: secondary outline, black active text, and no extra focus fill; the resting fill remains unchanged. This is a family-specific focus rule, not a universal field rule.
+- Editable fields have a separate focus contract. Their current tokens/CSS use the primary 15% focus fill and black focused text/stroke, while the normative defaults index describes white fill and palette-driven foreground. That mismatch remains open under SCDF-03.
+- Do not apply one family's focus fill or text-color behavior to every other family merely because they share the outline primitive.
+
 1. **Solid outline** — a crisp palette-colored outline with no outer glow.
 2. **Outer secondary glow** — an outer secondary-pair glow without changing the control's dimensions or position.
 3. **Outline + glow** — the solid outline and outer glow together.
