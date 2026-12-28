@@ -3,7 +3,7 @@
 - Receipt: R-2026-12-28-01
 - Status: OPEN
 - Tasks: STUDIO-02, STUDIO-55
-- Branch/Commit: `docs/studio-controls-design-system-foundation-v1` @ `0c9b83c0a392c275d1ae6900ff3dc619efe7a555`
+- Branch/Commit: `docs/studio-controls-design-system-foundation-v1` @ `3da6ac05ba33824ecf286a214d9cd09897c4ddd`
 
 ## Pre-work / scope record
 
@@ -26,8 +26,7 @@ Target:
 - `docs/ui/STUDIO_HUB_COMPONENT_LIBRARY_SOURCE_OF_TRUTH.md`
 - `docs/ui/STUDIO_DESIGN_INTELLIGENCE_AND_PRIMITIVE_REGISTRY.md`
 - `docs/ui/STUDIO_DESIGN_SYSTEM_REFERENCE_MAP.md`
-- `docs/domains/studio-controls/SCILL.md` (path correction: canonical skill is `docs/domains/studio-controls/SKILL.md`)
-- `docs/domains/studio-controls/studio-creative-designer.skill`
+- - `docs/domains/studio-controls/studio-creative-designer.skill`
 - `docs/domains/studio-controls/system-dna.md`
 - `docs/domains/studio-controls/building-blocks.md`
 - `docs/domains/studio-controls/creative-moves.md`
