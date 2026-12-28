@@ -287,6 +287,10 @@ Family exceptions are narrow, named departures from global defaults. An exceptio
 | Split text input | Uses shared split shell/rail geometry; editable text remains left-aligned within its field slot | Tier, rail ratio, pair ownership, divider and focus behavior |
 | Split button / badge / dropdown / module | Shared 1:1 rails and divider anatomy when structurally equivalent | Global split geometry, tier values, semantic pair and centering rules |
 | Closeable badge | Content-driven width and a circular close action are named anatomy exceptions | Tier-based type/stroke/icon sizing unless the badge contract explicitly overrides them |
+| Switch geometry / split switch rail | 1.72:1 switch-track reference; `splitSwitchRail` is 1.72 × tier height | Shared palette/state contract; not a square icon-rail exception to generalize |
+| Counter / side counter | 2:1 value region plus one or two 1:1 action rails | Tier dimensions and shared chevron/button anatomy |
+| Bar toggle | 2.5:1 height-to-width ratio; empty fill mix and full-fill color are token-owned | Tier-matched text height and shared state/focus contract |
+| Upload frame | Responsive 16:9 canvas with container-relative inset layers and split upload/thumbnail zones | Shared pair roles and interaction/accessibility behavior |
 | Spectrum tag / spectrum icon | Full VT12 spectrum is a semantic data treatment | Shared tier/typography/geometry where applicable |
 | Vertical word toggle | Content-driven two-word stack; height is not the ordinary fixed tier height | Typography scale and width behavior where supported |
 | Beta Button design module | Scoped shadow/travel treatment is an explicitly documented presentation exception | Canonical button primitives outside the beta scope remain flat |
@@ -506,7 +510,7 @@ These are explicit findings from the first source pass. They must remain visible
 | SCDF-05 | Micro tier geometry | Token source and opening canonical statement use 1px stroke / 2px radius; a later table in the defaults index says 1.5px / 3px | Correct the contradictory table to match the approved token contract, after confirming rendered evidence. |
 | SCDF-06 | Focus modes | Target architecture calls for outline-only, outer-glow-only and outline-plus-glow; current shared tokens/CSS expose a secondary outline contract, not a global three-mode selector. | Decide whether all three modes are required product settings; if so add one shared token/API and test all modes without layout shift. |
 | SCDF-07 | Shared split geometry | Canonical square icon rails are owned by StudioSplitIconSection and split-icon-section CSS; StudioSplitSwitchRow has a documented 1.72:1 rail exception; square icon-group CSS has duplicate/late rule history. | Keep 1:1 for equivalent icon rails, preserve named switch exception, and finish cascade/import/consumer audit before consolidation. |
-| SCDF-08 | Creative skill substrate | Creative skill and move files still encode older black-stroke, black-glyph and 50%/15% substrate rules | Preserve the move library, DNA-card method, distance ladder, distinctness checks, status labels and specimen workflow; rewrite visual rules against this foundation. |
+| SCDF-08 | Creative skill substrate | Creative skill/System DNA contain reusable creative methods and historical Studio color/fill conventions; some overlap with live family contracts, while global black-policy and field-fill scope remain unresolved | Preserve creative moves, DNA cards, distance ladder, distinctness checks, status labels and specimen workflow. Classify every visual move against the resolved global and family contracts before rewriting or retiring it. |
 | SCDF-09 | Documentation authority | Several overlapping plans, snapshots, skills and audit reports exist | Preserve unique useful material, map provenance and update existing authorities; do not create parallel ledgers or master authorities. |
 
 No implementation certification is implied by this register. Each resolution requires source changes and the evidence required by the Studio domain and Verification authorities.
@@ -564,7 +568,7 @@ The first audit located these useful sources. Preserve their unique contribution
 
 | Source | Preserve / harvest | Do not carry forward without reconciliation |
 |---|---|---|
-| `docs/domains/studio-controls/SKILL.md` | Creative dial S0/S1/S2, brief/DNA/reuse/move/generate/differentiate/render/recommend loop, distance ladder, composition mode, honesty labels | Black-stroke/black-glyph substrate and stale palette/fill claims |
+| `docs/domains/studio-controls/SKILL.md`, `studio-creative-designer.skill`, `system-dna.md`, `creative-moves.md` | Creative dial S0/S1/S2, brief/DNA/reuse/move/generate/differentiate/render/recommend loop, distance ladder, composition mode, honesty labels; pair inversion, black anchors, spectrum/data treatments, tier moves and composition recipes | Reconcile each move against its owning family contract and the unresolved black-policy/field-fill decisions; do not discard useful moves or treat every legacy value as current authority |
 | `docs/domains/studio-controls/system-dna.md` | Palette/pair concepts, tier bundles, rail/face vocabulary, family-number organization, CSS ownership concepts | Snapshot-only claims and superseded black/field/letter-spacing rules |
 | `docs/domains/studio-controls/creative-moves.md` | Move IDs/categories, move chains, recipes, creative range and watch-outs | Any move whose color/stroke/geometry assumptions violate current contracts |
 | `docs/domains/studio-controls/variant-protocol.md` | DNA card, close/mid/far ladder, distinctness axes, accessibility and breakage tests | Old focus and substrate assumptions |
