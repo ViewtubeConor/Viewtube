@@ -23,6 +23,9 @@ export interface GuidedOnboardingArtifacts {
   profileSource?: "model" | "fallback"
   gamePlanSource?: "model" | "fallback"
   generatedAt?: string
+  channelTitle?: string
+  channelSummary?: string
+  sourceVideoCount?: number
 }
 
 export interface GuidedOnboardingState {
