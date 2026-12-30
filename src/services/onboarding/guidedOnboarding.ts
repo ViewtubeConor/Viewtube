@@ -27,6 +27,7 @@ export interface GuidedOnboardingArtifacts {
   channelTitle?: string
   channelSummary?: string
   sourceVideoCount?: number
+  profileSync?: { status: string; message?: string; revision?: number }
 }
 
 export interface GuidedOnboardingState {
@@ -217,6 +218,11 @@ export const deserializeGuidedState = (value: unknown): GuidedOnboardingState | 
         channelTitle: typeof rawArtifacts.channelTitle === "string" ? rawArtifacts.channelTitle : undefined,
         channelSummary: typeof rawArtifacts.channelSummary === "string" ? rawArtifacts.channelSummary : undefined,
         sourceVideoCount: typeof rawArtifacts.sourceVideoCount === "number" && Number.isFinite(rawArtifacts.sourceVideoCount) ? rawArtifacts.sourceVideoCount : undefined,
+        profileSync: isRecord(rawArtifacts.profileSync) && typeof rawArtifacts.profileSync.status === "string" ? {
+          status: rawArtifacts.profileSync.status,
+          message: typeof rawArtifacts.profileSync.message === "string" ? rawArtifacts.profileSync.message.slice(0, 500) : undefined,
+          revision: typeof rawArtifacts.profileSync.revision === "number" ? rawArtifacts.profileSync.revision : undefined,
+        } : undefined,
       }
       : undefined
   return {
