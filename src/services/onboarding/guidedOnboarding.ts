@@ -19,6 +19,7 @@ export interface GuidedQuestionCopy {
 export interface GuidedOnboardingArtifacts {
   profile?: unknown
   gamePlan?: unknown
+  facts?: unknown
   profileSource?: "model" | "fallback"
   gamePlanSource?: "model" | "fallback"
   generatedAt?: string
