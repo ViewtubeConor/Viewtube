@@ -3,7 +3,7 @@ import { BarChart3, Check, Copy, FileText, RefreshCcw, Send, ShieldCheck, Sparkl
 import JSZip from "jszip"
 import { useBrain } from "../context/useBrain"
 import { hasGeminiKey } from "../services/gemini"
-import { assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { assertMetadataGenerationSelectable, generateVideoPublisherSeoField, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
 import {
  addAssetVariant,
  createAssetVariantGroup,
@@ -768,9 +768,12 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
             channelId: contentContext.build.channelId || null,
             projectId: contentContext.build.legacyProjectId || null,
             toolId: "video-publisher",
-            operation: "generate-package",
-            targetSlot: "title",
-            mode: "new-option",
+            scope: generatedField ? "field" : "package",
+            operationType: generatedField ? fieldOperation : "generate",
+            targetField: generatedField || null,
+            operation: generatedField ? `${fieldOperation}-${generatedField}` : "generate-package",
+            targetSlot: generatedField || "title",
+            mode: fieldOperation === "refine" ? "transform" : "new-option",
             creatorIntent: "Generate publishing metadata from the active ContentBuild package.",
             requestedSlots: ["script", "title", "thumbnail", "description", "tags"],
             sourceAssetIds: Object.values(contentContext.selectedAssets).filter(Boolean).map(asset => asset!.id),
@@ -786,36 +789,77 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         ? `public-channel:${suppliedHandle.toLowerCase()}`
         : ""
       const channelId = contentContext?.build.channelId || (authState as any)?.channelId || publicHandleIdentity
-      const generated = await generateVideoPublisherSeoPackage({
-        context: {
-          channelId,
-          channelName: channelHandle.trim() || undefined,
-          recentVideoTitles: [publishTitle].filter(Boolean),
-        },
-        instruction: "Generate the complete Video Publisher SEO package for the active video. Preserve all requested package sections and ground channel-specific claims in supplied evidence.",
-        inputs: {
-          concept: concept || publishTitle || "",
-          niche: niche || "general audience",
-          audience,
-          script: script || publishDescription,
-          videoLength,
-          channelHandle,
-          resourceLinks,
-          stats: durationStats,
-          videoFormat: formatMode === "longform" ? "Longform" : "Shorts",
-          videoTitle: publishTitle,
-        },
-        projectId: contentContext?.build.legacyProjectId || undefined,
-        contentBuildId: contentContext?.contentBuildId,
-        contextRevision: contentContext?.build.revision,
-        operationId: generationRequest?.request.operationId,
-        workflowId: generationRequest?.request.workflowId,
-      })
+      const generationContext = {
+        channelId,
+        channelName: channelHandle.trim() || undefined,
+        recentVideoTitles: [publishTitle].filter(Boolean),
+      }
+      const generationInputs = {
+        concept: concept || publishTitle || "",
+        niche: niche || "general audience",
+        audience,
+        script: script || publishDescription,
+        videoLength,
+        channelHandle,
+        resourceLinks,
+        stats: durationStats,
+        videoFormat: formatMode === "longform" ? "Longform" as const : "Shorts" as const,
+        videoTitle: publishTitle,
+      }
+      const generated = generatedField
+        ? await generateVideoPublisherSeoField({
+            context: generationContext,
+            field: generatedField,
+            operationType: fieldOperation,
+            currentValue: generatedField === "title"
+              ? publishTitle
+              : generatedField === "description"
+                ? publishDescription
+                : publishTags,
+            instruction: fieldOperation === "refine"
+              ? `Refine only the existing ${generatedField} field and preserve its factual meaning.`
+              : `Generate only new ${generatedField} field candidates for this video.`,
+            inputs: generationInputs,
+            projectId: contentContext?.build.legacyProjectId || undefined,
+            contentBuildId: contentContext?.contentBuildId,
+            contextRevision: contentContext?.build.revision,
+            operationId: generationRequest?.request.operationId,
+            workflowId: generationRequest?.request.workflowId,
+          })
+        : await generateVideoPublisherSeoPackage({
+            context: generationContext,
+            instruction: "Generate the complete Video Publisher SEO package for the active video. Preserve all requested package sections and ground channel-specific claims in supplied evidence.",
+            inputs: generationInputs,
+            projectId: contentContext?.build.legacyProjectId || undefined,
+            contentBuildId: contentContext?.contentBuildId,
+            contextRevision: contentContext?.build.revision,
+            operationId: generationRequest?.request.operationId,
+            workflowId: generationRequest?.request.workflowId,
+            scope: "package",
+            operationType: "generate",
+          })
       assertMetadataGenerationSelectable(generated.record)
-      const data = generated.output
+      const fieldOutput = "values" in generated.output ? generated.output : null
+      const data = fieldOutput ? null : generated.output
+      const fieldValues = fieldOutput?.values || []
+      const candidateResult: SeoResult = data || {
+        analysis: "",
+        filenames: { video: "", thumbnail: "" },
+        titleSets: generatedField === "title"
+          ? fieldValues.map(title => ({ title, thumbnailPrompt: "", thumbnailText: "" }))
+          : [],
+        description: generatedField === "description" ? fieldValues[0] || "" : "",
+        tags: generatedField === "tags" ? fieldValues[0] || "" : "",
+        category: "22",
+        pinnedComment: [],
+        communityPost: [],
+        shortsScript: "",
+        educationMoments: "",
+        social: { twitter: "", email: "" },
+      }
       const sourceSetId = generationRequest?.request.operationId || generated.record.id || null
       const candidateContext = {
-        result: data,
+        result: candidateResult,
         operation: fieldOperation,
         sourceSetId,
         projectId: contentContext?.build.legacyProjectId || brain.activeProjectId || null,
@@ -835,7 +879,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         ...nextCandidates,
         ...current.filter(candidate => !fieldsToRecord.includes(candidate.field)),
       ])
-      const nextCompleteSets = createPublisherMetadataCompleteSetsFromSeoResult({
+      const nextCompleteSets = generatedField ? [] : createPublisherMetadataCompleteSetsFromSeoResult({
         ...candidateContext,
         fieldCandidates: nextCandidates,
       })
@@ -845,10 +889,33 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           ...current.filter(set => set.sourceSetId !== nextCompleteSets[0].sourceSetId),
         ])
       }
-      setResult(data)
-      setSeoState({ winningTitle: data.titleSets[0].title, winningKeywords: data.tags.split(",").map((keyword) => keyword.trim()).slice(0, 5), descriptionDraft: data.description })
+      if (data) {
+        setResult(data)
+        setSeoState({ winningTitle: data.titleSets[0].title, winningKeywords: data.tags.split(",").map((keyword) => keyword.trim()).slice(0, 5), descriptionDraft: data.description })
+      }
 
-      if (contentContext && generationRequest) {
+      if (generatedField && contentContext && generationRequest) {
+        recordToolReceipt({
+          request: generationRequest.request,
+          outputAssetIds: nextCandidates.map(candidate => candidate.assetId).filter((id): id is string => Boolean(id)),
+          generationRecordId: generated.record.id,
+          versionIds: nextCandidates.map(candidate => candidate.versionId).filter((id): id is string => Boolean(id)),
+          variantGroupId: nextCandidates[0]?.variantGroupId || null,
+          relationshipIds: [],
+          traceId: generated.record.traceId,
+          promptReceipt: generated.record.promptReceipt || null,
+          summary: `Created ${nextCandidates.length} ${generatedField} candidates for the active ContentBuild.`,
+          metadata: {
+            providerPath: "creator-asset-generator",
+            assetRecordId: generated.record.id,
+            scope: "field",
+            targetField: generatedField,
+            operationType: fieldOperation,
+          },
+        })
+      }
+
+      if (contentContext && generationRequest && data) {
         const titleGroup = createAssetVariantGroup({
           contentBuildId: contentContext.contentBuildId,
           slot: "title",
