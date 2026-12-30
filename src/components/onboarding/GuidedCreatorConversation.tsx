@@ -58,7 +58,12 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
   }, [onStateChange])
 
   useEffect(() => {
-    if (!channelId || initializedFor.current === channelId) return
+    if (!channelId) {
+      setLoading(false)
+      setError("A connected YouTube channel is required to start this conversation.")
+      return
+    }
+    if (initializedFor.current === channelId) return
     initializedFor.current = channelId
     let cancelled = false
     const prepare = async () => {
@@ -69,6 +74,9 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           const saved = { ...initialState, channelId }
           if (!cancelled) {
             setSession(saved)
+            setChannelTitle(saved.artifacts?.channelTitle || account.snapshot.google.channelTitle || "your channel")
+            setChannelSummary(saved.artifacts?.channelSummary || "")
+            setSourceVideoCount(Number(saved.artifacts?.sourceVideoCount || 0))
             setQuestionSet({
               greeting: saved.greeting || "Welcome. Let's build a useful first picture of your channel.",
               nextStepLine: saved.nextStepLine || "A few quick questions will help the Brain understand what matters to you.",
@@ -142,6 +150,9 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           profileSource: built.result.source,
           gamePlanSource: built.gamePlanSource,
           generatedAt: new Date().toISOString(),
+          channelTitle,
+          channelSummary,
+          sourceVideoCount,
         },
       }
       persist(next)
