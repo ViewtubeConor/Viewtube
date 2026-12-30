@@ -28,6 +28,8 @@ import {
 import { tagSuggestionsStrategy, type TagSuggestion } from "./assetStrategies/tagSuggestions"
 import { educationalTimestampStrategy } from "./assetStrategies/educationalTimestamps"
 import { findVideoPackageByProject } from "../video-package/VideoPackageRepository"
+import { getContentBuild } from "../asset-engine/ContentBuildRepository"
+import { assertContentBuildCapability } from "../asset-engine/ContentBuildCapabilities"
 import type { SeoResult } from "../../types"
 import {
  communityPostStrategy,
@@ -261,6 +263,44 @@ export const assertVideoPackageIdentityCurrent = (input: {
  ) {
   throw new Error("Metadata generation context is stale: the active Video Package identity or revision changed. Refresh the package and try again.")
  }
+}
+
+/** Revalidate canonical identity immediately before candidate promotion or handoff. */
+export const assertMetadataGenerationContextCurrent = (record: Pick<AssetRecord, 
+ | "channelId"
+ | "projectId"
+ | "contentBuildId"
+ | "contextRevision"
+ | "videoPackageId"
+ | "videoPackageVersion"
+ | "videoPackageContentBuildRevision"
+ | "videoId"
+>): void => {
+ if (record.contentBuildId || record.contextRevision !== undefined) {
+  if (!record.contentBuildId || record.contextRevision === undefined) {
+   throw new Error("Metadata generation is missing its canonical ContentBuild identity or revision.")
+  }
+  const build = getContentBuild(record.contentBuildId)
+  if (!build) throw new Error("Metadata generation context is stale: the ContentBuild no longer exists.")
+  if (build.channelId && build.channelId !== record.channelId) {
+   throw new Error("Metadata generation context is stale: the channel identity changed.")
+  }
+  if (record.projectId && build.legacyProjectId && record.projectId !== build.legacyProjectId) {
+   throw new Error("Metadata generation context is stale: the Project identity changed.")
+  }
+  if (build.revision !== record.contextRevision) {
+   throw new Error(`Metadata generation context is stale: ContentBuild revision changed from ${record.contextRevision} to ${build.revision}.`)
+  }
+  assertContentBuildCapability(build, "generate")
+ }
+ assertVideoPackageIdentityCurrent({
+  projectId: record.projectId,
+  contentBuildId: record.contentBuildId,
+  videoPackageId: record.videoPackageId,
+  videoPackageVersion: record.videoPackageVersion,
+  videoPackageContentBuildRevision: record.videoPackageContentBuildRevision,
+  videoId: record.videoId,
+ })
 }
 
 /** Generate the full Video Publisher SEO package through the shared asset governance path. */
