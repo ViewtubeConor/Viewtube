@@ -192,6 +192,11 @@ export interface AssetRecord<TOutput = unknown> {
  scope?: AssetRequestScope
  operationType?: AssetOperationType
  targetField?: string | null
+ /** Optional canonical Video Package identity captured for scoped metadata generation. */
+ videoPackageId?: string | null
+ videoPackageVersion?: number
+ videoPackageContentBuildRevision?: number
+ videoId?: string | null
  projectId?: string
  /** Canonical lifecycle and orchestration identity carried from the request. */
  contentBuildId?: string
