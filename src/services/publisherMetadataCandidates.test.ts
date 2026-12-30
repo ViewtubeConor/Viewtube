@@ -8,6 +8,7 @@ import {
   applyPublisherMetadataCompleteSetToWorkingInputs,
   connectedCompleteSetForCandidate,
   createPublisherMetadataCandidatesFromSeoResult,
+  createPublisherMetadataCandidatesFromValues,
   createPublisherMetadataCompleteSetsFromSeoResult,
   estimatePublisherMetadataCandidateScores,
   listPublisherMetadataCandidates,
@@ -69,6 +70,23 @@ describe("Publisher metadata candidates", () => {
     })
   })
 
+  it("preserves every candidate returned by a field-scoped generator", () => {
+    const candidates = createPublisherMetadataCandidatesFromValues({
+      field: "description",
+      values: ["First field-only description", "Second field-only description", "Third field-only description"],
+      operation: "refine",
+      operationId: "field-op-1",
+      workflowId: "field-workflow-1",
+    })
+
+    expect(candidates.map(candidate => candidate.value)).toEqual([
+      "First field-only description",
+      "Second field-only description",
+      "Third field-only description",
+    ])
+    expect(candidates.every(candidate => candidate.field === "description")).toBe(true)
+    expect(candidates.every(candidate => candidate.provenance.operation === "refine")).toBe(true)
+  })
   it("marks every score payload as an estimate", () => {
     const scores = estimatePublisherMetadataCandidateScores("tags", "one, two, two, three")
     expect(scores.estimate).toBe(true)
