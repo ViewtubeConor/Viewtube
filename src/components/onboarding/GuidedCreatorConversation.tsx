@@ -124,7 +124,9 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
   const gamePlan = session?.artifacts?.gamePlan as GuidedGamePlan | undefined
   const facts = session?.artifacts?.facts as {
     videoCount?: number; uploadsLast30d?: number; daysSinceLastUpload?: number | null;
-    trajectory?: string; topVideos?: Array<{ videoId: string; title: string; views?: number; thumbnailUrl?: string }>;
+    trajectory?: string;
+    channelStats?: { lifetimeViews: number | null; subscribers: number | null; totalVideos: number | null };
+    topVideos?: Array<{ videoId: string; title: string; views?: number; thumbnailUrl?: string }>;
     recentVideos?: Array<{ videoId: string; title: string; views?: number; thumbnailUrl?: string }>;
   } | undefined
 
@@ -145,7 +147,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
         profileId: built.result.profile.id,
         artifacts: {
           profile: built.result.profile,
-          facts: built.result.facts,
+          facts: { ...built.result.facts, channelStats: built.channelStats },
           gamePlan: built.gamePlan,
           profileSource: built.result.source,
           gamePlanSource: built.gamePlanSource,
@@ -233,11 +235,18 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-lg border border-slate-700 bg-slate-800/70 p-3">
-            <p className="text-xs text-slate-400">Recent uploads · 30 days</p>
-            <p className="mt-1 text-2xl font-semibold text-white">{facts?.uploadsLast30d ?? "—"}</p>
-          </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {[
+            { label: "Subscribers", value: facts?.channelStats?.subscribers },
+            { label: "Lifetime views", value: facts?.channelStats?.lifetimeViews },
+            { label: "Channel videos", value: facts?.channelStats?.totalVideos ?? facts?.videoCount },
+            { label: "Recent uploads · 30 days", value: facts?.uploadsLast30d },
+          ].map(metric => (
+            <div key={metric.label} className="rounded-lg border border-slate-700 bg-slate-800/70 p-3">
+              <p className="text-xs text-slate-400">{metric.label}</p>
+              <p className="mt-1 text-xl font-semibold text-white">{typeof metric.value === "number" ? metric.value.toLocaleString() : "—"}</p>
+            </div>
+          ))}
           <div className="rounded-lg border border-slate-700 bg-slate-800/70 p-3">
             <p className="text-xs text-slate-400">Channel trajectory</p>
             <p className="mt-1 text-lg font-semibold capitalize text-white">{(facts?.trajectory || "insufficient data").replace(/_/g, " ")}</p>
