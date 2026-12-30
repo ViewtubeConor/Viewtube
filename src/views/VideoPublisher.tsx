@@ -811,7 +811,8 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         operationId: generationRequest?.request.operationId,
         workflowId: generationRequest?.request.workflowId,
       })
-      assertMetadataGenerationSelectable(generated.record)\n      const data = generated.output
+      assertMetadataGenerationSelectable(generated.record)
+      const data = generated.output
       const sourceSetId = generationRequest?.request.operationId || generated.record.id || null
       const candidateContext = {
         result: data,
