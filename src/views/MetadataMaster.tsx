@@ -255,7 +255,8 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         operationId: generationOperationId,
         workflowId: "workflow:metadata-master:" + generationOperationId,
       })
-      assertMetadataGenerationSelectable(generatedAsset.record)\n      const result = generatedAsset.output
+      assertMetadataGenerationSelectable(generatedAsset.record)
+      const result = generatedAsset.output
 
       const generated = packageFromSeoResult(result, {
         goal,
