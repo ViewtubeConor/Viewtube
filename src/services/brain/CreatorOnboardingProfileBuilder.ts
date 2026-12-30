@@ -24,6 +24,7 @@ export interface ProfileVideoFact {
   publishedAt?: string
   format?: "short" | "long" | string
   views?: number
+  performanceScore?: number
   avgViewDurationSec?: number
   ctrPercent?: number
   impressions?: number
@@ -80,7 +81,10 @@ export const computeDeterministicFacts = (input: ProfileBuilderInput, nowMs = Da
   const latest = dated.length ? Math.max(...dated.map(t)) : null
   const withViews = vids.filter(v => typeof v.views === "number") as (ProfileVideoFact & { views: number })[]
   const med = median(withViews.map(v => v.views))
-  const sorted = [...withViews].sort((a, b) => b.views - a.views)
+  const sorted = [...withViews].sort((a, b) =>
+    (Number.isFinite(b.performanceScore) ? b.performanceScore as number : b.views) -
+    (Number.isFinite(a.performanceScore) ? a.performanceScore as number : a.views),
+  )
   const recentVideos = [...dated].sort((a, b) => Date.parse(b.publishedAt as string) - Date.parse(a.publishedAt as string)).slice(0, 10)
   const formatted = vids.filter(v => v.format)
 
