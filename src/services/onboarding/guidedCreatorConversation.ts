@@ -470,6 +470,9 @@ export const buildGuidedCreatorProfile = async (input: {
       ...result.profile.trajectory.claim.evidenceIds,
     ]),
   })
+  // ChannelContextProfile remains the canonical reusable creator context. The onboarding
+  // artifact is only the resumable first-read report; edits are persisted through its
+  // existing revisioned sync client and are never described as durable while queued.
   let profileSync: CreatorProfileSyncResult = { status: "error", message: "The canonical channel context has not been synced." }
   try {
     const syncClient = createCreatorProfileSyncClient()
