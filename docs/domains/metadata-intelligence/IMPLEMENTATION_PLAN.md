@@ -272,14 +272,15 @@ Keep legacy `SeoResult` consumers source-compatible. Field-scoped requests must 
 - Added `assertMetadataGenerationSelectable` in `src/services/brain/creatorAssets.ts`; only `delivered` and `delivered_with_warnings` can proceed. Review reasons are included in the diagnostic error.
 - Applied the eligibility gate before Publisher consumes generated output and before Metadata Master creates package options.
 - Added a backwards-compatible `scope`, `operationType` and `targetField` contract to the shared GenerationWorkflow request/context manifest and AssetGenerator request/result record. Existing callers may omit these optional fields.
+- Captured optional Video Package ID, version, ContentBuild revision and video ID alongside Project, channel, ContentBuild ID and ContentBuild revision. The shared creatorAssets entry points validate the Video Package identity before and after provider generation.
 - Added a dedicated field strategy with a field-specific schema, prompt and rubric for title, description and tags. Field operations now generate only the requested field's candidates; they do not call the complete-package strategy.
 - Publisher resolves only the script plus targeted field context for field actions, records only that field's candidate versions and receipt, and leaves working values untouched until the creator explicitly applies a candidate.
 - Package generation remains on the existing `SeoResult` path. Metadata Master explicitly marks its request as package-scoped.
 - Added focused tests for review eligibility, field strategy prompts/rubrics, field candidate mapping and GenerationWorkflow field-scope identity/revision propagation.
 
 ### Remaining PR 1 work
-1. Revalidate ContentBuild/channel/project identity and revision immediately before candidate persistence and receipt creation; stale context must fail closed.
-2. Audit every candidate, versioned-asset, complete-set, saved-option and handoff promotion boundary, including consumers outside the two primary views.
+1. Audit every candidate, versioned-asset, complete-set, saved-option and handoff promotion boundary, including consumers outside the known package-generator call sites and any direct AssetGenerator consumers.
+2. Add a race regression where ContentBuild or Video Package identity changes while the provider is in flight, and verify no output can be promoted.
 3. Ensure repair failure and malformed output retain useful diagnostics and cannot be promoted through alternate entry points.
 4. Add regression coverage for Publisher field-action manual-edit preservation, package traceability, malformed output, failed repair, stale context and Metadata Master parity.
 5. Execute focused Vitest tests, typecheck, build and all required CI checks on the latest branch commit.
