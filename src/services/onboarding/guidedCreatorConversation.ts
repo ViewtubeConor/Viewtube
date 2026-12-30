@@ -163,7 +163,7 @@ export const validateGuidedQuestionCopy = (
     typeof raw.nextStepLine === "string" && Boolean(clean(raw.nextStepLine)) &&
     validQuestions.length === expected.length &&
     ids.length === new Set(ids).size &&
-    expected.every(id => ids.includes(id)) &&
+    expected.every((id, index) => ids[index] === id) &&
     validQuestions.every(question =>
       question.text.length > 0 && question.text.length <= 220 &&
       question.evidenceIds.every(id => knownEvidenceIds.has(id)),
@@ -206,6 +206,14 @@ export const prepareGuidedQuestions = async (input: {
     ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
     ...(snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
     ...(snapshot.knowledgeModel?.audience || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.topicClusters || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.contentFormats || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.successDrivers || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     `channel:${input.channelId}`,
   ])
   const hints = evidenceHints(snapshot.knowledgeModel, input.channelId)
@@ -265,7 +273,20 @@ export const buildGuidedCreatorProfile = async (input: {
     findings: analytics.findings,
     answers: input.answers,
     questionText: input.questionText,
-    knownEvidenceIds: (snapshot.evidencePacket?.evidence || []).map(item => item.id),
+    knownEvidenceIds: [
+      ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
+      ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.topicClusters || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.contentFormats || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.audience || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.successDrivers || []).flatMap(item => item.evidenceIds || []),
+      ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
+    ],
     audienceEvidence: snapshot.evidencePacket?.audienceEvidence as BrainAudienceEvidencePacket | undefined,
   })
   const gamePlan = await buildGuidedGamePlan({
@@ -278,6 +299,7 @@ export const buildGuidedCreatorProfile = async (input: {
       `channel:${input.channelId}`,
       ...videoFacts.map(video => `video:${video.videoId}`),
       ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
+      ...analytics.findings.flatMap(finding => [finding.id, ...finding.evidenceRefs]),
       ...result.profile.goals.evidenceIds,
       ...result.profile.channel.evidenceIds,
       ...result.profile.contentStyle.evidenceIds,
