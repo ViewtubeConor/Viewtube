@@ -198,7 +198,6 @@ export const generatePinnedCommentDraft = async (input: {
  const operationId = typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
   ? `pinned-comment:${crypto.randomUUID()}`
   : `pinned-comment:${Date.now()}:${Math.random().toString(36).slice(2)}`
- assertVideoPackageIdentityCurrent(input)
  const evidence = buildChannelAssetEvidence({
   ...input.context,
   recentVideoTitles: [videoTitle, ...(input.context.recentVideoTitles || [])],
@@ -296,6 +295,7 @@ export const generateVideoPublisherSeoPackage = async (input: {
  if (!input.context.channelId.trim()) {
   throw new Error("Connect a YouTube channel before generating governed publishing metadata.")
  }
+ assertVideoPackageIdentityCurrent(input)
  const evidence = buildChannelAssetEvidence({
   ...input.context,
   recentVideoTitles: input.inputs.videoTitle
