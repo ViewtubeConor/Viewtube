@@ -227,6 +227,7 @@ export const prepareGuidedQuestions = async (input: {
   const selected = selectGuidedQuestions(confidences, 4).map(question => ({ id: question.id, canonicalText: question.title }))
   const knownEvidenceIds = new Set([
     ...(matchedPacket?.evidence || []).map(item => item.id),
+    ...(matchedPacket?.audienceAnalytics || []).map(item => item.id),
     ...(matchedKnowledge?.niche || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.contentPillars || []).flatMap(item => item.evidenceIds || []),
@@ -240,7 +241,10 @@ export const prepareGuidedQuestions = async (input: {
     ...(matchedKnowledge?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     `channel:${input.channelId}`,
   ])
-  const hints = evidenceHints(matchedKnowledge, input.channelId)
+  const hints = [
+    ...evidenceHints(matchedKnowledge, input.channelId),
+    ...(matchedPacket?.audienceAnalytics || []).map(item => ({ text: `${item.label}: ${item.summary}`, evidenceId: item.id, confidence: "high" as const })),
+  ]
   const fallback = createFallbackGuidedQuestions(selected)
   let questions: GuidedQuestionSet = {
     greeting: `Welcome${input.creatorName ? `, ${input.creatorName}` : ""}. I've started getting to know ${channelTitle}.`,
