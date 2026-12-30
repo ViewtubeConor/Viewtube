@@ -36,7 +36,6 @@ export const createPublisherMetadataFieldStrategy = (
   outputSchemaVersion: `publisher-metadata-${field}-field-v1`,
   evidenceClasses: ["channel_profile", "top_videos"],
   schema,
-  tools: [{ googleSearch: {} }],
   buildTaskInstruction: (request: AssetRequest, evidence: AssetEvidence) => {
     const operation = request.operationType || "generate"
     const currentValue = readInput(request, "currentValue")
