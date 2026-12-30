@@ -51,6 +51,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
   const [loading, setLoading] = useState(true)
   const [generating, setGenerating] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const autoResumeAttempted = useRef(false)
 
   const persist = useCallback((next: GuidedOnboardingState) => {
     setSession(next)
@@ -163,6 +164,17 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
       setGenerating(false)
     }
   }, [channelId, persist])
+
+  useEffect(() => {
+    if (!session || generating || autoResumeAttempted.current) return
+    const needsResume =
+      (session.step === "questions" && questionsComplete(session)) ||
+      session.step === "profile" ||
+      (session.step === "report" && (!profile || !gamePlan))
+    if (!needsResume) return
+    autoResumeAttempted.current = true
+    void generateReport({ ...session, step: "questions" })
+  }, [gamePlan, generateReport, generating, profile, session])
 
   const submitAnswer = useCallback((value: string, skipped = false) => {
     if (!session || !currentQuestion || generating) return
