@@ -63,6 +63,7 @@ export interface GuidedProfileBuild {
   result: ProfileBuildResult
   gamePlan: GuidedGamePlan
   gamePlanSource: "model" | "fallback"
+  channelStats: { lifetimeViews: number | null; subscribers: number | null; totalVideos: number | null }
 }
 
 const asRecord = (value: unknown): Record<string, any> =>
@@ -290,11 +291,17 @@ export const buildGuidedCreatorProfile = async (input: {
   const cacheMatches = clean(rawProfile.id || rawProfile.channelId || cache.channelId) === input.channelId
   const syncMatches = clean(vt.channelId) === input.channelId
   const profile = cacheMatches ? rawProfile : {}
+  const lifetimeSummary = cacheMatches ? asRecord(cache.channelLifetimeSummary) : {}
   const snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
   const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
   const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
   const videoFacts = collectVideoFacts(input.channelId)
   const analytics = buildCurrentCanonicalAnalyticsInsights({ channelId: input.channelId })
+  const channelStats = {
+    lifetimeViews: metric(profile, "viewCount", "views", "lifetimeViews") ?? metric(lifetimeSummary, "lifetimeViews", "views"),
+    subscribers: metric(profile, "subscriberCount", "subscribers", "currentSubscribers") ?? metric(lifetimeSummary, "currentSubscribers", "subscribers"),
+    totalVideos: metric(profile, "videoCount", "totalVideos") ?? metric(lifetimeSummary, "videoCount", "totalVideos"),
+  }
   const result = await buildCreatorOnboardingProfile({
     channelId: input.channelId,
     channelTitle: clean(profile.title || profile.name || (syncMatches ? vt.channelName : "")) || undefined,
@@ -343,7 +350,7 @@ export const buildGuidedCreatorProfile = async (input: {
       ...result.profile.trajectory.claim.evidenceIds,
     ]),
   })
-  return { result, gamePlan: gamePlan.value, gamePlanSource: gamePlan.source }
+  return { result, gamePlan: gamePlan.value, gamePlanSource: gamePlan.source, channelStats }
 }
 
 const validateGuidedGamePlan = (
