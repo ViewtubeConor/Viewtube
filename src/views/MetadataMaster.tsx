@@ -34,6 +34,7 @@ import {
 } from "../components/subtoolbox/SubToolboxPrimitives"
 import { useBrain } from "../context/useBrain"
 import { assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { findVideoPackageByProject } from "../services/video-package/VideoPackageRepository"
 import { resolveWorkspaceContentBuildToolContext } from "../services/asset-engine/ToolContext"
 import {
   applyMetadataSetVariant,
@@ -191,6 +192,9 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         "metadata-master",
         ["title", "thumbnail", "description", "tags", "category"],
       )
+      const activeVideoPackage = workspaceContext?.build.legacyProjectId
+        ? findVideoPackageByProject(workspaceContext.build.legacyProjectId, workspaceContext.contentBuildId)
+        : null
       const historicalContext = workspaceContext ? resolveHistoricalMetadataContext({
         contentBuildId: workspaceContext.contentBuildId,
         videoId: publishedVideoId || workspaceContext.build.youtube?.videoId || "",
@@ -257,6 +261,10 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         scope: "package",
         operationType: "generate",
         targetField: null,
+        videoPackageId: activeVideoPackage?.id || null,
+        videoPackageVersion: activeVideoPackage?.version,
+        videoPackageContentBuildRevision: activeVideoPackage?.contentBuildRevision,
+        videoId: activeVideoPackage?.videoId || workspaceContext?.build.youtube?.videoId || null,
       })
       assertMetadataGenerationSelectable(generatedAsset.record)
       const result = generatedAsset.output
