@@ -40,7 +40,7 @@ describe("guided onboarding", () => {
     expect(selectGuidedQuestions([], 1).length).toBe(2)
     expect(selectGuidedQuestions([], 20).length).toBe(6)
   })
-  it("skips questions evidence already answers",
+  it("skips questions evidence already answers", () => {
     const q = selectGuidedQuestions([{ questionId: "primary_niche", confidence: "high" }])
     expect(q.find(x => x.id === "primary_niche")).toBeUndefined()
   })
