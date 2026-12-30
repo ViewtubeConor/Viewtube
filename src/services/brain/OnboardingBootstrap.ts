@@ -526,6 +526,7 @@ const buildEvidencePacket = (
     .sort((left, right) => toNumber(right.views) - toNumber(left.views))
     .slice(0, 4)
   const formatShare = (value: unknown): string => {
+    if (value === null || value === undefined || value === "") return ""
     const parsed = Number(value)
     return Number.isFinite(parsed) ? `${parsed.toFixed(1)}%` : ""
   }
