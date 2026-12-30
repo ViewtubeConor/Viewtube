@@ -761,7 +761,9 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
       const contentContext = resolveWorkspaceContentBuildToolContext(
         brain,
         "video-publisher",
-        ["script", "title", "thumbnail", "description", "tags"],
+        generatedField
+          ? ["script", generatedField]
+          : ["script", "title", "thumbnail", "description", "tags"],
       )
       const generationRequest = contentContext
         ? prepareGenerationRequest({
@@ -787,7 +789,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
             outputSpec: generatedField
               ? { field: generatedField, candidateCount: 3, fieldOnly: true }
               : { titleCandidates: 6, description: true, tags: true },
-            parentAssetId: contentContext.selectedAssets.title?.id || null,
+            parentAssetId: contentContext.selectedAssets[generatedField || "title"]?.id || null,
           })
         : null
 
