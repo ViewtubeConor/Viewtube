@@ -4,6 +4,7 @@ import {
   createFallbackGuidedQuestions,
   validateGuidedGamePlan,
   validateGuidedQuestionCopy,
+  mapGuidedProfileToChannelContext,
 } from "./guidedCreatorConversation"
 
 describe("guided creator conversation contracts", () => {
@@ -63,6 +64,46 @@ describe("guided creator conversation contracts", () => {
     }))
     expect(validateGuidedGamePlan({ summaryLine: "Start here.", steps, limitations: [] }, new Set(["channel:UC1"])).ok).toBe(true)
     expect(validateGuidedGamePlan({ summaryLine: "Start here.", steps: steps.slice(0, 2), limitations: [] }, new Set(["channel:UC1"])).ok).toBe(false)
+  })
+
+  it("maps creator answers into the canonical channel context without overwriting unrelated saved preferences", () => {
+    const mapped = mapGuidedProfileToChannelContext({
+      channelId: "UC1",
+      channelTitle: "History Workshop",
+      channelDescription: "Military history explained.",
+      profile: {
+        id: "profile-1", channelId: "UC1", createdAt: "2026-12-30",
+        creatorType: { text: "Military history creator", evidenceIds: ["channel:UC1"], confidence: "high", isHypothesis: false },
+        channel: { text: "A channel about military history", evidenceIds: ["channel:UC1"], confidence: "high", isHypothesis: false },
+        contentStyle: { text: "Narrated historical explainers", evidenceIds: ["video:best"], confidence: "medium", isHypothesis: false },
+        audience: { text: "History enthusiasts", evidenceIds: ["channel:UC1"], confidence: "medium", isHypothesis: false },
+        goals: { text: "You said your main goal is: grow a loyal audience", evidenceIds: ["answer:primary_goal"], confidence: "high", isHypothesis: false },
+        recentActivity: [], inferredReasons: [],
+        trajectory: { label: "insufficient_data", claim: { text: "Not enough data.", evidenceIds: ["channel:UC1"], confidence: "low", isHypothesis: false } },
+        userCorrections: [],
+      },
+      answers: [
+        { questionId: "primary_goal", value: "Build a sustainable audience", answeredAt: "2026-12-30" },
+        { questionId: "ideal_viewer", value: "Curious adults who love military history", answeredAt: "2026-12-30" },
+        { questionId: "brand_voice", value: "Clear, cinematic, historically rigorous", answeredAt: "2026-12-30" },
+        { questionId: "blocked_themes", value: "", answeredAt: "2026-12-30", skipped: true },
+      ],
+      existingProfile: {
+        identity: { niche: "Existing niche", competitors: ["Channel A"] },
+        goals: { primaryGoal: "Old goal", priorityRanking: ["retention"] },
+        audience: { idealViewer: "Old audience" },
+        content: { types: ["Long-form"], blockedThemes: ["politics"], biggestWeakness: "Packaging" },
+        brand: { voice: "Old voice", creativity: 7 },
+        intelligence: { sources: ["settings"], capabilities: ["analytics"] },
+      },
+      topVideoTitle: "The Battle of Austerlitz",
+    })
+    expect(mapped.identity).toMatchObject({ name: "History Workshop", description: "Military history explained.", niche: "Existing niche", competitors: ["Channel A"] })
+    expect(mapped.goals).toMatchObject({ primaryGoal: "Build a sustainable audience", priorityRanking: ["retention"] })
+    expect(mapped.audience.idealViewer).toBe("Curious adults who love military history")
+    expect(mapped.brand.voice).toBe("Clear, cinematic, historically rigorous")
+    expect(mapped.content).toMatchObject({ types: ["Long-form"], blockedThemes: ["politics"], biggestWeakness: "Packaging", mostSuccessfulVideo: "The Battle of Austerlitz" })
+    expect(mapped.intelligence.capabilities).toEqual(["analytics"])
   })
 
   it("ranks top videos by the shared multi-signal performance score when available", () => {
