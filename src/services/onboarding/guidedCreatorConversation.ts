@@ -185,11 +185,12 @@ export const prepareGuidedQuestions = async (input: {
   creatorName?: string
 }): Promise<{ questions: GuidedQuestionSet; channelTitle: string; channelSummary: string; evidencePacketId: string | null; syncStatus: "complete" | "partial" | "failed"; sourceVideoCount: number }> => {
   let snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
-  if (!snapshot.evidencePacket || snapshot.run?.status !== "complete") {
-    snapshot = await runFirstRunBrainOnboardingBootstrap({
+  if (!snapshot.evidencePacket || snapshot.run?.status !== "complete" || snapshot.run.channelId !== input.channelId) {
+    const candidate = await runFirstRunBrainOnboardingBootstrap({
       source: "auth_boot",
       confirmCommentRead: readFirstRunCommentConsent(),
     })
+    if (candidate.run?.channelId === input.channelId) snapshot = candidate
   }
 
   const cache = asRecord(readYouTubeAnalyticsCache())
@@ -197,10 +198,14 @@ export const prepareGuidedQuestions = async (input: {
   const channelProfile = asRecord(cache.profile || cache.channelBaseline)
   const cacheMatches = clean(channelProfile.id || channelProfile.channelId || cache.channelId) === input.channelId
   const syncMatches = clean(vt.channelId) === input.channelId
+  const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
+  const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
+  const matchedPacket = snapshotMatches ? snapshot.evidencePacket : null
   const channelTitle = clean((cacheMatches ? channelProfile.title || channelProfile.name : "") || (syncMatches ? vt.channelName : "")) || "your channel"
   const channelSummary = snapshotMatches && snapshot.toolContextPack?.channelId === input.channelId && snapshot.toolContextPack.summary
     ? snapshot.toolContextPack.summary
     : matchedKnowledge?.summary || clean((cacheMatches ? channelProfile.description || channelProfile.snippet?.description : "") || (syncMatches ? vt.channelDescription : ""))
+
   const modelConfidence = (items: Array<{ confidence: "high" | "medium" | "low" }> | undefined) =>
     items?.[0]?.confidence || "low"
   const confidences = [
@@ -209,17 +214,14 @@ export const prepareGuidedQuestions = async (input: {
     { questionId: "most_successful_video", confidence: matchedKnowledge?.topEvidenceVideos?.length ? "high" as const : "none" as const, source: "analytics" as const },
   ]
   const selected = selectGuidedQuestions(confidences, 4).map(question => ({ id: question.id, canonicalText: question.title }))
-  const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
-  const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
-  const matchedPacket = snapshotMatches ? snapshot.evidencePacket : null
   const knownEvidenceIds = new Set([
     ...(matchedPacket?.evidence || []).map(item => item.id),
     ...(matchedKnowledge?.niche || []).flatMap(item => item.evidenceIds || []),
-    ...(matchedKnowledge?.contentPillars || []).flatMap(item => item.evidenceIds || []),
-    ...(matchedKnowledge?.audience || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.contentPillars || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.topicClusters || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.contentFormats || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.audience || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
     ...(matchedKnowledge?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
@@ -261,7 +263,9 @@ export const prepareGuidedQuestions = async (input: {
   }
 
   const sourceVideoCount = matchedPacket?.sourceCounts.videos || 0
-  const syncStatus = snapshotMatches && snapshot.run?.status === "complete" && sourceVideoCount > 0 ? "complete" : snapshotMatches && snapshot.run?.status === "complete" ? "partial" : "failed"
+  const syncStatus = snapshotMatches && snapshot.run?.status === "complete" && sourceVideoCount > 0
+    ? "complete"
+    : snapshotMatches && snapshot.run?.status === "complete" ? "partial" : "failed"
   return { questions, channelTitle, channelSummary, evidencePacketId: matchedPacket?.id || null, syncStatus, sourceVideoCount }
 }
 
