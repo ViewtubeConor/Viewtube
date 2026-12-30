@@ -121,6 +121,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
   const profile = session?.artifacts?.profile as CreatorOnboardingProfile | undefined
   const gamePlan = session?.artifacts?.gamePlan as GuidedGamePlan | undefined
   const audienceAnalytics = session?.artifacts?.audienceAnalytics as Array<{ id: string; label: string; summary: string; confidence: string }> | undefined
+  const profileSync = session?.artifacts?.profileSync as { status: string; message?: string; revision?: number } | undefined
   const facts = session?.artifacts?.facts as {
     videoCount?: number; uploadsLast30d?: number; daysSinceLastUpload?: number | null;
     trajectory?: string;
@@ -148,6 +149,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           profile: built.result.profile,
           facts: { ...built.result.facts, channelStats: built.channelStats },
           audienceAnalytics: built.audienceAnalytics,
+          profileSync: built.profileSync,
           gamePlan: built.gamePlan,
           profileSource: built.result.source,
           gamePlanSource: built.gamePlanSource,
@@ -306,6 +308,20 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
             </div>
           </div>
         ) : null}
+
+        <div className="rounded-lg border border-slate-700 bg-slate-800/50 p-3">
+          <h2 className="text-xs font-semibold text-slate-100">Channel context sync</h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-300">
+            {profileSync?.status === "synced"
+              ? `Your creator profile is saved to the channel's shared Brain context (revision ${profileSync.revision ?? "current"}).`
+              : profileSync?.status === "queued" || profileSync?.status === "offline"
+                ? "Your channel context update is saved locally and queued for sync."
+                : profileSync?.status === "conflict"
+                  ? "A newer channel context exists. Your guided profile is preserved here and needs conflict review before replacing it."
+                  : "Your guided profile is preserved in onboarding, but the shared channel context has not confirmed a sync yet."}
+          </p>
+          {profileSync?.message && <p className="mt-1 text-[10px] text-slate-500">{profileSync.message}</p>}
+        </div>
 
         <div className="space-y-3">
           <div>
