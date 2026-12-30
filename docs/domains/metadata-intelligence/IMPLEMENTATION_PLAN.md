@@ -305,4 +305,4 @@ Still required before PR 1 can merge:
 - Add explicit regression tests for manual-value preservation and package-versus-field scope, and verify legacy `SeoResult` consumers.
 - Pass the full required release gates. Existing repository-wide failures must be separated from any regression introduced by this branch.
 
-The current branch is based directly on the repository default branch. The earlier stacked PR #364 was merged into its post-merge feature branch, not the default branch; PR #366 is the current clean review path and remains draft pending fresh verification.
+The current corrective branch is based on the repository default branch after PR #366 merged an incomplete earlier snapshot. That merge included the new field-generator entry point but omitted its strategy module and left Publisher field actions on the full-package path. This follow-up PR restores buildability and completes the field-only Publisher route; it remains draft pending fresh verification.
