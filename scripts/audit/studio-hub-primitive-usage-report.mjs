@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildStudioHubComponentInventory } from "./studio-hub-component-import-inventory.mjs";
+import { buildInventory } from "./studio-hub-component-import-inventory.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
@@ -12,13 +12,13 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+/** Works with both the recovery stub inventory and the full main analyzer shape. */
 export function buildPrimitiveUsageReport(inventory) {
   const components = (inventory.components ?? []).map((component) => {
-    const jsxOccurrences = (component.importLocations ?? []).reduce(
-      (sum, loc) => sum + (loc.jsxCount ?? 0),
-      0,
-    );
-    const importingFiles = new Set((component.importedBy ?? []).concat(component.renderedIn ?? [])).size;
+    const locations = component.importLocations ?? [];
+    const jsxOccurrences = locations.reduce((sum, loc) => sum + (loc.jsxCount ?? 0), 0);
+    const importingFiles =
+      new Set(locations.map((location) => location.file)).size || (component.importedBy ?? []).length;
     const toolboxCount = (inventory.toolboxRoots ?? []).filter((root) =>
       (root.components ?? []).some((item) => item.id === component.id || item.name === component.name),
     ).length;
@@ -30,11 +30,36 @@ export function buildPrimitiveUsageReport(inventory) {
       jsxOccurrences,
       importingFiles,
       toolboxCount,
+      importLocations: locations,
     };
   });
 
+  // Fallback when only the recovery stub is present (no components array)
+  if (!components.length && Array.isArray(inventory.files)) {
+    const tagCounts = new Map();
+    for (const file of inventory.files) {
+      for (const tag of file.jsxComponents ?? []) {
+        tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+      }
+    }
+    for (const [name, jsxOccurrences] of [...tagCounts.entries()].sort()) {
+      components.push({
+        id: name,
+        name,
+        category: "component-other",
+        sourceFile: "",
+        jsxOccurrences,
+        importingFiles: 0,
+        toolboxCount: 0,
+        importLocations: [],
+      });
+    }
+  }
+
   const byCategory = (category) =>
-    components.filter((item) => item.category === category).sort((a, b) => b.jsxOccurrences - a.jsxOccurrences || a.name.localeCompare(b.name));
+    components
+      .filter((item) => item.category === category)
+      .sort((a, b) => b.jsxOccurrences - a.jsxOccurrences || a.name.localeCompare(b.name));
 
   const buttons = byCategory("button");
   const dropdowns = byCategory("dropdown-menu");
@@ -49,12 +74,10 @@ export function buildPrimitiveUsageReport(inventory) {
 
   const table = (rows) => {
     if (!rows.length) return "_No components in this category._\n";
-    const header = "| Name | JSX occurrences | Importing files | Toolbox appearances |\n| --- | ---: | ---: | ---: |";
+    const header =
+      "| Name | JSX occurrences | Importing files | Toolbox appearances |\n| --- | ---: | ---: | ---: |";
     const body = rows
-      .map(
-        (row) =>
-          `| ${row.name} | ${row.jsxOccurrences} | ${row.importingFiles} | ${row.toolboxCount} |`,
-      )
+      .map((row) => `| ${row.name} | ${row.jsxOccurrences} | ${row.importingFiles} | ${row.toolboxCount} |`)
       .join("\n");
     return `${header}\n${body}\n`;
   };
@@ -78,7 +101,7 @@ function writeReports(report) {
   const md = [
     "# Studio Hub primitive usage report",
     "",
-    `Generated from the Studio Hub component import inventory.`,
+    "Generated from the Studio Hub component import inventory.",
     "",
     "## Summary",
     "",
@@ -102,7 +125,7 @@ function writeReports(report) {
 }
 
 async function main() {
-  const inventory = await buildStudioHubComponentInventory(ROOT);
+  const inventory = buildInventory(ROOT);
   const report = buildPrimitiveUsageReport(inventory);
   const paths = writeReports(report);
   console.log(`Wrote ${paths.jsonPath}`);
@@ -112,7 +135,7 @@ async function main() {
   );
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith("studio-hub-primitive-usage-report.mjs")) {
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   main().catch((error) => {
     console.error(error);
     process.exitCode = 1;
