@@ -765,6 +765,9 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           ? ["script", generatedField]
           : ["script", "title", "thumbnail", "description", "tags"],
       )
+      const activeVideoPackage = contentContext?.build.legacyProjectId
+        ? findVideoPackageByProject(contentContext.build.legacyProjectId, contentContext.contentBuildId)
+        : null
       const generationRequest = contentContext
         ? prepareGenerationRequest({
             contentBuildId: contentContext.contentBuildId,
@@ -774,6 +777,10 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
             scope: generatedField ? "field" : "package",
             operationType: generatedField ? fieldOperation : "generate",
             targetField: generatedField || null,
+            videoPackageId: activeVideoPackage?.id || null,
+            videoPackageVersion: activeVideoPackage?.version,
+            videoPackageContentBuildRevision: activeVideoPackage?.contentBuildRevision,
+            videoId: activeVideoPackage?.videoId || contentContext.build.youtube?.videoId || null,
             operation: generatedField ? `${fieldOperation}-field` : "generate-package",
             targetSlot: generatedField || "title",
             mode: "new-option",
@@ -835,6 +842,10 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           contextRevision: contentContext?.build.revision,
           operationId: generationRequest?.request.operationId,
           workflowId: generationRequest?.request.workflowId,
+          videoPackageId: activeVideoPackage?.id || null,
+          videoPackageVersion: activeVideoPackage?.version,
+          videoPackageContentBuildRevision: activeVideoPackage?.contentBuildRevision,
+          videoId: activeVideoPackage?.videoId || contentContext?.build.youtube?.videoId || null,
         })
         assertMetadataGenerationSelectable(generatedFieldResult.record)
         const sourceSetId = generationRequest?.request.operationId || generatedFieldResult.record.id || null
@@ -894,6 +905,10 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         scope: "package",
         operationType: "generate",
         targetField: null,
+        videoPackageId: activeVideoPackage?.id || null,
+        videoPackageVersion: activeVideoPackage?.version,
+        videoPackageContentBuildRevision: activeVideoPackage?.contentBuildRevision,
+        videoId: activeVideoPackage?.videoId || contentContext?.build.youtube?.videoId || null,
       })
       assertMetadataGenerationSelectable(generated.record)
       const data = generated.output
