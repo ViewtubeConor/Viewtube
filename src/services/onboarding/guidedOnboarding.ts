@@ -20,6 +20,7 @@ export interface GuidedOnboardingArtifacts {
   profile?: unknown
   gamePlan?: unknown
   facts?: unknown
+  audienceAnalytics?: unknown
   profileSource?: "model" | "fallback"
   gamePlanSource?: "model" | "fallback"
   generatedAt?: string
@@ -209,6 +210,7 @@ export const deserializeGuidedState = (value: unknown): GuidedOnboardingState | 
         profile: rawArtifacts.profile,
         gamePlan: rawArtifacts.gamePlan,
         facts: isRecord(rawArtifacts.facts) ? rawArtifacts.facts : undefined,
+        audienceAnalytics: Array.isArray(rawArtifacts.audienceAnalytics) ? rawArtifacts.audienceAnalytics.filter(item => isRecord(item) && typeof item.id === "string" && typeof item.label === "string" && typeof item.summary === "string").slice(0, 40) : undefined,
         profileSource: rawArtifacts.profileSource === "model" || rawArtifacts.profileSource === "fallback" ? rawArtifacts.profileSource : undefined,
         gamePlanSource: rawArtifacts.gamePlanSource === "model" || rawArtifacts.gamePlanSource === "fallback" ? rawArtifacts.gamePlanSource : undefined,
         generatedAt: typeof rawArtifacts.generatedAt === "string" ? rawArtifacts.generatedAt : undefined,
