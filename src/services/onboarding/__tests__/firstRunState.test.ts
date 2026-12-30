@@ -54,7 +54,8 @@ describe("first-run state machine", () => {
     const connected = completeChannelConnection({ ...sampled, step: "channel" })
     expect(connected.mode).toBe("connected")
     expect(connected.sampleModeChosenAt).toBeNull()
-    expect(connected.step).toBe("complete")
+    expect(connected.step).toBe("creator_conversation")
+    expect(isFirstRunComplete(connected)).toBe(false)
   })
 
   it("requires a real channel ID before treating YouTube as connected", () => {
@@ -65,7 +66,8 @@ describe("first-run state machine", () => {
   })
 
   it("reports progress for the step indicator", () => {
-    expect(firstRunProgress(createFirstRunState())).toEqual({ current: 1, total: 5, label: "Welcome" })
+    expect(firstRunProgress(createFirstRunState())).toEqual({ current: 1, total: 6, label: "Welcome" })
+    expect(firstRunProgress({ ...createFirstRunState(), step: "creator_conversation" }).label).toBe("Creator conversation")
     expect(firstRunProgress({ ...createFirstRunState(), step: "channel" }).label).toBe("Your channel")
     expect(firstRunProgress({ ...createFirstRunState(), step: "complete" }).label).toBe("Done")
   })
@@ -132,7 +134,8 @@ describe("server payload", () => {
 
   it("sends complete for a connected channel", () => {
     const state = completeChannelConnection({ ...createFirstRunState(), step: "channel" })
-    expect(serverOnboardingPayload(state)).toMatchObject({ status: "complete", nextStep: null })
+    expect(serverOnboardingPayload(state)).toMatchObject({ status: "in_progress", nextStep: "creator_conversation" })
+    expect(serverOnboardingPayload(advanceFirstRun(state))).toMatchObject({ status: "complete", nextStep: null })
   })
 
   it("sends skipped for a sample-data creator, so nobody calls it complete", () => {
