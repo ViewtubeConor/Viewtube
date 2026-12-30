@@ -82,12 +82,16 @@ const metric = (video: Record<string, any>, ...keys: string[]): number | undefin
   return undefined
 }
 
-const collectVideoFacts = (): ProfileVideoFact[] => {
+const collectVideoFacts = (channelId: string): ProfileVideoFact[] => {
   const cache = asRecord(readYouTubeAnalyticsCache())
+  const cacheProfile = asRecord(cache.profile || cache.channelBaseline)
+  const cacheChannelId = clean(cacheProfile.id || cacheProfile.channelId || cache.channelId)
   const vt = getVtSyncSnapshot()
+  const cacheMatches = cacheChannelId === channelId
+  const syncMatches = clean(vt.channelId) === channelId
   const byId = new Map<string, Record<string, any>>()
-  const cacheVideos = Array.isArray(cache.videos) ? cache.videos : []
-  const syncVideos = Array.isArray(vt.videos) ? vt.videos : []
+  const cacheVideos = cacheMatches && Array.isArray(cache.videos) ? cache.videos : []
+  const syncVideos = syncMatches && Array.isArray(vt.videos) ? vt.videos : []
   for (const [index, raw] of cacheVideos.entries()) {
     const video = asRecord(raw)
     const id = clean(video.videoId || video.id) || `cache-video-${index}`
@@ -191,8 +195,12 @@ export const prepareGuidedQuestions = async (input: {
   const cache = asRecord(readYouTubeAnalyticsCache())
   const vt = getVtSyncSnapshot()
   const channelProfile = asRecord(cache.profile || cache.channelBaseline)
-  const channelTitle = clean(channelProfile.title || channelProfile.name || vt.channelName) || "your channel"
-  const channelSummary = snapshot.toolContextPack?.summary || snapshot.knowledgeModel?.summary || clean(channelProfile.description || vt.channelDescription)
+  const cacheMatches = clean(channelProfile.id || channelProfile.channelId || cache.channelId) === input.channelId
+  const syncMatches = clean(vt.channelId) === input.channelId
+  const channelTitle = clean((cacheMatches ? channelProfile.title || channelProfile.name : "") || (syncMatches ? vt.channelName : "")) || "your channel"
+  const channelSummary = snapshot.run?.channelId === input.channelId && snapshot.toolContextPack?.summary
+    ? snapshot.toolContextPack.summary
+    : snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel.summary : clean((cacheMatches ? channelProfile.description || channelProfile.snippet?.description : "") || (syncMatches ? vt.channelDescription : ""))
   const modelConfidence = (items: Array<{ confidence: "high" | "medium" | "low" }> | undefined) =>
     items?.[0]?.confidence || "low"
   const confidences = [
@@ -201,10 +209,13 @@ export const prepareGuidedQuestions = async (input: {
     { questionId: "most_successful_video", confidence: snapshot.knowledgeModel?.topEvidenceVideos?.length ? "high" as const : "none" as const, source: "analytics" as const },
   ]
   const selected = selectGuidedQuestions(confidences, 4).map(question => ({ id: question.id, canonicalText: question.title }))
+  const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
+  const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
+  const matchedPacket = snapshotMatches ? snapshot.evidencePacket : null
   const knownEvidenceIds = new Set([
-    ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
-    ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedPacket?.evidence || []).map(item => item.id),
+    ...(matchedKnowledge?.niche || []).flatMap(item => item.evidenceIds || []),
+    ...(snapshotMatches && snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
     ...(snapshot.knowledgeModel?.audience || []).flatMap(item => item.evidenceIds || []),
     ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
     ...(snapshot.knowledgeModel?.topicClusters || []).flatMap(item => item.evidenceIds || []),
@@ -216,7 +227,7 @@ export const prepareGuidedQuestions = async (input: {
     ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     `channel:${input.channelId}`,
   ])
-  const hints = evidenceHints(snapshot.knowledgeModel, input.channelId)
+  const hints = evidenceHints(matchedKnowledge, input.channelId)
   const fallback = createFallbackGuidedQuestions(selected)
   let questions: GuidedQuestionSet = {
     greeting: `Welcome${input.creatorName ? `, ${input.creatorName}` : ""}. I've started getting to know ${channelTitle}.`,
@@ -249,9 +260,9 @@ export const prepareGuidedQuestions = async (input: {
     // The deterministic canonical questions remain available when model access is unavailable.
   }
 
-  const sourceVideoCount = snapshot.evidencePacket?.sourceCounts.videos || 0
-  const syncStatus = snapshot.run?.status === "complete" && sourceVideoCount > 0 ? "complete" : snapshot.run?.status === "complete" ? "partial" : "failed"
-  return { questions, channelTitle, channelSummary, evidencePacketId: snapshot.evidencePacket?.id || null, syncStatus, sourceVideoCount }
+  const sourceVideoCount = matchedPacket?.sourceCounts.videos || 0
+  const syncStatus = snapshotMatches && snapshot.run?.status === "complete" && sourceVideoCount > 0 ? "complete" : snapshotMatches && snapshot.run?.status === "complete" ? "partial" : "failed"
+  return { questions, channelTitle, channelSummary, evidencePacketId: matchedPacket?.id || null, syncStatus, sourceVideoCount }
 }
 
 export const buildGuidedCreatorProfile = async (input: {
@@ -261,20 +272,24 @@ export const buildGuidedCreatorProfile = async (input: {
 }): Promise<GuidedProfileBuild> => {
   const cache = asRecord(readYouTubeAnalyticsCache())
   const vt = getVtSyncSnapshot()
-  const profile = asRecord(cache.profile || cache.channelBaseline)
+  const rawProfile = asRecord(cache.profile || cache.channelBaseline)
+  const cacheMatches = clean(rawProfile.id || rawProfile.channelId || cache.channelId) === input.channelId
+  const syncMatches = clean(vt.channelId) === input.channelId
+  const profile = cacheMatches ? rawProfile : {}
   const snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
-  const videoFacts = collectVideoFacts()
+  const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
+  const videoFacts = collectVideoFacts(input.channelId)
   const analytics = buildCurrentCanonicalAnalyticsInsights({ channelId: input.channelId })
   const result = await buildCreatorOnboardingProfile({
     channelId: input.channelId,
-    channelTitle: clean(profile.title || profile.name || vt.channelName) || undefined,
-    channelDescription: clean(profile.description || profile.snippet?.description || vt.channelDescription) || undefined,
+    channelTitle: clean(profile.title || profile.name || (syncMatches ? vt.channelName : "")) || undefined,
+    channelDescription: clean(profile.description || profile.snippet?.description || (syncMatches ? vt.channelDescription : "")) || undefined,
     videos: videoFacts,
     findings: analytics.findings,
     answers: input.answers,
     questionText: input.questionText,
     knownEvidenceIds: [
-      ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
+      ...(snapshotMatches ? (snapshot.evidencePacket?.evidence || []).map(item => item.id) : []),
       ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
       ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
       ...(snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
@@ -287,7 +302,7 @@ export const buildGuidedCreatorProfile = async (input: {
       ...(snapshot.knowledgeModel?.successDrivers || []).flatMap(item => item.evidenceIds || []),
       ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     ],
-    audienceEvidence: snapshot.evidencePacket?.audienceEvidence as BrainAudienceEvidencePacket | undefined,
+    audienceEvidence: snapshotMatches ? snapshot.evidencePacket?.audienceEvidence as BrainAudienceEvidencePacket | undefined : undefined,
   })
   const gamePlan = await buildGuidedGamePlan({
     channelId: input.channelId,
@@ -298,7 +313,7 @@ export const buildGuidedCreatorProfile = async (input: {
     knownEvidenceIds: new Set([
       `channel:${input.channelId}`,
       ...videoFacts.map(video => `video:${video.videoId}`),
-      ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
+      ...(snapshotMatches ? (snapshot.evidencePacket?.evidence || []).map(item => item.id) : []),
       ...analytics.findings.flatMap(finding => [finding.id, ...finding.evidenceRefs]),
       ...result.profile.goals.evidenceIds,
       ...result.profile.channel.evidenceIds,
