@@ -1,5 +1,12 @@
-import { describe, expect, it } from "vitest"
+// @vitest-environment jsdom
+import { beforeEach, describe, expect, it } from "vitest"
 import { assertMetadataGenerationSelectable } from "./creatorAssets"
+import { createContentBuild, resetContentBuildRepositoryForTests, setContentBuildStage } from "../asset-engine/ContentBuildRepository"
+
+beforeEach(() => {
+  localStorage.clear()
+  resetContentBuildRepositoryForTests()
+})
 
 describe("assertMetadataGenerationSelectable", () => {
   it("allows outputs that passed blocking review gates", () => {
@@ -15,5 +22,18 @@ describe("assertMetadataGenerationSelectable", () => {
   it("blocks failed output from selection and handoff", () => {
     expect(() => assertMetadataGenerationSelectable({ status: "failed", rubricFindings: [] }))
       .toThrow(/failed and cannot be selected or handed off/)
+  })
+
+  it("blocks a delivered record when its ContentBuild revision became stale during generation", () => {
+    const build = createContentBuild({ id: "cb-metadata-review-gate-stale", channelId: "channel-1" })
+    const record = {
+      status: "delivered" as const,
+      rubricFindings: [],
+      channelId: "channel-1",
+      contentBuildId: build.id,
+      contextRevision: build.revision,
+    }
+    setContentBuildStage(build.id, "edit")
+    expect(() => assertMetadataGenerationSelectable(record)).toThrow(/revision is stale/i)
   })
 })
