@@ -73,7 +73,7 @@ const asRecord = (value: unknown): Record<string, any> =>
 const clean = (value: unknown): string => String(value ?? "").replace(/\\s+/g, " ").trim()
 
 const metric = (video: Record<string, any>, ...keys: string[]): number | undefined => {
-  const containers = [video, video.metrics, video.statistics, video.dataApiStats, video.metricsByWindow?.lifetime, video.metricsByWindow?.["365d"]].filter(Boolean)
+  const containers = [video, video.metrics, video.statistics, video.dataApiStats, video.metricsByWindow?.lifetime, video.metricsByWindow?.["365d"], video.metricsByWindow?.["90d"], video.metricsByWindow?.["28d"]].filter(Boolean)
   for (const container of containers) {
     for (const key of keys) {
       const raw = container[key] && typeof container[key] === "object" && "value" in container[key] ? container[key].value : container[key]
@@ -119,10 +119,10 @@ const collectVideoFacts = (channelId: string): ProfileVideoFact[] => {
     views: metric(video, "views", "viewCount", "estimatedViews"),
     performanceScore: scoreVideoPerformance({
       views: metric(video, "views", "viewCount", "estimatedViews"),
-      watchTime: metric(video, "watchTime", "watchTimeHours", "estimatedMinutesWatched"),
-      subscribers: metric(video, "subscribers", "subscribersGained"),
+      watchTime: metric(video, "watchTime", "watchTimeHours", "watch_time", "estimatedMinutesWatched"),
+      subscribers: metric(video, "subscribers", "subscribersGained", "netSubscribers"),
       revenue: metric(video, "revenue", "estimatedRevenue"),
-      ctr: metric(video, "ctr", "impressionClickThroughRate"),
+      ctr: metric(video, "ctr", "impressionClickThroughRate", "impressionsClickThroughRate"),
       retention: metric(video, "averagePercentageViewed", "avgPercentageViewed", "retention"),
       publishedAt: clean(video.publishedAt || video.uploadDate) || null,
     }),
