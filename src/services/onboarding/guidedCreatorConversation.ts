@@ -317,6 +317,9 @@ export const buildGuidedCreatorProfile = async (input: {
       ...(matchedKnowledge?.successDrivers || []).flatMap(item => item.evidenceIds || []),
       ...(matchedKnowledge?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     ],
+    evidenceItems: snapshotMatches ? snapshot.evidencePacket?.evidence || [] : [],
+    evidenceLimitations: snapshotMatches ? (snapshot.evidencePacket?.skippedInputs || []).map(item => item.reason) : ["Channel evidence packet is unavailable or does not match the connected channel."],
+    syncStatus: snapshotMatches ? snapshot.run?.status || "unknown" : "unavailable",
     audienceEvidence: snapshotMatches ? snapshot.evidencePacket?.audienceEvidence as BrainAudienceEvidencePacket | undefined : undefined,
   })
   const gamePlan = await buildGuidedGamePlan({
