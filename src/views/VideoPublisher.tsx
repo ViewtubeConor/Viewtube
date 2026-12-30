@@ -58,6 +58,7 @@ import {
   applyPublisherMetadataCandidateToWorkingInput,
   applyPublisherMetadataCompleteSetToWorkingInputs,
   createPublisherMetadataCandidatesFromSeoResult,
+  createPublisherMetadataCandidatesFromValues,
   createPublisherMetadataCompleteSetsFromSeoResult,
   isPublisherMetadataCandidateField,
   listPublisherMetadataCandidates,
@@ -850,24 +851,8 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
       const fieldOutput = "values" in generated.output ? generated.output : null
       const data: SeoResult | null = fieldOutput ? null : generated.output as SeoResult
       const fieldValues = fieldOutput?.values || []
-      const candidateResult: SeoResult = data || {
-        analysis: "",
-        filenames: { video: "", thumbnail: "" },
-        titleSets: generatedField === "title"
-          ? fieldValues.map(title => ({ title, thumbnailPrompt: "", thumbnailText: "" }))
-          : [],
-        description: generatedField === "description" ? fieldValues[0] || "" : "",
-        tags: generatedField === "tags" ? fieldValues[0] || "" : "",
-        category: "22",
-        pinnedComment: [],
-        communityPost: [],
-        shortsScript: "",
-        educationMoments: "",
-        social: { twitter: "", email: "" },
-      }
       const sourceSetId = generationRequest?.request.operationId || generated.record.id || null
       const candidateContext = {
-        result: candidateResult,
         operation: fieldOperation,
         sourceSetId,
         projectId: contentContext?.build.legacyProjectId || brain.activeProjectId || null,
@@ -879,16 +864,24 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         model: generated.record.promptReceipt?.servedModel || null,
       }
       const fieldsToRecord = generatedField ? [generatedField] : [...PUBLISHER_METADATA_CANDIDATE_FIELDS]
-      const nextCandidates = fieldsToRecord.flatMap(field => recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromSeoResult({
-        ...candidateContext,
-        field,
-      })))
+      const nextCandidates = generatedField
+        ? recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromValues({
+            ...candidateContext,
+            field: generatedField,
+            values: fieldValues,
+          }))
+        : fieldsToRecord.flatMap(field => recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromSeoResult({
+            ...candidateContext,
+            result: data!,
+            field,
+          })))
       setFieldCandidates(current => [
         ...nextCandidates,
         ...current.filter(candidate => !fieldsToRecord.includes(candidate.field)),
       ])
       const nextCompleteSets = generatedField ? [] : createPublisherMetadataCompleteSetsFromSeoResult({
         ...candidateContext,
+        result: data!,
         fieldCandidates: nextCandidates,
       })
       if (nextCompleteSets.length) {
