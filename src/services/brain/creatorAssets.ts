@@ -232,7 +232,7 @@ export const generatePinnedCommentDraft = async (input: {
 /** A review-gated metadata record may be retained for diagnostics, but must never become a selectable candidate or handoff. */
 export const assertMetadataGenerationSelectable = (record: Pick<AssetRecord<SeoResult>, "status" | "rubricFindings"> & Partial<Pick<AssetRecord<SeoResult>, "channelId" | "projectId" | "contentBuildId" | "contextRevision">>): void => {
  if (record.status === "delivered" || record.status === "delivered_with_warnings") {
-  assertAssetGenerationContextCurrent(record)
+  assertAssetGenerationContextCurrent({ channelId: record.channelId || "", projectId: record.projectId, contentBuildId: record.contentBuildId, contextRevision: record.contextRevision })
   return
  }
  const reasons = (record.rubricFindings || []).map(finding => finding.detail).filter(Boolean)
