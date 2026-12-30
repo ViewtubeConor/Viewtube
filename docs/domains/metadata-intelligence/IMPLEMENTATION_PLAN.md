@@ -286,3 +286,23 @@ This is the first safety slice only. It does **not** yet complete field/package 
 
 ### PR 1 merge gate
 One Publisher package action yields traceable eligible candidates; one field action requests only that field; malformed output, failed repair and stale context cannot become selectable candidates or handoffs; Metadata Master enforces the same eligibility rule. Existing `SeoResult` consumers remain compatible. Run focused tests and the repository's required CI checks before merge.
+
+## PR 1 implementation progress update — 2026-12-30
+
+The clean PR 1 branch now includes the first end-to-end field-scope slice in addition to the shared review gate:
+
+- The shared generation request and asset record contracts carry optional `scope` (`field` or `package`), `operationType` (`generate` or `refine`), and exact `targetField`, while preserving optionality for legacy callers.
+- Publisher field actions now call the dedicated governed field generator. They no longer request a complete SEO package and filter it afterward.
+- Field generation receives only the requested field as its ContentBuild slot/request scope, includes the current manual value as refine context, and returns field-only candidates.
+- Publisher records only the requested field's candidates and operation receipt. It does not overwrite working title/description/tags, package-level SEO state, or complete package sets during a field action.
+- A field-specific strategy supplies a constrained schema and blocking checks for three-to-five non-empty, distinct candidates.
+- The review eligibility gate is applied before Publisher and Metadata Master consume generated output. Review-required and failed records remain diagnostic-only.
+
+Still required before PR 1 can merge:
+- Confirm the focused field strategy and consumer tests pass on the current branch head.
+- Complete stale channel/video/project/ContentBuild identity and revision checks at every candidate promotion and handoff boundary.
+- Audit all candidate, versioned-asset, complete-set and handoff paths, including malformed output and failed repair.
+- Add explicit regression tests for manual-value preservation and package-versus-field scope, and verify legacy `SeoResult` consumers.
+- Pass the full required release gates. Existing repository-wide failures must be separated from any regression introduced by this branch.
+
+The current branch is based directly on the repository default branch. The earlier stacked PR #364 was merged into its post-merge feature branch, not the default branch; PR #366 is the current clean review path and remains draft pending fresh verification.
