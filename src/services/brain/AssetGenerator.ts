@@ -136,6 +136,28 @@ export interface AssetRequest {
  inputs?: Record<string, unknown>
 }
 
+/**
+ * Revalidate canonical ContentBuild identity and revision before provider dispatch or
+ * candidate promotion. Preview requests without lifecycle identity remain supported.
+ */
+export const assertAssetGenerationContextCurrent = (request: Pick<AssetRequest, "channelId" | "projectId" | "contentBuildId" | "contextRevision">): void => {
+ if (!request.contentBuildId && request.contextRevision === undefined) return
+ if (!request.contentBuildId || request.contextRevision === undefined) {
+  throw new Error("Metadata generation requires both ContentBuild ID and captured revision.")
+ }
+ const build = getContentBuild(request.contentBuildId)
+ if (!build) throw new Error(`Metadata generation denied: unknown ContentBuild ${request.contentBuildId}.`)
+ if (build.channelId && build.channelId !== request.channelId) {
+  throw new Error(`Metadata generation denied: channel scope mismatch for ContentBuild ${build.id}.`)
+ }
+ if (request.projectId && build.legacyProjectId && request.projectId !== build.legacyProjectId) {
+  throw new Error(`Metadata generation denied: project scope mismatch for ContentBuild ${build.id}.`)
+ }
+ assertContentBuildCapability(build, "generate")
+ if (build.revision !== request.contextRevision) {
+  throw new Error(`Metadata generation denied: ContentBuild ${build.id} revision is stale; expected current revision ${build.revision}, received ${request.contextRevision}.`)
+ }
+}
 export interface AssetModelCall {
  systemInstruction: string
  userText: string
@@ -446,26 +468,7 @@ export const generateAsset = async <TOutput>(input: {
   },
  }
 
- const assertProviderDispatchAllowed = () => {
-  // Non-ContentBuild previews remain supported. Once a request claims a canonical
-  // lifecycle identity, however, both its ID and captured revision are mandatory.
-  if (!request.contentBuildId && request.contextRevision === undefined) return
-  if (!request.contentBuildId || request.contextRevision === undefined) {
-   throw new Error("Provider dispatch requires both ContentBuild ID and captured revision.")
-  }
-  const build = getContentBuild(request.contentBuildId)
-  if (!build) throw new Error(`Provider dispatch denied: unknown ContentBuild ${request.contentBuildId}.`)
-  if (build.channelId && build.channelId !== request.channelId) {
-   throw new Error(`Provider dispatch denied: channel scope mismatch for ContentBuild ${build.id}.`)
-  }
-  if (request.projectId && build.legacyProjectId && request.projectId !== build.legacyProjectId) {
-   throw new Error(`Provider dispatch denied: project scope mismatch for ContentBuild ${build.id}.`)
-  }
-  assertContentBuildCapability(build, "generate")
-  if (build.revision !== request.contextRevision) {
-   throw new Error(`Provider dispatch denied: ContentBuild ${build.id} revision is stale; expected current revision ${build.revision}, received ${request.contextRevision}.`)
-  }
- }
+ const assertProviderDispatchAllowed = () => assertAssetGenerationContextCurrent(request)
 
  const callModel = async (repairInstructions: string[]) => {
   // Revalidate immediately before each provider call, including the repair call.
