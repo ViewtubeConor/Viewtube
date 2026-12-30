@@ -254,6 +254,9 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         contextRevision: workspaceContext?.build.revision,
         operationId: generationOperationId,
         workflowId: "workflow:metadata-master:" + generationOperationId,
+        scope: "package",
+        operationType: "generate",
+        targetField: null,
       })
       assertMetadataGenerationSelectable(generatedAsset.record)
       const result = generatedAsset.output
