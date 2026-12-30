@@ -1,13 +1,16 @@
 // @vitest-environment jsdom
 
 import { beforeEach, describe, expect, it } from "vitest"
-import { resetContentBuildRepositoryForTests } from "../asset-engine/ContentBuildRepository"
+import { attachAssetToContentBuild, getContentBuild, resetContentBuildRepositoryForTests } from "../asset-engine/ContentBuildRepository"
 import { createVideoPackage } from "../video-package/packageValidation"
 import {
   resetVideoPackageRepositoryForTests,
   saveVideoPackage,
 } from "../video-package/VideoPackageRepository"
-import { assertVideoPackageIdentityCurrent } from "./creatorAssets"
+import {
+  assertMetadataGenerationContextCurrent,
+  assertVideoPackageIdentityCurrent,
+} from "./creatorAssets"
 
 describe("metadata Video Package identity gate", () => {
   beforeEach(() => {
@@ -33,6 +36,36 @@ describe("metadata Video Package identity gate", () => {
       videoPackageContentBuildRevision: saved.contentBuildRevision,
       videoId: saved.videoId,
     })).not.toThrow()
+  })
+
+  it("rejects a ContentBuild revision that changes before candidate promotion", () => {
+    const saved = saveVideoPackage(createVideoPackage({
+      id: "vp-metadata-build-stale",
+      contentBuildId: "cb-metadata-build-stale",
+      channelId: "channel-metadata-build-stale",
+      projectId: "project-metadata-build-stale",
+      workingTitle: "Metadata build stale",
+      format: "long",
+    }))
+    const capturedBuild = getContentBuild(saved.contentBuildId)
+    expect(capturedBuild).not.toBeNull()
+
+    const record = {
+      channelId: saved.channelId,
+      projectId: saved.projectId,
+      contentBuildId: saved.contentBuildId,
+      contextRevision: capturedBuild!.revision,
+      videoPackageId: saved.id,
+      videoPackageVersion: saved.version,
+      videoPackageContentBuildRevision: saved.contentBuildRevision,
+      videoId: saved.videoId,
+    }
+    expect(() => assertMetadataGenerationContextCurrent(record)).not.toThrow()
+
+    attachAssetToContentBuild(saved.contentBuildId, "asset-created-after-generation", {
+      toolId: "concurrent-editor",
+    })
+    expect(() => assertMetadataGenerationContextCurrent(record)).toThrow(/ContentBuild revision changed/i)
   })
 
   it("rejects a package version that changed after the request was prepared", () => {
