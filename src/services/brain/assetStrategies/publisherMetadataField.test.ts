@@ -5,6 +5,7 @@ describe("publisher metadata field strategy", () => {
   it.each(["title", "description", "tags"] as const)("targets only the %s field", field => {
     const strategy = createPublisherMetadataFieldStrategy(field)
     expect(strategy.assetType).toBe(field)
+    expect(strategy.tools).toBeUndefined()
     expect(strategy.outputSchemaVersion).toContain(field)
     expect(strategy.buildTaskInstruction({
       channelId: "channel-1",
