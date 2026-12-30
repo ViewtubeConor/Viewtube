@@ -80,6 +80,44 @@ describe("GenerationWorkflow", () => {
   })
  })
 
+ it("preserves field scope, operation type, target, and revision in the request manifest", () => {
+  const build = createContentBuild({
+   id: "cb-generation-workflow-field-scope",
+   channelId: "channel-field-scope",
+   legacyProjectId: "project-field-scope",
+  })
+
+  const prepared = prepareGenerationRequest({
+   contentBuildId: build.id,
+   channelId: "channel-field-scope",
+   projectId: "project-field-scope",
+   toolId: "video-publisher",
+   scope: "field",
+   operationType: "refine",
+   targetField: "description",
+   operation: "refine-field",
+   targetSlot: "description",
+   mode: "new-option",
+   creatorIntent: "Refine only the description field.",
+   requestedSlots: ["description"],
+  })
+
+  expect(prepared.request).toMatchObject({
+   scope: "field",
+   operationType: "refine",
+   targetField: "description",
+   targetSlot: "description",
+   contextRevision: build.revision,
+  })
+  expect(prepared.contextManifest).toMatchObject({
+   scope: "field",
+   operationType: "refine",
+   targetField: "description",
+   contentBuildRevision: build.revision,
+   requestedSlots: ["description"],
+  })
+ })
+
  it("rejects a request that conflicts with the ContentBuild project or channel scope", () => {
   const build = createContentBuild({
    id: "cb-generation-workflow-scope",
