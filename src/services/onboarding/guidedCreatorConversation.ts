@@ -201,6 +201,7 @@ const getChannelScopedBrainSnapshot = async (channelId: string) => {
   const cacheChannelId = clean(cacheProfile.id || cacheProfile.channelId || cache.channelId)
   const vt = getVtSyncSnapshot()
   const syncChannelId = clean(vt.channelId)
+  if (cacheChannelId && syncChannelId && cacheChannelId !== syncChannelId) return snapshot
   const sourceChannelId = cacheChannelId || syncChannelId
   if (sourceChannelId !== channelId) return snapshot
 
