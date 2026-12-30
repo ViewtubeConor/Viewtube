@@ -122,6 +122,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
   const currentNumber = (session?.answers.length || 0) + 1
   const profile = session?.artifacts?.profile as CreatorOnboardingProfile | undefined
   const gamePlan = session?.artifacts?.gamePlan as GuidedGamePlan | undefined
+  const audienceAnalytics = session?.artifacts?.audienceAnalytics as Array<{ id: string; label: string; summary: string; confidence: string }> | undefined
   const facts = session?.artifacts?.facts as {
     videoCount?: number; uploadsLast30d?: number; daysSinceLastUpload?: number | null;
     trajectory?: string;
@@ -148,6 +149,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
         artifacts: {
           profile: built.result.profile,
           facts: { ...built.result.facts, channelStats: built.channelStats },
+          audienceAnalytics: built.audienceAnalytics,
           gamePlan: built.gamePlan,
           profileSource: built.result.source,
           gamePlanSource: built.gamePlanSource,
@@ -267,6 +269,20 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
             </article>
           ))}
         </div>
+
+        {audienceAnalytics?.length ? (
+          <div className="space-y-2">
+            <h2 className="text-sm font-semibold text-white">Audience signals from YouTube Analytics</h2>
+            <div className="space-y-2">
+              {audienceAnalytics.map(signal => (
+                <article key={signal.id} className="rounded-lg border border-slate-700 bg-slate-800/50 p-3">
+                  <h3 className="text-xs font-semibold text-slate-100">{signal.label}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-300">{signal.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : null}
 
         {facts?.topVideos?.length ? (
           <div className="space-y-2">
