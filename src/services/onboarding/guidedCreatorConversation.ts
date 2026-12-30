@@ -192,18 +192,42 @@ export const validateGuidedQuestionCopy = (
   }
 }
 
-export const prepareGuidedQuestions = async (input: {
-  channelId: string
-  creatorName?: string
-}): Promise<{ questions: GuidedQuestionSet; channelTitle: string; channelSummary: string; evidencePacketId: string | null; syncStatus: "complete" | "partial" | "failed"; sourceVideoCount: number }> => {
-  let snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
-  if (!snapshot.evidencePacket || snapshot.run?.status !== "complete" || snapshot.run.channelId !== input.channelId) {
+const getChannelScopedBrainSnapshot = async (channelId: string) => {
+  let snapshot = await getLatestBrainOnboardingSnapshot(channelId)
+  if (snapshot.run?.channelId === channelId && snapshot.evidencePacket?.channelId === channelId && snapshot.run.status === "complete") return snapshot
+
+  const cache = asRecord(readYouTubeAnalyticsCache())
+  const cacheProfile = asRecord(cache.profile || cache.channelBaseline)
+  const cacheChannelId = clean(cacheProfile.id || cacheProfile.channelId || cache.channelId)
+  const vt = getVtSyncSnapshot()
+  const syncChannelId = clean(vt.channelId)
+  const sourceChannelId = cacheChannelId || syncChannelId
+  if (sourceChannelId !== channelId) return snapshot
+
+  const hasInitialData = Boolean(vt.syncManifest?.completed_at) ||
+    (syncChannelId === channelId && vt.videos.length > 0) ||
+    (cacheChannelId === channelId && Array.isArray(cache.videos) && cache.videos.length > 0)
+  if (!hasInitialData) return snapshot
+
+  try {
     const candidate = await runFirstRunBrainOnboardingBootstrap({
       source: "auth_boot",
       confirmCommentRead: readFirstRunCommentConsent(),
     })
-    if (candidate.run?.channelId === input.channelId) snapshot = candidate
+    if (candidate.run?.channelId === channelId && candidate.evidencePacket?.channelId === channelId) {
+      snapshot = candidate
+    }
+  } catch {
+    // A failed/partial sync must not block the conversational fallback path.
   }
+  return snapshot
+}
+
+export const prepareGuidedQuestions = async (input: {
+  channelId: string
+  creatorName?: string
+}): Promise<{ questions: GuidedQuestionSet; channelTitle: string; channelSummary: string; evidencePacketId: string | null; syncStatus: "complete" | "partial" | "failed"; sourceVideoCount: number }> => {
+  const snapshot = await getChannelScopedBrainSnapshot(input.channelId)
 
   const cache = asRecord(readYouTubeAnalyticsCache())
   const vt = getVtSyncSnapshot()
@@ -297,7 +321,7 @@ export const buildGuidedCreatorProfile = async (input: {
   const syncMatches = clean(vt.channelId) === input.channelId
   const profile = cacheMatches ? rawProfile : {}
   const lifetimeSummary = cacheMatches ? asRecord(cache.channelLifetimeSummary) : {}
-  const snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
+  const snapshot = await getChannelScopedBrainSnapshot(input.channelId)
   const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
   const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
   const videoFacts = collectVideoFacts(input.channelId)
