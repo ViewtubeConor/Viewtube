@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest"
+import { computeDeterministicFacts } from "../brain/CreatorOnboardingProfileBuilder"
 import {
   createFallbackGuidedQuestions,
   validateGuidedGamePlan,
@@ -62,5 +63,18 @@ describe("guided creator conversation contracts", () => {
     }))
     expect(validateGuidedGamePlan({ summaryLine: "Start here.", steps, limitations: [] }, new Set(["channel:UC1"])).ok).toBe(true)
     expect(validateGuidedGamePlan({ summaryLine: "Start here.", steps: steps.slice(0, 2), limitations: [] }, new Set(["channel:UC1"])).ok).toBe(false)
+  })
+
+  it("ranks top videos by the shared multi-signal performance score when available", () => {
+    const facts = computeDeterministicFacts({
+      channelId: "UC1",
+      videos: [
+        { videoId: "views-only", title: "Views only", views: 100000, performanceScore: 10, publishedAt: "2026-12-01T00:00:00Z" },
+        { videoId: "balanced", title: "Balanced", views: 50000, performanceScore: 40, publishedAt: "2026-12-02T00:00:00Z" },
+      ],
+      findings: [],
+      answers: [],
+    }, Date.parse("2026-12-30T00:00:00Z"))
+    expect(facts.topVideos[0].videoId).toBe("balanced")
   })
 })
