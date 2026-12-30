@@ -198,15 +198,15 @@ export const prepareGuidedQuestions = async (input: {
   const cacheMatches = clean(channelProfile.id || channelProfile.channelId || cache.channelId) === input.channelId
   const syncMatches = clean(vt.channelId) === input.channelId
   const channelTitle = clean((cacheMatches ? channelProfile.title || channelProfile.name : "") || (syncMatches ? vt.channelName : "")) || "your channel"
-  const channelSummary = snapshot.run?.channelId === input.channelId && snapshot.toolContextPack?.summary
+  const channelSummary = snapshotMatches && snapshot.toolContextPack?.channelId === input.channelId && snapshot.toolContextPack.summary
     ? snapshot.toolContextPack.summary
-    : snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel.summary : clean((cacheMatches ? channelProfile.description || channelProfile.snippet?.description : "") || (syncMatches ? vt.channelDescription : ""))
+    : matchedKnowledge?.summary || clean((cacheMatches ? channelProfile.description || channelProfile.snippet?.description : "") || (syncMatches ? vt.channelDescription : ""))
   const modelConfidence = (items: Array<{ confidence: "high" | "medium" | "low" }> | undefined) =>
     items?.[0]?.confidence || "low"
   const confidences = [
-    { questionId: "primary_niche", confidence: modelConfidence(snapshot.knowledgeModel?.niche || []), source: "analytics" as const },
-    { questionId: "content_types", confidence: modelConfidence(snapshot.knowledgeModel?.contentFormats || []), source: "analytics" as const },
-    { questionId: "most_successful_video", confidence: snapshot.knowledgeModel?.topEvidenceVideos?.length ? "high" as const : "none" as const, source: "analytics" as const },
+    { questionId: "primary_niche", confidence: modelConfidence(matchedKnowledge?.niche || []), source: "analytics" as const },
+    { questionId: "content_types", confidence: modelConfidence(matchedKnowledge?.contentFormats || []), source: "analytics" as const },
+    { questionId: "most_successful_video", confidence: matchedKnowledge?.topEvidenceVideos?.length ? "high" as const : "none" as const, source: "analytics" as const },
   ]
   const selected = selectGuidedQuestions(confidences, 4).map(question => ({ id: question.id, canonicalText: question.title }))
   const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
@@ -215,16 +215,16 @@ export const prepareGuidedQuestions = async (input: {
   const knownEvidenceIds = new Set([
     ...(matchedPacket?.evidence || []).map(item => item.id),
     ...(matchedKnowledge?.niche || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshotMatches && snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.audience || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.topicClusters || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.contentFormats || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.successDrivers || []).flatMap(item => item.evidenceIds || []),
-    ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.contentPillars || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.audience || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.topicClusters || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.contentFormats || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.successDrivers || []).flatMap(item => item.evidenceIds || []),
+    ...(matchedKnowledge?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     `channel:${input.channelId}`,
   ])
   const hints = evidenceHints(matchedKnowledge, input.channelId)
@@ -248,7 +248,7 @@ export const prepareGuidedQuestions = async (input: {
         channelTitle,
         selected,
         hints,
-        syncStatus: snapshot.run?.status || "unavailable",
+        syncStatus: snapshotMatches ? snapshot.run?.status || "unavailable" : "unavailable",
       }),
       responseSchema: QUESTIONS_SCHEMA,
       generation: ONBOARDING_GENERATION_SETTINGS.questions,
@@ -278,6 +278,7 @@ export const buildGuidedCreatorProfile = async (input: {
   const profile = cacheMatches ? rawProfile : {}
   const snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
   const snapshotMatches = snapshot.run?.channelId === input.channelId && snapshot.evidencePacket?.channelId === input.channelId
+  const matchedKnowledge = snapshot.knowledgeModel?.channelId === input.channelId ? snapshot.knowledgeModel : null
   const videoFacts = collectVideoFacts(input.channelId)
   const analytics = buildCurrentCanonicalAnalyticsInsights({ channelId: input.channelId })
   const result = await buildCreatorOnboardingProfile({
@@ -290,17 +291,17 @@ export const buildGuidedCreatorProfile = async (input: {
     questionText: input.questionText,
     knownEvidenceIds: [
       ...(snapshotMatches ? (snapshot.evidencePacket?.evidence || []).map(item => item.id) : []),
-      ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.contentPillars || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.topicClusters || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.contentFormats || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.audience || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.successDrivers || []).flatMap(item => item.evidenceIds || []),
-      ...(snapshot.knowledgeModel?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.niche || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.secondaryNiches || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.contentPillars || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.topicClusters || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.contentFormats || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.audience || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.visualIdentity || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.creatorCommunication || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.growthOpportunities || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.successDrivers || []).flatMap(item => item.evidenceIds || []),
+      ...(matchedKnowledge?.searchLanguage || []).flatMap(item => item.evidenceIds || []),
     ],
     audienceEvidence: snapshotMatches ? snapshot.evidencePacket?.audienceEvidence as BrainAudienceEvidencePacket | undefined : undefined,
   })
