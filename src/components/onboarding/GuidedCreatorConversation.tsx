@@ -87,10 +87,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           }
           return
         }
-        const prepared = await prepareGuidedQuestions({
-          channelId,
-          creatorName: account.snapshot.profile.displayName || undefined,
-        })
+        const prepared = await prepareGuidedQuestions({ channelId })
         if (cancelled) return
         setQuestionSet(prepared.questions)
         setChannelTitle(prepared.channelTitle)
@@ -115,7 +112,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
     }
     void prepare()
     return () => { cancelled = true }
-  }, [account.snapshot.profile.displayName, channelId, initialState, persist])
+  }, [account.snapshot.google.channelTitle, channelId, initialState, persist])
 
   const answeredIds = useMemo(() => new Set((session?.answers || []).map(answer => answer.questionId)), [session])
   const currentQuestion = session?.questions?.find(question => !answeredIds.has(question.questionId)) || null
