@@ -298,9 +298,9 @@ export const buildGuidedCreatorProfile = async (input: {
   const videoFacts = collectVideoFacts(input.channelId)
   const analytics = buildCurrentCanonicalAnalyticsInsights({ channelId: input.channelId })
   const channelStats = {
-    lifetimeViews: metric(profile, "viewCount", "views", "lifetimeViews") ?? metric(lifetimeSummary, "lifetimeViews", "views"),
-    subscribers: metric(profile, "subscriberCount", "subscribers", "currentSubscribers") ?? metric(lifetimeSummary, "currentSubscribers", "subscribers"),
-    totalVideos: metric(profile, "videoCount", "totalVideos") ?? metric(lifetimeSummary, "videoCount", "totalVideos"),
+    lifetimeViews: metric(profile, "viewCount", "views", "lifetimeViews") ?? metric(lifetimeSummary, "lifetimeViews", "views") ?? (syncMatches ? metric(asRecord(vt), "channelViewCount") ?? null : null),
+    subscribers: metric(profile, "subscriberCount", "subscribers", "currentSubscribers") ?? metric(lifetimeSummary, "currentSubscribers", "subscribers") ?? (syncMatches ? metric(asRecord(vt), "subscriberCount") ?? null : null),
+    totalVideos: metric(profile, "videoCount", "totalVideos") ?? metric(lifetimeSummary, "videoCount", "totalVideos") ?? (syncMatches ? metric(asRecord(vt), "channelVideoCount") ?? null : null),
   }
   const result = await buildCreatorOnboardingProfile({
     channelId: input.channelId,
