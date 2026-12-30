@@ -17,6 +17,8 @@
  * `mode: "sample"` and every surface that reads it must say so.
  */
 
+import { deserializeGuidedState, resumeGuided, type GuidedOnboardingState } from "./guidedOnboarding"
+
 export const FIRST_RUN_STEPS = ["welcome", "sign_in", "permissions", "channel", "creator_conversation", "complete"] as const
 
 export type FirstRunStep = (typeof FIRST_RUN_STEPS)[number]
@@ -34,6 +36,7 @@ export interface FirstRunState {
   sampleModeChosenAt: string | null
   /** Explicit first-run consent to read audience comment threads for channel intelligence. */
   commentReadConsent?: boolean
+  guidedState?: GuidedOnboardingState
   updatedAt: string
 }
 
@@ -107,6 +110,7 @@ export const deserializeFirstRunState = (value: unknown): FirstRunState | null =
     completed,
     sampleModeChosenAt: typeof raw.sampleModeChosenAt === "string" ? raw.sampleModeChosenAt : null,
     commentReadConsent: raw.commentReadConsent === true,
+    guidedState: deserializeGuidedState(raw.guidedState) || undefined,
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : nowIso(),
   }
 }
@@ -131,7 +135,12 @@ export const resumeFirstRunState = (
   // Existing local consent is authoritative, especially for revocation. Server consent
   // seeds a new device only when there is no local onboarding record yet.
   const serverConsent = local ? undefined : server?.context?.commentReadConsent
-  const mergedBaseline = typeof serverConsent === "boolean" ? { ...baseline, commentReadConsent: serverConsent } : baseline
+  const serverGuided = deserializeGuidedState(server?.context?.guidedState)
+  const guidedState = resumeGuided(serverGuided, baseline.guidedState || null) || undefined
+  const mergedBaseline = {
+    ...(typeof serverConsent === "boolean" ? { ...baseline, commentReadConsent: serverConsent } : baseline),
+    guidedState,
+  }
 
   if (server) {
     if (server.status === "complete" || server.status === "skipped") {
@@ -158,6 +167,7 @@ export const serverOnboardingPayload = (state: FirstRunState): {
     sampleModeChosenAt: state.sampleModeChosenAt,
     completed: state.completed,
     commentReadConsent: state.commentReadConsent === true,
+    guidedState: state.guidedState || null,
   },
 })
 
