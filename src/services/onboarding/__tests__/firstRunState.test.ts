@@ -13,6 +13,7 @@ import {
   resumeFirstRunState,
   serverOnboardingPayload,
 } from "../firstRunState"
+import { createGuidedState, setGuidedQuestions } from "../guidedOnboarding"
 
 describe("first-run state machine", () => {
   it("starts at welcome with nothing completed", () => {
@@ -97,6 +98,18 @@ describe("resume", () => {
 
   it("treats a skipped (sample) account as complete too", () => {
     expect(resumeFirstRunState(null, { status: "skipped" }).step).toBe("complete")
+  })
+
+  it("persists and resumes the guided creator conversation inside first-run account context", () => {
+    const guided = setGuidedQuestions(createGuidedState("connected", "2026-12-30T10:00:00.000Z", "UC123"), ["primary_goal", "ideal_viewer"])
+    const local = { ...createFirstRunState(), step: "creator_conversation" as const, mode: "connected" as const, guidedState: guided }
+    const payload = serverOnboardingPayload(local)
+    expect(payload.status).toBe("in_progress")
+    expect(payload.context.guidedState).toMatchObject({ channelId: "UC123", questionIds: ["primary_goal", "ideal_viewer"] })
+    const resumed = resumeFirstRunState(null, { status: "in_progress", nextStep: "creator_conversation", context: payload.context })
+    expect(resumed.step).toBe("creator_conversation")
+    expect(resumed.guidedState?.channelId).toBe("UC123")
+    expect(resumed.guidedState?.questionIds).toEqual(["primary_goal", "ideal_viewer"])
   })
 
   it("preserves explicit audience comment consent through local and server resume", () => {
