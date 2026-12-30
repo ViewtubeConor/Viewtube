@@ -231,7 +231,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
           <h1 className="mt-2 text-2xl font-semibold text-white">{channelTitle}</h1>
           <p className="mt-2 text-sm text-slate-300">{channelSummary || "Your initial channel evidence has been collected. Some datasets may still be incomplete."}</p>
           <p className="mt-2 text-xs text-slate-500">
-            {sourceVideoCount} video records available · {facts?.videoCount ?? sourceVideoCount} videos used for the initial read · Profile: {session.artifacts?.profileSource || "fallback"} · Game plan: {session.artifacts?.gamePlanSource || "fallback"}
+            {sourceVideoCount} representative video records in Brain evidence · {facts?.videoCount ?? sourceVideoCount} videos in the current catalog · Profile: {session.artifacts?.profileSource || "fallback"} · Game plan: {session.artifacts?.gamePlanSource || "fallback"}
           </p>
         </div>
 
