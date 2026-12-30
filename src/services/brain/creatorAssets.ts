@@ -290,8 +290,11 @@ export const generateVideoPublisherSeoPackage = async (input: {
   evidence,
   runner: geminiAssetModelRunner,
  })
- if (result.record.status === "failed" || !result.record.output) {
-  throw new Error("ViewTube could not generate a governed SEO package. Review the generation trace and try again.")
+ // Enforce review eligibility at the shared service boundary so every caller,
+ // including legacy SEO Generator and uploader consumers, receives the same gate.
+ assertMetadataGenerationSelectable(result.record)
+ if (!result.record.output) {
+  throw new Error("ViewTube could not produce a valid governed SEO package. Review the generation trace and try again.")
  }
  return {
   output: {
@@ -355,8 +358,12 @@ export const generateVideoPublisherSeoField = async (input: {
   evidence,
   runner: geminiAssetModelRunner,
  })
+ assertMetadataGenerationSelectable(result.record)
+ if (!result.record.output) {
+  throw new Error(`ViewTube could not produce valid ${input.field} candidates. Review the generation trace and try again.`)
+ }
  return {
-  output: result.record.output || { values: [] },
+  output: result.record.output,
   record: result.record,
  }
 }
