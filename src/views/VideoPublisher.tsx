@@ -3,7 +3,7 @@ import { BarChart3, Check, Copy, FileText, RefreshCcw, Send, ShieldCheck, Sparkl
 import JSZip from "jszip"
 import { useBrain } from "../context/useBrain"
 import { hasGeminiKey } from "../services/gemini"
-import { generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
 import {
  addAssetVariant,
  createAssetVariantGroup,
@@ -811,7 +811,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         operationId: generationRequest?.request.operationId,
         workflowId: generationRequest?.request.workflowId,
       })
-      const data = generated.output
+      assertMetadataGenerationSelectable(generated.record)\n      const data = generated.output
       const sourceSetId = generationRequest?.request.operationId || generated.record.id || null
       const candidateContext = {
         result: data,
