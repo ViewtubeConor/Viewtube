@@ -9,8 +9,28 @@ export interface GuidedAnswer {
   skipped?: boolean
 }
 
+export interface GuidedQuestionCopy {
+  questionId: string
+  text: string
+  chips: string[]
+  evidenceIds: string[]
+}
+
+export interface GuidedOnboardingArtifacts {
+  profile?: unknown
+  gamePlan?: unknown
+  profileSource?: "model" | "fallback"
+  gamePlanSource?: "model" | "fallback"
+  generatedAt?: string
+}
+
 export interface GuidedOnboardingState {
   version: 1
+  channelId?: string | null
+  greeting?: string
+  nextStepLine?: string
+  questions?: GuidedQuestionCopy[]
+  artifacts?: GuidedOnboardingArtifacts
   step: GuidedStep
   mode: "connected" | "sample"
   syncStatus: "idle" | "running" | "partial" | "complete" | "failed"
@@ -30,8 +50,9 @@ const syncRank: Record<GuidedOnboardingState["syncStatus"], number> = {
 export const createGuidedState = (
   mode: "connected" | "sample",
   at = new Date().toISOString(),
+  channelId?: string | null,
 ): GuidedOnboardingState => ({
-  version: 1, step: "welcome", mode, syncStatus: "idle", syncedCategories: [],
+  version: 1, channelId: channelId || null, step: "welcome", mode, syncStatus: "idle", syncedCategories: [],
   questionIds: [], answers: [], profileId: null, reportId: null, updatedAt: at,
 })
 
@@ -112,6 +133,11 @@ export const resumeGuided = (
   const syncStatus = syncRank[server.syncStatus] >= syncRank[local.syncStatus] ? server.syncStatus : local.syncStatus
   return {
     ...winner,
+    channelId: winner.channelId || server.channelId || local.channelId || null,
+    greeting: winner.greeting || server.greeting || local.greeting,
+    nextStepLine: winner.nextStepLine || server.nextStepLine || local.nextStepLine,
+    questions: winner.questions?.length ? winner.questions : (local.questions?.length ? local.questions : server.questions),
+    artifacts: winner.artifacts || server.artifacts || local.artifacts,
     mode: server.mode === "connected" || local.mode === "connected" ? "connected" : "sample",
     syncStatus,
     syncedCategories: Array.from(new Set([...server.syncedCategories, ...local.syncedCategories])),
@@ -141,6 +167,17 @@ export const deserializeGuidedState = (value: unknown): GuidedOnboardingState | 
   ) : []
   return {
     version: 1,
+    channelId: typeof raw.channelId === "string" ? raw.channelId : null,
+    greeting: typeof raw.greeting === "string" ? raw.greeting : undefined,
+    nextStepLine: typeof raw.nextStepLine === "string" ? raw.nextStepLine : undefined,
+    questions: Array.isArray(raw.questions) ? raw.questions.filter((question): question is GuidedQuestionCopy =>
+      Boolean(question) && typeof question === "object" &&
+      typeof (question as GuidedQuestionCopy).questionId === "string" &&
+      typeof (question as GuidedQuestionCopy).text === "string" &&
+      Array.isArray((question as GuidedQuestionCopy).chips) &&
+      Array.isArray((question as GuidedQuestionCopy).evidenceIds),
+    ) : undefined,
+    artifacts: raw.artifacts && typeof raw.artifacts === "object" ? raw.artifacts as GuidedOnboardingArtifacts : undefined,
     step: raw.step as GuidedStep,
     mode: raw.mode,
     syncStatus,
