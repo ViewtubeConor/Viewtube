@@ -1,5 +1,4 @@
 import type { BrainAudienceEvidencePacket, ChannelKnowledgeModel } from "../../types"
-import { CHANNEL_CONTEXT_QUESTIONS } from "../../context/channelContextQuestions"
 import { selectGuidedQuestions } from "../../context/guidedQuestions"
 import { readYouTubeAnalyticsCache } from "../analytics/DataStore"
 import { getVtSyncSnapshot } from "../../features/vt-sync-local"
@@ -194,7 +193,14 @@ export const prepareGuidedQuestions = async (input: {
   const channelProfile = asRecord(cache.profile || cache.channelBaseline)
   const channelTitle = clean(channelProfile.title || channelProfile.name || vt.channelName) || "your channel"
   const channelSummary = snapshot.toolContextPack?.summary || snapshot.knowledgeModel?.summary || clean(channelProfile.description || vt.channelDescription)
-  const selected = selectGuidedQuestions([], 4).map(question => ({ id: question.id, canonicalText: question.title }))
+  const modelConfidence = (items: ChannelKnowledgeModel[keyof Pick<ChannelKnowledgeModel, "niche" | "contentFormats" | "successDrivers">]) =>
+    items?.[0]?.confidence || "low"
+  const confidences = [
+    { questionId: "primary_niche", confidence: modelConfidence(snapshot.knowledgeModel?.niche || []), source: "analytics" as const },
+    { questionId: "content_types", confidence: modelConfidence(snapshot.knowledgeModel?.contentFormats || []), source: "analytics" as const },
+    { questionId: "most_successful_video", confidence: snapshot.knowledgeModel?.topEvidenceVideos?.length ? "high" as const : "none" as const, source: "analytics" as const },
+  ]
+  const selected = selectGuidedQuestions(confidences, 4).map(question => ({ id: question.id, canonicalText: question.title }))
   const knownEvidenceIds = new Set([
     ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
     ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
