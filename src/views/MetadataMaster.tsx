@@ -33,7 +33,7 @@ import {
   SubToolboxTextArea,
 } from "../components/subtoolbox/SubToolboxPrimitives"
 import { useBrain } from "../context/useBrain"
-import { generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
 import { resolveWorkspaceContentBuildToolContext } from "../services/asset-engine/ToolContext"
 import {
   applyMetadataSetVariant,
@@ -255,7 +255,7 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         operationId: generationOperationId,
         workflowId: "workflow:metadata-master:" + generationOperationId,
       })
-      const result = generatedAsset.output
+      assertMetadataGenerationSelectable(generatedAsset.record)\n      const result = generatedAsset.output
 
       const generated = packageFromSeoResult(result, {
         goal,
