@@ -844,7 +844,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           })
       assertMetadataGenerationSelectable(generated.record)
       const fieldOutput = "values" in generated.output ? generated.output : null
-      const data = fieldOutput ? null : generated.output
+      const data: SeoResult | null = fieldOutput ? null : generated.output as SeoResult
       const fieldValues = fieldOutput?.values || []
       const candidateResult: SeoResult = data || {
         analysis: "",
