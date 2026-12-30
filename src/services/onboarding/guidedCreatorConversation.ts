@@ -418,10 +418,12 @@ export const buildGuidedCreatorProfile = async (input: {
     subscribers: metric(profile, "subscriberCount", "subscribers", "currentSubscribers") ?? metric(lifetimeSummary, "currentSubscribers", "subscribers") ?? (syncMatches ? metric(asRecord(vt), "subscriberCount") ?? null : null),
     totalVideos: metric(profile, "videoCount", "totalVideos") ?? metric(lifetimeSummary, "videoCount", "totalVideos") ?? (syncMatches ? metric(asRecord(vt), "channelVideoCount") ?? null : null),
   }
+  const channelTitle = clean(profile.title || profile.name || (syncMatches ? vt.channelName : "")) || undefined
+  const channelDescription = clean(profile.description || profile.snippet?.description || (syncMatches ? vt.channelDescription : "")) || undefined
   const result = await buildCreatorOnboardingProfile({
     channelId: input.channelId,
-    channelTitle: clean(profile.title || profile.name || (syncMatches ? vt.channelName : "")) || undefined,
-    channelDescription: clean(profile.description || profile.snippet?.description || (syncMatches ? vt.channelDescription : "")) || undefined,
+    channelTitle,
+    channelDescription,
     videos: videoFacts,
     findings: analytics.findings,
     answers: input.answers,
@@ -468,12 +470,32 @@ export const buildGuidedCreatorProfile = async (input: {
       ...result.profile.trajectory.claim.evidenceIds,
     ]),
   })
+  let profileSync: CreatorProfileSyncResult = { status: "error", message: "The canonical channel context has not been synced." }
+  try {
+    const syncClient = createCreatorProfileSyncClient()
+    const hydrated = await syncClient.hydrate(input.channelId)
+    const canonicalProfile = mapGuidedProfileToChannelContext({
+      channelId: input.channelId,
+      channelTitle,
+      channelDescription,
+      profile: result.profile,
+      answers: input.answers,
+      existingProfile: hydrated.serverProfile || null,
+      topVideoTitle: result.facts.topVideos[0]?.title,
+    })
+    syncClient.queueProfile(input.channelId, canonicalProfile, hydrated.revision ?? 0)
+    profileSync = await syncClient.sync(input.channelId)
+  } catch (error) {
+    profileSync = { status: "error", message: error instanceof Error ? error.message : "The canonical channel context could not be queued." }
+  }
+
   return {
     result,
     gamePlan: gamePlan.value,
     gamePlanSource: gamePlan.source,
     channelStats,
     audienceAnalytics: snapshotMatches ? snapshot.evidencePacket?.audienceAnalytics || [] : [],
+    profileSync,
   }
 }
 
