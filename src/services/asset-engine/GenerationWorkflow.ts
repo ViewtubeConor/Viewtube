@@ -31,6 +31,9 @@ export interface GenerationContextManifest {
  projectId: string | null
  channelId: string | null
  toolId: string
+ scope?: GenerationScope
+ operationType?: GenerationOperationType
+ targetField?: string | null
  requestedSlots: string[]
  selectedAssetIds: string[]
  sourceAssetIds: string[]
@@ -209,6 +212,9 @@ export const prepareGenerationRequest = (input: {
   projectId,
   channelId,
   toolId: input.toolId,
+  ...(input.scope ? { scope: input.scope } : {}),
+  ...(input.operationType ? { operationType: input.operationType } : {}),
+  ...(input.targetField !== undefined ? { targetField: input.targetField } : {}),
   requestedSlots,
   selectedAssetIds: unique(
    Object.values(context.selectedAssets).map((asset) => asset?.id),
