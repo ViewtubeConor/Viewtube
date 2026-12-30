@@ -193,7 +193,7 @@ export const prepareGuidedQuestions = async (input: {
   const channelProfile = asRecord(cache.profile || cache.channelBaseline)
   const channelTitle = clean(channelProfile.title || channelProfile.name || vt.channelName) || "your channel"
   const channelSummary = snapshot.toolContextPack?.summary || snapshot.knowledgeModel?.summary || clean(channelProfile.description || vt.channelDescription)
-  const modelConfidence = (items: ChannelKnowledgeModel[keyof Pick<ChannelKnowledgeModel, "niche" | "contentFormats" | "successDrivers">]) =>
+  const modelConfidence = (items: Array<{ confidence: "high" | "medium" | "low" }> | undefined) =>
     items?.[0]?.confidence || "low"
   const confidences = [
     { questionId: "primary_niche", confidence: modelConfidence(snapshot.knowledgeModel?.niche || []), source: "analytics" as const },
