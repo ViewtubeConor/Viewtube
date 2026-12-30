@@ -1,4 +1,6 @@
 import type { BrainAudienceAnalyticsEvidence, BrainAudienceEvidencePacket, ChannelKnowledgeModel } from "../../types"
+import type { ChannelContextProfile } from "../../context/ChannelContextProfile"
+import { createCreatorProfileSyncClient, type CreatorProfileSyncResult } from "../brain/creatorProfileSync"
 import { selectGuidedQuestions } from "../../context/guidedQuestions"
 import { readYouTubeAnalyticsCache } from "../analytics/DataStore"
 import { getVtSyncSnapshot } from "../../features/vt-sync-local"
@@ -65,6 +67,7 @@ export interface GuidedProfileBuild {
   gamePlanSource: "model" | "fallback"
   channelStats: { lifetimeViews: number | null; subscribers: number | null; totalVideos: number | null }
   audienceAnalytics: BrainAudienceAnalyticsEvidence[]
+  profileSync: CreatorProfileSyncResult
 }
 
 const asRecord = (value: unknown): Record<string, any> =>
@@ -308,6 +311,89 @@ export const prepareGuidedQuestions = async (input: {
     ? "complete"
     : snapshotMatches && snapshot.run?.status === "complete" ? "partial" : "failed"
   return { questions, channelTitle, channelSummary, evidencePacketId: matchedPacket?.id || null, syncStatus, sourceVideoCount }
+}
+
+const splitList = (value: string): string[] =>
+  value.split(/[\\n,;]+/).map(item => item.trim()).filter(Boolean).slice(0, 12)
+
+const answerFor = (answers: GuidedAnswer[], questionId: string): string => {
+  const answer = answers.find(item => item.questionId === questionId && !item.skipped)
+  return clean(answer?.value)
+}
+
+export const mapGuidedProfileToChannelContext = (input: {
+  channelId: string
+  channelTitle?: string
+  channelDescription?: string
+  profile: CreatorOnboardingProfile
+  answers: GuidedAnswer[]
+  existingProfile?: ChannelContextProfile | null
+  topVideoTitle?: string
+}): ChannelContextProfile => {
+  const existing = input.existingProfile || {
+    identity: {}, goals: {}, audience: {}, content: {}, brand: {}, intelligence: {},
+  }
+  const identity = asRecord(existing.identity)
+  const goals = asRecord(existing.goals)
+  const audience = asRecord(existing.audience)
+  const content = asRecord(existing.content)
+  const brand = asRecord(existing.brand)
+  const intelligence = asRecord(existing.intelligence)
+  const explicit = (id: string, fallback: unknown): string => answerFor(input.answers, id) || clean(fallback)
+  const explicitList = (id: string, fallback: unknown): string[] => {
+    const answer = answerFor(input.answers, id)
+    return answer ? splitList(answer) : Array.isArray(fallback) ? fallback.filter((item): item is string => typeof item === "string") : []
+  }
+  return {
+    identity: {
+      ...identity,
+      name: clean(input.channelTitle) || clean(identity.name),
+      description: clean(input.channelDescription) || clean(identity.description),
+      niche: clean(identity.niche) || input.profile.creatorType.text,
+      subNiches: Array.isArray(identity.subNiches) ? identity.subNiches : [],
+      competitors: Array.isArray(identity.competitors) ? identity.competitors : [],
+    },
+    goals: {
+      ...goals,
+      primaryGoal: explicit("primary_goal", goals.primaryGoal || input.profile.goals.text),
+      successDefinition: explicit("success_definition", goals.successDefinition || input.profile.goals.text),
+      priorityRanking: Array.isArray(goals.priorityRanking) ? goals.priorityRanking : [],
+      offers: Array.isArray(goals.offers) ? goals.offers : [],
+      primaryCTA: clean(goals.primaryCTA),
+    },
+    audience: {
+      ...audience,
+      idealViewer: explicit("ideal_viewer", audience.idealViewer || input.profile.audience.text),
+      experienceLevel: clean(audience.experienceLevel),
+      transformation: explicit("audience_transformation", audience.transformation),
+      problem: explicit("audience_problem", audience.problem),
+      segments: Array.isArray(audience.segments) ? audience.segments : [],
+    },
+    content: {
+      ...content,
+      types: explicitList("content_types", content.types),
+      frequency: clean(content.frequency),
+      bestFormats: explicitList("best_formats", content.bestFormats),
+      priorityThemes: Array.isArray(content.priorityThemes) ? content.priorityThemes : [],
+      blockedThemes: explicitList("blocked_themes", content.blockedThemes),
+      recurringSeriesName: clean(content.recurringSeriesName),
+      recurringSeriesDescription: clean(content.recurringSeriesDescription),
+      biggestWeakness: explicit("biggest_weakness", content.biggestWeakness),
+      mostSuccessfulVideo: explicit("most_successful_video", content.mostSuccessfulVideo || input.topVideoTitle),
+    },
+    brand: {
+      ...brand,
+      voice: explicit("brand_voice", brand.voice),
+      influences: Array.isArray(brand.influences) ? brand.influences : [],
+      creativity: typeof brand.creativity === "number" ? brand.creativity : undefined,
+    },
+    intelligence: {
+      ...intelligence,
+      sources: [...new Set([...(Array.isArray(intelligence.sources) ? intelligence.sources : []), "guided_creator_onboarding"])],
+      capabilities: Array.isArray(intelligence.capabilities) ? intelligence.capabilities : [],
+      signupReason: explicit("signup_reason", intelligence.signupReason),
+    },
+  }
 }
 
 export const buildGuidedCreatorProfile = async (input: {
