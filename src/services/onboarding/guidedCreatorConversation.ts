@@ -480,7 +480,7 @@ export const buildGuidedCreatorProfile = async (input: {
       channelDescription,
       profile: result.profile,
       answers: input.answers,
-      existingProfile: hydrated.serverProfile || null,
+      existingProfile: hydrated.localProfile || hydrated.serverProfile || null,
       topVideoTitle: result.facts.topVideos[0]?.title,
     })
     syncClient.queueProfile(input.channelId, canonicalProfile, hydrated.revision ?? 0)
