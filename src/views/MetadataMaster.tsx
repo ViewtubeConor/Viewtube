@@ -33,7 +33,7 @@ import {
   SubToolboxTextArea,
 } from "../components/subtoolbox/SubToolboxPrimitives"
 import { useBrain } from "../context/useBrain"
-import { assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { assertMetadataGenerationContextCurrent, assertMetadataGenerationSelectable, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
 import { findVideoPackageByProject } from "../services/video-package/VideoPackageRepository"
 import { resolveWorkspaceContentBuildToolContext } from "../services/asset-engine/ToolContext"
 import {
@@ -267,6 +267,7 @@ const MetadataMaster: React.FC<MetadataMasterProps> = ({
         videoId: activeVideoPackage?.videoId || workspaceContext?.build.youtube?.videoId || null,
       })
       assertMetadataGenerationSelectable(generatedAsset.record)
+      assertMetadataGenerationContextCurrent(generatedAsset.record)
       const result = generatedAsset.output
 
       const generated = packageFromSeoResult(result, {
