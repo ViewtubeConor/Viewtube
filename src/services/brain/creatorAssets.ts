@@ -20,6 +20,11 @@ import {
 import { geminiAssetModelRunner } from "./assetModelRunner"
 import { pinnedCommentStrategy, type PinnedCommentDraft } from "./assetStrategies/commentReply"
 import { videoPublisherSeoStrategy } from "./assetStrategies/videoPublisherSeo"
+import {
+ createPublisherMetadataFieldStrategy,
+ type PublisherMetadataField,
+ type PublisherMetadataFieldOutput,
+} from "./assetStrategies/publisherMetadataField"
 import { tagSuggestionsStrategy, type TagSuggestion } from "./assetStrategies/tagSuggestions"
 import { educationalTimestampStrategy } from "./assetStrategies/educationalTimestamps"
 import type { SeoResult } from "../../types"
@@ -253,6 +258,9 @@ export const generateVideoPublisherSeoPackage = async (input: {
  contextRevision?: number
  operationId?: string
  workflowId?: string
+ scope?: AssetRequestScope
+ operationType?: AssetOperationType
+ targetField?: string | null
 }): Promise<{ output: SeoResult; record: AssetRecord<SeoResult> }> => {
  if (!input.context.channelId.trim()) {
   throw new Error("Connect a YouTube channel before generating governed publishing metadata.")
@@ -267,6 +275,9 @@ export const generateVideoPublisherSeoPackage = async (input: {
   request: {
    channelId: input.context.channelId,
    assetType: "title",
+   ...(input.scope ? { scope: input.scope } : {}),
+   ...(input.operationType ? { operationType: input.operationType } : {}),
+   ...(input.targetField !== undefined ? { targetField: input.targetField } : {}),
    instruction: input.instruction,
    ...(input.projectId ? { projectId: input.projectId } : {}),
    ...(input.contentBuildId ? { contentBuildId: input.contentBuildId } : {}),
@@ -294,6 +305,61 @@ export const generateVideoPublisherSeoPackage = async (input: {
  }
 }
 
+
+/** Generate candidates for exactly one Publisher metadata field through the shared governance path. */
+export const generateVideoPublisherSeoField = async (input: {
+ context: CreatorChannelContext
+ field: PublisherMetadataField
+ operationType: AssetOperationType
+ currentValue?: string
+ instruction?: string
+ inputs: {
+  concept: string
+  niche: string
+  audience?: string
+  script: string
+  videoLength: string
+  channelHandle: string
+  resourceLinks?: string
+  stats?: string
+  videoFormat: "Longform" | "Shorts"
+  videoTitle?: string
+ }
+ projectId?: string
+ contentBuildId?: string
+ contextRevision?: number
+ operationId?: string
+ workflowId?: string
+}): Promise<{ output: PublisherMetadataFieldOutput; record: AssetRecord<PublisherMetadataFieldOutput> }> => {
+ if (!input.context.channelId.trim()) {
+  throw new Error("Connect a YouTube channel before generating governed publishing metadata.")
+ }
+ const strategy = createPublisherMetadataFieldStrategy(input.field)
+ const evidence = buildChannelAssetEvidence(input.context, strategy.evidenceClasses)
+ const result = await generateAsset<PublisherMetadataFieldOutput>({
+  request: {
+   channelId: input.context.channelId,
+   assetType: input.field,
+   scope: "field",
+   operationType: input.operationType,
+   targetField: input.field,
+   instruction: input.instruction || `Generate only the ${input.field} field candidates.`,
+   ...(input.projectId ? { projectId: input.projectId } : {}),
+   ...(input.contentBuildId ? { contentBuildId: input.contentBuildId } : {}),
+   ...(input.contextRevision !== undefined ? { contextRevision: input.contextRevision } : {}),
+   ...(input.operationId ? { operationId: input.operationId } : {}),
+   ...(input.workflowId ? { workflowId: input.workflowId } : {}),
+   inputs: { ...input.inputs, currentValue: input.currentValue || "" },
+  },
+  strategy,
+  evidence,
+  runner: geminiAssetModelRunner,
+ })
+ return {
+  output: result.record.output || { values: [] },
+  record: result.record,
+ }
+}
 
 /** Generate or assess tags through the shared specialist asset governance path. */
 export const generateGovernedTagSuggestions = async (input: {
