@@ -340,10 +340,19 @@ const validateGuidedGamePlan = (
     steps,
     limitations: Array.isArray(raw.limitations) ? raw.limitations.map(clean).filter(Boolean) : [],
   }
+  const allowedTools = new Set([
+    "Studio > Analytics > Reach", "Studio > Analytics > Engagement", "Studio > Analytics > Audience",
+    "Studio > Content > Test & compare (thumbnails/titles)",
+    "Studio > Content > Video details (title, description, tags, chapters)",
+    "Studio > Content > Editor (end screens, cards)", "Studio > Playlists",
+    "Studio > Customization > Channel layout", "Studio > Community (posts)", "Studio > Comments",
+  ])
   const ok =
     plan.summaryLine.length > 0 &&
     steps.length >= 3 && steps.length <= 5 &&
+    new Set(steps.map(step => step.id)).size === steps.length &&
     steps.every(step =>
+      allowedTools.has(step.studioTool) &&
       Boolean(step.id && step.title && step.studioTool && step.action && step.whyItMatters && step.successMetric) &&
       Number.isInteger(step.checkInDays) && step.checkInDays >= 7 && step.checkInDays <= 28 &&
       [1, 2, 3].includes(step.impact) && [1, 2, 3].includes(step.effort) &&
