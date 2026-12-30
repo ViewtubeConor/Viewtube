@@ -221,6 +221,17 @@ export const generatePinnedCommentDraft = async (input: {
 }
 
 
+/** A review-gated metadata record may be retained for diagnostics, but must never become a selectable candidate or handoff. */
+export const assertMetadataGenerationSelectable = (record: Pick<AssetRecord<SeoResult>, "status" | "rubricFindings">): void => {
+ if (record.status === "delivered" || record.status === "delivered_with_warnings") return
+ const reasons = (record.rubricFindings || []).map(finding => finding.detail).filter(Boolean)
+ const explanation = reasons.length ? ` Reasons: ${reasons.join("; ")}` : ""
+ if (record.status === "needs_review") {
+  throw new Error(`Metadata generation requires review and cannot be selected or handed off.${explanation}`)
+ }
+ throw new Error(`Metadata generation failed and cannot be selected or handed off.${explanation}`)
+}
+
 /** Generate the full Video Publisher SEO package through the shared asset governance path. */
 export const generateVideoPublisherSeoPackage = async (input: {
  context: CreatorChannelContext
