@@ -192,7 +192,7 @@ export const prepareGuidedQuestions = async (input: {
   const channelProfile = asRecord(cache.profile || cache.channelBaseline)
   const channelTitle = clean(channelProfile.title || channelProfile.name || vt.channelName) || "your channel"
   const channelSummary = snapshot.toolContextPack?.summary || snapshot.knowledgeModel?.summary || clean(channelProfile.description || vt.channelDescription)
-  const selected = selectGuidedQuestions([]).map(question => ({ id: question.id, canonicalText: question.title }))
+  const selected = selectGuidedQuestions([], 4).map(question => ({ id: question.id, canonicalText: question.title }))
   const knownEvidenceIds = new Set([
     ...(snapshot.evidencePacket?.evidence || []).map(item => item.id),
     ...(snapshot.knowledgeModel?.niche || []).flatMap(item => item.evidenceIds || []),
