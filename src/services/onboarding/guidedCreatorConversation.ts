@@ -10,6 +10,8 @@ import {
   type ProfileBuildResult,
 } from "../brain/CreatorOnboardingProfileBuilder"
 import type { CreatorOnboardingProfile } from "../brain/CreatorOnboardingProfile"
+import { buildCurrentCanonicalAnalyticsInsights } from "../brain/CurrentCanonicalAnalyticsInsights"
+import type { DeterministicAnalyticsInsight } from "../brain/DeterministicAnalyticsInsights"
 import { runBrainJsonTask } from "../brain/runtime/BrainJsonTask"
 import {
   buildQuestionsUserText,
@@ -248,12 +250,13 @@ export const buildGuidedCreatorProfile = async (input: {
   const profile = asRecord(cache.profile || cache.channelBaseline)
   const snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
   const videoFacts = collectVideoFacts()
+  const analytics = buildCurrentCanonicalAnalyticsInsights({ channelId: input.channelId })
   const result = await buildCreatorOnboardingProfile({
     channelId: input.channelId,
     channelTitle: clean(profile.title || profile.name || vt.channelName) || undefined,
     channelDescription: clean(profile.description || profile.snippet?.description || vt.channelDescription) || undefined,
     videos: videoFacts,
-    findings: [],
+    findings: analytics.findings,
     answers: input.answers,
     questionText: input.questionText,
     knownEvidenceIds: (snapshot.evidencePacket?.evidence || []).map(item => item.id),
@@ -263,6 +266,8 @@ export const buildGuidedCreatorProfile = async (input: {
     channelId: input.channelId,
     profile: result.profile,
     facts: result.facts,
+    findings: analytics.findings,
+    analyticsLimitations: analytics.limitations,
     knownEvidenceIds: new Set([
       `channel:${input.channelId}`,
       ...videoFacts.map(video => `video:${video.videoId}`),
@@ -324,6 +329,8 @@ const buildGuidedGamePlan = async (input: {
   profile: CreatorOnboardingProfile
   facts: ProfileBuildResult["facts"]
   knownEvidenceIds: Set<string>
+  findings: DeterministicAnalyticsInsight[]
+  analyticsLimitations: string[]
 }): Promise<{ value: GuidedGamePlan; source: "model" | "fallback" }> => {
   const evidenceIds = [...input.knownEvidenceIds]
   const goal = input.profile.goals.text
@@ -360,7 +367,7 @@ const buildGuidedGamePlan = async (input: {
     ],
     limitations: [
       "This is a starter plan, not a forecast or a promise of growth.",
-      "Trend recommendations remain provisional until canonical time-series findings are attached.",
+      ...(input.analyticsLimitations.length ? input.analyticsLimitations : input.findings.length ? [] : ["Canonical time-series findings are not available for this channel yet."]),
     ],
   }
   try {
@@ -373,7 +380,7 @@ const buildGuidedGamePlan = async (input: {
       userText: buildGamePlanUserText({
         profile: input.profile,
         facts: input.facts,
-        findings: [],
+        findings: input.findings,
         goal,
         insightLibrary: [],
         evidenceIds,
