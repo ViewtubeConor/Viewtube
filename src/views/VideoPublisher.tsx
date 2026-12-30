@@ -760,7 +760,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
       const contentContext = resolveWorkspaceContentBuildToolContext(
         brain,
         "video-publisher",
-        ["script", "title", "thumbnail", "description", "tags"],
+        generatedField ? ["script", generatedField] : ["script", "title", "thumbnail", "description", "tags"],
       )
       const generationRequest = contentContext
         ? prepareGenerationRequest({
@@ -778,13 +778,17 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
               ? `${fieldOperation === "refine" ? "Refine" : "Generate"} only the ${generatedField} metadata field.`
               : "Generate publishing metadata from the active ContentBuild package.",
             requestedSlots: generatedField ? [generatedField] : ["script", "title", "thumbnail", "description", "tags"],
-            sourceAssetIds: Object.values(contentContext.selectedAssets).filter(Boolean).map(asset => asset!.id),
+            sourceAssetIds: generatedField
+              ? [contentContext.selectedAssets[generatedField]?.id].filter((id): id is string => Boolean(id))
+              : Object.values(contentContext.selectedAssets).filter(Boolean).map(asset => asset!.id),
             evidenceIds: contentContext.evidenceIds,
             constraints: { concept, niche, formatMode, videoLength },
             outputSpec: generatedField
               ? { targetField: generatedField, candidateCount: 3 }
               : { titleCandidates: 6, description: true, tags: true },
-            parentAssetId: contentContext.selectedAssets.title?.id || null,
+            parentAssetId: generatedField
+              ? contentContext.selectedAssets[generatedField]?.id || null
+              : contentContext.selectedAssets.title?.id || null,
           })
         : null
 
