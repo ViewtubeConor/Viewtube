@@ -1,4 +1,4 @@
-import type { BrainAudienceEvidencePacket, BrainEvidenceItem } from "../../types"
+import type { BrainAudienceAnalyticsEvidence, BrainAudienceEvidencePacket, BrainEvidenceItem } from "../../types"
 // src/services/brain/CreatorOnboardingProfileBuilder.ts
 // Two layers: deterministic facts (no LLM) -> LLM interpretation (structured, evidence-bound) -> validation -> fallback.
 import type { DeterministicAnalyticsInsight } from "./DeterministicAnalyticsInsights"
@@ -45,6 +45,7 @@ export interface ProfileBuilderInput {
   questionText?: Record<string, string>            // questionId -> prompt, gives answers meaning
   knownEvidenceIds?: string[]                      // ids from ChannelEvidencePacket
   evidenceItems?: BrainEvidenceItem[]
+  audienceAnalytics?: BrainAudienceAnalyticsEvidence[]
   evidenceLimitations?: string[]
   syncStatus?: string
   audienceEvidence?: BrainAudienceEvidencePacket | null
@@ -153,6 +154,7 @@ const buildEvidenceIndex = (input: ProfileBuilderInput, facts: DeterministicFact
   const ids = new Set<string>(input.knownEvidenceIds || [])
   input.videos.forEach(v => ids.add(`video:${v.videoId}`))
   input.evidenceItems?.forEach(item => ids.add(item.id))
+  input.audienceAnalytics?.forEach(item => ids.add(item.id))
   input.findings.forEach(f => { ids.add(f.id); f.evidenceRefs.forEach(r => ids.add(r)) })
   input.answers.forEach(a => ids.add(`answer:${a.questionId}`))
   facts.trajectoryEvidence.forEach(r => ids.add(r))
@@ -216,6 +218,10 @@ export const buildCreatorOnboardingProfile = async (input: ProfileBuilderInput):
     channelEvidence: (input.evidenceItems || []).slice(0, 80).map(item => ({
       id: item.id, source: item.source, label: item.label, summary: item.summary,
       confidence: item.confidence, videoId: item.videoId, observedAt: item.observedAt,
+    })),
+    audienceAnalytics: (input.audienceAnalytics || []).slice(0, 40).map(item => ({
+      id: item.id, source: item.source, label: item.label, summary: item.summary,
+      confidence: item.confidence, observedAt: item.observedAt,
     })),
     findings: input.findings.map(f => ({ id: f.id, label: f.label, metric: f.metric, observedFact: f.observedFact, trend: f.trend, evidenceRefs: f.evidenceRefs, limitations: f.limitations })),
     videos: Array.from(new Map([...facts.topVideos, ...facts.recentVideos].map(video => [video.videoId, video])).values()),
