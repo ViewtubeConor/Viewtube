@@ -10,6 +10,7 @@ import {
 } from "../brain/CreatorOnboardingProfileBuilder"
 import type { CreatorOnboardingProfile } from "../brain/CreatorOnboardingProfile"
 import { buildCurrentCanonicalAnalyticsInsights } from "../brain/CurrentCanonicalAnalyticsInsights"
+import { scoreVideoPerformance } from "../brain/videoPerformanceScore"
 import type { DeterministicAnalyticsInsight } from "../brain/DeterministicAnalyticsInsights"
 import { runBrainJsonTask } from "../brain/runtime/BrainJsonTask"
 import {
@@ -114,6 +115,15 @@ const collectVideoFacts = (channelId: string): ProfileVideoFact[] => {
     publishedAt: clean(video.publishedAt || video.uploadDate) || undefined,
     format: clean(video.format || video.creatorContentType || video.contentType || (video.isShort ? "short" : "")) || undefined,
     views: metric(video, "views", "viewCount", "estimatedViews"),
+    performanceScore: scoreVideoPerformance({
+      views: metric(video, "views", "viewCount", "estimatedViews"),
+      watchTime: metric(video, "watchTime", "watchTimeHours", "estimatedMinutesWatched"),
+      subscribers: metric(video, "subscribers", "subscribersGained"),
+      revenue: metric(video, "revenue", "estimatedRevenue"),
+      ctr: metric(video, "ctr", "impressionClickThroughRate"),
+      retention: metric(video, "averagePercentageViewed", "avgPercentageViewed", "retention"),
+      publishedAt: clean(video.publishedAt || video.uploadDate) || null,
+    }),
     avgViewDurationSec: metric(video, "averageViewDuration", "avgViewDurationSec"),
     ctrPercent: metric(video, "ctr", "impressionClickThroughRate"),
     impressions: metric(video, "impressions", "impressionCount"),
