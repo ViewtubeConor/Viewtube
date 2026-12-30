@@ -3,7 +3,7 @@ import { BarChart3, Check, Copy, FileText, RefreshCcw, Send, ShieldCheck, Sparkl
 import JSZip from "jszip"
 import { useBrain } from "../context/useBrain"
 import { hasGeminiKey } from "../services/gemini"
-import { assertMetadataGenerationSelectable, generateVideoPublisherSeoField, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
+import { assertMetadataGenerationContextCurrent, assertMetadataGenerationSelectable, generateVideoPublisherSeoField, generateVideoPublisherSeoPackage } from "../services/brain/creatorAssets"
 import {
  addAssetVariant,
  createAssetVariantGroup,
@@ -848,6 +848,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
           videoId: activeVideoPackage?.videoId || contentContext?.build.youtube?.videoId || null,
         })
         assertMetadataGenerationSelectable(generatedFieldResult.record)
+        assertMetadataGenerationContextCurrent(generatedFieldResult.record)
         const sourceSetId = generationRequest?.request.operationId || generatedFieldResult.record.id || null
         const nextCandidates = recordPublisherMetadataCandidates(createPublisherMetadataCandidatesFromValues({
           values: generatedFieldResult.output.values,
@@ -911,6 +912,7 @@ const VideoPublisher: React.FC<VideoPublisherProps> = ({ embedded = false, colla
         videoId: activeVideoPackage?.videoId || contentContext?.build.youtube?.videoId || null,
       })
       assertMetadataGenerationSelectable(generated.record)
+      assertMetadataGenerationContextCurrent(generated.record)
       const data = generated.output
       const sourceSetId = generationRequest?.request.operationId || generated.record.id || null
       const candidateContext = {
