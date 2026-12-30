@@ -215,6 +215,7 @@ export const GuidedCreatorConversation: React.FC<GuidedCreatorConversationProps>
         <h1 className="text-2xl font-semibold text-white">Putting your channel picture together</h1>
         <p className="text-sm text-slate-300">I'm checking every claim against the channel evidence and separating observed facts from hypotheses.</p>
         <div className="h-2 overflow-hidden rounded-full bg-slate-700"><div className="h-full w-4/5 animate-pulse rounded-full bg-sky-400" /></div>
+        {error && <div className="space-y-2"><p className="text-sm text-amber-300">{error}</p><button className="rounded-lg border border-slate-600 px-3 py-2 text-xs text-white" onClick={() => session && void generateReport(session)}>Retry profile generation</button></div>}
       </section>
     )
   }
