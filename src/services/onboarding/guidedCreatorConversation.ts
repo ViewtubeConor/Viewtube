@@ -178,7 +178,7 @@ export const validateGuidedQuestionCopy = (
 export const prepareGuidedQuestions = async (input: {
   channelId: string
   creatorName?: string
-}): Promise<{ questions: GuidedQuestionSet; channelTitle: string; channelSummary: string; evidencePacketId: string | null }> => {
+}): Promise<{ questions: GuidedQuestionSet; channelTitle: string; channelSummary: string; evidencePacketId: string | null; syncStatus: "complete" | "partial" | "failed"; sourceVideoCount: number }> => {
   let snapshot = await getLatestBrainOnboardingSnapshot(input.channelId)
   if (!snapshot.evidencePacket || snapshot.run?.status !== "complete") {
     snapshot = await runFirstRunBrainOnboardingBootstrap({
@@ -233,7 +233,9 @@ export const prepareGuidedQuestions = async (input: {
     // The deterministic canonical questions remain available when model access is unavailable.
   }
 
-  return { questions, channelTitle, channelSummary, evidencePacketId: snapshot.evidencePacket?.id || null }
+  const sourceVideoCount = snapshot.evidencePacket?.sourceCounts.videos || 0
+  const syncStatus = snapshot.run?.status === "complete" && sourceVideoCount > 0 ? "complete" : snapshot.run?.status === "complete" ? "partial" : "failed"
+  return { questions, channelTitle, channelSummary, evidencePacketId: snapshot.evidencePacket?.id || null, syncStatus, sourceVideoCount }
 }
 
 export const buildGuidedCreatorProfile = async (input: {
