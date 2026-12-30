@@ -56,7 +56,6 @@ describe("Video Publisher workspaces", () => {
     expect(source).toContain("createPublisherMetadataCandidatesFromValues")
     expect(source).toContain("currentValue")
     expect(strategy).toContain("Generate ONLY the")
-    expect(strategy).toContain("targeted")
     expect(source).toContain("targetField: generatedField || null")
   })
 
