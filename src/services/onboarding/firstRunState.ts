@@ -174,6 +174,7 @@ export const STEP_LABELS: Record<FirstRunStep, string> = {
   sign_in: "Sign in",
   permissions: "Permissions",
   channel: "Your channel",
+  creator_conversation: "Creator conversation",
   complete: "Done",
 }
 
