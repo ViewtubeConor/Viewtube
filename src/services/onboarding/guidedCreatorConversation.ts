@@ -1,4 +1,4 @@
-import type { BrainAudienceEvidencePacket, ChannelKnowledgeModel } from "../../types"
+import type { BrainAudienceAnalyticsEvidence, BrainAudienceEvidencePacket, ChannelKnowledgeModel } from "../../types"
 import { selectGuidedQuestions } from "../../context/guidedQuestions"
 import { readYouTubeAnalyticsCache } from "../analytics/DataStore"
 import { getVtSyncSnapshot } from "../../features/vt-sync-local"
@@ -64,6 +64,7 @@ export interface GuidedProfileBuild {
   gamePlan: GuidedGamePlan
   gamePlanSource: "model" | "fallback"
   channelStats: { lifetimeViews: number | null; subscribers: number | null; totalVideos: number | null }
+  audienceAnalytics: BrainAudienceAnalyticsEvidence[]
 }
 
 const asRecord = (value: unknown): Record<string, any> =>
@@ -356,7 +357,13 @@ export const buildGuidedCreatorProfile = async (input: {
       ...result.profile.trajectory.claim.evidenceIds,
     ]),
   })
-  return { result, gamePlan: gamePlan.value, gamePlanSource: gamePlan.source, channelStats }
+  return {
+    result,
+    gamePlan: gamePlan.value,
+    gamePlanSource: gamePlan.source,
+    channelStats,
+    audienceAnalytics: snapshotMatches ? snapshot.evidencePacket?.audienceAnalytics || [] : [],
+  }
 }
 
 const validateGuidedGamePlan = (
