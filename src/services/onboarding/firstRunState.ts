@@ -1,8 +1,8 @@
 /**
  * Task 16 — resumable first run.
  *
- * A new invited creator moves through: welcome, sign in, permissions, connect a
- * channel (or deliberately use sample data), then complete. Two sources of
+ * A new creator moves through welcome, sign in, permissions, channel connection,
+ * a guided creator conversation, then complete. Sample mode can skip the conversation. Two sources of
  * truth keep that resumable:
  *
  *   - the server's onboarding row (`status` + `nextStep`), which survives a
@@ -17,7 +17,7 @@
  * `mode: "sample"` and every surface that reads it must say so.
  */
 
-export const FIRST_RUN_STEPS = ["welcome", "sign_in", "permissions", "channel", "complete"] as const
+export const FIRST_RUN_STEPS = ["welcome", "sign_in", "permissions", "channel", "creator_conversation", "complete"] as const
 
 export type FirstRunStep = (typeof FIRST_RUN_STEPS)[number]
 
