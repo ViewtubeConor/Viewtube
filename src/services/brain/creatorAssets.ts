@@ -238,7 +238,7 @@ export const assertMetadataGenerationSelectable = (record: Pick<AssetRecord<SeoR
  throw new Error(`Metadata generation failed and cannot be selected or handed off.${explanation}`)
 }
 
-const assertVideoPackageIdentityCurrent = (input: {
+export const assertVideoPackageIdentityCurrent = (input: {
  projectId?: string
  contentBuildId?: string
  videoPackageId?: string | null
