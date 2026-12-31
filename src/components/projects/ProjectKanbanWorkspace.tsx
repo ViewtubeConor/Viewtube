@@ -32,7 +32,7 @@ import {
 import { useBrain } from "../../context/useBrain"
 import type { Project } from "../../types"
 import ProjectCreationDialog from "./ProjectCreationDialog"
-import { syncProjectToContentBuild } from "../../services/asset-engine/ProjectContentBuildBridge"
+import { planProjectStatusTransition } from "../../services/projects/projectStatusTransition"
 import { useProjectsWorkspace } from "./ProjectsWorkspaceContext"
 import { StudioTextInput } from "../../studio-ui/primitives/StudioControls"
 import {
@@ -247,16 +247,22 @@ const ProjectKanbanWorkspace: React.FC<{ embedded?: boolean }> = ({ embedded = f
   const nextOrder = order ?? laneProjects.length
   patchWorkspace((state) => patchProjectMeta(state, projectId, { lane, order: nextOrder }))
   const nextStatus = statusForLane(lane)
-  updateProject(projectId, { status: nextStatus } as Partial<Project>)
-
   const project = projects.find((candidate) => candidate.id === projectId)
-  if (project) {
-   const build = syncProjectToContentBuild(
-    { ...project, status: nextStatus },
-    { channelId: channelIdentity.channelId || null, sourceToolId: "project-board" },
-   )
-   if (project.contentBuildId !== build.id) updateProject(projectId, { contentBuildId: build.id })
+  if (!project) {
+   updateProject(projectId, { status: nextStatus } as Partial<Project>)
+   return
   }
+
+  const transition = planProjectStatusTransition({
+   project,
+   status: nextStatus,
+   channelId: channelIdentity.channelId || null,
+   sourceToolId: "project-board",
+  })
+  updateProject(projectId, {
+   status: transition.status,
+   ...(transition.contentBuildIdChanged && transition.contentBuildId ? { contentBuildId: transition.contentBuildId } : {}),
+  } as Partial<Project>)
  }
 
  const moveByDirection = (projectId: string, direction: -1 | 1) => {

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { generateStoryboard } from '../services/gemini';
 import { generateProjectStrategyWithBrain } from '../services/brain/projectStrategyGeneration';
+import { planProjectStatusTransition } from '../services/projects/projectStatusTransition';
 import type { Project } from '../types';
 
 interface LocalDayTask {
@@ -747,7 +748,18 @@ export const ProjectStudio: React.FC<{ embedded?: boolean }> = ({ embedded = fal
                                                                 <select
                                                                     className="vt-input-standard w-full p-3 border-[3px] text-xs font-black uppercase rounded-lg bg-white shadow-[2px_2px_0px_0px_black] outline-none cursor-pointer"
                                                                     value={activeProject?.status}
-                                                                    onChange={(e) => updateProject(activeProject!.id, { status: e.target.value as any })}
+                                                                    onChange={(e) => {
+                                                                        const transition = planProjectStatusTransition({
+                                                                            project: activeProject!,
+                                                                            status: e.target.value,
+                                                                            channelId: authState.channelId || null,
+                                                                            sourceToolId: 'project-studio',
+                                                                        })
+                                                                        updateProject(activeProject!.id, {
+                                                                            status: transition.status,
+                                                                            ...(transition.contentBuildIdChanged && transition.contentBuildId ? { contentBuildId: transition.contentBuildId } : {}),
+                                                                        })
+                                                                    }}
                                                                 >
                                                                     <option value="ideation">IDEATION</option>
                                                                     <option value="scripting">SCRIPTING</option>
