@@ -67,6 +67,7 @@ import type { AlgorithmIntelligencePortfolio } from "../../../services/brain/Alg
 import { searchVaultForBrain } from "../../../services/brain/BrainVaultAdapter"
 import type { AIBrainConversationTurn, AIBrainEvidenceItem } from "../../../types"
 import "./BrainHubWidget.css"
+import { resolveActiveBrainProject } from "../../brainProjectContext"
 
 interface BrainHubWidgetProps extends CommonWidgetProps {
  data: DashboardData
@@ -300,9 +301,7 @@ export const BrainHubWidget: React.FC<BrainHubWidgetProps> = ({ data: _data, ...
    }) + `\n\nBRAIN HUB WIDGET POLICY\nAnalytics=${controls.allowAnalytics}; Projects=${controls.allowProjects}; Vault=${controls.allowVault}; Publisher=${controls.allowPublisher}; ApprovalRequired=${controls.externalActionsRequireApproval}.\nEngine policy: channelIntelligence=${engines.channelIntelligence}; anomalyIntelligence=${engines.anomalyIntelligence}; opportunityIntelligence=${engines.opportunityIntelligence}; algorithmPriming=${engines.algorithmPriming}; videoPackages=${engines.videoPackages}.\nNever claim an engine supplied evidence when it is disabled or absent. External write or publish actions remain explicit approval-aware handoffs.`
 
    const activeProject = controls.allowProjects
-    ? brain.projects.find((project) => project.id === brain.activeProjectId)
-      || brain.projects.find((project) => project.status === "active")
-      || null
+    ? resolveActiveBrainProject(brain.projects, brain.activeProjectId)
     : null
    if (channelId && controls.enabled && controls.personalization && controls.learnFromInteractions && controls.captureCreatorCommunications) {
     try {
