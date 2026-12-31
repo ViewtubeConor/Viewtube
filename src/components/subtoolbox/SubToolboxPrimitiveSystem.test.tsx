@@ -43,6 +43,27 @@ describe("Subtoolbox Primitive System", () => {
     expect(VAULT_ASSET_MODULE_DNA.halfHeight).toBe(94.5)
   })
 
+  it("keeps the selected Vault asset-grid X visible against its swapped secondary background", () => {
+    const css = readFileSync(resolve(process.cwd(), "src/styles/subtoolbox-system.css"), "utf8")
+    const unselected = renderToStaticMarkup(
+      <SubToolboxVaultAsset kind="landscape" title="Unselected asset" selected={false} />,
+    )
+    const selected = renderToStaticMarkup(
+      <SubToolboxVaultAsset kind="landscape" title="Selected asset" selected />,
+    )
+
+    expect(unselected).not.toContain("is-selected")
+    expect(unselected).toContain('aria-pressed="false"')
+    expect(selected).toContain("is-selected")
+    expect(selected).toContain('aria-pressed="true"')
+    expect(css).toContain(".vt-subtoolbox-vault-asset.is-selected>header>.select>span{background:var(--pair-b,#ff7f6b)}")
+    const selectedMark = css.slice(
+      css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before,"),
+      css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before{"),
+    )
+    expect(selectedMark).toContain("background:var(--pair-a,#36e0f6)")
+  })
+
   it("locks the reconciled structural height ladder", () => {
     expect(TOOLBOX_LEVEL_DNA.toolbox.height).toBe(80)
     expect(TOOLBOX_LEVEL_DNA.l0.height).toBe(56)
