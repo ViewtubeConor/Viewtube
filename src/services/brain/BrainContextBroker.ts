@@ -19,6 +19,15 @@ import type { BrainEvidenceClaim, BrainEvidenceHealth } from "./BrainEvidenceCon
 import { formatEvidenceRecordForPrompt, getEvidenceRecordsActuallyRendered, type EvidenceRecord } from "./EvidenceRecord"
 import { fingerprintBrainEvidenceRecords, isBrainEvidenceRecordQualityInSync, type BrainEvidenceRecordQualityReport } from "./BrainEvidenceQuality"
 import { PRODUCER_EVIDENCE_HEADING, resolveProducerEvidenceSection, type BrainProducerEvidenceInputs } from "./BrainProducerEvidence"
+import {
+ buildResourceKnowledgeContext,
+ getResourceKnowledgeIndex,
+ retrieveResourceKnowledgeForBrain,
+} from "./ResourceKnowledgeRetrieval"
+import {
+ RESOURCE_KNOWLEDGE_PROMPT_HEADING,
+ buildResourceKnowledgeAnswerInstruction,
+} from "./ResourceKnowledgeAnswerPolicy"
 
 const clip = (value: string, maximum: number): string => value.slice(0, Math.max(0, maximum))
 
@@ -318,7 +327,23 @@ export const buildBrainContextPack = (input: {
  const producerEvidence = producerEvidenceSection.text
  const knowledge = clip(buildRelevantNicheKnowledgeContext(input.nicheKnowledge || null, input.userText, 2200), 2200)
  const research = clip(input.currentResearch || "", 1800)
- const taskInstruction = buildBrainTaskInstruction(resolveBrainTaskProfile(input.userText))
+ const resolvedTaskProfile = resolveBrainTaskProfile(input.userText)
+ const taskInstruction = buildBrainTaskInstruction(resolvedTaskProfile)
+ // Resource Library knowledge is general creator education: retrieved per turn, never treated as channel evidence.
+ const resourceKnowledgeHits = retrieveResourceKnowledgeForBrain(getResourceKnowledgeIndex(), {
+  userText: input.userText,
+  taskInstruction,
+  intent: resolvedTaskProfile.id,
+  projectTitle: controls.allowProjects === false ? null : creatorContext?.project?.title || null,
+  projectTopic: controls.allowProjects === false ? null : creatorContext?.project?.topic || null,
+ }, { limit: 6 })
+ const resourceKnowledge = clip(
+  [
+   buildResourceKnowledgeAnswerInstruction(resourceKnowledgeHits),
+   buildResourceKnowledgeContext(resourceKnowledgeHits, 4200),
+  ].filter(Boolean).join("\n\n"),
+  5200,
+ )
  const controlInstruction = [
   "\nCREATOR CONTROL POLICY",
   `Brain enabled: ${controls.enabled ? "yes" : "no"}`,
@@ -350,6 +375,7 @@ export const buildBrainContextPack = (input: {
   producerEvidence ? "\n" + PRODUCER_EVIDENCE_HEADING + "\n" + producerEvidence : "",
   clippedConversation ? "\nRECENT CONVERSATION\n" + clippedConversation : "",
   knowledge ? "\nPUBLIC NICHE KNOWLEDGE\n" + knowledge : "",
+  resourceKnowledge ? "\n" + RESOURCE_KNOWLEDGE_PROMPT_HEADING + "\n" + resourceKnowledge : "",
   research ? "\nCURRENT PUBLIC RESEARCH\n" + research : "",
   taskInstruction ? `\n${taskInstruction}` : "",
  ].filter(Boolean)
@@ -376,7 +402,7 @@ export const buildBrainContextPack = (input: {
    systemCharacters: system.length,
    evidenceCharacters: evidence.length + channelProfile.length + evidenceGaps.length + evidenceQuality.length + evidenceRecordQuality.length + sharedEvidenceContract.length + statistics.length + analyticsFindings.length + audience.length + algorithm.length + producerEvidence.length,
    memoryCharacters: memory.length + channelKnowledge.length + projectContext.length + creatorStyle.length + channelContext.length,
-   knowledgeCharacters: knowledge.length + research.length,
+   knowledgeCharacters: knowledge.length + research.length + resourceKnowledge.length,
    conversationCharacters: clippedConversation.length,
    omittedSections,
   },
