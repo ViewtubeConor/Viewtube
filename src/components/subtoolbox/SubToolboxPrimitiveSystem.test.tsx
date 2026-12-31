@@ -61,7 +61,10 @@ describe("Subtoolbox Primitive System", () => {
       css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before,"),
       css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before{"),
     )
-    expect(selectedMark).toContain("background:var(--pair-a,#36e0f6)")
+    // Black X on the coral --pair-b surface (~8.5:1 at the default palette).
+    // A cyan X on coral measured ~1.5:1 and was nearly invisible.
+    expect(selectedMark).toContain("background:#000")
+    expect(selectedMark).not.toContain("var(--pair-a,#36e0f6)")
   })
 
   it("locks the reconciled structural height ladder", () => {

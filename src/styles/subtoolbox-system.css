@@ -2055,7 +2055,7 @@
   top:calc(50% - 1px);
   width:76%;
   height:max(2px,calc(var(--vt-component-stroke)*.72));
-  background:var(--pair-a,#36e0f6);
+  background:#000;
   border-radius:999px
 }
 .vt-subtoolbox-vault-asset.is-selected>header>.select>span::before{transform:rotate(45deg)}
