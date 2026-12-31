@@ -70,6 +70,7 @@ const priorityFor = (id: string, intent: string): number => {
   confirmed_creator_context: 60,
   recent_conversation: 45,
   public_niche_knowledge: 50,
+  resource_library_knowledge: 55,
   current_public_research: 55,
  }
  const base = priority[id] ?? 35
