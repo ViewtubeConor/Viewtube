@@ -2222,12 +2222,12 @@ const AIBrainCommandInterface: React.FC = () => {
          className="flex-1 vt-brain-chat-column"
          header={<BrainStatusStrip items={[
            { id: "channel", label: "Channel", value: authState.channelName || authState.channelHandle || channelId || "Not connected", tone: channelId ? "ok" : "warn" },
-           { id: "project", label: "Project", value: projectContextCleared ? "None" : brain.projects.find((project) => project.id === brain.activeProjectId)?.name || brain.projects.find((project) => project.status === "active")?.name || "None" },
+           { id: "project", label: "Project", value: projectContextCleared ? "None" : resolveActiveBrainProject(brain.projects, brain.activeProjectId, false)?.name || "None" },
            { id: "mode", label: "Mode", value: busy ? "Working" : "Ready", tone: busy ? "ok" : "neutral" },
           ]} details={<BrainContextStrip
            channelLabel={authState.channelName || authState.channelHandle || channelId || "not connected"}
-           projectLabel={projectContextCleared ? "none" : brain.projects.find((project) => project.id === brain.activeProjectId)?.name || brain.projects.find((project) => project.status === "active")?.name || "none"}
-           contentBuildId={projectContextCleared ? null : brain.projects.find((project) => project.id === brain.activeProjectId)?.contentBuildId || brain.projects.find((project) => project.status === "active")?.contentBuildId || (typeof surfaceSelection?.context?.contentBuildId === "string" ? surfaceSelection.context.contentBuildId : null)}
+           projectLabel={projectContextCleared ? "none" : resolveActiveBrainProject(brain.projects, brain.activeProjectId, false)?.name || "none"}
+           contentBuildId={projectContextCleared ? null : resolveActiveBrainProject(brain.projects, brain.activeProjectId, false)?.contentBuildId || (typeof surfaceSelection?.context?.contentBuildId === "string" ? surfaceSelection.context.contentBuildId : null)}
            selection={surfaceSelection}
            onClearSelection={handleClearSurfaceSelection}
            onToggleLock={handleToggleSurfaceSelectionLock}

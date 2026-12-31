@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { resolveActiveBrainProject } from "./brainProjectContext"
+import { resolveActiveBrainProject as serviceResolver } from "../services/brain/resolveActiveBrainProject"
 
 const projects = [
   { id: "project-1", name: "Draft A", status: "active" },
@@ -22,4 +23,8 @@ describe("resolveActiveBrainProject", () => {
   it("returns no project when there is no selection or active project", () => {
     expect(resolveActiveBrainProject([], null, false)).toBeNull()
   })
+
+ it("exposes the single canonical resolver rather than a re-implemented copy", () => {
+  expect(resolveActiveBrainProject).toBe(serviceResolver)
+ })
 })

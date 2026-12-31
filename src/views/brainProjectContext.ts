@@ -1,20 +1,11 @@
-export type BrainProjectContextCandidate = {
-  id: string
-  status?: string | null
-}
-
 /**
- * Resolve the project scope shared by Brain sends and interrupted-turn retries.
- * An explicit clear must win over stale selection and active-project fallback.
+ * Brain project scope, resolved by exactly one implementation.
+ *
+ * Sends, interrupted-turn retries, review handoff and dashboard widgets must all agree on
+ * which project a Brain turn is scoped to. Carrying a local copy here allowed that rule to
+ * drift, so this module re-exports the service resolver instead of re-implementing it.
  */
-export const resolveActiveBrainProject = <T extends BrainProjectContextCandidate>(
-  projects: readonly T[],
-  activeProjectId: string | null | undefined,
-  projectContextCleared: boolean,
-): T | null => {
-  if (projectContextCleared) return null
-
-  return projects.find((project) => project.id === activeProjectId)
-    || projects.find((project) => project.status === "active")
-    || null
-}
+export {
+ resolveActiveBrainProject,
+ type BrainProjectContextCandidate,
+} from "../services/brain/resolveActiveBrainProject"
