@@ -57,7 +57,11 @@ describe("Subtoolbox Primitive System", () => {
     expect(selected).toContain("is-selected")
     expect(selected).toContain('aria-pressed="true"')
     expect(css).toContain(".vt-subtoolbox-vault-asset.is-selected>header>.select>span{background:var(--pair-b,#ff7f6b)}")
-    expect(css).toContain("background:var(--pair-a,#36e0f6)")
+    const selectedMark = css.slice(
+      css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before,"),
+      css.indexOf(".vt-subtoolbox-vault-asset.is-selected>header>.select>span::before{"),
+    )
+    expect(selectedMark).toContain("background:var(--pair-a,#36e0f6)")
   })
 
   it("locks the reconciled structural height ladder", () => {
