@@ -4,6 +4,7 @@ import { useBrain } from "../../context/useBrain"
 import type { Project } from "../../types"
 import { VT_SPECTRUM_PALETTE_06 } from "../../styles/toolboxPalette"
 import { initializeProjectContentIdentity } from "../../services/projects/ProjectContentIdentityService"
+import { planProjectStatusTransition } from "../../services/projects/projectStatusTransition"
 import { SubToolbox } from "../Toolbox"
 import { SubToolboxGrid, SubToolboxSection, SubToolboxStack } from "../subtoolbox/SubToolboxLayouts"
 import {
@@ -132,7 +133,19 @@ const ProjectBuilder: React.FC<ProjectBuilderProps> = ({ onCreateProject }) => {
                   </SubToolboxSelect>
                 </SubToolboxSection>
                 <SubToolboxSection label="Status">
-                  <SubToolboxSelect value={activeProject.status || "ideation"} onChange={(event) => updateProject(activeProject.id, { status: event.target.value })}>
+                  <SubToolboxSelect value={activeProject.status || "ideation"} onChange={(event) => {
+                    const transition = planProjectStatusTransition({
+                      project: activeProject,
+                      status: event.target.value,
+                      channelId: channelIdentity.channelId || null,
+                      sourceToolId: "project-builder",
+                    })
+                    updateProject(activeProject.id, {
+                      status: transition.status,
+                      ...(transition.contentBuildIdChanged && transition.contentBuildId ? { contentBuildId: transition.contentBuildId } : {}),
+                    })
+                    if (!transition.synced) console.warn(`[Projects] Status saved but the ContentBuild lifecycle stage did not update for project ${activeProject.id}.`)
+                  }}>
                     <option value="ideation">Ideation</option>
                     <option value="planned">Planned</option>
                     <option value="scripting">Scripting</option>

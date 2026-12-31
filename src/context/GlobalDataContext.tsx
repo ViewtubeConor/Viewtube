@@ -4,6 +4,7 @@
 import { isLoginAbortError } from "../services/auth/loginErrors"
 import { DEFAULT_GEMINI_TEXT_MODEL, migratePersistedGeminiModelId } from "../services/geminiModelGovernance"
 import { persistMigratedAiModel, readMigratedPersistedAiModel, VT_AI_MODEL_STORAGE_KEY } from "./persistedAiModel"
+import { activeProjectIdAfterRemoval } from "../features/projects/projectActiveScope"
 // recordDiagnostic writes into the buffer the DiagnosticOverlay reads — used
 // for the post-login boot-timing markers so mobile users can see exactly
 // where the freeze lands without a Mac + USB DevTools session.
@@ -1251,6 +1252,7 @@ export const GlobalDataProvider: React.FC<{ children: ReactNode }> = ({
   setBrain((prev) => ({
    ...prev,
    projects: prev.projects.filter((p) => p.id !== id),
+   activeProjectId: activeProjectIdAfterRemoval({ activeProjectId: prev.activeProjectId, removedProjectId: id }),
   }))
  }, [])
 
