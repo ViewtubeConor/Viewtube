@@ -1,0 +1,46 @@
+diff --git a/src/services/brain/BrainOrchestrator.ts b/src/services/brain/BrainOrchestrator.ts
+index 169036e..6ac7580 100644
+--- a/src/services/brain/BrainOrchestrator.ts
++++ b/src/services/brain/BrainOrchestrator.ts
+@@ -1101,6 +1101,10 @@ export const runBrainTurn = async (input: RunBrainTurnInput): Promise<BrainOrche
+     repairSucceeded: repairOutcome.succeeded,
+     repaired: repairOutcome.attempted,
+     ...(retryContextContinuity ? { retryContextContinuity, retryEvidenceMode: input.retryEvidenceMode || "saved" } : {}),
++    evidenceSourceReads: evidenceIntake.sources,
++    evidenceAssessment,
++    evidenceQuestionPlan,
++    researchEvidenceRecords,
+    },
+   })
+   try {
+diff --git a/src/views/AIBrainCommandInterface.tsx b/src/views/AIBrainCommandInterface.tsx
+index 7064643..fc7ea57 100644
+--- a/src/views/AIBrainCommandInterface.tsx
++++ b/src/views/AIBrainCommandInterface.tsx
+@@ -102,6 +102,15 @@ import { BrainContextRail } from "../components/brain/BrainContextRail"
+ import { BrainClaimEvidence } from "../components/brain/BrainClaimEvidence"
+ import { confidenceForEvidence } from "../components/brain/BrainConfidenceChip"
+ import { BrainTurnEvidenceRibbon } from "../components/brain/BrainTurnEvidenceRibbon"
++import {
++  readTurnEvidenceAssessment,
++  readTurnEvidenceQuestionPlan,
++  readTurnEvidenceSourceReads,
++  readTurnFallbackReason,
++} from "../services/brain/BrainTurnEvidenceReceipt"
++import type { EvidenceAssessment } from "../services/brain/BrainEvidenceAssessment"
++import type { EvidenceSourceRead } from "../services/brain/BrainEvidenceIntake"
++import type { BrainEvidenceQuestionPlan } from "../services/brain/BrainEvidenceQuestions"
+ import { BrainWorkspaceNavigation } from "../components/brain/BrainWorkspaceNavigation"
+ import { BrainQuestionPrompt } from "../components/brain/BrainQuestionPrompt"
+ import { BrainRuntimePanel } from "../components/brain/BrainRuntimePanel"
+@@ -179,6 +188,10 @@ export type ChatMessage = {
+  evidencePack?: AIBrainEvidencePack
+  evidenceRecords?: EvidenceRecord[]
+  evidenceIntegrityStatus?: PromptEvidenceIntegrityStatus
++ evidenceSourceReads?: EvidenceSourceRead[] | null
++ evidenceAssessment?: EvidenceAssessment | null
++ evidenceQuestionPlan?: BrainEvidenceQuestionPlan | null
++ fallbackReason?: string | null
+  readiness?: AIBrainTurnReadiness
+  contextUsed?: BrainCreatorContextSnapshot
+  learningReceipt?: {
