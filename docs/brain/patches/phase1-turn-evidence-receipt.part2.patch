@@ -44,3 +44,41 @@ index 7064643..fc7ea57 100644
   readiness?: AIBrainTurnReadiness
   contextUsed?: BrainCreatorContextSnapshot
   learningReceipt?: {
+@@ -707,7 +720,7 @@ export const CreatorResponseCard: React.FC<{
+        <BrainWorkflowRunPanel recommendation={recommendation} onComplete={onWorkflowComplete} />
+       ) : null}
+ 
+-      {turnEvidencePack ? <BrainTurnEvidenceRibbon turnId={message.id} evidencePack={turnEvidencePack} citedEvidenceIds={response.evidenceIds} evidenceRecords={message.evidenceRecords} claimEvidence={response.claimEvidence} evidenceIntegrityStatus={message.evidenceIntegrityStatus || "unavailable"} compact /> : null}
++      {turnEvidencePack ? <BrainTurnEvidenceRibbon turnId={message.id} evidencePack={turnEvidencePack} citedEvidenceIds={response.evidenceIds} evidenceRecords={message.evidenceRecords} claimEvidence={response.claimEvidence} evidenceIntegrityStatus={message.evidenceIntegrityStatus || "unavailable"} evidenceSourceReads={message.evidenceSourceReads} evidenceAssessment={message.evidenceAssessment} evidenceQuestionPlan={message.evidenceQuestionPlan} fallbackReason={message.fallbackReason} compact /> : null}
+      </>
+     )}
+      actions={openQuestions[0] ? <BrainQuestionPrompt question={openQuestions[0]} onAnswer={onAnswerQuestion} /> : undefined}
+@@ -1405,6 +1418,10 @@ const AIBrainCommandInterface: React.FC = () => {
+      evidenceRecords: [...(readPromptEvidenceRecords(turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(turn.metadata) || [])],
+      evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(turn.metadata),
++     evidenceSourceReads: readTurnEvidenceSourceReads(turn.metadata),
++     evidenceAssessment: readTurnEvidenceAssessment(turn.metadata),
++     evidenceQuestionPlan: readTurnEvidenceQuestionPlan(turn.metadata),
++     fallbackReason: readTurnFallbackReason(turn.metadata),
+      readiness: turn.metadata?.dataReadinessSnapshot && typeof turn.metadata.dataReadinessSnapshot === "object"
+       ? turn.metadata.dataReadinessSnapshot as AIBrainTurnReadiness
+       : undefined,
+@@ -1625,7 +1642,7 @@ const AIBrainCommandInterface: React.FC = () => {
+    setMessages((current) => [
+     ...current,
+-    { id: result.turn.id, role: "model", text: result.turn.assistantText, response: result.response, handoff: null, originalUserText: result.turn.rawUserMessage ?? userText, evidencePack: turnSnapshot.evidencePack, evidenceRecords: [...(readPromptEvidenceRecords(result.turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(result.turn.metadata) || [])], evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(result.turn.metadata), readiness: readinessForSnapshot(turnSnapshot), contextUsed: result.turn.metadata?.creatorContextSnapshot as BrainCreatorContextSnapshot | undefined },
++    { id: result.turn.id, role: "model", text: result.turn.assistantText, response: result.response, handoff: null, originalUserText: result.turn.rawUserMessage ?? userText, evidencePack: turnSnapshot.evidencePack, evidenceRecords: [...(readPromptEvidenceRecords(result.turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(result.turn.metadata) || [])], evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(result.turn.metadata), evidenceSourceReads: readTurnEvidenceSourceReads(result.turn.metadata), evidenceAssessment: readTurnEvidenceAssessment(result.turn.metadata), evidenceQuestionPlan: readTurnEvidenceQuestionPlan(result.turn.metadata), fallbackReason: readTurnFallbackReason(result.turn.metadata), readiness: readinessForSnapshot(turnSnapshot), contextUsed: result.turn.metadata?.creatorContextSnapshot as BrainCreatorContextSnapshot | undefined },
+    ])
+    generationSucceeded = true
+    try {
+@@ -1790,6 +1807,10 @@ const AIBrainCommandInterface: React.FC = () => {
+        evidencePack: turnSnapshot.evidencePack,
+        evidenceRecords: [...(readPromptEvidenceRecords(result.turn.metadata) || []), ...(readCreatorAnswerEvidenceRecords(result.turn.metadata) || [])],
+        evidenceIntegrityStatus: getPromptEvidenceIntegrityStatus(result.turn.metadata),
++       evidenceSourceReads: readTurnEvidenceSourceReads(result.turn.metadata),
++       evidenceAssessment: readTurnEvidenceAssessment(result.turn.metadata),
++       evidenceQuestionPlan: readTurnEvidenceQuestionPlan(result.turn.metadata),
++       fallbackReason: readTurnFallbackReason(result.turn.metadata),
+        readiness: readinessForSnapshot(turnSnapshot),
+        contextUsed: result.turn.metadata?.creatorContextSnapshot as BrainCreatorContextSnapshot | undefined,
+        contextMayBeStale: result.turn.metadata?.retryContextContinuity === "legacy_context_reconstructed",
