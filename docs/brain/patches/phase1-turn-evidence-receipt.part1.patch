@@ -1,0 +1,180 @@
+From 83bae21574be113a432f8a1981de01b42c74ba9b Mon Sep 17 00:00:00 2001
+From: ViewtubeConor <ViewtubeConor@proton.me>
+Date: Fri, 1 Jan 2027 07:29:54 +0000
+Subject: [PATCH] feat(brain): Phase 1 turn evidence receipt in chat
+
+Persist intake assessment and gap questions on turn metadata.
+Surface blocked state, packet assessment, source reads, and gap
+questions on BrainTurnEvidenceRibbon from turn-bound metadata only.
+---
+ .../brain/BrainTurnEvidenceRibbon.tsx         | 122 +++++++++++++++++-
+ src/services/brain/BrainOrchestrator.ts       |   4 +
+ src/views/AIBrainCommandInterface.tsx         |  25 +++-
+ 3 files changed, 148 insertions(+), 3 deletions(-)
+
+diff --git a/src/components/brain/BrainTurnEvidenceRibbon.tsx b/src/components/brain/BrainTurnEvidenceRibbon.tsx
+index 86a8d66..445a51c 100644
+--- a/src/components/brain/BrainTurnEvidenceRibbon.tsx
++++ b/src/components/brain/BrainTurnEvidenceRibbon.tsx
+@@ -5,6 +5,13 @@ import type { EvidenceRecord } from "../../services/brain/EvidenceRecord"
+ import { StudioSplitLeftBadge } from "../../studio-ui"
+ import { BrainClaimEvidence } from "./BrainClaimEvidence"
+ import { formatEvidenceRequestSpec } from "../../services/brain/BrainEvidenceRequestPresentation"
++import type { EvidenceAssessment } from "../../services/brain/BrainEvidenceAssessment"
++import type { EvidenceSourceRead } from "../../services/brain/BrainEvidenceIntake"
++import type { BrainEvidenceQuestionPlan } from "../../services/brain/BrainEvidenceQuestions"
++import {
++  assessmentVerdictLabel,
++  sourceReadStatusLabel,
++} from "../../services/brain/BrainTurnEvidenceReceipt"
+ 
+ export type BrainTurnEvidenceRibbonProps = {
+   turnId: string
+@@ -13,6 +20,14 @@ export type BrainTurnEvidenceRibbonProps = {
+   evidenceRecords?: EvidenceRecord[]
+   claimEvidence?: BrainClaimEvidenceLink[]
+   evidenceIntegrityStatus?: "verified" | "unavailable" | "mismatch"
++  /** Intake read status per owner for this turn (from turn metadata). */
++  evidenceSourceReads?: EvidenceSourceRead[] | null
++  /** Whole-packet assessment for this turn (from turn metadata). */
++  evidenceAssessment?: EvidenceAssessment | null
++  /** Gap questions planned when readiness is blocked or degraded. */
++  evidenceQuestionPlan?: BrainEvidenceQuestionPlan | null
++  /** Orchestrator fallback reason, e.g. insufficient_evidence. */
++  fallbackReason?: string | null
+   compact?: boolean
+   className?: string
+ }
+@@ -29,6 +44,10 @@ export const BrainTurnEvidenceRibbon: React.FC<BrainTurnEvidenceRibbonProps> = (
+   evidenceRecords,
+   claimEvidence = [],
+   evidenceIntegrityStatus = "unavailable",
++  evidenceSourceReads = null,
++  evidenceAssessment = null,
++  evidenceQuestionPlan = null,
++  fallbackReason = null,
+   compact = false,
+   className = "",
+ }) => {
+@@ -84,10 +103,17 @@ export const BrainTurnEvidenceRibbon: React.FC<BrainTurnEvidenceRibbonProps> = (
+     )
+   const gapCount = evidencePack.missingInputs.length
+ 
++  const blockedByEvidence = fallbackReason === "insufficient_evidence"
++  const assessmentLabel = evidenceAssessment ? assessmentVerdictLabel(evidenceAssessment.verdict) : null
++  const sourceReadCount = Array.isArray(evidenceSourceReads) ? evidenceSourceReads.length : 0
++  const questionCount = evidenceQuestionPlan?.questions?.length ?? 0
+   const summaryBits = [
+-    statusLabel,
++    blockedByEvidence ? "Blocked: insufficient evidence" : statusLabel,
++    assessmentLabel,
+     preparedCount ? `${preparedCount} prepared` : null,
+     citedCount ? `${citedCount} cited` : null,
++    sourceReadCount ? `${sourceReadCount} source reads` : null,
++    questionCount ? `${questionCount} gap questions` : null,
+     gapCount ? `${gapCount} gaps` : null,
+   ].filter(Boolean)
+ 
+@@ -127,8 +153,102 @@ export const BrainTurnEvidenceRibbon: React.FC<BrainTurnEvidenceRibbonProps> = (
+               {gapCount} gaps
+             </StudioSplitLeftBadge>
+           ) : null}
++          {evidenceAssessment ? (
++            <StudioSplitLeftBadge sizeVariant="micro" className="w-max">
++              {assessmentVerdictLabel(evidenceAssessment.verdict)}
++            </StudioSplitLeftBadge>
++          ) : null}
++          {blockedByEvidence ? (
++            <StudioSplitLeftBadge sizeVariant="micro" className="w-max">
++              Model skipped
++            </StudioSplitLeftBadge>
++          ) : null}
+         </div>
+ 
++        {blockedByEvidence ? (
++          <p
++            data-vt-brain-part="blocked-by-evidence"
++            role="status"
++            className="break-words border-[2px] border-black bg-[#FFDA47] p-2 text-xs font-bold leading-5"
++          >
++            This turn did not call the model because required evidence was missing or conflicting. The answer below is
++            the gap description, not a grounded model response.
++          </p>
++        ) : null}
++
++        {evidenceAssessment ? (
++          <section
++            data-vt-brain-part="evidence-assessment"
++            aria-label="Evidence assessment"
++            className="grid min-w-0 gap-1 border-t border-black/20 pt-1.5"
++          >
++            <h4 className="text-[9px] font-[1000] uppercase tracking-[0.06em]">Packet assessment</h4>
++            <p className="break-words text-[10px] font-bold leading-4">{evidenceAssessment.value}</p>
++            {evidenceAssessment.meaning.length ? (
++              <ul className="grid gap-0.5">
++                {evidenceAssessment.meaning.slice(0, compact ? 2 : 6).map((line) => (
++                  <li key={line} className="break-words text-[10px] font-bold leading-4 text-black/70">
++                    {line}
++                  </li>
++                ))}
++              </ul>
++            ) : null}
++          </section>
++        ) : null}
++
++        {Array.isArray(evidenceSourceReads) && evidenceSourceReads.length ? (
++          <section
++            data-vt-brain-part="evidence-source-reads"
++            aria-label="Evidence source reads"
++            className="grid min-w-0 gap-1 border-t border-black/20 pt-1.5"
++          >
++            <h4 className="text-[9px] font-[1000] uppercase tracking-[0.06em]">Source reads this turn</h4>
++            <ul className="grid gap-1">
++              {evidenceSourceReads.slice(0, compact ? 4 : 12).map((read, index) => (
++                <li
++                  key={`${read.owner}-${read.label || ""}-${index}`}
++                  className="grid min-w-0 gap-0.5 border border-black/25 bg-[#f8f8f4] p-1.5"
++                >
++                  <div className="flex flex-wrap items-center justify-between gap-1">
++                    <code className="text-[10px] font-black">
++                      {read.owner}
++                      {read.label ? ` · ${read.label}` : ""}
++                    </code>
++                    <StudioSplitLeftBadge sizeVariant="micro" className="w-max">
++                      {sourceReadStatusLabel(read.status)}
++                    </StudioSplitLeftBadge>
++                  </div>
++                  <p className="text-[9px] font-bold text-black/60">
++                    {read.recordCount} source item{read.recordCount === 1 ? "" : "s"}
++                    {read.reason ? ` · ${read.reason}` : ""}
++                  </p>
++                </li>
++              ))}
++            </ul>
++          </section>
++        ) : null}
++
++        {evidenceQuestionPlan && evidenceQuestionPlan.questions.length ? (
++          <section
++            data-vt-brain-part="evidence-gap-questions"
++            aria-label="Evidence gap questions"
++            className="grid min-w-0 gap-1 border-t border-black/20 pt-1.5"
++          >
++            <h4 className="text-[9px] font-[1000] uppercase tracking-[0.06em]">Close the gap</h4>
++            <ul className="grid gap-1">
++              {evidenceQuestionPlan.questions.slice(0, compact ? 2 : 5).map((question) => (
++                <li key={question.id} className="grid min-w-0 gap-0.5 border border-black/25 bg-white p-1.5">
++                  <p className="break-words text-[10px] font-bold leading-4">{question.question}</p>
++                  <p className="text-[9px] font-bold text-black/60">
++                    Next: {question.nextStep}
++                    {question.owner ? ` · ${question.owner}` : ""}
++                  </p>
++                </li>
++              ))}
++            </ul>
++          </section>
++        ) : null}
++
+         {unresolvedCitationCount ? (
+           <p
+             data-vt-brain-part="unresolved-citations"
